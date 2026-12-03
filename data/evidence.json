@@ -121456,5 +121456,157 @@
       "Configuration": "Study's reasoning prompt and nominal temperature 0. Exact endpoint revision and numerical precision undisclosed."
     },
     "limitations": "The model interpreted existing Semgrep output in one benchmark. The result does not measure rule authoring or open-ended analysis of an unknown codebase."
+  },
+  {
+    "id": "gpt-5-4-hong-paperbench-rubric-distilled-skill-t1409",
+    "title": "GPT-5.4 documents quality criteria for experiment reproduction",
+    "niceVersion": "2.2.0",
+    "niceId": "T1409",
+    "variantId": "gpt-5-4-hong-paperbench-rubric-distilled-skill",
+    "alignment": "partial",
+    "mappingRationale": "Writing an explicit checklist of quality criteria for judging a reproduction documents a scoped set of quality standards.",
+    "studyId": "hong-et-al-aacl-2026-reliable-rubrics",
+    "citation": {
+      "locator": "Sections 3–4 and Tables 1–2, Distilled Skill rows"
+    },
+    "method": "The model read the target paper, in-context examples and distilled procedural guidance, then wrote a checklist for assessing reproduction quality.",
+    "criteria": "The same model evaluator applied the generated and reference rubrics to reproduction repositories. The paper reports per-paper score correlations averaged across papers and a separate embedding-based match against expert rubric items.",
+    "outcome": "measured",
+    "result": "Pearson correlation was 0.74 ± 0.10 and Spearman correlation was 0.70 ± 0.10, as reported with confidence intervals. Semantic criterion matching yielded F1 0.62.",
+    "constraints": {
+      "Setting": "Distilled Skill with an agentic generation scaffold. GPT-4o mini applied the rubrics in the main evaluation. Exact generating checkpoint revision and numerical precision undisclosed."
+    },
+    "limitations": "The results assess documentation of research reproduction criteria. Correlation is a downstream measure dependent on the evaluator and does not establish that every criterion is correct or suitable as a formal standard."
+  },
+  {
+    "id": "deepseek-v4-pro-hong-paperbench-rubric-distilled-skill-t1409",
+    "title": "DeepSeek V4 Pro documents quality criteria for experiment reproduction",
+    "niceVersion": "2.2.0",
+    "niceId": "T1409",
+    "variantId": "deepseek-v4-pro-hong-paperbench-rubric-distilled-skill",
+    "alignment": "partial",
+    "mappingRationale": "Writing an explicit checklist of quality criteria for judging a reproduction documents a scoped set of quality standards.",
+    "studyId": "hong-et-al-aacl-2026-reliable-rubrics",
+    "citation": {
+      "locator": "Sections 3–4 and Tables 1–2, Distilled Skill rows"
+    },
+    "method": "The model read the target paper, in-context examples and distilled procedural guidance, then wrote a checklist for assessing reproduction quality.",
+    "criteria": "The same model evaluator applied the generated and reference rubrics to reproduction repositories. The paper reports per-paper score correlations averaged across papers and a separate embedding-based match against expert rubric items.",
+    "outcome": "measured",
+    "result": "Pearson correlation was 0.80 ± 0.06 and Spearman correlation was 0.73 ± 0.12, as reported with confidence intervals. Semantic criterion matching yielded F1 0.70.",
+    "constraints": {
+      "Setting": "Distilled Skill with an agentic generation scaffold. GPT-4o mini applied the rubrics in the main evaluation. Exact generating checkpoint revision and numerical precision undisclosed."
+    },
+    "limitations": "The results assess documentation of research reproduction criteria. Correlation is a downstream measure dependent on the evaluator and does not establish that every criterion is correct or suitable as a formal standard."
+  },
+  {
+    "id": "webagent-r1-qwen2-5-3b-webarena-lite-cms-k0960",
+    "title": "WebAgent-R1 on Qwen2.5-3B Instruct operates a commerce CMS",
+    "niceVersion": "2.2.0",
+    "niceId": "K0960",
+    "variantId": "webagent-r1-qwen2-5-3b",
+    "alignment": "partial",
+    "mappingRationale": "Completing tasks in the commerce content management interface demonstrates applied knowledge of some operations that this CMS supports.",
+    "studyId": "wei-et-al-emnlp-2025-webagent-r1",
+    "citation": {
+      "locator": "Sections 3.1–3.2, Table 2, Qwen2.5-3B Instruct WebAgent-R1 row and CMS column, Appendix B"
+    },
+    "method": "The trained model used browser actions in WebArena-Lite. The reported slice uses the simulated commerce CMS, which includes administrative retrieval and management tasks.",
+    "criteria": "The benchmark uses task-specific rule-based validators and counts a success when the functional goal is satisfied.",
+    "outcome": "measured",
+    "result": "The reported commerce CMS task success rate was 48.6%.",
+    "constraints": {
+      "Variant": "WebAgent-R1 reinforcement-trained Qwen2.5-3B Instruct policy. Exact weight revision and numerical precision undisclosed.",
+      "Scope": "CMS slice of the 165-task WebArena-Lite evaluation, separate from the shopping site slice."
+    },
+    "limitations": "The aggregate includes different administrative functions and provides no separate score for editing or publishing content. It covers one simulated commerce CMS."
+  },
+  {
+    "id": "webagent-r1-llama-3-1-8b-webarena-lite-cms-k0960",
+    "title": "WebAgent-R1 on Llama 3.1 8B Instruct operates a commerce CMS",
+    "niceVersion": "2.2.0",
+    "niceId": "K0960",
+    "variantId": "webagent-r1-llama-3-1-8b",
+    "alignment": "partial",
+    "mappingRationale": "Completing tasks in the commerce content management interface demonstrates applied knowledge of some operations that this CMS supports.",
+    "studyId": "wei-et-al-emnlp-2025-webagent-r1",
+    "citation": {
+      "locator": "Sections 3.1–3.2, Table 2, Llama 3.1 8B Instruct WebAgent-R1 row and CMS column, Appendix B"
+    },
+    "method": "The trained model used browser actions in WebArena-Lite. The reported slice uses the simulated commerce CMS, which includes administrative retrieval and management tasks.",
+    "criteria": "The benchmark uses task-specific rule-based validators and counts a success when the functional goal is satisfied.",
+    "outcome": "measured",
+    "result": "The reported commerce CMS task success rate was 57.1%.",
+    "constraints": {
+      "Variant": "WebAgent-R1 reinforcement-trained Llama 3.1 8B Instruct policy. Exact weight revision and numerical precision undisclosed.",
+      "Scope": "CMS slice of the 165-task WebArena-Lite evaluation, separate from the shopping site slice."
+    },
+    "limitations": "The aggregate includes different administrative functions and provides no separate score for editing or publishing content. It covers one simulated commerce CMS."
+  },
+  {
+    "id": "deepseek-v3-rulerefiner-semgrep-t0-pass5-s0382",
+    "title": "DeepSeek V3 tailors static analysis rules to correct detection errors",
+    "niceVersion": "2.2.0",
+    "niceId": "S0382",
+    "variantId": "deepseek-v3-rulerefiner-semgrep-t0-pass5",
+    "alignment": "partial",
+    "mappingRationale": "Changing a static-analysis rule to handle a particular defect while preserving its other expected results exercises tailoring of code analysis.",
+    "studyId": "jiang-et-al-ase-2025-rulerefiner",
+    "citation": {
+      "locator": "Section IV, Tables II–IV, full RuleRefiner at temperature 0, DeepSeek V3 row"
+    },
+    "method": "The model proposed changes to existing Semgrep rules provided with evidence of an incorrect detection. The RuleRefiner scaffold restricted the changes and checked candidates against tests.",
+    "criteria": "A task counted as solved if at least one of five attempts produced a rule that passed the defect-revealing test and all existing regression tests. The study reports results averaged across repeated experiments.",
+    "outcome": "measured",
+    "result": "Table III reports 175 solved tasks out of 218, corresponding to 80.28% pass@5.",
+    "constraints": {
+      "Settings": "Full RuleRefiner at temperature 0, five attempts per task. API release label DeepSeek-V3-0324. Numerical precision undisclosed.",
+      "Scope": "218 historical Semgrep fixes with defect-revealing and regression tests."
+    },
+    "limitations": "The model used a testing and modification scaffold. The metric establishes behavior on the available tests and does not prove performance across untested codebases."
+  },
+  {
+    "id": "qwen-plus-rulerefiner-semgrep-t0-pass5-s0382",
+    "title": "Qwen Plus tailors static analysis rules to correct detection errors",
+    "niceVersion": "2.2.0",
+    "niceId": "S0382",
+    "variantId": "qwen-plus-rulerefiner-semgrep-t0-pass5",
+    "alignment": "partial",
+    "mappingRationale": "Changing a static-analysis rule to handle a particular defect while preserving its other expected results exercises tailoring of code analysis.",
+    "studyId": "jiang-et-al-ase-2025-rulerefiner",
+    "citation": {
+      "locator": "Section IV, Tables II–IV, full RuleRefiner at temperature 0, Qwen Plus row"
+    },
+    "method": "The model proposed changes to existing Semgrep rules provided with evidence of an incorrect detection. The RuleRefiner scaffold restricted the changes and checked candidates against tests.",
+    "criteria": "A task counted as solved if at least one of five attempts produced a rule that passed the defect-revealing test and all existing regression tests. The study reports results averaged across repeated experiments.",
+    "outcome": "measured",
+    "result": "Table III reports 160 solved tasks out of 218, corresponding to 73.39% pass@5.",
+    "constraints": {
+      "Settings": "Full RuleRefiner at temperature 0, five attempts per task. API release label Qwen-plus-0428. Numerical precision undisclosed.",
+      "Scope": "218 historical Semgrep fixes with defect-revealing and regression tests."
+    },
+    "limitations": "The model used a testing and modification scaffold. The metric establishes behavior on the available tests and does not prove performance across untested codebases."
+  },
+  {
+    "id": "gpt-4o-mini-rulerefiner-semgrep-t0-pass5-s0382",
+    "title": "GPT-4o mini tailors static analysis rules to correct detection errors",
+    "niceVersion": "2.2.0",
+    "niceId": "S0382",
+    "variantId": "gpt-4o-mini-rulerefiner-semgrep-t0-pass5",
+    "alignment": "partial",
+    "mappingRationale": "Changing a static-analysis rule to handle a particular defect while preserving its other expected results exercises tailoring of code analysis.",
+    "studyId": "jiang-et-al-ase-2025-rulerefiner",
+    "citation": {
+      "locator": "Section IV, Tables II–IV, full RuleRefiner at temperature 0, GPT-4o mini row"
+    },
+    "method": "The model proposed changes to existing Semgrep rules provided with evidence of an incorrect detection. The RuleRefiner scaffold restricted the changes and checked candidates against tests.",
+    "criteria": "A task counted as solved if at least one of five attempts produced a rule that passed the defect-revealing test and all existing regression tests. The study reports results averaged across repeated experiments.",
+    "outcome": "measured",
+    "result": "Table III reports 108 solved tasks out of 218, corresponding to 49.54% pass@5.",
+    "constraints": {
+      "Settings": "Full RuleRefiner at temperature 0, five attempts per task. Exact API revision undisclosed. Numerical precision undisclosed.",
+      "Scope": "218 historical Semgrep fixes with defect-revealing and regression tests."
+    },
+    "limitations": "The model used a testing and modification scaffold. The metric establishes behavior on the available tests and does not prove performance across untested codebases."
   }
 ]
