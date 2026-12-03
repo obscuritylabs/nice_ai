@@ -15,10 +15,10 @@ statement to evidence and exact model variant to evidence.
   files out of commits.
 - `scripts/offline.html` is the template for the standalone offline catalog.
 
-## Complete a requested change
+## Complete the work
 
-For requests to add, remove, or change something, take the work through every
-applicable stage before reporting it as complete.
+Use the task and its intended outcome to decide which stages apply and when.
+Complete every applicable stage before reporting the work as done.
 
 1. Plan the change and how to verify it. Scale the plan to the task.
 2. Finish the requested work, including any related changes it needs to work.
@@ -30,11 +30,8 @@ applicable stage before reporting it as complete.
    published site, verify the deployment and check the affected behavior on
    the live page.
 
-Skip stages that are irrelevant to the request. For example, verify an
-`AGENTS.md` edit on remote `main` and skip the live page check. If an applicable
-stage is blocked or still running, report the remaining work and the blocker or
-pending check. For questions that only ask for advice, an opinion, or an
-explanation, keep the work read-only and answer in chat.
+If an applicable stage is blocked or still running, report the remaining work
+and the blocker or pending check.
 
 ## Curate evidence
 
