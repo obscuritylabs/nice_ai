@@ -53,10 +53,24 @@ statement to evidence and exact model variant to evidence.
 - Start from `main` on a topic branch. Coordinate file ownership when app and
   catalog work overlap. Stage only changes for the current task and keep
   unrelated edits in the working tree.
+- Make atomic commits. Each commit should contain one coherent change that can
+  be reviewed and reverted on its own. Use
+  [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) with
+  `type(scope): summary` for app and data changes.
+  - `app` covers the UI, app behavior, and build or deployment changes, such as
+    `fix(app): preserve filters in finding links`.
+  - `data` covers the source catalog, including model and evidence records,
+    NICE releases, and alignments, such as
+    `feat(data): add model evidence for incident response tasks`.
+- Keep independently versionable app and data changes in separate commits and
+  PRs. If a change spans both, sequence compatible changes so each PR builds
+  and can be reverted independently. Record any dependency between the PRs.
 - Send changes to protected `main` through pull requests. Describe the change
   and the checks run. Wait for the **Build and validate** check to pass and
   squash-merge when the task calls for merging, so the PR can be reverted as
-  one commit. Routine PRs require zero human approvals.
+  one commit. Preserve the Conventional Commit type and scope in the squash
+  message so app and data version histories can be tracked separately. Routine
+  PRs require zero human approvals.
 - GitHub Pages publishes the static build from `main` using GitHub Actions. The
   PR and Pages build jobs use read-only repository access. Keep Pages write and
   OIDC permissions scoped to the publishing job. Pin each GitHub Action to a
