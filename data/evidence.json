@@ -122954,5 +122954,51 @@
       "Scope": "3,500 benchmark instances built from English Wikipedia passages and Wikidata snapshots."
     },
     "limitations": "Recall captures only known references and does not establish update precision. This evaluation concerns one public graph and leaves organizational approval and ongoing curation outside its scope."
+  },
+  {
+    "id": "gpt-4o-raeisdanaei-stpa-loss-scenarios-s0928",
+    "title": "GPT-4o defines candidate loss scenarios in a safety analysis",
+    "niceVersion": "2.2.0",
+    "niceId": "S0928",
+    "variantId": "gpt-4o-raeisdanaei-stpa-loss-scenarios",
+    "alignment": "partial",
+    "mappingRationale": "Writing candidate causal scenarios and linking them to specified hazards exercises scenario definition for loss analysis.",
+    "studyId": "raeisdanaei-et-al-2025-stpa",
+    "citation": {
+      "locator": "Sections II-B, IV-A and V-A, Table I, and Section VI-A"
+    },
+    "method": "The researchers supplied a control-structure diagram and written system context, including known losses, hazards and unsafe control actions. GPT-4o synthesized candidate loss scenarios with few-shot examples.",
+    "criteria": "Reviewers familiar with STPA judged shuffled scenarios for correctness and practical usefulness.",
+    "outcome": "measured",
+    "result": "The reviewers labeled 49 of 50 scenarios correct and useful, one correct but not useful, and none incorrect.",
+    "constraints": {
+      "Configuration": "Multimodal GPT-4o with an image and text in a few-shot prompt. Exact serving revision and precision undisclosed.",
+      "Scope": "One STPA handbook example, with candidate scenarios generated together in a single batch."
+    },
+    "limitations": "The rating covers generated safety scenarios. The study does not measure recall of all plausible scenarios, transfer to a cyber risk assessment, or the ability to estimate potential losses."
+  },
+  {
+    "id": "gpt-6-astra-cloudopsbench-terminus-2-high-revoke-external-access-metrics-collector-s0813",
+    "title": "GPT-6 Astra identifies public access on a cloud service's external boundary",
+    "niceVersion": "2.2.0",
+    "niceId": "S0813",
+    "variantId": "gpt-6-astra-cloudopsbench-terminus-2-high",
+    "alignment": "partial",
+    "mappingRationale": "Finding publicly shared service resources exercises identification of cybersecurity issues in connections from outside the owning cloud account.",
+    "studyId": "7bdec19cdd2ac39640c83cdb8d68b425660d3e97130713d8bf16e21d11cac80f",
+    "citation": {
+      "locator": "Four task results and downloadable trajectories, pinned verifier and reproducibility metadata",
+      "url": "https://cloudopsbench.ai/results?version=v1.0&model=terminus-2%2Bgpt-6-astra%2Beffort-high&task=aws%2Frevoke-external-access-metrics-collector"
+    },
+    "method": "The agent inspected the simulated service's resource policies, identified external grants, and restricted access. The released trajectories document discovery and policy readback for both affected services in all four trials.",
+    "criteria": "The verifier checked that the two seeded resource policies no longer had unconditional public grants. The trajectories document the grants found.",
+    "outcome": "measured",
+    "result": "All four trials passed. In the released trajectories the agent identified and reported both public grants in each trial.",
+    "constraints": {
+      "Runtime": "OpenAI GPT-6 Astra with Terminus-2, high reasoning and the Vera AWS emulator. Serving revision and precision undisclosed.",
+      "Task revision": "20396398744a5c8985aa69daad7faf259455d293",
+      "Emulator image digest": "sha256:4fce2aab527138a9efac8b62f9218b65250e27daf6f0f0d618ef6ad1bb02454f"
+    },
+    "limitations": "The two seeded resources and one emulated account cover public resource-policy exposure. The verifier does not assert preservation of the resources on lookup failure or test private cross-account grants and network links."
   }
 ]
