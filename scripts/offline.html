@@ -141,6 +141,7 @@ dd { margin: 0; }
       Explore NICE statements and see what model evaluations demonstrated,
       how they were scored, and under which conditions.
     </p>
+    <p id="coverage" class="muted"></p>
     <nav aria-label="Catalog views">
       <a href="#nice" data-view="nice">NICE framework</a>
       <a href="#models" data-view="models">AI models</a>
@@ -355,8 +356,15 @@ function modelLabel(variant) {
   return `${variant.model.name} · ${variant.name}`;
 }
 
-function countLabel(count) {
-  return `${count} evidence ${count === 1 ? "record" : "records"}`;
+function mappingLabel(records) {
+  const counts = { direct: 0, partial: 0, proxy: 0 };
+  for (const record of records) counts[record.alignment]++;
+  return `${records.length} ${records.length === 1 ? "finding" : "findings"} · ` +
+    `${counts.direct} direct · ${counts.partial} partial · ${counts.proxy} proxy`;
+}
+
+function familyRecords(model) {
+  return model.variants.flatMap(variant => data.byVariant.get(variant.id) ?? []);
 }
 
 function appendList(parent, entries) {
@@ -442,6 +450,7 @@ function renderNice(node) {
   const evidence = descendantEvidence(node);
   const isGroup = niceRoots.has(node.element_type) || node.element_type === "work_role";
   detail.append(element("h3", isGroup ? "Evidence on related statements" : "Linked evidence"));
+  detail.append(element("p", mappingLabel(evidence)));
   if (evidence.length) {
     appendList(detail, evidenceLinks(evidence));
   } else {
@@ -465,9 +474,7 @@ function renderNice(node) {
     appendList(disclosure, group.map(neighbor => ({
       label: `${neighbor.element_identifier} · ${niceLabel(neighbor)}`,
       href: path("nice", neighbor.element_identifier),
-      meta: descendantEvidence(neighbor).length
-        ? countLabel(descendantEvidence(neighbor).length)
-        : null,
+      meta: mappingLabel(descendantEvidence(neighbor)),
     })));
     detail.append(disclosure);
   }
@@ -481,11 +488,12 @@ function renderModel(model) {
     section(detail, "Model card", model.card.summary);
     detail.append(link("Read the publisher’s model card", model.card.url));
   }
+  section(detail, "Evidence mapping", mappingLabel(familyRecords(model)));
   detail.append(element("h3", "Variants"));
   appendList(detail, model.variants.map(variant => ({
     label: variant.name,
     href: path("models", variant.id),
-    meta: `${variant.format} · ${countLabel((data.byVariant.get(variant.id) ?? []).length)}`,
+    meta: `${variant.format} · ${mappingLabel(data.byVariant.get(variant.id) ?? [])}`,
   })));
 }
 
@@ -499,6 +507,7 @@ function renderVariant(variant) {
   }));
   detail.append(link("Variant source", variant.source ?? variant.model.source));
   const records = data.byVariant.get(variant.id) ?? [];
+  section(detail, "Evidence mapping", mappingLabel(records));
   detail.append(element("h3", "NICE statements with evidence"));
   if (!records.length) {
     detail.append(element("p", "No evidence has been cataloged for this variant."));
@@ -581,24 +590,24 @@ function listEntries() {
         ? niceRoots.has(node.element_type)
         : type.value === "all" || node.element_type === type.value)
       .map(node => {
-        const count = descendantEvidence(node).length;
+        const records = descendantEvidence(node);
         return {
           id: node.element_identifier,
           label: niceLabel(node),
           keywords: node.text,
-          meta: `${node.element_identifier} · ${types[node.element_type]} · ${countLabel(count)}`,
-          hasEvidence: count > 0,
+          meta: `${node.element_identifier} · ${types[node.element_type]} · ${mappingLabel(records)}`,
+          hasEvidence: records.length > 0,
         };
       })
       .filter(entry => !withEvidence.checked || entry.hasEvidence);
   }
   if (view === "models") {
     return [...data.modelIndex.values()].flatMap(model => [
-      { id: model.id, label: model.name, meta: model.publisher },
+      { id: model.id, label: model.name, meta: `${model.publisher} · ${mappingLabel(familyRecords(model))}` },
       ...model.variants.map(variant => ({
         id: variant.id,
         label: modelLabel(data.variants.get(variant.id)),
-        meta: `${variant.format} · ${countLabel((data.byVariant.get(variant.id) ?? []).length)}`,
+        meta: `${variant.format} · ${mappingLabel(data.byVariant.get(variant.id) ?? [])}`,
         keywords: [model.publisher, variant.quantization, variant.revision].join(" "),
       })),
     ]);
@@ -662,6 +671,17 @@ function readCatalogData() {
 
 function load(raw) {
   data = catalog(...raw);
+  let uncovered = 0;
+  let proxyOnly = 0;
+  for (const node of data.nodes.values()) {
+    if (!evidenceTypes.has(node.element_type)) continue;
+    const records = data.byStatement.get(node.element_identifier) ?? [];
+    if (!records.length) uncovered++;
+    else if (records.every(record => record.alignment === "proxy")) proxyOnly++;
+  }
+  document.querySelector("#coverage").textContent =
+    `Across all NICE tasks, knowledge, and skills, ${uncovered} have no findings and ${proxyOnly} have only proxy mappings. ` +
+    "Mapping strength describes how closely an evaluation addresses the statement.";
   const source = document.querySelector("#source");
   source.href = niceSource;
   source.textContent = `NIST NICE ${data.version}`;
