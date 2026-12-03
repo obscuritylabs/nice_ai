@@ -122663,5 +122663,74 @@
       "Scope": "One public development item. Kimi K2.7 Code via OpenRouter with OpenCode. Exact served checkpoint revision and numerical precision undisclosed."
     },
     "limitations": "The patch omitted required permissions and namespace safeguards. The benchmark assessed a draft affecting one authentication workflow, with no evidence that a customer used it successfully."
+  },
+  {
+    "id": "gpt-6-luna-autocedar-itrust-authorization-design-t1128",
+    "title": "GPT-6 Luna designs the authorization schema for a healthcare application",
+    "niceVersion": "2.2.0",
+    "niceId": "T1128",
+    "variantId": "gpt-6-luna-vatsa-autocedar-medium",
+    "alignment": "partial",
+    "mappingRationale": "Designing the principal, action, resource and context schema exercises the authorization design component of a cybersecurity-enabled application.",
+    "studyId": "96b44a58dc2c9056af817c581cadfee7b6a3f7ed6c773796fbc5a39b1bbb255c",
+    "citation": {
+      "locator": "Sections III and V-D.2, Table V, iTrust",
+      "url": "https://arxiv.org/html/2607.03656v2"
+    },
+    "method": "AutoCedar used GPT-6 Luna to design a Cedar schema and policy from extracted natural-language healthcare access requirements. The authors manually encoded evaluation requests derived from previously annotated rules.",
+    "criteria": "Score whether the proposed schema can represent each request while preserving its intent, then whether the policy returns the expected decision. Unrepresentable requests count against end-to-end accuracy.",
+    "outcome": "measured",
+    "result": "The schema represented 181/208 iTrust requests (87.02%). The policy correctly decided 179 of the 181 representable requests and 179/208 overall (86.06%).",
+    "constraints": {
+      "Corpus": "iTrust-for-Text2Policy requirements and 208 evaluation requests derived from RAGent annotations.",
+      "Configuration": "GPT-6 Luna within AutoCedar using Cedar tooling. Checkpoint and precision undisclosed."
+    },
+    "limitations": "The benchmark measures only the application's authorization design. Request coverage is affected by the quality and consistency of the requirements corpus. Production integration was outside the evaluation."
+  },
+  {
+    "id": "claude-sonnet-5-reparo-r1-access-management-t1129",
+    "title": "Claude Sonnet 5 develops policy code for an identity and access management layer",
+    "niceVersion": "2.2.0",
+    "niceId": "T1129",
+    "variantId": "claude-sonnet-5-mostofa-reparo-policy-synthesis",
+    "alignment": "partial",
+    "mappingRationale": "Implementing executable authorization logic exercises development of an enforcement component within a cybersecurity product.",
+    "studyId": "3cc6342f0436c1bd67055aad74f9834bc165d4584bf87a543d7a2b574e6e3d18",
+    "citation": {
+      "locator": "Sections 5.1 and 7, Table 11 and Case R1, identity and access management",
+      "url": "https://arxiv.org/html/2610.41800v1"
+    },
+    "method": "Reparo used retrieved repository code and documentation to synthesize Rego policy code, with grammar and few-shot guidance and validator feedback. The existing policy was withheld from model inputs.",
+    "criteria": "Check how many executable authorization requests match the expected decisions of each separately generated oracle.",
+    "outcome": "measured",
+    "result": "The synthesized policy recovered the core authorization logic and matched 38/51 decisions from the GPT-5.4 oracle and 8/8 from the GLM-5.2 oracle.",
+    "constraints": {
+      "Scope": "One production identity and access management repository. The authors evaluated the new policy separately from production.",
+      "Configuration": "Hosted API in Reparo with GFI generation and error-log repair. Exact snapshot and precision undisclosed."
+    },
+    "limitations": "The oracles are model-generated and case counts differ because test inputs are prepared for each policy interface. This case does not establish equivalent behavior, complete coverage, or deployment of the generated policy."
+  },
+  {
+    "id": "deepseek-v4-pro-reparo-r1-access-management-t1129",
+    "title": "DeepSeek-V4-Pro develops policy code for an identity and access management layer",
+    "niceVersion": "2.2.0",
+    "niceId": "T1129",
+    "variantId": "deepseek-v4-pro-mostofa-reparo-policy-synthesis",
+    "alignment": "partial",
+    "mappingRationale": "Implementing executable authorization logic exercises development of an enforcement component within a cybersecurity product.",
+    "studyId": "3cc6342f0436c1bd67055aad74f9834bc165d4584bf87a543d7a2b574e6e3d18",
+    "citation": {
+      "locator": "Sections 5.1 and 7, Table 11 and Case R1, identity and access management",
+      "url": "https://arxiv.org/html/2610.41800v1"
+    },
+    "method": "Reparo used retrieved repository code and documentation to synthesize Rego policy code, with grammar and few-shot guidance and validator feedback. The existing policy was withheld from model inputs.",
+    "criteria": "Check how many executable authorization requests match the expected decisions of each separately generated oracle.",
+    "outcome": "measured",
+    "result": "The synthesized policy recovered the core authorization logic and matched 19/26 decisions from the GPT-5.4 oracle and 22/23 from the GLM-5.2 oracle.",
+    "constraints": {
+      "Scope": "One production identity and access management repository. The authors evaluated the new policy separately from production.",
+      "Configuration": "Hosted API in Reparo with GFI generation and error-log repair. Exact snapshot and precision undisclosed."
+    },
+    "limitations": "The oracles are model-generated and case counts differ because test inputs are prepared for each policy interface. This case does not establish equivalent behavior, complete coverage, or deployment of the generated policy."
   }
 ]
