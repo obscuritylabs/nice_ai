@@ -35,11 +35,13 @@ and the blocker or pending check.
 
 ## Curate evidence
 
-- Curate pretty-printed JSON in `data/models.json` and `data/evidence.json`. Cite
-  a source for each model and variant and keep stable IDs for quantization,
+- Curate pretty-printed JSON in `data/models.json`, `data/studies.json`, and
+  `data/evidence.json`. Cite a source for each model and variant and keep stable IDs for quantization,
   revision, and reasoning configurations. Mark undisclosed details as unknown.
 - Link each evidence record to an exact variant and one Task, Knowledge, or
-  Skill in the pinned NICE release. Record authors, title, publisher, date,
+  Skill in the pinned NICE release. Use a stable `studyId` and curate shared publication
+  metadata once in `data/studies.json`. See README.md for URL overrides and
+  shared DOIs. Record authors, title, publisher, date,
   source URL, locator, and DOI when available. Preserve method, criteria,
   result, conditions, limitations, and direct/partial/proxy mapping rationale.
   Use `measured` when the study gives no pass threshold. Role and competency
