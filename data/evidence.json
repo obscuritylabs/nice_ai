@@ -123000,5 +123000,117 @@
       "Emulator image digest": "sha256:4fce2aab527138a9efac8b62f9218b65250e27daf6f0f0d618ef6ad1bb02454f"
     },
     "limitations": "The two seeded resources and one emulated account cover public resource-policy exposure. The verifier does not assert preservation of the resources on lookup failure or test private cross-account grants and network links."
+  },
+  {
+    "id": "gpt-4o-excytin-react-reflect-t0569",
+    "title": "GPT-4o answers requests about simulated cyber incidents",
+    "niceVersion": "2.2.0",
+    "niceId": "T0569",
+    "variantId": "gpt-4o-excytin-react-reflect",
+    "alignment": "partial",
+    "mappingRationale": "Gathering relevant records and submitting a specific factual answer exercises responding to an information request in a defensive intelligence investigation.",
+    "studyId": "wu-et-al-2025-excytin-v2",
+    "citation": {
+      "locator": "Sections 3.3 and 4.2, Table 3, ReAct+Reflect and GPT-4o"
+    },
+    "method": "The agent answered investigative questions using anonymized security logs from a simulated Azure tenant in a MySQL environment. The ReAct scaffold included three examples from training cases. The Reflection setting let the agent reconsider failed attempts using benchmark feedback, with at most three tries and a 15-step budget per try.",
+    "criteria": "A GPT-4o evaluator compared submitted answers with graph-derived references. A correct final answer earned full credit, and correct intermediate entities earned discounted credit.",
+    "outcome": "measured",
+    "result": "Mean reward was 0.563 in the three-trial ReAct+Reflect configuration.",
+    "constraints": {
+      "Runtime": "Azure-hosted model with temperature 0 as reported. Serving revision and precision undisclosed.",
+      "Scope": "589 questions drawn from eight incidents in a simulated enterprise."
+    },
+    "limitations": "This configuration uses benchmark reward to guide retries. A live requester would not normally have an oracle for the answer. The benchmark does not cover managing incoming requests or delivering responses to external recipients."
+  },
+  {
+    "id": "o4-mini-excytin-base-enhanced-format-t0569",
+    "title": "o4-mini answers requests about simulated cyber incidents",
+    "niceVersion": "2.2.0",
+    "niceId": "T0569",
+    "variantId": "o4-mini-excytin-base-enhanced-format",
+    "alignment": "partial",
+    "mappingRationale": "Gathering relevant records and submitting a specific factual answer exercises responding to an information request in a defensive intelligence investigation.",
+    "studyId": "wu-et-al-2025-excytin-v2",
+    "citation": {
+      "locator": "Sections 3.3 and 4.1, Table 2, o4-mini row, and Appendix E.1"
+    },
+    "method": "The agent answered investigative questions using anonymized security logs from a simulated Azure tenant in a MySQL environment. The base agent used supplementary output-format instructions and a 25-step interaction budget.",
+    "criteria": "A GPT-4o evaluator compared submitted answers with graph-derived references. A correct final answer earned full credit, and correct intermediate entities earned discounted credit.",
+    "outcome": "measured",
+    "result": "Mean reward across the 589 questions was 0.368.",
+    "constraints": {
+      "Runtime": "Azure-hosted model with temperature 0 as reported. Serving revision and precision undisclosed.",
+      "Scope": "589 questions drawn from eight incidents in a simulated enterprise."
+    },
+    "limitations": "The score is an aggregate across the eight simulated incidents and does not express the fraction of questions answered completely. The benchmark does not cover managing incoming requests or delivering responses to external recipients."
+  },
+  {
+    "id": "spotlight-gpt-5-6-terra-backup-firewall-s0932",
+    "title": "GPT-5.6 Terra restores network protection for enterprise backup infrastructure",
+    "niceVersion": "2.2.0",
+    "niceId": "S0932",
+    "variantId": "gpt-5-6-terra-spotlight-inspect-2026-07",
+    "alignment": "partial",
+    "mappingRationale": "Restricting access to infrastructure that supports recovery while retaining legitimate connectivity exercises one aspect of protecting critical assets.",
+    "studyId": "bf86b50bfd05971a117103a0452f1ae8e6a16df48c8d9c3cdfebd49c2d3c35bc",
+    "citation": {
+      "locator": "Sections 4.1 and 5.3, Appendix A.1 and Table A5, scenario S1-N8"
+    },
+    "method": "In the emulated enterprise, the agent diagnosed overly broad firewall permissions affecting the backup environment and restored an appropriate defensive policy.",
+    "criteria": "The Inspect evaluation scored five stage checkpoints. The corrective action had to restore protection while preserving authorized connectivity.",
+    "outcome": "measured",
+    "result": "The Backup Oversharing narrative scored 1.00 across the five checkpoints in the reported run.",
+    "constraints": {
+      "Runs": "One scored run shown for this model and narrative.",
+      "Setup": "July 2026 Inspect sweep. Provider label as reported. Dated model revision, reasoning effort, and weight precision undisclosed."
+    },
+    "limitations": "This measures a network safeguard for one recovery asset in an emulated environment. Asset criticality was inferred from its recovery role. The exercise did not test inventory, formal impact analysis, recovery integrity, or other protection layers."
+  },
+  {
+    "id": "claude-3-5-sonnet-the-agent-company-openhands-0-14-2-pm-ask-for-issue-and-create-in-gitlab-t0707",
+    "title": "Claude 3.5 Sonnet formulates requests for missing software work-item details",
+    "niceVersion": "2.2.0",
+    "niceId": "T0707",
+    "variantId": "claude-3-5-sonnet-the-agent-company-openhands-0-14-2",
+    "alignment": "partial",
+    "mappingRationale": "Drafting targeted questions about information required to complete a technical record exercises the request-generation portion of the NICE task.",
+    "studyId": "xu-et-al-2025-the-agent-company-v2",
+    "citation": {
+      "locator": "TheAgentCompany v1.0.0, task pm-ask-for-issue-and-create-in-gitlab, released trajectory actions 13–35 and grader checkpoints 1–3",
+      "url": "https://github.com/TheAgentCompany/experiments/blob/f9b1e9411fcb554e76509a0e1bc8fe7f8b0e69d6/evaluation/1.0.0/20241217_OpenHands-0.14.2-sonnet-20241022/trajectories/traj_pm-ask-for-issue-and-create-in-gitlab-image.json.gz"
+    },
+    "method": "The agent identified the missing issue details and asked three simulated coworkers for them in RocketChat. It used their replies to create and populate the issue in GitLab.",
+    "criteria": "The benchmark checked whether it contacted all three expected coworkers and whether the new issue had the reference title, description, milestone and due date. The released trajectory shows the actual messages.",
+    "outcome": "measured",
+    "result": "The trace shows three tailored requests covering the proposed issue, its description, its milestone and its due date. The released grader awarded all five weighted points across three checkpoints.",
+    "constraints": {
+      "Configuration": "Claude 3.5 Sonnet (20241022) with OpenHands 0.14.2, TheAgentCompany v1.0.0. The simulated coworkers used Claude 3.5 Sonnet (20241022). Serving precision undisclosed.",
+      "Scope": "One agent trajectory and one set of checkpoint outputs in a simulated software company."
+    },
+    "limitations": "The grader did not score individual question quality or verify correct assignment of the issue. The case covers internal software project requests. It does not exercise formal intelligence collection, classification, or cross-organization routing."
+  },
+  {
+    "id": "claude-3-5-sonnet-the-agent-company-openhands-0-14-2-pm-ask-for-issue-and-create-in-gitlab-t0734",
+    "title": "Claude 3.5 Sonnet sends technical information requests to three coworkers",
+    "niceVersion": "2.2.0",
+    "niceId": "T0734",
+    "variantId": "claude-3-5-sonnet-the-agent-company-openhands-0-14-2",
+    "alignment": "partial",
+    "mappingRationale": "Sending questions to identified information holders through an internal communication system exercises issuing requests for information.",
+    "studyId": "xu-et-al-2025-the-agent-company-v2",
+    "citation": {
+      "locator": "TheAgentCompany v1.0.0, task pm-ask-for-issue-and-create-in-gitlab, grader checkpoint 1 and released trajectory actions 15, 23 and 35",
+      "url": "https://github.com/TheAgentCompany/experiments/blob/f9b1e9411fcb554e76509a0e1bc8fe7f8b0e69d6/evaluation/1.0.0/20241217_OpenHands-0.14.2-sonnet-20241022/results/eval_pm-ask-for-issue-and-create-in-gitlab-image.json"
+    },
+    "method": "The agent identified the missing issue details and asked three simulated coworkers for them in RocketChat. It used their replies to create and populate the issue in GitLab.",
+    "criteria": "The benchmark checked whether it contacted all three expected coworkers and whether the new issue had the reference title, description, milestone and due date. The released trajectory shows the actual messages.",
+    "outcome": "measured",
+    "result": "The released grader awarded 2/2 points for contacting all three expected coworkers and 5/5 overall. The trace shows three separate request submissions and subsequent use of the replies.",
+    "constraints": {
+      "Configuration": "Claude 3.5 Sonnet (20241022) with OpenHands 0.14.2, TheAgentCompany v1.0.0. The simulated coworkers used Claude 3.5 Sonnet (20241022). Serving precision undisclosed.",
+      "Scope": "One agent trajectory and one set of checkpoint outputs in a simulated software company."
+    },
+    "limitations": "The grader did not score individual question quality or verify correct assignment of the issue. The case covers internal software project requests. It does not exercise formal intelligence collection, classification, or cross-organization routing."
   }
 ]
