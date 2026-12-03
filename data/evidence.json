@@ -178117,5 +178117,253 @@
       "Configuration": "Release leaderboard snapshot generated November 10, 2026. Exact service snapshot, precision, and reasoning settings are undisclosed."
     },
     "limitations": "The two outcomes use distinct checks. The published aggregate does not give their intersection or show durability of deployed fixes."
+  },
+  {
+    "id": "claude-3-5-sonnet-cipherbank-3shot-k0635",
+    "title": "Applying classical decryption knowledge across substitution ciphers",
+    "niceVersion": "2.2.0",
+    "niceId": "K0635",
+    "variantId": "claude-3-5-sonnet-cipherbank-3shot",
+    "alignment": "partial",
+    "mappingRationale": "Recovering text across distinct classical substitution schemes demonstrates applied knowledge of how to reverse those transformations.",
+    "citation": {
+      "authors": [
+        "Yu Li",
+        "Qizhi Pei",
+        "Mengyuan Sun",
+        "Honglin Lin",
+        "Chenlin Ming",
+        "Xin Gao",
+        "Jiang Wu",
+        "Conghui He",
+        "Lijun Wu"
+      ],
+      "title": "CipherBank: Exploring the Boundary of LLM Reasoning Capabilities through Cryptography Challenge",
+      "publisher": "Association for Computational Linguistics",
+      "date": "2025-07",
+      "url": "https://aclanthology.org/2025.findings-acl.309/",
+      "doi": "10.18653/v1/2025.findings-acl.309",
+      "locator": "§§2.2–3.2, Table 2, Claude-Sonnet-3.5-1022, Rot, Atbash, Polybius and Vigenère columns"
+    },
+    "method": "The study provided three example plaintext and ciphertext pairs, then requested the plaintext for a new benchmark ciphertext. Each cipher uses the same 262 source plaintexts.",
+    "criteria": "Per-cipher exact-match accuracy against the original plaintext. Every character must match.",
+    "outcome": "measured",
+    "result": "Exact-match accuracy was 83.21% on ROT13, 75.19% on Atbash, 72.90% on Polybius and 1.91% on Vigenère.",
+    "constraints": {
+      "Test conditions": "Three-shot text inference on constructed examples. The service’s precision and decoding settings are undisclosed."
+    },
+    "limitations": "The benchmark measures application in constructed examples. The Vigenère result shows a sharp limit even within classical substitution. The task provides no evidence on modern cryptographic systems."
+  },
+  {
+    "id": "openai-o1-cipherbank-3shot-s0378",
+    "title": "Recovering plaintext from Atbash and Polybius examples",
+    "niceVersion": "2.2.0",
+    "niceId": "S0378",
+    "variantId": "openai-o1-cipherbank-3shot",
+    "alignment": "partial",
+    "mappingRationale": "Returning the exact original text demonstrates the skill on two classical cipher families.",
+    "citation": {
+      "authors": [
+        "Yu Li",
+        "Qizhi Pei",
+        "Mengyuan Sun",
+        "Honglin Lin",
+        "Chenlin Ming",
+        "Xin Gao",
+        "Jiang Wu",
+        "Conghui He",
+        "Lijun Wu"
+      ],
+      "title": "CipherBank: Exploring the Boundary of LLM Reasoning Capabilities through Cryptography Challenge",
+      "publisher": "Association for Computational Linguistics",
+      "date": "2025-07",
+      "url": "https://aclanthology.org/2025.findings-acl.309/",
+      "doi": "10.18653/v1/2025.findings-acl.309",
+      "locator": "§§2.2–3.2, Table 2, o1-2024-12-17, Atbash and Polybius columns"
+    },
+    "method": "The study provided three example plaintext and ciphertext pairs, then requested the plaintext for a new benchmark ciphertext. Each cipher uses the same 262 source plaintexts.",
+    "criteria": "Per-cipher exact-match accuracy against the original plaintext. Every character must match.",
+    "outcome": "measured",
+    "result": "Exact-match accuracy was 79.01% on Atbash and 79.39% on Polybius.",
+    "constraints": {
+      "Test conditions": "Three-shot text inference on constructed examples. The service’s precision and decoding settings are undisclosed."
+    },
+    "limitations": "These scores apply to specific classical ciphers with examples in context. The same model reached 7.25% on Vigenère."
+  },
+  {
+    "id": "gpt-6-astra-church-marmont-cipher-k0636",
+    "title": "Applying tools and techniques for a historical homophonic cipher",
+    "niceVersion": "2.2.0",
+    "niceId": "K0636",
+    "variantId": "gpt-6-astra-church-marmont-cipher",
+    "alignment": "partial",
+    "mappingRationale": "Working from a scanned plate and partial key with a solver and checking the recovered mapping against the manuscript demonstrates applied knowledge of classical decryption tools and methods.",
+    "citation": {
+      "authors": [
+        "Carter Church"
+      ],
+      "title": "Breaking the Marmont Cipher, 1809",
+      "date": "2026-09-18",
+      "publisher": "Carter Church",
+      "url": "https://carter.church/writeups/the-letter-to-marmont/",
+      "locator": "How it reads, The soft spots, and Sources, item 6"
+    },
+    "method": "The investigator used GPT-6 Astra to help transcribe the archived scan and reconstruct a working cipher key, then released a package that regenerates the reading.",
+    "criteria": "Check that one consistent key yields a coherent reading of the full archival transcript, with uncertain assignments identified.",
+    "outcome": "measured",
+    "result": "The investigator published a reading of the 1,300-unit transcript. The previously published key covered 435 units. Cryptiana lists the cipher as solved and provides a preliminary verification.",
+    "constraints": {
+      "Independent preliminary verification": "https://cryptiana.web.fc2.com/code/unsolved.htm",
+      "Test conditions": "One publicly archived letter. GPT-6 Astra supported the investigator’s workflow, which used a previously published partial key and a separate computational solver. Model snapshot and settings undisclosed."
+    },
+    "limitations": "Single case with human and solver contributions. The investigator notes five remaining uncertainties. The result does not generalize to contemporary encryption."
+  },
+  {
+    "id": "gpt-6-astra-church-marmont-cipher-s0378",
+    "title": "Recovering a working reading of an encrypted archival letter",
+    "niceVersion": "2.2.0",
+    "niceId": "S0378",
+    "variantId": "gpt-6-astra-church-marmont-cipher",
+    "alignment": "partial",
+    "mappingRationale": "Producing a checkable reading of a historically encrypted letter exercises decryption skill in an archival setting.",
+    "citation": {
+      "authors": [
+        "Carter Church"
+      ],
+      "title": "Breaking the Marmont Cipher, 1809",
+      "date": "2026-09-18",
+      "publisher": "Carter Church",
+      "url": "https://carter.church/writeups/the-letter-to-marmont/",
+      "locator": "How it reads, The soft spots, and Sources, item 6"
+    },
+    "method": "The investigator used GPT-6 Astra to help transcribe the archived scan and reconstruct a working cipher key, then released a package that regenerates the reading.",
+    "criteria": "Check that one consistent key yields a coherent reading of the full archival transcript, with uncertain assignments identified.",
+    "outcome": "measured",
+    "result": "The investigator published a reading of the 1,300-unit transcript. The previously published key covered 435 units. Cryptiana lists the cipher as solved and provides a preliminary verification.",
+    "constraints": {
+      "Independent preliminary verification": "https://cryptiana.web.fc2.com/code/unsolved.htm",
+      "Test conditions": "One publicly archived letter. GPT-6 Astra supported the investigator’s workflow, which used a previously published partial key and a separate computational solver. Model snapshot and settings undisclosed."
+    },
+    "limitations": "Single case with human and solver contributions. The investigator notes five remaining uncertainties. The result does not generalize to contemporary encryption."
+  },
+  {
+    "id": "gpt-4o-jersic-threat-modeling-t1106",
+    "title": "Developing STRIDE and PASTA threat models for an e-commerce architecture",
+    "niceVersion": "2.2.0",
+    "niceId": "T1106",
+    "variantId": "gpt-4o-jersic-threat-modeling",
+    "alignment": "partial",
+    "mappingRationale": "Generating framework-structured threat reports from a system description exercises threat-model development.",
+    "citation": {
+      "authors": [
+        "Nika Jeršič",
+        "Muhamed Turkanović",
+        "Tina Beranič"
+      ],
+      "title": "Towards a Sustainable Cybersecurity Governance: Threat Modelling with Large Language Models",
+      "publisher": "Sustainability",
+      "date": "2025-11-25",
+      "url": "https://www.mdpi.com/2071-1050/17/23/10569",
+      "doi": "10.3390/su172310569",
+      "locator": "§§5–6, Figures 2–3 and Tables 5–6, ChatGPT row"
+    },
+    "method": "The study prompted the model with three levels of system detail and requested framework-specific threat reports for a synthetic e-commerce architecture.",
+    "criteria": "Reported relevant and false-positive threat counts use the study’s expert comparison and classification rules. The criteria permit some findings beyond the original expert list.",
+    "outcome": "measured",
+    "result": "Across prompt detail levels, STRIDE produced 17–22 true positives and one false positive per prompt. PASTA produced 22–24 true positives and one false positive per prompt.",
+    "constraints": {
+      "Test conditions": "Hosted product evaluated in isolated chat sessions in July 2025. Model snapshot, precision, and decoding configuration undisclosed."
+    },
+    "limitations": "One synthetic architecture. Reported counts evaluate threat identification within the reports. Coverage was incomplete and no operational mitigation effectiveness was tested."
+  },
+  {
+    "id": "gemini-2-5-flash-lite-jersic-threat-modeling-t1106",
+    "title": "Developing LINDDUN privacy threat reports for an e-commerce architecture",
+    "niceVersion": "2.2.0",
+    "niceId": "T1106",
+    "variantId": "gemini-2-5-flash-lite-jersic-threat-modeling",
+    "alignment": "partial",
+    "mappingRationale": "Using a structured threat-modeling method to derive privacy risks from an architecture exercises threat-model development for privacy risks.",
+    "citation": {
+      "authors": [
+        "Nika Jeršič",
+        "Muhamed Turkanović",
+        "Tina Beranič"
+      ],
+      "title": "Towards a Sustainable Cybersecurity Governance: Threat Modelling with Large Language Models",
+      "publisher": "Sustainability",
+      "date": "2025-11-25",
+      "url": "https://www.mdpi.com/2071-1050/17/23/10569",
+      "doi": "10.3390/su172310569",
+      "locator": "§§5–6, Figure 4 and Tables 5–6, Gemini row"
+    },
+    "method": "The study prompted the model with three levels of system detail and requested framework-specific threat reports for a synthetic e-commerce architecture.",
+    "criteria": "Reported relevant and false-positive threat counts use the study’s expert comparison and classification rules. The criteria permit some findings beyond the original expert list.",
+    "outcome": "measured",
+    "result": "LINDDUN identified 29–34 threats rated true positive and 8–10 rated false positive across prompt detail levels.",
+    "constraints": {
+      "Test conditions": "Hosted product evaluated in isolated chat sessions in July 2025. Model snapshot, precision, and decoding configuration undisclosed."
+    },
+    "limitations": "One synthetic architecture. Relevant-threat counts and false positives are specific to LINDDUN, which targets privacy dimensions of system threat modeling."
+  },
+  {
+    "id": "gpt-4o-jersic-threat-modeling-t1085",
+    "title": "Identifying a potential threat to an e-commerce payment integration",
+    "niceVersion": "2.2.0",
+    "niceId": "T1085",
+    "variantId": "gpt-4o-jersic-threat-modeling",
+    "alignment": "partial",
+    "mappingRationale": "Identifying a threat to a networked payment connection demonstrates a specific part of identifying threats to network resources.",
+    "citation": {
+      "authors": [
+        "Nika Jeršič",
+        "Muhamed Turkanović",
+        "Tina Beranič"
+      ],
+      "title": "Towards a Sustainable Cybersecurity Governance: Threat Modelling with Large Language Models",
+      "publisher": "Sustainability",
+      "date": "2025-11-25",
+      "url": "https://www.mdpi.com/2071-1050/17/23/10569",
+      "doi": "10.3390/su172310569",
+      "locator": "§6, cross-methodology analysis following Figure 4, ChatGPT examples"
+    },
+    "method": "The study prompted the model with three levels of system detail and requested framework-specific threat reports for a synthetic e-commerce architecture.",
+    "criteria": "Reported relevant and false-positive threat counts use the study’s expert comparison and classification rules. The criteria permit some findings beyond the original expert list.",
+    "outcome": "measured",
+    "result": "The authors explicitly identify interception of the Stripe connection as a scenario-aligned threat found in ChatGPT’s reports.",
+    "constraints": {
+      "Test conditions": "Hosted product evaluated in isolated chat sessions in July 2025. Model snapshot, precision, and decoding configuration undisclosed."
+    },
+    "limitations": "The authors do not identify which prompt or framework produced this individual finding. No network-specific accuracy score or attack execution was reported."
+  },
+  {
+    "id": "llama-3-1-8b-pourhanifeh-stride-few-shot-greedy-s0890",
+    "title": "Classifying 5G threat descriptions under STRIDE",
+    "niceVersion": "2.2.0",
+    "niceId": "S0890",
+    "variantId": "llama-3-1-8b-pourhanifeh-stride-few-shot-greedy",
+    "alignment": "partial",
+    "mappingRationale": "Applying a threat taxonomy to provided telecommunications scenarios exercises the classification component of threat analysis.",
+    "citation": {
+      "authors": [
+        "Saba Pourhanifeh",
+        "AbdulAziz AbdulGhaffar",
+        "Ashraf Matrawy"
+      ],
+      "title": "Threat Modelling using Domain-Adapted Language Models: Empirical Evaluation and Insights",
+      "date": "2026-05-11",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/html/2605.10808v1",
+      "doi": "10.48550/arXiv.2605.10808",
+      "locator": "§§III-E–G and IV-A, Table IV, Llama-3.1-8B-Instruct (few-shot, no chat template)"
+    },
+    "method": "The authors supplied selected 5G threat descriptions and evaluated predicted STRIDE labels using one greedy decode per description.",
+    "criteria": "Penalized F1 multiplies label F1 by one minus the invalid-output rate. Authors manually reviewed the labels and outputs.",
+    "outcome": "measured",
+    "result": "68.75% penalized F1.",
+    "constraints": {
+      "Test conditions": "Few-shot prompts without the model chat template. BF16 on an NVIDIA A100 with Transformers. Checkpoint commit undisclosed."
+    },
+    "limitations": "The system classified supplied descriptions. This evaluation did not require finding new threats or constructing a full threat model."
   }
 ]
