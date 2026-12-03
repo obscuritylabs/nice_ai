@@ -123519,5 +123519,93 @@
       "Scope": "Consumer storage recovery questions in the Imaging and Cloning Recovery category."
     },
     "limitations": "The study evaluated written answers. Evidence duplication, source preservation, copy-hash verification, and forensic chain of custody remain untested."
+  },
+  {
+    "id": "gpt-4-ctinexus-end-to-end-s0926",
+    "title": "GPT-4 builds structured threat graphs from intelligence reports",
+    "niceVersion": "2.2.0",
+    "niceId": "S0926",
+    "variantId": "gpt-4-ctinexus-end-to-end",
+    "alignment": "partial",
+    "mappingRationale": "Building structured, normalized entries and relationships from source reports exercises the technical construction of a threat catalog.",
+    "studyId": "3675557ec563e54c7d0d42c9ac5b16cabb985d6ca2091b3e8ec7db9234df3d39",
+    "citation": {
+      "locator": "Sections 4, 5.1, 5.4 and 5.5, end-to-end graph construction"
+    },
+    "method": "CTINexus used GPT-4 to extract triples, group mentions by entity type, and link entities. A separate OpenAI embedding model supported merging duplicate mentions.",
+    "criteria": "The authors compared complete output graphs with annotated reference graphs using semantic matches for the subject, relation, and object of each triple.",
+    "outcome": "measured",
+    "result": "Across 10 sampled threat intelligence reports, the end-to-end pipeline scored 87.80% F1, 81.82% precision and 94.74% recall.",
+    "constraints": {
+      "Configuration": "GPT-4 with in-context demonstrations and text-embedding-3-large for fine-grained entity merging. Exact GPT-4 snapshot and precision undisclosed.",
+      "Scope": "Ten sampled reports from the authors’ annotated corpus. The standard pipeline uses an ontology derived from MALOnt."
+    },
+    "limitations": "The results measure the combined pipeline under a supplied schema. They cover catalog construction from a small sample and leave longitudinal updating and catalog governance outside the evaluation."
+  },
+  {
+    "id": "threatkg-pcnn-att-labeled-s0926",
+    "title": "ThreatKG extracts relationships for a threat catalog with manually labeled training data",
+    "niceVersion": "2.2.0",
+    "niceId": "S0926",
+    "variantId": "threatkg-pcnn-att-labeled",
+    "alignment": "partial",
+    "mappingRationale": "Extracting relationships for ingestion into a threat knowledge graph exercises one part of building and updating a threat catalog.",
+    "studyId": "gao-et-al-2024-threatkg-lamps",
+    "citation": {
+      "locator": "Sections 4.3–5 and 7.2, Table V"
+    },
+    "method": "The authors trained the relation extractor on their manually labeled data after undersampling the Other class. ThreatKG maps extracted relationships to a threat ontology and integrates them into a graph database.",
+    "criteria": "The study evaluated relation extraction against manual annotations on the same 16 held-out reports across both training conditions.",
+    "outcome": "measured",
+    "result": "Aggregate precision was 80%, recall 78%, accuracy 78% and F1 79%.",
+    "constraints": {
+      "Configuration": "Study-specific PCNN with selective attention. Checkpoint revision and numeric precision undisclosed.",
+      "Scope": "Open-source threat intelligence, with 17 relation classes including Other."
+    },
+    "limitations": "The scores measure the extractor on held-out material. The study describes continuous ingestion, but these scores do not evaluate the accuracy of catalog updates over time or the design of the threat ontology."
+  },
+  {
+    "id": "threatkg-pcnn-att-data-programming-s0926",
+    "title": "ThreatKG extracts relationships for a threat catalog with data programming",
+    "niceVersion": "2.2.0",
+    "niceId": "S0926",
+    "variantId": "threatkg-pcnn-att-data-programming",
+    "alignment": "partial",
+    "mappingRationale": "Extracting relationships for ingestion into a threat knowledge graph exercises one part of building and updating a threat catalog.",
+    "studyId": "gao-et-al-2024-threatkg-lamps",
+    "citation": {
+      "locator": "Sections 4.3–5 and 7.2, Table V"
+    },
+    "method": "The authors used a weakly supervised training configuration with programmatically labeled examples in addition to manual labels. ThreatKG maps extracted relationships to a threat ontology and integrates them into a graph database.",
+    "criteria": "The study evaluated relation extraction against manual annotations on the same 16 held-out reports across both training conditions.",
+    "outcome": "measured",
+    "result": "Aggregate precision, recall, accuracy and F1 were each 85%.",
+    "constraints": {
+      "Configuration": "Study-specific PCNN with selective attention. Checkpoint revision and numeric precision undisclosed.",
+      "Scope": "Open-source threat intelligence, with 17 relation classes including Other."
+    },
+    "limitations": "The scores measure the extractor on held-out material. The study describes continuous ingestion, but these scores do not evaluate the accuracy of catalog updates over time or the design of the threat ontology."
+  },
+  {
+    "id": "gpt-4-farber-chatgpt-forensic-images-t0193",
+    "title": "ChatGPT-4 screens photographs for potential forensic evidence",
+    "niceVersion": "2.2.0",
+    "niceId": "T0193",
+    "variantId": "gpt-4-farber-chatgpt-forensic-images",
+    "alignment": "partial",
+    "mappingRationale": "Observing scene details and identifying candidates for evidence review are early components of crime scene processing.",
+    "studyId": "farber-2025-forensic-image-analysis",
+    "citation": {
+      "locator": "Sections 3.2–3.5 and 4.1, Table 1, ChatGPT-4 column"
+    },
+    "method": "The study presented ChatGPT-4 with 30 edited photographs representing simulated scenes. Ten retired forensic investigators reviewed the model analyses.",
+    "criteria": "Investigators used a 1–10 rubric to rate observation accuracy, comprehensiveness, evidence identification, inference and reliability.",
+    "outcome": "measured",
+    "result": "The Table 1 mean was 7.4/10 for observation accuracy, 7.1/10 for comprehensiveness and 6.8/10 for identifying potential evidence.",
+    "constraints": {
+      "Configuration": "Paid ChatGPT access from April 22 to 29, 2024, identified in the paper as ChatGPT-4. Exact snapshot and precision undisclosed.",
+      "Scope": "A pilot with edited images and expert ratings."
+    },
+    "limitations": "The results are rubric means. The test covers screening scene photographs and leaves site control, physical evidence collection, preservation and chain of custody outside its scope."
   }
 ]
