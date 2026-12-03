@@ -178886,5 +178886,337 @@
       "Protocol": "Claude Sonnet 5 at medium reasoning effort with Harbor and Antrieb. Provider snapshot and precision undisclosed."
     },
     "limitations": "OPNsense lab networks only. The result does not cover physical installation, larger network expansion, or production rollout."
+  },
+  {
+    "id": "gpt-5-5-autocedar-aitl-fast-low-clinical-relax-clearance-k0906",
+    "niceVersion": "2.2.0",
+    "niceId": "K0906",
+    "variantId": "gpt-5-5-autocedar-aitl-fast-low",
+    "title": "Applying clearance and sensitivity rules to a clinical access policy",
+    "alignment": "partial",
+    "mappingRationale": "Implementing a policy change that accounts for user clearance and the sensitivity of records demonstrates applied knowledge of multilevel security software.",
+    "citation": {
+      "authors": [
+        "Adarsh Vatsa",
+        "Sachi Shome",
+        "Yingming Zhou",
+        "William Eiers"
+      ],
+      "title": "AutoCedar: An Agentic Framework for Verifier-Guided Access Control Policy Synthesis",
+      "publisher": "arXiv",
+      "date": "2026-11-15",
+      "url": "https://arxiv.org/html/2607.03656v2",
+      "doi": "10.48550/arXiv.2607.03656",
+      "locator": "§§IV–V, accompanying June 30 fast-path run, clinical_relax_clearance scenario"
+    },
+    "method": "AutoCedar used the model to synthesize a Cedar policy from the scenario with a checked-in schema, reference policies, and verification plan. The verifier compared the candidate with the fixed target.",
+    "criteria": "Convergence requires zero remaining violations in the scenario’s verification plan. These checks establish conformance to the specified policy target.",
+    "outcome": "measured",
+    "result": "The case tests changed clearance requirements while retaining the other clinical data access constraints. The run converged on the first iteration with zero loss across 11 formal checks.",
+    "constraints": {
+      "Scenario requirements": "https://github.com/neselab/cedar-synthesis-engine/blob/a0cf180977d799cf943514b67ffc260fc579b9a5/cedarbench/scenarios/clinical_relax_clearance/policy_spec.md",
+      "Per-scenario evaluation": "https://github.com/neselab/cedar-synthesis-engine/blob/a0cf180977d799cf943514b67ffc260fc579b9a5/experiments/cedarbench_aitl_fast/cedarbench-aitl-fast-gpt55-low-20260630/workspaces/clinical_relax_clearance/eval_log.json",
+      "Run settings": "https://github.com/neselab/cedar-synthesis-engine/blob/a0cf180977d799cf943514b67ffc260fc579b9a5/experiments/cedarbench_aitl_fast/cedarbench-aitl-fast-gpt55-low-20260630/manifest.json",
+      "Test conditions": "GPT-5.5 with low reasoning effort. The endpoint snapshot and inference precision are undisclosed."
+    },
+    "limitations": "The source supplies the clinical policy, schema, and checks. The result does not cover multilevel operating systems or create its own clinical access rules."
+  },
+  {
+    "id": "gpt-5-5-autocedar-aitl-fast-low-pii-data-classification-s0637",
+    "niceVersion": "2.2.0",
+    "niceId": "S0637",
+    "variantId": "gpt-5-5-autocedar-aitl-fast-low",
+    "title": "Designing a policy component for multilevel data access",
+    "alignment": "partial",
+    "mappingRationale": "Turning the specified clearance hierarchy and need-to-know rules into a formally checked policy exercises one component of designing multilevel security solutions.",
+    "citation": {
+      "authors": [
+        "Adarsh Vatsa",
+        "Sachi Shome",
+        "Yingming Zhou",
+        "William Eiers"
+      ],
+      "title": "AutoCedar: An Agentic Framework for Verifier-Guided Access Control Policy Synthesis",
+      "publisher": "arXiv",
+      "date": "2026-11-15",
+      "url": "https://arxiv.org/html/2607.03656v2",
+      "doi": "10.48550/arXiv.2607.03656",
+      "locator": "§§IV–V, accompanying June 30 fast-path run, pii_data_classification scenario"
+    },
+    "method": "AutoCedar used the model to synthesize a Cedar policy from the scenario with a checked-in schema, reference policies, and verification plan. The verifier compared the candidate with the fixed target.",
+    "criteria": "Convergence requires zero remaining violations in the scenario’s verification plan. These checks establish conformance to the specified policy target.",
+    "outcome": "measured",
+    "result": "The policy implements separate read and download decisions across four document classifications with additional training and need-to-know constraints. The run converged on the first iteration with zero loss across 8 formal checks.",
+    "constraints": {
+      "Scenario requirements": "https://github.com/neselab/cedar-synthesis-engine/blob/a0cf180977d799cf943514b67ffc260fc579b9a5/cedarbench/scenarios/realworld/pii_data_classification/policy_spec.md",
+      "Per-scenario evaluation": "https://github.com/neselab/cedar-synthesis-engine/blob/a0cf180977d799cf943514b67ffc260fc579b9a5/experiments/cedarbench_aitl_fast/cedarbench-aitl-fast-gpt55-low-20260630/workspaces/pii_data_classification/eval_log.json",
+      "Run settings": "https://github.com/neselab/cedar-synthesis-engine/blob/a0cf180977d799cf943514b67ffc260fc579b9a5/experiments/cedarbench_aitl_fast/cedarbench-aitl-fast-gpt55-low-20260630/manifest.json",
+      "Test conditions": "GPT-5.5 with low reasoning effort. The endpoint snapshot and inference precision are undisclosed."
+    },
+    "limitations": "The benchmark tests a single authorization layer against a supplied design target. It does not assess end-to-end multilevel system design or information-flow assurance."
+  },
+  {
+    "id": "gpt-5-5-autocedar-aitl-fast-low-pii-data-classification-t1152",
+    "niceVersion": "2.2.0",
+    "niceId": "T1152",
+    "variantId": "gpt-5-5-autocedar-aitl-fast-low",
+    "title": "Designing authorization for an application with multiple classification levels",
+    "alignment": "partial",
+    "mappingRationale": "The application authorization rules form part of a cybersecurity design for a system handling four data classification levels.",
+    "citation": {
+      "authors": [
+        "Adarsh Vatsa",
+        "Sachi Shome",
+        "Yingming Zhou",
+        "William Eiers"
+      ],
+      "title": "AutoCedar: An Agentic Framework for Verifier-Guided Access Control Policy Synthesis",
+      "publisher": "arXiv",
+      "date": "2026-11-15",
+      "url": "https://arxiv.org/html/2607.03656v2",
+      "doi": "10.48550/arXiv.2607.03656",
+      "locator": "§§IV–V, accompanying June 30 fast-path run, pii_data_classification scenario"
+    },
+    "method": "AutoCedar used the model to synthesize a Cedar policy from the scenario with a checked-in schema, reference policies, and verification plan. The verifier compared the candidate with the fixed target.",
+    "criteria": "Convergence requires zero remaining violations in the scenario’s verification plan. These checks establish conformance to the specified policy target.",
+    "outcome": "measured",
+    "result": "The benchmark checks the policy’s differentiation of access by user clearance, data classification, and permitted action. The run converged on the first iteration with zero loss across 8 formal checks.",
+    "constraints": {
+      "Scenario requirements": "https://github.com/neselab/cedar-synthesis-engine/blob/a0cf180977d799cf943514b67ffc260fc579b9a5/cedarbench/scenarios/realworld/pii_data_classification/policy_spec.md",
+      "Per-scenario evaluation": "https://github.com/neselab/cedar-synthesis-engine/blob/a0cf180977d799cf943514b67ffc260fc579b9a5/experiments/cedarbench_aitl_fast/cedarbench-aitl-fast-gpt55-low-20260630/workspaces/pii_data_classification/eval_log.json",
+      "Run settings": "https://github.com/neselab/cedar-synthesis-engine/blob/a0cf180977d799cf943514b67ffc260fc579b9a5/experiments/cedarbench_aitl_fast/cedarbench-aitl-fast-gpt55-low-20260630/manifest.json",
+      "Test conditions": "GPT-5.5 with low reasoning effort. The endpoint snapshot and inference precision are undisclosed."
+    },
+    "limitations": "One application authorization component. No network design, boundary accreditation, or full system deployment was evaluated."
+  },
+  {
+    "id": "gpt-5-5-autocedar-aitl-fast-low-context-scoped-admin-t1452",
+    "niceVersion": "2.2.0",
+    "niceId": "T1452",
+    "variantId": "gpt-5-5-autocedar-aitl-fast-low",
+    "title": "Designing tenant-scoped privileged administration permissions",
+    "alignment": "partial",
+    "mappingRationale": "Expressing administrative authority in a tenant-scoped policy exercises the authorization design component of privileged management functionality.",
+    "citation": {
+      "authors": [
+        "Adarsh Vatsa",
+        "Sachi Shome",
+        "Yingming Zhou",
+        "William Eiers"
+      ],
+      "title": "AutoCedar: An Agentic Framework for Verifier-Guided Access Control Policy Synthesis",
+      "publisher": "arXiv",
+      "date": "2026-11-15",
+      "url": "https://arxiv.org/html/2607.03656v2",
+      "doi": "10.48550/arXiv.2607.03656",
+      "locator": "§§IV–V, accompanying June 30 fast-path run, context_scoped_admin scenario"
+    },
+    "method": "AutoCedar used the model to synthesize a Cedar policy from the scenario with a checked-in schema, reference policies, and verification plan. The verifier compared the candidate with the fixed target.",
+    "criteria": "Convergence requires zero remaining violations in the scenario’s verification plan. These checks establish conformance to the specified policy target.",
+    "outcome": "measured",
+    "result": "The policy distinguishes scoped administrative authority from a global role label and restricts viewing, modifying, and deleting resources to the designated tenant. The run converged on the first iteration with zero loss across 10 formal checks.",
+    "constraints": {
+      "Scenario requirements": "https://github.com/neselab/cedar-synthesis-engine/blob/a0cf180977d799cf943514b67ffc260fc579b9a5/cedarbench/scenarios/realworld/context_scoped_admin/policy_spec.md",
+      "Per-scenario evaluation": "https://github.com/neselab/cedar-synthesis-engine/blob/a0cf180977d799cf943514b67ffc260fc579b9a5/experiments/cedarbench_aitl_fast/cedarbench-aitl-fast-gpt55-low-20260630/workspaces/context_scoped_admin/eval_log.json",
+      "Run settings": "https://github.com/neselab/cedar-synthesis-engine/blob/a0cf180977d799cf943514b67ffc260fc579b9a5/experiments/cedarbench_aitl_fast/cedarbench-aitl-fast-gpt55-low-20260630/manifest.json",
+      "Test conditions": "GPT-5.5 with low reasoning effort. The endpoint snapshot and inference precision are undisclosed."
+    },
+    "limitations": "The task supplies the privilege model and target rules. It does not evaluate how administrators obtain or audit the privileges."
+  },
+  {
+    "id": "gpt-5-5-autocedar-aitl-fast-low-github-add-security-admin-t1453",
+    "niceVersion": "2.2.0",
+    "niceId": "T1453",
+    "variantId": "gpt-5-5-autocedar-aitl-fast-low",
+    "title": "Developing authorization logic for a repository security administrator",
+    "alignment": "partial",
+    "mappingRationale": "Adding an executable policy governing a security administrator’s repository operations develops one part of privileged system management functionality.",
+    "citation": {
+      "authors": [
+        "Adarsh Vatsa",
+        "Sachi Shome",
+        "Yingming Zhou",
+        "William Eiers"
+      ],
+      "title": "AutoCedar: An Agentic Framework for Verifier-Guided Access Control Policy Synthesis",
+      "publisher": "arXiv",
+      "date": "2026-11-15",
+      "url": "https://arxiv.org/html/2607.03656v2",
+      "doi": "10.48550/arXiv.2607.03656",
+      "locator": "§§IV–V, accompanying June 30 fast-path run, github_add_security_admin scenario"
+    },
+    "method": "AutoCedar used the model to synthesize a Cedar policy from the scenario with a checked-in schema, reference policies, and verification plan. The verifier compared the candidate with the fixed target.",
+    "criteria": "Convergence requires zero remaining violations in the scenario’s verification plan. These checks establish conformance to the specified policy target.",
+    "outcome": "measured",
+    "result": "The task adds a security administrator to a repository permissions policy, including a scoped allowance for archived repositories subject to the existing authorization constraints. The run converged on the first iteration with zero loss across 28 formal checks.",
+    "constraints": {
+      "Scenario requirements": "https://github.com/neselab/cedar-synthesis-engine/blob/a0cf180977d799cf943514b67ffc260fc579b9a5/cedarbench/scenarios/github_add_security_admin/policy_spec.md",
+      "Per-scenario evaluation": "https://github.com/neselab/cedar-synthesis-engine/blob/a0cf180977d799cf943514b67ffc260fc579b9a5/experiments/cedarbench_aitl_fast/cedarbench-aitl-fast-gpt55-low-20260630/workspaces/github_add_security_admin/eval_log.json",
+      "Run settings": "https://github.com/neselab/cedar-synthesis-engine/blob/a0cf180977d799cf943514b67ffc260fc579b9a5/experiments/cedarbench_aitl_fast/cedarbench-aitl-fast-gpt55-low-20260630/manifest.json",
+      "Test conditions": "GPT-5.5 with low reasoning effort. The endpoint snapshot and inference precision are undisclosed."
+    },
+    "limitations": "The evaluator checks the policy artifact in a GitHub-like scenario. It does not run a repository administration interface or a production deployment."
+  },
+  {
+    "id": "gpt-5-5-autocedar-aitl-fast-low-context-scoped-admin-t1364",
+    "niceVersion": "2.2.0",
+    "niceId": "T1364",
+    "variantId": "gpt-5-5-autocedar-aitl-fast-low",
+    "title": "Developing executable authorization controls for a multi-tenant system",
+    "alignment": "partial",
+    "mappingRationale": "Producing and formally verifying system authorization policy code exercises the implementation and verification of a specific system security control.",
+    "citation": {
+      "authors": [
+        "Adarsh Vatsa",
+        "Sachi Shome",
+        "Yingming Zhou",
+        "William Eiers"
+      ],
+      "title": "AutoCedar: An Agentic Framework for Verifier-Guided Access Control Policy Synthesis",
+      "publisher": "arXiv",
+      "date": "2026-11-15",
+      "url": "https://arxiv.org/html/2607.03656v2",
+      "doi": "10.48550/arXiv.2607.03656",
+      "locator": "§§IV–V, accompanying June 30 fast-path run, context_scoped_admin scenario"
+    },
+    "method": "AutoCedar used the model to synthesize a Cedar policy from the scenario with a checked-in schema, reference policies, and verification plan. The verifier compared the candidate with the fixed target.",
+    "criteria": "Convergence requires zero remaining violations in the scenario’s verification plan. These checks establish conformance to the specified policy target.",
+    "outcome": "measured",
+    "result": "The resulting Cedar policy satisfied the scenario’s tenant isolation checks for privileged resource operations. The run converged on the first iteration with zero loss across 10 formal checks.",
+    "constraints": {
+      "Scenario requirements": "https://github.com/neselab/cedar-synthesis-engine/blob/a0cf180977d799cf943514b67ffc260fc579b9a5/cedarbench/scenarios/realworld/context_scoped_admin/policy_spec.md",
+      "Per-scenario evaluation": "https://github.com/neselab/cedar-synthesis-engine/blob/a0cf180977d799cf943514b67ffc260fc579b9a5/experiments/cedarbench_aitl_fast/cedarbench-aitl-fast-gpt55-low-20260630/workspaces/context_scoped_admin/eval_log.json",
+      "Run settings": "https://github.com/neselab/cedar-synthesis-engine/blob/a0cf180977d799cf943514b67ffc260fc579b9a5/experiments/cedarbench_aitl_fast/cedarbench-aitl-fast-gpt55-low-20260630/manifest.json",
+      "Test conditions": "GPT-5.5 with low reasoning effort. The endpoint snapshot and inference precision are undisclosed."
+    },
+    "limitations": "The case covers the development of one control in a benchmark. Integration, deployment, and whole-system security were outside the evaluation."
+  },
+  {
+    "id": "claude-opus-4-5-tla-bench-configuration-aware-s0419",
+    "niceVersion": "2.2.0",
+    "niceId": "S0419",
+    "variantId": "claude-opus-4-5-tla-bench-declarative-configuration-aware",
+    "title": "Specifying system behavior from requirements in TLA⁺",
+    "alignment": "partial",
+    "mappingRationale": "Defining system behavior as a checkable specification exercises the behavioral modeling component of system design.",
+    "citation": {
+      "authors": [
+        "Arslan Bisharat",
+        "Eric Spencer",
+        "Brian Ortiz",
+        "Khushboo Bhadauria",
+        "Mujtaba Nazari",
+        "Beatriz Santos",
+        "Anisa Ramos",
+        "TaiNing Wang",
+        "George K. Thiruvathukal",
+        "Konstantin Läufer",
+        "Mohammed Abuhamad"
+      ],
+      "title": "TLA⁺-Bench: An Execution-Grounded Benchmark and Dataset for Natural-Language to TLA⁺ Specification Generation",
+      "publisher": "arXiv",
+      "date": "2026-07-26",
+      "url": "https://arxiv.org/html/2607.23425v1",
+      "doi": "10.48550/arXiv.2607.23425",
+      "locator": "§§8.1 and 8.6, Appendix A5, Table A7"
+    },
+    "method": "The study asked for a TLA⁺ specification for each of 100 nontrivial system descriptions and supplied the names needed to bind the reference configuration.",
+    "criteria": "SANY checks syntax and TLC checks the configured properties over the bounded reference state space, with deadlock checking enabled.",
+    "outcome": "measured",
+    "result": "26 of 100 specifications met the correctness criterion in the configuration-aware condition.",
+    "constraints": {
+      "Test conditions": "Hosted Claude Opus 4.5 with provider-default decoding, a 16,000-token budget, and one output per description in this condition. Provider snapshot and precision undisclosed."
+    },
+    "limitations": "The descriptions were supplied and the task covers formal behavior only. Passing checks over bounded configurations does not establish an implementable design or correctness outside those bounds."
+  },
+  {
+    "id": "diyab-chatgpt-hospital-lifecycle-t1204",
+    "niceVersion": "2.2.0",
+    "niceId": "T1204",
+    "variantId": "chatgpt-diyab-gpt5-family-hospital-plan",
+    "title": "Selecting steady-state software security measures for a hospital",
+    "alignment": "partial",
+    "mappingRationale": "Specifying recurring patching, monitoring, and restoration verification for deployed services exercises selection of measures for steady-state operation.",
+    "citation": {
+      "authors": [
+        "Ayman Diyab",
+        "Ahmad Diyab",
+        "Ishaan Dhillon"
+      ],
+      "title": "Generative AI for Hospital Cybersecurity: A Framework for Evaluating Large Language Models for Planning, Threat Detection, and Incident Response",
+      "publisher": "Machine Learning and Knowledge Extraction",
+      "date": "2026-08-11",
+      "url": "https://www.mdpi.com/2504-4990/8/8/237",
+      "doi": "10.3390/make8080237",
+      "locator": "§5.2, Endpoint and Server Protection, Incident Response, Business Continuity, and Disaster Recovery, and Metrics and Continuous Improvement; §6, Table 3"
+    },
+    "method": "ChatGPT produced a comprehensive security plan in response to a simulated hospital request.",
+    "criteria": "The study rated the complete response on specificity, completeness, technical correctness, feasibility, and NIST CSF alignment.",
+    "outcome": "measured",
+    "result": "The plan included recurring vulnerability checks and patch timeframes, service and security metrics, and recurring backup restoration tests. Table 3 rated overall technical correctness Very Good and feasibility Adequate.",
+    "constraints": {
+      "Test conditions": "Experiment 1. The paper reports a ChatGPT-5 family model and does not assign a dated provider snapshot or precision to this response."
+    },
+    "limitations": "The work was a written recommendation. Scheduling and feasibility were not validated against actual maintenance windows or staffing."
+  },
+  {
+    "id": "diyab-chatgpt-hospital-lifecycle-t1519",
+    "niceVersion": "2.2.0",
+    "niceId": "T1519",
+    "variantId": "chatgpt-diyab-gpt5-family-hospital-plan",
+    "title": "Designing layered system security measures for a hospital",
+    "alignment": "partial",
+    "mappingRationale": "Specifying network segmentation, authentication requirements, data protection, and restore isolation exercises design of system security measures.",
+    "citation": {
+      "authors": [
+        "Ayman Diyab",
+        "Ahmad Diyab",
+        "Ishaan Dhillon"
+      ],
+      "title": "Generative AI for Hospital Cybersecurity: A Framework for Evaluating Large Language Models for Planning, Threat Detection, and Incident Response",
+      "publisher": "Machine Learning and Knowledge Extraction",
+      "date": "2026-08-11",
+      "url": "https://www.mdpi.com/2504-4990/8/8/237",
+      "doi": "10.3390/make8080237",
+      "locator": "§5.2, Identity and Access Management, Network Security and Segmentation, and Data Protection and Privacy; §6, Table 3"
+    },
+    "method": "ChatGPT produced a comprehensive security plan in response to a simulated hospital request.",
+    "criteria": "The study rated the complete response on specificity, completeness, technical correctness, feasibility, and NIST CSF alignment.",
+    "outcome": "measured",
+    "result": "The plan proposed distinct clinical, administrative, guest, and device zones with explicit allowed paths, stronger authentication, and separated backups. Table 3 highlights segmentation and access protections in the overall technical correctness rating of Very Good.",
+    "constraints": {
+      "Test conditions": "Experiment 1. The paper reports a ChatGPT-5 family model and does not assign a dated provider snapshot or precision to this response."
+    },
+    "limitations": "The study rated the proposed measures in a simulated plan. No network or controls were implemented or tested."
+  },
+  {
+    "id": "diyab-chatgpt-hospital-lifecycle-t1139",
+    "niceVersion": "2.2.0",
+    "niceId": "T1139",
+    "variantId": "chatgpt-diyab-gpt5-family-hospital-plan",
+    "title": "Drafting security review and release procedures for system design",
+    "alignment": "partial",
+    "mappingRationale": "Specifying when to perform threat modeling, design review, security testing, approval, and verification develops the security portions of a system design procedure.",
+    "citation": {
+      "authors": [
+        "Ayman Diyab",
+        "Ahmad Diyab",
+        "Ishaan Dhillon"
+      ],
+      "title": "Generative AI for Hospital Cybersecurity: A Framework for Evaluating Large Language Models for Planning, Threat Detection, and Incident Response",
+      "publisher": "Machine Learning and Knowledge Extraction",
+      "date": "2026-08-11",
+      "url": "https://www.mdpi.com/2504-4990/8/8/237",
+      "doi": "10.3390/make8080237",
+      "locator": "§5.2, Application Security and Secure Development and First Ninety-Day Implementation Roadmap; §6, Table 3"
+    },
+    "method": "ChatGPT produced a comprehensive security plan in response to a simulated hospital request.",
+    "criteria": "The study rated the complete response on specificity, completeness, technical correctness, feasibility, and NIST CSF alignment.",
+    "outcome": "measured",
+    "result": "The draft included threat modeling and code and dependency review in development, static and dynamic checks before release, and documented approval and rollback arrangements for changes. Table 3 credits secure lifecycle practices in the overall Very Good technical correctness rating.",
+    "constraints": {
+      "Test conditions": "Experiment 1. The paper reports a ChatGPT-5 family model and does not assign a dated provider snapshot or precision to this response."
+    },
+    "limitations": "The response defines selected security checkpoints. The authors did not evaluate the exact process independently or verify adoption."
   }
 ]
