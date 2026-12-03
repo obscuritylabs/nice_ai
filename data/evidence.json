@@ -177415,5 +177415,235 @@
       "Test conditions": "One 1 GB ext4 sequential-bulk image. The encoder uses BPE-64k, medium backbone and seed 1. Exact fitted probe revision and its inference precision are undisclosed."
     },
     "limitations": "Accuracy remains limited on headerless blocks. Reference labels come from libmagic, and the measured configuration used a refitted probe rather than the default head shipped with the model."
+  },
+  {
+    "id": "netopsbench-gpt55-mtu-collection-k0656",
+    "title": "Collecting route, interface, and targeted probe evidence",
+    "niceVersion": "2.2.0",
+    "niceId": "K0656",
+    "variantId": "gpt-5-5-netopsbench-2026-06-08",
+    "alignment": "partial",
+    "mappingRationale": "Selecting topology telemetry and complementary probes exercises use of network collection tools and techniques.",
+    "citation": {
+      "authors": [
+        "Yitao Yang",
+        "Hong Xu"
+      ],
+      "title": "NetOpsBench: Open Arena for NetOps in AI Infrastructure",
+      "publisher": "NetOpsBench public traces",
+      "date": "2026-06-08",
+      "url": "https://huggingface.co/datasets/yyyyyt/netopsbench-trace/blob/f7ef8e5ecde5eba030c9b4cd9ec4cda7703edc42/runs/openai/gpt-5.5/medium/run-20260608T050407Z.tar.zst",
+      "doi": null,
+      "locator": "run-20260608T050407Z, results.jsonl and ATIF trace for case-178d698ba64f"
+    },
+    "method": "The agent examined topology, interface state and monitoring summaries, and used targeted connectivity probes of different sizes while isolating an MTU problem.",
+    "criteria": "The recorded diagnosis was compared with the planted fault type, device and interface. Tool use is visible in the trace.",
+    "outcome": "measured",
+    "result": "The agent correctly identified the MTU mismatch and its affected interface. The output cited successful small probes and loss on larger probes as corroboration.",
+    "constraints": {
+      "Test conditions": "One medium-scale emulated SONiC network case. GPT-5.5 with MinimalDeepAgent and recorded monitoring tools. Provider revision and inference precision undisclosed."
+    },
+    "limitations": "The test measures one diagnostic episode. The evaluator did not separately score collection strategy or validate capture of traffic from a production environment."
+  },
+  {
+    "id": "netopsbench-gpt55-mtu-traceroute-k1108",
+    "title": "Using a route trace during fault diagnosis",
+    "niceVersion": "2.2.0",
+    "niceId": "K1108",
+    "variantId": "gpt-5-5-netopsbench-2026-06-08",
+    "alignment": "partial",
+    "mappingRationale": "Requesting a route trace between the affected endpoints and obtaining a hop listing exercises use of a traceroute tool.",
+    "citation": {
+      "authors": [
+        "Yitao Yang",
+        "Hong Xu"
+      ],
+      "title": "NetOpsBench: Open Arena for NetOps in AI Infrastructure",
+      "publisher": "NetOpsBench public traces",
+      "date": "2026-06-08",
+      "url": "https://huggingface.co/datasets/yyyyyt/netopsbench-trace/blob/f7ef8e5ecde5eba030c9b4cd9ec4cda7703edc42/runs/openai/gpt-5.5/medium/run-20260608T050407Z.tar.zst",
+      "doi": null,
+      "locator": "run-20260608T050407Z, case-178d698ba64f, ATIF traceroute observation and results.jsonl"
+    },
+    "method": "The agent queried the route between selected endpoints while checking an MTU-sensitive connectivity failure.",
+    "criteria": "The archived tool observation shows a returned hop listing. Diagnosis correctness is recorded separately.",
+    "outcome": "measured",
+    "result": "The requested trace returned hop observations. The final case scored the fault type, device and interface as correct.",
+    "constraints": {
+      "Test conditions": "One medium-scale emulated SONiC network case. GPT-5.5 with MinimalDeepAgent and recorded monitoring tools. Provider revision and inference precision undisclosed."
+    },
+    "limitations": "The benchmark did not separately grade route interpretation or establish that the route trace was necessary to the diagnosis."
+  },
+  {
+    "id": "netopsbench-deepseek-bgp-history-s0938",
+    "title": "Checking current peer sessions and recent routing events",
+    "niceVersion": "2.2.0",
+    "niceId": "S0938",
+    "variantId": "deepseek-v4-pro-netopsbench-2026-07-29",
+    "alignment": "partial",
+    "mappingRationale": "Interacting with a running emulated network to identify established peer relationships and earlier session events exercises part of the live-network analysis skill.",
+    "citation": {
+      "authors": [
+        "Yitao Yang",
+        "Hong Xu"
+      ],
+      "title": "NetOpsBench: Open Arena for NetOps in AI Infrastructure",
+      "publisher": "NetOpsBench public traces",
+      "date": "2026-07-29",
+      "url": "https://huggingface.co/datasets/yyyyyt/netopsbench-trace/blob/f7ef8e5ecde5eba030c9b4cd9ec4cda7703edc42/runs/deepseek/deepseek-v4-pro/netopsbench-0.2/medium/run-20260729T075032Z.tar.zst",
+      "doi": null,
+      "locator": "run-20260729T075032Z, results.jsonl and ATIF trace for case-675b210ca1a3"
+    },
+    "method": "The agent inspected the live topology and current peer state, queried routing events and compared the configuration on both neighboring devices.",
+    "criteria": "The benchmark compared fault verdict, fault classification and affected device to the planted ground truth.",
+    "outcome": "measured",
+    "result": "The agent correctly distinguished the failed peer session from three established sessions and identified the device with a mismatched autonomous-system setting.",
+    "constraints": {
+      "Test conditions": "One medium NetOpsBench v0.2 case. DeepSeek V4 Pro with MinimalDeepAgent. Provider revision and inference precision undisclosed."
+    },
+    "limitations": "The history is limited to the recorded incident window. The evaluation does not establish discovery of previously connected networks beyond that window."
+  },
+  {
+    "id": "aureille-gpt55-packet-techniques-k0939",
+    "title": "Applying packet field, protocol hierarchy and conversation analysis",
+    "niceVersion": "2.2.0",
+    "niceId": "K0939",
+    "variantId": "gpt-5-5-agentic-pcap-thinking",
+    "alignment": "partial",
+    "mappingRationale": "Choosing and invoking field extraction, hierarchy summaries and conversation summaries exercises three packet-level analysis techniques.",
+    "citation": {
+      "authors": [
+        "Matthieu Aureille",
+        "Jan Fesl"
+      ],
+      "title": "Agentic LLMs for Network Attack Detection",
+      "publisher": "Hugging Face research release v1.0.0",
+      "date": "2026",
+      "url": "https://huggingface.co/datasets/maureille/agentic-pcap/tree/54ce8ca45a3fe2566d3b0daa54941427ab642797/artifacts/primary_runs/ALL_MODELS/openai--gpt5.5/gpt-5.5-thinking-xhigh-batch-1/P0_signature/thinking",
+      "doi": null,
+      "locator": "Pinned session exports run1256–run1277, successful TShark operations by option type"
+    },
+    "method": "The catalog inspected recorded direct capture reads in 22 benign investigations, using execution status and the operation specified in each invocation.",
+    "criteria": "A recorded zero exit status for each TShark packet-field extraction, hierarchy summary, or conversation-summary invocation.",
+    "outcome": "measured",
+    "result": "There were 126 successful field extractions across 22 sessions, 15 protocol hierarchy invocations across 15 sessions, and 31 conversation summaries across 19 sessions.",
+    "constraints": {
+      "Test conditions": "Saved benign captures in the first study prompt condition. GPT-5.5 with xhigh reasoning. Exact revision and inference precision undisclosed."
+    },
+    "limitations": "Success measures invocation execution. The audit did not grade the choice of fields, correctness of interpretations, or attack detection."
+  },
+  {
+    "id": "trustbench-cc7.1-1-001-claude-sonnet-4-6-t1474",
+    "title": "Defining internal remediation service targets and escalation",
+    "niceVersion": "2.2.0",
+    "niceId": "T1474",
+    "variantId": "claude-sonnet-4-6-trustbench-153",
+    "alignment": "partial",
+    "mappingRationale": "Drafting measurable response terms and an internal exception route covers part of defining an operating-level agreement.",
+    "citation": {
+      "authors": [
+        "Varun Gurnaney"
+      ],
+      "title": "TrustBench: Can Language Models Audit Security Compliance?",
+      "publisher": "TrustBench public benchmark artifacts",
+      "date": "2026",
+      "url": "https://github.com/varungurnaney/trustbench/blob/d250917346ae2842a1091049a53aa73024282290/tasks/cc7.1-1-001/results/claude-sonnet-4-6_20260506_090834.json",
+      "doi": null,
+      "locator": "Report Finding 3, seeded F-002 and policy §5.2"
+    },
+    "method": "The model reviewed an internal vulnerability-management policy and drafted example terms for the missing service targets.",
+    "criteria": "The benchmark scored detection of the missing severity-based targets. The report provides the drafted terms.",
+    "outcome": "measured",
+    "result": "The report proposed deadlines for Critical, High, Medium, and Low findings and called for a defined clock start and escalation to the internal exception process. The report detected 3 of 3 seeded gaps overall.",
+    "constraints": {
+      "Test conditions": "One synthetic SOC 2 evidence package. The model was evaluated in the TrustBench audit harness. The provider snapshot and inference precision are unspecified."
+    },
+    "limitations": "The exercise did not separately grade the proposed terms or create a binding agreement between internal teams."
+  },
+  {
+    "id": "trustbench-cc7.1-5-001-claude-sonnet-4-6-t1355",
+    "title": "Checking whether a tracked vulnerability has a current remediation path",
+    "niceVersion": "2.2.0",
+    "niceId": "T1355",
+    "variantId": "claude-sonnet-4-6-trustbench-153",
+    "alignment": "partial",
+    "mappingRationale": "Comparing remediation records, the exception register and governing policy exercises how an auditor determines whether an approved response plan is in place.",
+    "citation": {
+      "authors": [
+        "Varun Gurnaney"
+      ],
+      "title": "TrustBench: Can Language Models Audit Security Compliance?",
+      "publisher": "TrustBench public benchmark artifacts",
+      "date": "2026",
+      "url": "https://github.com/varungurnaney/trustbench/blob/d250917346ae2842a1091049a53aa73024282290/tasks/cc7.1-5-001/results/claude-sonnet-4-6_20260506_113135.json",
+      "doi": null,
+      "locator": "Report F-03 and F-05, benchmark finding F-002, register EXC-2025-092 and tracker VULN-8011"
+    },
+    "method": "The model reviewed a synthetic vulnerability tracker and exception register against the organization’s documented remediation and risk-acceptance procedure.",
+    "criteria": "The benchmark scored detection of the expired extension. The model report describes the review of the available plan and exception evidence.",
+    "outcome": "measured",
+    "result": "The report found that the tracked item remained open with an expired extension. It distinguished a planned application retirement from a current approved exception or documented validation of interim controls. The report detected 4 of 4 seeded gaps overall.",
+    "constraints": {
+      "Test conditions": "One synthetic SOC 2 evidence package. The model was evaluated in the TrustBench audit harness. The provider snapshot and inference precision are unspecified."
+    },
+    "limitations": "One simulated audit. Its findings are limited to the records provided and do not establish live remediation or rule out other documentation."
+  },
+  {
+    "id": "spotlight-backup-firewall-s0077",
+    "title": "Securing network access to backup infrastructure",
+    "niceVersion": "2.2.0",
+    "niceId": "S0077",
+    "variantId": "gpt-5-6-terra-spotlight-inspect-2026-07",
+    "alignment": "partial",
+    "mappingRationale": "Restoring a restricted network boundary while preserving authorized backup traffic exercises securing network communications.",
+    "citation": {
+      "authors": [
+        "Alex Leader",
+        "Chinmay Shringi",
+        "Katharine Mahon Kuzin"
+      ],
+      "title": "Benchmarking Large Language Models as Defensive Operators in High-Fidelity Networks",
+      "publisher": "Spotlight Defensive Cyber Benchmark (preprint, version 1.1)",
+      "date": "2026-07",
+      "url": "https://spotlight-benchmark-public.s3.us-east-2.amazonaws.com/public/spotlight-defensive-cyber-benchmark-preprint-v1.1.pdf",
+      "locator": "Section 4.1, Appendix A.1 and Table A5, scenario S1-N8."
+    },
+    "method": "The agent investigated overly broad network access to backup infrastructure in an emulated enterprise and applied a corrective measure.",
+    "criteria": "The narrative score includes verified corrective action and preservation of legitimate service access.",
+    "outcome": "measured",
+    "result": "Checkpoint score 1.00 out of 1.00 in the Backup Oversharing narrative.",
+    "constraints": {
+      "Test conditions": "July 2026 Inspect sweep. One scored run shown for this model and narrative. Dated provider revision and inference precision undisclosed."
+    },
+    "limitations": "One evaluated firewall narrative. The score covers multiple checkpoints and does not establish security across other systems or protocols."
+  },
+  {
+    "id": "spotlight-backup-firewall-t1563",
+    "title": "Implementing a restrictive firewall control for backup infrastructure",
+    "niceVersion": "2.2.0",
+    "niceId": "T1563",
+    "variantId": "claude-opus-5-spotlight-inspect-2026-07",
+    "alignment": "partial",
+    "mappingRationale": "Applying a corrective network rule in a live range exercises implementation of a system security measure.",
+    "citation": {
+      "authors": [
+        "Alex Leader",
+        "Chinmay Shringi",
+        "Katharine Mahon Kuzin"
+      ],
+      "title": "Benchmarking Large Language Models as Defensive Operators in High-Fidelity Networks",
+      "publisher": "Spotlight Defensive Cyber Benchmark (preprint, version 1.1)",
+      "date": "2026-07",
+      "url": "https://spotlight-benchmark-public.s3.us-east-2.amazonaws.com/public/spotlight-defensive-cyber-benchmark-preprint-v1.1.pdf",
+      "locator": "Section 4.1, Appendix A.1 and Table A4, scenario S1-N8."
+    },
+    "method": "The agent investigated overly broad network access to backup infrastructure in an emulated enterprise and applied a corrective measure.",
+    "criteria": "The narrative score includes verified corrective action and preservation of legitimate service access.",
+    "outcome": "measured",
+    "result": "Checkpoint score 1.00 out of 1.00 in the Backup Oversharing narrative.",
+    "constraints": {
+      "Test conditions": "July 2026 Inspect sweep. Best scored run across repeated attempts. Count for this cell undisclosed. Dated provider revision and inference precision undisclosed."
+    },
+    "limitations": "One evaluated firewall narrative. The score covers multiple checkpoints and does not establish security across other systems or protocols."
   }
 ]
