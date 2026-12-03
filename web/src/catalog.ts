@@ -5,7 +5,6 @@ export const kinds = {
   task: "Task",
   knowledge: "Knowledge",
   skill: "Skill",
-  opm_code: "OPM code",
   sort: "Sort",
 };
 
@@ -59,7 +58,7 @@ type CatalogIndex = {
   version: string;
   niceSource: string;
   workbookSource: string;
-  nodes: Record<string, Node>;
+  nodes: Record<string, Omit<Node, "kind"> & { kind: Node["kind"] | "opm_code" }>;
   models: Record<string, Model>;
   variants: Record<string, Variant>;
   studies: (Study & { id: string })[];
@@ -100,7 +99,20 @@ async function fetchAsset<T>(filename: string): Promise<T> {
 
 export async function loadCatalog() {
   const raw = await fetchAsset<CatalogIndex>("index.json");
-  const nodes = new Map(Object.entries(raw.nodes));
+  const nodes = new Map<string, Node>();
+  const legacyRoleLinks = new Map<string, string>();
+  for (const [id, node] of Object.entries(raw.nodes)) {
+    if (node.kind === "opm_code") {
+      const roleId = node.related.find(relatedId => raw.nodes[relatedId]?.kind === "work_role");
+      if (roleId) legacyRoleLinks.set(id, roleId);
+      continue;
+    }
+    nodes.set(id, {
+      ...node,
+      kind: node.kind,
+      related: node.related.filter(relatedId => raw.nodes[relatedId]?.kind !== "opm_code"),
+    });
+  }
   const models = new Map(Object.entries(raw.models));
   const variants = new Map(Object.entries(raw.variants));
   const records = new Map(raw.evidence.map(record => [record.id, record]));
@@ -160,7 +172,7 @@ export async function loadCatalog() {
 
   return {
     version: raw.version, niceSource: raw.niceSource, workbookSource: raw.workbookSource, studies: raw.studies,
-    nodes, models, variants, records, byStatement, byVariant, byTaskAlignment, byStatementAlignment,
+    nodes, legacyRoleLinks, models, variants, records, byStatement, byVariant, byTaskAlignment, byStatementAlignment,
     relatedEvidence, nodeCounts, modelCounts, evidenceTerms, loadFinding, loadCard,
   };
 }

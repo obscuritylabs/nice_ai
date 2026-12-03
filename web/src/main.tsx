@@ -70,9 +70,12 @@ function Workspace({ catalog }: { catalog: Catalog }) {
   const view = segment === "nice" || segment === "models" ? segment : "evidence";
   let id = "";
   try { id = decodeURIComponent(rawId ?? ""); } catch { id = rawId ?? ""; }
+  const linkedRole = view === "nice" ? catalog.legacyRoleLinks.get(id) : undefined;
+  if (linkedRole) id = linkedRole;
 
   const query = params.get("q") ?? "";
-  const kind = params.get("type") ?? "";
+  const type = params.get("type") ?? "";
+  const kind = view === "nice" && type === "opm_code" ? "" : type;
   const alignment = params.get("alignment") ?? "";
   const outcome = params.get("outcome") ?? "";
   const covered = params.get("covered") === "1";
@@ -107,8 +110,9 @@ function Workspace({ catalog }: { catalog: Catalog }) {
     : browseTo;
   const detailSearch = showingEvidence ? "" : browseSearch(params, false);
   useEffect(() => {
-    if (!["nice", "models", "evidence"].includes(segment)) navigate("/evidence", { replace: true });
-  }, [segment, navigate]);
+    if (linkedRole) navigate(`${niceRoute(linkedRole)}${location.search}`, { replace: true });
+    else if (!["nice", "models", "evidence"].includes(segment)) navigate("/evidence", { replace: true });
+  }, [linkedRole, location.search, segment, navigate]);
 
   const scope = useMemo(() => {
     if (!showingEvidence) return [];
