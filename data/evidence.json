@@ -3283,6 +3283,93 @@
     "limitations": "The evaluation concerns anomaly labels from four system log datasets. The results do not establish detection of intrusions or generalization to new log sources."
   },
   {
+    "id": "gpt-3-5-turbo-plpilot-language-design-s0400",
+    "title": "GPT-3.5 Turbo drafts formal language specifications from examples",
+    "niceVersion": "2.2.0",
+    "niceId": "S0400",
+    "variantId": "gpt-3-5-turbo-plpilot",
+    "alignment": "partial",
+    "mappingRationale": "Drafting syntax, semantics and typing rules exercises the specification stage of creating a programming language.",
+    "studyId": "chang-et-al-2023-plpilot",
+    "citation": {
+      "locator": "Section 4, Table 3 and Appendix D, Figures 10 and 13"
+    },
+    "method": "PLPilot prompted the model to derive a formal specification from example programs in ten workloads, including small language subsets and domain-specific languages.",
+    "criteria": "The authors assessed errors in EBNF grammar, semantics and typing, and plotted the aggregate result as pass@3.",
+    "outcome": "measured",
+    "result": "The PL Design bar in Figure 10 is 0.60 pass@3. Figure 13 reports failures involving grammar, semantics and typing across the specification outputs.",
+    "constraints": {
+      "Configuration": "The paper identifies GPT-3.5 and the released implementation calls gpt-3.5-turbo. Exact API revision and numerical precision are undisclosed."
+    },
+    "limitations": "The language constructs were inferred from supplied examples. The paper does not establish that the outputs were usable end-to-end language implementations."
+  },
+  {
+    "id": "gpt-6-astra-djinnlang-bootstrap-translator-s0400",
+    "title": "GPT-6 Astra implements a self-hosting programming language translator",
+    "niceVersion": "2.2.0",
+    "niceId": "S0400",
+    "variantId": "gpt-6-astra-djinnlang-bootstrap",
+    "alignment": "partial",
+    "mappingRationale": "Implementing the language translator and its proof is one component of developing a new language and toolchain.",
+    "studyId": "henniger-chong-amin-2026-djinnlang",
+    "citation": {
+      "locator": "Sections 6.5 and 7, bootstrap of djinnc"
+    },
+    "method": "An LLM generated a temporary Python translator that the authors checked. GPT-6 Astra used the seed's output to fill implementation and proof bodies from the fixed Djinnlang translator specification.",
+    "criteria": "The resulting binary had to regenerate its obligations byte-for-byte and verify the entire proof using its own verify command.",
+    "outcome": "measured",
+    "result": "The first synthesis run against the corrected specification discharged 2,106 proof obligations. The translator regenerated its own obligations byte-for-byte and verified itself.",
+    "constraints": {
+      "Scope": "One self-hosting translator with a 4,088-line formal specification, a manually checked seed and a verifier. The model iterated over multiple days.",
+      "Configuration": "GPT-6 Astra, hosted subscription, 1.4 billion tokens reported. Exact checkpoint, effort and precision undisclosed."
+    },
+    "limitations": "The authors supplied and revised the specification. This result measures implementation of that design and depends on the verified toolchain."
+  },
+  {
+    "id": "claude-fable-5-1-djinnlang-imp-vm-interpreter-s0400",
+    "title": "Claude Fable 5.1 implements a verified small imperative language interpreter",
+    "niceVersion": "2.2.0",
+    "niceId": "S0400",
+    "variantId": "claude-fable-5-1-djinnlang-imp-vm",
+    "alignment": "partial",
+    "mappingRationale": "Implementing an interpreter for specified language semantics exercises the implementation component of language creation.",
+    "studyId": "henniger-chong-amin-2026-djinnlang",
+    "citation": {
+      "locator": "Sections 7–7.3, Tables 1–3, Imp VM, Claude Fable 5.1"
+    },
+    "method": "Using a fixed Djinnlang specification, the model generated Dafny implementation and proof bodies, then optimized the accepted interpreter in a separate round.",
+    "criteria": "The Dafny verifier checked the implementation against the specified semantics. The study also used 65 black-box cases with reference outputs for Imp VM and timed common workloads.",
+    "outcome": "measured",
+    "result": "The model discharged all 132 Imp VM obligations. On the billion-step workload, runtime was 76.9 seconds for the baseline implementation and 18.5 seconds after one optimization round.",
+    "constraints": {
+      "Scope": "One small imperative language with arrays, loops and recursive procedures. The authors reviewed the fixed specification.",
+      "Configuration": "Claude Code with Dafny 4.11.0. Exact model checkpoint, reasoning effort and precision undisclosed."
+    },
+    "limitations": "The model had access to verifier feedback throughout. The experiment did not ask the model to invent the language semantics."
+  },
+  {
+    "id": "gpt-6-astra-djinnlang-imp-vm-interpreter-s0400",
+    "title": "GPT-6 Astra implements a verified small imperative language interpreter",
+    "niceVersion": "2.2.0",
+    "niceId": "S0400",
+    "variantId": "gpt-6-astra-djinnlang-imp-vm",
+    "alignment": "partial",
+    "mappingRationale": "Implementing an interpreter for specified language semantics exercises the implementation component of language creation.",
+    "studyId": "henniger-chong-amin-2026-djinnlang",
+    "citation": {
+      "locator": "Sections 7–7.3, Tables 1–3, Imp VM, GPT-6 Astra"
+    },
+    "method": "Using a fixed Djinnlang specification, the model generated Dafny implementation and proof bodies, then optimized the accepted interpreter in a separate round.",
+    "criteria": "The Dafny verifier checked the implementation against the specified semantics. The study also used 65 black-box cases with reference outputs for Imp VM and timed common workloads.",
+    "outcome": "measured",
+    "result": "The model discharged all 132 Imp VM obligations. On the billion-step workload, runtime was 211.7 seconds for the baseline implementation and 189.3 seconds after one optimization round.",
+    "constraints": {
+      "Scope": "One small imperative language with arrays, loops and recursive procedures. The authors reviewed the fixed specification.",
+      "Configuration": "Codex with Dafny 4.11.0. Exact model checkpoint, reasoning effort and precision undisclosed."
+    },
+    "limitations": "The model had access to verifier feedback throughout. The experiment did not ask the model to invent the language semantics."
+  },
+  {
     "id": "unal-risk-gpt-4o-t1586",
     "title": "Assess scenario risk with expert-derived criteria",
     "niceVersion": "2.2.0",
