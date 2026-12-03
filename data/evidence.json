@@ -1,5 +1,49 @@
 [
   {
+    "id": "llama-3-1-8b-wolff-missing-cell-k1329",
+    "title": "Llama 3.1 8B recognizes missing inputs in tabular questions",
+    "niceVersion": "2.2.0",
+    "niceId": "K1329",
+    "variantId": "llama-3-1-8b-wolff-missing-cell",
+    "alignment": "partial",
+    "mappingRationale": "Recognizing that an observation needed to answer a question is absent and accounting for that absence in the response exercises knowledge of one consequence of incomplete data.",
+    "studyId": "wolff-hulsebos-2025-tabular-robustness",
+    "citation": {
+      "locator": "Sections 5.1, 5.3–5.4 and Table 4, Missing Values"
+    },
+    "method": "The experiment presented open-ended questions on tables after randomly removing a cell relevant to the answer. It separately measured answer accuracy and explicit acknowledgment of missing data.",
+    "criteria": "A reference-guided Qwen2.5 32B judge assessed the responses. Recognizing that a lookup could not return a removed value can receive credit. For aggregation the study recalculated the ground truth under its missing-cell convention.",
+    "outcome": "measured",
+    "result": "Entity lookup scored 57% acknowledgment and 47% answer accuracy (50% baseline accuracy). Sum scored 44% acknowledgment and 8% answer accuracy (16% baseline accuracy). Average scored 51% acknowledgment and 11% answer accuracy (17% baseline accuracy).",
+    "constraints": {
+      "Scope": "Entity lookups, sums, and averages on the 4,000-token table condition.",
+      "Configuration": "Study reports family and parameter size. Exact checkpoint, runtime, and numerical precision undisclosed."
+    },
+    "limitations": "This evaluates a single targeted missing value per case. The study reports separate accuracy and acknowledgment rates. It does not measure effects of systematic sparsity on model training or generalization."
+  },
+  {
+    "id": "qwen2-5-7b-study-unspecified-wolff-missing-cell-k1329",
+    "title": "Qwen2.5 7B recognizes missing inputs in tabular questions",
+    "niceVersion": "2.2.0",
+    "niceId": "K1329",
+    "variantId": "qwen2-5-7b-study-unspecified-wolff-missing-cell",
+    "alignment": "partial",
+    "mappingRationale": "Recognizing that an observation needed to answer a question is absent and accounting for that absence in the response exercises knowledge of one consequence of incomplete data.",
+    "studyId": "wolff-hulsebos-2025-tabular-robustness",
+    "citation": {
+      "locator": "Sections 5.1, 5.3–5.4 and Table 4, Missing Values"
+    },
+    "method": "The experiment presented open-ended questions on tables after randomly removing a cell relevant to the answer. It separately measured answer accuracy and explicit acknowledgment of missing data.",
+    "criteria": "A reference-guided Qwen2.5 32B judge assessed the responses. Recognizing that a lookup could not return a removed value can receive credit. For aggregation the study recalculated the ground truth under its missing-cell convention.",
+    "outcome": "measured",
+    "result": "Entity lookup scored 60% acknowledgment and 43% answer accuracy (29% baseline accuracy). Sum scored 44% acknowledgment and 16% answer accuracy (13% baseline accuracy). Average scored 51% acknowledgment and 19% answer accuracy (11% baseline accuracy).",
+    "constraints": {
+      "Scope": "Entity lookups, sums, and averages on the 4,000-token table condition.",
+      "Configuration": "Study reports family and parameter size. Exact checkpoint, runtime, and numerical precision undisclosed."
+    },
+    "limitations": "This evaluates a single targeted missing value per case. The study reports separate accuracy and acknowledgment rates. It does not measure effects of systematic sparsity on model training or generalization."
+  },
+  {
     "id": "talos-log-review-medium",
     "title": "Synthetic log review with GPT-5.6 Sol (Medium)",
     "niceVersion": "2.2.0",
