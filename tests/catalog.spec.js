@@ -1,6 +1,8 @@
 import { expect, test } from "@playwright/test";
 import evidence from "../data/evidence.json" with { type: "json" };
 
+import nice from "../data/nice.json" with { type: "json" };
+
 const finding = evidence.find(record => record.id === "talos-log-review-medium");
 
 async function expectFinding(page) {
@@ -12,6 +14,35 @@ async function expectFinding(page) {
     await expect(panel.locator(`a[href="#/${path}"]`)).toBeVisible();
   }
 }
+
+test("catalog overview summarizes the loaded data and links to each browse view", async ({ page }) => {
+  await page.goto("./");
+  await expect(page.getByRole("heading", { name: "Catalog overview" })).toBeVisible();
+  const covered = new Set(evidence.map(record => record.niceId));
+  for (const [kind, name] of [["task", "Tasks"], ["knowledge", "Knowledge"], ["skill", "Skills"]]) {
+    const statements = nice.elements.filter(node => node.element_type === kind);
+    const meter = page.getByRole("meter", { name });
+    await expect(meter).toHaveAttribute("max", String(statements.length));
+    await expect(meter).toHaveAttribute("value", String(statements.filter(node => covered.has(node.element_identifier)).length));
+  }
+  for (const [name, count] of [
+    ["Findings", evidence.length],
+    ["Studies", new Set(evidence.map(row => row.studyId)).size],
+    ["Evaluated variants", new Set(evidence.map(row => row.variantId)).size],
+  ]) {
+    await expect(page.locator("dl div").filter({ has: page.getByText(name, { exact: true }) }).locator("dd"))
+      .toHaveText(count.toLocaleString("en-US"));
+  }
+  for (const [link, heading] of [
+    ["Browse NICE statements", "NICE framework"],
+    ["Find a model variant", "Models"],
+    ["Read findings", "Evaluation evidence"],
+  ]) {
+    await page.getByRole("link", { name: link }).click();
+    await expect(page.getByRole("heading", { name: heading, exact: true, level: 1 })).toBeVisible();
+    await page.getByRole("link", { name: "Overview", exact: true }).click();
+  }
+});
 
 test("both browse paths and a standalone link open the same finding", async ({ page, context, baseURL }) => {
   const unexpected = [];

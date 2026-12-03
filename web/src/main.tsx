@@ -1,4 +1,4 @@
-import { BookOpen, Cpu, FileSearch, Search, X } from "lucide-react";
+import { BookOpen, ChartNoAxesColumn, Cpu, FileSearch, Search, X } from "lucide-react";
 import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
 import { HashRouter, Link, NavLink, useLocation, useNavigate, useSearchParams } from "react-router";
@@ -9,9 +9,11 @@ import { Button } from "./components/button";
 import { EvidenceGrid } from "./components/evidence-grid";
 import { evidenceRoute, FindingDetails, ModelDetails, modelRoute, NiceDetails, niceRoute, SourceLink } from "./components/details";
 import { pageSize, Pagination } from "./components/pagination";
+import { Overview } from "./components/overview";
 import "./style.css";
 
 const tabs = [
+  { view: "", name: "Overview", icon: ChartNoAxesColumn },
   { view: "evidence", name: "Evidence", icon: FileSearch },
   { view: "nice", name: "NICE framework", icon: BookOpen },
   { view: "models", name: "Models", icon: Cpu },
@@ -184,13 +186,6 @@ function Workspace({ catalog }: { catalog: Catalog }) {
   const modelScope = view === "models" && !!scopeTitle;
 
   return <>
-    <header className="site-header">
-      <div className="container header-row">
-        <Link className="wordmark" to="/evidence">nice<span>_ai</span></Link>
-        <SourceLink href={catalog.niceSource}>NIST NICE {catalog.version}</SourceLink>
-      </div>
-    </header>
-    <main className="container">
       <div className="page-heading">
         <div>
           <h1>{title}</h1>
@@ -204,12 +199,6 @@ function Workspace({ catalog }: { catalog: Catalog }) {
           <div><dt>Evaluated variants</dt><dd>{number.format(catalog.byVariant.size)}</dd></div>
         </dl>
       </div>
-      <nav aria-label="Catalog" className="tabs">
-        {tabs.map(({ view: tab, name, icon: Icon }) =>
-          <NavLink to={`/${tab}`} end={false} key={tab} className={view === tab ? "active" : undefined}
-            aria-current={view === tab ? "page" : undefined}><Icon size={17} />{name}</NavLink>,
-        )}
-      </nav>
       {view === "nice" && <p className="coverage-note">Across all NICE tasks, knowledge, and skills, <strong>{number.format(catalog.uncovered)}</strong> have no findings and <strong>{number.format(catalog.proxyOnly)}</strong> have only proxy mappings. Mapping strength describes how closely an evaluation addresses the statement.</p>}
       {mismatched && <p className="notice" role="status">This finding is outside the scope of this catalog link.{" "}
         <Link to={evidenceRoute(requestedFinding.id)}>Open the standalone finding</Link>.
@@ -276,6 +265,25 @@ function Workspace({ catalog }: { catalog: Catalog }) {
             : null}
         </Panel>}
       </div>
+  </>;
+}
+
+function CatalogPage({ catalog }: { catalog: Catalog }) {
+  const { pathname } = useLocation();
+  return <>
+    <header className="site-header">
+      <div className="container header-row">
+        <Link className="wordmark" to="/">nice<span>_ai</span></Link>
+        <SourceLink href={catalog.niceSource}>NIST NICE {catalog.version}</SourceLink>
+      </div>
+    </header>
+    <main className="container">
+      <nav aria-label="Catalog" className="tabs">
+        {tabs.map(({ view: tab, name, icon: Icon }) =>
+          <NavLink to={`/${tab}`} end={!tab} key={tab} className={({ isActive }) => isActive ? "active" : undefined}><Icon size={17} />{name}</NavLink>,
+        )}
+      </nav>
+      {pathname === "/" ? <Overview catalog={catalog} /> : <Workspace catalog={catalog} />}
       <footer>
         {number.format([...catalog.nodes.values()].filter(entry => statementKinds.has(entry.kind)).length)} task, knowledge, and skill statements in NICE {catalog.version}.
         Evaluation outcomes describe the conditions reported in each finding.
@@ -297,7 +305,7 @@ function App() {
     return () => { active = false; };
   }, [attempt]);
 
-  if (catalog) return <Workspace catalog={catalog} />;
+  if (catalog) return <CatalogPage catalog={catalog} />;
   return <main className="container startup">
     <h1>nice_ai</h1>
     {error ? <div role="alert"><p>{error}</p><Button onClick={() => { setError(""); setAttempt(value => value + 1); }}>Try again</Button></div>
