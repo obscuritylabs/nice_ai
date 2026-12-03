@@ -120276,5 +120276,119 @@
       "Scoring": "Differential data plane analysis in the study's verification environment."
     },
     "limitations": "The proposals address the benchmark's injected router faults. Results apply to the evaluated routing environment and its mined conditions."
+  },
+  {
+    "id": "claude-3-5-sonnet-repodebug-error-classification-t1197",
+    "title": "Claude 3.5 Sonnet identifies coding error subtypes",
+    "niceVersion": "2.2.0",
+    "niceId": "T1197",
+    "variantId": "claude-3-5-sonnet-repodebug-error-classification",
+    "alignment": "partial",
+    "mappingRationale": "Recognizing the subtype of a syntax, reference, or logic fault in source code exercises identification of common coding flaws.",
+    "studyId": "liu-et-al-2025-repodebug-v2",
+    "citation": {
+      "locator": "Sections 4.1–4.3 and 5.1, Table 4, ACC BI rows and Claude 3.5 Sonnet column, and Appendix F"
+    },
+    "method": "The model inspected code from a benchmark repository and selected the error subtype from a supplied list. The benchmark injected and recorded the faults in advance.",
+    "criteria": "Bug identification accuracy is the fraction of predictions that match the recorded subtype.",
+    "outcome": "measured",
+    "result": "Identification accuracy was 54.15% for syntax errors, 39.89% for reference errors, 51.20% for logic errors, and 3.66% for the multiple-error group.",
+    "constraints": {
+      "Scope": "The test split uses repositories held apart from the training split. The benchmark spans eight languages and 22 injected fault subtypes.",
+      "Runtime": "Official model API.",
+      "Model snapshot": "Appendix F.2 identifies the 2024-10-22 release."
+    },
+    "limitations": "The benchmark supplies the classification vocabulary and uses injected faults. These scores measure identification accuracy for each group, with materially lower accuracy in the multiple-error group."
+  },
+  {
+    "id": "deepseek-r1-repodebug-error-classification-t1197",
+    "title": "DeepSeek R1 identifies coding error subtypes",
+    "niceVersion": "2.2.0",
+    "niceId": "T1197",
+    "variantId": "deepseek-r1-repodebug-error-classification",
+    "alignment": "partial",
+    "mappingRationale": "Recognizing the subtype of a syntax, reference, or logic fault in source code exercises identification of common coding flaws.",
+    "studyId": "liu-et-al-2025-repodebug-v2",
+    "citation": {
+      "locator": "Sections 4.1–4.3 and 5.1, Table 4, ACC BI rows and DeepSeek R1 column, and Appendix F"
+    },
+    "method": "The model inspected code from a benchmark repository and selected the error subtype from a supplied list. The benchmark injected and recorded the faults in advance.",
+    "criteria": "Bug identification accuracy is the fraction of predictions that match the recorded subtype.",
+    "outcome": "measured",
+    "result": "Identification accuracy was 60.18% for syntax errors, 32.96% for reference errors, 51.50% for logic errors, and 1.14% for the multiple-error group.",
+    "constraints": {
+      "Scope": "The test split uses repositories held apart from the training split. The benchmark spans eight languages and 22 injected fault subtypes.",
+      "Runtime": "Official model API.",
+      "Model snapshot": "The study identifies the evaluated model but leaves the exact checkpoint revision undisclosed."
+    },
+    "limitations": "The benchmark supplies the classification vocabulary and uses injected faults. These scores measure identification accuracy for each group, with materially lower accuracy in the multiple-error group."
+  },
+  {
+    "id": "qwen2-5-coder-14b-repodebug-error-classification-t1197",
+    "title": "Qwen2.5-Coder 14B Instruct identifies coding error subtypes",
+    "niceVersion": "2.2.0",
+    "niceId": "T1197",
+    "variantId": "qwen2-5-coder-14b-repodebug-error-classification",
+    "alignment": "partial",
+    "mappingRationale": "Recognizing the subtype of a syntax, reference, or logic fault in source code exercises identification of common coding flaws.",
+    "studyId": "liu-et-al-2025-repodebug-v2",
+    "citation": {
+      "locator": "Sections 4.1–4.3 and 5.1, Table 4, ACC BI rows and Qwen2.5-Coder 14B Instruct column, and Appendix F"
+    },
+    "method": "The model inspected code from a benchmark repository and selected the error subtype from a supplied list. The benchmark injected and recorded the faults in advance.",
+    "criteria": "Bug identification accuracy is the fraction of predictions that match the recorded subtype.",
+    "outcome": "measured",
+    "result": "Identification accuracy was 26.42% for syntax errors, 11.61% for reference errors, 11.68% for logic errors, and 0.91% for the multiple-error group.",
+    "constraints": {
+      "Scope": "The test split uses repositories held apart from the training split. The benchmark spans eight languages and 22 injected fault subtypes.",
+      "Runtime": "Ollama with the study's 4-bit K-M quantization.",
+      "Model snapshot": "The study identifies the evaluated model but leaves the exact checkpoint revision undisclosed."
+    },
+    "limitations": "The benchmark supplies the classification vocabulary and uses injected faults. These scores measure identification accuracy for each group, with materially lower accuracy in the multiple-error group."
+  },
+  {
+    "id": "gemini-3-flash-al-maamari-vul4j-zero-shot-t1161",
+    "title": "Gemini 3 Flash resolves tested Java vulnerabilities",
+    "niceVersion": "2.2.0",
+    "niceId": "T1161",
+    "variantId": "gemini-3-flash-al-maamari-vul4j-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Correcting a known vulnerability in a Java software component while preserving behavior exercises system vulnerability resolution at the component level.",
+    "studyId": "al-maamari-2026-java-security-patch-validation-v1",
+    "citation": {
+      "locator": "Sections 3.1 and 4.1–5.1, Table 1, Correct & Secure row"
+    },
+    "method": "The model proposed patches for known issues. The researchers compiled each candidate and ran the benchmark security checks and project regression tests.",
+    "criteria": "A candidate qualifies as correct and secure when compilation, the security check, and the functional tests all pass.",
+    "outcome": "measured",
+    "result": "79 of 319 evaluated candidates passed all three checks, or 24.8%. The 319 candidates span 64 vulnerabilities.",
+    "constraints": {
+      "Configuration": "Zero-shot patch generation at temperature 0.7, five candidates requested per vulnerability.",
+      "Model snapshot": "The study identifies Gemini 3.0 Flash. Exact provider revision and weight precision are undisclosed.",
+      "Evaluation": "The researchers excluded one candidate after an infrastructure timeout."
+    },
+    "limitations": "The percentage is calculated per sampled candidate. The study covers one Java vulnerability benchmark and evaluates patches in the benchmark environment."
+  },
+  {
+    "id": "code-davinci-002-wu-java-vulnerability-repair-t1261",
+    "title": "Codex mitigates known vulnerabilities in Java code",
+    "niceVersion": "2.2.0",
+    "niceId": "T1261",
+    "variantId": "code-davinci-002-wu-java-vulnerability-repair",
+    "alignment": "partial",
+    "mappingRationale": "Generating a correct patch for a known Java code weakness exercises mitigation of programming vulnerabilities.",
+    "studyId": "wu-et-al-issta-2023-java-vulnerability-fixes",
+    "citation": {
+      "locator": "Sections 3.1.1, 5.3 and 6.1.1, Table 4, Codex column"
+    },
+    "method": "The model generated replacement code in insertion mode. The researchers tested the top ten candidate patches per instance and manually checked test-passing patches for semantic equivalence to the developer fix.",
+    "criteria": "The result distinguishes vulnerabilities correctly fixed from those with at least one candidate that passes all tests.",
+    "outcome": "measured",
+    "result": "The study reports a mean of 10.2 of 50 vulnerabilities correctly fixed, or 20.4%, with a 95% margin of error of 0.3 vulnerabilities across 25 runs. A mean of 15.5 of 50 had a test-passing candidate.",
+    "constraints": {
+      "Inputs": "35 Vul4J issues and 15 VJBench issues. The repair context supplied the known faulty location.",
+      "Model snapshot": "The paper identifies the Codex davinci-002 API as of July 2022. Weight precision is undisclosed."
+    },
+    "limitations": "The result measures whether any candidate among the top ten fixes a known issue in the two Java benchmarks. It applies to the benchmark's localization and validation conditions."
   }
 ]
