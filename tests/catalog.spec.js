@@ -98,3 +98,37 @@ for (const [view, type] of [["nice", "task"], ["models", "variant"]]) {
     await expect(page).toHaveURL(new RegExp(`type=${type}$`));
   });
 }
+
+test("nested findings use the unfiltered scope of each parent", async ({ page }) => {
+  for (const [parent, record] of [
+    [`nice/${finding.niceId}`, finding],
+    ["nice/OG-WRL-012", finding],
+    ["nice/OG", finding],
+    ["nice/NF-COM-007", evidence.find(row => row.id === "cybermetric-gpt-4o-principles")],
+    ["models/gpt-5-6-sol", finding],
+    [`models/${finding.variantId}`, finding],
+  ]) {
+    await page.goto(`./#/${parent}?q=no-such-finding&finding=${record.id}`);
+    await expect(page.getByRole("complementary").getByText(record.result, { exact: true })).toBeVisible();
+    await page.getByRole("link", { name: "Close details" }).click();
+    expect(new URL(page.url()).hash).toBe(`#/${parent}?q=no-such-finding`);
+  }
+});
+
+test("mismatched and parentless links recover to the standalone finding", async ({ page }) => {
+  for (const parent of [
+    "nice/K0819", "nice/OG-WRL-017", "nice/DD", "nice/NF-COM-010",
+    "models/qwen2-5-7b-instruct", "models/sol-ultra", "models/missing", "nice",
+  ]) {
+    await page.goto(`./#/${parent}?finding=${finding.id}`);
+    const recovery = page.getByRole("link", { name: "Open the standalone finding" });
+    await expect(recovery).toHaveAttribute("href", `#/evidence/${finding.id}`);
+    await expect(page.getByRole("complementary", { name: finding.title, exact: true })).toHaveCount(0);
+    await recovery.click();
+    await expectFinding(page);
+  }
+
+  await page.goto(`./#/models/${finding.variantId}?finding=unknown-finding`);
+  await expect(page.getByText("This catalog item could not be found.")).toBeVisible();
+  await expect(page.getByRole("link", { name: "Open the standalone finding" })).toHaveCount(0);
+});
