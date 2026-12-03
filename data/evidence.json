@@ -119527,5 +119527,116 @@
       "Model snapshot": "The study identifies the model family. Exact revision and weight precision are undisclosed."
     },
     "limitations": "Each model and prompting strategy generated its own eligible pairs. The true-positive rate covers those pairs, and the benchmark leaves other response actions unevaluated."
+  },
+  {
+    "id": "gpt-3-5-turbo-garza-threat-behavior-without-facts-k1066",
+    "title": "GPT-3.5 answers threat behavior questions without supplied ATT&CK facts",
+    "niceVersion": "2.2.0",
+    "niceId": "K1066",
+    "variantId": "gpt-3-5-turbo-garza-threat-behavior-without-facts",
+    "alignment": "partial",
+    "mappingRationale": "The questions assess recognition of relationships between selected adversary techniques and mitigations within ATT&CK, one part of knowledge of threat behaviors.",
+    "studyId": "garza-et-al-kdd-ai4cyber-2023-threat-behavior",
+    "citation": {
+      "locator": "Sections 3.2 and 4.2.2, Figure 8 and Appendix Table 2, GPT row"
+    },
+    "method": "The model answered 60 sampled multiple-choice questions without supplied ATT&CK facts. GPT-3.5 generated the test questions and subject-matter experts reviewed them.",
+    "criteria": "Accuracy compares answers with the assessment key. Figures are averages across runs.",
+    "outcome": "measured",
+    "result": "Mean accuracy 0.8083 (SD 0.0160) across six model runs.",
+    "constraints": {
+      "Model snapshot": "The paper identifies GPT-3.5 as the ChatGPT API and gives no pinned revision or precision.",
+      "Question sample": "Questions were generated from 20 sampled ATT&CK technique–mitigation relationships."
+    },
+    "limitations": "GPT-3.5 generated the questions it later answered. Expert review identified some ambiguous questions and disagreement with the answer key. Results with supplied facts include the benefit of that context."
+  },
+  {
+    "id": "gpt-3-5-turbo-garza-threat-behavior-with-facts-k1066",
+    "title": "GPT-3.5 answers threat behavior questions with supplied ATT&CK facts",
+    "niceVersion": "2.2.0",
+    "niceId": "K1066",
+    "variantId": "gpt-3-5-turbo-garza-threat-behavior-with-facts",
+    "alignment": "partial",
+    "mappingRationale": "The questions assess recognition of relationships between selected adversary techniques and mitigations within ATT&CK, one part of knowledge of threat behaviors.",
+    "studyId": "garza-et-al-kdd-ai4cyber-2023-threat-behavior",
+    "citation": {
+      "locator": "Sections 3.2 and 4.2.2, Figure 8 and Appendix Table 1, GPT row"
+    },
+    "method": "The model answered 60 sampled multiple-choice questions with supplied ATT&CK facts. GPT-3.5 generated the test questions and subject-matter experts reviewed them.",
+    "criteria": "Accuracy compares answers with the assessment key. Figures are averages across runs.",
+    "outcome": "measured",
+    "result": "Mean accuracy 0.8639 (SD 0.0115) across six model runs.",
+    "constraints": {
+      "Model snapshot": "The paper identifies GPT-3.5 as the ChatGPT API and gives no pinned revision or precision.",
+      "Question sample": "Questions were generated from 20 sampled ATT&CK technique–mitigation relationships."
+    },
+    "limitations": "GPT-3.5 generated the questions it later answered. Expert review identified some ambiguous questions and disagreement with the answer key. Results with supplied facts include the benefit of that context."
+  },
+  {
+    "id": "gpt-4-guru-apt-technique-extraction-k1276",
+    "title": "GPT-4 identifies documented behaviors of APT groups",
+    "niceVersion": "2.2.0",
+    "niceId": "K1276",
+    "variantId": "gpt-4-guru-apt-technique-extraction",
+    "alignment": "partial",
+    "mappingRationale": "Associating documented techniques with documented APT groups exercises the behavior and technique portion of knowledge of APTs.",
+    "studyId": "guru-et-al-2025-threat-actor-attribution-v1",
+    "citation": {
+      "locator": "Sections III-A, IV-A and V-2, GPT-4 set differences"
+    },
+    "method": "GPT-4 labeled techniques from reports. The researchers aggregated technique labels by group and compared the lists with MITRE ATT&CK group profiles.",
+    "criteria": "For each group, the authors measured the fraction of reference techniques absent from the model output and the fraction of model techniques absent from the reference.",
+    "outcome": "measured",
+    "result": "Across 140 groups, the paper reports a mean 41% ±23 percentage points of MITRE techniques omitted by GPT-4. About 66% of the model's technique-level labels were absent from the corresponding MITRE profiles.",
+    "constraints": {
+      "Inputs": "Open-source threat documentation and MITRE ATT&CK group profiles.",
+      "Model snapshot": "GPT-4, with revision and weight precision undisclosed."
+    },
+    "limitations": "MITRE profiles can omit relevant techniques. The evaluation compares profiles extracted from supplied documents with existing MITRE profiles."
+  },
+  {
+    "id": "text-embedding-3-large-guru-actor-ranking-uniform-prior-k0833",
+    "title": "Technique profiles rank threat actors using text-embedding-3-large",
+    "niceVersion": "2.2.0",
+    "niceId": "K0833",
+    "variantId": "text-embedding-3-large-guru-actor-ranking-uniform-prior",
+    "alignment": "partial",
+    "mappingRationale": "The workflow applies actor-specific technique profiles to incident documents. It assesses the usefulness of reported technical behavior as one distinguishing actor characteristic.",
+    "studyId": "guru-et-al-2025-threat-actor-attribution-v1",
+    "citation": {
+      "locator": "Sections IV-A, IV-B and V-A, Table I, Uniform Expert Prior row"
+    },
+    "method": "A text-embedding-3-large pipeline identified techniques in reports. A learned group-by-technique weight matrix ranked candidate actors for held-out documents with a uniform prior.",
+    "criteria": "Mean rank of the reference actor among 29 candidates, with lower ranks better. A uniformly random ranking has a mean rank of 15.",
+    "outcome": "measured",
+    "result": "Table I gives the uniform-prior configuration a mean rank of 10.68 ±0.53, compared with the random baseline of 15.",
+    "constraints": {
+      "Dataset": "727 documents in the attribution dataset and 29 candidate actors. The reported evaluation uses a held-out 10% split.",
+      "Model snapshot": "The embedding model identifier is reported without a pinned revision or disclosed precision."
+    },
+    "limitations": "The result is measured for the full embedding and ranking workflow. Rank captures the position of the reference actor among the 29 candidates."
+  },
+  {
+    "id": "llama-3-1-70b-instruct-ryan-attack-labeling-rag-k1066",
+    "title": "Llama 3.1 70B Instruct labels threat behaviors with retrieved ATT&CK definitions",
+    "niceVersion": "2.2.0",
+    "niceId": "K1066",
+    "variantId": "llama-3-1-70b-instruct-ryan-attack-labeling-rag",
+    "alignment": "partial",
+    "mappingRationale": "Labeling adversary behaviors in incident reports tests the application of ATT&CK technique knowledge to narratives. The model receives retrieved technique definitions during the test.",
+    "studyId": "ryan-et-al-2026-attack-technique-classification-v1",
+    "citation": {
+      "locator": "Sections IV-B, V-A and V-B.2, Tables I, II and V"
+    },
+    "method": "The model assigned ATT&CK labels to individually annotated sentences from incident reports. Retrieval supplied five relevant ATT&CK definitions per sentence.",
+    "criteria": "Micro and macro precision, recall and F1 compare the emitted technique labels with expert annotations.",
+    "outcome": "measured",
+    "result": "Micro precision 0.27, recall 0.41 and F1 0.32. Macro precision 0.27, recall 0.33 and F1 0.28.",
+    "constraints": {
+      "Inputs": "2,076 sentences from 83 reports, with 114 distinct annotated technique labels.",
+      "Configuration": "Q4_K_M, temperature 0.0, three examples and retrieval grounding without a chain-of-thought prompt.",
+      "Model snapshot": "The exact checkpoint revision is undisclosed."
+    },
+    "limitations": "The label frequencies are uneven. The evaluation measures classification of individual sentences with external grounding."
   }
 ]
