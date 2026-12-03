@@ -16,6 +16,20 @@ const tabs = [
   { view: "models", name: "Models", icon: Cpu },
 ] as const;
 const number = new Intl.NumberFormat();
+const browseFilterParams = [
+  ["q", "browseQ"],
+  ["type", "browseType"],
+  ["covered", "browseCovered"],
+] as const;
+
+function browseSearch(params: URLSearchParams, fromDetail: boolean) {
+  const search = new URLSearchParams();
+  for (const [listKey, detailKey] of browseFilterParams) {
+    const value = params.get(fromDetail ? detailKey : listKey);
+    if (value) search.set(fromDetail ? listKey : detailKey, value);
+  }
+  return search.size ? `?${search}` : "";
+}
 
 function Filters({ children }: { children: ReactNode }) {
   return <div className="filters">{children}</div>;
@@ -84,10 +98,14 @@ function Workspace({ catalog }: { catalog: Catalog }) {
     return `${path}${next.size ? `?${next}` : ""}`;
   }
 
-  const closedParams = new URLSearchParams(view === "evidence" || nestedFinding ? params : undefined);
+  const browseTo = `/${view}${browseSearch(params, true)}`;
+  const closedParams = new URLSearchParams(params);
   closedParams.delete("finding");
   const closePath = finding && view !== "evidence" ? location.pathname : `/${view}`;
-  const closeTo = `${closePath}${closedParams.size ? `?${closedParams}` : ""}`;
+  const closeTo = view === "evidence" || finding
+    ? `${closePath}${closedParams.size ? `?${closedParams}` : ""}`
+    : browseTo;
+  const detailSearch = showingEvidence ? "" : browseSearch(params, false);
   useEffect(() => {
     if (!["nice", "models", "evidence"].includes(segment)) navigate("/evidence", { replace: true });
   }, [segment, navigate]);
@@ -178,7 +196,7 @@ function Workspace({ catalog }: { catalog: Catalog }) {
                 {node && ["category", "work_role", "competency_area"].includes(node.kind) && " on related statements"}
               </p>
             </div>
-            {!!scopeTitle && <Button asChild variant="outline"><Link to={`/${view}`}>Browse all</Link></Button>}
+            {!!scopeTitle && <Button asChild variant="outline"><Link to={browseTo}>Browse all</Link></Button>}
           </div>
           <Filters>
             <label className="filter search-filter">
@@ -207,7 +225,7 @@ function Workspace({ catalog }: { catalog: Catalog }) {
           {showingEvidence ? <EvidenceGrid key={`${view}-${scopeTitle ? id : ""}`} catalog={catalog} records={records}
             selected={findingId} href={findingHref} compact={!!panelTitle} /> :
             entities.length ? <ul className="entity-list">{entities.map(entry => <li key={entry.id}>
-              <Link to={view === "nice" ? niceRoute(entry.id) : modelRoute(entry.id)}>
+              <Link to={`${view === "nice" ? niceRoute(entry.id) : modelRoute(entry.id)}${detailSearch}`}>
                 <span className="entity-copy">
                   <strong>{entry.title}</strong>
                   <span className="record-secondary">{view === "nice" && `${entry.id} · `}{entry.subtitle}</span>
