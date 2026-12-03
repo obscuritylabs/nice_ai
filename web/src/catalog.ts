@@ -157,13 +157,23 @@ export async function loadCatalog() {
   const modelCounts = new Map([...models].map(([id, model]) =>
     [id, mappingCounts(model.variants.flatMap(key => byVariant.get(key) ?? []))],
   ));
+  const coverageByKind = {
+    task: { covered: 0, total: 0 },
+    knowledge: { covered: 0, total: 0 },
+    skill: { covered: 0, total: 0 },
+  };
   let uncovered = 0;
   let proxyOnly = 0;
   for (const [id, node] of nodes) {
-    if (!statementKinds.has(node.kind)) continue;
+    if (node.kind !== "task" && node.kind !== "knowledge" && node.kind !== "skill") continue;
+    const coverage = coverageByKind[node.kind];
+    coverage.total++;
     const counts = nodeCounts.get(id)!;
     if (!counts.total) uncovered++;
-    else if (counts.proxy === counts.total) proxyOnly++;
+    else {
+      coverage.covered++;
+      if (counts.proxy === counts.total) proxyOnly++;
+    }
   }
   const evidenceTerms = new Map(raw.evidence.map(record => {
     const variant = variants.get(record.variantId)!;
@@ -201,7 +211,7 @@ export async function loadCatalog() {
   return {
     version: raw.version, niceSource: raw.niceSource, workbookSource: raw.workbookSource, studies: raw.studies,
     nodes, legacyNiceLinks, models, variants, records, byStatement, byVariant, byTaskAlignment, byStatementAlignment,
-    relatedEvidence, uncovered, proxyOnly, nodeCounts, modelCounts, variantCounts, evidenceTerms, loadFinding, loadCard,
+    relatedEvidence, coverageByKind, uncovered, proxyOnly, nodeCounts, modelCounts, variantCounts, evidenceTerms, loadFinding, loadCard,
   };
 }
 
