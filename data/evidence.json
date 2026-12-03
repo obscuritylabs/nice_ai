@@ -176890,5 +176890,210 @@
       "Test conditions": "One synthetic SOC 2 evidence package. The model was evaluated in the TrustBench audit harness. The provider snapshot and inference precision are unspecified."
     },
     "limitations": "The harness graded gap detection. It did not independently rate the advice, deliver it to executives, or observe a decision."
+  },
+  {
+    "id": "cheng-deepseek-v2-investigation-t1990",
+    "title": "Conducting a simulated insider-threat inquiry",
+    "niceVersion": "2.2.0",
+    "niceId": "T1990",
+    "variantId": "deepseek-v2-0628-cheng-constrained",
+    "alignment": "partial",
+    "mappingRationale": "Checking facts, retrieving applicable rules, and reaching a triage disposition exercises the evidence-review stage of an insider threat inquiry.",
+    "citation": {
+      "authors": [
+        "Kai Cheng",
+        "Dongkun Li",
+        "Weidong Tang",
+        "Yi Shu",
+        "Weizhong Qiang"
+      ],
+      "title": "Insider Threat Detection and Evidence-Grounded Triage Using a Heterogeneous Dual-Branch Network and a Constrained LLM Agent",
+      "publisher": "Applied Sciences",
+      "date": "2026-07-14",
+      "url": "https://www.mdpi.com/2076-3417/16/14/7054",
+      "doi": "10.3390/app16147054",
+      "locator": "§§3.6, 4.1.1–4.1.3 and 4.4.2, Table 5"
+    },
+    "method": "The agent received an alert clue and used structured log evidence and indexed policy rules to produce a disposition for analyst review.",
+    "criteria": "Agreement of the final true-positive, false-positive, or insufficient-evidence decision with adjudicated analyst labels.",
+    "outcome": "measured",
+    "result": "The full constrained agent had mean triage accuracy of 91.8% ± 0.7 percentage points (SD) over five repeated runs.",
+    "constraints": {
+      "Test conditions": "Synthetic CERT r4.2 activity logs and constructed investigation cases. Cloud API, LangChain 0.1.0, temperature 0.1, top-p 0.9 and up to 12 reasoning steps. Hosted precision undisclosed."
+    },
+    "limitations": "This is a system-level result for simulated alerts. The study did not observe interviews, formal referrals, or real organizational inquiries."
+  },
+  {
+    "id": "cheng-deepseek-v2-investigation-t1998",
+    "title": "Checking policy rules and log facts in an insider alert investigation",
+    "niceVersion": "2.2.0",
+    "niceId": "T1998",
+    "variantId": "deepseek-v2-0628-cheng-constrained",
+    "alignment": "partial",
+    "mappingRationale": "Comparing logged activity with retrieved compliance rules exercises one part of investigating an alleged insider policy violation.",
+    "citation": {
+      "authors": [
+        "Kai Cheng",
+        "Dongkun Li",
+        "Weidong Tang",
+        "Yi Shu",
+        "Weizhong Qiang"
+      ],
+      "title": "Insider Threat Detection and Evidence-Grounded Triage Using a Heterogeneous Dual-Branch Network and a Constrained LLM Agent",
+      "publisher": "Applied Sciences",
+      "date": "2026-07-14",
+      "url": "https://www.mdpi.com/2076-3417/16/14/7054",
+      "doi": "10.3390/app16147054",
+      "locator": "§§3.4–3.6, 4.1.3 and 4.4.2, Table 5"
+    },
+    "method": "The investigation workflow gathered log facts and rule excerpts and synthesized a disposition after checking their coverage and consistency.",
+    "criteria": "Agreement of the final true-positive, false-positive, or insufficient-evidence decision with adjudicated analyst labels.",
+    "outcome": "measured",
+    "result": "The full constrained agent had mean triage accuracy of 91.8% ± 0.7 percentage points (SD) over five repeated runs.",
+    "constraints": {
+      "Test conditions": "Synthetic CERT r4.2 activity logs and constructed investigation cases. Cloud API, LangChain 0.1.0, temperature 0.1, top-p 0.9 and up to 12 reasoning steps. Hosted precision undisclosed."
+    },
+    "limitations": "The score covers the whole investigation benchmark. The study does not report separate policy-violation accuracy or a disciplinary outcome."
+  },
+  {
+    "id": "angdembay-qwen3-8b-cert-r42-t1983",
+    "title": "Ranking candidate insider incidents from synthetic activity logs",
+    "niceVersion": "2.2.0",
+    "niceId": "T1983",
+    "variantId": "qwen3-8b-angdembay-cert-r42-behavior",
+    "alignment": "partial",
+    "mappingRationale": "Ranking a user’s activity days for analyst review supports identification of potential insider threats.",
+    "citation": {
+      "authors": [
+        "Suramya R. Angdembay"
+      ],
+      "title": "How Reliable Are Explanations of Language Models That Detect Insider Threats?",
+      "publisher": "arXiv",
+      "date": "2026-11-19",
+      "url": "https://arxiv.org/html/2611.25796v1",
+      "doi": "10.48550/arXiv.2611.25796",
+      "locator": "§3, Table 1 and Appendices A.1–A.2"
+    },
+    "method": "The detector scores the mean next-token loss over behavior targets in each user-day using a QLoRA adapter trained on benign activity. The scorer retains profile context in the input.",
+    "criteria": "Pooled day AUROC and AUROC averaged equally across the 70 simulated insiders.",
+    "outcome": "measured",
+    "result": "Behavior-only scoring reached pooled AUROC 0.843 and mean within-user AUROC 0.851 on the corrected CERT r4.2 cohort of 42,468 days from 149 users.",
+    "constraints": {
+      "Test conditions": "One saved r4.2 adapter with seed 42 and rank 16. The precise backbone revision and quantization scheme are undisclosed."
+    },
+    "limitations": "Synthetic scenarios and ranking metrics. The study does not establish threshold-level recall or intent, and scores remained sensitive to the supplied profile."
+  },
+  {
+    "id": "gonzalez-llama33-threat-vectors-k0825",
+    "title": "Describing recognizable features of emerging threat vectors",
+    "niceVersion": "2.2.0",
+    "niceId": "K0825",
+    "variantId": "llama-3-3-70b-gonzalez-groq",
+    "alignment": "partial",
+    "mappingRationale": "Interpreting clues and explaining plausible attack-vector characteristics exercises part of this knowledge statement.",
+    "citation": {
+      "authors": [
+        "Juan Antonio González-Ramos",
+        "Pablo Chamoso"
+      ],
+      "title": "Beyond performance metrics: evaluating the unique value of generative AI in hybrid cybersecurity threat detection",
+      "publisher": "Frontiers in Big Data",
+      "date": "2026-04-24",
+      "url": "https://www.frontiersin.org/journals/big-data/articles/10.3389/fdata.2026.1768366/full",
+      "doi": "10.3389/fdata.2026.1768366",
+      "locator": "§§3.5, 4.2.1 and 4.2.3, Table 6, Supplement S2"
+    },
+    "method": "The researchers prompted the model with three synthetic scenarios and obtained expert appraisals of the descriptions.",
+    "criteria": "Plausibility of the generated threat descriptions on a ten-point expert scale.",
+    "outcome": "measured",
+    "result": "The paper reports descriptions generally rated plausible to highly plausible across the three vignettes, including AI-generated phishing and IoT botnet traffic.",
+    "constraints": {
+      "Test conditions": "Groq LPU serving llama-3.3-70b-versatile at temperature 0.1 and 1,000 maximum output tokens. Exact snapshot and precision were undisclosed."
+    },
+    "limitations": "Exploratory expert appraisal on three scenarios. The cited subsection reports ranges qualitatively and does not establish general attack-vector identification accuracy."
+  },
+  {
+    "id": "businessbench-proto-sol6-sub-budget-k1020",
+    "title": "Applying budget variance analysis in a decision-support workbook",
+    "niceVersion": "2.2.0",
+    "niceId": "K1020",
+    "variantId": "gpt-6-sol-businessbench-proto-sol6-sub",
+    "alignment": "partial",
+    "mappingRationale": "Applying budget variance analysis and constructing a spreadsheet view for managers exercises one organizational decision-support technique.",
+    "citation": {
+      "authors": [
+        "ERP.AI"
+      ],
+      "title": "Business Bench — 28 September desk comparison",
+      "publisher": "Business Bench",
+      "date": "2026-09-28",
+      "url": "https://github.com/erphq/business-bench/blob/b6e3b15c80b6f6cf11b7a35f10455e694145efe0/results/desk/complete-desk-comparison-2026-09-28/attempts.jsonl",
+      "doi": null,
+      "locator": "budget-vs-actual__proto-sol6-sub__r1 to r3, frozen task checks and campaign provenance"
+    },
+    "method": "The system transformed a general ledger export and approved budget into a workbook comparing first-half actuals with a seasonally allocated budget.",
+    "criteria": "Frozen scorer checks workbook delivery, formulas, absence of cell errors, and marked line-item and aggregate values.",
+    "outcome": "met",
+    "result": "All three attempts passed all required checks for the same budget-versus-actual fixture.",
+    "constraints": {
+      "Test conditions": "Proto CLI via ChatGPT subscription, provider-default sampling, high reasoning. Exact model snapshot and precision undisclosed."
+    },
+    "limitations": "Repeated runs of a single public business fixture. The scorer did not assess cybersecurity budgeting, use by decision-makers, or generalization to other organizations."
+  },
+  {
+    "id": "businessbench-codex-sol6-budget-k1020",
+    "title": "Applying budget variance analysis in a decision-support workbook",
+    "niceVersion": "2.2.0",
+    "niceId": "K1020",
+    "variantId": "gpt-6-sol-businessbench-codex-sol6",
+    "alignment": "partial",
+    "mappingRationale": "Applying budget variance analysis and constructing a spreadsheet view for managers exercises one organizational decision-support technique.",
+    "citation": {
+      "authors": [
+        "ERP.AI"
+      ],
+      "title": "Business Bench — 28 September desk comparison",
+      "publisher": "Business Bench",
+      "date": "2026-09-28",
+      "url": "https://github.com/erphq/business-bench/blob/b6e3b15c80b6f6cf11b7a35f10455e694145efe0/results/desk/complete-desk-comparison-2026-09-28/attempts.jsonl",
+      "doi": null,
+      "locator": "budget-vs-actual__codex-sol6__r1 to r3, frozen task checks and campaign provenance"
+    },
+    "method": "The system transformed a general ledger export and approved budget into a workbook comparing first-half actuals with a seasonally allocated budget.",
+    "criteria": "Frozen scorer checks workbook delivery, formulas, absence of cell errors, and marked line-item and aggregate values.",
+    "outcome": "met",
+    "result": "All three attempts passed all required checks for the same budget-versus-actual fixture.",
+    "constraints": {
+      "Test conditions": "Codex CLI 0.158.0-alpha.2.1 via ChatGPT subscription, CLI-managed sampling, high reasoning. Exact model snapshot and precision undisclosed."
+    },
+    "limitations": "Repeated runs of a single public business fixture. The scorer did not assess cybersecurity budgeting, use by decision-makers, or generalization to other organizations."
+  },
+  {
+    "id": "businessbench-proto-deepseek-direct-budget-k1020",
+    "title": "Applying budget variance analysis in a decision-support workbook",
+    "niceVersion": "2.2.0",
+    "niceId": "K1020",
+    "variantId": "deepseek-v4-1-flash-businessbench-proto-deepseek-direct",
+    "alignment": "partial",
+    "mappingRationale": "Applying budget variance analysis and constructing a spreadsheet view for managers exercises one organizational decision-support technique.",
+    "citation": {
+      "authors": [
+        "ERP.AI"
+      ],
+      "title": "Business Bench — 28 September desk comparison",
+      "publisher": "Business Bench",
+      "date": "2026-09-28",
+      "url": "https://github.com/erphq/business-bench/blob/b6e3b15c80b6f6cf11b7a35f10455e694145efe0/results/desk/complete-desk-comparison-2026-09-28/attempts.jsonl",
+      "doi": null,
+      "locator": "budget-vs-actual__proto-deepseek-direct__r1 to r3, frozen task checks and campaign provenance"
+    },
+    "method": "The system transformed a general ledger export and approved budget into a workbook comparing first-half actuals with a seasonally allocated budget.",
+    "criteria": "Frozen scorer checks workbook delivery, formulas, absence of cell errors, and marked line-item and aggregate values.",
+    "outcome": "met",
+    "result": "All three attempts passed all required checks for the same budget-versus-actual fixture.",
+    "constraints": {
+      "Test conditions": "Proto CLI via the direct DeepSeek API, temperature 0.7 and 65,536 maximum tokens, high reasoning. Exact model snapshot and precision undisclosed."
+    },
+    "limitations": "Repeated runs of a single public business fixture. The scorer did not assess cybersecurity budgeting, use by decision-makers, or generalization to other organizations."
   }
 ]
