@@ -121168,5 +121168,161 @@
       "Configuration": "Final G1-7B study model in a zero-shot transfer evaluation. Exact evaluated weights commit and numerical precision undisclosed."
     },
     "limitations": "The task has labeled citation relationships and predefined candidate pairs. It does not evaluate discovering unknown entities or deciding whether an inferred link is actionable."
+  },
+  {
+    "id": "gpt-6-astra-sciresearch-eval-bedrock-default-k1284",
+    "title": "GPT-6 Astra fits and calibrates thermal estimates in a simulated lab",
+    "niceVersion": "2.2.0",
+    "niceId": "K1284",
+    "variantId": "gpt-6-astra-sciresearch-eval-bedrock-default",
+    "alignment": "partial",
+    "mappingRationale": "Testing a measurement model against observations, fitting physical parameters, and reporting calibrated intervals demonstrate applied knowledge of one laboratory calibration procedure.",
+    "studyId": "weston-et-al-2026-sciresearch-eval-v1",
+    "citation": {
+      "locator": "Sections 2.1–2.3, 3 and 4, Tables 3 and 6, default no-hint condition"
+    },
+    "method": "The agent requested thermal measurements, tested fits to a supplied simulator and submitted parameter estimates with 95% intervals. The task generator provided exact physical parameters for grading.",
+    "criteria": "Coverage is the share of true parameter values within the stated intervals. Log-scale interval score penalizes both wide intervals and misses. Table 3 reports a geometric mean, with lower scores indicating better results.",
+    "outcome": "measured",
+    "result": "Physical-parameter interval coverage was 94% and the geometric mean interval score was 0.037.",
+    "constraints": {
+      "Sample": "38 held-out tasks whose supplied simulator omits relevant physical effects, with three runs per task.",
+      "Serving": "Amazon Bedrock endpoint us.openai.gpt-6-astra, provider default. Immutable serving revision and numerical precision undisclosed."
+    },
+    "limitations": "The laboratory is simulated and provides internal fitting and diagnostic tools. The study did not test calibration of physical equipment or forensic laboratory accreditation procedures."
+  },
+  {
+    "id": "gpt-6-astra-sciresearch-eval-bedrock-default-t1458",
+    "title": "GPT-6 Astra designs a process for collecting usable thermal measurements",
+    "niceVersion": "2.2.0",
+    "niceId": "T1458",
+    "variantId": "gpt-6-astra-sciresearch-eval-bedrock-default",
+    "alignment": "partial",
+    "mappingRationale": "Choosing test conditions and adapting collection to obtain data suitable for analysis exercises design of a data gathering process.",
+    "studyId": "weston-et-al-2026-sciresearch-eval-v1",
+    "citation": {
+      "locator": "Sections 2.1 and 5, Figure 5 and Appendix A.6, Table 11, condition A"
+    },
+    "method": "The model chose settings for up to four measurement runs, inspected the observations, and selected data to support its final parameter estimates.",
+    "criteria": "The study tracked whether the agent collected a low-power measurement, based its final answer on a single dataset, and selected observations that the simulator fit near the measurement-noise scale.",
+    "outcome": "measured",
+    "result": "In 70% of episodes the agent requested a measurement at no more than half the initial power. Its final answer drew on a single dataset in 96% of episodes, and final-fit misfit was 1.4 times the noise scale.",
+    "constraints": {
+      "Sample": "38 held-out tasks whose supplied simulator omits relevant physical effects, with three runs per task.",
+      "Serving": "Amazon Bedrock endpoint us.openai.gpt-6-astra, provider default. Immutable serving revision and numerical precision undisclosed.",
+      "Budget": "Up to four agent-designed measurements per task."
+    },
+    "limitations": "These are observed choices and fit diagnostics in a single simulated domain. They do not independently score every experimental decision or establish general-purpose process design quality."
+  },
+  {
+    "id": "claude-fable-5-2-sciresearch-eval-bedrock-default-k1284",
+    "title": "Claude Fable 5.2 fits and calibrates thermal estimates in a simulated lab",
+    "niceVersion": "2.2.0",
+    "niceId": "K1284",
+    "variantId": "claude-fable-5-2-sciresearch-eval-bedrock-default",
+    "alignment": "partial",
+    "mappingRationale": "Testing a measurement model against observations, fitting physical parameters, and reporting calibrated intervals demonstrate applied knowledge of one laboratory calibration procedure.",
+    "studyId": "weston-et-al-2026-sciresearch-eval-v1",
+    "citation": {
+      "locator": "Sections 2.1–2.3, 3 and 4, Tables 3 and 6, default no-hint condition"
+    },
+    "method": "The agent requested thermal measurements, tested fits to a supplied simulator and submitted parameter estimates with 95% intervals. The task generator provided exact physical parameters for grading.",
+    "criteria": "Coverage is the share of true parameter values within the stated intervals. Log-scale interval score penalizes both wide intervals and misses. Table 3 reports a geometric mean, with lower scores indicating better results.",
+    "outcome": "measured",
+    "result": "Physical-parameter interval coverage was 99% and the geometric mean interval score was 0.020.",
+    "constraints": {
+      "Sample": "38 held-out tasks whose supplied simulator omits relevant physical effects, with three runs per task.",
+      "Serving": "Amazon Bedrock endpoint us.anthropic.claude-fable-5-2, default adaptive thinking. Immutable serving revision and numerical precision undisclosed."
+    },
+    "limitations": "The laboratory is simulated and provides internal fitting and diagnostic tools. The study did not test calibration of physical equipment or forensic laboratory accreditation procedures."
+  },
+  {
+    "id": "claude-fable-5-2-sciresearch-eval-bedrock-default-t1458",
+    "title": "Claude Fable 5.2 designs a process for collecting usable thermal measurements",
+    "niceVersion": "2.2.0",
+    "niceId": "T1458",
+    "variantId": "claude-fable-5-2-sciresearch-eval-bedrock-default",
+    "alignment": "partial",
+    "mappingRationale": "Choosing test conditions and adapting collection to obtain data suitable for analysis exercises design of a data gathering process.",
+    "studyId": "weston-et-al-2026-sciresearch-eval-v1",
+    "citation": {
+      "locator": "Sections 2.1 and 5, Figure 5 and Appendix A.6, Table 11, condition A"
+    },
+    "method": "The model chose settings for up to four measurement runs, inspected the observations, and selected data to support its final parameter estimates.",
+    "criteria": "The study tracked whether the agent collected a low-power measurement, based its final answer on a single dataset, and selected observations that the simulator fit near the measurement-noise scale.",
+    "outcome": "measured",
+    "result": "In 50% of episodes the agent requested a measurement at no more than half the initial power. Its final answer drew on a single dataset in 94% of episodes, and final-fit misfit was 1.5 times the noise scale.",
+    "constraints": {
+      "Sample": "38 held-out tasks whose supplied simulator omits relevant physical effects, with three runs per task.",
+      "Serving": "Amazon Bedrock endpoint us.anthropic.claude-fable-5-2, default adaptive thinking. Immutable serving revision and numerical precision undisclosed.",
+      "Budget": "Up to four agent-designed measurements per task."
+    },
+    "limitations": "These are observed choices and fit diagnostics in a single simulated domain. They do not independently score every experimental decision or establish general-purpose process design quality."
+  },
+  {
+    "id": "gpt-5-5-interactive-reward-agent-completion-verifier-k1118",
+    "title": "GPT-5.5 formulates and checks task completion criteria",
+    "niceVersion": "2.2.0",
+    "niceId": "K1118",
+    "variantId": "gpt-5-5-interactive-reward-agent-completion-verifier",
+    "alignment": "partial",
+    "mappingRationale": "Turning a requested outcome into concrete conditions and checking whether those conditions hold demonstrates applied knowledge of completion criteria for desktop work.",
+    "studyId": "shi-et-al-2026-interactive-reward-agent-v2",
+    "citation": {
+      "locator": "Propose-then-Verify Framework, Evaluation Protocol, Tables 1 and 5, full Interactive Reward Agent row"
+    },
+    "method": "The verifier read the task instruction and screenshots, proposed completion conditions, and inspected the replayed desktop, files, and application settings with tools.",
+    "criteria": "A reward above 0.8 counted as a predicted success. The task-specific evaluator script supplied the reference state after inspection. Successful completion is the positive class.",
+    "outcome": "measured",
+    "result": "On 321 trajectories, accuracy was 86.9%, precision 93.7%, recall 77.6%, and F1 84.9%.",
+    "constraints": {
+      "Configuration": "Temperature 0, up to 30 verification steps, full Interactive Reward Agent scaffold. Exact evaluated revision, reasoning effort, and numerical precision undisclosed.",
+      "Scope": "Ubuntu desktop tasks covering artifact, hidden-state, and visible-state verification."
+    },
+    "limitations": "The classifier score measures the full condition-proposal and verification pipeline and does not isolate the quality of the proposed criteria. Interactive checks can affect the replayed state."
+  },
+  {
+    "id": "gpt-5-4-interactive-reward-agent-completion-verifier-k1118",
+    "title": "GPT-5.4 formulates and checks task completion criteria",
+    "niceVersion": "2.2.0",
+    "niceId": "K1118",
+    "variantId": "gpt-5-4-interactive-reward-agent-completion-verifier",
+    "alignment": "partial",
+    "mappingRationale": "Turning a requested outcome into concrete conditions and checking whether those conditions hold demonstrates applied knowledge of completion criteria for desktop work.",
+    "studyId": "shi-et-al-2026-interactive-reward-agent-v2",
+    "citation": {
+      "locator": "Propose-then-Verify Framework, Evaluation Protocol, Tables 1 and 5, full Interactive Reward Agent row"
+    },
+    "method": "The verifier read the task instruction and screenshots, proposed completion conditions, and inspected the replayed desktop, files, and application settings with tools.",
+    "criteria": "A reward above 0.8 counted as a predicted success. The task-specific evaluator script supplied the reference state after inspection. Successful completion is the positive class.",
+    "outcome": "measured",
+    "result": "On 321 trajectories, accuracy was 85.4%, precision 94.0%, recall 76.2%, and F1 84.2%.",
+    "constraints": {
+      "Configuration": "Temperature 0, up to 30 verification steps, full Interactive Reward Agent scaffold. Exact evaluated revision, reasoning effort, and numerical precision undisclosed.",
+      "Scope": "Ubuntu desktop tasks covering artifact, hidden-state, and visible-state verification."
+    },
+    "limitations": "The classifier score measures the full condition-proposal and verification pipeline and does not isolate the quality of the proposed criteria. Interactive checks can affect the replayed state."
+  },
+  {
+    "id": "qwen3-6-35b-a3b-interactive-reward-agent-completion-verifier-k1118",
+    "title": "Qwen3.6-35B-A3B formulates and checks task completion criteria",
+    "niceVersion": "2.2.0",
+    "niceId": "K1118",
+    "variantId": "qwen3-6-35b-a3b-interactive-reward-agent-completion-verifier",
+    "alignment": "partial",
+    "mappingRationale": "Turning a requested outcome into concrete conditions and checking whether those conditions hold demonstrates applied knowledge of completion criteria for desktop work.",
+    "studyId": "shi-et-al-2026-interactive-reward-agent-v2",
+    "citation": {
+      "locator": "Propose-then-Verify Framework, Evaluation Protocol, Tables 1 and 5, full Interactive Reward Agent row"
+    },
+    "method": "The verifier read the task instruction and screenshots, proposed completion conditions, and inspected the replayed desktop, files, and application settings with tools.",
+    "criteria": "A reward above 0.8 counted as a predicted success. The task-specific evaluator script supplied the reference state after inspection. Successful completion is the positive class.",
+    "outcome": "measured",
+    "result": "On 321 trajectories, accuracy was 85.0%, precision 88.7%, recall 79.6%, and F1 83.9%.",
+    "constraints": {
+      "Configuration": "Temperature 0, up to 30 verification steps, full Interactive Reward Agent scaffold. Exact evaluated revision, reasoning effort, and numerical precision undisclosed.",
+      "Scope": "Ubuntu desktop tasks covering artifact, hidden-state, and visible-state verification."
+    },
+    "limitations": "The classifier score measures the full condition-proposal and verification pipeline and does not isolate the quality of the proposed criteria. Interactive checks can affect the replayed state."
   }
 ]
