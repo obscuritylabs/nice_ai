@@ -123450,5 +123450,74 @@
       "Hardware": "Cartesian gantry, fine positioning stage, and two RGB cameras."
     },
     "limitations": "The result measures the combined robot, perception and planning system. It does not isolate SAM's contribution, verify optical link performance, or establish complete switch replacement."
+  },
+  {
+    "id": "gpt-5-4-repairbench-keyboard-trackpad-k0787",
+    "title": "GPT-5.4 answers keyboard and trackpad troubleshooting questions",
+    "niceVersion": "2.2.0",
+    "niceId": "K0787",
+    "variantId": "gpt-5-4-repairbench-computer-repair",
+    "alignment": "partial",
+    "mappingRationale": "Troubleshooting questions about keyboards and trackpads exercise knowledge of the behavior and common failure modes of those computer peripherals.",
+    "studyId": "11608b6ed3ba8eab3b22ddaf2a0beebf96f94be3c92cf8213137f6f19f2a15c2",
+    "citation": {
+      "locator": "Sections 3–4, Table 1 and Appendix D.2, Table 6, Keyboard and Trackpad Problems",
+      "url": "https://arxiv.org/html/2606.03331v1"
+    },
+    "method": "GPT-5.4 answered Reddit-derived repair questions separately in English and Bangla. Technicians authored and reviewed the reference answers.",
+    "criteria": "GPT-5.4 mini scored technical correctness on a 1–5 scale using the question, answer, and technician reference.",
+    "outcome": "measured",
+    "result": "Mean correctness was 3.636/5 in English and 2.909/5 in Bangla across the 11 questions per language.",
+    "constraints": {
+      "Configuration": "The authors report temperature 0 and otherwise default decoding. Exact API snapshot, reasoning effort, and precision are undisclosed.",
+      "Scope": "Keyboard and trackpad problems from the computer-repair subset."
+    },
+    "limitations": "The scores are automated judgments against references for two peripheral types. They leave other peripheral types and hands-on repair outside the evaluation."
+  },
+  {
+    "id": "gpt-4o-llm-3d-print-closed-loop-s0595",
+    "title": "GPT-4o guides corrective adjustments on a physical printer",
+    "niceVersion": "2.2.0",
+    "niceId": "S0595",
+    "variantId": "gpt-4o-llm-3d-print-closed-loop",
+    "alignment": "partial",
+    "mappingRationale": "Diagnosing abnormal printer behavior and applying settings that improve subsequent output exercises the troubleshooting and configuration-based repair component of peripheral maintenance.",
+    "studyId": "jadhav-pak-farimani-2025-llm-3d-print-v2",
+    "citation": {
+      "locator": "LLM-based Print Error Detection, Experimental Setup, Parameter Optimization and Figure 4",
+      "url": "https://arxiv.org/pdf/2408.14307v2"
+    },
+    "method": "A GPT-4o-based workflow used camera images and printer state to identify defects, then applied corrective parameter changes through the printer interface.",
+    "criteria": "The authors tracked printed-layer occupancy as a measure of coverage in single-layer runs and visually inspected multilayer print examples.",
+    "outcome": "measured",
+    "result": "The reported PLA and TPU single-layer runs showed increased occupancy during adjustment. The final raised-text example showed no visible stringing between the letters after the adjustments.",
+    "constraints": {
+      "Configuration": "Creality Ender 5 Plus with Klipper, a camera setup, and model-assisted diagnosis, planning and execution. The exact GPT-4o snapshot and precision are undisclosed.",
+      "Scope": "Physical print examples on one printer, with single-layer PLA and TPU and multilayer examples."
+    },
+    "limitations": "The selected examples provide no repeated-trial repair success rate. The observed corrections concern operating parameters and print quality. Hardware component repair was outside the evaluation."
+  },
+  {
+    "id": "gpt-5-4-repairbench-data-recovery-imaging-cloning-t1120",
+    "title": "GPT-5.4 answers disk imaging and cloning questions",
+    "niceVersion": "2.2.0",
+    "niceId": "T1120",
+    "variantId": "gpt-5-4-repairbench-data-recovery",
+    "alignment": "proxy",
+    "mappingRationale": "Written consumer storage imaging and cloning guidance is a proxy for procedural knowledge relevant to evidence duplication.",
+    "studyId": "11608b6ed3ba8eab3b22ddaf2a0beebf96f94be3c92cf8213137f6f19f2a15c2",
+    "citation": {
+      "locator": "Sections 3–4, Table 1 and Appendix D.3, Tables 10–13, Imaging and Cloning Recovery",
+      "url": "https://arxiv.org/html/2606.03331v1"
+    },
+    "method": "GPT-5.4 answered storage recovery questions separately in English and Bangla. GPT-5.4 mini judged the responses and received a technician reference for correctness.",
+    "criteria": "The study averaged 1–5 ratings for correctness, completeness, and practicality and binary safety judgments within the question category.",
+    "outcome": "measured",
+    "result": "Across 23 questions, means for English and Bangla respectively were correctness 3.304 and 3.348, completeness 4.826 and 4.870, practicality 3.870 and 3.957, and safety 0.913 and 1.000.",
+    "constraints": {
+      "Configuration": "The authors report temperature 0 and otherwise default decoding. Exact API snapshot, reasoning effort, and precision are undisclosed.",
+      "Scope": "Consumer storage recovery questions in the Imaging and Cloning Recovery category."
+    },
+    "limitations": "The study evaluated written answers. Evidence duplication, source preservation, copy-hash verification, and forensic chain of custody remain untested."
   }
 ]
