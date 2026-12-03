@@ -25,7 +25,21 @@ URL fragment to run the standalone browser checks.
 | `data/nice.json` | The official NIST export, preserved byte-for-byte |
 | `data/alignments.json` | Workbook alignments with work role, source cell, and unresolved entries |
 | `data/models.json` | Model families and exact variant metadata |
+| `data/studies.json` | Publication metadata keyed by stable study ID |
 | `data/evidence.json` | Cited findings, conditions, outcomes, and mapping rationale |
+
+For each finding, set `studyId` to an existing study ID or add a study with
+a permanent unique ID, authors, title, publisher, date, and DOI when available.
+Keep the ID when correcting publication details. Put the shared source URL on
+the study. Set `citation.locator` on every finding and `citation.url` when
+it cites a different source or the study has no shared URL.
+
+Review matching DOIs before adding a study. Reuse the ID for a duplicate
+citation. For separate revisions or evaluation releases with the same DOI,
+give each a distinct ID and an explicit `edition` that identifies the revision
+or release. Older in-flight findings with full inline citations still build.
+Migrated studies can list former citation hashes in `legacyIds` so those
+findings resolve to the curated study.
 
 Edit the source files under `data/`. Run `npm run data` to refresh a running
 development app after data edits, then reload. The build generates a catalog

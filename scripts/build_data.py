@@ -42,6 +42,63 @@ def index(items, field):
     return result
 
 
+PUBLICATION_FIELDS = ("title", "publisher", "date", "authors")
+
+
+def legacy_study_id(citation):
+    identity = [citation[field] for field in PUBLICATION_FIELDS]
+    return hashlib.sha256(json.dumps(identity).encode()).hexdigest()
+
+
+def resolve_studies(publications, evidence):
+    studies = index(publications, "id")
+    legacy_ids = {}
+    by_doi = defaultdict(list)
+    for study in publications:
+        identifier = study["id"]
+        for field in ("title", "publisher", "date"):
+            require_text(study.get(field), f"{field} for {identifier}")
+        authors = study.get("authors")
+        require(isinstance(authors, list) and authors, f"Missing authors for {identifier}")
+        for author in authors:
+            require_text(author, f"author for {identifier}")
+        if "url" in study:
+            require_url(study["url"])
+        if "doi" in study:
+            require_text(study["doi"], f"DOI for {identifier}")
+            by_doi[study["doi"].strip().casefold()].append(study)
+        for alias in [legacy_study_id(study), *study.get("legacyIds", [])]:
+            require(alias not in legacy_ids or legacy_ids[alias] == identifier,
+                    f"Ambiguous legacy citation for {identifier}")
+            legacy_ids[alias] = identifier
+
+    for doi, group in by_doi.items():
+        if len(group) > 1:
+            distinctions = set()
+            for study in group:
+                distinction = study.get("edition")
+                require_text(distinction, f"edition for shared DOI {doi} ({study['id']})")
+                distinctions.add(distinction.strip().casefold())
+            require(len(distinctions) == len(group), f"Duplicate edition for DOI {doi}")
+
+    resolved = []
+    for record in evidence:
+        citation = record["citation"]
+        if "studyId" in record:
+            identifier = record["studyId"]
+            require(identifier in studies, f"Unknown study {identifier} for {record['id']}")
+            require(set(citation) <= {"locator", "url"}, f"Unexpected citation fields for {record['id']}")
+        else:
+            legacy = legacy_study_id(citation)
+            identifier = legacy_ids.get(legacy, legacy)
+        if identifier in studies:
+            study = studies[identifier]
+            publication = {k: study[k] for k in (*PUBLICATION_FIELDS, "doi", "url") if k in study}
+            citation = {**publication, **{k: citation[k] for k in ("url", "locator") if k in citation}}
+        resolved.append({**record, "studyId": identifier, "citation": citation})
+    return resolved
+
+
 def make_catalog(nice, models, evidence, workbook):
     version = nice["documents"][0]["version"]
     nodes = index(nice["elements"], "element_identifier")
@@ -109,8 +166,10 @@ def make_catalog(nice, models, evidence, workbook):
         for author in authors:
             require_text(author, f"author for {identifier}")
 
-        key = (citation["title"], citation["publisher"], citation["date"], tuple(authors))
-        study = studies.setdefault(key, len(studies))
+        study_id = record["studyId"]
+        if study_id not in studies:
+            studies[study_id] = (len(studies), {"id": study_id, **{k: citation[k] for k in PUBLICATION_FIELDS}})
+        study = studies[study_id][0]
         summary = {field: record[field] for field in ("id", "title", "niceId", "variantId", "alignment", "outcome")}
         summaries.append({**summary, "study": study, "chunk": position // CHUNK_SIZE})
 
@@ -127,10 +186,7 @@ def make_catalog(nice, models, evidence, workbook):
                    for key, model in model_index.items()},
         "variants": variants,
         "alignments": workbook["alignments"],
-        # The link ID follows the citation identity across changes to evidence order.
-        "studies": [{"id": hashlib.sha256(json.dumps((title, publisher, date, authors)).encode()).hexdigest(),
-                     "title": title, "publisher": publisher, "date": date, "authors": authors}
-                    for title, publisher, date, authors in studies],
+        "studies": [study for _, study in studies.values()],
         "evidence": summaries,
     }
 
@@ -148,6 +204,9 @@ def main():
     raw = {name: (SOURCES / f"{name}.json").read_bytes() for name in ("nice", "models", "evidence", "alignments")}
     require(hashlib.sha256(raw["nice"]).hexdigest() == NICE_SHA256, "Official NICE JSON checksum changed")
     data = {name: json.loads(content) for name, content in raw.items()}
+    study_file = SOURCES / "studies.json"
+    publications = json.loads(study_file.read_bytes()) if study_file.exists() else []
+    data["evidence"] = resolve_studies(publications, data["evidence"])
     catalog = make_catalog(data["nice"], data["models"], data["evidence"], data["alignments"])
     if args.offline:
         template = (ROOT / "scripts" / "offline.html").read_bytes()
