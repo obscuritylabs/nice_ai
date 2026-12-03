@@ -8,6 +8,7 @@ import {
 import { Button } from "./components/button";
 import { EvidenceGrid } from "./components/evidence-grid";
 import { evidenceRoute, FindingDetails, ModelDetails, modelRoute, NiceDetails, niceRoute, SourceLink } from "./components/details";
+import { pageSize, Pagination } from "./components/pagination";
 import "./style.css";
 
 const tabs = [
@@ -16,7 +17,8 @@ const tabs = [
   { view: "models", name: "Models", icon: Cpu },
 ] as const;
 const number = new Intl.NumberFormat();
-const browseFilterParams = [
+const browseParams = [
+  ["page", "browsePage"],
   ["q", "browseQ"],
   ["type", "browseType"],
   ["covered", "browseCovered"],
@@ -24,7 +26,7 @@ const browseFilterParams = [
 
 function browseSearch(params: URLSearchParams, fromDetail: boolean) {
   const search = new URLSearchParams();
-  for (const [listKey, detailKey] of browseFilterParams) {
+  for (const [listKey, detailKey] of browseParams) {
     const value = params.get(fromDetail ? detailKey : listKey);
     if (value) search.set(fromDetail ? listKey : detailKey, value);
   }
@@ -89,6 +91,7 @@ function Workspace({ catalog }: { catalog: Catalog }) {
   const showingEvidence = view === "evidence" || !!(node || model || variant);
   function changeFilter(key: string, value: string, replace = false) {
     const next = new URLSearchParams(params);
+    if (!showingEvidence && key !== "page") next.delete("page");
     if (value) next.set(key, value);
     else next.delete(key);
     setParams(next, { replace });
@@ -157,6 +160,18 @@ function Workspace({ catalog }: { catalog: Catalog }) {
       (!kind || entry.kind === kind) && (!covered || entry.counts.total) && matches(entry.terms.join(" ").toLowerCase(), query),
     );
   }, [catalog, showingEvidence, covered, kind, query, view]);
+
+  const pageCount = Math.max(1, Math.ceil(entities.length / pageSize));
+  const rawPage = params.get("page");
+  const page = rawPage && /^\d+$/.test(rawPage) ? Math.max(1, Math.min(Number(rawPage), pageCount)) : 1;
+  const canonicalPage = page === 1 ? null : String(page);
+  useEffect(() => {
+    if (showingEvidence || rawPage === canonicalPage) return;
+    const next = new URLSearchParams(params);
+    if (canonicalPage) next.set("page", canonicalPage);
+    else next.delete("page");
+    setParams(next, { replace: true });
+  }, [showingEvidence, rawPage, canonicalPage, params, setParams]);
 
   const panelTitle = finding?.title ?? (node && nodeLabel(id, node)) ?? model?.name ??
     (variant && variantLabel(variant, catalog.models.get(variant.modelId)!));
@@ -234,7 +249,7 @@ function Workspace({ catalog }: { catalog: Catalog }) {
           </Filters>
           {showingEvidence ? <EvidenceGrid key={`${view}-${scopeTitle ? id : ""}`} catalog={catalog} records={records}
             selected={findingId} href={findingHref} compact={!!panelTitle} /> :
-            entities.length ? <ul className="entity-list">{entities.map(entry => <li key={entry.id}>
+            entities.length ? <><ul className="entity-list">{entities.slice((page - 1) * pageSize, page * pageSize).map(entry => <li key={entry.id}>
               <Link to={`${view === "nice" ? niceRoute(entry.id) : modelRoute(entry.id)}${detailSearch}`}>
                 <span className="entity-copy">
                   <strong>{entry.title}</strong>
@@ -242,7 +257,11 @@ function Workspace({ catalog }: { catalog: Catalog }) {
                 </span>
                 <span className="entity-count">{mappingLabel(entry.counts)}</span>
               </Link>
-            </li>)}</ul> : <p className="empty-state">No catalog entries match these filters.</p>}
+            </li>)}</ul>
+              <Pagination page={page} pageCount={pageCount}
+                onPrevious={() => changeFilter("page", page === 2 ? "" : String(page - 1))}
+                onNext={() => changeFilter("page", String(page + 1))} />
+            </> : <p className="empty-state">No catalog entries match these filters.</p>}
         </section>
         {panelTitle && <Panel title={panelTitle} closeTo={closeTo}>
           {finding ? <FindingDetails catalog={catalog} record={finding} />
