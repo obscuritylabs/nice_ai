@@ -62,7 +62,7 @@ type CatalogIndex = {
   nodes: Record<string, Node>;
   models: Record<string, Model>;
   variants: Record<string, Variant>;
-  studies: Study[];
+  studies: (Study & { id: string })[];
   alignments: Alignment[];
   evidence: Evidence[];
   chunks: string[];

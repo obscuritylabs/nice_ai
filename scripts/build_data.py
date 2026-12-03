@@ -127,7 +127,9 @@ def make_catalog(nice, models, evidence, workbook):
                    for key, model in model_index.items()},
         "variants": variants,
         "alignments": workbook["alignments"],
-        "studies": [{"title": title, "publisher": publisher, "date": date, "authors": authors}
+        # The link ID follows the citation identity across changes to evidence order.
+        "studies": [{"id": hashlib.sha256(json.dumps((title, publisher, date, authors)).encode()).hexdigest(),
+                     "title": title, "publisher": publisher, "date": date, "authors": authors}
                     for title, publisher, date, authors in studies],
         "evidence": summaries,
     }
