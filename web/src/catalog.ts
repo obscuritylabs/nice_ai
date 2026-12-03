@@ -5,8 +5,13 @@ export const kinds = {
   task: "Task",
   knowledge: "Knowledge",
   skill: "Skill",
-  sort: "Sort",
 };
+
+type MetadataKind = "opm_code" | "sort";
+
+export function isMetadataKind(kind: string): kind is MetadataKind {
+  return kind === "opm_code" || kind === "sort";
+}
 
 export const alignmentLabels = { direct: "Direct", partial: "Partial", proxy: "Proxy" };
 export const outcomeLabels = { measured: "Measured", met: "Met", "not met": "Not met", mixed: "Mixed" };
@@ -58,7 +63,7 @@ type CatalogIndex = {
   version: string;
   niceSource: string;
   workbookSource: string;
-  nodes: Record<string, Omit<Node, "kind"> & { kind: Node["kind"] | "opm_code" }>;
+  nodes: Record<string, Omit<Node, "kind"> & { kind: Node["kind"] | MetadataKind }>;
   models: Record<string, Model>;
   variants: Record<string, Variant>;
   studies: (Study & { id: string })[];
@@ -100,17 +105,20 @@ async function fetchAsset<T>(filename: string): Promise<T> {
 export async function loadCatalog() {
   const raw = await fetchAsset<CatalogIndex>("index.json");
   const nodes = new Map<string, Node>();
-  const legacyRoleLinks = new Map<string, string>();
+  const legacyNiceLinks = new Map<string, string>();
   for (const [id, node] of Object.entries(raw.nodes)) {
-    if (node.kind === "opm_code") {
-      const roleId = node.related.find(relatedId => raw.nodes[relatedId]?.kind === "work_role");
-      if (roleId) legacyRoleLinks.set(id, roleId);
+    if (isMetadataKind(node.kind)) {
+      const targetId = node.related.find(relatedId => {
+        const target = raw.nodes[relatedId];
+        return target && !isMetadataKind(target.kind);
+      });
+      if (targetId) legacyNiceLinks.set(id, targetId);
       continue;
     }
     nodes.set(id, {
       ...node,
       kind: node.kind,
-      related: node.related.filter(relatedId => raw.nodes[relatedId]?.kind !== "opm_code"),
+      related: node.related.filter(relatedId => !isMetadataKind(raw.nodes[relatedId]?.kind)),
     });
   }
   const models = new Map(Object.entries(raw.models));
@@ -172,7 +180,7 @@ export async function loadCatalog() {
 
   return {
     version: raw.version, niceSource: raw.niceSource, workbookSource: raw.workbookSource, studies: raw.studies,
-    nodes, legacyRoleLinks, models, variants, records, byStatement, byVariant, byTaskAlignment, byStatementAlignment,
+    nodes, legacyNiceLinks, models, variants, records, byStatement, byVariant, byTaskAlignment, byStatementAlignment,
     relatedEvidence, nodeCounts, modelCounts, evidenceTerms, loadFinding, loadCard,
   };
 }
