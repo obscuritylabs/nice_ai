@@ -35,14 +35,15 @@ function Filters({ children }: { children: ReactNode }) {
   return <div className="filters">{children}</div>;
 }
 
-function Select({ label, value, options, onChange }: {
+function Select({ label, value, options, onChange, className = "filter" }: {
   label: string;
   value: string;
   options: Record<string, string>;
   onChange: (value: string) => void;
+  className?: string;
 }) {
   const id = useId();
-  return <div className="filter">
+  return <div className={className}>
     <label htmlFor={id}>{label}</label>
     <select id={id} value={value} onChange={event => onChange(event.target.value)}>
       {Object.entries(options).map(([id, text]) => <option key={id} value={id}>{text}</option>)}
@@ -75,6 +76,7 @@ function Workspace({ catalog }: { catalog: Catalog }) {
   const kind = params.get("type") ?? "";
   const alignment = params.get("alignment") ?? "";
   const outcome = params.get("outcome") ?? "";
+  const studyId = params.get("study") ?? "";
   const covered = params.get("covered") === "1";
   const nestedFinding = params.get("finding") ?? "";
   const findingId = view === "evidence" ? id : nestedFinding;
@@ -110,19 +112,39 @@ function Workspace({ catalog }: { catalog: Catalog }) {
     if (!["nice", "models", "evidence"].includes(segment)) navigate("/evidence", { replace: true });
   }, [segment, navigate]);
 
-  const records = useMemo(() => {
+  const scope = useMemo(() => {
     if (!showingEvidence) return [];
-    let scope = [...catalog.records.values()];
-    if (node) scope = catalog.relatedEvidence(id);
-    if (variant) scope = catalog.byVariant.get(id) ?? [];
-    if (model) scope = model.variants.flatMap(key => catalog.byVariant.get(key) ?? []);
-    return scope.filter(record =>
+    if (node) return catalog.relatedEvidence(id);
+    if (variant) return catalog.byVariant.get(id) ?? [];
+    if (model) return model.variants.flatMap(key => catalog.byVariant.get(key) ?? []);
+    return [...catalog.records.values()];
+  }, [catalog, showingEvidence, id, node, model, variant]);
+
+  const studyOptions = useMemo(() => {
+    const studies = [...new Set(scope.map(record => record.study))].map(index => catalog.studies[index]);
+    const labelCounts = new Map<string, number>();
+    const labels = studies.map(study => {
+      const label = `${study.title} (${study.publisher}, ${study.date})`;
+      labelCounts.set(label, (labelCounts.get(label) ?? 0) + 1);
+      return { study, label };
+    });
+    const entries = labels.map(({ study, label }) =>
+      [study.id, labelCounts.get(label) === 1 ? label : `${label} · ${study.authors.join(", ")}`] as const,
+    )
+      .sort(([, left], [, right]) => left.localeCompare(right));
+    return { "": "All studies", ...Object.fromEntries(entries) };
+  }, [catalog, scope]);
+
+  const { records, studyCount } = useMemo(() => {
+    const records = scope.filter(record =>
       (!kind || kind === catalog.nodes.get(record.niceId)?.kind) &&
       (!alignment || alignment === record.alignment) &&
       (!outcome || outcome === record.outcome) &&
+      (!studyId || studyId === catalog.studies[record.study].id) &&
       matches(catalog.evidenceTerms.get(record.id)!, query),
     );
-  }, [catalog, showingEvidence, id, kind, alignment, outcome, query, node, model, variant]);
+    return { records, studyCount: new Set(records.map(record => record.study)).size };
+  }, [catalog, scope, kind, alignment, outcome, studyId, query]);
 
   const entities = useMemo(() => {
     if (showingEvidence) return [];
@@ -191,8 +213,9 @@ function Workspace({ catalog }: { catalog: Catalog }) {
             <div>
               <h2 id="results-heading">{scopeTitle || (showingEvidence ? "Findings" : view === "nice" ? "Framework components" : "Model catalog")}</h2>
               <p className="muted" aria-live="polite">
-                {number.format(showingEvidence ? records.length : entities.length)} {showingEvidence ?
-                  records.length === 1 ? "finding" : "findings" : entities.length === 1 ? "result" : "results"}
+                {showingEvidence
+                  ? `${number.format(records.length)} ${records.length === 1 ? "finding" : "findings"} from ${number.format(studyCount)} ${studyCount === 1 ? "study" : "studies"}`
+                  : `${number.format(entities.length)} ${entities.length === 1 ? "result" : "results"}`}
                 {node && ["category", "work_role", "competency_area"].includes(node.kind) && " on related statements"}
               </p>
             </div>
@@ -214,6 +237,11 @@ function Workspace({ catalog }: { catalog: Catalog }) {
                 onChange={value => changeFilter("alignment", value)} />
               <Select label="Outcome" value={outcome} options={{ "": "All outcomes", ...outcomeLabels }}
                 onChange={value => changeFilter("outcome", value)} />
+              <Select label="Study" value={studyId} className="filter study-filter"
+                options={studyId && !Object.hasOwn(studyOptions, studyId)
+                  ? { ...studyOptions, [studyId]: "Study unavailable in this view" }
+                  : studyOptions}
+                onChange={value => changeFilter("study", value)} />
             </> : <>
               <Select label={view === "nice" ? "Component type" : "Entry type"} value={kind}
                 options={view === "nice" ? { "": "All components", ...kinds } : { "": "All entries", model: "Model families", variant: "Variants" }}
