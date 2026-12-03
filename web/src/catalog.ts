@@ -1,0 +1,168 @@
+export const kinds = {
+  category: "Category",
+  work_role: "Work role",
+  competency_area: "Competency area",
+  task: "Task",
+  knowledge: "Knowledge",
+  skill: "Skill",
+  opm_code: "OPM code",
+  sort: "Sort",
+};
+
+export const alignmentLabels = { direct: "Direct", partial: "Partial", proxy: "Proxy" };
+export const outcomeLabels = { measured: "Measured", met: "Met", "not met": "Not met", mixed: "Mixed" };
+export const statementKinds = new Set(["task", "knowledge", "skill"]);
+export const groupKinds = new Set(["category", "work_role", "competency_area"]);
+
+export type Node = {
+  kind: keyof typeof kinds;
+  title?: string;
+  text?: string;
+  related: string[];
+};
+
+export type Model = { name: string; publisher: string; source: string; variants: string[]; hasCard: boolean };
+export type Variant = {
+  modelId: string;
+  name: string;
+  format: string;
+  quantization?: string | null;
+  revision?: string | null;
+  source?: string;
+};
+export type Study = { title: string; publisher: string; authors: string[]; date: string };
+export type Citation = Study & { url: string; locator: string; doi?: string };
+export type Alignment = { roleId: string; taskId: string; statementId: string; cell: string };
+export type Evidence = {
+  id: string;
+  title: string;
+  niceId: string;
+  variantId: string;
+  alignment: keyof typeof alignmentLabels;
+  outcome: keyof typeof outcomeLabels;
+  study: number;
+  chunk: number;
+};
+export type Finding = Pick<Evidence, "id" | "title" | "niceId" | "variantId" | "alignment" | "outcome"> & {
+  niceVersion: string;
+  citation: Citation;
+  method: string;
+  criteria: string;
+  result: string;
+  constraints: Record<string, string>;
+  limitations: string;
+  mappingRationale: string;
+};
+export type ModelCard = { url: string; summary: string };
+
+type CatalogIndex = {
+  version: string;
+  niceSource: string;
+  workbookSource: string;
+  nodes: Record<string, Node>;
+  models: Record<string, Model>;
+  variants: Record<string, Variant>;
+  studies: Study[];
+  alignments: Alignment[];
+  evidence: Evidence[];
+  chunks: string[];
+};
+
+function groupBy<T>(items: Iterable<T>, key: (item: T) => string) {
+  const groups = new Map<string, T[]>();
+  for (const item of items) {
+    const id = key(item);
+    const group = groups.get(id) ?? [];
+    group.push(item);
+    groups.set(id, group);
+  }
+  return groups;
+}
+
+export function nodeLabel(id: string, node: Node) {
+  return node.title || node.text || id;
+}
+
+export function variantLabel(variant: Variant, model: Model) {
+  return model.name === variant.name ? model.name : `${model.name} · ${variant.name}`;
+}
+
+export function matches(searchable: string, query: string) {
+  return query.toLowerCase().trim().split(/\s+/).every(term => searchable.includes(term));
+}
+
+async function fetchAsset<T>(filename: string): Promise<T> {
+  const url = new URL(`catalog/${filename}`, new URL(import.meta.env.BASE_URL, window.location.href));
+  const response = await fetch(url);
+  if (!response.ok) throw new Error(`Catalog file unavailable (${response.status}).`);
+  return response.json();
+}
+
+export async function loadCatalog() {
+  const raw = await fetchAsset<CatalogIndex>("index.json");
+  const nodes = new Map(Object.entries(raw.nodes));
+  const models = new Map(Object.entries(raw.models));
+  const variants = new Map(Object.entries(raw.variants));
+  const records = new Map(raw.evidence.map(record => [record.id, record]));
+  const byStatement = groupBy(raw.evidence, record => record.niceId);
+  const byVariant = groupBy(raw.evidence, record => record.variantId);
+  const byTaskAlignment = groupBy(raw.alignments, record => record.taskId);
+  const byStatementAlignment = groupBy(raw.alignments, record => record.statementId);
+
+  function relatedEvidence(id: string): Evidence[] {
+    const node = nodes.get(id);
+    if (!node) return [];
+    if (!groupKinds.has(node.kind)) return byStatement.get(id) ?? [];
+    const related = node.related.flatMap(relatedId =>
+      node.kind === "category" && nodes.get(relatedId)?.kind === "work_role"
+        ? relatedEvidence(relatedId)
+        : byStatement.get(relatedId) ?? [],
+    );
+    return [...new Set(related)];
+  }
+
+  const nodeCounts = new Map([...nodes.keys()].map(id => [id, relatedEvidence(id).length]));
+  const modelCounts = new Map([...models].map(([id, model]) =>
+    [id, model.variants.reduce((count, variantId) => count + (byVariant.get(variantId)?.length ?? 0), 0)],
+  ));
+  const evidenceTerms = new Map(raw.evidence.map(record => {
+    const variant = variants.get(record.variantId)!;
+    const model = models.get(variant.modelId)!;
+    const node = nodes.get(record.niceId)!;
+    const study = raw.studies[record.study];
+    return [record.id, [record.id, record.title, record.niceId, node.title, node.text, record.variantId, variant.name,
+      variant.revision, variant.quantization, model.name, model.publisher, study.title, study.publisher,
+      study.date, ...study.authors].join(" ").toLowerCase()];
+  }));
+
+  const findingChunks = new Map<number, Promise<Record<string, Finding>>>();
+  let cards: Promise<Record<string, ModelCard>> | undefined;
+
+  async function loadFinding(record: Evidence) {
+    if (!findingChunks.has(record.chunk)) {
+      findingChunks.set(record.chunk, fetchAsset<Record<string, Finding>>(raw.chunks[record.chunk]).catch(error => {
+        findingChunks.delete(record.chunk);
+        throw error;
+      }));
+    }
+    const findings = await findingChunks.get(record.chunk)!;
+    if (!Object.hasOwn(findings, record.id)) throw new Error("This finding is missing from the published data.");
+    return findings[record.id];
+  }
+
+  async function loadCard(id: string) {
+    cards ??= fetchAsset<Record<string, ModelCard>>("model-cards.json").catch(error => {
+      cards = undefined;
+      throw error;
+    });
+    return (await cards)[id];
+  }
+
+  return {
+    version: raw.version, niceSource: raw.niceSource, workbookSource: raw.workbookSource, studies: raw.studies,
+    nodes, models, variants, records, byStatement, byVariant, byTaskAlignment, byStatementAlignment,
+    relatedEvidence, nodeCounts, modelCounts, evidenceTerms, loadFinding, loadCard,
+  };
+}
+
+export type Catalog = Awaited<ReturnType<typeof loadCatalog>>;

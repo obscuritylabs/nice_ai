@@ -1,0 +1,39 @@
+<!doctype html>
+<!-- AGENTS.md
+nice_ai is a client-side catalog for browsing NIST NICE statements, AI model
+variants, and evidence from public studies. Keep both browse paths usable:
+statement to evidence and exact model variant to evidence.
+
+- Curate pretty-printed JSON in data/models.json and data/evidence.json. Cite a
+  source for each model and variant and keep stable IDs for quantization,
+  revision, and reasoning configurations. Mark undisclosed details as unknown.
+- Link each evidence record to an exact variant and one Task, Knowledge, or
+  Skill in the pinned NICE release. Record authors, title, publisher, date,
+  source URL, locator, and DOI when available. Preserve method, criteria,
+  result, conditions, limitations, and direct/partial/proxy mapping rationale.
+  Use measured when the study gives no pass threshold. Role and competency
+  evidence refers to related statements.
+- Preserve data/nice.json byte-for-byte. Its official NIST export SHA-256 is
+  3ad1d9d7e0d6b32895cb569f86c3bc05af2937a68e96eab4d1c9b3d9fa6e575e.
+  For a NICE update, update the version pins and regenerate data/alignments.json
+  with python3 scripts/import_alignments.py /path/to/workbook.xlsx. Keep work
+  roles, source cells, and unresolved entries. Official sources:
+  https://csrc.nist.gov/csrc/media/Projects/cprt/documents/nice/v2-2-0_nf_components.json
+  https://www.nist.gov/document/nice-framework-components-v220
+- Run npm run check after editing. npm run dev serves the client-side app.
+  npm run build writes the GitHub Pages artifact to dist/. For offline browsing,
+  npm run build:offline creates offline/index.html. Open it with ?test to run
+  the embedded checks across both browse paths.
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Explore public AI evaluation evidence mapped to the NIST NICE Framework." />
+    <title>nice_ai · Evidence catalog</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/web/src/main.tsx"></script>
+  </body>
+</html>

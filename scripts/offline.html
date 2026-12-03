@@ -1,0 +1,789 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>nice_ai | Capability catalog</title>
+  <style>
+:root {
+  color-scheme: light;
+  font-family: system-ui, sans-serif;
+  background: #f4f7f9;
+  color: #172a37;
+  line-height: 1.55;
+  --border: #cfdae1;
+  --ink: #172a37;
+  --muted: #526572;
+  --accent: #085e59;
+}
+* { box-sizing: border-box; }
+body { margin: 0; overflow-wrap: anywhere; }
+[hidden] { display: none !important; }
+a { color: var(--accent); text-underline-offset: .2em; }
+:focus-visible { outline: 2px solid #08766f; outline-offset: 3px; }
+.frame { width: min(78rem, calc(100% - 3rem)); margin-inline: auto; }
+.site-header { background: #132d39; color: #fff; }
+.brand {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 1rem;
+  gap: 1rem;
+}
+.brand strong { font: 700 1.45rem ui-monospace, monospace; }
+.brand strong span { color: #93e2d0; }
+.brand a { color: #e0f2ee; font-size: .9rem; }
+main { padding-block: 2.5rem 3rem; }
+h1, h2, h3, h4, p { margin: 0 0 .65em; }
+h1 { font-size: clamp(2rem, 4vw, 3.4rem); line-height: 1.08; letter-spacing: -.04em; }
+h2 { line-height: 1.23; }
+h3 { margin-top: 1.5rem; }
+.intro, .muted { color: var(--muted); }
+.intro { max-width: 50rem; margin-bottom: 1.6rem; }
+#test-results { white-space: pre-wrap; }
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 1rem;
+}
+nav a {
+  padding: .65rem .85rem;
+  text-decoration: none;
+  color: var(--ink);
+  font-weight: 600;
+  border-bottom: 3px solid transparent;
+}
+nav a[aria-current] { color: var(--accent); border-color: var(--accent); }
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(16rem, 1fr) minmax(0, 2fr);
+  align-items: start;
+  gap: 1rem;
+}
+.browser, .detail {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: .65rem;
+  min-width: 0;
+}
+.filters, .detail { padding: 1.25rem; }
+.filters label {
+  display: block;
+  font-size: .9rem;
+  font-weight: 650;
+  margin-bottom: .25rem;
+}
+input[type="search"], select {
+  font: inherit;
+  color: var(--ink);
+  width: 100%;
+  padding: .65rem;
+  border: 1px solid #879eaa;
+  border-radius: .35rem;
+  background: #fff;
+}
+select {
+  appearance: none;
+  padding-right: 2rem;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--muted) 50%),
+    linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+  background-position: right 1rem center, right .65rem center;
+  background-size: .35rem .35rem;
+  background-repeat: no-repeat;
+}
+#nice-filters, .checkbox, #result-count { margin-top: .8rem; }
+#result-count { margin-bottom: 0; font-size: .9rem; }
+.results, .links { list-style: none; padding: 0; margin: 0; }
+.results { max-height: 32rem; overflow-y: auto; }
+.results li { border-top: 1px solid var(--border); }
+.results a {
+  display: block;
+  padding: .65rem 1.25rem;
+  text-decoration: none;
+  color: var(--ink);
+}
+.results a:hover, .results a[aria-current] { background: #e7f4f0; color: #0b514c; }
+.results a:focus-visible { outline-offset: -3px; }
+.results span, .meta { display: block; color: var(--muted); font-size: .875rem; }
+.detail { min-height: 16rem; }
+.meta { margin-bottom: .5rem; }
+.links { display: grid; gap: .45rem; margin-bottom: .7rem; }
+details { border-top: 1px solid var(--border); padding: .65rem 0; }
+summary { cursor: pointer; font-weight: 650; margin-bottom: .35rem; }
+dl {
+  display: grid;
+  grid-template-columns: minmax(7rem, 1fr) minmax(0, 3fr);
+  gap: .45rem 1rem;
+}
+dt { font-weight: 650; }
+dd { margin: 0; }
+@media (max-width: 46rem) {
+  .frame { width: calc(100% - 1.5rem); }
+  .workspace { grid-template-columns: 1fr; }
+  .results { max-height: 17rem; }
+  main { padding-top: 1.5rem; }
+}
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="frame brand">
+      <strong>nice<span>_</span>ai</strong>
+      <a id="source">NIST NICE</a>
+    </div>
+  </header>
+  <main class="frame">
+    <h1>Capability catalog</h1>
+    <p class="intro">
+      Explore NICE statements and see what model evaluations demonstrated,
+      how they were scored, and under which conditions.
+    </p>
+    <nav aria-label="Catalog views">
+      <a href="#nice" data-view="nice">NICE framework</a>
+      <a href="#models" data-view="models">AI models</a>
+      <a href="#evidence" data-view="evidence">Evidence</a>
+    </nav>
+    <div class="workspace" id="workspace" hidden>
+      <section class="browser" aria-label="Browse catalog">
+        <div class="filters">
+          <label for="search">Search catalog</label>
+          <input type="search" id="search" autocomplete="off">
+          <div id="nice-filters">
+            <label for="type">NICE component</label>
+            <select id="type"></select>
+            <label class="checkbox">
+              <input type="checkbox" id="with-evidence"> Has linked evidence
+            </label>
+          </div>
+          <p id="result-count" class="muted" role="status"></p>
+        </div>
+        <ul id="results" class="results"></ul>
+      </section>
+      <section class="detail" aria-label="Selected record" id="detail"></section>
+    </div>
+    <p id="status" role="status">Loading catalogs…</p>
+    <section id="test-report" hidden>
+      <h2>Catalog tests</h2>
+      <pre id="test-results" role="status">Running checks…</pre>
+    </section>
+  </main>
+
+<script type="module">
+// Catalog indexing and validation
+const niceSource =
+  "https://csrc.nist.gov/csrc/media/Projects/cprt/documents/nice/v2-2-0_nf_components.json";
+
+const types = {
+  category: "Work role categories",
+  work_role: "Work roles",
+  competency_area: "Competency areas",
+  task: "Tasks",
+  knowledge: "Knowledge",
+  skill: "Skills",
+  opm_code: "OPM codes",
+};
+
+const evidenceTypes = new Set(["task", "knowledge", "skill"]);
+
+function requireText(value, field) {
+  if (typeof value !== "string" || !value.trim()) throw new Error(`Missing ${field}`);
+}
+
+function requireSource(value) {
+  requireText(value, "source URL");
+  if (new URL(value).protocol !== "https:") {
+    throw new Error(`Expected an HTTPS source: ${value}`);
+  }
+}
+
+function uniqueIndex(items, key) {
+  const index = new Map();
+  for (const item of items) {
+    const id = key(item);
+    requireText(id, "record ID");
+    if (index.has(id)) throw new Error(`Duplicate ID: ${id}`);
+    index.set(id, item);
+  }
+  return index;
+}
+
+function indexBy(items, key) {
+  const index = new Map();
+  for (const item of items) {
+    const id = key(item);
+    if (!index.has(id)) index.set(id, []);
+    index.get(id).push(item);
+  }
+  return index;
+}
+
+function catalog(nice, models, evidence, workbook) {
+  const version = nice.documents[0].version;
+  const nodes = uniqueIndex(nice.elements, node => node.element_identifier);
+  const modelIndex = uniqueIndex(models, model => model.id);
+  const variants = uniqueIndex(models.flatMap(model => {
+    requireText(model.name, "model name");
+    requireText(model.publisher, "model publisher");
+    requireSource(model.source);
+    if (model.card) {
+      requireSource(model.card.url);
+      requireText(model.card.summary, "model card summary");
+    }
+    return model.variants.map(variant => {
+      requireText(variant.name, "variant name");
+      requireText(variant.format, "variant format");
+      if (variant.source) requireSource(variant.source);
+      return { ...variant, model };
+    });
+  }), variant => variant.id);
+  for (const id of variants.keys()) {
+    if (modelIndex.has(id)) throw new Error(`Model and variant share an ID: ${id}`);
+  }
+
+  const neighbors = new Map();
+  const connect = (from, to) => {
+    if (!neighbors.has(from)) neighbors.set(from, new Set());
+    neighbors.get(from).add(to);
+  };
+  for (const link of nice.relationships) {
+    const from = link.source_element_identifier;
+    const to = link.dest_element_identifier;
+    if (!nodes.has(from) || !nodes.has(to)) {
+      throw new Error(`Unresolved NIST link: ${from} → ${to}`);
+    }
+    connect(from, to);
+    connect(to, from);
+  }
+
+  requireSource(workbook.source);
+  if (workbook.version !== version) throw new Error("NICE workbook and JSON versions differ");
+  for (const { roleId, taskId, statementId, cell } of workbook.alignments) {
+    const statementType = nodes.get(statementId)?.element_type;
+    if (nodes.get(roleId)?.element_type !== "work_role"
+      || nodes.get(taskId)?.element_type !== "task"
+      || !["knowledge", "skill"].includes(statementType)
+      || !/^C[1-9]\d*$/.test(cell)) {
+      throw new Error(`Invalid workbook alignment: ${roleId} ${taskId} ${statementId} ${cell}`);
+    }
+  }
+
+  const records = uniqueIndex(evidence, record => record.id);
+  for (const record of evidence) {
+    const statementType = nodes.get(record.niceId)?.element_type;
+    if (record.niceVersion !== version || !evidenceTypes.has(statementType)) {
+      throw new Error(`Invalid NICE statement or version for ${record.id}`);
+    }
+    if (!variants.has(record.variantId)) throw new Error(`Unknown variant for ${record.id}`);
+    if (!["direct", "partial", "proxy"].includes(record.alignment)) {
+      throw new Error(`Invalid alignment for ${record.id}`);
+    }
+    if (!["met", "not met", "mixed", "measured"].includes(record.outcome)) {
+      throw new Error(`Invalid outcome for ${record.id}`);
+    }
+    for (const field of [
+      "title", "mappingRationale", "method", "criteria", "result", "limitations",
+    ]) {
+      requireText(record[field], `${field} for ${record.id}`);
+    }
+    const constraints = Object.entries(record.constraints ?? {});
+    if (!constraints.length) throw new Error(`Missing constraints for ${record.id}`);
+    for (const [label, value] of constraints) {
+      requireText(label, "constraint label");
+      requireText(value, `constraint ${label}`);
+    }
+    const citation = record.citation;
+    requireSource(citation.url);
+    for (const field of ["title", "publisher", "date", "locator"]) {
+      requireText(citation[field], field);
+    }
+    if (!Array.isArray(citation.authors) || !citation.authors.length) {
+      throw new Error(`Missing authors for ${record.id}`);
+    }
+    for (const author of citation.authors) requireText(author, "author");
+  }
+
+  return {
+    version, nodes, modelIndex, variants, neighbors, records,
+    byStatement: indexBy(evidence, record => record.niceId),
+    byVariant: indexBy(evidence, record => record.variantId),
+    workbookSource: workbook.source,
+    alignmentsByTask: indexBy(workbook.alignments, alignment => alignment.taskId),
+    alignmentsByStatement: indexBy(workbook.alignments, alignment => alignment.statementId),
+  };
+}
+
+// Catalog interface
+const workspace = document.querySelector("#workspace");
+const status = document.querySelector("#status");
+const search = document.querySelector("#search");
+const type = document.querySelector("#type");
+const withEvidence = document.querySelector("#with-evidence");
+const results = document.querySelector("#results");
+const detail = document.querySelector("#detail");
+
+const niceRoots = new Set(["category", "competency_area"]);
+const views = new Set(["nice", "models", "evidence"]);
+const filters = { nice: "", models: "", evidence: "" };
+let data;
+let view;
+let selection;
+let focusDetail = false;
+
+function element(tag, text, attrs = {}) {
+  const node = document.createElement(tag);
+  if (text !== null) node.textContent = text;
+  for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
+  return node;
+}
+
+function link(text, href) {
+  return element("a", text, { href });
+}
+
+function path(target, id) {
+  return `#${target}/${encodeURIComponent(id)}`;
+}
+
+function niceLabel(node) {
+  return node.title || node.text || `OPM code ${node.element_identifier}`;
+}
+
+function modelLabel(variant) {
+  return `${variant.model.name} · ${variant.name}`;
+}
+
+function countLabel(count) {
+  return `${count} evidence ${count === 1 ? "record" : "records"}`;
+}
+
+function appendList(parent, entries) {
+  const list = element("ul", null, { class: "links" });
+  for (const entry of entries) {
+    const item = element("li", null);
+    item.append(link(entry.label, entry.href));
+    if (entry.meta) item.append(element("span", entry.meta, { class: "meta" }));
+    list.append(item);
+  }
+  parent.append(list);
+}
+
+function section(parent, title, text) {
+  parent.append(element("h3", title), element("p", text));
+}
+
+function properties(values) {
+  const list = element("dl", null);
+  for (const [key, value] of Object.entries(values)) {
+    list.append(element("dt", key), element("dd", value ?? "Unspecified"));
+  }
+  return list;
+}
+
+function evidenceLinks(records) {
+  return records.map(record => ({
+    label: record.title,
+    href: path("evidence", record.id),
+    meta: `${modelLabel(data.variants.get(record.variantId))} · ` +
+      `${record.alignment} alignment · ${record.outcome}`,
+  }));
+}
+
+function descendantEvidence(node) {
+  const id = node.element_identifier;
+  const direct = data.byStatement.get(id) ?? [];
+  if (!niceRoots.has(node.element_type) && node.element_type !== "work_role") return direct;
+  const related = [];
+  for (const neighborId of data.neighbors.get(id) ?? []) {
+    const neighbor = data.nodes.get(neighborId);
+    if (node.element_type === "category" && neighbor.element_type === "work_role") {
+      related.push(...descendantEvidence(neighbor));
+    } else {
+      related.push(...(data.byStatement.get(neighborId) ?? []));
+    }
+  }
+  return [...new Set(related)];
+}
+
+function renderAlignments(node) {
+  const id = node.element_identifier;
+  const entries = data.alignmentsByTask.get(id) ?? data.alignmentsByStatement.get(id) ?? [];
+  if (!entries.length) return;
+
+  detail.append(element("h3", "Task alignments by work role"));
+  for (const roleId of new Set(entries.map(entry => entry.roleId))) {
+    const role = data.nodes.get(roleId);
+    const disclosure = element("details", null);
+    disclosure.open = true;
+    disclosure.append(
+      element("summary", niceLabel(role)),
+      link(roleId, path("nice", roleId)),
+      element("span", " · "),
+      link("NIST source workbook", data.workbookSource),
+    );
+    appendList(disclosure, entries.filter(entry => entry.roleId === roleId).map(entry => {
+      const relatedId = entry.taskId === id ? entry.statementId : entry.taskId;
+      return {
+        label: `${relatedId} · ${niceLabel(data.nodes.get(relatedId))}`,
+        href: path("nice", relatedId),
+        meta: `Workbook cell ${entry.cell}`,
+      };
+    }));
+    detail.append(disclosure);
+  }
+}
+
+function renderNice(node) {
+  const id = node.element_identifier;
+  if (node.title && node.text) detail.append(element("p", node.text));
+
+  const evidence = descendantEvidence(node);
+  const isGroup = niceRoots.has(node.element_type) || node.element_type === "work_role";
+  detail.append(element("h3", isGroup ? "Evidence on related statements" : "Linked evidence"));
+  if (evidence.length) {
+    appendList(detail, evidenceLinks(evidence));
+  } else {
+    detail.append(element("p", "No evidence has been cataloged here."));
+  }
+
+  detail.append(element("h3", "NIST relationships"));
+  const neighbors = [...(data.neighbors.get(id) ?? [])]
+    .map(key => data.nodes.get(key))
+    .filter(neighbor => types[neighbor.element_type])
+    .sort((a, b) => a.element_identifier.localeCompare(b.element_identifier));
+  if (!neighbors.length) {
+    detail.append(element("p", "This release lists no relationships for this item."));
+  }
+  for (const [kind, label] of Object.entries(types)) {
+    const group = neighbors.filter(neighbor => neighbor.element_type === kind);
+    if (!group.length) continue;
+    const disclosure = element("details", null);
+    if (kind === "work_role") disclosure.open = true;
+    disclosure.append(element("summary", `${label} (${group.length})`));
+    appendList(disclosure, group.map(neighbor => ({
+      label: `${neighbor.element_identifier} · ${niceLabel(neighbor)}`,
+      href: path("nice", neighbor.element_identifier),
+      meta: descendantEvidence(neighbor).length
+        ? countLabel(descendantEvidence(neighbor).length)
+        : null,
+    })));
+    detail.append(disclosure);
+  }
+  renderAlignments(node);
+}
+
+function renderModel(model) {
+  detail.append(element("p", model.publisher));
+  if (model.source !== model.card?.url) detail.append(link("Model source", model.source));
+  if (model.card) {
+    section(detail, "Model card", model.card.summary);
+    detail.append(link("Read the publisher’s model card", model.card.url));
+  }
+  detail.append(element("h3", "Variants"));
+  appendList(detail, model.variants.map(variant => ({
+    label: variant.name,
+    href: path("models", variant.id),
+    meta: `${variant.format} · ${countLabel((data.byVariant.get(variant.id) ?? []).length)}`,
+  })));
+}
+
+function renderVariant(variant) {
+  detail.append(link(variant.model.name, path("models", variant.model.id)));
+  detail.append(properties({
+    Format: variant.format,
+    Quantization: variant.quantization ??
+      (variant.format === "Hosted" ? "Not disclosed" : "Unspecified"),
+    Revision: variant.revision,
+  }));
+  detail.append(link("Variant source", variant.source ?? variant.model.source));
+  const records = data.byVariant.get(variant.id) ?? [];
+  detail.append(element("h3", "NICE statements with evidence"));
+  if (!records.length) {
+    detail.append(element("p", "No evidence has been cataloged for this variant."));
+  }
+  for (const id of new Set(records.map(record => record.niceId))) {
+    const node = data.nodes.get(id);
+    const heading = element("h4", null);
+    heading.append(link(`${id} · ${niceLabel(node)}`, path("nice", id)));
+    detail.append(heading);
+    appendList(detail, evidenceLinks(records.filter(record => record.niceId === id)));
+  }
+}
+
+function renderEvidence(record) {
+  const node = data.nodes.get(record.niceId);
+  const variant = data.variants.get(record.variantId);
+  appendList(detail, [
+    {
+      label: `${record.niceId} · ${niceLabel(node)}`,
+      href: path("nice", record.niceId),
+      meta: `NICE ${record.niceVersion}`,
+    },
+    { label: modelLabel(variant), href: path("models", variant.id) },
+  ]);
+  section(detail, "Observed result", record.result);
+  section(detail, "Success criteria", record.criteria);
+  section(detail, "Evaluation method", record.method);
+  detail.append(element("h3", "Test constraints"), properties(record.constraints));
+  section(detail, "Limitations", record.limitations);
+  section(detail, "NICE mapping rationale", record.mappingRationale);
+  const citation = record.citation;
+  detail.append(
+    element("h3", "Citation"),
+    element("p", `${citation.authors.join(", ")}. ${citation.title}. ` +
+      `${citation.publisher}, ${citation.date}.`),
+    element("p", citation.locator),
+    link("Read the original study", citation.url),
+  );
+  if (citation.doi) detail.append(properties({ DOI: citation.doi }));
+}
+
+function renderDetail() {
+  detail.replaceChildren();
+  const node = view === "nice" && data.nodes.get(selection);
+  const model = view === "models" && data.modelIndex.get(selection);
+  const variant = view === "models" && data.variants.get(selection);
+  const record = view === "evidence" && data.records.get(selection);
+  let title = "Select a record";
+  let meta;
+  if (node) {
+    title = niceLabel(node);
+    meta = `${node.element_identifier} · ${types[node.element_type]}`;
+  } else if (model || variant) {
+    title = model?.name ?? modelLabel(variant);
+  } else if (record) {
+    title = record.title;
+    meta = `${record.alignment} alignment · Outcome: ${record.outcome}`;
+  } else if (selection) {
+    title = "Record unavailable";
+  }
+  if (meta) detail.append(element("p", meta, { class: "meta" }));
+  const heading = element("h2", title, { tabindex: "-1" });
+  detail.append(heading);
+  if (node) renderNice(node);
+  else if (model) renderModel(model);
+  else if (variant) renderVariant(variant);
+  else if (record) renderEvidence(record);
+  else detail.append(element("p", "Choose an item from the catalog to review its details."));
+  if (focusDetail) {
+    heading.focus();
+    focusDetail = false;
+  }
+}
+
+function listEntries() {
+  if (view === "nice") {
+    return [...data.nodes.values()]
+      .filter(node => types[node.element_type])
+      .filter(node => type.value === "overview"
+        ? niceRoots.has(node.element_type)
+        : type.value === "all" || node.element_type === type.value)
+      .map(node => {
+        const count = descendantEvidence(node).length;
+        return {
+          id: node.element_identifier,
+          label: niceLabel(node),
+          keywords: node.text,
+          meta: `${node.element_identifier} · ${types[node.element_type]} · ${countLabel(count)}`,
+          hasEvidence: count > 0,
+        };
+      })
+      .filter(entry => !withEvidence.checked || entry.hasEvidence);
+  }
+  if (view === "models") {
+    return [...data.modelIndex.values()].flatMap(model => [
+      { id: model.id, label: model.name, meta: model.publisher },
+      ...model.variants.map(variant => ({
+        id: variant.id,
+        label: modelLabel(data.variants.get(variant.id)),
+        meta: `${variant.format} · ${countLabel((data.byVariant.get(variant.id) ?? []).length)}`,
+        keywords: [model.publisher, variant.quantization, variant.revision].join(" "),
+      })),
+    ]);
+  }
+  return [...data.records.values()].map(record => ({
+    id: record.id,
+    label: record.title,
+    meta: `${record.niceId} · ${record.alignment} alignment · ${record.outcome}`,
+    keywords: [
+      niceLabel(data.nodes.get(record.niceId)),
+      record.citation.title,
+      record.citation.publisher,
+      ...record.citation.authors,
+    ].join(" "),
+  }));
+}
+
+function renderResults() {
+  const words = search.value.trim().toLowerCase().split(/\s+/);
+  const entries = listEntries().filter(entry => {
+    const content = [entry.id, entry.label, entry.meta, entry.keywords].join(" ").toLowerCase();
+    return words.every(word => content.includes(word));
+  });
+  const items = entries.map(entry => {
+    const item = element("li", null);
+    const anchor = link(entry.label, path(view, entry.id));
+    if (entry.id === selection) anchor.setAttribute("aria-current", "true");
+    anchor.append(element("span", entry.meta));
+    item.append(anchor);
+    return item;
+  });
+  results.replaceChildren(...items);
+  document.querySelector("#result-count").textContent = entries.length
+    ? `${entries.length} matching ${entries.length === 1 ? "record" : "records"}`
+    : "No matching records";
+}
+
+function renderRoute(refreshResults = true) {
+  const params = location.hash.slice(1).split("/");
+  view = views.has(params[0]) ? params[0] : "nice";
+  try {
+    selection = decodeURIComponent(params[1] ?? "");
+  } catch {
+    selection = "";
+  }
+  search.value = filters[view];
+  document.querySelector("#nice-filters").hidden = view !== "nice";
+  for (const tab of document.querySelectorAll("[data-view]")) {
+    if (tab.dataset.view === view) tab.setAttribute("aria-current", "page");
+    else tab.removeAttribute("aria-current");
+  }
+  if (refreshResults) renderResults();
+  renderDetail();
+}
+
+function readCatalogData() {
+  return ["nice-data", "model-data", "evidence-data", "alignment-data"].map(id => {
+    return JSON.parse(document.getElementById(id).textContent);
+  });
+}
+
+function load(raw) {
+  data = catalog(...raw);
+  const source = document.querySelector("#source");
+  source.href = niceSource;
+  source.textContent = `NIST NICE ${data.version}`;
+  const typeOptions = {
+    overview: "Categories and competency areas",
+    all: "All NICE components",
+    ...types,
+  };
+  for (const [value, label] of Object.entries(typeOptions)) {
+    type.append(element("option", label, { value }));
+  }
+  search.addEventListener("input", () => {
+    filters[view] = search.value;
+    if (view === "nice" && search.value.trim() && type.value === "overview") type.value = "all";
+    renderResults();
+  });
+  for (const control of [type, withEvidence]) control.addEventListener("change", renderResults);
+  workspace.addEventListener("click", event => {
+    const anchor = event.target.closest("a[href^='#']");
+    if (!anchor || event.button !== 0 ||
+      event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    if (anchor.hash === location.hash) detail.querySelector("h2").focus();
+    else focusDetail = true;
+  });
+  window.addEventListener("hashchange", renderRoute);
+  renderRoute();
+  workspace.hidden = false;
+  status.hidden = true;
+}
+
+// Add ?test to the URL to check the embedded catalog and its rendered links.
+function checkBrowsePaths() {
+  const initialURL = location.href;
+
+  function openRoute(hash) {
+    history.replaceState(history.state, "", hash);
+    renderRoute(false);
+  }
+
+  function checkLink(hash) {
+    const anchor = [...detail.querySelectorAll("a")]
+      .find(link => link.getAttribute("href") === hash);
+    if (!anchor) throw new Error(`Missing link to ${hash} from ${location.hash}`);
+    return anchor.hash;
+  }
+
+  try {
+    for (const record of data.records.values()) {
+      const evidenceRoute = path("evidence", record.id);
+      const statementRoute = path("nice", record.niceId);
+      const variantRoute = path("models", record.variantId);
+
+      for (const route of [statementRoute, variantRoute]) {
+        openRoute(route);
+        openRoute(checkLink(evidenceRoute));
+        const hasResult = [...detail.querySelectorAll("p")]
+          .some(paragraph => paragraph.textContent === record.result);
+        if (detail.querySelector("h2").textContent !== record.title || !hasResult) {
+          throw new Error(`Wrong evidence displayed at ${evidenceRoute}`);
+        }
+        checkLink(statementRoute);
+        checkLink(variantRoute);
+      }
+    }
+  } finally {
+    history.replaceState(history.state, "", initialURL);
+    renderRoute();
+  }
+}
+
+function runTests(raw) {
+  checkBrowsePaths();
+  const [nice, , , workbook] = raw;
+  return [
+    "All catalog checks passed.",
+    `NICE ${data.version}: ${data.nodes.size} elements and ` +
+      `${nice.relationships.length} relationships`,
+    `${workbook.alignments.length} role-scoped workbook alignments and ` +
+      `${workbook.unresolved.length} unresolved workbook entries`,
+    `${data.modelIndex.size} models, ${data.variants.size} variants, ` +
+      `${data.records.size} cited evidence records`,
+    `Statement and model variant browse paths checked for all ` +
+      `${data.records.size} evidence records`,
+  ].join("\n");
+}
+
+const testing = new URLSearchParams(location.search).has("test");
+const testReport = document.querySelector("#test-report");
+const testResults = document.querySelector("#test-results");
+testReport.hidden = !testing;
+
+try {
+  const raw = readCatalogData();
+  load(raw);
+  if (testing) {
+    testResults.textContent = runTests(raw);
+    testReport.dataset.result = "pass";
+  }
+} catch (error) {
+  if (!data || workspace.hidden) status.textContent = `Catalog could not load. ${error.message}`;
+  if (testing) {
+    testResults.textContent = `Catalog check failed. ${error.message}`;
+    testReport.dataset.result = "fail";
+  }
+}
+</script>
+
+
+<script id="nice-data" type="application/json">
+{{nice}}
+</script>
+
+<script id="model-data" type="application/json">
+{{models}}
+</script>
+
+<script id="evidence-data" type="application/json">
+{{evidence}}
+</script>
+
+<script id="alignment-data" type="application/json">
+{{alignments}}
+</script>
+</body>
+</html>
