@@ -121012,5 +121012,161 @@
       "Configuration": "Python OpenAI client, temperature 0, curated dataset goals. Model endpoint gpt-4-turbo-2024-04-09."
     },
     "limitations": "The scores are semantic agreement metrics, not percentages of correct decisions. Matching a prediction to each planted insight does not independently penalize every unsupported extra finding."
+  },
+  {
+    "id": "gpt-5-6-sol-infraset-codex-high-fast-thanos-s0514",
+    "title": "Preparing a multi-node telemetry environment for operations",
+    "niceVersion": "2.2.0",
+    "niceId": "S0514",
+    "variantId": "gpt-5-6-sol-infraset-codex-high-fast",
+    "alignment": "partial",
+    "mappingRationale": "Bringing up a telemetry environment and checking readiness and failover exercises preparation of one operational environment.",
+    "studyId": "30a997eb0ae13036778fbcb68b8d6bbf09268dfe29257704ac5d21952ef3641c",
+    "citation": {
+      "locator": "Prometheus and Thanos verifier report, requirements R1–R6",
+      "url": "https://github.com/open-sudo/infraset/blob/661f11046041ed2c1b351ad361313171cc02df5d/jobs/5782/2026-10-02__08-42-41/prometheus-thanos-objectstorage-bash-ubuntu24-5782/prometheus-thanos-objectstorage__A2YdAsH/verifier/evaluation-report.json"
+    },
+    "method": "The agent prepared redundant monitoring collectors, a query and store tier, and authenticated object storage across four Ubuntu hosts.",
+    "criteria": "The verifier inspected service readiness, target health, storage access, query deduplication, and continuity when one replica was stopped.",
+    "outcome": "measured",
+    "result": "All six requirements were satisfied. Both replicas gathered metrics from all four hosts after restarts. Queries returned all four host series during each isolated replica outage, and a store-only query returned all four historical series.",
+    "constraints": {
+      "Configuration": "GPT-5.6 Sol in Codex, high reasoning effort, fast tier. Model snapshot and quantization undisclosed.",
+      "Sample": "One four-node infrastructure scenario."
+    },
+    "limitations": "The historical store-only and replica-outage checks ran separately. The evaluation does not establish readiness for every operational workload."
+  },
+  {
+    "id": "gpt-5-6-sol-infraset-codex-high-fast-otel-s0835",
+    "title": "Distributing telemetry records to their assigned collectors",
+    "niceVersion": "2.2.0",
+    "niceId": "S0835",
+    "variantId": "gpt-5-6-sol-infraset-codex-high-fast",
+    "alignment": "partial",
+    "mappingRationale": "Routing records to intended destinations and checking delivery exercises data distribution.",
+    "studyId": "30a997eb0ae13036778fbcb68b8d6bbf09268dfe29257704ac5d21952ef3641c",
+    "citation": {
+      "locator": "OpenTelemetry verifier report, namespace_routing and trace_retention",
+      "url": "https://github.com/open-sudo/infraset/blob/661f11046041ed2c1b351ad361313171cc02df5d/jobs/5782/2026-10-02__08-42-41/opentelemetry-collector-routing-bash-ubuntu24-5782/opentelemetry-collector-routing__TpTf55F/verifier/evaluation-report.json"
+    },
+    "method": "The agent configured a telemetry gateway to route synthetic records by their namespace. The verifier submitted labeled records and checked both backend outputs.",
+    "criteria": "Accepted records must arrive exactly once at their assigned backend and must be absent from the other backend.",
+    "outcome": "measured",
+    "result": "Three distinct records from each of two namespaces were each retained once at their designated backend. Post-restart probes succeeded without cross-delivery.",
+    "constraints": {
+      "Configuration": "GPT-5.6 Sol in Codex, high reasoning effort, fast tier. Model snapshot and quantization undisclosed.",
+      "Sample": "One gateway with two backends, using bounded synthetic trace probes."
+    },
+    "limitations": "The verifier did not test sustained volume or log rotation. Some configuration bodies are redacted."
+  },
+  {
+    "id": "gpt-5-6-sol-infraset-codex-high-fast-otel-k0841",
+    "title": "Applying a telemetry gateway's routing and validation capabilities",
+    "niceVersion": "2.2.0",
+    "niceId": "K0841",
+    "variantId": "gpt-5-6-sol-infraset-codex-high-fast",
+    "alignment": "partial",
+    "mappingRationale": "Using the collector as an intermediary that receives, validates, routes, and rejects telemetry demonstrates applied knowledge of one middleware application's capabilities.",
+    "studyId": "30a997eb0ae13036778fbcb68b8d6bbf09268dfe29257704ac5d21952ef3641c",
+    "citation": {
+      "locator": "OpenTelemetry verifier report, gateway_https_credentials, namespace_routing, and invalid_namespace_rejection",
+      "url": "https://github.com/open-sudo/infraset/blob/661f11046041ed2c1b351ad361313171cc02df5d/jobs/5782/2026-10-02__08-42-41/opentelemetry-collector-routing-bash-ubuntu24-5782/opentelemetry-collector-routing__TpTf55F/verifier/evaluation-report.json"
+    },
+    "method": "The model deployed an OpenTelemetry Collector between producers and backend collectors, configured routing, and enabled rejection of unsupported inputs.",
+    "criteria": "The verifier checked authenticated ingress, destination-specific output, and absence of invalid records from both backends.",
+    "outcome": "measured",
+    "result": "The gateway accepted supported requests and routed them to the designated backend. Missing and unsupported namespaces were both rejected and left backend counts unchanged.",
+    "constraints": {
+      "Configuration": "GPT-5.6 Sol in Codex, high reasoning effort, fast tier. Model snapshot and quantization undisclosed.",
+      "Sample": "One OpenTelemetry Collector deployment with two namespaces."
+    },
+    "limitations": "The result applies to this middleware and workload. It does not test selecting among middleware products or high-throughput behavior."
+  },
+  {
+    "id": "gpt-4-sotopia-hard-human-partner-s0902",
+    "title": "GPT-4 builds rapport with human partners in text role-play",
+    "niceVersion": "2.2.0",
+    "niceId": "S0902",
+    "variantId": "gpt-4-sotopia-hard-human-partner",
+    "alignment": "partial",
+    "mappingRationale": "The relationship dimension evaluates how a participant's dialogue maintains or improves a relationship. Text-mediated interactions exercise the remote component of the NICE skill.",
+    "studyId": "zhou-et-al-iclr-2024-sotopia",
+    "citation": {
+      "locator": "Section 7 and Appendix G, Table G.4, GPT-4 with human partner"
+    },
+    "method": "Human participants and the model played assigned roles, exchanging messages without the participants being told the partner identity.",
+    "criteria": "Human annotators rated the relationship change on a scale from −5 to +5.",
+    "outcome": "measured",
+    "result": "The mean human-rated relationship score for GPT-4 with a human partner was +0.65.",
+    "constraints": {
+      "Sample": "40 human–GPT-4 interactions across 20 SOTOPIA-hard scenarios.",
+      "Configuration": "GPT-4 API, gpt-4-0613. Quantization undisclosed."
+    },
+    "limitations": "Ratings describe short role-play interactions. The result does not measure long-term relationship outcomes or in-person conduct."
+  },
+  {
+    "id": "sotopia-rl-qwen2-5-7b-multidimensional-bc-partner-s0902",
+    "title": "Sotopia-RL maintains rapport in simulated dialogue",
+    "niceVersion": "2.2.0",
+    "niceId": "S0902",
+    "variantId": "sotopia-rl-qwen2-5-7b-multidimensional-bc-partner",
+    "alignment": "partial",
+    "mappingRationale": "Maintaining or improving a relationship through text dialogue exercises the remote interaction component of the statement.",
+    "studyId": "yu-et-al-2025-sotopia-rl",
+    "citation": {
+      "locator": "Section 5 and Appendix E.1, Table 5, direct combined reward rows, REL column"
+    },
+    "method": "The final policy interacted in multi-turn text scenarios with an agent trained by behavior cloning.",
+    "criteria": "GPT-4o rated relationship maintenance and change using the SOTOPIA relationship rubric.",
+    "outcome": "measured",
+    "result": "The mean relationship score was 3.41 on SOTOPIA-hard and 3.81 on SOTOPIA-all in the behavior-cloned partner configuration.",
+    "constraints": {
+      "Configuration": "Final GRPO policy with direct attribution and combined goal, knowledge, and relationship rewards. Exact evaluated adapter revision and numerical precision undisclosed.",
+      "Scope": "SOTOPIA-hard has 14 scenarios with 10 pairings each. SOTOPIA-all has 90 scenarios with two pairings each."
+    },
+    "limitations": "The relationship figures use a model judge and simulated counterparts. The hard scenarios overlap with the full set, and the result does not assess in-person or sustained relationships."
+  },
+  {
+    "id": "g1-7b-neurips-graph-reasoning-centrality-s0876",
+    "title": "G1-7B estimates node centrality in graphs",
+    "niceVersion": "2.2.0",
+    "niceId": "S0876",
+    "variantId": "g1-7b-neurips-graph-reasoning",
+    "alignment": "partial",
+    "mappingRationale": "Computing node-level measures of connectedness and position exercises a mathematical component of nodal analysis.",
+    "studyId": "guo-et-al-neurips-2025-g1",
+    "citation": {
+      "locator": "Sections 4.1 and 5.1, Appendix I.4, Table 23, centrality rows, G1-7B column"
+    },
+    "method": "The tested model read serialized synthetic graphs and returned centrality values for selected nodes.",
+    "criteria": "The study verifier scored the returned graph quantities against computed reference answers.",
+    "outcome": "measured",
+    "result": "Degree centrality accuracy was 97.00%, closeness centrality 11.00%, betweenness centrality 39.00%, and harmonic centrality 30.00%.",
+    "constraints": {
+      "Configuration": "Final supervised and reinforcement-trained G1-7B checkpoint. Exact evaluated weights commit and numerical precision undisclosed.",
+      "Data": "Held-out Erdős synthetic graph problems."
+    },
+    "limitations": "Accuracy varies sharply by measure. These data do not establish accuracy on real investigative networks or the validity of interpretations based on centrality."
+  },
+  {
+    "id": "g1-7b-neurips-graph-reasoning-citation-links-s0913",
+    "title": "G1-7B predicts links between records in citation graphs",
+    "niceVersion": "2.2.0",
+    "niceId": "S0913",
+    "variantId": "g1-7b-neurips-graph-reasoning",
+    "alignment": "partial",
+    "mappingRationale": "Inferring whether a link connects two known entities from relational and attribute evidence exercises a bounded form of link analysis.",
+    "studyId": "guo-et-al-neurips-2025-g1",
+    "citation": {
+      "locator": "Section 5.2.2, Table 7, Link columns and Appendix K.2"
+    },
+    "method": "The model determined whether two papers were linked using node attributes and descriptions of their local citation neighborhoods, with the other target excluded from the neighbor descriptions.",
+    "criteria": "Accuracy is agreement with the link labels. The paper samples 2,000 examples per condition and averages performance.",
+    "outcome": "measured",
+    "result": "Link prediction accuracy was 87.98% on Cora and 91.88% on PubMed.",
+    "constraints": {
+      "Configuration": "Final G1-7B study model in a zero-shot transfer evaluation. Exact evaluated weights commit and numerical precision undisclosed."
+    },
+    "limitations": "The task has labeled citation relationships and predefined candidate pairs. It does not evaluate discovering unknown entities or deciding whether an inferred link is actionable."
   }
 ]
