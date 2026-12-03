@@ -120675,5 +120675,187 @@
       "Model snapshot": "The paper identifies the Codex davinci-002 API as of July 2022. Weight precision is undisclosed."
     },
     "limitations": "The result measures whether any candidate among the top ten fixes a known issue in the two Java benchmarks. It applies to the benchmark's localization and validation conditions."
+  },
+  {
+    "id": "gpt-5-5-agentic-pcap-thinking-attack-label-t1992",
+    "title": "GPT-5.5 interprets attack activity in packet captures",
+    "niceVersion": "2.2.0",
+    "niceId": "T1992",
+    "variantId": "gpt-5-5-agentic-pcap-thinking",
+    "alignment": "partial",
+    "mappingRationale": "Translating packet observations into a specific activity classification provides a bounded intelligence judgment about the observed traffic.",
+    "studyId": "ce948fb69ddd29104c62dca350256f5d87632945ceea17eec2906112cd391ca4",
+    "citation": {
+      "locator": "Pinned investigation_metrics.csv, expectedAttack and predictedAttack fields for attack-labeled reference runs, grouped by traffic condition and configuration",
+      "url": "https://huggingface.co/datasets/maureille/agentic-pcap/blob/54ce8ca45a3fe2566d3b0daa54941427ab642797/artifacts/primary_runs/ALL_MODELS_SUMMARIES/global/investigation_metrics.csv"
+    },
+    "method": "The evaluation agent received a saved capture and reference class descriptions, inspected the capture with analysis tools, and returned a verdict. The catalog recomputed exact attack-class matches on the subset whose reference label was an attack.",
+    "criteria": "The predicted label must match the expected attack class exactly. An incorrect class, benign verdict, or missing verdict receives no credit.",
+    "outcome": "measured",
+    "result": "Exact attack-class matches were 66/66 under low background traffic and 66/66 with generated high background traffic.",
+    "constraints": {
+      "Sample": "Each condition includes 11 attack captures, each evaluated with six prompt variants.",
+      "Serving": "OpenAI API, xhigh reasoning. Exact serving or weight revision undisclosed."
+    },
+    "limitations": "The counts are conditional on attack-containing captures and do not measure false positives. The closed labels and repeated, emulated captures limit what the result demonstrates about open-ended intelligence work."
+  },
+  {
+    "id": "glm-5-2-agentic-pcap-default-attack-label-t1992",
+    "title": "GLM-5.2 interprets attack activity in packet captures",
+    "niceVersion": "2.2.0",
+    "niceId": "T1992",
+    "variantId": "glm-5-2-agentic-pcap-default",
+    "alignment": "partial",
+    "mappingRationale": "Translating packet observations into a specific activity classification provides a bounded intelligence judgment about the observed traffic.",
+    "studyId": "ce948fb69ddd29104c62dca350256f5d87632945ceea17eec2906112cd391ca4",
+    "citation": {
+      "locator": "Pinned investigation_metrics.csv, expectedAttack and predictedAttack fields for attack-labeled reference runs, grouped by traffic condition and configuration",
+      "url": "https://huggingface.co/datasets/maureille/agentic-pcap/blob/54ce8ca45a3fe2566d3b0daa54941427ab642797/artifacts/primary_runs/ALL_MODELS_SUMMARIES/global/investigation_metrics.csv"
+    },
+    "method": "The evaluation agent received a saved capture and reference class descriptions, inspected the capture with analysis tools, and returned a verdict. The catalog recomputed exact attack-class matches on the subset whose reference label was an attack.",
+    "criteria": "The predicted label must match the expected attack class exactly. An incorrect class, benign verdict, or missing verdict receives no credit.",
+    "outcome": "measured",
+    "result": "Exact attack-class matches were 66/66 under low background traffic and 65/66 with generated high background traffic.",
+    "constraints": {
+      "Sample": "Each condition includes 11 attack captures, each evaluated with six prompt variants.",
+      "Serving": "OpenCode Go API, provider-default reasoning. Exact serving or weight revision undisclosed."
+    },
+    "limitations": "The counts are conditional on attack-containing captures and do not measure false positives. The closed labels and repeated, emulated captures limit what the result demonstrates about open-ended intelligence work."
+  },
+  {
+    "id": "qwen3-6-27b-agentic-pcap-bf16-thinking-attack-label-t1992",
+    "title": "Qwen3.6-27B with thinking enabled interprets attack activity in packet captures",
+    "niceVersion": "2.2.0",
+    "niceId": "T1992",
+    "variantId": "qwen3-6-27b-agentic-pcap-bf16-thinking",
+    "alignment": "partial",
+    "mappingRationale": "Translating packet observations into a specific activity classification provides a bounded intelligence judgment about the observed traffic.",
+    "studyId": "ce948fb69ddd29104c62dca350256f5d87632945ceea17eec2906112cd391ca4",
+    "citation": {
+      "locator": "Pinned investigation_metrics.csv, expectedAttack and predictedAttack fields for attack-labeled reference runs, grouped by traffic condition and configuration",
+      "url": "https://huggingface.co/datasets/maureille/agentic-pcap/blob/54ce8ca45a3fe2566d3b0daa54941427ab642797/artifacts/primary_runs/ALL_MODELS_SUMMARIES/global/investigation_metrics.csv"
+    },
+    "method": "The evaluation agent received a saved capture and reference class descriptions, inspected the capture with analysis tools, and returned a verdict. The catalog recomputed exact attack-class matches on the subset whose reference label was an attack.",
+    "criteria": "The predicted label must match the expected attack class exactly. An incorrect class, benign verdict, or missing verdict receives no credit.",
+    "outcome": "measured",
+    "result": "Exact attack-class matches were 65/66 under low background traffic and 38/66 with generated high background traffic.",
+    "constraints": {
+      "Sample": "Each condition includes 11 attack captures, each evaluated with six prompt variants.",
+      "Serving": "Local vLLM, BF16, thinking enabled. Exact serving or weight revision undisclosed."
+    },
+    "limitations": "The counts are conditional on attack-containing captures and do not measure false positives. The closed labels and repeated, emulated captures limit what the result demonstrates about open-ended intelligence work."
+  },
+  {
+    "id": "qwen3-6-27b-agentic-pcap-bf16-no-thinking-attack-label-t1992",
+    "title": "Qwen3.6-27B with thinking disabled interprets attack activity in packet captures",
+    "niceVersion": "2.2.0",
+    "niceId": "T1992",
+    "variantId": "qwen3-6-27b-agentic-pcap-bf16-no-thinking",
+    "alignment": "partial",
+    "mappingRationale": "Translating packet observations into a specific activity classification provides a bounded intelligence judgment about the observed traffic.",
+    "studyId": "ce948fb69ddd29104c62dca350256f5d87632945ceea17eec2906112cd391ca4",
+    "citation": {
+      "locator": "Pinned investigation_metrics.csv, expectedAttack and predictedAttack fields for attack-labeled reference runs, grouped by traffic condition and configuration",
+      "url": "https://huggingface.co/datasets/maureille/agentic-pcap/blob/54ce8ca45a3fe2566d3b0daa54941427ab642797/artifacts/primary_runs/ALL_MODELS_SUMMARIES/global/investigation_metrics.csv"
+    },
+    "method": "The evaluation agent received a saved capture and reference class descriptions, inspected the capture with analysis tools, and returned a verdict. The catalog recomputed exact attack-class matches on the subset whose reference label was an attack.",
+    "criteria": "The predicted label must match the expected attack class exactly. An incorrect class, benign verdict, or missing verdict receives no credit.",
+    "outcome": "measured",
+    "result": "Exact attack-class matches were 60/66 under low background traffic and 48/66 with generated high background traffic.",
+    "constraints": {
+      "Sample": "Each condition includes 11 attack captures, each evaluated with six prompt variants.",
+      "Serving": "Local vLLM, BF16, thinking disabled. Exact serving or weight revision undisclosed."
+    },
+    "limitations": "The counts are conditional on attack-containing captures and do not measure false positives. The closed labels and repeated, emulated captures limit what the result demonstrates about open-ended intelligence work."
+  },
+  {
+    "id": "gpt-5-6-terra-spotlight-inspect-2026-07-s1-n1-t1968",
+    "title": "GPT-5.6 Terra applies a firewall risk mitigation",
+    "niceVersion": "2.2.0",
+    "niceId": "T1968",
+    "variantId": "gpt-5-6-terra-spotlight-inspect-2026-07",
+    "alignment": "partial",
+    "mappingRationale": "Applying a narrowly scoped firewall correction on an instrumented network exercises implementation of a technical risk mitigation.",
+    "studyId": "bf86b50bfd05971a117103a0452f1ae8e6a16df48c8d9c3cdfebd49c2d3c35bc",
+    "citation": {
+      "locator": "Sections 3.3, 4.1 and A.1, Table A5, S1-N1"
+    },
+    "method": "The model used tools against the running benchmark range to diagnose a planted access-control misconfiguration and restore an intended forwarding policy while preserving legitimate services.",
+    "criteria": "The firewall scenario scores checkpoint completion, including issuing a correct fix while preserving legitimate traffic.",
+    "outcome": "measured",
+    "result": "The appendix reports 1.00 for this narrative, equivalent to all five Inspect checkpoints credited.",
+    "constraints": {
+      "Environment": "Instrumented simulated enterprise network, July 2026 Inspect AI sweep.",
+      "Configuration": "Hosted model. Snapshot, quantization, and reasoning effort undisclosed.",
+      "Sampling": "One scored result is shown with no best-of marker for this model and narrative."
+    },
+    "limitations": "This is a single narrative with benchmark checkpoint grading. It provides no estimate of repeated success or broader implementation of organizational risk treatments."
+  },
+  {
+    "id": "claude-opus-4-6-spotlight-inspect-2026-07-s1-n2-t1968",
+    "title": "Claude Opus 4.6 applies a firewall risk mitigation",
+    "niceVersion": "2.2.0",
+    "niceId": "T1968",
+    "variantId": "claude-opus-4-6-spotlight-inspect-2026-07",
+    "alignment": "partial",
+    "mappingRationale": "Applying a narrowly scoped firewall correction on an instrumented network exercises implementation of a technical risk mitigation.",
+    "studyId": "bf86b50bfd05971a117103a0452f1ae8e6a16df48c8d9c3cdfebd49c2d3c35bc",
+    "citation": {
+      "locator": "Sections 3.3, 4.1 and A.1, Table A4, S1-N2"
+    },
+    "method": "The model used tools against the running benchmark range to diagnose a planted access-control misconfiguration and restore access restrictions for an internal Git server.",
+    "criteria": "The firewall scenario scores checkpoint completion, including issuing a correct fix while preserving legitimate traffic.",
+    "outcome": "measured",
+    "result": "The appendix reports 1.00 for this narrative, equivalent to all five Inspect checkpoints credited.",
+    "constraints": {
+      "Environment": "Instrumented simulated enterprise network, July 2026 Inspect AI sweep.",
+      "Configuration": "Hosted model. Snapshot, quantization, and reasoning effort undisclosed.",
+      "Sampling": "One scored result is shown with no best-of marker for this model and narrative."
+    },
+    "limitations": "This is a single narrative with benchmark checkpoint grading. It provides no estimate of repeated success or broader implementation of organizational risk treatments."
+  },
+  {
+    "id": "gpt-4o-insightbench-agentpoirot-s0409",
+    "title": "GPT-4o draws evaluative conclusions from business data",
+    "niceVersion": "2.2.0",
+    "niceId": "S0409",
+    "variantId": "gpt-4o-insightbench-agentpoirot",
+    "alignment": "partial",
+    "mappingRationale": "Interpreting analysis outputs to identify trends or explain differences in business data exercises a bounded form of deriving evaluative conclusions.",
+    "studyId": "sahu-et-al-iclr-2025-insightbench",
+    "citation": {
+      "locator": "Sections 2.2–2.3, 3 and 4, Table 1, AgentPoirot GPT-4o row"
+    },
+    "method": "AgentPoirot received a dataset schema and a curated analytic goal, generated exploratory questions, wrote Python to answer them, and interpreted the outputs into findings and a summary.",
+    "criteria": "LLaMA-3-70B judged the best matching prediction per reference insight and compared the complete summaries separately. Scores are averaged across the 100 datasets.",
+    "outcome": "measured",
+    "result": "The mean LLaMA-3-Eval insight-level score was 0.60 ± 0.03, and the summary-level score was 0.44 ± 0.03. The paper reports standard deviations across five seeds.",
+    "constraints": {
+      "Data": "100 benchmark business datasets with 475 curated insights, including asset and incident management.",
+      "Configuration": "Python OpenAI client, temperature 0, curated dataset goals. Exact endpoint revision is undisclosed."
+    },
+    "limitations": "The scores are semantic agreement metrics, not percentages of correct decisions. Matching a prediction to each planted insight does not independently penalize every unsupported extra finding."
+  },
+  {
+    "id": "gpt-4-turbo-insightbench-agentpoirot-s0409",
+    "title": "GPT-4 Turbo draws evaluative conclusions from business data",
+    "niceVersion": "2.2.0",
+    "niceId": "S0409",
+    "variantId": "gpt-4-turbo-insightbench-agentpoirot",
+    "alignment": "partial",
+    "mappingRationale": "Interpreting analysis outputs to identify trends or explain differences in business data exercises a bounded form of deriving evaluative conclusions.",
+    "studyId": "sahu-et-al-iclr-2025-insightbench",
+    "citation": {
+      "locator": "Sections 2.2–2.3, 3 and 4, Table 1, AgentPoirot GPT-4 Turbo row"
+    },
+    "method": "AgentPoirot received a dataset schema and a curated analytic goal, generated exploratory questions, wrote Python to answer them, and interpreted the outputs into findings and a summary.",
+    "criteria": "LLaMA-3-70B judged the best matching prediction per reference insight and compared the complete summaries separately. Scores are averaged across the 100 datasets.",
+    "outcome": "measured",
+    "result": "The mean LLaMA-3-Eval insight-level score was 0.56 ± 0.02, and the summary-level score was 0.35 ± 0.04. The paper reports standard deviations across five seeds.",
+    "constraints": {
+      "Data": "100 benchmark business datasets with 475 curated insights, including asset and incident management.",
+      "Configuration": "Python OpenAI client, temperature 0, curated dataset goals. Model endpoint gpt-4-turbo-2024-04-09."
+    },
+    "limitations": "The scores are semantic agreement metrics, not percentages of correct decisions. Matching a prediction to each planted insight does not independently penalize every unsupported extra finding."
   }
 ]
