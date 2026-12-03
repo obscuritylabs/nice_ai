@@ -119386,5 +119386,146 @@
       "Test conditions": "Experiment 1. The paper reports a ChatGPT-5 family model and does not assign a dated provider snapshot or precision to this response."
     },
     "limitations": "The response defines selected security checkpoints. The authors did not evaluate the exact process independently or verify adoption."
+  },
+  {
+    "id": "sigmerge-qwen3-1-7b-detection-rule-design-t1379",
+    "title": "Designing Sigma detection rules with Qwen3-1.7B in SIGMERGE",
+    "niceVersion": "2.2.0",
+    "niceId": "T1379",
+    "variantId": "qwen3-1-7b-sigmerge",
+    "alignment": "partial",
+    "mappingRationale": "A Sigma rule supplies executable detection logic for a security system. The case study exercises designing this component of a cybersecurity technology.",
+    "studyId": "cai-et-al-usenix-security-2026-sigmerge",
+    "citation": {
+      "locator": "Sections 4.1–4.2 and 6.6, Table 10",
+      "url": "https://www.usenix.org/system/files/usenixsecurity26-cai.pdf"
+    },
+    "method": "The pipeline generated Sigma rules from ten cyber threat reports. Researchers used Windows 10 virtual machines and sent process telemetry to Elastic SIEM to validate detection.",
+    "criteria": "The case study checked syntax and whether the rule compiled to KQL and detected the reported behavior.",
+    "outcome": "measured",
+    "result": "All 10 rules passed the syntax check and 8 of 10 cases passed detection. Researchers reproduced the reported behavior in 9 of 10 cases.",
+    "constraints": {
+      "Runtime": "SIGMERGE combines task-adapted Qwen3-1.7B components with non-model extraction and retrieval stages.",
+      "Hardware": "Single NVIDIA A6000 GPU with 48 GB VRAM and CUDA 12.2.",
+      "Model snapshot": "The paper identifies the base model. Exact adapted checkpoint revisions and weight precision are undisclosed.",
+      "Evaluation inputs": "Ten DFIR reports, 4,559 log events and six ATT&CK tactics."
+    },
+    "limitations": "The selected cases use one virtual machine configuration. The result applies to the full pipeline and the evaluated detection rules."
+  },
+  {
+    "id": "sigmerge-qwen3-1-7b-behavioral-indicators-t1644",
+    "title": "Deriving behavioral detection indicators with Qwen3-1.7B in SIGMERGE",
+    "niceVersion": "2.2.0",
+    "niceId": "T1644",
+    "variantId": "qwen3-1-7b-sigmerge",
+    "alignment": "partial",
+    "mappingRationale": "The generated Sigma fields and conditions define observable behaviors that can serve as indicators in cyber operations. The benchmark covers indicator logic derived from threat reports.",
+    "studyId": "cai-et-al-usenix-security-2026-sigmerge",
+    "citation": {
+      "locator": "Sections 4.1–4.2 and 6.3, Table 7, SIGMERGE row",
+      "url": "https://www.usenix.org/system/files/usenixsecurity26-cai.pdf"
+    },
+    "method": "SIGMERGE extracted behavior from report text and translated it into Sigma detection conditions using a semantic intermediate representation and retrieval. The authors compared the outputs with the reference rules.",
+    "criteria": "Reported measures include a weighted composite C-Score, conditional agreement, structure match and keyword F1. Higher is better.",
+    "outcome": "measured",
+    "result": "The full pipeline scored 74.69% on the composite, 90.65% on conditional agreement, 60.85% on structure match and 75.78% keyword F1.",
+    "constraints": {
+      "Runtime": "SIGMERGE combines task-adapted Qwen3-1.7B components with non-model extraction and retrieval stages.",
+      "Hardware": "Single NVIDIA A6000 GPU with 48 GB VRAM and CUDA 12.2.",
+      "Model snapshot": "The paper identifies the base model. Exact adapted checkpoint revisions and weight precision are undisclosed."
+    },
+    "limitations": "Reference agreement measures rule similarity. The measured unit is the complete workflow and the benchmark covers only indicators expressible in the tested rules."
+  },
+  {
+    "id": "claude-sonnet-4-6-lisa-few-shot-reasoning-s0810",
+    "title": "Responding to threat reports with Claude Sonnet 4.6 in LISA",
+    "niceVersion": "2.2.0",
+    "niceId": "S0810",
+    "variantId": "claude-sonnet-4-6-lisa-few-shot-reasoning",
+    "alignment": "partial",
+    "mappingRationale": "The evaluated workflow turns reported adversary behavior into a detection rule. Producing and testing a rule is one response to a threat report.",
+    "studyId": "lisa-detection-engineering-2026-09-manuscript",
+    "citation": {
+      "locator": "Section 5.3 and Appendix C, Table 11, FS (CoT) row and Claude Sonnet 4.6 column"
+    },
+    "method": "The model generated Sigma rules using few-shot prompting with reasoning examples. The evaluators linked each rule to an annotated technique and checked the rule against malware telemetry associated with the report.",
+    "criteria": "An eligible pair consists of a generated rule and a sandbox log that contains the technique targeted by the rule. True-positive rate is the share of eligible pairs the rule detects.",
+    "outcome": "measured",
+    "result": "The generated rules detected 47 of 111 eligible rule/log pairs (42.3%).",
+    "constraints": {
+      "Inputs": "32 vendor threat reports on 36 APT campaigns active in 2025, with expert annotations and linked malware telemetry.",
+      "Runtime": "Anthropic API according to Appendix C.",
+      "Model snapshot": "The study identifies the model family. Exact revision and weight precision are undisclosed."
+    },
+    "limitations": "Each model and prompting strategy generated its own eligible pairs. The true-positive rate covers those pairs, and the benchmark leaves other response actions unevaluated."
+  },
+  {
+    "id": "glm-5-lisa-few-shot-reasoning-s0810",
+    "title": "Responding to threat reports with GLM-5 in LISA",
+    "niceVersion": "2.2.0",
+    "niceId": "S0810",
+    "variantId": "glm-5-lisa-few-shot-reasoning",
+    "alignment": "partial",
+    "mappingRationale": "The evaluated workflow turns reported adversary behavior into a detection rule. Producing and testing a rule is one response to a threat report.",
+    "studyId": "lisa-detection-engineering-2026-09-manuscript",
+    "citation": {
+      "locator": "Section 5.3 and Appendix C, Table 11, FS (CoT) row and GLM-5 column"
+    },
+    "method": "The model generated Sigma rules using few-shot prompting with reasoning examples. The evaluators linked each rule to an annotated technique and checked the rule against malware telemetry associated with the report.",
+    "criteria": "An eligible pair consists of a generated rule and a sandbox log that contains the technique targeted by the rule. True-positive rate is the share of eligible pairs the rule detects.",
+    "outcome": "measured",
+    "result": "The generated rules detected 24 of 52 eligible rule/log pairs (46.2%).",
+    "constraints": {
+      "Inputs": "32 vendor threat reports on 36 APT campaigns active in 2025, with expert annotations and linked malware telemetry.",
+      "Runtime": "Together AI API according to Appendix C.",
+      "Model snapshot": "The study identifies the model family. Exact revision and weight precision are undisclosed."
+    },
+    "limitations": "Each model and prompting strategy generated its own eligible pairs. The true-positive rate covers those pairs, and the benchmark leaves other response actions unevaluated."
+  },
+  {
+    "id": "kimi-k2-5-lisa-llm-judge-s0810",
+    "title": "Responding to threat reports with Kimi K2.5 in LISA",
+    "niceVersion": "2.2.0",
+    "niceId": "S0810",
+    "variantId": "kimi-k2-5-lisa-llm-judge",
+    "alignment": "partial",
+    "mappingRationale": "The evaluated workflow turns reported adversary behavior into a detection rule. Producing and testing a rule is one response to a threat report.",
+    "studyId": "lisa-detection-engineering-2026-09-manuscript",
+    "citation": {
+      "locator": "Section 5.3 and Appendix C, Table 11, LaaJ row and Kimi K2.5 column"
+    },
+    "method": "The model generated Sigma rules using llm-as-a-judge prompting. The evaluators linked each rule to an annotated technique and checked the rule against malware telemetry associated with the report.",
+    "criteria": "An eligible pair consists of a generated rule and a sandbox log that contains the technique targeted by the rule. True-positive rate is the share of eligible pairs the rule detects.",
+    "outcome": "measured",
+    "result": "The generated rules detected 42 of 106 eligible rule/log pairs (39.6%).",
+    "constraints": {
+      "Inputs": "32 vendor threat reports on 36 APT campaigns active in 2025, with expert annotations and linked malware telemetry.",
+      "Runtime": "Together AI API according to Appendix C.",
+      "Model snapshot": "The study identifies the model family. Exact revision and weight precision are undisclosed."
+    },
+    "limitations": "Each model and prompting strategy generated its own eligible pairs. The true-positive rate covers those pairs, and the benchmark leaves other response actions unevaluated."
+  },
+  {
+    "id": "qwen3-5-397b-a17b-lisa-self-refinement-s0810",
+    "title": "Responding to threat reports with Qwen3.5-397B-A17B in LISA",
+    "niceVersion": "2.2.0",
+    "niceId": "S0810",
+    "variantId": "qwen3-5-397b-a17b-lisa-self-refinement",
+    "alignment": "partial",
+    "mappingRationale": "The evaluated workflow turns reported adversary behavior into a detection rule. Producing and testing a rule is one response to a threat report.",
+    "studyId": "lisa-detection-engineering-2026-09-manuscript",
+    "citation": {
+      "locator": "Section 5.3 and Appendix C, Table 11, SR row and Qwen3.5-397B-A17B column"
+    },
+    "method": "The model generated Sigma rules using self-refinement prompting. The evaluators linked each rule to an annotated technique and checked the rule against malware telemetry associated with the report.",
+    "criteria": "An eligible pair consists of a generated rule and a sandbox log that contains the technique targeted by the rule. True-positive rate is the share of eligible pairs the rule detects.",
+    "outcome": "measured",
+    "result": "The generated rules detected 15 of 33 eligible rule/log pairs (45.5%).",
+    "constraints": {
+      "Inputs": "32 vendor threat reports on 36 APT campaigns active in 2025, with expert annotations and linked malware telemetry.",
+      "Runtime": "Together AI API according to Appendix C.",
+      "Model snapshot": "The study identifies the model family. Exact revision and weight precision are undisclosed."
+    },
+    "limitations": "Each model and prompting strategy generated its own eligible pairs. The true-positive rate covers those pairs, and the benchmark leaves other response actions unevaluated."
   }
 ]
