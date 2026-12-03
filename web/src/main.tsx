@@ -83,11 +83,11 @@ function Workspace({ catalog }: { catalog: Catalog }) {
   const covered = params.get("covered") === "1";
   const nestedFinding = params.get("finding") ?? "";
   const findingId = view === "evidence" ? id : nestedFinding;
-  const finding = catalog.records.get(findingId);
+  const requestedFinding = catalog.records.get(findingId);
   const node = view === "nice" ? catalog.nodes.get(id) : undefined;
   const model = view === "models" ? catalog.models.get(id) : undefined;
   const variant = view === "models" ? catalog.variants.get(id) : undefined;
-  const invalid = !!(findingId && !finding || id && view !== "evidence" && !node && !model && !variant);
+  const invalid = !!(findingId && !requestedFinding || id && view !== "evidence" && !node && !model && !variant);
   const showingEvidence = view === "evidence" || !!(node || model || variant);
   function changeFilter(key: string, value: string, replace = false) {
     const next = new URLSearchParams(params);
@@ -104,6 +104,17 @@ function Workspace({ catalog }: { catalog: Catalog }) {
     return `${path}${next.size ? `?${next}` : ""}`;
   }
 
+  const scope = useMemo(() => {
+    if (!showingEvidence) return [];
+    if (node) return catalog.relatedEvidence(id);
+    if (variant) return catalog.byVariant.get(id) ?? [];
+    if (model) return model.variants.flatMap(key => catalog.byVariant.get(key) ?? []);
+    return [...catalog.records.values()];
+  }, [catalog, showingEvidence, id, node, model, variant]);
+
+  const mismatched = requestedFinding && view !== "evidence" && !scope.includes(requestedFinding);
+  const finding = mismatched ? undefined : requestedFinding;
+
   const browseTo = `/${view}${browseSearch(params, true)}`;
   const closedParams = new URLSearchParams(params);
   closedParams.delete("finding");
@@ -116,14 +127,6 @@ function Workspace({ catalog }: { catalog: Catalog }) {
     if (linkedComponent) navigate(`${niceRoute(linkedComponent)}${location.search}`, { replace: true });
     else if (!["nice", "models", "evidence"].includes(segment)) navigate("/evidence", { replace: true });
   }, [linkedComponent, location.search, segment, navigate]);
-
-  const scope = useMemo(() => {
-    if (!showingEvidence) return [];
-    if (node) return catalog.relatedEvidence(id);
-    if (variant) return catalog.byVariant.get(id) ?? [];
-    if (model) return model.variants.flatMap(key => catalog.byVariant.get(key) ?? []);
-    return [...catalog.records.values()];
-  }, [catalog, showingEvidence, id, node, model, variant]);
 
   const { records, studyCount } = useMemo(() => {
     const records = scope.filter(record =>
@@ -208,6 +211,9 @@ function Workspace({ catalog }: { catalog: Catalog }) {
         )}
       </nav>
       {view === "nice" && <p className="coverage-note">Across all NICE tasks, knowledge, and skills, <strong>{number.format(catalog.uncovered)}</strong> have no findings and <strong>{number.format(catalog.proxyOnly)}</strong> have only proxy mappings. Mapping strength describes how closely an evaluation addresses the statement.</p>}
+      {mismatched && <p className="notice" role="status">This finding is outside the scope of this catalog link.{" "}
+        <Link to={evidenceRoute(requestedFinding.id)}>Open the standalone finding</Link>.
+      </p>}
       {invalid && <p className="notice" role="status">This catalog item could not be found.</p>}
       <div className={panelTitle ? "workspace has-panel" : "workspace"}>
         <section className="results" aria-labelledby="results-heading">
