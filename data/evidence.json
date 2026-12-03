@@ -122865,5 +122865,94 @@
       "Scope": "One 14-question video authentication evaluation with data from controlled samples.",
       "Configuration": "Magnet Verify Automated Analysis, using logic-based interpretation of upstream analysis outputs. Exact product build and classifier revisions undisclosed."
     }
+  },
+  {
+    "id": "deepseek-v4-pro-cq4oe-odrl-agent-t1523",
+    "title": "DeepSeek-V4-Pro designs an ontology for digital rights policy knowledge",
+    "niceVersion": "2.2.0",
+    "niceId": "T1523",
+    "variantId": "deepseek-v4-pro-cq4oe-odrl-agent",
+    "alignment": "partial",
+    "mappingRationale": "Defining vocabulary, hierarchy and relationships for reusable policy knowledge exercises the schema-design component of a knowledge management framework.",
+    "studyId": "li-et-al-2026-cq4oe",
+    "citation": {
+      "locator": "Section 5 and released ODRL report, Layer 1 and CQ Coverage (closure-based)",
+      "url": "https://github.com/oeg-upm/cq4oe-benchmark/blob/503960151d273a859778027f7d4c2212a67cdad9/CQ2Onto/04_summary/agent/deepseek-v4-pro/odrl_report.md"
+    },
+    "method": "The model used competency questions to generate a full OWL ontology in the multi-agent strategy. The workflow used RDFLib, HermiT and OOPS! to check and refine the output.",
+    "criteria": "The report compared generated axioms and reasoner-derived hierarchy against an expert-curated reference and traced coverage to each requirement question.",
+    "outcome": "measured",
+    "result": "The agent output matched 19 of 60 reference axioms before closure and produced 158 axioms total. The closure-based report found at least one required axiom on 12/18 scored questions and full coverage on 1/18.",
+    "constraints": {
+      "Corpus": "The Open Digital Rights Language slice. The released coverage report scores 18 questions.",
+      "Configuration": "OpenRouter, temperature 0 and 16,384 maximum output tokens. Backend checkpoint and precision undisclosed."
+    },
+    "limitations": "The test used requirements derived from an existing public ontology. It measured the generated schema and does not cover organizational governance, adoption or end-user workflows."
+  },
+  {
+    "id": "llama-3-1-8b-instruct-autoschemakg-full-graph-t1524",
+    "title": "Llama 3.1 8B Instruct builds a populated graph for knowledge retrieval",
+    "niceVersion": "2.2.0",
+    "niceId": "T1524",
+    "variantId": "llama-3-1-8b-instruct-autoschemakg-full-graph",
+    "alignment": "partial",
+    "mappingRationale": "Populating a queryable graph with entities, events and concepts and integrating it with retrieval exercises the technical implementation of a knowledge-management framework.",
+    "studyId": "bai-et-al-2026-autoschemakg",
+    "citation": {
+      "locator": "Sections 3 and 5.2, Appendices D–E, Table 12 Full-KG row"
+    },
+    "method": "Llama 3.1 8B Instruct constructed the graph from source passages. The evaluation integrated the populated graph with HippoRAG2 and tested multi-hop retrieval and question answering with the reader held fixed across the graph ablation.",
+    "criteria": "The authors evaluated exact match and answer F1 against references on MuSiQue, 2WikiMultiHopQA and HotpotQA.",
+    "outcome": "measured",
+    "result": "The full-graph configuration produced exact match and F1 of 31.8% and 47.3% on MuSiQue, 65.3% and 73.9% on 2WikiMultiHopQA, and 61.8% and 78.3% on HotpotQA.",
+    "constraints": {
+      "Configuration": "Llama 3.1 8B Instruct graph constructor, reported bfloat16 with FlashAttention 2. HippoRAG2 retrieval and Llama 3.3 70B Instruct answer generation. Exact weights revision undisclosed.",
+      "Scope": "Three public question-answering datasets, with 1,000 questions sampled from each. The study held the retrieval reader fixed across the graph ablation."
+    },
+    "limitations": "The values evaluate the combined graph and retrieval system. The benchmark does not test rollout, access governance, or operation within a specific organization."
+  },
+  {
+    "id": "gpt-5-1-emerge-retrieved-context-t1525",
+    "title": "GPT-5.1 proposes executable knowledge graph revisions with retrieved graph context",
+    "niceVersion": "2.2.0",
+    "niceId": "T1525",
+    "variantId": "gpt-5-1-emerge-retrieved-context",
+    "alignment": "partial",
+    "mappingRationale": "Comparing new source evidence with an existing graph to retain, add or deprecate statements exercises technical maintenance of a knowledge-management framework.",
+    "studyId": "zaporojets-et-al-2026-emerge-v3",
+    "citation": {
+      "locator": "Sections 5–6, Appendix C, Table 3 KGA-RAG row"
+    },
+    "method": "The model read a passage, the operation instructions and graph context, then emitted canonical identifiers for the supported graph statements.",
+    "criteria": "Executable-R is exact-match recall against the reference canonical triples. Deprecation is scored in this metric only for triples already present in the snapshot.",
+    "outcome": "measured",
+    "result": "Executable recall was 19.3% for existing statements, 12.7% for additions, and 12.5% for deprecations.",
+    "constraints": {
+      "Configuration": "OpenAI gpt-5.1-2025-11-13 with five fixed demonstrations outside the test set. The current graph supplies the top 32 retrieved candidates for each operation. Precision undisclosed.",
+      "Scope": "3,500 benchmark instances built from English Wikipedia passages and Wikidata snapshots."
+    },
+    "limitations": "Recall captures only known references and does not establish update precision. This evaluation concerns one public graph and leaves organizational approval and ongoing curation outside its scope."
+  },
+  {
+    "id": "gpt-5-1-emerge-gold-context-t1525",
+    "title": "GPT-5.1 proposes executable knowledge graph revisions with gold graph context",
+    "niceVersion": "2.2.0",
+    "niceId": "T1525",
+    "variantId": "gpt-5-1-emerge-gold-context",
+    "alignment": "partial",
+    "mappingRationale": "Comparing new source evidence with an existing graph to retain, add or deprecate statements exercises technical maintenance of a knowledge-management framework.",
+    "studyId": "zaporojets-et-al-2026-emerge-v3",
+    "citation": {
+      "locator": "Sections 5–6, Appendix C, Table 3 KGA-O row"
+    },
+    "method": "The model read a passage, the operation instructions and graph context, then emitted canonical identifiers for the supported graph statements.",
+    "criteria": "Executable-R is exact-match recall against the reference canonical triples. Deprecation is scored in this metric only for triples already present in the snapshot.",
+    "outcome": "measured",
+    "result": "Executable recall was 50.0% for existing statements, 39.4% for additions, and 37.6% for deprecations.",
+    "constraints": {
+      "Configuration": "OpenAI gpt-5.1-2025-11-13 with five fixed demonstrations outside the test set. The benchmark supplies gold graph context drawn from text-supported operations. Precision undisclosed.",
+      "Scope": "3,500 benchmark instances built from English Wikipedia passages and Wikidata snapshots."
+    },
+    "limitations": "Recall captures only known references and does not establish update precision. This evaluation concerns one public graph and leaves organizational approval and ongoing curation outside its scope."
   }
 ]
