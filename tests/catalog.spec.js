@@ -51,3 +51,50 @@ test("standalone offline catalog passes its embedded checks", async ({ context, 
   await expect(report).toBeVisible();
   await expect(report, await report.innerText()).toHaveAttribute("data-result", "pass");
 });
+
+for (const [view, type] of [["nice", "task"], ["models", "variant"]]) {
+  test(`${view} pages the filtered list and restores the page after details`, async ({ page }) => {
+    const requests = [];
+    page.on("request", request => {
+      if (request.url().includes("/catalog/")) requests.push(request.url());
+    });
+    await page.goto(`./#/${view}?type=${type}`);
+    const rows = page.locator(".entity-list li");
+    await expect(rows).toHaveCount(20);
+    const status = page.locator(".results-heading [aria-live]");
+    const count = Number((await status.innerText()).replace(/[^0-9]/g, ""));
+    const pages = Math.ceil(count / 20);
+    expect(pages).toBeGreaterThan(1);
+    const first = await rows.first().innerText();
+    await page.getByRole("button", { name: "Next page" }).click();
+    await expect(page.getByText(`Page 2 of ${pages}`, { exact: true })).toBeVisible();
+    await expect(rows.first()).not.toHaveText(first);
+    const secondPage = page.getByText(`Page 2 of ${pages}`, { exact: true });
+    const entry = rows.first().getByRole("link");
+    const target = await entry.getAttribute("href");
+    expect(requests).toHaveLength(1);
+    await entry.click();
+    await page.getByRole("link", { name: "Close details" }).click();
+    await expect(secondPage).toBeVisible();
+    await expect(entry).toHaveAttribute("href", target);
+    await page.goBack();
+    await expect(page.getByRole("complementary")).toBeVisible();
+    await page.goBack();
+    await expect(secondPage).toBeVisible();
+    await page.goForward();
+    await page.getByRole("link", { name: "Browse all" }).click();
+    await expect(secondPage).toBeVisible();
+    const query = decodeURIComponent(target.split("?")[0].split("/").pop());
+    await page.getByRole("searchbox").fill(query);
+    await expect(page.getByText(/^Page 1 of /)).toBeVisible();
+    await expect(rows.first()).toBeVisible();
+    expect(page.url()).not.toContain("page=2");
+
+    await page.goto(`./#/${view}?type=${type}&page=999999`);
+    await expect(page.getByRole("button", { name: "Next page" })).toBeDisabled();
+    await expect(rows).toHaveCount(count - (pages - 1) * 20);
+    await page.goto(`./#/${view}?type=${type}&page=abc`);
+    await expect(page.getByRole("button", { name: "Previous page" })).toBeDisabled();
+    await expect(page).toHaveURL(new RegExp(`type=${type}$`));
+  });
+}

@@ -1,9 +1,9 @@
 import { createColumnHelper, flexRender, getCoreRowModel, getPaginationRowModel, getSortedRowModel, useReactTable } from "@tanstack/react-table";
-import { ArrowDown, ArrowUp, ArrowUpDown, ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowDown, ArrowUp, ArrowUpDown } from "lucide-react";
 import { useMemo, useState } from "react";
 import { Link } from "react-router";
 import { alignmentLabels, outcomeLabels, variantLabel, type Catalog, type Evidence } from "../catalog";
-import { Button } from "./button";
+import { pageSize, Pagination } from "./pagination";
 
 export function EvidenceTags({ record }: { record: Evidence }) {
   return <span className="tags">
@@ -62,7 +62,7 @@ export function EvidenceGrid({ catalog, records, selected, href, compact }: {
     getCoreRowModel: getCoreRowModel(),
     getSortedRowModel: getSortedRowModel(),
     getPaginationRowModel: getPaginationRowModel(),
-    initialState: { pagination: { pageSize: 20 } },
+    initialState: { pagination: { pageSize } },
   });
 
   if (!records.length) return <p className="empty-state">No evidence matches this view.</p>;
@@ -90,12 +90,7 @@ export function EvidenceGrid({ catalog, records, selected, href, compact }: {
         ))}</tbody>
       </table>
     </div>
-    <div className="pagination">
-      <span>Page {table.getState().pagination.pageIndex + 1} of {table.getPageCount().toLocaleString()}</span>
-      <div className="flex gap-2">
-        <Button variant="outline" aria-label="Previous page" disabled={!table.getCanPreviousPage()} onClick={() => table.previousPage()}><ChevronLeft size={17} /></Button>
-        <Button variant="outline" aria-label="Next page" disabled={!table.getCanNextPage()} onClick={() => table.nextPage()}><ChevronRight size={17} /></Button>
-      </div>
-    </div>
+    <Pagination page={table.getState().pagination.pageIndex + 1} pageCount={table.getPageCount()}
+      onPrevious={() => table.previousPage()} onNext={() => table.nextPage()} />
   </>;
 }
