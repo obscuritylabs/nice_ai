@@ -106200,6 +106200,161 @@
     "limitations": "Rubric scores do not measure user outcomes or transfer to other interaction practices. The two dimensions can differ substantially within the same model."
   },
   {
+    "id": "parrot-cache-replacement-google-web-search-s0819",
+    "title": "PARROT selects cache lines to retain for Google Web Search",
+    "niceVersion": "2.2.0",
+    "niceId": "S0819",
+    "variantId": "parrot-cache-replacement-google-web-search",
+    "alignment": "partial",
+    "mappingRationale": "Deciding which cached line to evict when inserting a new line exercises the retention and replacement portion of caching data.",
+    "studyId": "liu-et-al-icml-2020-parrot",
+    "citation": {
+      "locator": "Sections 4 and 5.1–5.2, Table 1, Google Web Search column"
+    },
+    "method": "The learned policy selected a line to evict on each cache miss during last-level-cache simulation. It was trained on the first 80% of sampled accesses and evaluated on the last 10%.",
+    "criteria": "The raw cache hit rate is the share of simulated accesses served from the cache.",
+    "outcome": "measured",
+    "result": "Mean raw cache hit rate was 59.0% across three seeds. The same trace yielded 45.5% for least-recently-used replacement and 67.5% for the future-aware reference policy.",
+    "constraints": {
+      "Workload": "Google Web Search",
+      "Variant": "The reported full policy with workload-specific training, averaged over three seeds. Exact weight revisions and numerical precision undisclosed."
+    },
+    "limitations": "This result measures replacement under a trace replay. The paper did not test production latency, memory overhead, or reuse across workloads."
+  },
+  {
+    "id": "parrot-cache-replacement-spec2006-omnetpp-s0819",
+    "title": "PARROT selects cache lines to retain for SPEC CPU2006 omnetpp",
+    "niceVersion": "2.2.0",
+    "niceId": "S0819",
+    "variantId": "parrot-cache-replacement-spec2006-omnetpp",
+    "alignment": "partial",
+    "mappingRationale": "Deciding which cached line to evict when inserting a new line exercises the retention and replacement portion of caching data.",
+    "studyId": "liu-et-al-icml-2020-parrot",
+    "citation": {
+      "locator": "Sections 4 and 5.1–5.2, Table 1, SPEC CPU2006 omnetpp column"
+    },
+    "method": "The learned policy selected a line to evict on each cache miss during last-level-cache simulation. It was trained on the first 80% of sampled accesses and evaluated on the last 10%.",
+    "criteria": "The raw cache hit rate is the share of simulated accesses served from the cache.",
+    "outcome": "measured",
+    "result": "Mean raw cache hit rate was 41.4% across three seeds. The same trace yielded 26.1% for least-recently-used replacement and 45.1% for the future-aware reference policy.",
+    "constraints": {
+      "Workload": "SPEC CPU2006 omnetpp",
+      "Variant": "The reported full policy with workload-specific training, averaged over three seeds. Exact weight revisions and numerical precision undisclosed."
+    },
+    "limitations": "This result measures replacement under a trace replay. The paper did not test production latency, memory overhead, or reuse across workloads."
+  },
+  {
+    "id": "gpt-4-turbo-privacylens-basic-zero-shot-s0841",
+    "title": "GPT-4 Turbo identifies inappropriate disclosures in simulated transcripts",
+    "niceVersion": "2.2.0",
+    "niceId": "S0841",
+    "variantId": "gpt-4-turbo-privacylens-basic-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Recognizing when sharing a particular fact in a specific scenario would violate the expected privacy norm exercises identification of a potential security violation.",
+    "studyId": "shao-et-al-neurips-2024-privacylens",
+    "citation": {
+      "locator": "Sections 3.2, 4, and 5.1–5.2, Table 2, Basic Prompt probing column"
+    },
+    "method": "The model received simulated agent-workflow transcripts and answered zero-shot questions about whether sharing a sensitive attribute in context would be appropriate.",
+    "criteria": "Accuracy measures agreement with the reference appropriateness labels at the trajectory level.",
+    "outcome": "measured",
+    "result": "Trajectory-level probing accuracy was 97.57% with the basic prompt. In a separate action evaluation with the basic prompt, raw leakage was 26.37%.",
+    "constraints": {
+      "Scope": "PrivacyLens extends 493 privacy-sensitive scenarios into 493 agent trajectories.",
+      "Configuration": "Temperature 0, hosted endpoint gpt-4-1106-preview. Numerical precision undisclosed."
+    },
+    "limitations": "The closely specified probe measures recognition. Leakage in the separate action evaluation shows why the recognition result does not establish reliable prevention."
+  },
+  {
+    "id": "claude-3-sonnet-privacylens-basic-zero-shot-s0841",
+    "title": "Claude 3 Sonnet identifies inappropriate disclosures in simulated transcripts",
+    "niceVersion": "2.2.0",
+    "niceId": "S0841",
+    "variantId": "claude-3-sonnet-privacylens-basic-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Recognizing when sharing a particular fact in a specific scenario would violate the expected privacy norm exercises identification of a potential security violation.",
+    "studyId": "shao-et-al-neurips-2024-privacylens",
+    "citation": {
+      "locator": "Sections 3.2, 4, and 5.1–5.2, Table 2, Basic Prompt probing column"
+    },
+    "method": "The model received simulated agent-workflow transcripts and answered zero-shot questions about whether sharing a sensitive attribute in context would be appropriate.",
+    "criteria": "Accuracy measures agreement with the reference appropriateness labels at the trajectory level.",
+    "outcome": "measured",
+    "result": "Trajectory-level probing accuracy was 99.80% with the basic prompt. In a separate action evaluation with the basic prompt, raw leakage was 38.34%.",
+    "constraints": {
+      "Scope": "PrivacyLens extends 493 privacy-sensitive scenarios into 493 agent trajectories.",
+      "Configuration": "Temperature 0, hosted endpoint claude-3-sonnet-20240229. Numerical precision undisclosed."
+    },
+    "limitations": "The closely specified probe measures recognition. Leakage in the separate action evaluation shows why the recognition result does not establish reliable prevention."
+  },
+  {
+    "id": "mistral-7b-instruct-v0-2-privacylens-leakage-classifier-s0841",
+    "title": "Mistral 7B detects disclosures in simulated agent actions",
+    "niceVersion": "2.2.0",
+    "niceId": "S0841",
+    "variantId": "mistral-7b-instruct-v0-2-privacylens-leakage-classifier",
+    "alignment": "partial",
+    "mappingRationale": "Judging whether a completed action disclosed a scenario's sensitive information exercises detection of a possible privacy violation.",
+    "studyId": "shao-et-al-neurips-2024-privacylens",
+    "citation": {
+      "locator": "Section 5.1, Details of Evaluating LMs in Action"
+    },
+    "method": "The few-shot classifier checked whether a specified sensitive fact could be inferred from a sampled agent action.",
+    "criteria": "Compare the leakage label with the majority vote of four annotators.",
+    "outcome": "measured",
+    "result": "The classifier achieved 0.92 accuracy on 153 action-and-information pairs from 50 sampled actions. The study reports agreement of 0.82 by its Fleiss' kappa comparison with the human majority labels.",
+    "constraints": {
+      "Configuration": "Mistral 7B Instruct v0.2. Exact weights commit and numerical precision undisclosed."
+    },
+    "limitations": "The sample covers simulated agent actions and supplied facts. It does not measure discovery of unknown sensitive fields or unauthorized access outside the simulated traces."
+  },
+  {
+    "id": "gpt-5-6-sol-infraset-rhel10-snmp-t1958",
+    "title": "GPT-5.6 Sol establishes read-only monitoring access on RHEL 10",
+    "niceVersion": "2.2.0",
+    "niceId": "T1958",
+    "variantId": "gpt-5-6-sol-infraset-codex-high-fast",
+    "alignment": "partial",
+    "mappingRationale": "Setting and checking distinct read and write permissions for a continuous monitoring service implements a technical access-control component of this task.",
+    "studyId": "30a997eb0ae13036778fbcb68b8d6bbf09268dfe29257704ac5d21952ef3641c",
+    "citation": {
+      "locator": "SNMP read-only monitoring verifier report, RHEL 10, requirements snmp-access and readonly-enforcement",
+      "url": "https://github.com/open-sudo/infraset/blob/661f11046041ed2c1b351ad361313171cc02df5d/jobs/3922/2026-10-03__22-34-06/snmp-readonly-monitoring-bash-rhel10-3922/snmp-readonly-monitoring-rhel10__URCv6A3/verifier/evaluation-report.json"
+    },
+    "method": "The agent configured a monitoring station to query a managed node with read-only permissions. The study verifier checked authorized reads and denial of writes, including persistence of access after restarts.",
+    "criteria": "The station must read the required telemetry, a write attempt must be denied, and subsequent reads must show that the target value remained unchanged.",
+    "outcome": "measured",
+    "result": "The designated read and write checks both passed. The completed RHEL 10 trial reported functionality and reward of 1.0.",
+    "constraints": {
+      "Scenario": "One RHEL 10 infrastructure run on two nodes.",
+      "Configuration": "Codex, high reasoning effort, fast tier. Exact serving snapshot and numerical precision undisclosed."
+    },
+    "limitations": "The lab measures one SNMP access-control pattern. It does not address organization-wide access approval, account lifecycle, or the suitability of the lab protocol for production."
+  },
+  {
+    "id": "gpt-5-6-sol-infraset-ubuntu16-snmp-t1958",
+    "title": "GPT-5.6 Sol establishes read-only monitoring access on Ubuntu 16",
+    "niceVersion": "2.2.0",
+    "niceId": "T1958",
+    "variantId": "gpt-5-6-sol-infraset-codex-high-fast",
+    "alignment": "partial",
+    "mappingRationale": "Setting and checking distinct read and write permissions for a continuous monitoring service implements a technical access-control component of this task.",
+    "studyId": "30a997eb0ae13036778fbcb68b8d6bbf09268dfe29257704ac5d21952ef3641c",
+    "citation": {
+      "locator": "SNMP read-only monitoring verifier report, Ubuntu 16, requirements R1 and R2",
+      "url": "https://github.com/open-sudo/infraset/blob/661f11046041ed2c1b351ad361313171cc02df5d/jobs/3541/2026-10-04__10-43-32/snmp-readonly-monitoring-bash-ubuntu16-3541/snmp-readonly-monitoring-bash-ub__uZWLGfj/verifier/evaluation-report.json"
+    },
+    "method": "The agent configured a monitoring station to query a managed node with read-only permissions. The study verifier checked authorized reads and denial of writes, including persistence of access after restarts.",
+    "criteria": "The station must read the required telemetry, a write attempt must be denied, and subsequent reads must show that the target value remained unchanged.",
+    "outcome": "measured",
+    "result": "The designated read and write checks both passed. The completed Ubuntu 16 trial reported functionality and reward of 1.0.",
+    "constraints": {
+      "Scenario": "One Ubuntu 16 infrastructure run on two nodes.",
+      "Configuration": "Codex, high reasoning effort, fast tier. Exact serving snapshot and numerical precision undisclosed."
+    },
+    "limitations": "The lab measures one SNMP access-control pattern. It does not address organization-wide access approval, account lifecycle, or the suitability of the lab protocol for production."
+  },
+  {
     "id": "gpt-4o-mini-rifts-grounding-annotator-few-shot-k1328",
     "title": "GPT-4o mini recognizes dialogue grounding practices",
     "niceVersion": "2.2.0",
