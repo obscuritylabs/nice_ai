@@ -47,6 +47,17 @@ export type Evidence = {
   study: number;
   chunk: number;
 };
+function mappingCounts(records: Evidence[]) {
+  const counts = { total: records.length, direct: 0, partial: 0, proxy: 0 };
+  for (const record of records) counts[record.alignment]++;
+  return counts;
+}
+
+export function mappingLabel(counts: ReturnType<typeof mappingCounts>) {
+  return `${counts.total.toLocaleString()} ${counts.total === 1 ? "finding" : "findings"} · ` +
+    `${counts.direct.toLocaleString()} direct · ${counts.partial.toLocaleString()} partial · ${counts.proxy.toLocaleString()} proxy`;
+}
+
 export type Finding = Pick<Evidence, "id" | "title" | "niceId" | "variantId" | "alignment" | "outcome"> & {
   niceVersion: string;
   citation: Citation;
@@ -141,10 +152,19 @@ export async function loadCatalog() {
     return [...new Set(related)];
   }
 
-  const nodeCounts = new Map([...nodes.keys()].map(id => [id, relatedEvidence(id).length]));
+  const nodeCounts = new Map([...nodes.keys()].map(id => [id, mappingCounts(relatedEvidence(id))]));
+  const variantCounts = new Map([...variants.keys()].map(id => [id, mappingCounts(byVariant.get(id) ?? [])]));
   const modelCounts = new Map([...models].map(([id, model]) =>
-    [id, model.variants.reduce((count, variantId) => count + (byVariant.get(variantId)?.length ?? 0), 0)],
+    [id, mappingCounts(model.variants.flatMap(key => byVariant.get(key) ?? []))],
   ));
+  let uncovered = 0;
+  let proxyOnly = 0;
+  for (const [id, node] of nodes) {
+    if (!statementKinds.has(node.kind)) continue;
+    const counts = nodeCounts.get(id)!;
+    if (!counts.total) uncovered++;
+    else if (counts.proxy === counts.total) proxyOnly++;
+  }
   const evidenceTerms = new Map(raw.evidence.map(record => {
     const variant = variants.get(record.variantId)!;
     const model = models.get(variant.modelId)!;
@@ -181,7 +201,7 @@ export async function loadCatalog() {
   return {
     version: raw.version, niceSource: raw.niceSource, workbookSource: raw.workbookSource, studies: raw.studies,
     nodes, legacyNiceLinks, models, variants, records, byStatement, byVariant, byTaskAlignment, byStatementAlignment,
-    relatedEvidence, nodeCounts, modelCounts, evidenceTerms, loadFinding, loadCard,
+    relatedEvidence, uncovered, proxyOnly, nodeCounts, modelCounts, variantCounts, evidenceTerms, loadFinding, loadCard,
   };
 }
 

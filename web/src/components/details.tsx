@@ -2,7 +2,7 @@ import { ExternalLink } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
 import { Link } from "react-router";
 import {
-  groupKinds, kinds, nodeLabel, variantLabel,
+  groupKinds, kinds, mappingLabel, nodeLabel, variantLabel,
   type Catalog, type Evidence, type Finding, type ModelCard,
 } from "../catalog";
 import { Button } from "./button";
@@ -89,7 +89,7 @@ export function NiceDetails({ catalog, id }: { catalog: Catalog; id: string }) {
     {node.text && node.text !== nodeLabel(id, node) && <p>{node.text}</p>}
     <SourceLink href={catalog.niceSource}>NIST NICE {catalog.version}</SourceLink>
     <Section title={groupKinds.has(node.kind) ? "Evidence on related statements" : "Linked evidence"}>
-      <p>{catalog.nodeCounts.get(id) ? `${catalog.nodeCounts.get(id)!.toLocaleString()} cataloged findings` : "No evidence in this catalog."}</p>
+      <p>{mappingLabel(catalog.nodeCounts.get(id)!)}</p>
     </Section>
     <Section title="NIST relationships">
       {byKind.every(([, ids]) => !ids.length) && <p className="muted">This release lists no relationships for this item.</p>}
@@ -126,13 +126,13 @@ export function ModelDetails({ catalog, id }: { catalog: Catalog; id: string }) 
     {model.hasCard && <Resource<ModelCard> key={id} load={() => catalog.loadCard(id)}>
       {card => <Section title="Model card"><p>{card.summary}</p><SourceLink href={card.url}>Read the model card</SourceLink></Section>}
     </Resource>}
+    <Section title="Evidence mapping"><p>{mappingLabel(catalog.modelCounts.get(id)!)}</p></Section>
     <Section title="Variants">
       <ul className="detail-links">{model.variants.map(variantId => {
         const variant = catalog.variants.get(variantId)!;
-        const count = catalog.byVariant.get(variantId)?.length ?? 0;
         return <li key={variantId}>
           <Link to={modelRoute(variantId)}>{variant.name}</Link>
-          <span className="record-secondary">{variant.format} · {count} {count === 1 ? "finding" : "findings"}</span>
+          <span className="record-secondary">{variant.format} · {mappingLabel(catalog.variantCounts.get(variantId)!)}</span>
         </li>;
       })}</ul>
     </Section>
@@ -149,6 +149,7 @@ export function ModelDetails({ catalog, id }: { catalog: Catalog; id: string }) 
       ["Revision", variant.revision ?? "Unknown"],
     ]} />
     <SourceLink href={variant.source ?? parent.source}>{variant.source ? "Variant source" : "Model source"}</SourceLink>
+    <Section title="Evidence mapping"><p>{mappingLabel(catalog.variantCounts.get(id)!)}</p></Section>
     <Section title="NICE statements with evidence">
       {statementIds.size ? <ul className="detail-links">{[...statementIds].map(statement =>
         <li key={statement}><Link to={niceRoute(statement)}>{statement} · {nodeLabel(statement, catalog.nodes.get(statement)!)}</Link></li>,

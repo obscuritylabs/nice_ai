@@ -3,7 +3,7 @@ import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from "rea
 import { createRoot } from "react-dom/client";
 import { HashRouter, Link, NavLink, useLocation, useNavigate, useSearchParams } from "react-router";
 import {
-  alignmentLabels, isMetadataKind, kinds, loadCatalog, matches, nodeLabel, outcomeLabels, statementKinds, variantLabel, type Catalog,
+  alignmentLabels, isMetadataKind, kinds, loadCatalog, mappingLabel, matches, nodeLabel, outcomeLabels, statementKinds, variantLabel, type Catalog,
 } from "./catalog";
 import { Button } from "./components/button";
 import { EvidenceGrid } from "./components/evidence-grid";
@@ -135,26 +135,26 @@ function Workspace({ catalog }: { catalog: Catalog }) {
   const entities = useMemo(() => {
     if (showingEvidence) return [];
     if (view === "nice") return [...catalog.nodes].filter(([key, entry]) =>
-      (!kind || entry.kind === kind) && (!covered || catalog.nodeCounts.get(key)) &&
+      (!kind || entry.kind === kind) && (!covered || catalog.nodeCounts.get(key)!.total) &&
       matches([key, entry.title, entry.text].join(" ").toLowerCase(), query),
     ).map(([key, entry]) => ({
-      id: key, title: nodeLabel(key, entry), subtitle: kinds[entry.kind], count: catalog.nodeCounts.get(key) ?? 0,
+      id: key, title: nodeLabel(key, entry), subtitle: kinds[entry.kind], counts: catalog.nodeCounts.get(key)!,
     }));
     if (view !== "models") return [];
     const families = [...catalog.models].map(([key, entry]) => ({
       id: key, title: entry.name, subtitle: `${entry.publisher} · ${entry.variants.length} variants`,
-      count: catalog.modelCounts.get(key) ?? 0, terms: [key, entry.name, entry.publisher], kind: "model",
+      counts: catalog.modelCounts.get(key)!, terms: [key, entry.name, entry.publisher], kind: "model",
     }));
     const variants = [...catalog.variants].map(([key, entry]) => {
       const parent = catalog.models.get(entry.modelId)!;
       return {
         id: key, title: variantLabel(entry, parent), subtitle: `${parent.publisher} · ${entry.format}`,
-        count: catalog.byVariant.get(key)?.length ?? 0,
+        counts: catalog.variantCounts.get(key)!,
         terms: [key, entry.name, parent.name, parent.publisher, entry.quantization, entry.revision], kind: "variant",
       };
     });
     return [...families, ...variants].filter(entry =>
-      (!kind || entry.kind === kind) && (!covered || entry.count) && matches(entry.terms.join(" ").toLowerCase(), query),
+      (!kind || entry.kind === kind) && (!covered || entry.counts.total) && matches(entry.terms.join(" ").toLowerCase(), query),
     );
   }, [catalog, showingEvidence, covered, kind, query, view]);
 
@@ -192,6 +192,7 @@ function Workspace({ catalog }: { catalog: Catalog }) {
             aria-current={view === tab ? "page" : undefined}><Icon size={17} />{name}</NavLink>,
         )}
       </nav>
+      {view === "nice" && <p className="coverage-note">Across all NICE tasks, knowledge, and skills, <strong>{number.format(catalog.uncovered)}</strong> have no findings and <strong>{number.format(catalog.proxyOnly)}</strong> have only proxy mappings. Mapping strength describes how closely an evaluation addresses the statement.</p>}
       {invalid && <p className="notice" role="status">This catalog item could not be found.</p>}
       <div className={panelTitle ? "workspace has-panel" : "workspace"}>
         <section className="results" aria-labelledby="results-heading">
@@ -239,7 +240,7 @@ function Workspace({ catalog }: { catalog: Catalog }) {
                   <strong>{entry.title}</strong>
                   <span className="record-secondary">{view === "nice" && `${entry.id} · `}{entry.subtitle}</span>
                 </span>
-                <span className="entity-count">{number.format(entry.count)} {entry.count === 1 ? "finding" : "findings"}</span>
+                <span className="entity-count">{mappingLabel(entry.counts)}</span>
               </Link>
             </li>)}</ul> : <p className="empty-state">No catalog entries match these filters.</p>}
         </section>
