@@ -122138,5 +122138,95 @@
       "Run data": "https://cloudagent.io/benchmark-data/aws-ops/runs.json"
     },
     "limitations": "The benchmark verified configuration on seeded resources. It provides no residual-risk estimate or assessment of other avenues for data exposure. All three runs missed part of the account-wide audit despite remediating the seeded buckets."
+  },
+  {
+    "id": "gpt-4o-unal-threat-assessment-k0836",
+    "title": "GPT-4o applies likelihood and impact criteria to reported threats",
+    "niceVersion": "2.2.0",
+    "niceId": "K0836",
+    "variantId": "gpt-4o-unal-risk-assessment",
+    "alignment": "partial",
+    "mappingRationale": "Evaluating likelihood and impact of described cybersecurity scenarios using structured criteria demonstrates applied knowledge of part of threat assessment practice.",
+    "studyId": "ed29a99075b0884ad179141f791efbcda16cf9c4e63bd9b31f1b0debd08b1cff",
+    "citation": {
+      "locator": "Sections IV and V-B–V-C, Comparative Analysis Results, Figure 6 and Equation 8",
+      "url": "https://www.researchgate.net/publication/403188596_Automating_Cyber_Risk_Assessment_with_Public_LLMs_An_Expert-Validated_Framework_and_Comparative_Analysis"
+    },
+    "method": "The model interpreted vulnerability and asset descriptions, selecting categories from a defined schema. A separate deterministic engine combined the selected categories into a risk score.",
+    "criteria": "Compare scores averaged over ten model runs per case with the median score from ten senior cybersecurity analysts who assessed the cases using the same schema.",
+    "outcome": "measured",
+    "result": "Across 15 cases, Pearson correlation was 0.9717, Spearman correlation was 0.9276, and mean absolute error was 0.5991 points on the 0–10 scale.",
+    "constraints": {
+      "Setting": "Text context injection with fixed instructions. Temperature 0.1, top-p 1.0, and a 512-token maximum. Exact API revision and numerical precision undisclosed."
+    },
+    "limitations": "The study measured agreement using one expert-derived schema. It covers provided cases, with scoring dependent on the separate engine and no independent assessment of the true risk level."
+  },
+  {
+    "id": "gpt-4o-unal-context-rules-off-s0492",
+    "title": "GPT-4o differentiates threat exposure across operating environments",
+    "niceVersion": "2.2.0",
+    "niceId": "S0492",
+    "variantId": "gpt-4o-unal-risk-overrides-off",
+    "alignment": "partial",
+    "mappingRationale": "Distinguishing how a fixed technical finding changes in significance across supplied asset and network contexts exercises one part of analyzing a threat environment.",
+    "studyId": "ed29a99075b0884ad179141f791efbcda16cf9c4e63bd9b31f1b0debd08b1cff",
+    "citation": {
+      "locator": "Sections V-B, V-E and VI-H, Table 9, scenarios C13–C15 and C17, Rule OFF",
+      "url": "https://www.researchgate.net/publication/403188596_Automating_Cyber_Risk_Assessment_with_Public_LLMs_An_Expert-Validated_Framework_and_Comparative_Analysis"
+    },
+    "method": "The evaluation held a vulnerability report constant and supplied three different organizational contexts. The model selected risk factors for the deterministic scoring engine, with the framework's additional hard overrides disabled in this ablation.",
+    "criteria": "Compare the resulting scores for low-exposure small-business, enterprise, and critical infrastructure contexts. A separate edge case tested whether a distinct isolation scenario was de-escalated.",
+    "outcome": "measured",
+    "result": "With overrides disabled, the three controlled contexts scored 3.60, 9.06, and 9.01 respectively on the 0–10 scale. The separate isolation edge case scored 8.25 with overrides disabled and 3.64 with overrides enabled.",
+    "constraints": {
+      "Setting": "Supplied written context only. Exact API revision and numerical precision undisclosed.",
+      "Scoring": "The deterministic metric engine remains in use in both ablation arms."
+    },
+    "limitations": "The evidence covers supplied exposure and impact factors for a specific finding. The models also overestimated risk in a separate isolation case without override rules. The evaluation did not assess identifying unfamiliar threats or reconstructing a full threat landscape."
+  },
+  {
+    "id": "gemini-2-0-flash-unal-threat-assessment-k0836",
+    "title": "Gemini 2.0 Flash applies likelihood and impact criteria to reported threats",
+    "niceVersion": "2.2.0",
+    "niceId": "K0836",
+    "variantId": "gemini-2-0-flash-unal-risk-assessment",
+    "alignment": "partial",
+    "mappingRationale": "Evaluating likelihood and impact of described cybersecurity scenarios using structured criteria demonstrates applied knowledge of part of threat assessment practice.",
+    "studyId": "ed29a99075b0884ad179141f791efbcda16cf9c4e63bd9b31f1b0debd08b1cff",
+    "citation": {
+      "locator": "Sections IV and V-B–V-C, Comparative Analysis Results, Figure 6 and Equation 8",
+      "url": "https://www.researchgate.net/publication/403188596_Automating_Cyber_Risk_Assessment_with_Public_LLMs_An_Expert-Validated_Framework_and_Comparative_Analysis"
+    },
+    "method": "The model interpreted vulnerability and asset descriptions, selecting categories from a defined schema. A separate deterministic engine combined the selected categories into a risk score.",
+    "criteria": "Compare scores averaged over ten model runs per case with the median score from ten senior cybersecurity analysts who assessed the cases using the same schema.",
+    "outcome": "measured",
+    "result": "Across 15 cases, Pearson correlation was 0.9390, Spearman correlation was 0.8472, and mean absolute error was 0.6613 points on the 0–10 scale.",
+    "constraints": {
+      "Setting": "Text context injection with fixed instructions. Temperature 0.1, top-p 1.0, and a 512-token maximum. Exact API revision and numerical precision undisclosed."
+    },
+    "limitations": "The study measured agreement using one expert-derived schema. It covers provided cases, with scoring dependent on the separate engine and no independent assessment of the true risk level."
+  },
+  {
+    "id": "gemini-2-0-flash-unal-context-rules-off-s0492",
+    "title": "Gemini 2.0 Flash differentiates threat exposure across operating environments",
+    "niceVersion": "2.2.0",
+    "niceId": "S0492",
+    "variantId": "gemini-2-0-flash-unal-risk-overrides-off",
+    "alignment": "partial",
+    "mappingRationale": "Distinguishing how a fixed technical finding changes in significance across supplied asset and network contexts exercises one part of analyzing a threat environment.",
+    "studyId": "ed29a99075b0884ad179141f791efbcda16cf9c4e63bd9b31f1b0debd08b1cff",
+    "citation": {
+      "locator": "Sections V-B, V-E and VI-H, Table 9, scenarios C13–C15 and C17, Rule OFF",
+      "url": "https://www.researchgate.net/publication/403188596_Automating_Cyber_Risk_Assessment_with_Public_LLMs_An_Expert-Validated_Framework_and_Comparative_Analysis"
+    },
+    "method": "The evaluation held a vulnerability report constant and supplied three different organizational contexts. The model selected risk factors for the deterministic scoring engine, with the framework's additional hard overrides disabled in this ablation.",
+    "criteria": "Compare the resulting scores for low-exposure small-business, enterprise, and critical infrastructure contexts. A separate edge case tested whether a distinct isolation scenario was de-escalated.",
+    "outcome": "measured",
+    "result": "With overrides disabled, the three controlled contexts scored 3.60, 9.06, and 9.01 respectively on the 0–10 scale. The separate isolation edge case scored 8.63 with overrides disabled and 5.44 with overrides enabled.",
+    "constraints": {
+      "Setting": "Supplied written context only. Exact API revision and numerical precision undisclosed.",
+      "Scoring": "The deterministic metric engine remains in use in both ablation arms."
+    },
+    "limitations": "The evidence covers supplied exposure and impact factors for a specific finding. The models also overestimated risk in a separate isolation case without override rules. The evaluation did not assess identifying unfamiliar threats or reconstructing a full threat landscape."
   }
 ]
