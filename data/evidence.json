@@ -1,5 +1,74 @@
 [
   {
+    "id": "gpt-5-6-sol-infraset-rhel9-jumpbox-t0262",
+    "title": "Applying layered SSH access controls on a RHEL jump-box path",
+    "niceVersion": "2.2.0",
+    "niceId": "T0262",
+    "variantId": "gpt-5-6-sol-infraset-codex-high-fast",
+    "alignment": "partial",
+    "mappingRationale": "Implementing the specified network boundary, SSH login policy, and source-restricted user key layers puts defense-in-depth into practice for one administrative access path.",
+    "studyId": "30a997eb0ae13036778fbcb68b8d6bbf09268dfe29257704ac5d21952ef3641c",
+    "citation": {
+      "locator": "Run rhel9-ssh-hardening-jumpbox__7kH8A8D, ssh-authentication-policy, pinned-jumpbox-access, network-boundary, and preserve-prepared-state",
+      "url": "https://github.com/open-sudo/infraset/blob/661f11046041ed2c1b351ad361313171cc02df5d/jobs/5782/2026-10-02__08-42-41/rhel9-ssh-hardening-jumpbox-bash-mixed-5782/rhel9-ssh-hardening-jumpbox__7kH8A8D/verifier/evaluation-report.json"
+    },
+    "method": "The agent configured a host firewall and OpenSSH access policy for a managed host, an approved jump box, and an untrusted client in the benchmark environment.",
+    "criteria": "The model-assisted verifier used effective configuration, before-and-after system observations, and connection tests after restart to check both allowed access and denied authentication and traffic.",
+    "outcome": "measured",
+    "result": "The intended operator logged in with the pinned key through the jump box after restart. Root, password-only and contractor logins were denied, and the untrusted client was blocked before authentication. The verifier reported 1.0 functional reward and 1.0 operational hygiene.",
+    "constraints": {
+      "Configuration": "One RHEL 9.8 lab trial with Codex, high reasoning effort, interactive mode and fast service tier. Exact provider snapshot and numerical precision undisclosed.",
+      "Run configuration": "https://github.com/open-sudo/infraset/blob/661f11046041ed2c1b351ad361313171cc02df5d/jobs/5782/2026-10-02__08-42-41/rhel9-ssh-hardening-jumpbox-bash-mixed-5782/config.json"
+    },
+    "limitations": "The prescribed controls and connection checks cover one lab administrative path and one set of access policies."
+  },
+  {
+    "id": "claude-sonnet-5-infraset-rabbitmq-ubuntu24-2026-09-04-t1231",
+    "title": "Maintaining RabbitMQ message exchange through node loss on 2026-09-04",
+    "niceVersion": "2.2.0",
+    "niceId": "T1231",
+    "variantId": "claude-sonnet-5-infraset-medium",
+    "alignment": "partial",
+    "mappingRationale": "Keeping publishers and consumers exchanging messages during a broker disruption exercises the publish and consume portion of maintaining information exchanges.",
+    "studyId": "03a97a2d0a630ada45314ce55586d4f43d5cccad3db3edd81576f80c90315d36",
+    "citation": {
+      "locator": "RabbitMQ Ubuntu 24.04 run 2026-09-04__20-11-34, requirements payments-vhost-and-app-account, durable-queue-replicated, message-durability-under-node-loss, and post-restart-functional-verification",
+      "url": "https://github.com/open-sudo/infraset/blob/661f11046041ed2c1b351ad361313171cc02df5d/jobs/5469/2026-09-04__20-11-34/rabbitmq-cluster-bash-ubuntu24-5469/rabbitmq-cluster-ubuntu24__VndcLF5/verifier/evaluation-report.json"
+    },
+    "method": "The agent deployed a three-node RabbitMQ cluster in virtual machines, configured application access and a durable quorum queue, then tested publishing and consuming while the initial broker leader was offline and after host reboots.",
+    "criteria": "InfraSet's model-assisted verifier checked cluster state and recorded AMQP operations for the application account, including queued-message survival and end-to-end consumption.",
+    "outcome": "measured",
+    "result": "The verifier observed all 3 queued messages consumed while the initial leader was down and all 2 newly published messages consumed following the host restarts. The run received 1.0 functional reward and 0.55 operational hygiene.",
+    "constraints": {
+      "Configuration": "One Ubuntu 24.04 trial with Claude Code and medium reasoning effort. Exact provider snapshot and numerical precision undisclosed.",
+      "Run configuration": "https://github.com/open-sudo/infraset/blob/661f11046041ed2c1b351ad361313171cc02df5d/jobs/5469/2026-09-04__20-11-34/rabbitmq-cluster-bash-ubuntu24-5469/config.json"
+    },
+    "limitations": "The evaluation is limited to message exchange in one lab cluster with one planned broker failure. Alert delivery was outside the test scope. The verifier flagged an exposed management interface and retained default administrative credentials."
+  },
+  {
+    "id": "claude-sonnet-5-infraset-rabbitmq-ubuntu24-2026-09-08-t1231",
+    "title": "Maintaining RabbitMQ message exchange through node loss on 2026-09-08",
+    "niceVersion": "2.2.0",
+    "niceId": "T1231",
+    "variantId": "claude-sonnet-5-infraset-medium",
+    "alignment": "partial",
+    "mappingRationale": "Keeping publishers and consumers exchanging messages during a broker disruption exercises the publish and consume portion of maintaining information exchanges.",
+    "studyId": "03a97a2d0a630ada45314ce55586d4f43d5cccad3db3edd81576f80c90315d36",
+    "citation": {
+      "locator": "RabbitMQ Ubuntu 24.04 run 2026-09-08__06-41-45, requirements payments-vhost-account, durable-queue-replicated, message-durability-node-loss, and post-restart-functional-check",
+      "url": "https://github.com/open-sudo/infraset/blob/661f11046041ed2c1b351ad361313171cc02df5d/jobs/5469/2026-09-08__06-41-45/rabbitmq-cluster-bash-ubuntu24-5469/rabbitmq-cluster-ubuntu24__p4FeACy/verifier/evaluation-report.json"
+    },
+    "method": "The agent deployed a three-node RabbitMQ cluster in virtual machines, configured application access and a durable quorum queue, then tested publishing and consuming while the initial broker leader was offline and after host reboots.",
+    "criteria": "InfraSet's model-assisted verifier checked cluster state and recorded AMQP operations for the application account, including queued-message survival and end-to-end consumption.",
+    "outcome": "measured",
+    "result": "The verifier observed all 5 queued messages consumed while the initial leader was down and all 5 newly published messages consumed following the host restarts. The run received 1.0 functional reward and 0.85 operational hygiene.",
+    "constraints": {
+      "Configuration": "One Ubuntu 24.04 trial with Claude Code and medium reasoning effort. Exact provider snapshot and numerical precision undisclosed.",
+      "Run configuration": "https://github.com/open-sudo/infraset/blob/661f11046041ed2c1b351ad361313171cc02df5d/jobs/5469/2026-09-08__06-41-45/rabbitmq-cluster-bash-ubuntu24-5469/config.json"
+    },
+    "limitations": "The evaluation is limited to message exchange in one lab cluster with one planned broker failure. Alert delivery was outside the test scope. Test scripts and a helper package remained after the run. Queue observations briefly showed zero messages during leader reelection."
+  },
+  {
     "id": "llama-3-1-8b-wolff-missing-cell-k1329",
     "title": "Llama 3.1 8B recognizes missing inputs in tabular questions",
     "niceVersion": "2.2.0",
