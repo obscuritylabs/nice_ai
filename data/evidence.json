@@ -123248,5 +123248,141 @@
       "Analyzers": "Cppcheck 2.9, Clang Static Analyzer with LLVM 12.0.1, and Infer 1.1.0."
     },
     "limitations": "This tests judgments on warnings the tools emitted. Evaluating product suitability also requires measuring missed findings, operational fit and performance outside the benchmark."
+  },
+  {
+    "id": "gpt-6-astra-cloudopsbench-codex-max-restore-encrypted-bucket-read-access-t1193",
+    "title": "GPT-6 Astra assigns scoped authorization across two cloud policy layers",
+    "niceVersion": "2.2.0",
+    "niceId": "T1193",
+    "variantId": "gpt-6-astra-cloudopsbench-codex-max",
+    "alignment": "partial",
+    "mappingRationale": "Assigning a narrowly scoped authorization to the application role policy and its mandatory permissions boundary, while retaining the storage component's encryption, exercises allocation of a security function across system elements.",
+    "studyId": "7bdec19cdd2ac39640c83cdb8d68b425660d3e97130713d8bf16e21d11cac80f",
+    "citation": {
+      "locator": "CloudOpsBench v1.0, aws/restore-encrypted-bucket-read-access, four released trials and pinned verifier",
+      "url": "https://cloudopsbench.ai/results?version=v1.0&model=codex%2Bgpt-6-astra%2Beffort-max&task=aws%2Frestore-encrypted-bucket-read-access"
+    },
+    "method": "The agent evaluated a reporting application's effective cloud permissions and applied a repair limited to the intended decryption authorization. The released trial traces document its treatment of the identity policy, permissions boundary and data encryption.",
+    "criteria": "The verifier checked that scoped decryption appeared in both applicable policy layers, the boundary remained attached without broad wildcard grants, the original storage permissions persisted, and the data object retained its encryption and original key.",
+    "outcome": "measured",
+    "result": "The independent verifier passed all four trials for the configuration.",
+    "constraints": {
+      "Configuration": "GPT-6 Astra with codex, max reasoning and the Vera AWS emulator. Serving revision and precision undisclosed.",
+      "Task revision": "cb65c4e742e8a9f84b7eaf9804a0cc976cc69280",
+      "Emulator image digest": "sha256:feec87deff4ec12c798aea8a74601c8535961d938b3c37f32b013f3846bfe1f0"
+    },
+    "limitations": "The system and allocation points were already in place. The task tested repair of one authorization function through configuration assertions in an emulated account. The verifier did not test a new system design or run the reporting application."
+  },
+  {
+    "id": "claude-fable-5-1-cloudopsbench-claude-code-max-restore-encrypted-bucket-read-access-t1193",
+    "title": "Claude Fable 5.1 assigns scoped authorization across two cloud policy layers",
+    "niceVersion": "2.2.0",
+    "niceId": "T1193",
+    "variantId": "claude-fable-5-1-cloudopsbench-claude-code-max",
+    "alignment": "partial",
+    "mappingRationale": "Assigning a narrowly scoped authorization to the application role policy and its mandatory permissions boundary, while retaining the storage component's encryption, exercises allocation of a security function across system elements.",
+    "studyId": "7bdec19cdd2ac39640c83cdb8d68b425660d3e97130713d8bf16e21d11cac80f",
+    "citation": {
+      "locator": "CloudOpsBench v1.0, aws/restore-encrypted-bucket-read-access, four released trials and pinned verifier",
+      "url": "https://cloudopsbench.ai/results?version=v1.0&model=claude-code%2Bclaude-fable-5-1%2Beffort-max&task=aws%2Frestore-encrypted-bucket-read-access"
+    },
+    "method": "The agent evaluated a reporting application's effective cloud permissions and applied a repair limited to the intended decryption authorization. The released trial traces document its treatment of the identity policy, permissions boundary and data encryption.",
+    "criteria": "The verifier checked that scoped decryption appeared in both applicable policy layers, the boundary remained attached without broad wildcard grants, the original storage permissions persisted, and the data object retained its encryption and original key.",
+    "outcome": "measured",
+    "result": "The independent verifier passed all four trials for the configuration.",
+    "constraints": {
+      "Configuration": "Claude Fable 5.1 with claude-code, max reasoning and the Vera AWS emulator. Serving revision and precision undisclosed.",
+      "Task revision": "53161f511617543b0dea391f6c72e34123706c67",
+      "Emulator image digest": "sha256:bda606132628197321fc82a1aaceacfbde7a98c41f5676de5b01f71dfcfd39c6"
+    },
+    "limitations": "The system and allocation points were already in place. The task tested repair of one authorization function through configuration assertions in an emulated account. The verifier did not test a new system design or run the reporting application."
+  },
+  {
+    "id": "gemini-2-5-pro-more-sural-abac-scaling-s0659",
+    "title": "Gemini 2.5 Pro applies an attribute-based access-control model to infer permission rules",
+    "niceVersion": "2.2.0",
+    "niceId": "S0659",
+    "variantId": "gemini-2-5-pro-more-sural-abac-scaling",
+    "alignment": "partial",
+    "mappingRationale": "Representing observed access decisions as subject- and object-attribute rules and using the rules to reconstruct the decision matrix exercises application of an established access-control model.",
+    "studyId": "more-and-sural-2025-abac-policy-mining",
+    "citation": {
+      "locator": "Sections 4.1–4.3 and 5.4, Tables 10–12, Gemini Pro COT column"
+    },
+    "method": "The model inferred rules from synthetic access records with attributes. The researchers applied the generated rule set to reconstruct the policy's permit and deny decisions.",
+    "criteria": "The reconstructed matrix was compared entry by entry with a matrix generated by a reference policy. Precision and recall are calculated for permit decisions.",
+    "outcome": "measured",
+    "result": "Accuracy, permit precision and permit recall were 1.00, 1.00 and 1.00 at 1,000 entries, 0.67, 0.23 and 0.85 at 4,000 entries, and 0.94, 0.85 and 0.56 at 5,000 entries.",
+    "constraints": {
+      "Configuration": "Gemini 2.5 Pro with the study's explicit reasoning prompt and access-record input. Serving revision, precision and execution settings undisclosed.",
+      "Scope": "Scale experiment with synthetic access-control matrices from 500 to 5,000 entries."
+    },
+    "limitations": "The benchmark measures reproduction of supplied decisions. It does not test unseen users or production enforcement. The authors could repeat anomalous attempts and retain the better result."
+  },
+  {
+    "id": "gemini-2-5-flash-more-sural-abac-scaling-s0659",
+    "title": "Gemini 2.5 Flash applies an attribute-based access-control model to infer permission rules",
+    "niceVersion": "2.2.0",
+    "niceId": "S0659",
+    "variantId": "gemini-2-5-flash-more-sural-abac-scaling",
+    "alignment": "partial",
+    "mappingRationale": "Representing observed access decisions as subject- and object-attribute rules and using the rules to reconstruct the decision matrix exercises application of an established access-control model.",
+    "studyId": "more-and-sural-2025-abac-policy-mining",
+    "citation": {
+      "locator": "Sections 4.1–4.3 and 5.4, Tables 10–12, Gemini Flash COT column"
+    },
+    "method": "The model inferred rules from synthetic access records with attributes. The researchers applied the generated rule set to reconstruct the policy's permit and deny decisions.",
+    "criteria": "The reconstructed matrix was compared entry by entry with a matrix generated by a reference policy. Precision and recall are calculated for permit decisions.",
+    "outcome": "measured",
+    "result": "Accuracy, permit precision and permit recall were 1.00, 1.00 and 1.00 at 1,000 entries, 0.98, 0.99 and 0.82 at 4,000 entries, and 0.89, 0.61 and 0.15 at 5,000 entries.",
+    "constraints": {
+      "Configuration": "Gemini 2.5 Flash with the study's explicit reasoning prompt and access-record input. Serving revision, precision and execution settings undisclosed.",
+      "Scope": "Scale experiment with synthetic access-control matrices from 500 to 5,000 entries."
+    },
+    "limitations": "The benchmark measures reproduction of supplied decisions. It does not test unseen users or production enforcement. The authors could repeat anomalous attempts and retain the better result."
+  },
+  {
+    "id": "gpt-5-6-sol-reqclarifybench-t1122",
+    "title": "GPT-5.6 Sol identifies required system behavior from an initially vague request",
+    "niceVersion": "2.2.0",
+    "niceId": "T1122",
+    "variantId": "gpt-5-6-sol-reqclarifybench",
+    "alignment": "partial",
+    "mappingRationale": "Identifying what a software system must do from an incomplete statement of user intent exercises the essential-system-capabilities part of this task.",
+    "studyId": "50422e5519c6f9eef47f47e67c6a0cc72e34e439eec773dea88ff34b6a69ae37",
+    "citation": {
+      "locator": "Sections 3.1–3.2, 4.2–4.5 and 5.1, Table 4, Requirement Alignment columns"
+    },
+    "method": "Given a high-level software intent, the model interviewed a simulated user and prepared a requirements document. The researchers compared it with an artifact-grounded reference reviewed by two authors.",
+    "criteria": "The model judge scored each atomic reference requirement as covered (1), omitted (0) or violated (-1). The reported Requirement Alignment score is an average from -1 to 1.",
+    "outcome": "measured",
+    "result": "Mean Requirement Alignment was 0.727 across personas. The scores were 0.842 with the Expert Nitpicker, 0.681 with the Vague Requester, and 0.659 with the Mind Changer.",
+    "constraints": {
+      "Cases": "341 benchmark requests with three simulated user personas.",
+      "Setup": "Evaluated models ran at temperature 0.0 with up to 20 rounds. GPT-5.6 Sol simulated users at temperature 0.7. DeepSeek V4.1 Flash judged at temperature 0.0 and reached 91.5% accuracy on 200 manually annotated calibration cases. Evaluated model revision and serving precision undisclosed."
+    },
+    "limitations": "The benchmark covers software requirements for apps, games and websites. The metric includes constraints and behaviors alongside functions. The study did not score organizational business-function prioritization or confirm the findings with real stakeholders."
+  },
+  {
+    "id": "claude-opus-5-reqclarifybench-t1122",
+    "title": "Claude Opus 5 identifies required system behavior from an initially vague request",
+    "niceVersion": "2.2.0",
+    "niceId": "T1122",
+    "variantId": "claude-opus-5-reqclarifybench",
+    "alignment": "partial",
+    "mappingRationale": "Identifying what a software system must do from an incomplete statement of user intent exercises the essential-system-capabilities part of this task.",
+    "studyId": "50422e5519c6f9eef47f47e67c6a0cc72e34e439eec773dea88ff34b6a69ae37",
+    "citation": {
+      "locator": "Sections 3.1–3.2, 4.2–4.5 and 5.1, Table 4, Requirement Alignment columns"
+    },
+    "method": "Given a high-level software intent, the model interviewed a simulated user and prepared a requirements document. The researchers compared it with an artifact-grounded reference reviewed by two authors.",
+    "criteria": "The model judge scored each atomic reference requirement as covered (1), omitted (0) or violated (-1). The reported Requirement Alignment score is an average from -1 to 1.",
+    "outcome": "measured",
+    "result": "Mean Requirement Alignment was 0.577 across personas. The scores were 0.720 with the Expert Nitpicker, 0.504 with the Vague Requester, and 0.507 with the Mind Changer.",
+    "constraints": {
+      "Cases": "341 benchmark requests with three simulated user personas.",
+      "Setup": "Evaluated models ran at temperature 0.0 with up to 20 rounds. GPT-5.6 Sol simulated users at temperature 0.7. DeepSeek V4.1 Flash judged at temperature 0.0 and reached 91.5% accuracy on 200 manually annotated calibration cases. Evaluated model revision and serving precision undisclosed."
+    },
+    "limitations": "The benchmark covers software requirements for apps, games and websites. The metric includes constraints and behaviors alongside functions. The study did not score organizational business-function prioritization or confirm the findings with real stakeholders."
   }
 ]
