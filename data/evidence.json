@@ -119910,5 +119910,185 @@
       "Model snapshot": "The paper reports the model family. Revision, weight precision and reasoning setting are undisclosed."
     },
     "limitations": "Results describe simulator-verified configurations from one run per challenge. Performance varied across workloads, including 0.15× on the all-gather design with the same setup."
+  },
+  {
+    "id": "gpt-3-5-turbo-tang-lrcti-evidence-retrieval-t1801",
+    "title": "GPT-3.5 Turbo evaluates threat-report credibility in the LRCTI multi-step evidence retrieval configuration",
+    "niceVersion": "2.2.0",
+    "niceId": "T1801",
+    "variantId": "gpt-3-5-turbo-tang-lrcti-evidence-retrieval",
+    "alignment": "partial",
+    "mappingRationale": "Comparing a report with credibility labels addresses the validity portion of evaluating information for intelligence analysis.",
+    "studyId": "tang-et-al-2025-lrcti-v1",
+    "citation": {
+      "locator": "Sections IV-A and IV-B, Table II, LRCTI row"
+    },
+    "method": "The workflow extracted a claim from each report, iteratively retrieved evidence and used GPT-3.5 Turbo to judge the claim against the evidence.",
+    "criteria": "Macro-F1 and micro-F1 for binary credibility classification against the dataset labels.",
+    "outcome": "measured",
+    "result": "Macro-F1 0.909 and micro-F1 0.936 on CTI-200.",
+    "constraints": {
+      "Benchmark": "The authors list 1,000 labeled reports in the corpus, with 547 credible and 453 not credible.",
+      "Model snapshot": "The study identifies GPT-3.5 Turbo. Exact API revision and weight precision are undisclosed."
+    },
+    "limitations": "The scores measure agreement with labels assigned using source and content reliability. The task leaves operational relevance to a separate assessment."
+  },
+  {
+    "id": "gpt-3-5-turbo-tang-lrcti-baseline-t1801",
+    "title": "GPT-3.5 Turbo evaluates threat-report credibility in the LRCTI study baseline configuration",
+    "niceVersion": "2.2.0",
+    "niceId": "T1801",
+    "variantId": "gpt-3-5-turbo-tang-lrcti-baseline",
+    "alignment": "partial",
+    "mappingRationale": "Comparing a report with credibility labels addresses the validity portion of evaluating information for intelligence analysis.",
+    "studyId": "tang-et-al-2025-lrcti-v1",
+    "citation": {
+      "locator": "Sections IV-A and IV-B, Table II, GPT-3.5-turbo row"
+    },
+    "method": "The authors evaluated GPT-3.5 Turbo as a comparison model on the same credibility classification benchmark.",
+    "criteria": "Macro-F1 and micro-F1 for binary credibility classification against the dataset labels.",
+    "outcome": "measured",
+    "result": "Macro-F1 0.782 and micro-F1 0.798 on CTI-200.",
+    "constraints": {
+      "Benchmark": "The authors list 1,000 labeled reports in the corpus, with 547 credible and 453 not credible.",
+      "Model snapshot": "The study identifies GPT-3.5 Turbo. Exact API revision and weight precision are undisclosed."
+    },
+    "limitations": "The scores measure agreement with labels assigned using source and content reliability. The task leaves operational relevance to a separate assessment."
+  },
+  {
+    "id": "gpt-4o-cyberthreat-eval-full-article-triage-s0749",
+    "title": "GPT-4o screens full articles for threat research relevance",
+    "niceVersion": "2.2.0",
+    "niceId": "S0749",
+    "variantId": "gpt-4o-cyberthreat-eval-full-article-triage",
+    "alignment": "partial",
+    "mappingRationale": "Selecting articles with actionable subject and target information exercises deciding what is relevant to a particular threat research workflow.",
+    "studyId": "ebc36d03134f58b11bed43714354d47bc4505f8c7a79fd9d65d488b8136d525f",
+    "citation": {
+      "locator": "Sections 3.3.1, 4.1–4.2 and Table 4, Priority Scoring (Article), GPT-4o column"
+    },
+    "method": "For each full article, the model selected whether to accept it for analyst review and assigned a priority score when accepted.",
+    "criteria": "Acceptance precision and recall compare model decisions with analyst labels. Exact priority-score agreement is reported separately.",
+    "outcome": "measured",
+    "result": "Acceptance precision 0.3037, acceptance recall 1.0000, and exact priority-score agreement 0.566.",
+    "constraints": {
+      "Input": "Full article input. The triage benchmark describes 488 expert-scored articles.",
+      "Decoding": "The study reports temperature 0.01 and seed 42.",
+      "Model snapshot": "The study identifies the general model used for this column. The provider revision and weight precision are undisclosed."
+    },
+    "limitations": "Acceptance is defined for the study's threat research workflow. Low precision indicates that many accepted articles fell outside the analysts’ criteria."
+  },
+  {
+    "id": "o3-mini-cyberthreat-eval-full-article-triage-s0749",
+    "title": "OpenAI o3-mini screens full articles for threat research relevance",
+    "niceVersion": "2.2.0",
+    "niceId": "S0749",
+    "variantId": "o3-mini-cyberthreat-eval-full-article-triage",
+    "alignment": "partial",
+    "mappingRationale": "Selecting articles with actionable subject and target information exercises deciding what is relevant to a particular threat research workflow.",
+    "studyId": "ebc36d03134f58b11bed43714354d47bc4505f8c7a79fd9d65d488b8136d525f",
+    "citation": {
+      "locator": "Sections 3.3.1, 4.1–4.2 and Table 4, Priority Scoring (Article), OpenAI o3-mini column"
+    },
+    "method": "For each full article, the model selected whether to accept it for analyst review and assigned a priority score when accepted.",
+    "criteria": "Acceptance precision and recall compare model decisions with analyst labels. Exact priority-score agreement is reported separately.",
+    "outcome": "measured",
+    "result": "Acceptance precision 0.3802, acceptance recall 0.9293, and exact priority-score agreement 0.580.",
+    "constraints": {
+      "Input": "Full article input. The triage benchmark describes 488 expert-scored articles.",
+      "Decoding": "The study reports temperature 0.01 and seed 42.",
+      "Model snapshot": "The study identifies the general model used for this column. The provider revision and weight precision are undisclosed."
+    },
+    "limitations": "Acceptance is defined for the study's threat research workflow. Low precision indicates that many accepted articles fell outside the analysts’ criteria."
+  },
+  {
+    "id": "nemotron-3-nano-30b-a3b-khanna-calibrated-endpoint-detection-s0840",
+    "title": "Nemotron 3 Nano identifies malicious endpoint activity using calibrated reasoning",
+    "niceVersion": "2.2.0",
+    "niceId": "S0840",
+    "variantId": "nemotron-3-nano-30b-a3b-khanna-calibrated-endpoint-detection",
+    "alignment": "partial",
+    "mappingRationale": "Discriminating malicious endpoint activity from benign activity in sensor detections exercises one aspect of identifying system misuse.",
+    "studyId": "khanna-et-al-2026-endpoint-detection-classification-v1",
+    "citation": {
+      "locator": "Experiments, Setup and Metrics, and Results, Table 1, CoT+Calibration rows, high confidence test columns"
+    },
+    "method": "A fine-tuned model classified detections and a separately adapted model of the same family scored verdict confidence.",
+    "criteria": "Class-specific precision and recall on the held-out test week, using high-confidence operating points derived on the preceding validation period.",
+    "outcome": "measured",
+    "result": "The classifier achieved 82.6% test accuracy. At the high-confidence operating point, malicious precision was 98.9% and recall was 53.0%, while benign precision was 90.8% and recall was 64.8%.",
+    "constraints": {
+      "Evaluation": "42,686 human-labeled Windows endpoint detections collected in the held-out week.",
+      "Infrastructure": "The study reports a 32 NVIDIA B200 environment for training and inference.",
+      "Model snapshot": "The study identifies the base model family and adaptation methods. Exact checkpoint revisions and weight precision are undisclosed."
+    },
+    "limitations": "Classification is binary and scoped to one SOC's Windows endpoint alerts. The benign high-confidence precision fell from 98.0% on validation to 90.8% on test."
+  },
+  {
+    "id": "nemotron-3-nano-30b-a3b-khanna-direct-label-endpoint-detection-s0840",
+    "title": "Nemotron 3 Nano identifies malicious endpoint activity using supervised direct labels",
+    "niceVersion": "2.2.0",
+    "niceId": "S0840",
+    "variantId": "nemotron-3-nano-30b-a3b-khanna-direct-label-endpoint-detection",
+    "alignment": "partial",
+    "mappingRationale": "Discriminating malicious endpoint activity from benign activity in sensor detections exercises one aspect of identifying system misuse.",
+    "studyId": "khanna-et-al-2026-endpoint-detection-classification-v1",
+    "citation": {
+      "locator": "Experiments, Setup and Metrics, and Results, Table 1, Direct-label SFT rows, high confidence test columns"
+    },
+    "method": "A supervised fine-tuned model produced a verdict directly, using the output label probabilities to score confidence.",
+    "criteria": "Class-specific precision and recall on the held-out test week, using high-confidence operating points derived on the preceding validation period.",
+    "outcome": "measured",
+    "result": "At the high-confidence operating point, malicious precision was 98.3% and recall was 34.7%, while benign precision was 98.3% and recall was 21.8%.",
+    "constraints": {
+      "Evaluation": "42,686 human-labeled Windows endpoint detections collected in the held-out week.",
+      "Infrastructure": "The study reports a 32 NVIDIA B200 environment for training and inference.",
+      "Model snapshot": "The study identifies the base model family and adaptation methods. Exact checkpoint revisions and weight precision are undisclosed."
+    },
+    "limitations": "Classification is binary and scoped to one SOC's Windows endpoint alerts. The high-confidence tier covers a subset of detections."
+  },
+  {
+    "id": "gpt-5-2-high-cornetto-t1278",
+    "title": "GPT-5.2 (High) proposes router configuration modifications",
+    "niceVersion": "2.2.0",
+    "niceId": "T1278",
+    "variantId": "gpt-5-2-high-cornetto",
+    "alignment": "partial",
+    "mappingRationale": "Proposing specific edits to correct a diagnosed router configuration fault is one instance of recommending a system modification.",
+    "studyId": "fe4de3f35eb8a109bd74bafd3fa9da6d46f140aa864aac34bd32e4a1ee384cf8",
+    "citation": {
+      "locator": "Sections 4.1–4.2, 5 and 6, Table 2, GPT-5.2 (High) row"
+    },
+    "method": "The model returned a diagnosis and a list of proposed changes from router configurations, topology and known violations. A verifier applied the edits in the benchmark and checked the resulting network state.",
+    "criteria": "Fix score measures the share of previously violated conditions restored. Regression rate measures breakage of previously satisfied conditions. Strict success requires every intended condition to hold with zero regressions.",
+    "outcome": "measured",
+    "result": "Fix score 57.8%, regression rate 8.6%, and strict scenario success 25.5%.",
+    "constraints": {
+      "Input": "Cornetto evaluates 231 troubleshooting scenarios. The cited comparison uses the full-configuration setup.",
+      "Scoring": "Differential data plane analysis in the study's verification environment."
+    },
+    "limitations": "The proposals address the benchmark's injected router faults. Results apply to the evaluated routing environment and its mined conditions."
+  },
+  {
+    "id": "claude-opus-4-5-cornetto-t1278",
+    "title": "Claude 4.5 Opus proposes router configuration modifications",
+    "niceVersion": "2.2.0",
+    "niceId": "T1278",
+    "variantId": "claude-opus-4-5-cornetto",
+    "alignment": "partial",
+    "mappingRationale": "Proposing specific edits to correct a diagnosed router configuration fault is one instance of recommending a system modification.",
+    "studyId": "fe4de3f35eb8a109bd74bafd3fa9da6d46f140aa864aac34bd32e4a1ee384cf8",
+    "citation": {
+      "locator": "Sections 4.1–4.2, 5 and 6, Table 2, Claude 4.5 Opus row"
+    },
+    "method": "The model returned a diagnosis and a list of proposed changes from router configurations, topology and known violations. A verifier applied the edits in the benchmark and checked the resulting network state.",
+    "criteria": "Fix score measures the share of previously violated conditions restored. Regression rate measures breakage of previously satisfied conditions. Strict success requires every intended condition to hold with zero regressions.",
+    "outcome": "measured",
+    "result": "Fix score 44.2%, regression rate 3.5%, and strict scenario success 24.3%.",
+    "constraints": {
+      "Input": "Cornetto evaluates 231 troubleshooting scenarios. The cited comparison uses the full-configuration setup.",
+      "Scoring": "Differential data plane analysis in the study's verification environment."
+    },
+    "limitations": "The proposals address the benchmark's injected router faults. Results apply to the evaluated routing environment and its mined conditions."
   }
 ]
