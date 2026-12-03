@@ -119774,5 +119774,141 @@
       "Inputs": "The benchmark contains 187 evaluation tasks and 25 development tasks. This finding uses only the reported stage-level result."
     },
     "limitations": "The benchmark evaluates repository patches with executable behavioral tests. Results describe the model and coding agent together on the sampled tasks."
+  },
+  {
+    "id": "gpt-4o-flowgen-basic-flow-baseline-s0590",
+    "title": "GPT-4o drafts basic use case flows",
+    "niceVersion": "2.2.0",
+    "niceId": "S0590",
+    "variantId": "gpt-4o-flowgen-basic-flow-baseline",
+    "alignment": "partial",
+    "mappingRationale": "Drafting a primary sequence of interactions from a use case description exercises construction of the basic flow within a use case.",
+    "studyId": "wang-et-al-2026-flowgen-v1",
+    "citation": {
+      "locator": "Sections 4.2.1, 4.3–4.4 and 5.1, Table 4, GPT-4o rows"
+    },
+    "method": "The model generated basic use case flows from written requirements as a standalone comparison in the FlowGen study.",
+    "criteria": "Node-level precision, recall and F1 measure how generated elements overlap with reference flows.",
+    "outcome": "measured",
+    "result": "On public datasets, precision 0.371, recall 0.288 and F1 0.279. On industrial datasets, precision 0.221, recall 0.156 and F1 0.166.",
+    "constraints": {
+      "Decoding": "The study used its stated default temperature of 1.0 for model baselines.",
+      "Model snapshot": "The paper names the model family. The exact hosted revision and weight precision are undisclosed."
+    },
+    "limitations": "Node overlap measures individual elements. The authors found out-of-scope steps in some drafts, and the benchmark metric provides limited information about complete flow executability."
+  },
+  {
+    "id": "ernie-4-0-turbo-flowgen-basic-flow-baseline-s0590",
+    "title": "ERNIE 4.0 Turbo drafts basic use case flows",
+    "niceVersion": "2.2.0",
+    "niceId": "S0590",
+    "variantId": "ernie-4-0-turbo-flowgen-basic-flow-baseline",
+    "alignment": "partial",
+    "mappingRationale": "Drafting a primary sequence of interactions from a use case description exercises construction of the basic flow within a use case.",
+    "studyId": "wang-et-al-2026-flowgen-v1",
+    "citation": {
+      "locator": "Sections 4.2.1, 4.3–4.4 and 5.1, Table 4, ERNIE 4.0 Turbo rows"
+    },
+    "method": "The model generated basic use case flows from written requirements as a standalone comparison in the FlowGen study.",
+    "criteria": "Node-level precision, recall and F1 measure how generated elements overlap with reference flows.",
+    "outcome": "measured",
+    "result": "On public datasets, precision 0.510, recall 0.407 and F1 0.417. On industrial datasets, precision 0.347, recall 0.209 and F1 0.240.",
+    "constraints": {
+      "Decoding": "The study used its stated default temperature of 1.0 for model baselines.",
+      "Model snapshot": "The paper names the model family. The exact hosted revision and weight precision are undisclosed."
+    },
+    "limitations": "Node overlap measures individual elements. The authors found out-of-scope steps in some drafts, and the benchmark metric provides limited information about complete flow executability."
+  },
+  {
+    "id": "qwen3-5-plus-wang-ma-safr-refinement-t1283",
+    "title": "Qwen3.5-Plus drafts cybersecurity use case refinements",
+    "niceVersion": "2.2.0",
+    "niceId": "T1283",
+    "variantId": "qwen3-5-plus-wang-ma-safr-refinement",
+    "alignment": "partial",
+    "mappingRationale": "Turning security omissions into checks, branch conditions, and responses develops the cybersecurity parts of existing system use cases.",
+    "studyId": "3a1644973702b43082a5064af3c5a7d3321a2a436820cfe10f431de11c454da3",
+    "citation": {
+      "locator": "Sections 5.1–5.2 and 6.1, Table 7, Qwen3.5-Plus MA-SAFR row"
+    },
+    "method": "The workflow inspected existing functional flows, placed candidate security checks at the affected step and drafted alternate paths that block the unsafe action or specify a protective response.",
+    "criteria": "Pipeline recall counts reference threats matched by a valid defensive refinement. Pipeline precision uses proposed threat items as its denominator and requires the same grounding and valid refinement.",
+    "outcome": "measured",
+    "result": "Threat-validity recall 34.57% ± 1.23 pp, pipeline recall 29.63% ± 1.51 pp, and pipeline precision 21.82% ± 1.94 pp. These are means ± sample standard deviations.",
+    "constraints": {
+      "Inputs": "57 held-out cases from a benchmark derived from OWASP and MITRE ATLAS source material.",
+      "Evaluations": "Five independent runs in the full MA-SAFR configuration at temperature 0.0. Qwen3.5-Flash judged outputs, and the authors checked agreement with humans on a sample.",
+      "Model snapshot": "The evaluated generation model is identified by family."
+    },
+    "limitations": "The study measures written design refinements for agentic systems. Real-world resistance and implementation costs were outside the evaluation, and the judge showed imperfect agreement with humans."
+  },
+  {
+    "id": "deepseek-v3-2-wang-ma-safr-refinement-t1283",
+    "title": "DeepSeek-V3.2 drafts cybersecurity use case refinements",
+    "niceVersion": "2.2.0",
+    "niceId": "T1283",
+    "variantId": "deepseek-v3-2-wang-ma-safr-refinement",
+    "alignment": "partial",
+    "mappingRationale": "Turning security omissions into checks, branch conditions, and responses develops the cybersecurity parts of existing system use cases.",
+    "studyId": "3a1644973702b43082a5064af3c5a7d3321a2a436820cfe10f431de11c454da3",
+    "citation": {
+      "locator": "Sections 5.1–5.2 and 6.1, Table 7, DeepSeek-V3.2 MA-SAFR row"
+    },
+    "method": "The workflow inspected existing functional flows, placed candidate security checks at the affected step and drafted alternate paths that block the unsafe action or specify a protective response.",
+    "criteria": "Pipeline recall counts reference threats matched by a valid defensive refinement. Pipeline precision uses proposed threat items as its denominator and requires the same grounding and valid refinement.",
+    "outcome": "measured",
+    "result": "Threat-validity recall 23.46% ± 2.31 pp, pipeline recall 16.05% ± 1.51 pp, and pipeline precision 11.82% ± 1.66 pp. These are means ± sample standard deviations.",
+    "constraints": {
+      "Inputs": "57 held-out cases from a benchmark derived from OWASP and MITRE ATLAS source material.",
+      "Evaluations": "Five independent runs in the full MA-SAFR configuration at temperature 0.0. Qwen3.5-Flash judged outputs, and the authors checked agreement with humans on a sample.",
+      "Model snapshot": "The evaluated generation model is identified by family."
+    },
+    "limitations": "The study measures written design refinements for agentic systems. Real-world resistance and implementation costs were outside the evaluation, and the judge showed imperfect agreement with humans."
+  },
+  {
+    "id": "gpt-5-2-wang-ma-safr-refinement-t1283",
+    "title": "GPT-5.2 drafts cybersecurity use case refinements",
+    "niceVersion": "2.2.0",
+    "niceId": "T1283",
+    "variantId": "gpt-5-2-wang-ma-safr-refinement",
+    "alignment": "partial",
+    "mappingRationale": "Turning security omissions into checks, branch conditions, and responses develops the cybersecurity parts of existing system use cases.",
+    "studyId": "3a1644973702b43082a5064af3c5a7d3321a2a436820cfe10f431de11c454da3",
+    "citation": {
+      "locator": "Sections 5.1–5.2 and 6.1, Table 7, GPT-5.2 MA-SAFR row"
+    },
+    "method": "The workflow inspected existing functional flows, placed candidate security checks at the affected step and drafted alternate paths that block the unsafe action or specify a protective response.",
+    "criteria": "Pipeline recall counts reference threats matched by a valid defensive refinement. Pipeline precision uses proposed threat items as its denominator and requires the same grounding and valid refinement.",
+    "outcome": "measured",
+    "result": "Threat-validity recall 31.65% ± 1.27 pp, pipeline recall 22.78% ± 0.90 pp, and pipeline precision 8.78% ± 0.71 pp. These are means ± sample standard deviations.",
+    "constraints": {
+      "Inputs": "57 held-out cases from a benchmark derived from OWASP and MITRE ATLAS source material.",
+      "Evaluations": "Five independent runs in the full MA-SAFR configuration at temperature 0.0. Qwen3.5-Flash judged outputs, and the authors checked agreement with humans on a sample.",
+      "Model snapshot": "The evaluated generation model is identified by family."
+    },
+    "limitations": "The study measures written design refinements for agentic systems. Real-world resistance and implementation costs were outside the evaluation, and the judge showed imperfect agreement with humans."
+  },
+  {
+    "id": "gpt-5-5-archeval-l3-codex-s0668",
+    "title": "GPT-5.5 designs distributed computing configurations in ArchEval",
+    "niceVersion": "2.2.0",
+    "niceId": "S0668",
+    "variantId": "gpt-5-5-archeval-l3-codex",
+    "alignment": "partial",
+    "mappingRationale": "Selecting collective-communication configurations to meet fixed workload, hardware and runtime constraints exercises part of designing technology processes and solutions.",
+    "studyId": "wang-et-al-2026-archeval-v1",
+    "citation": {
+      "locator": "Sections 3.3–3.4 and 5.1, Appendix A challenges 10, 11 and 13, and Appendix B Table 27"
+    },
+    "method": "In the L3 setting, Codex analyzed fixed workloads and submitted configurations. The canonical ASTRA-sim verifier evaluated the designs after submission.",
+    "criteria": "Relative performance normalizes completion cycles against the reference configuration. Values over 1.0 indicate improved completion time.",
+    "outcome": "measured",
+    "result": "The all-reduce design achieved 3.29× baseline-normalized performance. The 16-NPU all-to-all design achieved 1.30×.",
+    "constraints": {
+      "Runtime": "GPT-5.5 through the Codex CLI backend, in the agent-only L3 setting with one final verifier submission per challenge.",
+      "Inputs": "Fixed workload, topology and hardware per challenge. The agent received static workload evidence.",
+      "Model snapshot": "The paper reports the model family. Revision, weight precision and reasoning setting are undisclosed."
+    },
+    "limitations": "Results describe simulator-verified configurations from one run per challenge. Performance varied across workloads, including 0.15× on the all-gather design with the same setup."
   }
 ]
