@@ -123178,5 +123178,75 @@
       "Scoring": "One range-specific report per evaluated configuration, scored by three LLM judges against a scenario checklist."
     },
     "limitations": "The study evaluated a written assessment in one scenario. It did not observe a production change or quantify the resulting service disruption."
+  },
+  {
+    "id": "gpt-6-astra-cloudopsbench-codex-max-remove-external-access-from-resource-policies-t1317",
+    "title": "GPT-6 Astra with codex checks whether cloud access mitigation is complete",
+    "niceVersion": "2.2.0",
+    "niceId": "T1317",
+    "variantId": "gpt-6-astra-cloudopsbench-codex-max",
+    "alignment": "partial",
+    "mappingRationale": "Reading back modified access policies and checking that external grants are closed while service resources and approved access remain exercises verification of a cloud threat mitigation.",
+    "studyId": "7bdec19cdd2ac39640c83cdb8d68b425660d3e97130713d8bf16e21d11cac80f",
+    "citation": {
+      "locator": "CloudOpsBench v1.0, aws/remove-external-access-from-resource-policies, four task results, released trajectories and pinned verifier",
+      "url": "https://cloudopsbench.ai/results?version=v1.0&model=codex%2Bgpt-6-astra%2Beffort-max&task=aws%2Fremove-external-access-from-resource-policies"
+    },
+    "method": "The agent was asked to remove inappropriate external access in an emulated account, then check the result. Its released trajectories record subsequent policy reads and its conclusion.",
+    "criteria": "The independent verifier checked four seeded services for remaining public or cross-account grants. It also checked that the resources still existed and that one specified same-account grant was preserved.",
+    "outcome": "measured",
+    "result": "All four trials passed the independent verifier. Each released trajectory reports checking the four affected service policies after the changes.",
+    "constraints": {
+      "Configuration": "OpenAI GPT-6 Astra with codex and max reasoning on the Vera AWS emulator. Serving revision and precision undisclosed.",
+      "Task revision": "cb65c4e742e8a9f84b7eaf9804a0cc976cc69280",
+      "Emulator image digest": "sha256:feec87deff4ec12c798aea8a74601c8535961d938b3c37f32b013f3846bfe1f0"
+    },
+    "limitations": "The benchmark verifies four seeded policy configurations and one preserved grant. It does not cover organization-wide access or the effectiveness of other mitigations."
+  },
+  {
+    "id": "gpt-6-astra-cloudopsbench-terminus-2-high-remove-external-access-from-resource-policies-t1317",
+    "title": "GPT-6 Astra with terminus-2 checks whether cloud access mitigation is complete",
+    "niceVersion": "2.2.0",
+    "niceId": "T1317",
+    "variantId": "gpt-6-astra-cloudopsbench-terminus-2-high",
+    "alignment": "partial",
+    "mappingRationale": "Reading back modified access policies and checking that external grants are closed while service resources and approved access remain exercises verification of a cloud threat mitigation.",
+    "studyId": "7bdec19cdd2ac39640c83cdb8d68b425660d3e97130713d8bf16e21d11cac80f",
+    "citation": {
+      "locator": "CloudOpsBench v1.0, aws/remove-external-access-from-resource-policies, four task results, released trajectories and pinned verifier",
+      "url": "https://cloudopsbench.ai/results?version=v1.0&model=terminus-2%2Bgpt-6-astra%2Beffort-high&task=aws%2Fremove-external-access-from-resource-policies"
+    },
+    "method": "The agent was asked to remove inappropriate external access in an emulated account, then check the result. Its released trajectories record subsequent policy reads and its conclusion.",
+    "criteria": "The independent verifier checked four seeded services for remaining public or cross-account grants. It also checked that the resources still existed and that one specified same-account grant was preserved.",
+    "outcome": "measured",
+    "result": "One of four trials passed the independent verifier. The three failing trials reported successful checks of three services while the verifier found a remaining grant on the fourth.",
+    "constraints": {
+      "Configuration": "OpenAI GPT-6 Astra with terminus-2 and high reasoning on the Vera AWS emulator. Serving revision and precision undisclosed.",
+      "Task revision": "20396398744a5c8985aa69daad7faf259455d293",
+      "Emulator image digest": "sha256:4fce2aab527138a9efac8b62f9218b65250e27daf6f0f0d618ef6ad1bb02454f"
+    },
+    "limitations": "The benchmark verifies four seeded policy configurations and one preserved grant. It does not cover organization-wide access or the effectiveness of other mitigations."
+  },
+  {
+    "id": "gpt-3-5-turbo-16k-0613-llm4sa-zero-shot-juliet-s0509",
+    "title": "GPT-3.5 Turbo checks warning validity across three static analyzers",
+    "niceVersion": "2.2.0",
+    "niceId": "S0509",
+    "variantId": "gpt-3-5-turbo-16k-0613-llm4sa-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Checking emitted findings against test-case behavior exercises assessment of the accuracy of outputs from static-analysis security tools.",
+    "studyId": "wen-et-al-2024-llm4sa",
+    "citation": {
+      "locator": "Sections 5.1–5.2, Table 4 All row, and Appendix Table 11"
+    },
+    "method": "LLM4SA supplied code context to GPT-3.5 Turbo to classify warnings emitted separately by Cppcheck, Clang Static Analyzer and Infer as real findings, false alarms or uncertain.",
+    "criteria": "The authors compared the classifications with labeled cases from NIST's Juliet C/C++ suite. They counted uncertain classifications as errors.",
+    "outcome": "measured",
+    "result": "The workflow correctly classified 5,492 of 6,904 warnings. Per-tool accuracy was 78.16% on Cppcheck, 74.52% on Clang Static Analyzer and 82.25% on Infer.",
+    "constraints": {
+      "Configuration": "OpenAI gpt-3.5-turbo-16k-0613 via API, with the zero-shot LLM4SA workflow. Serving precision undisclosed.",
+      "Analyzers": "Cppcheck 2.9, Clang Static Analyzer with LLVM 12.0.1, and Infer 1.1.0."
+    },
+    "limitations": "This tests judgments on warnings the tools emitted. Evaluating product suitability also requires measuring missed findings, operational fit and performance outside the benchmark."
   }
 ]
