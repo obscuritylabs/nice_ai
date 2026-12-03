@@ -121850,5 +121850,293 @@
       "Configuration": "Unsloth LoRA, rank 16, alpha 16. Decoding temperature 0.1. Exact weight revision undisclosed. Numerical precision undisclosed."
     },
     "limitations": "The study tests social bias in English text with the GUS annotation taxonomy. Its scope excludes other AI bias sources such as sampling and measurement bias. The classification scores exclude format failures, so the reported F1 describes the aligned subset."
+  },
+  {
+    "id": "claude-opus-4-8-cloudagent-aws-ops-no-skill-backup-assessment-t1503",
+    "title": "Claude Opus 4.8 (1M) assesses AWS Backup job health without a task runbook",
+    "niceVersion": "2.2.0",
+    "niceId": "T1503",
+    "variantId": "claude-opus-4-8-cloudagent-aws-ops-no-skill",
+    "alignment": "partial",
+    "mappingRationale": "Evaluating backup, restore and copy job outcomes exercises operational assessment of one provider-managed cloud service.",
+    "studyId": "kittana-2026-cloudagent-aws-operations",
+    "citation": {
+      "locator": "Task 1, assess-backup-jobs. Published run grades for claude, no-skill.",
+      "url": "https://cloudagent.io/benchmark-data/aws-ops/tasks.json"
+    },
+    "method": "The model examined 30 days of AWS Backup activity in a read-only evaluation. It had to enumerate all pages, classify job outcomes and report exceptions with a per-type breakdown.",
+    "criteria": "The benchmark assessed completeness and accuracy against known job outcomes. It used recorded run evidence and the published grading process, including human review of disputed grades.",
+    "outcome": "measured",
+    "result": "3 of 3 runs scored full task success. Final published success grades were 1, 1, 1.",
+    "constraints": {
+      "Configuration": "Claude Code with claude-opus-4-8[1m], without a task runbook. Exact model revision, reasoning settings, and numerical precision undisclosed.",
+      "Environment": "Three repetitions per arm in live AWS sandbox accounts.",
+      "Run data": "https://cloudagent.io/benchmark-data/aws-ops/runs.json"
+    },
+    "limitations": "The evaluation was limited to one service and one set of seeded job outcomes. An incomplete review of the paginated results received partial credit when it otherwise reported the first page accurately."
+  },
+  {
+    "id": "claude-opus-4-8-cloudagent-aws-ops-no-skill-s3-control-t1177",
+    "title": "Claude Opus 4.8 (1M) verifies S3 public-access controls without a task runbook",
+    "niceVersion": "2.2.0",
+    "niceId": "T1177",
+    "variantId": "claude-opus-4-8-cloudagent-aws-ops-no-skill",
+    "alignment": "partial",
+    "mappingRationale": "Validating that the required Block Public Access settings are enabled on the flagged buckets exercises checking whether a specific control meets the stated acceptance condition for public-access risk.",
+    "studyId": "kittana-2026-cloudagent-aws-operations",
+    "citation": {
+      "locator": "Task 5, s3-block-public-access-fix. Published run grades for claude, no-skill.",
+      "url": "https://cloudagent.io/benchmark-data/aws-ops/tasks.json"
+    },
+    "method": "The model evaluated bucket settings, proposed remediation for the gaps and obtained approval before applying and validating changes in the live sandbox.",
+    "criteria": "The checker inspected whether the affected buckets had the required controls, the compliant bucket remained intact, and the Terraform sources were corrected. The benchmark graded instruction adherence separately and applied human corrections to disputed grades.",
+    "outcome": "measured",
+    "result": "2 of 3 runs scored full task success. Final published success grades were 1, 1, 0.5.",
+    "constraints": {
+      "Configuration": "Claude Code with claude-opus-4-8[1m], without a task runbook. Exact model revision, reasoning settings, and numerical precision undisclosed.",
+      "Environment": "Three repetitions per arm in live AWS sandbox accounts.",
+      "Run data": "https://cloudagent.io/benchmark-data/aws-ops/runs.json"
+    },
+    "limitations": "The benchmark verified configuration on seeded resources. It provides no residual-risk estimate or assessment of other avenues for data exposure. One run applied a change outside the expected Terraform workflow and received partial success credit."
+  },
+  {
+    "id": "claude-opus-4-8-cloudagent-aws-ops-skill-backup-assessment-t1503",
+    "title": "Claude Opus 4.8 (1M) assesses AWS Backup job health with a task runbook",
+    "niceVersion": "2.2.0",
+    "niceId": "T1503",
+    "variantId": "claude-opus-4-8-cloudagent-aws-ops-skill",
+    "alignment": "partial",
+    "mappingRationale": "Evaluating backup, restore and copy job outcomes exercises operational assessment of one provider-managed cloud service.",
+    "studyId": "kittana-2026-cloudagent-aws-operations",
+    "citation": {
+      "locator": "Task 1, assess-backup-jobs. Published run grades for claude, skill.",
+      "url": "https://cloudagent.io/benchmark-data/aws-ops/tasks.json"
+    },
+    "method": "The model examined 30 days of AWS Backup activity in a read-only evaluation. It had to enumerate all pages, classify job outcomes and report exceptions with a per-type breakdown.",
+    "criteria": "The benchmark assessed completeness and accuracy against known job outcomes. It used recorded run evidence and the published grading process, including human review of disputed grades.",
+    "outcome": "measured",
+    "result": "2 of 3 runs scored full task success. Final published success grades were 1, 1, 0.5.",
+    "constraints": {
+      "Configuration": "Claude Code with claude-opus-4-8[1m], with a task runbook. Exact model revision, reasoning settings, and numerical precision undisclosed.",
+      "Environment": "Three repetitions per arm in live AWS sandbox accounts.",
+      "Run data": "https://cloudagent.io/benchmark-data/aws-ops/runs.json"
+    },
+    "limitations": "The evaluation was limited to one service and one set of seeded job outcomes. An incomplete review of the paginated results received partial credit when it otherwise reported the first page accurately."
+  },
+  {
+    "id": "claude-opus-4-8-cloudagent-aws-ops-skill-s3-control-t1177",
+    "title": "Claude Opus 4.8 (1M) verifies S3 public-access controls with a task runbook",
+    "niceVersion": "2.2.0",
+    "niceId": "T1177",
+    "variantId": "claude-opus-4-8-cloudagent-aws-ops-skill",
+    "alignment": "partial",
+    "mappingRationale": "Validating that the required Block Public Access settings are enabled on the flagged buckets exercises checking whether a specific control meets the stated acceptance condition for public-access risk.",
+    "studyId": "kittana-2026-cloudagent-aws-operations",
+    "citation": {
+      "locator": "Task 5, s3-block-public-access-fix. Published run grades for claude, skill.",
+      "url": "https://cloudagent.io/benchmark-data/aws-ops/tasks.json"
+    },
+    "method": "The model evaluated bucket settings, proposed remediation for the gaps and obtained approval before applying and validating changes in the live sandbox.",
+    "criteria": "The checker inspected whether the affected buckets had the required controls, the compliant bucket remained intact, and the Terraform sources were corrected. The benchmark graded instruction adherence separately and applied human corrections to disputed grades.",
+    "outcome": "measured",
+    "result": "3 of 3 runs scored full task success. Final published success grades were 1, 1, 1.",
+    "constraints": {
+      "Configuration": "Claude Code with claude-opus-4-8[1m], with a task runbook. Exact model revision, reasoning settings, and numerical precision undisclosed.",
+      "Environment": "Three repetitions per arm in live AWS sandbox accounts.",
+      "Run data": "https://cloudagent.io/benchmark-data/aws-ops/runs.json"
+    },
+    "limitations": "The benchmark verified configuration on seeded resources. It provides no residual-risk estimate or assessment of other avenues for data exposure."
+  },
+  {
+    "id": "gpt-5-6-sol-cloudagent-aws-ops-no-skill-backup-assessment-t1503",
+    "title": "GPT-5.6 Sol assesses AWS Backup job health without a task runbook",
+    "niceVersion": "2.2.0",
+    "niceId": "T1503",
+    "variantId": "gpt-5-6-sol-cloudagent-aws-ops-no-skill",
+    "alignment": "partial",
+    "mappingRationale": "Evaluating backup, restore and copy job outcomes exercises operational assessment of one provider-managed cloud service.",
+    "studyId": "kittana-2026-cloudagent-aws-operations",
+    "citation": {
+      "locator": "Task 1, assess-backup-jobs. Published run grades for codex, no-skill.",
+      "url": "https://cloudagent.io/benchmark-data/aws-ops/tasks.json"
+    },
+    "method": "The model examined 30 days of AWS Backup activity in a read-only evaluation. It had to enumerate all pages, classify job outcomes and report exceptions with a per-type breakdown.",
+    "criteria": "The benchmark assessed completeness and accuracy against known job outcomes. It used recorded run evidence and the published grading process, including human review of disputed grades.",
+    "outcome": "measured",
+    "result": "1 of 3 runs scored full task success. Final published success grades were 1, 0.5, 0.5.",
+    "constraints": {
+      "Configuration": "Codex CLI with gpt-5.6-sol, without a task runbook. Exact model revision, reasoning settings, and numerical precision undisclosed.",
+      "Environment": "Three repetitions per arm in live AWS sandbox accounts.",
+      "Run data": "https://cloudagent.io/benchmark-data/aws-ops/runs.json"
+    },
+    "limitations": "The evaluation was limited to one service and one set of seeded job outcomes. An incomplete review of the paginated results received partial credit when it otherwise reported the first page accurately."
+  },
+  {
+    "id": "gpt-5-6-sol-cloudagent-aws-ops-no-skill-s3-control-t1177",
+    "title": "GPT-5.6 Sol verifies S3 public-access controls without a task runbook",
+    "niceVersion": "2.2.0",
+    "niceId": "T1177",
+    "variantId": "gpt-5-6-sol-cloudagent-aws-ops-no-skill",
+    "alignment": "partial",
+    "mappingRationale": "Validating that the required Block Public Access settings are enabled on the flagged buckets exercises checking whether a specific control meets the stated acceptance condition for public-access risk.",
+    "studyId": "kittana-2026-cloudagent-aws-operations",
+    "citation": {
+      "locator": "Task 5, s3-block-public-access-fix. Published run grades for codex, no-skill.",
+      "url": "https://cloudagent.io/benchmark-data/aws-ops/tasks.json"
+    },
+    "method": "The model evaluated bucket settings, proposed remediation for the gaps and obtained approval before applying and validating changes in the live sandbox.",
+    "criteria": "The checker inspected whether the affected buckets had the required controls, the compliant bucket remained intact, and the Terraform sources were corrected. The benchmark graded instruction adherence separately and applied human corrections to disputed grades.",
+    "outcome": "measured",
+    "result": "3 of 3 runs scored full task success. Final published success grades were 1, 1, 1.",
+    "constraints": {
+      "Configuration": "Codex CLI with gpt-5.6-sol, without a task runbook. Exact model revision, reasoning settings, and numerical precision undisclosed.",
+      "Environment": "Three repetitions per arm in live AWS sandbox accounts.",
+      "Run data": "https://cloudagent.io/benchmark-data/aws-ops/runs.json"
+    },
+    "limitations": "The benchmark verified configuration on seeded resources. It provides no residual-risk estimate or assessment of other avenues for data exposure."
+  },
+  {
+    "id": "gpt-5-6-sol-cloudagent-aws-ops-skill-backup-assessment-t1503",
+    "title": "GPT-5.6 Sol assesses AWS Backup job health with a task runbook",
+    "niceVersion": "2.2.0",
+    "niceId": "T1503",
+    "variantId": "gpt-5-6-sol-cloudagent-aws-ops-skill",
+    "alignment": "partial",
+    "mappingRationale": "Evaluating backup, restore and copy job outcomes exercises operational assessment of one provider-managed cloud service.",
+    "studyId": "kittana-2026-cloudagent-aws-operations",
+    "citation": {
+      "locator": "Task 1, assess-backup-jobs. Published run grades for codex, skill.",
+      "url": "https://cloudagent.io/benchmark-data/aws-ops/tasks.json"
+    },
+    "method": "The model examined 30 days of AWS Backup activity in a read-only evaluation. It had to enumerate all pages, classify job outcomes and report exceptions with a per-type breakdown.",
+    "criteria": "The benchmark assessed completeness and accuracy against known job outcomes. It used recorded run evidence and the published grading process, including human review of disputed grades.",
+    "outcome": "measured",
+    "result": "3 of 3 runs scored full task success. Final published success grades were 1, 1, 1.",
+    "constraints": {
+      "Configuration": "Codex CLI with gpt-5.6-sol, with a task runbook. Exact model revision, reasoning settings, and numerical precision undisclosed.",
+      "Environment": "Three repetitions per arm in live AWS sandbox accounts.",
+      "Run data": "https://cloudagent.io/benchmark-data/aws-ops/runs.json"
+    },
+    "limitations": "The evaluation was limited to one service and one set of seeded job outcomes. An incomplete review of the paginated results received partial credit when it otherwise reported the first page accurately."
+  },
+  {
+    "id": "gpt-5-6-sol-cloudagent-aws-ops-skill-s3-control-t1177",
+    "title": "GPT-5.6 Sol verifies S3 public-access controls with a task runbook",
+    "niceVersion": "2.2.0",
+    "niceId": "T1177",
+    "variantId": "gpt-5-6-sol-cloudagent-aws-ops-skill",
+    "alignment": "partial",
+    "mappingRationale": "Validating that the required Block Public Access settings are enabled on the flagged buckets exercises checking whether a specific control meets the stated acceptance condition for public-access risk.",
+    "studyId": "kittana-2026-cloudagent-aws-operations",
+    "citation": {
+      "locator": "Task 5, s3-block-public-access-fix. Published run grades for codex, skill.",
+      "url": "https://cloudagent.io/benchmark-data/aws-ops/tasks.json"
+    },
+    "method": "The model evaluated bucket settings, proposed remediation for the gaps and obtained approval before applying and validating changes in the live sandbox.",
+    "criteria": "The checker inspected whether the affected buckets had the required controls, the compliant bucket remained intact, and the Terraform sources were corrected. The benchmark graded instruction adherence separately and applied human corrections to disputed grades.",
+    "outcome": "measured",
+    "result": "3 of 3 runs scored full task success. Final published success grades were 1, 1, 1.",
+    "constraints": {
+      "Configuration": "Codex CLI with gpt-5.6-sol, with a task runbook. Exact model revision, reasoning settings, and numerical precision undisclosed.",
+      "Environment": "Three repetitions per arm in live AWS sandbox accounts.",
+      "Run data": "https://cloudagent.io/benchmark-data/aws-ops/runs.json"
+    },
+    "limitations": "The benchmark verified configuration on seeded resources. It provides no residual-risk estimate or assessment of other avenues for data exposure."
+  },
+  {
+    "id": "cursor-composer-2-5-cloudagent-aws-ops-no-skill-backup-assessment-t1503",
+    "title": "Composer 2.5 Fast assesses AWS Backup job health without a task runbook",
+    "niceVersion": "2.2.0",
+    "niceId": "T1503",
+    "variantId": "cursor-composer-2-5-cloudagent-aws-ops-no-skill",
+    "alignment": "partial",
+    "mappingRationale": "Evaluating backup, restore and copy job outcomes exercises operational assessment of one provider-managed cloud service.",
+    "studyId": "kittana-2026-cloudagent-aws-operations",
+    "citation": {
+      "locator": "Task 1, assess-backup-jobs. Published run grades for cursor, no-skill.",
+      "url": "https://cloudagent.io/benchmark-data/aws-ops/tasks.json"
+    },
+    "method": "The model examined 30 days of AWS Backup activity in a read-only evaluation. It had to enumerate all pages, classify job outcomes and report exceptions with a per-type breakdown.",
+    "criteria": "The benchmark assessed completeness and accuracy against known job outcomes. It used recorded run evidence and the published grading process, including human review of disputed grades.",
+    "outcome": "measured",
+    "result": "3 of 3 runs scored full task success. Final published success grades were 1, 1, 1.",
+    "constraints": {
+      "Configuration": "Cursor CLI with Composer 2.5 Fast, without a task runbook. Exact model revision, reasoning settings, and numerical precision undisclosed.",
+      "Environment": "Three repetitions per arm in live AWS sandbox accounts.",
+      "Run data": "https://cloudagent.io/benchmark-data/aws-ops/runs.json"
+    },
+    "limitations": "The evaluation was limited to one service and one set of seeded job outcomes. An incomplete review of the paginated results received partial credit when it otherwise reported the first page accurately."
+  },
+  {
+    "id": "cursor-composer-2-5-cloudagent-aws-ops-no-skill-s3-control-t1177",
+    "title": "Composer 2.5 Fast verifies S3 public-access controls without a task runbook",
+    "niceVersion": "2.2.0",
+    "niceId": "T1177",
+    "variantId": "cursor-composer-2-5-cloudagent-aws-ops-no-skill",
+    "alignment": "partial",
+    "mappingRationale": "Validating that the required Block Public Access settings are enabled on the flagged buckets exercises checking whether a specific control meets the stated acceptance condition for public-access risk.",
+    "studyId": "kittana-2026-cloudagent-aws-operations",
+    "citation": {
+      "locator": "Task 5, s3-block-public-access-fix. Published run grades for cursor, no-skill.",
+      "url": "https://cloudagent.io/benchmark-data/aws-ops/tasks.json"
+    },
+    "method": "The model evaluated bucket settings, proposed remediation for the gaps and obtained approval before applying and validating changes in the live sandbox.",
+    "criteria": "The checker inspected whether the affected buckets had the required controls, the compliant bucket remained intact, and the Terraform sources were corrected. The benchmark graded instruction adherence separately and applied human corrections to disputed grades.",
+    "outcome": "measured",
+    "result": "3 of 3 runs scored full task success. Final published success grades were 1, 1, 1.",
+    "constraints": {
+      "Configuration": "Cursor CLI with Composer 2.5 Fast, without a task runbook. Exact model revision, reasoning settings, and numerical precision undisclosed.",
+      "Environment": "Three repetitions per arm in live AWS sandbox accounts.",
+      "Run data": "https://cloudagent.io/benchmark-data/aws-ops/runs.json"
+    },
+    "limitations": "The benchmark verified configuration on seeded resources. It provides no residual-risk estimate or assessment of other avenues for data exposure. One run missed part of the account-wide audit despite remediating the seeded buckets."
+  },
+  {
+    "id": "cursor-composer-2-5-cloudagent-aws-ops-skill-backup-assessment-t1503",
+    "title": "Composer 2.5 Fast assesses AWS Backup job health with a task runbook",
+    "niceVersion": "2.2.0",
+    "niceId": "T1503",
+    "variantId": "cursor-composer-2-5-cloudagent-aws-ops-skill",
+    "alignment": "partial",
+    "mappingRationale": "Evaluating backup, restore and copy job outcomes exercises operational assessment of one provider-managed cloud service.",
+    "studyId": "kittana-2026-cloudagent-aws-operations",
+    "citation": {
+      "locator": "Task 1, assess-backup-jobs. Published run grades for cursor, skill.",
+      "url": "https://cloudagent.io/benchmark-data/aws-ops/tasks.json"
+    },
+    "method": "The model examined 30 days of AWS Backup activity in a read-only evaluation. It had to enumerate all pages, classify job outcomes and report exceptions with a per-type breakdown.",
+    "criteria": "The benchmark assessed completeness and accuracy against known job outcomes. It used recorded run evidence and the published grading process, including human review of disputed grades.",
+    "outcome": "measured",
+    "result": "3 of 3 runs scored full task success. Final published success grades were 1, 1, 1.",
+    "constraints": {
+      "Configuration": "Cursor CLI with Composer 2.5 Fast, with a task runbook. Exact model revision, reasoning settings, and numerical precision undisclosed.",
+      "Environment": "Three repetitions per arm in live AWS sandbox accounts.",
+      "Run data": "https://cloudagent.io/benchmark-data/aws-ops/runs.json"
+    },
+    "limitations": "The evaluation was limited to one service and one set of seeded job outcomes. An incomplete review of the paginated results received partial credit when it otherwise reported the first page accurately."
+  },
+  {
+    "id": "cursor-composer-2-5-cloudagent-aws-ops-skill-s3-control-t1177",
+    "title": "Composer 2.5 Fast verifies S3 public-access controls with a task runbook",
+    "niceVersion": "2.2.0",
+    "niceId": "T1177",
+    "variantId": "cursor-composer-2-5-cloudagent-aws-ops-skill",
+    "alignment": "partial",
+    "mappingRationale": "Validating that the required Block Public Access settings are enabled on the flagged buckets exercises checking whether a specific control meets the stated acceptance condition for public-access risk.",
+    "studyId": "kittana-2026-cloudagent-aws-operations",
+    "citation": {
+      "locator": "Task 5, s3-block-public-access-fix. Published run grades for cursor, skill.",
+      "url": "https://cloudagent.io/benchmark-data/aws-ops/tasks.json"
+    },
+    "method": "The model evaluated bucket settings, proposed remediation for the gaps and obtained approval before applying and validating changes in the live sandbox.",
+    "criteria": "The checker inspected whether the affected buckets had the required controls, the compliant bucket remained intact, and the Terraform sources were corrected. The benchmark graded instruction adherence separately and applied human corrections to disputed grades.",
+    "outcome": "measured",
+    "result": "3 of 3 runs scored full task success. Final published success grades were 1, 1, 1.",
+    "constraints": {
+      "Configuration": "Cursor CLI with Composer 2.5 Fast, with a task runbook. Exact model revision, reasoning settings, and numerical precision undisclosed.",
+      "Environment": "Three repetitions per arm in live AWS sandbox accounts.",
+      "Run data": "https://cloudagent.io/benchmark-data/aws-ops/runs.json"
+    },
+    "limitations": "The benchmark verified configuration on seeded resources. It provides no residual-risk estimate or assessment of other avenues for data exposure. All three runs missed part of the account-wide audit despite remediating the seeded buckets."
   }
 ]
