@@ -3,7 +3,7 @@ import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from "rea
 import { createRoot } from "react-dom/client";
 import { HashRouter, Link, NavLink, useLocation, useNavigate, useSearchParams } from "react-router";
 import {
-  alignmentLabels, kinds, loadCatalog, matches, nodeLabel, outcomeLabels, statementKinds, variantLabel, type Catalog,
+  alignmentLabels, isMetadataKind, kinds, loadCatalog, matches, nodeLabel, outcomeLabels, statementKinds, variantLabel, type Catalog,
 } from "./catalog";
 import { Button } from "./components/button";
 import { EvidenceGrid } from "./components/evidence-grid";
@@ -70,12 +70,12 @@ function Workspace({ catalog }: { catalog: Catalog }) {
   const view = segment === "nice" || segment === "models" ? segment : "evidence";
   let id = "";
   try { id = decodeURIComponent(rawId ?? ""); } catch { id = rawId ?? ""; }
-  const linkedRole = view === "nice" ? catalog.legacyRoleLinks.get(id) : undefined;
-  if (linkedRole) id = linkedRole;
+  const linkedComponent = view === "nice" ? catalog.legacyNiceLinks.get(id) : undefined;
+  if (linkedComponent) id = linkedComponent;
 
   const query = params.get("q") ?? "";
   const type = params.get("type") ?? "";
-  const kind = view === "nice" && type === "opm_code" ? "" : type;
+  const kind = view === "nice" && isMetadataKind(type) ? "" : type;
   const alignment = params.get("alignment") ?? "";
   const outcome = params.get("outcome") ?? "";
   const covered = params.get("covered") === "1";
@@ -110,9 +110,9 @@ function Workspace({ catalog }: { catalog: Catalog }) {
     : browseTo;
   const detailSearch = showingEvidence ? "" : browseSearch(params, false);
   useEffect(() => {
-    if (linkedRole) navigate(`${niceRoute(linkedRole)}${location.search}`, { replace: true });
+    if (linkedComponent) navigate(`${niceRoute(linkedComponent)}${location.search}`, { replace: true });
     else if (!["nice", "models", "evidence"].includes(segment)) navigate("/evidence", { replace: true });
-  }, [linkedRole, location.search, segment, navigate]);
+  }, [linkedComponent, location.search, segment, navigate]);
 
   const scope = useMemo(() => {
     if (!showingEvidence) return [];
