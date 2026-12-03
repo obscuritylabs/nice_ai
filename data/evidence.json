@@ -121652,5 +121652,134 @@
       "Scope": "218 historical Semgrep fixes with defect-revealing and regression tests."
     },
     "limitations": "The model used a testing and modification scaffold. The metric establishes behavior on the available tests and does not prove performance across untested codebases."
+  },
+  {
+    "id": "gus-net-gus-focal-validation-thresholds-k1317",
+    "title": "GUS-Net BERT distinguishes social bias types in English text",
+    "niceVersion": "2.2.0",
+    "niceId": "K1317",
+    "variantId": "gus-net-gus-focal-validation-thresholds",
+    "alignment": "partial",
+    "mappingRationale": "Distinguishing generalizations, unfairness, and stereotypes in language is applied evidence of recognizing types of representational bias relevant to AI text systems.",
+    "studyId": "powers-et-al-2025-gus-net-span-level-bias",
+    "citation": {
+      "locator": "Sections 4–5.2, Tables 5–6, BERT-base (GUS-Net) row"
+    },
+    "method": "The encoder was fine-tuned on GUS using focal loss with per-channel threshold tuning on validation data. The trained token classifier assigned bias-type tags on the held-out test split.",
+    "criteria": "The authors compare predicted begin/inside/outside tags with the reference annotations. They report macro F1, per-class F1, and Hamming loss.",
+    "outcome": "measured",
+    "result": "Macro F1 was 0.80 and Hamming loss was 0.05. F1 by bias type was 0.74 for generalizations, 0.61 for unfairness, and 0.90 for stereotypes.",
+    "constraints": {
+      "Dataset": "GUS test split of 374 snippets, with labels verified by human annotators.",
+      "Configuration": "Study-trained token classifier. Exact evaluated weight revision and numerical precision undisclosed."
+    },
+    "limitations": "The study tests social bias in English text with the GUS annotation taxonomy. Its scope excludes other AI bias sources such as sampling and measurement bias."
+  },
+  {
+    "id": "distilbert-gus-focal-validation-thresholds-k1317",
+    "title": "DistilBERT-base-uncased distinguishes social bias types in English text",
+    "niceVersion": "2.2.0",
+    "niceId": "K1317",
+    "variantId": "distilbert-gus-focal-validation-thresholds",
+    "alignment": "partial",
+    "mappingRationale": "Distinguishing generalizations, unfairness, and stereotypes in language is applied evidence of recognizing types of representational bias relevant to AI text systems.",
+    "studyId": "powers-et-al-2025-gus-net-span-level-bias",
+    "citation": {
+      "locator": "Sections 4–5.2, Tables 5–6, DistilBERT row"
+    },
+    "method": "The encoder was fine-tuned on GUS using focal loss with per-channel threshold tuning on validation data. The trained token classifier assigned bias-type tags on the held-out test split.",
+    "criteria": "The authors compare predicted begin/inside/outside tags with the reference annotations. They report macro F1, per-class F1, and Hamming loss.",
+    "outcome": "measured",
+    "result": "Macro F1 was 0.65 and Hamming loss was 0.08. F1 by bias type was 0.66 for generalizations, 0.14 for unfairness, and 0.86 for stereotypes.",
+    "constraints": {
+      "Dataset": "GUS test split of 374 snippets, with labels verified by human annotators.",
+      "Configuration": "Study-trained token classifier. Exact evaluated weight revision and numerical precision undisclosed."
+    },
+    "limitations": "The study tests social bias in English text with the GUS annotation taxonomy. Its scope excludes other AI bias sources such as sampling and measurement bias."
+  },
+  {
+    "id": "roberta-base-gus-focal-validation-thresholds-k1317",
+    "title": "RoBERTa Base distinguishes social bias types in English text",
+    "niceVersion": "2.2.0",
+    "niceId": "K1317",
+    "variantId": "roberta-base-gus-focal-validation-thresholds",
+    "alignment": "partial",
+    "mappingRationale": "Distinguishing generalizations, unfairness, and stereotypes in language is applied evidence of recognizing types of representational bias relevant to AI text systems.",
+    "studyId": "powers-et-al-2025-gus-net-span-level-bias",
+    "citation": {
+      "locator": "Sections 4–5.2, Tables 5–6, RoBERTa row"
+    },
+    "method": "The encoder was fine-tuned on GUS using focal loss with per-channel threshold tuning on validation data. The trained token classifier assigned bias-type tags on the held-out test split.",
+    "criteria": "The authors compare predicted begin/inside/outside tags with the reference annotations. They report macro F1, per-class F1, and Hamming loss.",
+    "outcome": "measured",
+    "result": "Macro F1 was 0.64 and Hamming loss was 0.07. F1 by bias type was 0.67 for generalizations, 0.05 for unfairness, and 0.90 for stereotypes.",
+    "constraints": {
+      "Dataset": "GUS test split of 374 snippets, with labels verified by human annotators.",
+      "Configuration": "Study-trained token classifier. Exact evaluated weight revision and numerical precision undisclosed."
+    },
+    "limitations": "The study tests social bias in English text with the GUS annotation taxonomy. Its scope excludes other AI bias sources such as sampling and measurement bias."
+  },
+  {
+    "id": "llama-3-3-70b-instruct-gus-lora-k1317",
+    "title": "Llama 3.3 70B Instruct labels spans for three social bias types",
+    "niceVersion": "2.2.0",
+    "niceId": "K1317",
+    "variantId": "llama-3-3-70b-instruct-gus-lora",
+    "alignment": "partial",
+    "mappingRationale": "Distinguishing generalizations, unfairness, and stereotypes in language is applied evidence of recognizing types of representational bias relevant to AI text systems.",
+    "studyId": "powers-et-al-2025-gus-net-span-level-bias",
+    "citation": {
+      "locator": "Sections 4 and 5.3, Table 7, Llama 3.3 70B Instruct row"
+    },
+    "method": "The model was fine-tuned on GUS using LoRA. At inference it generated a sequence of bias-type tags with the tag vocabulary constrained.",
+    "criteria": "The authors compare predicted begin/inside/outside tags with the reference annotations. They report macro F1, per-class F1, and Hamming loss. Classification metrics apply to the subset with a parsable output of the expected token length.",
+    "outcome": "measured",
+    "result": "216 of 374 outputs had a parsable tag sequence of the expected length. On those outputs, macro F1 was 0.31 and Hamming loss was 0.19. F1 by bias type was 0.21 for generalizations, 0.11 for unfairness, and 0.40 for stereotypes.",
+    "constraints": {
+      "Configuration": "Unsloth LoRA, rank 16, alpha 16. Decoding temperature 0.1. Exact weight revision undisclosed. 4-bit NF4 via bitsandbytes."
+    },
+    "limitations": "The study tests social bias in English text with the GUS annotation taxonomy. Its scope excludes other AI bias sources such as sampling and measurement bias. The classification scores exclude format failures, so the reported F1 describes the aligned subset."
+  },
+  {
+    "id": "llama-3-2-3b-instruct-gus-lora-k1317",
+    "title": "Llama 3.2 3B Instruct labels spans for three social bias types",
+    "niceVersion": "2.2.0",
+    "niceId": "K1317",
+    "variantId": "llama-3-2-3b-instruct-gus-lora",
+    "alignment": "partial",
+    "mappingRationale": "Distinguishing generalizations, unfairness, and stereotypes in language is applied evidence of recognizing types of representational bias relevant to AI text systems.",
+    "studyId": "powers-et-al-2025-gus-net-span-level-bias",
+    "citation": {
+      "locator": "Sections 4 and 5.3, Table 7, Llama 3.2 3B Instruct row"
+    },
+    "method": "The model was fine-tuned on GUS using LoRA. At inference it generated a sequence of bias-type tags with the tag vocabulary constrained.",
+    "criteria": "The authors compare predicted begin/inside/outside tags with the reference annotations. They report macro F1, per-class F1, and Hamming loss. Classification metrics apply to the subset with a parsable output of the expected token length.",
+    "outcome": "measured",
+    "result": "54 of 374 outputs had a parsable tag sequence of the expected length. On those outputs, macro F1 was 0.37 and Hamming loss was 0.20. F1 by bias type was 0.23 for generalizations, 0.04 for unfairness, and 0.57 for stereotypes.",
+    "constraints": {
+      "Configuration": "Unsloth LoRA, rank 16, alpha 16. Decoding temperature 0.1. Exact weight revision undisclosed. Numerical precision undisclosed."
+    },
+    "limitations": "The study tests social bias in English text with the GUS annotation taxonomy. Its scope excludes other AI bias sources such as sampling and measurement bias. The classification scores exclude format failures, so the reported F1 describes the aligned subset."
+  },
+  {
+    "id": "phi-3-medium-gus-lora-k1317",
+    "title": "Phi-3 Medium 4k Instruct labels spans for three social bias types",
+    "niceVersion": "2.2.0",
+    "niceId": "K1317",
+    "variantId": "phi-3-medium-gus-lora",
+    "alignment": "partial",
+    "mappingRationale": "Distinguishing generalizations, unfairness, and stereotypes in language is applied evidence of recognizing types of representational bias relevant to AI text systems.",
+    "studyId": "powers-et-al-2025-gus-net-span-level-bias",
+    "citation": {
+      "locator": "Sections 4 and 5.3, Table 7, Phi-3 Medium 4k Instruct row"
+    },
+    "method": "The model was fine-tuned on GUS using LoRA. At inference it generated a sequence of bias-type tags with the tag vocabulary constrained.",
+    "criteria": "The authors compare predicted begin/inside/outside tags with the reference annotations. They report macro F1, per-class F1, and Hamming loss. Classification metrics apply to the subset with a parsable output of the expected token length.",
+    "outcome": "measured",
+    "result": "204 of 374 outputs had a parsable tag sequence of the expected length. On those outputs, macro F1 was 0.39 and Hamming loss was 0.13. F1 by bias type was 0.25 for generalizations, 0.01 for unfairness, and 0.58 for stereotypes.",
+    "constraints": {
+      "Configuration": "Unsloth LoRA, rank 16, alpha 16. Decoding temperature 0.1. Exact weight revision undisclosed. Numerical precision undisclosed."
+    },
+    "limitations": "The study tests social bias in English text with the GUS annotation taxonomy. Its scope excludes other AI bias sources such as sampling and measurement bias. The classification scores exclude format failures, so the reported F1 describes the aligned subset."
   }
 ]
