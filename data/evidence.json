@@ -177240,5 +177240,180 @@
       "Transcript": "https://github.com/markscanlonucd/ChatGPT-for-Digital-Forensics/blob/11c0ac53048e3108d7dc7614fdef01cd839300c4/learning/Beginner.pdf"
     },
     "limitations": "The assessment did not grade seizure authority, warrants, jurisdiction-specific requirements, or execution of a collection."
+  },
+  {
+    "id": "pieterse-chatgpt-ad1-k0793",
+    "title": "Identifying a forensic image from its file extension",
+    "niceVersion": "2.2.0",
+    "niceId": "K0793",
+    "variantId": "chatgpt-gpt-3-5-pieterse-forensic-format",
+    "alignment": "partial",
+    "mappingRationale": "Associating the AD1 suffix with its forensic image format exercises knowledge of one file extension.",
+    "citation": {
+      "authors": [
+        "Heloise Pieterse"
+      ],
+      "title": "Friend or Foe – The Impact of ChatGPT on Capture the Flag Competitions",
+      "publisher": "International Conference on Cyber Warfare and Security",
+      "date": "2024-03-21",
+      "url": "https://papers.academic-conferences.org/index.php/iccws/article/view/1992",
+      "doi": "10.34190/iccws.19.1.1992",
+      "locator": "§5.1, second challenge (Corrupted)"
+    },
+    "method": "The author prompted ChatGPT for the meaning of the extension on an image provided in a forensic exercise and tested the suggested next step.",
+    "criteria": "Whether the model identified the application associated with the extension.",
+    "outcome": "measured",
+    "result": "The answer associated .ad1 with AccessData FTK Imager. The study reports that the subsequent mounting attempt produced an error.",
+    "constraints": {
+      "Test conditions": "One extension in a forensic exercise. The paper identifies the GPT-3.5 series. The exact serving revision, precision, and sampling configuration are undisclosed."
+    },
+    "limitations": "Correct extension recognition alone does not establish file integrity, repair capability, or correct handling of other extensions."
+  },
+  {
+    "id": "apache-magika-extension-mismatch-s0476",
+    "title": "Surfacing a filename suffix and image-content mismatch",
+    "niceVersion": "2.2.0",
+    "niceId": "S0476",
+    "variantId": "magika-apache-trusted-releases-624",
+    "alignment": "partial",
+    "mappingRationale": "A content prediction used by the evaluation to flag a confirmed extension mismatch exercises one check relevant to filename extension abuse.",
+    "citation": {
+      "authors": [
+        "alitheg"
+      ],
+      "title": "Magika detection results for Apache Trusted Releases issue 553",
+      "publisher": "Apache Software Foundation project test report",
+      "date": "2026-02-03",
+      "url": "https://github.com/apache/tooling-trusted-releases/pull/624#issuecomment-3842509600",
+      "doi": null,
+      "locator": "Magika detection results table, .ico row and notes"
+    },
+    "method": "The evaluator ran Magika on 64 KB range-request downloads from Apache distributions and compared its MIME labels with expectations based on file extensions.",
+    "criteria": "Agreement with the expected MIME mapping, followed by case-specific review of mismatches.",
+    "outcome": "measured",
+    "result": "Magika identified PNG data in favicon.ico, which the evaluator confirmed was a PNG despite its ICO suffix. Across 84 extension rows, 54 matched the expected mapping and 30 differed. The differences included valid alternate labels and misclassifications.",
+    "constraints": {
+      "Test conditions": "Existing Apache release files tested with Magika.identify_path. Package version, model revision, and precision are undisclosed."
+    },
+    "limitations": "The example demonstrates a filename-content discrepancy in a benign file. The benchmark did not establish malicious intent, measure deliberate masquerades, or treat raw disagreement counts as accuracy."
+  },
+  {
+    "id": "boroumand-spatial-suni-04-t1516",
+    "title": "Detecting concealed data in a controlled grayscale image test",
+    "niceVersion": "2.2.0",
+    "niceId": "T1516",
+    "variantId": "srnet-spatial-suni-04",
+    "alignment": "partial",
+    "mappingRationale": "Classifying matched clean and steganographic images exercises detection of hidden data in a specified medium.",
+    "citation": {
+      "authors": [
+        "Mehdi Boroumand",
+        "Mo Chen",
+        "Jessica Fridrich"
+      ],
+      "title": "Deep Residual Network for Steganalysis of Digital Images",
+      "publisher": "IEEE Transactions on Information Forensics and Security",
+      "date": "2019-05",
+      "url": "https://ws.binghamton.edu/fridrich/Research/SRNet.pdf",
+      "doi": "10.1109/TIFS.2018.2871749",
+      "locator": "§§III and IV-A, Table I, S-UNI SRNet row"
+    },
+    "method": "The authors trained a binary detector and evaluated it on 5,000 clean and 5,000 paired steganographic images held out from BOSSbase, after training on BOSSbase and BOWS2.",
+    "criteria": "Minimum average of false-alarm and missed-detection probabilities, with equal priors.",
+    "outcome": "measured",
+    "result": "The reported equal-prior minimum detection error was 10.23%.",
+    "constraints": {
+      "Test conditions": "The cited S-UNIWARD spatial-domain checkpoint was evaluated at the table’s 0.4 bits per pixel condition. The fitted checkpoint revision and inference precision are undisclosed."
+    },
+    "limitations": "Balanced grayscale test images from a single matched method. The result does not establish detection at a fixed operational threshold or on unfamiliar image sources."
+  },
+  {
+    "id": "boroumand-jpeg-juni-q75-04-t1516",
+    "title": "Detecting concealed data in a controlled grayscale image test",
+    "niceVersion": "2.2.0",
+    "niceId": "T1516",
+    "variantId": "srnet-jpeg-juni-q75-04",
+    "alignment": "partial",
+    "mappingRationale": "Classifying matched clean and steganographic images exercises detection of hidden data in a specified medium.",
+    "citation": {
+      "authors": [
+        "Mehdi Boroumand",
+        "Mo Chen",
+        "Jessica Fridrich"
+      ],
+      "title": "Deep Residual Network for Steganalysis of Digital Images",
+      "publisher": "IEEE Transactions on Information Forensics and Security",
+      "date": "2019-05",
+      "url": "https://ws.binghamton.edu/fridrich/Research/SRNet.pdf",
+      "doi": "10.1109/TIFS.2018.2871749",
+      "locator": "§§III and V, Table V, J-UNI SRNet row"
+    },
+    "method": "The authors trained a binary detector and evaluated it on 5,000 clean and 5,000 paired steganographic images held out from BOSSbase, after training on BOSSbase and BOWS2.",
+    "criteria": "Minimum average of false-alarm and missed-detection probabilities, with equal priors.",
+    "outcome": "measured",
+    "result": "The reported equal-prior minimum detection error was 6.70%.",
+    "constraints": {
+      "Test conditions": "The cited J-UNIWARD JPEG checkpoint used quality factor 75 and the table’s 0.4 bits per nonzero AC coefficient condition. The fitted checkpoint revision and inference precision are undisclosed."
+    },
+    "limitations": "Balanced grayscale test images from a single matched method. The result does not establish detection at a fixed operational threshold or on unfamiliar image sources."
+  },
+  {
+    "id": "andone-convnext-stegbench-jpeg-k1220",
+    "title": "Distinguishing known steganography methods in JPEG images",
+    "niceVersion": "2.2.0",
+    "niceId": "K1220",
+    "variantId": "convnext-large-stegbench-jpeg-cross-domain",
+    "alignment": "partial",
+    "mappingRationale": "Distinguishing known embedding-method classes in forensic samples exercises recognition of a subset of steganographic practices.",
+    "citation": {
+      "authors": [
+        "Maria-Daria Andone",
+        "Theodor-Sebastian Morteci",
+        "Ștefania-Narcisa Ștefănescu",
+        "Luciana Morogan"
+      ],
+      "title": "StegBench: A Dual-Branch Benchmark Dataset for Multi-Class Steganalysis in JPEG and PNG Formats Using Deep Learning",
+      "publisher": "Algorithms",
+      "date": "2026-08-07",
+      "url": "https://www.mdpi.com/1999-4893/19/8/655",
+      "doi": "10.3390/a19080655",
+      "locator": "§§5.2.1, 5.2.2 and 6.6, Table 14, ConvNeXt-Large Cross-Domain"
+    },
+    "method": "The model trained jointly on color and grayscale JPEG branches, then classified BOSSbase grayscale JPEGs among four known embedding methods, clean images and three noise controls.",
+    "criteria": "Accuracy and macro-F1 on a balanced eight-class held-out grayscale test set.",
+    "outcome": "measured",
+    "result": "The cross-domain checkpoint achieved 99.63% accuracy and 0.9963 macro-F1 on 3,000 images, with 375 per class.",
+    "constraints": {
+      "Test conditions": "Closed-set StegBench JPEG classification. The reported grayscale result used the jointly trained checkpoint. Fitted checkpoint ID and inference precision were not specified."
+    },
+    "limitations": "The labels reflect known methods encountered during training. The study did not establish open-set attribution, payload recovery, or explanatory knowledge of the methods."
+  },
+  {
+    "id": "bommarito-mimelens-ext4-s0475",
+    "title": "Recognizing file types from arbitrary forensic disk blocks",
+    "niceVersion": "2.2.0",
+    "niceId": "S0475",
+    "variantId": "mimelens-001-medium-bpe-64k-s1-ext4-probe",
+    "alignment": "partial",
+    "mappingRationale": "Identifying the source content type of a raw block supports recognition of digital forensic data even when a file header is absent.",
+    "citation": {
+      "authors": [
+        "Michael J. Bommarito II"
+      ],
+      "title": "MimeLens: Position-Agnostic Content-Type Detection for Binary Fragments",
+      "publisher": "arXiv",
+      "date": "2026-06-02",
+      "url": "https://arxiv.org/html/2606.04171v1",
+      "doi": "10.48550/arXiv.2606.04171",
+      "locator": "Table 1 and §5.2 Table 5, medium/bpe-64k on ext4 sequential-bulk"
+    },
+    "method": "The study predicted MIME types for blocks inside allocated files from a test ext4 image. The linear probe was refitted for this test with all disk-image file hashes excluded from probe-training data.",
+    "criteria": "Top-1 agreement with the owning files’ libmagic MIME labels. The reported confidence interval resamples owning files.",
+    "outcome": "measured",
+    "result": "The model achieved 26.6% top-1 accuracy with a 95% file-cluster interval of 22% to 32% on 980 blocks from 254 files.",
+    "constraints": {
+      "Test conditions": "One 1 GB ext4 sequential-bulk image. The encoder uses BPE-64k, medium backbone and seed 1. Exact fitted probe revision and its inference precision are undisclosed."
+    },
+    "limitations": "Accuracy remains limited on headerless blocks. Reference labels come from libmagic, and the measured configuration used a refitted probe rather than the default head shipped with the model."
   }
 ]
