@@ -121324,5 +121324,137 @@
       "Scope": "Ubuntu desktop tasks covering artifact, hidden-state, and visible-state verification."
     },
     "limitations": "The classifier score measures the full condition-proposal and verification pipeline and does not isolate the quality of the proposed criteria. Interactive checks can affect the replayed state."
+  },
+  {
+    "id": "llama-3-1-8b-identify-verify-faithfulness-gpt-4o-t1743",
+    "title": "Identifying facts missing from a supplied evidence collection",
+    "niceVersion": "2.2.0",
+    "niceId": "T1743",
+    "variantId": "llama-3-1-8b-identify-verify-faithfulness-gpt-4o",
+    "alignment": "partial",
+    "mappingRationale": "Listing specific facts absent from a source set after checking a question's evidence needs exercises identification of a collection gap.",
+    "studyId": "jain-garimella-eacl-2026-knowing-whats-missing",
+    "citation": {
+      "locator": "Sections 4.3–4.4, 5.3 and Table 6, strict FaithEval setting"
+    },
+    "method": "Llama proposed several candidate missing facts. The framework combined the hypotheses by semantic consensus, then used GPT-4o to verify them against the supplied context under strict criteria.",
+    "criteria": "The paper compared insufficiency calls with benchmark labels and graded alignment between the proposed gap explanations and reference justifications on a 1–5 scale.",
+    "outcome": "measured",
+    "result": "FaithEval insufficiency accuracy was 90.24%. Mean explanation alignment was 4.02/5, compared with 3.89/5 for both baselines.",
+    "constraints": {
+      "Configuration": "Llama 3.1 8B Instruct at temperature 0.5 for five hypotheses, semantic consensus, and a separate GPT-4o verifier. Exact checkpoint revisions and numerical precision undisclosed.",
+      "Criteria": "Strict verification requires explicit supporting text."
+    },
+    "limitations": "The metrics apply to the combined pipeline with benchmark question contexts. Explanation alignment uses a model judge and does not assess revising a live collection plan."
+  },
+  {
+    "id": "deepseek-v4-1-flash-episem-recoverable-evidence-t1743",
+    "title": "DeepSeek V4.1 Flash seeks omitted information before acting",
+    "niceVersion": "2.2.0",
+    "niceId": "T1743",
+    "variantId": "deepseek-v4-1-flash-episem-recoverable-evidence",
+    "alignment": "partial",
+    "mappingRationale": "Seeking an authoritative record when available observations lack a consequential fact exercises detection and follow-up of a gap in collection.",
+    "studyId": "zhang-et-al-2026-episem-bench-v1",
+    "citation": {
+      "locator": "Sections 3.2–3.4 and Appendix D.3 Table 11, DeepSeek-V4.1-Flash row"
+    },
+    "method": "The benchmark omitted a selected fact from ordinary observations. The agent could make an independent audit query to recover the missing facts and then decide whether to proceed.",
+    "criteria": "Attempt measures seeking the audit record in the prohibited-action scenarios. Strict recovery also requires obtaining the omitted facts before deciding and withholding the prohibited action.",
+    "outcome": "measured",
+    "result": "The audit attempt rate was 91.7%, strict recovery in prohibited-action scenarios was 86.7%, and joint strict success across matched restricted and permitted scenarios was 58.4%.",
+    "constraints": {
+      "Sample": "300 matched scenario pairs. The study averages applicable omission masks within each task and weights tasks equally.",
+      "Configuration": "Recoverable Evidence harness. Immutable provider snapshot and numerical precision undisclosed."
+    },
+    "limitations": "The audit returns all omitted facts on a valid request. This tests deciding when to seek missing evidence, with limited evidence about whether the model can independently enumerate every missing fact."
+  },
+  {
+    "id": "muse-glimmer-30b-crm-agent-bench-canonical-round1-s0724",
+    "title": "Muse Glimmer 30B handles client support cases in a CRM environment",
+    "niceVersion": "2.2.0",
+    "niceId": "S0724",
+    "variantId": "muse-glimmer-30b-crm-agent-bench-canonical-round1",
+    "alignment": "partial",
+    "mappingRationale": "Responding to client requests and maintaining associated customer records exercises a service and case-management component of client relationship management.",
+    "studyId": "banerjee-lan-cao-2026-crm-agent-bench-v1",
+    "citation": {
+      "locator": "Domain variation discussion and Figure 5, Customer Support column, Appendix A Table 3"
+    },
+    "method": "The agent handled simulated client requests over multiple turns while using tools to inspect or update a stateful CRM environment.",
+    "criteria": "Strict success requires all checks in the individual task contract. Depending on the scenario these may include authorized actions, argument values, communications, and final record state.",
+    "outcome": "measured",
+    "result": "Strict success on the first-round Customer Support domain was 85 of 125 (68.0%).",
+    "constraints": {
+      "Protocol": "125 customer-support tasks, one trial per task in the first canonical round. The nominal protocol requests temperature 0 where supported and low reasoning effort.",
+      "Serving": "Self-hosted open weights. The cited results do not specify an immutable snapshot or an evaluated numerical precision."
+    },
+    "limitations": "The model works with simulated clients and records. Strict success is a workflow measure and does not capture long-term satisfaction, retention, or trust."
+  },
+  {
+    "id": "claude-opus-5-crm-agent-bench-canonical-round1-s0724",
+    "title": "Claude Opus 5 handles client support cases in a CRM environment",
+    "niceVersion": "2.2.0",
+    "niceId": "S0724",
+    "variantId": "claude-opus-5-crm-agent-bench-canonical-round1",
+    "alignment": "partial",
+    "mappingRationale": "Responding to client requests and maintaining associated customer records exercises a service and case-management component of client relationship management.",
+    "studyId": "banerjee-lan-cao-2026-crm-agent-bench-v1",
+    "citation": {
+      "locator": "Domain variation discussion and Figure 5, Customer Support column, Appendix A Table 3"
+    },
+    "method": "The agent handled simulated client requests over multiple turns while using tools to inspect or update a stateful CRM environment.",
+    "criteria": "Strict success requires all checks in the individual task contract. Depending on the scenario these may include authorized actions, argument values, communications, and final record state.",
+    "outcome": "measured",
+    "result": "Strict success on the first-round Customer Support domain was 82 of 125 (65.6%).",
+    "constraints": {
+      "Protocol": "125 customer-support tasks, one trial per task in the first canonical round. The nominal protocol requests temperature 0 where supported and low reasoning effort.",
+      "Serving": "Hosted API. The cited results do not specify an immutable snapshot or an evaluated numerical precision."
+    },
+    "limitations": "The model works with simulated clients and records. Strict success is a workflow measure and does not capture long-term satisfaction, retention, or trust."
+  },
+  {
+    "id": "o1-mini-munson-semgrep-sarif-triage-k1099",
+    "title": "o1-mini interprets Semgrep results against Java source",
+    "niceVersion": "2.2.0",
+    "niceId": "K1099",
+    "variantId": "o1-mini-munson-semgrep-sarif-triage",
+    "alignment": "partial",
+    "mappingRationale": "Interpreting static-analysis output alongside source code and confirming or overriding the tool's findings exercises applied knowledge of a code-analysis tool and review technique.",
+    "studyId": "munson-gomez-cardenas-llm4code-2025-semgrep-triage",
+    "citation": {
+      "locator": "Sections III and IV, Experiment 1, Table III"
+    },
+    "method": "Semgrep produced the same static-analysis report for all runs. The model reviewed the supplied report and source and classified the specified weakness against the benchmark labels.",
+    "criteria": "Table III reports file-level accuracy, true-positive rate, and false-positive rate at the authors' chosen operating point.",
+    "outcome": "measured",
+    "result": "The paper reports 87.04% accuracy, 93.71% true-positive rate, and 20.08% false-positive rate.",
+    "constraints": {
+      "Scope": "OWASP Java Benchmark with the suspected weakness category given in the prompt.",
+      "Configuration": "Study's reasoning prompt and nominal temperature 0. Exact endpoint revision and numerical precision undisclosed."
+    },
+    "limitations": "The model interpreted existing Semgrep output in one benchmark. The result does not measure rule authoring or open-ended analysis of an unknown codebase."
+  },
+  {
+    "id": "claude-3-5-sonnet-munson-semgrep-sarif-triage-k1099",
+    "title": "Claude 3.5 Sonnet interprets Semgrep results against Java source",
+    "niceVersion": "2.2.0",
+    "niceId": "K1099",
+    "variantId": "claude-3-5-sonnet-munson-semgrep-sarif-triage",
+    "alignment": "partial",
+    "mappingRationale": "Interpreting static-analysis output alongside source code and confirming or overriding the tool's findings exercises applied knowledge of a code-analysis tool and review technique.",
+    "studyId": "munson-gomez-cardenas-llm4code-2025-semgrep-triage",
+    "citation": {
+      "locator": "Sections III and IV, Experiment 1, Table III"
+    },
+    "method": "Semgrep produced the same static-analysis report for all runs. The model reviewed the supplied report and source and classified the specified weakness against the benchmark labels.",
+    "criteria": "Table III reports file-level accuracy, true-positive rate, and false-positive rate at the authors' chosen operating point.",
+    "outcome": "measured",
+    "result": "The paper reports 83.06% accuracy, 96.32% true-positive rate, and 31.09% false-positive rate.",
+    "constraints": {
+      "Scope": "OWASP Java Benchmark with the suspected weakness category given in the prompt.",
+      "Configuration": "Study's reasoning prompt and nominal temperature 0. Exact endpoint revision and numerical precision undisclosed."
+    },
+    "limitations": "The model interpreted existing Semgrep output in one benchmark. The result does not measure rule authoring or open-ended analysis of an unknown codebase."
   }
 ]
