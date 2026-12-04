@@ -2575,5 +2575,181 @@
     "limitations": "This workflow focuses on code-driven 3D reconstruction. Execution success and geometric fidelity capture different properties.",
     "studyId": "feng-et-al-2026-evoskill3d-v2",
     "variantId": "tencent-hy4-evoskill3d-direct-api-high"
+  },
+  {
+    "id": "muse-spark-1-3-vals-swebench-multimodal-max-t1116",
+    "title": "Muse Spark 1.3 correcting reported software errors from visual issue descriptions",
+    "niceVersion": "2.2.0",
+    "niceId": "T1116",
+    "alignment": "partial",
+    "mappingRationale": "Editing repository code to resolve visual bug reports exercises correcting program errors in the tested projects.",
+    "citation": {
+      "locator": "Overall leaderboard, Muse Spark 1.3 Max row, and Methodology"
+    },
+    "method": "Use screenshots and issue text to modify repository code in an isolated environment.",
+    "criteria": "Run repository tests against the final patch to determine resolution.",
+    "outcome": "measured",
+    "result": "The overall leaderboard reports 43.13% accuracy.",
+    "constraints": {
+      "Data": "480 screenshot-dependent JavaScript issue tasks from 11 public repositories.",
+      "Configuration": "mini-SWE-agent, max reasoning, preloaded images, separate offline sandbox per task. Serving revision and quantization undisclosed."
+    },
+    "limitations": "The score measures the model and harness on a selected visual bug-fix corpus. The leaderboard and separate diagnostic table report distinct figures.",
+    "studyId": "vals-ai-swe-bench-multimodal-2026-12-02",
+    "variantId": "muse-spark-1-3-vals-swebench-multimodal-max"
+  },
+  {
+    "id": "muse-spark-1-3-plotly-data-analytics-bench-s0854",
+    "title": "Muse Spark 1.3 analyzing a wind-energy dataset in DataAnalyticsBench",
+    "niceVersion": "2.2.0",
+    "niceId": "S0854",
+    "alignment": "partial",
+    "mappingRationale": "Answering and validating quantitative questions from a dataset exercises data analysis in one controlled domain.",
+    "citation": {
+      "locator": "Full results table, Muse Spark 1.3 row, and The harness and How we grade"
+    },
+    "method": "Answer questions in Plotly Studio Embedded using read-only data and visualization tools.",
+    "criteria": "An answer-key rubric grades each question.",
+    "outcome": "measured",
+    "result": "The workflow passed 40 of 43 questions.",
+    "constraints": {
+      "Data": "One private benchmark of 43 questions on a synthetic wind fleet dataset.",
+      "Configuration": "One benchmark run in Plotly Studio Embedded via OpenRouter. Reasoning effort, backend snapshot, and quantization undisclosed."
+    },
+    "limitations": "The test used one synthetic domain and one run of this configuration. The score reflects the model, tools, and harness together.",
+    "studyId": "plotly-dataanalyticsbench-2026-12-03",
+    "variantId": "muse-spark-1-3-plotly-data-analytics-bench"
+  },
+  {
+    "id": "cwe-bench-v2-2026-12-03-amazon-ergo-t1261",
+    "title": "Amazon Ergo repairing programming vulnerabilities in CWE-bench v2",
+    "niceVersion": "2.2.0",
+    "niceId": "T1261",
+    "alignment": "partial",
+    "mappingRationale": "Applying and validating patches exercises mitigation of programming vulnerabilities in repository fixtures.",
+    "citation": {
+      "locator": "CWE-bench leaderboard, Combined (250), Amazon Ergo 1.0 row, How the scores are computed, and Output caps"
+    },
+    "method": "Audit and patch vulnerable open-source repository fixtures in a single-turn coding-agent evaluation.",
+    "criteria": "Deterministic behavioral checks require the patch to address the weakness and preserve expected functionality.",
+    "outcome": "measured",
+    "result": "Pass@1 was 55.9% and pass@4 was 74.8% on the combined suite.",
+    "constraints": {
+      "Data": "100 public and 150 held-out tasks.",
+      "Configuration": "opencode, benchmark-reported high reasoning, four valid rollouts per task, one hour per rollout. Backend snapshot and quantization undisclosed. The opencode output cap was raised to 131,072 tokens."
+    },
+    "limitations": "Scores reflect the combined audit-and-patch workflow and the named harness. Held-out tasks cannot be examined independently, and the benchmark uses single-turn fixtures.",
+    "studyId": "collinear-ai-cwe-bench-v2-2026-12-03",
+    "variantId": "amazon-ergo-cwe-bench-v2-2026-12-03"
+  },
+  {
+    "id": "amazon-ergo-plotly-data-analytics-bench-s0854",
+    "title": "Amazon Ergo analyzing a wind-energy dataset in DataAnalyticsBench",
+    "niceVersion": "2.2.0",
+    "niceId": "S0854",
+    "alignment": "partial",
+    "mappingRationale": "Answering and validating quantitative questions from a dataset exercises data analysis in one controlled domain.",
+    "citation": {
+      "locator": "Results comparison table and test harness description"
+    },
+    "method": "Answer questions in Plotly Studio Embedded using read-only data and visualization tools.",
+    "criteria": "An answer-key rubric grades each question.",
+    "outcome": "measured",
+    "result": "The workflow passed 40 of 43 questions.",
+    "constraints": {
+      "Data": "One private benchmark of 43 questions on a synthetic wind fleet dataset.",
+      "Configuration": "One Plotly Studio Embedded run via OpenRouter with Amazon Bedrock as the provider. Reasoning effort, backend snapshot, and quantization undisclosed."
+    },
+    "limitations": "The test used one synthetic domain and one run of this configuration. The score reflects the model, tools, and harness together.",
+    "studyId": "plotly-amazon-ergo-2026-12-01",
+    "variantId": "amazon-ergo-plotly-data-analytics-bench"
+  },
+  {
+    "id": "amazon-ergo-vals-vibe-code-v1-1-1-max-s0735",
+    "title": "Amazon Ergo programming web applications from specifications",
+    "niceVersion": "2.2.0",
+    "niceId": "S0735",
+    "alignment": "partial",
+    "mappingRationale": "Implementing deployable applications and testing end-user workflows exercises programming within web development.",
+    "citation": {
+      "locator": "Overall leaderboard, Ergo 1.0 row and benchmark methodology"
+    },
+    "method": "Build a web application from a natural-language specification in isolated Docker.",
+    "criteria": "Check the application build and browser-agent user journeys, with a second judge reviewing failed checks.",
+    "outcome": "measured",
+    "result": "The overall benchmark score was 65.97%.",
+    "constraints": {
+      "Data": "50 application tasks, with 20–60 workflow tests per app.",
+      "Configuration": "Modified OpenHands via Amazon Bedrock at max reasoning, with a 131,072-token output cap. Up to five hours or 1,000 turns. Serving revision and quantization undisclosed."
+    },
+    "limitations": "The benchmark tests browser-visible functionality through the selected harness and user journeys.",
+    "studyId": "vals-ai-vibe-code-bench-v1-1-1-2026-12-03",
+    "variantId": "amazon-ergo-vals-vibe-code-v1-1-1-max"
+  },
+  {
+    "id": "cwe-bench-v2-2026-12-03-qwen3-8-max-0902-t1261",
+    "title": "Qwen3.8-Max (0902) repairing programming vulnerabilities in CWE-bench v2",
+    "niceVersion": "2.2.0",
+    "niceId": "T1261",
+    "alignment": "partial",
+    "mappingRationale": "Applying and validating patches exercises mitigation of programming vulnerabilities in repository fixtures.",
+    "citation": {
+      "locator": "CWE-bench leaderboard, Combined (250), Qwen3.8-Max (0902) row and How the scores are computed"
+    },
+    "method": "Audit and patch vulnerable open-source repository fixtures in a single-turn coding-agent evaluation.",
+    "criteria": "Deterministic behavioral checks require the patch to address the weakness and preserve expected functionality.",
+    "outcome": "measured",
+    "result": "Pass@1 was 45.4% and pass@4 was 64.8% on the combined suite.",
+    "constraints": {
+      "Data": "100 public and 150 held-out tasks.",
+      "Configuration": "Qwen3.8-Max 0902 via opencode, benchmark-reported high reasoning, four valid rollouts per task, one hour per rollout. Quantization undisclosed."
+    },
+    "limitations": "Scores reflect the combined audit-and-patch workflow and the named harness. Held-out tasks cannot be examined independently, and the benchmark uses single-turn fixtures.",
+    "studyId": "collinear-ai-cwe-bench-v2-2026-12-03",
+    "variantId": "qwen3-8-max-0902-cwe-bench-v2-2026-12-03"
+  },
+  {
+    "id": "qwen3-8-max-0902-vals-vibe-code-v1-1-1-s0735",
+    "title": "Qwen3.8-Max (0902) programming web applications from specifications",
+    "niceVersion": "2.2.0",
+    "niceId": "S0735",
+    "alignment": "partial",
+    "mappingRationale": "Implementing deployable applications and testing end-user workflows exercises programming within web development.",
+    "citation": {
+      "locator": "Overall leaderboard, Qwen 3.8 Max 0902 row and benchmark methodology"
+    },
+    "method": "Build a web application from a natural-language specification in isolated Docker.",
+    "criteria": "Check the application build and browser-agent user journeys, with a second judge reviewing failed checks.",
+    "outcome": "measured",
+    "result": "The overall benchmark score was 64.23%.",
+    "constraints": {
+      "Data": "50 application tasks, with 20–60 workflow tests per app.",
+      "Configuration": "Modified OpenHands. Benchmark reasoning effort and provider route undisclosed. Up to five hours or 1,000 turns. Serving revision and quantization undisclosed."
+    },
+    "limitations": "The benchmark tests browser-visible functionality through the selected harness and user journeys.",
+    "studyId": "vals-ai-vibe-code-bench-v1-1-1-2026-12-03",
+    "variantId": "qwen3-8-max-0902-vals-vibe-code-v1-1-1"
+  },
+  {
+    "id": "gemini-3-8-flash-vals-vibe-code-v1-1-1-s0735",
+    "title": "Gemini 3.8 Flash programming web applications from specifications",
+    "niceVersion": "2.2.0",
+    "niceId": "S0735",
+    "alignment": "partial",
+    "mappingRationale": "Implementing deployable applications and testing end-user workflows exercises programming within web development.",
+    "citation": {
+      "locator": "Overall leaderboard, Gemini 3.8 Flash row and benchmark methodology"
+    },
+    "method": "Build a web application from a natural-language specification in isolated Docker.",
+    "criteria": "Check the application build and browser-agent user journeys, with a second judge reviewing failed checks.",
+    "outcome": "measured",
+    "result": "The overall benchmark score was 58.88%.",
+    "constraints": {
+      "Data": "50 application tasks, with 20–60 workflow tests per app.",
+      "Configuration": "Modified OpenHands. Benchmark reasoning effort and provider route undisclosed. Up to five hours or 1,000 turns. Serving revision and quantization undisclosed."
+    },
+    "limitations": "The benchmark tests browser-visible functionality through the selected harness and user journeys.",
+    "studyId": "vals-ai-vibe-code-bench-v1-1-1-2026-12-03",
+    "variantId": "gemini-3-8-flash-vals-vibe-code-v1-1-1"
   }
 ]
