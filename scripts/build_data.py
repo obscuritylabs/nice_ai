@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import json
 import re
+import shutil
 from collections import defaultdict
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -15,6 +16,7 @@ NICE_SOURCE = "https://csrc.nist.gov/csrc/media/Projects/cprt/documents/nice/v2-
 NICE_SHA256 = "3ad1d9d7e0d6b32895cb569f86c3bc05af2937a68e96eab4d1c9b3d9fa6e575e"
 STATEMENT_TYPES = {"task", "knowledge", "skill"}
 CHUNK_SIZE = 64
+FINDING_SUMMARY_FIELDS = ("id", "title", "niceId", "variantId", "alignment", "outcome")
 
 
 def require(condition, message):
@@ -170,7 +172,7 @@ def make_catalog(nice, models, evidence, workbook):
         if study_id not in studies:
             studies[study_id] = (len(studies), {"id": study_id, **{k: citation[k] for k in PUBLICATION_FIELDS}})
         study = studies[study_id][0]
-        summary = {field: record[field] for field in ("id", "title", "niceId", "variantId", "alignment", "outcome")}
+        summary = {field: record[field] for field in FINDING_SUMMARY_FIELDS}
         summaries.append({**summary, "study": study, "chunk": position // CHUNK_SIZE})
 
     return {
@@ -195,6 +197,90 @@ def write_json(path, data):
     path.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
 
 
+def lookup_path(collection, identifier):
+    require(re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", identifier),
+            f"Invalid {collection} ID for a static URL: {identifier}")
+    return f"{collection}/{identifier}.json"
+
+
+def write_lookup_catalog(catalog, evidence, revision):
+    target = PUBLIC / "v1"
+    statements = {
+        identifier: {"id": identifier, **{key: node[key] for key in ("kind", "title", "text")}}
+        for identifier, node in catalog["nodes"].items() if node["kind"] in STATEMENT_TYPES
+    }
+    variants = catalog["variants"]
+    ids = {"statements": statements, "variants": variants, "findings": [record["id"] for record in evidence]}
+    paths = {}
+    for collection, entries in ids.items():
+        paths[collection] = {key: lookup_path(collection, key) for key in entries}
+        require(len({path.casefold() for path in paths[collection].values()}) == len(entries),
+                f"Case-insensitive filename collision in {collection}")
+
+    # Remove obsolete lookup files when rebuilding after a catalog edit.
+    if target.exists():
+        shutil.rmtree(target)
+    for collection in paths:
+        (target / collection).mkdir(parents=True)
+
+    by_statement = defaultdict(list)
+    by_variant = defaultdict(list)
+    finding_index = []
+    for record in evidence:
+        identifier = record["id"]
+        nice_id, variant_id = record["niceId"], record["variantId"]
+        path = paths["findings"][identifier]
+        summary = {key: record[key] for key in (*FINDING_SUMMARY_FIELDS, "studyId")}
+        finding_index.append({**summary, "url": path})
+        linked_summary = {**summary, "url": f"../{path}"}
+        by_statement[nice_id].append(linked_summary)
+        by_variant[variant_id].append(linked_summary)
+        write_json(target / path, {
+            **record,
+            "statementUrl": f"../{paths['statements'][nice_id]}",
+            "variantUrl": f"../{paths['variants'][variant_id]}",
+            "appUrl": f"../../../#/evidence/{identifier}",
+        })
+
+    statement_index = []
+    for identifier, statement in statements.items():
+        path = paths["statements"][identifier]
+        findings = by_statement[identifier]
+        statement_index.append({**statement, "findingCount": len(findings), "url": path})
+        write_json(target / path, {**statement, "niceVersion": catalog["version"], "findings": findings})
+
+    variant_index = []
+    for identifier, variant in variants.items():
+        path = paths["variants"][identifier]
+        model = catalog["models"][variant["modelId"]]
+        findings = by_variant[identifier]
+        variant_index.append({
+            **{key: variant[key] for key in ("id", "name", "format", "modelId")},
+            "modelName": model["name"], "findingCount": len(findings), "url": path,
+        })
+        write_json(target / path, {
+            **variant,
+            "model": {key: model[key] for key in ("name", "publisher", "source")},
+            "findings": findings,
+        })
+
+    indexes = {"statements": statement_index, "variants": variant_index, "findings": finding_index}
+    for collection, entries in indexes.items():
+        write_json(target / f"{collection}.json", entries)
+    write_json(target / "manifest.json", {
+        "schemaVersion": 1,
+        "niceVersion": catalog["version"],
+        "niceSource": catalog["niceSource"],
+        "catalogRevision": revision,
+        "indexes": {collection: f"{collection}.json" for collection in indexes},
+        "lookups": {
+            "statement": "statements/{niceId}.json",
+            "variant": "variants/{variantId}.json",
+            "finding": "findings/{findingId}.json",
+        },
+    })
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     modes = parser.add_mutually_exclusive_group()
@@ -205,7 +291,8 @@ def main():
     require(hashlib.sha256(raw["nice"]).hexdigest() == NICE_SHA256, "Official NICE JSON checksum changed")
     data = {name: json.loads(content) for name, content in raw.items()}
     study_file = SOURCES / "studies.json"
-    publications = json.loads(study_file.read_bytes()) if study_file.exists() else []
+    studies_raw = study_file.read_bytes() if study_file.exists() else b"[]"
+    publications = json.loads(studies_raw)
     data["evidence"] = resolve_studies(publications, data["evidence"])
     catalog = make_catalog(data["nice"], data["models"], data["evidence"], data["alignments"])
     if args.offline:
@@ -234,6 +321,8 @@ def main():
             chunks.append(filename)
         write_json(PUBLIC / "model-cards.json", {model["id"]: model["card"] for model in data["models"] if model.get("card")})
         write_json(PUBLIC / "index.json", {**catalog, "chunks": chunks})
+        revision = hashlib.sha256(b"\0".join([*raw.values(), studies_raw])).hexdigest()
+        write_lookup_catalog(catalog, evidence, revision)
     print(f"Validated NICE {catalog['version']}, {len(catalog['models']):,} models, "
           f"{len(catalog['variants']):,} variants, and {len(catalog['evidence']):,} evidence records.")
 
