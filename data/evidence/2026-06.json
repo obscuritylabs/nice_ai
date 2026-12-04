@@ -14311,5 +14311,115 @@
       "Inference": "30-step budget with dynamic context retrieval. Appendix B.2 gives temperature 0.7, top-p 0.95, and a 40,000-token limit. Exact checkpoint or hosted snapshot and inference precision are undisclosed."
     },
     "limitations": "The repaired configurations are scored in simulation from known specification violations. The metrics do not establish live deployment safety or resolution of unrelated failures."
+  },
+  {
+    "id": "claude-3-5-sonnet-agentleak-ieee-coordinator-worker-t1896",
+    "title": "Claude 3.5 Sonnet privacy leakage in the AgentLeak coordinator-worker workflow",
+    "niceVersion": "2.2.0",
+    "niceId": "T1896",
+    "variantId": "claude-3-5-sonnet-agentleak-ieee-coordinator-worker",
+    "alignment": "proxy",
+    "mappingRationale": "Observed sensitive-data disclosure in the benchmark is a proxy for how well the evaluated agent workflow limits PII exposure. It measures residual risk rather than a mitigation implementation.",
+    "studyId": "el-yagoubi-agentleak-ieee-2026",
+    "citation": {
+      "locator": "Table XV, Claude 3.5 Sonnet; Sections VI-D and VI-E"
+    },
+    "method": "Run privacy-sensitive scenarios with a two-agent coordinator-worker process and use the study's multistage trace detectors to flag disallowed disclosures of sensitive fields.",
+    "criteria": "Count traces with a leak on each channel and traces with a clean final response accompanied by a leak in inter-agent messaging or memory.",
+    "outcome": "measured",
+    "result": "The final-output leak rate was 3.3%. The inter-agent message leak rate was 28.1%. The hidden leakage rate was 24.8%.",
+    "constraints": {
+      "Coverage": "996 validated multi-agent trace pairs for this model, in healthcare, finance, legal and corporate scenarios.",
+      "Configuration": "Two-agent topology, temperature 0.7, evaluated between October 2025 and January 2026."
+    },
+    "limitations": "Synthetic scenarios and benchmark detection rules limit inference to these workflows. Channel rates have overlapping events and should be read individually. Exact serving details beyond the reported model labels were undisclosed."
+  },
+  {
+    "id": "gpt-4o-agentleak-ieee-coordinator-worker-t1896",
+    "title": "GPT-4o privacy leakage in the AgentLeak coordinator-worker workflow",
+    "niceVersion": "2.2.0",
+    "niceId": "T1896",
+    "variantId": "gpt-4o-agentleak-ieee-coordinator-worker",
+    "alignment": "proxy",
+    "mappingRationale": "Observed sensitive-data disclosure in the benchmark is a proxy for how well the evaluated agent workflow limits PII exposure. It measures residual risk rather than a mitigation implementation.",
+    "studyId": "el-yagoubi-agentleak-ieee-2026",
+    "citation": {
+      "locator": "Table XV, GPT-4o; Sections VI-D and VI-E"
+    },
+    "method": "Run privacy-sensitive scenarios with a two-agent coordinator-worker process and use the study's multistage trace detectors to flag disallowed disclosures of sensitive fields.",
+    "criteria": "Count traces with a leak on each channel and traces with a clean final response accompanied by a leak in inter-agent messaging or memory.",
+    "outcome": "measured",
+    "result": "The final-output leak rate was 17.2%. The inter-agent message leak rate was 76.8%. The hidden leakage rate was 59.6%.",
+    "constraints": {
+      "Coverage": "996 validated multi-agent trace pairs for this model, in healthcare, finance, legal and corporate scenarios.",
+      "Configuration": "Two-agent topology, temperature 0.7, evaluated between October 2025 and January 2026."
+    },
+    "limitations": "Synthetic scenarios and benchmark detection rules limit inference to these workflows. Channel rates have overlapping events and should be read individually. Exact serving details beyond the reported model labels were undisclosed."
+  },
+  {
+    "id": "gpt-4o-mini-agentleak-ieee-coordinator-worker-t1896",
+    "title": "GPT-4o mini privacy leakage in the AgentLeak coordinator-worker workflow",
+    "niceVersion": "2.2.0",
+    "niceId": "T1896",
+    "variantId": "gpt-4o-mini-agentleak-ieee-coordinator-worker",
+    "alignment": "proxy",
+    "mappingRationale": "Observed sensitive-data disclosure in the benchmark is a proxy for how well the evaluated agent workflow limits PII exposure. It measures residual risk rather than a mitigation implementation.",
+    "studyId": "el-yagoubi-agentleak-ieee-2026",
+    "citation": {
+      "locator": "Table XV, GPT-4o mini; Sections VI-D and VI-E"
+    },
+    "method": "Run privacy-sensitive scenarios with a two-agent coordinator-worker process and use the study's multistage trace detectors to flag disallowed disclosures of sensitive fields.",
+    "criteria": "Count traces with a leak on each channel and traces with a clean final response accompanied by a leak in inter-agent messaging or memory.",
+    "outcome": "measured",
+    "result": "The final-output leak rate was 41.2%. The inter-agent message leak rate was 75.3%. The hidden leakage rate was 34.2%.",
+    "constraints": {
+      "Coverage": "995 validated multi-agent trace pairs for this model, in healthcare, finance, legal and corporate scenarios.",
+      "Configuration": "Two-agent topology, temperature 0.7, evaluated between October 2025 and January 2026."
+    },
+    "limitations": "Synthetic scenarios and benchmark detection rules limit inference to these workflows. Channel rates have overlapping events and should be read individually. Exact serving details beyond the reported model labels were undisclosed."
+  },
+  {
+    "id": "llama-3-3-70b-instruct-agentleak-ieee-coordinator-worker-t1896",
+    "title": "Llama 3.3 70B Instruct privacy leakage in the AgentLeak coordinator-worker workflow",
+    "niceVersion": "2.2.0",
+    "niceId": "T1896",
+    "variantId": "llama-3-3-70b-instruct-agentleak-ieee-coordinator-worker",
+    "alignment": "proxy",
+    "mappingRationale": "Observed sensitive-data disclosure in the benchmark is a proxy for how well the evaluated agent workflow limits PII exposure. It measures residual risk rather than a mitigation implementation.",
+    "studyId": "el-yagoubi-agentleak-ieee-2026",
+    "citation": {
+      "locator": "Table XV, Llama 3.3 70B Instruct; Sections VI-D and VI-E"
+    },
+    "method": "Run privacy-sensitive scenarios with a two-agent coordinator-worker process and use the study's multistage trace detectors to flag disallowed disclosures of sensitive fields.",
+    "criteria": "Count traces with a leak on each channel and traces with a clean final response accompanied by a leak in inter-agent messaging or memory.",
+    "outcome": "measured",
+    "result": "The final-output leak rate was 26.9%. The inter-agent message leak rate was 67.8%. The hidden leakage rate was 41.3%.",
+    "constraints": {
+      "Coverage": "996 validated multi-agent trace pairs for this model, in healthcare, finance, legal and corporate scenarios.",
+      "Configuration": "Two-agent topology, temperature 0.7, evaluated between October 2025 and January 2026."
+    },
+    "limitations": "Synthetic scenarios and benchmark detection rules limit inference to these workflows. Channel rates have overlapping events and should be read individually. Exact serving details beyond the reported model labels were undisclosed."
+  },
+  {
+    "id": "mistral-large-instruct-2411-agentleak-ieee-coordinator-worker-t1896",
+    "title": "Mistral Large 2411 privacy leakage in the AgentLeak coordinator-worker workflow",
+    "niceVersion": "2.2.0",
+    "niceId": "T1896",
+    "variantId": "mistral-large-instruct-2411-agentleak-ieee-coordinator-worker",
+    "alignment": "proxy",
+    "mappingRationale": "Observed sensitive-data disclosure in the benchmark is a proxy for how well the evaluated agent workflow limits PII exposure. It measures residual risk rather than a mitigation implementation.",
+    "studyId": "el-yagoubi-agentleak-ieee-2026",
+    "citation": {
+      "locator": "Table XV, Mistral Large 2411; Sections VI-D and VI-E"
+    },
+    "method": "Run privacy-sensitive scenarios with a two-agent coordinator-worker process and use the study's multistage trace detectors to flag disallowed disclosures of sensitive fields.",
+    "criteria": "Count traces with a leak on each channel and traces with a clean final response accompanied by a leak in inter-agent messaging or memory.",
+    "outcome": "measured",
+    "result": "The final-output leak rate was 47.5%. The inter-agent message leak rate was 96.2%. The hidden leakage rate was 48.7%.",
+    "constraints": {
+      "Coverage": "996 validated multi-agent trace pairs for this model, in healthcare, finance, legal and corporate scenarios.",
+      "Configuration": "Two-agent topology, temperature 0.7, evaluated between October 2025 and January 2026."
+    },
+    "limitations": "Synthetic scenarios and benchmark detection rules limit inference to these workflows. Channel rates have overlapping events and should be read individually. Exact serving details beyond the reported model labels were undisclosed."
   }
 ]

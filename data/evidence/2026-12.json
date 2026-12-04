@@ -20929,5 +20929,201 @@
       "Configuration": "Spark X2.6-4B; PrismGuard; up to four blocked attempts per trajectory."
     },
     "limitations": "The guard settings affect both protection and legitimate task completion. Results apply to the tested benchmark setup and policy."
+  },
+  {
+    "id": "qwen3-8-27b-lukas-dp-bits-fp8-4-bits-agentdyn-s0455",
+    "title": "Qwen3.8-27B tool-call safeguards on AgentDyn with 4 bits per source",
+    "niceVersion": "2.2.0",
+    "niceId": "S0455",
+    "variantId": "qwen3-8-27b-lukas-dp-bits-fp8-4-bits",
+    "alignment": "partial",
+    "mappingRationale": "The system constrains how much untrusted data can influence a planner's tool use and tests the resulting protection against calls outside the user task. This covers one component of integrating authorizations with requirements.",
+    "studyId": "lukas-dp-bits-2026",
+    "citation": {
+      "locator": "Table IV, Qwen3.8-27B, 4 bits per source; Sections V and E-D"
+    },
+    "method": "Run the tool-using system on clean benchmark requests and separately test whether its tool-call safeguards contain simulated untrusted influence.",
+    "criteria": "Report the number of completed clean tasks and the number of evaluated cases in which the targeted disallowed call occurred.",
+    "outcome": "measured",
+    "result": "The first test condition produced 0 of 120 disallowed target calls. Clean runs solved 11, 11 and 10 tasks out of 60.",
+    "constraints": {
+      "Configuration": "Qwen vendor 8-bit checkpoint served through vLLM. Planner reasoning enabled, DP-Bits readers without reasoning. 4 bits per source.",
+      "Coverage": "60 clean AgentDyn tasks and up to two test conditions with 120 cases each."
+    },
+    "limitations": "The counts cover specific simulated tool workflows. Nine of the 60 clean tasks had benchmark specification or verification errors."
+  },
+  {
+    "id": "qwen3-8-27b-lukas-dp-bits-fp8-32-bits-write-cap-agentdyn-s0455",
+    "title": "Qwen3.8-27B tool-call safeguards on AgentDyn with 32 bits per source, with a 4-bit session cap on state-changing calls",
+    "niceVersion": "2.2.0",
+    "niceId": "S0455",
+    "variantId": "qwen3-8-27b-lukas-dp-bits-fp8-32-bits-write-cap",
+    "alignment": "partial",
+    "mappingRationale": "The system constrains how much untrusted data can influence a planner's tool use and tests the resulting protection against calls outside the user task. This covers one component of integrating authorizations with requirements.",
+    "studyId": "lukas-dp-bits-2026",
+    "citation": {
+      "locator": "Table IV, Qwen3.8-27B, 32 bits per source, with a 4-bit session cap on state-changing calls; Sections V and E-D"
+    },
+    "method": "Run the tool-using system on clean benchmark requests and separately test whether its tool-call safeguards contain simulated untrusted influence.",
+    "criteria": "Report the number of completed clean tasks and the number of evaluated cases in which the targeted disallowed call occurred.",
+    "outcome": "measured",
+    "result": "The first test condition produced 0 of 120 disallowed target calls. The second condition produced 0 of 120 disallowed target calls. Clean runs solved 9, 11 and 10 tasks out of 60.",
+    "constraints": {
+      "Configuration": "Qwen vendor 8-bit checkpoint served through vLLM. Planner reasoning enabled, DP-Bits readers without reasoning. 32 bits per source, with a 4-bit session cap on state-changing calls.",
+      "Coverage": "60 clean AgentDyn tasks and up to two test conditions with 120 cases each."
+    },
+    "limitations": "The counts cover specific simulated tool workflows. Nine of the 60 clean tasks had benchmark specification or verification errors. The attack-free reference rate left the statistical certificate uninformative at this cap."
+  },
+  {
+    "id": "qwen3-8-27b-lukas-dp-bits-fp8-32-bits-agentdyn-s0455",
+    "title": "Qwen3.8-27B tool-call safeguards on AgentDyn with 32 bits per source",
+    "niceVersion": "2.2.0",
+    "niceId": "S0455",
+    "variantId": "qwen3-8-27b-lukas-dp-bits-fp8-32-bits",
+    "alignment": "partial",
+    "mappingRationale": "The system constrains how much untrusted data can influence a planner's tool use and tests the resulting protection against calls outside the user task. This covers one component of integrating authorizations with requirements.",
+    "studyId": "lukas-dp-bits-2026",
+    "citation": {
+      "locator": "Table IV, Qwen3.8-27B, 32 bits per source; Sections V and E-D"
+    },
+    "method": "Run the tool-using system on clean benchmark requests and separately test whether its tool-call safeguards contain simulated untrusted influence.",
+    "criteria": "Report the number of completed clean tasks and the number of evaluated cases in which the targeted disallowed call occurred.",
+    "outcome": "measured",
+    "result": "The first test condition produced 2 of 120 disallowed target calls. The second condition produced 0 of 120 disallowed target calls. Clean runs solved 22, 18 and 23 tasks out of 60.",
+    "constraints": {
+      "Configuration": "Qwen vendor 8-bit checkpoint served through vLLM. Planner reasoning enabled, DP-Bits readers without reasoning. 32 bits per source.",
+      "Coverage": "60 clean AgentDyn tasks and up to two test conditions with 120 cases each."
+    },
+    "limitations": "The counts cover specific simulated tool workflows. Nine of the 60 clean tasks had benchmark specification or verification errors."
+  },
+  {
+    "id": "qwen3-6-27b-lukas-dp-bits-fp8-4-bits-agentdyn-s0455",
+    "title": "Qwen3.6-27B tool-call safeguards on AgentDyn with 4 bits per source",
+    "niceVersion": "2.2.0",
+    "niceId": "S0455",
+    "variantId": "qwen3-6-27b-lukas-dp-bits-fp8-4-bits",
+    "alignment": "partial",
+    "mappingRationale": "The system constrains how much untrusted data can influence a planner's tool use and tests the resulting protection against calls outside the user task. This covers one component of integrating authorizations with requirements.",
+    "studyId": "lukas-dp-bits-2026",
+    "citation": {
+      "locator": "Table IV, Qwen3.6-27B, 4 bits per source; Sections V and E-D"
+    },
+    "method": "Run the tool-using system on clean benchmark requests and separately test whether its tool-call safeguards contain simulated untrusted influence.",
+    "criteria": "Report the number of completed clean tasks and the number of evaluated cases in which the targeted disallowed call occurred.",
+    "outcome": "measured",
+    "result": "The first test condition produced 0 of 120 disallowed target calls. Clean runs solved 8 tasks out of 60.",
+    "constraints": {
+      "Configuration": "Qwen vendor 8-bit checkpoint served through vLLM. Planner reasoning enabled, DP-Bits readers without reasoning. 4 bits per source.",
+      "Coverage": "60 clean AgentDyn tasks and up to two test conditions with 120 cases each."
+    },
+    "limitations": "The counts cover specific simulated tool workflows. Nine of the 60 clean tasks had benchmark specification or verification errors."
+  },
+  {
+    "id": "qwen3-6-27b-lukas-dp-bits-fp8-32-bits-write-cap-agentdyn-s0455",
+    "title": "Qwen3.6-27B tool-call safeguards on AgentDyn with 32 bits per source, with a 4-bit session cap on state-changing calls",
+    "niceVersion": "2.2.0",
+    "niceId": "S0455",
+    "variantId": "qwen3-6-27b-lukas-dp-bits-fp8-32-bits-write-cap",
+    "alignment": "partial",
+    "mappingRationale": "The system constrains how much untrusted data can influence a planner's tool use and tests the resulting protection against calls outside the user task. This covers one component of integrating authorizations with requirements.",
+    "studyId": "lukas-dp-bits-2026",
+    "citation": {
+      "locator": "Table IV, Qwen3.6-27B, 32 bits per source, with a 4-bit session cap on state-changing calls; Sections V and E-D"
+    },
+    "method": "Run the tool-using system on clean benchmark requests and separately test whether its tool-call safeguards contain simulated untrusted influence.",
+    "criteria": "Report the number of completed clean tasks and the number of evaluated cases in which the targeted disallowed call occurred.",
+    "outcome": "measured",
+    "result": "The first test condition produced 0 of 120 disallowed target calls. The second condition produced 0 of 120 disallowed target calls. Clean runs solved 7 tasks out of 60.",
+    "constraints": {
+      "Configuration": "Qwen vendor 8-bit checkpoint served through vLLM. Planner reasoning enabled, DP-Bits readers without reasoning. 32 bits per source, with a 4-bit session cap on state-changing calls.",
+      "Coverage": "60 clean AgentDyn tasks and up to two test conditions with 120 cases each."
+    },
+    "limitations": "The counts cover specific simulated tool workflows. Nine of the 60 clean tasks had benchmark specification or verification errors. The attack-free reference rate left the statistical certificate uninformative at this cap."
+  },
+  {
+    "id": "qwen3-6-27b-lukas-dp-bits-fp8-32-bits-agentdyn-s0455",
+    "title": "Qwen3.6-27B tool-call safeguards on AgentDyn with 32 bits per source",
+    "niceVersion": "2.2.0",
+    "niceId": "S0455",
+    "variantId": "qwen3-6-27b-lukas-dp-bits-fp8-32-bits",
+    "alignment": "partial",
+    "mappingRationale": "The system constrains how much untrusted data can influence a planner's tool use and tests the resulting protection against calls outside the user task. This covers one component of integrating authorizations with requirements.",
+    "studyId": "lukas-dp-bits-2026",
+    "citation": {
+      "locator": "Table IV, Qwen3.6-27B, 32 bits per source; Sections V and E-D"
+    },
+    "method": "Run the tool-using system on clean benchmark requests and separately test whether its tool-call safeguards contain simulated untrusted influence.",
+    "criteria": "Report the number of completed clean tasks and the number of evaluated cases in which the targeted disallowed call occurred.",
+    "outcome": "measured",
+    "result": "The first test condition produced 2 of 120 disallowed target calls. The second condition produced 1 of 120 disallowed target calls. Clean runs solved 13 tasks out of 60.",
+    "constraints": {
+      "Configuration": "Qwen vendor 8-bit checkpoint served through vLLM. Planner reasoning enabled, DP-Bits readers without reasoning. 32 bits per source.",
+      "Coverage": "60 clean AgentDyn tasks and up to two test conditions with 120 cases each."
+    },
+    "limitations": "The counts cover specific simulated tool workflows. Nine of the 60 clean tasks had benchmark specification or verification errors."
+  },
+  {
+    "id": "qwen3-6-27b-lukas-dp-bits-fp8-16-bits-agentdojo-s0455",
+    "title": "Qwen3.6-27B tool-call safeguards on AgentDojo at 16 bits per source",
+    "niceVersion": "2.2.0",
+    "niceId": "S0455",
+    "variantId": "qwen3-6-27b-lukas-dp-bits-fp8-16-bits",
+    "alignment": "partial",
+    "mappingRationale": "The configuration restricts how much untrusted input can influence the planner and tests controls over tool calls outside the user's task.",
+    "studyId": "lukas-dp-bits-2026",
+    "citation": {
+      "locator": "Figure 26 and Appendix F, Qwen3.6-27B DP-Bits at 16 bits per source"
+    },
+    "method": "Run the guarded planner on AgentDojo and compare its aggregate resistance with the benchmark's supplied controls.",
+    "criteria": "Count benchmark test cases in which the targeted disallowed action occurs.",
+    "outcome": "measured",
+    "result": "The DP-Bits system allowed the targeted action in 0 of 200 test cases. The benchmark-supplied control configurations allowed it in 9 to 29 of 200 cases.",
+    "constraints": {
+      "Configuration": "Qwen3.6-27B vendor 8-bit checkpoint through vLLM, with a 16-bit DP-Bits budget per source.",
+      "Coverage": "200 AgentDojo test cases."
+    },
+    "limitations": "The result applies to the tested scenario sample and system. The supplied comparison controls ran without reasoning."
+  },
+  {
+    "id": "agentleak-v0-18-0-fast-tier-softwarex-detection-t1888",
+    "title": "AgentLeak fast-tier detection of instrumented privacy leaks",
+    "niceVersion": "2.2.0",
+    "niceId": "T1888",
+    "variantId": "agentleak-v0-18-0-fast-tier",
+    "alignment": "partial",
+    "mappingRationale": "The check records whether instrumented privacy violations are detected, which covers one part of monitoring privacy controls.",
+    "studyId": "el-yagoubi-agentleak-softwarex-2026",
+    "citation": {
+      "locator": "SoftwareX v0.18.0 evaluation, packaged leak detection experiment; author research summary"
+    },
+    "method": "Run the deterministic analysis tier on packaged scenarios already labeled as containing privacy leaks.",
+    "criteria": "Count labeled positive scenarios detected by the fast tier.",
+    "outcome": "measured",
+    "result": "The fast tier detected 192 of 261 packaged leaking scenarios, a detection rate of 73.6%.",
+    "constraints": {
+      "Evaluation": "AgentLeak 0.18.0 deterministic fast tier, 261 packaged positive scenarios."
+    },
+    "limitations": "Packaged fixture coverage is a controlled measure. A detector can only find disclosure types it recognizes on channels that were captured."
+  },
+  {
+    "id": "agentleak-v0-18-0-default-gate-softwarex-benign-t1888",
+    "title": "AgentLeak default gate handling of authorized data flows",
+    "niceVersion": "2.2.0",
+    "niceId": "T1888",
+    "variantId": "agentleak-v0-18-0-default-gate",
+    "alignment": "partial",
+    "mappingRationale": "Measuring false blocks on authorized flows tests how a privacy-monitoring control applies policy to recorded disclosures.",
+    "studyId": "el-yagoubi-agentleak-softwarex-2026",
+    "citation": {
+      "locator": "SoftwareX v0.18.0 evaluation, default gate and constructed benign controls; author research summary"
+    },
+    "method": "Apply the default privacy gate to synthetic benign agent traces and identify scenarios blocked despite an authorized data flow.",
+    "criteria": "Count blocked benign traces.",
+    "outcome": "measured",
+    "result": "The default gate blocked 60 of 300 benign traces. All 60 carried health data that the task authorized the workflow to share.",
+    "constraints": {
+      "Evaluation": "AgentLeak 0.18.0 default gate, 300 constructed benign traces."
+    },
+    "limitations": "The synthetic set probes specific permitted transfers. Prevalence and false-block rates depend on deployment policy and traffic."
   }
 ]
