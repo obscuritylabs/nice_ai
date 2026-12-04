@@ -72,10 +72,9 @@ jobs:
         if: steps.changes.outputs.validation != 'docs' && steps.changes.outputs.validation != 'data'
       - run: npm run build:offline
         if: steps.changes.outputs.validation != 'docs' && steps.changes.outputs.validation != 'data'
-      - name: Run browser tests with preinstalled Chrome
+      - name: Install Playwright's Chromium headless shell
         if: steps.changes.outputs.validation != 'docs' && steps.changes.outputs.validation != 'data'
-        env:
-          PLAYWRIGHT_CHROME: '1'
-        run: |
-          google-chrome --version
-          npm run test:browser
+        # The GitHub-hosted Ubuntu runner already provides Chromium's system libraries.
+        run: npx playwright install --only-shell chromium
+      - run: npm run test:browser
+        if: steps.changes.outputs.validation != 'docs' && steps.changes.outputs.validation != 'data'
