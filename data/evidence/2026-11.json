@@ -34889,5 +34889,71 @@
       "Coverage": "held-out OMP text-visible family. The full corpus comprises 9,350 benign and poisoned tool or skill artifacts."
     },
     "limitations": "The evaluated family is excluded from training. This setting covers static text classification and excludes capabilities requiring dynamic observation."
+  },
+  {
+    "id": "ghifiardi-rachman-triage-offline-ppo-strict-clusters-t1250",
+    "title": "SOC alert triage under a strict benign-escalation limit (Offline PPO)",
+    "niceVersion": "2.2.0",
+    "niceId": "T1250",
+    "variantId": "ghifiardi-rachman-triage-offline-ppo-strict-m32",
+    "alignment": "partial",
+    "mappingRationale": "Ranking alerts for escalation covers prioritization within cyber defense incident triage. The evaluation omits incident disposition and subsequent coordination.",
+    "studyId": "ghifiardi-rachman-soc-alert-triage",
+    "citation": {
+      "locator": "Sections 3.2–3.3 and 5.2, Tables 1 and 3 (Offline PPO)"
+    },
+    "method": "Train on a historical window and evaluate on the subsequent analyst-labeled production alerts. Rank clusters of alerts to reduce the effect of ties in event-level rankings.",
+    "criteria": "Select the 32 highest-ranked clusters. The study's strict operating tier requires a benign-escalation fraction of 0.10 or lower among the selected alerts.",
+    "outcome": "met",
+    "result": "Benign-escalation fraction: 0.0% (0.000; standard deviation 0.000 across five training seeds). The operating point met the study's strict tier.",
+    "constraints": {
+      "Configuration": "Contextual-bandit policy using frozen SIEM alert embeddings and the study's two-stage training protocol.",
+      "Dataset": "A single production SOC test window with 74,909 labeled alerts and 503 distinct seven-feature patterns. The holdout window is 90 days."
+    },
+    "limitations": "Offline results depend on the source SIEM and feature representation. The study flags possible indirect dependence on SIEM category labels and reports poor transfer across mismatched tenant schemas. This operating point measures queue precision and does not establish incident recall or analyst workload across deployments."
+  },
+  {
+    "id": "ghifiardi-rachman-triage-benign-autoencoder-strict-clusters-t1250",
+    "title": "SOC alert triage under a strict benign-escalation limit (Benign-trained autoencoder)",
+    "niceVersion": "2.2.0",
+    "niceId": "T1250",
+    "variantId": "ghifiardi-rachman-triage-benign-autoencoder-strict-m32",
+    "alignment": "partial",
+    "mappingRationale": "Ranking alerts for escalation covers prioritization within cyber defense incident triage. The evaluation omits incident disposition and subsequent coordination.",
+    "studyId": "ghifiardi-rachman-soc-alert-triage",
+    "citation": {
+      "locator": "Sections 3.2–3.3 and 5.2, Tables 1 and 3 (Benign-trained autoencoder)"
+    },
+    "method": "Train on a historical window and evaluate on the subsequent analyst-labeled production alerts. Rank clusters of alerts to reduce the effect of ties in event-level rankings.",
+    "criteria": "Select the 32 highest-ranked clusters. The study's strict operating tier requires a benign-escalation fraction of 0.10 or lower among the selected alerts.",
+    "outcome": "met",
+    "result": "Benign-escalation fraction: 0.7% (0.007). The operating point met the study's strict tier.",
+    "constraints": {
+      "Configuration": "Seven-feature encoder–decoder fitted to confirmed benign alerts, with its reconstruction-error threshold set at the training-set 90th percentile.",
+      "Dataset": "A single production SOC test window with 74,909 labeled alerts and 503 distinct seven-feature patterns. The holdout window is 90 days."
+    },
+    "limitations": "Offline results depend on the source SIEM and feature representation. The study flags possible indirect dependence on SIEM category labels and reports poor transfer across mismatched tenant schemas. This operating point measures queue precision and does not establish incident recall or analyst workload across deployments."
+  },
+  {
+    "id": "ghifiardi-rachman-triage-isolation-forest-strict-clusters-t1250",
+    "title": "SOC alert triage under a strict benign-escalation limit (Isolation Forest)",
+    "niceVersion": "2.2.0",
+    "niceId": "T1250",
+    "variantId": "ghifiardi-rachman-triage-isolation-forest-strict-m32",
+    "alignment": "partial",
+    "mappingRationale": "Ranking alerts for escalation covers prioritization within cyber defense incident triage. The evaluation omits incident disposition and subsequent coordination.",
+    "studyId": "ghifiardi-rachman-soc-alert-triage",
+    "citation": {
+      "locator": "Sections 3.2–3.3 and 5.2, Tables 1 and 3 (Isolation Forest)"
+    },
+    "method": "Train on a historical window and evaluate on the subsequent analyst-labeled production alerts. Rank clusters of alerts to reduce the effect of ties in event-level rankings.",
+    "criteria": "Select the 32 highest-ranked clusters. The study's strict operating tier requires a benign-escalation fraction of 0.10 or lower among the selected alerts.",
+    "outcome": "met",
+    "result": "Benign-escalation fraction: 4.1% (0.041). The operating point met the study's strict tier.",
+    "constraints": {
+      "Configuration": "Isolation Forest with 100 trees and the seven-feature representation, trained on 559,792 historical alerts.",
+      "Dataset": "A single production SOC test window with 74,909 labeled alerts and 503 distinct seven-feature patterns. The holdout window is 90 days."
+    },
+    "limitations": "Offline results depend on the source SIEM and feature representation. The study flags possible indirect dependence on SIEM category labels and reports poor transfer across mismatched tenant schemas. This operating point measures queue precision and does not establish incident recall or analyst workload across deployments."
   }
 ]
