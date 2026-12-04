@@ -30,13 +30,16 @@ const fullMonth = new Intl.DateTimeFormat(undefined, { month: "long", year: "num
 
 /**
  * @param {ReadonlyArray<Pick<AssessmentObservation, Dimension>> | undefined} observations
- * @param {Partial<Record<Dimension,string>>} filters
+ * @param {Partial<Record<Dimension,string>>} minimums
  */
-export function matchesAssessment(observations, filters) {
-  if (!assessmentDimensions.some(dimension => filters[dimension])) return true;
-  return observations?.some(observation => assessmentDimensions.every(dimension =>
-    !filters[dimension] || observation[dimension] === filters[dimension],
-  )) ?? false;
+export function matchesAssessment(observations, minimums) {
+  const selected = assessmentDimensions.filter(dimension => minimums[dimension]);
+  if (selected.length === 0) return true;
+  return observations?.some(observation => selected.every(dimension => {
+    const ratings = assessmentRatings[dimension];
+    const minimum = ratings.indexOf(minimums[dimension] ?? "");
+    return minimum >= 0 && ratings.indexOf(observation[dimension]) >= minimum;
+  })) ?? false;
 }
 
 function emptyCounts() {
