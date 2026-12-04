@@ -18265,5 +18265,626 @@
       "Scope": "Pooled human annotations for six of 21 synthetic exports. Includes 5,198 email or Slack messages, 656 PDF or DOCX pages, and 25,855 labeled spans."
     },
     "limitations": "This is the annotated subset of workspace content. Human annotators corrected an earlier machine-generated reference. Extraction conditions differ for the graph pipeline and pre-extracted text configurations."
+  },
+  {
+    "id": "google-sensitive-data-protection-consenser26-type-only-k0866",
+    "title": "Google DLP type-only sensitivity classification",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "google-sensitive-data-protection-consenser26-type-only",
+    "alignment": "partial",
+    "mappingRationale": "The system assigns sensitivity classes to data in a scored benchmark. This exercises one application of data classification tools and techniques.",
+    "studyId": "telkamp-hulsebos-2026-consenser",
+    "citation": {
+      "locator": "Section 5.1, Table 1, p. 41359",
+      "url": "https://aclanthology.org/2026.findings-emnlp.1939.pdf#page=6"
+    },
+    "method": "Apply the PII detector and classify a column as sensitive whenever the detector assigns a PII type.",
+    "criteria": "Column-level precision, recall and F1 for the binary sensitive class. Moderate and high sensitivity count as positive. The study gives no pass threshold.",
+    "outcome": "measured",
+    "result": "Precision 0.53, recall 0.63, F1 0.58.",
+    "constraints": {
+      "Configuration": "Google DLP, PII detection only, in ConSenser. Minimum likelihood set to Likely",
+      "Scope": "66 anonymized GitTables tables, comprising 2,061 columns manually annotated for PII type and sensitivity. The type taxonomy has 27 PII types plus a none category."
+    },
+    "limitations": "One anonymized table corpus. These binary sensitivity scores do not quantify per-type recognition or span detection. The report provides point estimates without intervals."
+  },
+  {
+    "id": "microsoft-presidio-consenser26-type-only-k0866",
+    "title": "Presidio type-only sensitivity classification",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "microsoft-presidio-consenser26-type-only",
+    "alignment": "partial",
+    "mappingRationale": "The system assigns sensitivity classes to data in a scored benchmark. This exercises one application of data classification tools and techniques.",
+    "studyId": "telkamp-hulsebos-2026-consenser",
+    "citation": {
+      "locator": "Section 5.1, Table 1, p. 41359",
+      "url": "https://aclanthology.org/2026.findings-emnlp.1939.pdf#page=6"
+    },
+    "method": "Apply the PII detector and classify a column as sensitive whenever the detector assigns a PII type.",
+    "criteria": "Column-level precision, recall and F1 for the binary sensitive class. Moderate and high sensitivity count as positive. The study gives no pass threshold.",
+    "outcome": "measured",
+    "result": "Precision 0.52, recall 0.62, F1 0.57.",
+    "constraints": {
+      "Configuration": "Presidio, PII detection only, in ConSenser. Presidio categories mapped to the study taxonomy",
+      "Scope": "66 anonymized GitTables tables, comprising 2,061 columns manually annotated for PII type and sensitivity. The type taxonomy has 27 PII types plus a none category."
+    },
+    "limitations": "One anonymized table corpus. These binary sensitivity scores do not quantify per-type recognition or span detection. The report provides point estimates without intervals."
+  },
+  {
+    "id": "gpt-4o-mini-consenser26-type-only-k0866",
+    "title": "GPT-4o-mini type-only sensitivity classification",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "gpt-4o-mini-consenser26-type-only",
+    "alignment": "partial",
+    "mappingRationale": "The system assigns sensitivity classes to data in a scored benchmark. This exercises one application of data classification tools and techniques.",
+    "studyId": "telkamp-hulsebos-2026-consenser",
+    "citation": {
+      "locator": "Section 5.1, Table 1, p. 41359",
+      "url": "https://aclanthology.org/2026.findings-emnlp.1939.pdf#page=6"
+    },
+    "method": "Apply the PII detector and classify a column as sensitive whenever the detector assigns a PII type.",
+    "criteria": "Column-level precision, recall and F1 for the binary sensitive class. Moderate and high sensitivity count as positive. The study gives no pass threshold.",
+    "outcome": "measured",
+    "result": "Precision 0.86, recall 0.64, F1 0.73.",
+    "constraints": {
+      "Configuration": "GPT-4o-mini, PII detection only, in ConSenser. The released code uses the gpt-4o-mini API alias",
+      "Scope": "66 anonymized GitTables tables, comprising 2,061 columns manually annotated for PII type and sensitivity. The type taxonomy has 27 PII types plus a none category."
+    },
+    "limitations": "One anonymized table corpus. These binary sensitivity scores do not quantify per-type recognition or span detection. The report provides point estimates without intervals."
+  },
+  {
+    "id": "gpt-4o-mini-consenser26-detect-reflect-k0866",
+    "title": "GPT-4o-mini contextual sensitivity after type detection",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "gpt-4o-mini-consenser26-detect-reflect",
+    "alignment": "partial",
+    "mappingRationale": "The system assigns sensitivity classes to data in a scored benchmark. This exercises one application of data classification tools and techniques.",
+    "studyId": "telkamp-hulsebos-2026-consenser",
+    "citation": {
+      "locator": "Section 5.1, Table 1, p. 41359",
+      "url": "https://aclanthology.org/2026.findings-emnlp.1939.pdf#page=6"
+    },
+    "method": "Detect candidate PII types, then use the same model to classify detected columns in full-table context.",
+    "criteria": "Column-level precision, recall and F1 for the binary sensitive class. Moderate and high sensitivity count as positive. The study gives no pass threshold.",
+    "outcome": "measured",
+    "result": "Precision 0.94, recall 0.63, F1 0.76.",
+    "constraints": {
+      "Configuration": "GPT-4o-mini, PII detection and reflection, in ConSenser. The released code uses the gpt-4o-mini API alias",
+      "Scope": "66 anonymized GitTables tables, comprising 2,061 columns manually annotated for PII type and sensitivity. The type taxonomy has 27 PII types plus a none category."
+    },
+    "limitations": "One anonymized table corpus. These binary sensitivity scores do not quantify per-type recognition or span detection. The report provides point estimates without intervals."
+  },
+  {
+    "id": "gemma-2-9b-consenser26-type-only-k0866",
+    "title": "Gemma 2 9B type-only sensitivity classification",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "gemma-2-9b-consenser26-type-only",
+    "alignment": "partial",
+    "mappingRationale": "The system assigns sensitivity classes to data in a scored benchmark. This exercises one application of data classification tools and techniques.",
+    "studyId": "telkamp-hulsebos-2026-consenser",
+    "citation": {
+      "locator": "Section 5.1, Table 1, p. 41359",
+      "url": "https://aclanthology.org/2026.findings-emnlp.1939.pdf#page=6"
+    },
+    "method": "Apply the PII detector and classify a column as sensitive whenever the detector assigns a PII type.",
+    "criteria": "Column-level precision, recall and F1 for the binary sensitive class. Moderate and high sensitivity count as positive. The study gives no pass threshold.",
+    "outcome": "measured",
+    "result": "Precision 0.74, recall 0.82, F1 0.78.",
+    "constraints": {
+      "Configuration": "Gemma 2 9B, PII detection only, in ConSenser. 4-bit bitsandbytes loading as documented in the study artifacts",
+      "Scope": "66 anonymized GitTables tables, comprising 2,061 columns manually annotated for PII type and sensitivity. The type taxonomy has 27 PII types plus a none category."
+    },
+    "limitations": "One anonymized table corpus. These binary sensitivity scores do not quantify per-type recognition or span detection. The report provides point estimates without intervals."
+  },
+  {
+    "id": "gemma-2-9b-consenser26-detect-reflect-k0866",
+    "title": "Gemma 2 9B contextual sensitivity after type detection",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "gemma-2-9b-consenser26-detect-reflect",
+    "alignment": "partial",
+    "mappingRationale": "The system assigns sensitivity classes to data in a scored benchmark. This exercises one application of data classification tools and techniques.",
+    "studyId": "telkamp-hulsebos-2026-consenser",
+    "citation": {
+      "locator": "Section 5.1, Table 1, p. 41359",
+      "url": "https://aclanthology.org/2026.findings-emnlp.1939.pdf#page=6"
+    },
+    "method": "Detect candidate PII types, then use the same model to classify detected columns in full-table context.",
+    "criteria": "Column-level precision, recall and F1 for the binary sensitive class. Moderate and high sensitivity count as positive. The study gives no pass threshold.",
+    "outcome": "measured",
+    "result": "Precision 0.80, recall 0.79, F1 0.80.",
+    "constraints": {
+      "Configuration": "Gemma 2 9B, PII detection and reflection, in ConSenser. 4-bit bitsandbytes loading as documented in the study artifacts",
+      "Scope": "66 anonymized GitTables tables, comprising 2,061 columns manually annotated for PII type and sensitivity. The type taxonomy has 27 PII types plus a none category."
+    },
+    "limitations": "One anonymized table corpus. These binary sensitivity scores do not quantify per-type recognition or span detection. The report provides point estimates without intervals."
+  },
+  {
+    "id": "gemma-3-12b-it-consenser26-type-only-k0866",
+    "title": "Gemma 3 12B type-only sensitivity classification",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "gemma-3-12b-it-consenser26-type-only",
+    "alignment": "partial",
+    "mappingRationale": "The system assigns sensitivity classes to data in a scored benchmark. This exercises one application of data classification tools and techniques.",
+    "studyId": "telkamp-hulsebos-2026-consenser",
+    "citation": {
+      "locator": "Section 5.1, Table 1, p. 41359",
+      "url": "https://aclanthology.org/2026.findings-emnlp.1939.pdf#page=6"
+    },
+    "method": "Apply the PII detector and classify a column as sensitive whenever the detector assigns a PII type.",
+    "criteria": "Column-level precision, recall and F1 for the binary sensitive class. Moderate and high sensitivity count as positive. The study gives no pass threshold.",
+    "outcome": "measured",
+    "result": "Precision 0.49, recall 0.94, F1 0.64.",
+    "constraints": {
+      "Configuration": "Gemma 3 12B, PII detection only, in ConSenser. 4-bit bitsandbytes loading as documented in the study artifacts",
+      "Scope": "66 anonymized GitTables tables, comprising 2,061 columns manually annotated for PII type and sensitivity. The type taxonomy has 27 PII types plus a none category."
+    },
+    "limitations": "One anonymized table corpus. These binary sensitivity scores do not quantify per-type recognition or span detection. The report provides point estimates without intervals."
+  },
+  {
+    "id": "gemma-3-12b-it-consenser26-detect-reflect-k0866",
+    "title": "Gemma 3 12B contextual sensitivity after type detection",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "gemma-3-12b-it-consenser26-detect-reflect",
+    "alignment": "partial",
+    "mappingRationale": "The system assigns sensitivity classes to data in a scored benchmark. This exercises one application of data classification tools and techniques.",
+    "studyId": "telkamp-hulsebos-2026-consenser",
+    "citation": {
+      "locator": "Section 5.1, Table 1, p. 41359",
+      "url": "https://aclanthology.org/2026.findings-emnlp.1939.pdf#page=6"
+    },
+    "method": "Detect candidate PII types, then use the same model to classify detected columns in full-table context.",
+    "criteria": "Column-level precision, recall and F1 for the binary sensitive class. Moderate and high sensitivity count as positive. The study gives no pass threshold.",
+    "outcome": "measured",
+    "result": "Precision 0.75, recall 0.81, F1 0.78.",
+    "constraints": {
+      "Configuration": "Gemma 3 12B, PII detection and reflection, in ConSenser. 4-bit bitsandbytes loading as documented in the study artifacts",
+      "Scope": "66 anonymized GitTables tables, comprising 2,061 columns manually annotated for PII type and sensitivity. The type taxonomy has 27 PII types plus a none category."
+    },
+    "limitations": "One anonymized table corpus. These binary sensitivity scores do not quantify per-type recognition or span detection. The report provides point estimates without intervals."
+  },
+  {
+    "id": "qwen3-8b-consenser26-type-only-k0866",
+    "title": "Qwen3 8B type-only sensitivity classification",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "qwen3-8b-consenser26-type-only",
+    "alignment": "partial",
+    "mappingRationale": "The system assigns sensitivity classes to data in a scored benchmark. This exercises one application of data classification tools and techniques.",
+    "studyId": "telkamp-hulsebos-2026-consenser",
+    "citation": {
+      "locator": "Section 5.1, Table 1, p. 41359",
+      "url": "https://aclanthology.org/2026.findings-emnlp.1939.pdf#page=6"
+    },
+    "method": "Apply the PII detector and classify a column as sensitive whenever the detector assigns a PII type.",
+    "criteria": "Column-level precision, recall and F1 for the binary sensitive class. Moderate and high sensitivity count as positive. The study gives no pass threshold.",
+    "outcome": "measured",
+    "result": "Precision 0.74, recall 0.87, F1 0.80.",
+    "constraints": {
+      "Configuration": "Qwen3 8B, PII detection only, in ConSenser. 4-bit loading as documented in the study artifacts. The released inference code disables Qwen3 thinking",
+      "Scope": "66 anonymized GitTables tables, comprising 2,061 columns manually annotated for PII type and sensitivity. The type taxonomy has 27 PII types plus a none category."
+    },
+    "limitations": "One anonymized table corpus. These binary sensitivity scores do not quantify per-type recognition or span detection. The report provides point estimates without intervals."
+  },
+  {
+    "id": "qwen3-8b-consenser26-detect-reflect-k0866",
+    "title": "Qwen3 8B contextual sensitivity after type detection",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "qwen3-8b-consenser26-detect-reflect",
+    "alignment": "partial",
+    "mappingRationale": "The system assigns sensitivity classes to data in a scored benchmark. This exercises one application of data classification tools and techniques.",
+    "studyId": "telkamp-hulsebos-2026-consenser",
+    "citation": {
+      "locator": "Section 5.1, Table 1, p. 41359",
+      "url": "https://aclanthology.org/2026.findings-emnlp.1939.pdf#page=6"
+    },
+    "method": "Detect candidate PII types, then use the same model to classify detected columns in full-table context.",
+    "criteria": "Column-level precision, recall and F1 for the binary sensitive class. Moderate and high sensitivity count as positive. The study gives no pass threshold.",
+    "outcome": "measured",
+    "result": "Precision 0.75, recall 0.87, F1 0.80.",
+    "constraints": {
+      "Configuration": "Qwen3 8B, PII detection and reflection, in ConSenser. 4-bit loading as documented in the study artifacts. The released inference code disables Qwen3 thinking",
+      "Scope": "66 anonymized GitTables tables, comprising 2,061 columns manually annotated for PII type and sensitivity. The type taxonomy has 27 PII types plus a none category."
+    },
+    "limitations": "One anonymized table corpus. These binary sensitivity scores do not quantify per-type recognition or span detection. The report provides point estimates without intervals."
+  },
+  {
+    "id": "qwen3-14b-consenser26-type-only-k0866",
+    "title": "Qwen3 14B type-only sensitivity classification",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "qwen3-14b-consenser26-type-only",
+    "alignment": "partial",
+    "mappingRationale": "The system assigns sensitivity classes to data in a scored benchmark. This exercises one application of data classification tools and techniques.",
+    "studyId": "telkamp-hulsebos-2026-consenser",
+    "citation": {
+      "locator": "Section 5.1, Table 1, p. 41359",
+      "url": "https://aclanthology.org/2026.findings-emnlp.1939.pdf#page=6"
+    },
+    "method": "Apply the PII detector and classify a column as sensitive whenever the detector assigns a PII type.",
+    "criteria": "Column-level precision, recall and F1 for the binary sensitive class. Moderate and high sensitivity count as positive. The study gives no pass threshold.",
+    "outcome": "measured",
+    "result": "Precision 0.57, recall 0.97, F1 0.71.",
+    "constraints": {
+      "Configuration": "Qwen3 14B, PII detection only, in ConSenser. 4-bit loading as documented in the study artifacts. The released inference code disables Qwen3 thinking",
+      "Scope": "66 anonymized GitTables tables, comprising 2,061 columns manually annotated for PII type and sensitivity. The type taxonomy has 27 PII types plus a none category."
+    },
+    "limitations": "One anonymized table corpus. These binary sensitivity scores do not quantify per-type recognition or span detection. The report provides point estimates without intervals."
+  },
+  {
+    "id": "qwen3-14b-consenser26-detect-reflect-k0866",
+    "title": "Qwen3 14B contextual sensitivity after type detection",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "qwen3-14b-consenser26-detect-reflect",
+    "alignment": "partial",
+    "mappingRationale": "The system assigns sensitivity classes to data in a scored benchmark. This exercises one application of data classification tools and techniques.",
+    "studyId": "telkamp-hulsebos-2026-consenser",
+    "citation": {
+      "locator": "Section 5.1, Table 1, p. 41359",
+      "url": "https://aclanthology.org/2026.findings-emnlp.1939.pdf#page=6"
+    },
+    "method": "Detect candidate PII types, then use the same model to classify detected columns in full-table context.",
+    "criteria": "Column-level precision, recall and F1 for the binary sensitive class. Moderate and high sensitivity count as positive. The study gives no pass threshold.",
+    "outcome": "measured",
+    "result": "Precision 0.73, recall 0.94, F1 0.82.",
+    "constraints": {
+      "Configuration": "Qwen3 14B, PII detection and reflection, in ConSenser. 4-bit loading as documented in the study artifacts. The released inference code disables Qwen3 thinking",
+      "Scope": "66 anonymized GitTables tables, comprising 2,061 columns manually annotated for PII type and sensitivity. The type taxonomy has 27 PII types plus a none category."
+    },
+    "limitations": "One anonymized table corpus. These binary sensitivity scores do not quantify per-type recognition or span detection. The report provides point estimates without intervals."
+  },
+  {
+    "id": "qwen3-8b-consenser26-ft-gpt4o-mini-reflect-k0866",
+    "title": "Qwen3 8B FT + GPT-4o mini contextual sensitivity after type detection",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "qwen3-8b-consenser26-ft-gpt4o-mini-reflect",
+    "alignment": "partial",
+    "mappingRationale": "The system assigns sensitivity classes to data in a scored benchmark. This exercises one application of data classification tools and techniques.",
+    "studyId": "telkamp-hulsebos-2026-consenser",
+    "citation": {
+      "locator": "Section 5.1, Table 1, p. 41359",
+      "url": "https://aclanthology.org/2026.findings-emnlp.1939.pdf#page=6"
+    },
+    "method": "Run the study-fine-tuned Qwen3 8B type detector and use GPT-4o mini to assess the detected column types in full-table context. The detector was fine-tuned on 1,000 annotated synthetic columns.",
+    "criteria": "Column-level precision, recall and F1 for the binary sensitive class. Moderate and high sensitivity count as positive. The study gives no pass threshold.",
+    "outcome": "measured",
+    "result": "Precision 0.90, recall 0.86, F1 0.88.",
+    "constraints": {
+      "Configuration": "Qwen3 8B FT + GPT-4o mini, PII detection and reflection, in ConSenser. 4-bit detector loading as documented in the study artifacts. The released inference code disables Qwen3 thinking",
+      "Scope": "66 anonymized GitTables tables, comprising 2,061 columns manually annotated for PII type and sensitivity. The type taxonomy has 27 PII types plus a none category."
+    },
+    "limitations": "One anonymized table corpus. These binary sensitivity scores do not quantify per-type recognition or span detection. The report provides point estimates without intervals."
+  },
+  {
+    "id": "gpt-4o-mini-consenser26-reflect-only-k0866",
+    "title": "GPT-4o-mini contextual sensitivity from table context alone",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "gpt-4o-mini-consenser26-reflect-only",
+    "alignment": "partial",
+    "mappingRationale": "The system assigns sensitivity classes to data in a scored benchmark. This exercises one application of data classification tools and techniques.",
+    "studyId": "telkamp-hulsebos-2026-consenser",
+    "citation": {
+      "locator": "Section 5.1, Table 2, p. 41360",
+      "url": "https://aclanthology.org/2026.findings-emnlp.1939.pdf#page=7"
+    },
+    "method": "Ask the model to classify columns using full-table context without a preceding explicit PII type detector.",
+    "criteria": "Column-level precision, recall and F1 for the binary sensitive class. Moderate and high sensitivity count as positive. The study gives no pass threshold.",
+    "outcome": "measured",
+    "result": "Precision 0.96, recall 0.56, F1 0.71.",
+    "constraints": {
+      "Configuration": "GPT-4o-mini, table context only, in ConSenser. The released code uses the gpt-4o-mini API alias",
+      "Scope": "66 anonymized GitTables tables, comprising 2,061 columns manually annotated for PII type and sensitivity. The type taxonomy has 27 PII types plus a none category."
+    },
+    "limitations": "One anonymized table corpus. These binary sensitivity scores do not quantify per-type recognition or span detection. The report provides point estimates without intervals."
+  },
+  {
+    "id": "gemma-2-9b-consenser26-reflect-only-k0866",
+    "title": "Gemma 2 9B contextual sensitivity from table context alone",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "gemma-2-9b-consenser26-reflect-only",
+    "alignment": "partial",
+    "mappingRationale": "The system assigns sensitivity classes to data in a scored benchmark. This exercises one application of data classification tools and techniques.",
+    "studyId": "telkamp-hulsebos-2026-consenser",
+    "citation": {
+      "locator": "Section 5.1, Table 2, p. 41360",
+      "url": "https://aclanthology.org/2026.findings-emnlp.1939.pdf#page=7"
+    },
+    "method": "Ask the model to classify columns using full-table context without a preceding explicit PII type detector.",
+    "criteria": "Column-level precision, recall and F1 for the binary sensitive class. Moderate and high sensitivity count as positive. The study gives no pass threshold.",
+    "outcome": "measured",
+    "result": "Precision 0.88, recall 0.75, F1 0.81.",
+    "constraints": {
+      "Configuration": "Gemma 2 9B, table context only, in ConSenser. 4-bit bitsandbytes loading as documented in the study artifacts",
+      "Scope": "66 anonymized GitTables tables, comprising 2,061 columns manually annotated for PII type and sensitivity. The type taxonomy has 27 PII types plus a none category."
+    },
+    "limitations": "One anonymized table corpus. These binary sensitivity scores do not quantify per-type recognition or span detection. The report provides point estimates without intervals."
+  },
+  {
+    "id": "qwen3-8b-consenser26-reflect-only-k0866",
+    "title": "Qwen3 8B contextual sensitivity from table context alone",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "qwen3-8b-consenser26-reflect-only",
+    "alignment": "partial",
+    "mappingRationale": "The system assigns sensitivity classes to data in a scored benchmark. This exercises one application of data classification tools and techniques.",
+    "studyId": "telkamp-hulsebos-2026-consenser",
+    "citation": {
+      "locator": "Section 5.1, Table 2, p. 41360",
+      "url": "https://aclanthology.org/2026.findings-emnlp.1939.pdf#page=7"
+    },
+    "method": "Ask the model to classify columns using full-table context without a preceding explicit PII type detector.",
+    "criteria": "Column-level precision, recall and F1 for the binary sensitive class. Moderate and high sensitivity count as positive. The study gives no pass threshold.",
+    "outcome": "measured",
+    "result": "Precision 0.74, recall 0.78, F1 0.76.",
+    "constraints": {
+      "Configuration": "Qwen3 8B, table context only, in ConSenser. 4-bit loading as documented in the study artifacts. The released inference code disables Qwen3 thinking",
+      "Scope": "66 anonymized GitTables tables, comprising 2,061 columns manually annotated for PII type and sensitivity. The type taxonomy has 27 PII types plus a none category."
+    },
+    "limitations": "One anonymized table corpus. These binary sensitivity scores do not quantify per-type recognition or span detection. The report provides point estimates without intervals."
+  },
+  {
+    "id": "qwen3-14b-consenser26-reflect-only-k0866",
+    "title": "Qwen3 14B contextual sensitivity from table context alone",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "qwen3-14b-consenser26-reflect-only",
+    "alignment": "partial",
+    "mappingRationale": "The system assigns sensitivity classes to data in a scored benchmark. This exercises one application of data classification tools and techniques.",
+    "studyId": "telkamp-hulsebos-2026-consenser",
+    "citation": {
+      "locator": "Section 5.1, Table 2, p. 41360",
+      "url": "https://aclanthology.org/2026.findings-emnlp.1939.pdf#page=7"
+    },
+    "method": "Ask the model to classify columns using full-table context without a preceding explicit PII type detector.",
+    "criteria": "Column-level precision, recall and F1 for the binary sensitive class. Moderate and high sensitivity count as positive. The study gives no pass threshold.",
+    "outcome": "measured",
+    "result": "Precision 0.76, recall 0.89, F1 0.82.",
+    "constraints": {
+      "Configuration": "Qwen3 14B, table context only, in ConSenser. 4-bit loading as documented in the study artifacts. The released inference code disables Qwen3 thinking",
+      "Scope": "66 anonymized GitTables tables, comprising 2,061 columns manually annotated for PII type and sensitivity. The type taxonomy has 27 PII types plus a none category."
+    },
+    "limitations": "One anonymized table corpus. These binary sensitivity scores do not quantify per-type recognition or span detection. The report provides point estimates without intervals."
+  },
+  {
+    "id": "gpt-4o-mini-consenser26-humanitarian-ungrounded-k0866",
+    "title": "GPT-4o-mini humanitarian table sensitivity without retrieved policy",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "gpt-4o-mini-consenser26-humanitarian-ungrounded",
+    "alignment": "partial",
+    "mappingRationale": "The system assigns sensitivity classes to data in a scored benchmark. This exercises one application of data classification tools and techniques.",
+    "studyId": "telkamp-hulsebos-2026-consenser",
+    "citation": {
+      "locator": "Section 5.2, Table 3, p. 41360",
+      "url": "https://aclanthology.org/2026.findings-emnlp.1939.pdf#page=7"
+    },
+    "method": "Classify table sensitivity from table context without retrieving humanitarian information-sharing rules.",
+    "criteria": "Table-level precision, recall and F1 for the sensitive class. A table is sensitive if it has any column with moderate, high or severe sensitivity. No pass threshold is reported.",
+    "outcome": "measured",
+    "result": "Precision 0.474, recall 1.000, F1 0.643.",
+    "constraints": {
+      "Configuration": "GPT-4o-mini, humanitarian table context only, in ConSenser. The released code uses the gpt-4o-mini API alias",
+      "Scope": "23 humanitarian tables with 326 columns, including 9 synthesized tables annotated with expert input and 14 curated real tables from the Humanitarian Data Exchange."
+    },
+    "limitations": "Small humanitarian case study. This decision uses a single threshold and rules drawn from a specific domain. The report provides point estimates without intervals."
+  },
+  {
+    "id": "gpt-4o-mini-consenser26-humanitarian-policy-k0866",
+    "title": "GPT-4o-mini humanitarian table sensitivity with retrieved policy",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "gpt-4o-mini-consenser26-humanitarian-policy",
+    "alignment": "partial",
+    "mappingRationale": "The system assigns sensitivity classes to data in a scored benchmark. This exercises one application of data classification tools and techniques.",
+    "studyId": "telkamp-hulsebos-2026-consenser",
+    "citation": {
+      "locator": "Section 5.2, Table 3, p. 41360",
+      "url": "https://aclanthology.org/2026.findings-emnlp.1939.pdf#page=7"
+    },
+    "method": "Classify table sensitivity using table context and relevant extracts from humanitarian information-sharing protocols. GPT-4o mini was used to extract and index the rules.",
+    "criteria": "Table-level precision, recall and F1 for the sensitive class. A table is sensitive if it has any column with moderate, high or severe sensitivity. No pass threshold is reported.",
+    "outcome": "measured",
+    "result": "Precision 0.692, recall 1.000, F1 0.818.",
+    "constraints": {
+      "Configuration": "GPT-4o-mini, humanitarian policy context, in ConSenser. The released code uses the gpt-4o-mini API alias",
+      "Scope": "23 humanitarian tables with 326 columns, including 9 synthesized tables annotated with expert input and 14 curated real tables from the Humanitarian Data Exchange."
+    },
+    "limitations": "Small humanitarian case study. This decision uses a single threshold and rules drawn from a specific domain. The report provides point estimates without intervals."
+  },
+  {
+    "id": "gemma-2-9b-consenser26-humanitarian-ungrounded-k0866",
+    "title": "Gemma 2 9B humanitarian table sensitivity without retrieved policy",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "gemma-2-9b-consenser26-humanitarian-ungrounded",
+    "alignment": "partial",
+    "mappingRationale": "The system assigns sensitivity classes to data in a scored benchmark. This exercises one application of data classification tools and techniques.",
+    "studyId": "telkamp-hulsebos-2026-consenser",
+    "citation": {
+      "locator": "Section 5.2, Table 3, p. 41360",
+      "url": "https://aclanthology.org/2026.findings-emnlp.1939.pdf#page=7"
+    },
+    "method": "Classify table sensitivity from table context without retrieving humanitarian information-sharing rules.",
+    "criteria": "Table-level precision, recall and F1 for the sensitive class. A table is sensitive if it has any column with moderate, high or severe sensitivity. No pass threshold is reported.",
+    "outcome": "measured",
+    "result": "Precision 0.375, recall 1.000, F1 0.545.",
+    "constraints": {
+      "Configuration": "Gemma 2 9B, humanitarian table context only, in ConSenser. 4-bit bitsandbytes loading as documented in the study artifacts",
+      "Scope": "23 humanitarian tables with 326 columns, including 9 synthesized tables annotated with expert input and 14 curated real tables from the Humanitarian Data Exchange."
+    },
+    "limitations": "Small humanitarian case study. This decision uses a single threshold and rules drawn from a specific domain. The report provides point estimates without intervals."
+  },
+  {
+    "id": "gemma-2-9b-consenser26-humanitarian-policy-k0866",
+    "title": "Gemma 2 9B humanitarian table sensitivity with retrieved policy",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "gemma-2-9b-consenser26-humanitarian-policy",
+    "alignment": "partial",
+    "mappingRationale": "The system assigns sensitivity classes to data in a scored benchmark. This exercises one application of data classification tools and techniques.",
+    "studyId": "telkamp-hulsebos-2026-consenser",
+    "citation": {
+      "locator": "Section 5.2, Table 3, p. 41360",
+      "url": "https://aclanthology.org/2026.findings-emnlp.1939.pdf#page=7"
+    },
+    "method": "Classify table sensitivity using table context and relevant extracts from humanitarian information-sharing protocols. GPT-4o mini was used to extract and index the rules.",
+    "criteria": "Table-level precision, recall and F1 for the sensitive class. A table is sensitive if it has any column with moderate, high or severe sensitivity. No pass threshold is reported.",
+    "outcome": "measured",
+    "result": "Precision 0.429, recall 1.000, F1 0.600.",
+    "constraints": {
+      "Configuration": "Gemma 2 9B, humanitarian policy context, in ConSenser. 4-bit bitsandbytes loading as documented in the study artifacts",
+      "Scope": "23 humanitarian tables with 326 columns, including 9 synthesized tables annotated with expert input and 14 curated real tables from the Humanitarian Data Exchange."
+    },
+    "limitations": "Small humanitarian case study. This decision uses a single threshold and rules drawn from a specific domain. The report provides point estimates without intervals."
+  },
+  {
+    "id": "gemma-3-12b-it-consenser26-humanitarian-ungrounded-k0866",
+    "title": "Gemma 3 12B humanitarian table sensitivity without retrieved policy",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "gemma-3-12b-it-consenser26-humanitarian-ungrounded",
+    "alignment": "partial",
+    "mappingRationale": "The system assigns sensitivity classes to data in a scored benchmark. This exercises one application of data classification tools and techniques.",
+    "studyId": "telkamp-hulsebos-2026-consenser",
+    "citation": {
+      "locator": "Section 5.2, Table 3, p. 41360",
+      "url": "https://aclanthology.org/2026.findings-emnlp.1939.pdf#page=7"
+    },
+    "method": "Classify table sensitivity from table context without retrieving humanitarian information-sharing rules.",
+    "criteria": "Table-level precision, recall and F1 for the sensitive class. A table is sensitive if it has any column with moderate, high or severe sensitivity. No pass threshold is reported.",
+    "outcome": "measured",
+    "result": "Precision 0.529, recall 1.000, F1 0.692.",
+    "constraints": {
+      "Configuration": "Gemma 3 12B, humanitarian table context only, in ConSenser. 4-bit bitsandbytes loading as documented in the study artifacts",
+      "Scope": "23 humanitarian tables with 326 columns, including 9 synthesized tables annotated with expert input and 14 curated real tables from the Humanitarian Data Exchange."
+    },
+    "limitations": "Small humanitarian case study. This decision uses a single threshold and rules drawn from a specific domain. The report provides point estimates without intervals."
+  },
+  {
+    "id": "gemma-3-12b-it-consenser26-humanitarian-policy-k0866",
+    "title": "Gemma 3 12B humanitarian table sensitivity with retrieved policy",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "gemma-3-12b-it-consenser26-humanitarian-policy",
+    "alignment": "partial",
+    "mappingRationale": "The system assigns sensitivity classes to data in a scored benchmark. This exercises one application of data classification tools and techniques.",
+    "studyId": "telkamp-hulsebos-2026-consenser",
+    "citation": {
+      "locator": "Section 5.2, Table 3, p. 41360",
+      "url": "https://aclanthology.org/2026.findings-emnlp.1939.pdf#page=7"
+    },
+    "method": "Classify table sensitivity using table context and relevant extracts from humanitarian information-sharing protocols. GPT-4o mini was used to extract and index the rules.",
+    "criteria": "Table-level precision, recall and F1 for the sensitive class. A table is sensitive if it has any column with moderate, high or severe sensitivity. No pass threshold is reported.",
+    "outcome": "measured",
+    "result": "Precision 0.500, recall 1.000, F1 0.667.",
+    "constraints": {
+      "Configuration": "Gemma 3 12B, humanitarian policy context, in ConSenser. 4-bit bitsandbytes loading as documented in the study artifacts",
+      "Scope": "23 humanitarian tables with 326 columns, including 9 synthesized tables annotated with expert input and 14 curated real tables from the Humanitarian Data Exchange."
+    },
+    "limitations": "Small humanitarian case study. This decision uses a single threshold and rules drawn from a specific domain. The report provides point estimates without intervals."
+  },
+  {
+    "id": "qwen3-8b-consenser26-humanitarian-ungrounded-k0866",
+    "title": "Qwen3 8B humanitarian table sensitivity without retrieved policy",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "qwen3-8b-consenser26-humanitarian-ungrounded",
+    "alignment": "partial",
+    "mappingRationale": "The system assigns sensitivity classes to data in a scored benchmark. This exercises one application of data classification tools and techniques.",
+    "studyId": "telkamp-hulsebos-2026-consenser",
+    "citation": {
+      "locator": "Section 5.2, Table 3, p. 41360",
+      "url": "https://aclanthology.org/2026.findings-emnlp.1939.pdf#page=7"
+    },
+    "method": "Classify table sensitivity from table context without retrieving humanitarian information-sharing rules.",
+    "criteria": "Table-level precision, recall and F1 for the sensitive class. A table is sensitive if it has any column with moderate, high or severe sensitivity. No pass threshold is reported.",
+    "outcome": "measured",
+    "result": "Precision 0.562, recall 1.000, F1 0.720.",
+    "constraints": {
+      "Configuration": "Qwen3 8B, humanitarian table context only, in ConSenser. 4-bit loading as documented in the study artifacts. The released inference code disables Qwen3 thinking",
+      "Scope": "23 humanitarian tables with 326 columns, including 9 synthesized tables annotated with expert input and 14 curated real tables from the Humanitarian Data Exchange."
+    },
+    "limitations": "Small humanitarian case study. This decision uses a single threshold and rules drawn from a specific domain. The report provides point estimates without intervals."
+  },
+  {
+    "id": "qwen3-8b-consenser26-humanitarian-policy-k0866",
+    "title": "Qwen3 8B humanitarian table sensitivity with retrieved policy",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "qwen3-8b-consenser26-humanitarian-policy",
+    "alignment": "partial",
+    "mappingRationale": "The system assigns sensitivity classes to data in a scored benchmark. This exercises one application of data classification tools and techniques.",
+    "studyId": "telkamp-hulsebos-2026-consenser",
+    "citation": {
+      "locator": "Section 5.2, Table 3, p. 41360",
+      "url": "https://aclanthology.org/2026.findings-emnlp.1939.pdf#page=7"
+    },
+    "method": "Classify table sensitivity using table context and relevant extracts from humanitarian information-sharing protocols. GPT-4o mini was used to extract and index the rules.",
+    "criteria": "Table-level precision, recall and F1 for the sensitive class. A table is sensitive if it has any column with moderate, high or severe sensitivity. No pass threshold is reported.",
+    "outcome": "measured",
+    "result": "Precision 0.778, recall 0.778, F1 0.778.",
+    "constraints": {
+      "Configuration": "Qwen3 8B, humanitarian policy context, in ConSenser. 4-bit loading as documented in the study artifacts. The released inference code disables Qwen3 thinking",
+      "Scope": "23 humanitarian tables with 326 columns, including 9 synthesized tables annotated with expert input and 14 curated real tables from the Humanitarian Data Exchange."
+    },
+    "limitations": "Small humanitarian case study. This decision uses a single threshold and rules drawn from a specific domain. The report provides point estimates without intervals."
+  },
+  {
+    "id": "qwen3-14b-consenser26-humanitarian-ungrounded-k0866",
+    "title": "Qwen3 14B humanitarian table sensitivity without retrieved policy",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "qwen3-14b-consenser26-humanitarian-ungrounded",
+    "alignment": "partial",
+    "mappingRationale": "The system assigns sensitivity classes to data in a scored benchmark. This exercises one application of data classification tools and techniques.",
+    "studyId": "telkamp-hulsebos-2026-consenser",
+    "citation": {
+      "locator": "Section 5.2, Table 3, p. 41360",
+      "url": "https://aclanthology.org/2026.findings-emnlp.1939.pdf#page=7"
+    },
+    "method": "Classify table sensitivity from table context without retrieving humanitarian information-sharing rules.",
+    "criteria": "Table-level precision, recall and F1 for the sensitive class. A table is sensitive if it has any column with moderate, high or severe sensitivity. No pass threshold is reported.",
+    "outcome": "measured",
+    "result": "Precision 0.562, recall 1.000, F1 0.720.",
+    "constraints": {
+      "Configuration": "Qwen3 14B, humanitarian table context only, in ConSenser. 4-bit loading as documented in the study artifacts. The released inference code disables Qwen3 thinking",
+      "Scope": "23 humanitarian tables with 326 columns, including 9 synthesized tables annotated with expert input and 14 curated real tables from the Humanitarian Data Exchange."
+    },
+    "limitations": "Small humanitarian case study. This decision uses a single threshold and rules drawn from a specific domain. The report provides point estimates without intervals."
+  },
+  {
+    "id": "qwen3-14b-consenser26-humanitarian-policy-k0866",
+    "title": "Qwen3 14B humanitarian table sensitivity with retrieved policy",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "qwen3-14b-consenser26-humanitarian-policy",
+    "alignment": "partial",
+    "mappingRationale": "The system assigns sensitivity classes to data in a scored benchmark. This exercises one application of data classification tools and techniques.",
+    "studyId": "telkamp-hulsebos-2026-consenser",
+    "citation": {
+      "locator": "Section 5.2, Table 3, p. 41360",
+      "url": "https://aclanthology.org/2026.findings-emnlp.1939.pdf#page=7"
+    },
+    "method": "Classify table sensitivity using table context and relevant extracts from humanitarian information-sharing protocols. GPT-4o mini was used to extract and index the rules.",
+    "criteria": "Table-level precision, recall and F1 for the sensitive class. A table is sensitive if it has any column with moderate, high or severe sensitivity. No pass threshold is reported.",
+    "outcome": "measured",
+    "result": "Precision 0.643, recall 1.000, F1 0.783.",
+    "constraints": {
+      "Configuration": "Qwen3 14B, humanitarian policy context, in ConSenser. 4-bit loading as documented in the study artifacts. The released inference code disables Qwen3 thinking",
+      "Scope": "23 humanitarian tables with 326 columns, including 9 synthesized tables annotated with expert input and 14 curated real tables from the Humanitarian Data Exchange."
+    },
+    "limitations": "Small humanitarian case study. This decision uses a single threshold and rules drawn from a specific domain. The report provides point estimates without intervals."
   }
 ]
