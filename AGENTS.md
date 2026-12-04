@@ -111,6 +111,10 @@ and the blocker or pending check.
   one commit. Preserve the Conventional Commit type and scope in the squash
   message so app and data version histories can be tracked separately. Routine
   PRs require zero human approvals.
+- After a PR merges, delete its topic branch from the remote and locally if it
+  is no longer needed. You may keep a branch for reuse. Before deleting a branch,
+  verify that its current tip was merged and that no active work or dependent PR
+  still uses it. For squash merges, verify the tip against the merged PR.
 - GitHub Pages publishes the static build from `main` using GitHub Actions. The
   PR and Pages build jobs use read-only repository access. Keep Pages write and
   OIDC permissions scoped to the publishing job. Pin each GitHub Action to a
