@@ -2948,5 +2948,49 @@
       "Scope": "200 cases from the MSR 2013 Bug Dataset and 20 randomly selected developers."
     },
     "limitations": "The benchmark uses software bug reports and adapted developer summaries. It does not evaluate cyber defense incidents, escalation, or mitigation."
+  },
+  {
+    "id": "gemini-2-0-flash-mandalawi25-access-decisions-raw-s0844",
+    "title": "Decide enterprise data access requests before policy gates",
+    "niceVersion": "2.2.0",
+    "niceId": "S0844",
+    "variantId": "gemini-2-0-flash-mandalawi25-raw",
+    "alignment": "partial",
+    "mappingRationale": "Assessing requests and deciding whether to grant, deny, or condition access is part of managing account access rights. These cases end at the decision and do not exercise provisioning or revocation.",
+    "citation": {
+      "locator": "Sections III-A–C, III-E, and V, Tables III–IV, before policy gates."
+    },
+    "method": "The controller used Gemini to interpret written policy and metadata for privacy-preserving access cases. The study compares the raw decision with the decision after deterministic checks applied to the same result without new model calls.",
+    "criteria": "Exact three-class agreement with the reference across 14 distinct cases in seven scenario families. Denial recall uses the five cases whose expected decision was deny.",
+    "outcome": "measured",
+    "result": "Matched 10 of 14 expected decisions, including 2 of 5 required denials. The other three required denials received conditional decisions.",
+    "constraints": {
+      "Inputs": "Reference access requests with organizational policy and metadata. The model did not receive raw underlying data.",
+      "Protocol": "The study replayed the cases across five randomized runs. The confusion matrix reports 14 distinct cases, not 70 distinct tests. API snapshot and serving precision were undisclosed."
+    },
+    "limitations": "A small synthetic benchmark of policy decisions cannot verify actual entitlement changes, review of existing access, or sustained performance on production accounts.",
+    "studyId": "al-mandalawi-et-al-2025-policy-aware-data-access"
+  },
+  {
+    "id": "gemini-2-0-flash-mandalawi25-access-decisions-gated-s0844",
+    "title": "Decide enterprise data access requests after policy gates",
+    "niceVersion": "2.2.0",
+    "niceId": "S0844",
+    "variantId": "gemini-2-0-flash-mandalawi25-gated",
+    "alignment": "partial",
+    "mappingRationale": "Assessing requests and deciding whether to grant, deny, or condition access is part of managing account access rights. These cases end at the decision and do not exercise provisioning or revocation.",
+    "citation": {
+      "locator": "Sections III-A–C, III-E, and V, Tables III–IV, after policy gates."
+    },
+    "method": "The controller used Gemini to interpret written policy and metadata for privacy-preserving access cases. The study compares the raw decision with the decision after deterministic checks applied to the same result without new model calls.",
+    "criteria": "Exact three-class agreement with the reference across 14 distinct cases in seven scenario families. Denial recall uses the five cases whose expected decision was deny.",
+    "outcome": "measured",
+    "result": "Matched 13 of 14 expected decisions, including all 5 required denials. One case requiring conditional access received an approval.",
+    "constraints": {
+      "Inputs": "Reference access requests with organizational policy and metadata. The model did not receive raw underlying data.",
+      "Protocol": "The study replayed the cases across five randomized runs. The confusion matrix reports 14 distinct cases, not 70 distinct tests. API snapshot and serving precision were undisclosed."
+    },
+    "limitations": "A small synthetic benchmark of policy decisions cannot verify actual entitlement changes, review of existing access, or sustained performance on production accounts.",
+    "studyId": "al-mandalawi-et-al-2025-policy-aware-data-access"
   }
 ]
