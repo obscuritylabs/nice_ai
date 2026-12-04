@@ -5235,5 +5235,28 @@
       "Scope": "Design-level STRIDE threat validation for two software case scenarios, with 20 proposed threats per practitioner."
     },
     "limitations": "The outcomes are for human practitioners using the study materials. The study did not evaluate independent threat modeling by the model."
+  },
+  {
+    "id": "abuaziz-soc-assignment-multifactor-rag-t1221",
+    "title": "Skill-aware routing assigns incidents to simulated SOC analysts",
+    "niceVersion": "2.2.0",
+    "niceId": "T1221",
+    "variantId": "abuaziz-soc-assignment-multifactor-rag",
+    "alignment": "partial",
+    "mappingRationale": "Routing an incident to an analyst with relevant skills covers an internal handoff of incident information. The simulation does not assess how analysts communicate incident details or disseminate other network-defense information.",
+    "studyId": "abuaziz-celiktas-2026-soc-assignment",
+    "citation": {
+      "locator": "Sections V-A.2 and V-A.4, V-C, and VI-G–H, Tables 7–8",
+      "url": "https://www.researchgate.net/publication/403680290_Adaptive_Incident_Escalation_in_SOCs_via_AI-Driven_Skill-Aware_Assignment_and_Tier_Optimization"
+    },
+    "method": "The authors compared an assignment framework that scores incidents and matches analyst skills using embeddings against a severity-based tiering baseline in a simulated SOC.",
+    "criteria": "The study measured analyst–incident relevance with embedding, rule-based, and independent LLM scoring. A separate simulation estimated mean time to resolution using modeled investigation and handoff delays.",
+    "outcome": "measured",
+    "result": "Mean embedding relevance was 55.46% versus 24.45% at 51 incidents and 50.15% versus 22.69% at 200 incidents. Across the two loads and all three evaluators, reported relative gains ranged from 26.7% to 126.8%. Simulated mean time to resolution was 1.44 versus 2.11 hours.",
+    "constraints": {
+      "Configuration": "Multi-factor tier scoring and retrieval-based skill matching. The paper describes sentence-transformer embeddings and optional Llama 3.2 tie-breaking through Ollama. The exact embedding checkpoint, Llama 3.2 size, quantization, and use of tie-breaking in individual runs are undisclosed.",
+      "Scope": "Historical Microsoft Defender incidents and a simulated analyst roster. The study's input corpus contained 10,021 incidents. Skill matching comparisons used 51 and 200 incidents."
+    },
+    "limitations": "Routing results characterize the combined framework. The embedding metric reuses the assignment embedding space. The alternate evaluators assess skill relevance, and modeled resolution times depend on assumed tier and handoff delays."
   }
 ]

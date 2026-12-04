@@ -9636,5 +9636,51 @@
       "Scope": "One scenario in the cross-model comparison."
     },
     "limitations": "The negotiations used simulated participants and preset roles. Judge sensitivity and scenario difficulty affect the consensus estimate."
+  },
+  {
+    "id": "defender-aip-production-t1250",
+    "title": "Defender AIP prioritizes incidents in production SOC queues",
+    "niceVersion": "2.2.0",
+    "niceId": "T1250",
+    "variantId": "defender-aip-production",
+    "alignment": "partial",
+    "mappingRationale": "Prioritizing active incidents by investigation urgency covers one part of cyber defense incident triage. These evaluations leave incident classification and investigation to analysts.",
+    "studyId": "freitas-et-al-2026-adaptive-incident-prioritization",
+    "citation": {
+      "locator": "Sections 5.1 and 5.3, Table 2",
+      "url": "https://arxiv.org/html/2607.16963v1#S5.SS3"
+    },
+    "method": "The authors evaluated queue ordering with a BM25-derived ranking model against operational and retrieval baselines, using security researchers' incident priority rankings.",
+    "criteria": "Precision at K is the fraction of the system's top K incidents that appear in the expert-ranked top K for the same organization queue, averaged across queues.",
+    "outcome": "measured",
+    "result": "Precision at 5, 10, and 20 was 89.2%, 92.8%, and 96.9%. The 95% confidence interval for precision at 10 was 91.6%–94.0%. Precision at 10 was 52.1% for maximum severity ordering and 78.6% for plain BM25.",
+    "constraints": {
+      "Configuration": "Production Queue Assistant configuration with component capping and domain priors enabled. Artifact version was undisclosed.",
+      "Scope": "Expert-reviewed incident queues from 1,000 customer organizations, stratified by region, industry, and queue size."
+    },
+    "limitations": "Results concern prioritization in Microsoft Defender. The evaluation did not measure true-positive classification, incident resolution, or generalization to other platforms."
+  },
+  {
+    "id": "defender-aip-guide-bm25-cap-t1250",
+    "title": "BM25 with component capping prioritizes GUIDE incidents",
+    "niceVersion": "2.2.0",
+    "niceId": "T1250",
+    "variantId": "defender-aip-guide-bm25-cap",
+    "alignment": "partial",
+    "mappingRationale": "Prioritizing active incidents by investigation urgency covers one part of cyber defense incident triage. These evaluations leave incident classification and investigation to analysts.",
+    "studyId": "freitas-et-al-2026-adaptive-incident-prioritization",
+    "citation": {
+      "locator": "Sections 5.1 and 5.5, Table 2",
+      "url": "https://arxiv.org/html/2607.16963v1#S5.SS5"
+    },
+    "method": "A publicly reproducible BM25-derived variant ranked historical incidents within each organization queue. Experts independently identified which incidents should receive attention first.",
+    "criteria": "Precision at K is the fraction of the system's top K incidents that appear in the expert-ranked top K for the same organization queue, averaged across queues.",
+    "outcome": "measured",
+    "result": "Precision at 5, 10, and 20 was 97.8%, 98.9%, and 99.8%. The 95% confidence interval for precision at 10 was 98.4%–99.4%. Plain BM25 scored 93.4%, 96.3%, and 98.7%, respectively.",
+    "constraints": {
+      "Configuration": "BM25 with component capping on public metadata. The production domain priors were unavailable in the public benchmark.",
+      "Scope": "499 organization queues with at least 50 incidents and 10 distinct detector identifiers, yielding 9,980 expert-prioritized incidents. The authors assigned benchmark splits at the organization level."
+    },
+    "limitations": "The queues are a historical snapshot with reduced metadata and different detector coverage from the production evaluation. Metrics characterize the public variant and the expert ranking task."
   }
 ]
