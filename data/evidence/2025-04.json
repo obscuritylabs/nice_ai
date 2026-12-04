@@ -5442,5 +5442,819 @@
       "Scope": "Six public datasets of trace links between requirements: CCHIT, CM1-NASA, Dronology, GANNT, MODIS, and WARC."
     },
     "limitations": "The study uses six public inter-requirements datasets. Retrieved candidates determine the maximum possible recall for each classifier. The threshold search produces an optimized comparison score for each dataset. The source does not report a fixed transferable setting."
+  },
+  {
+    "id": "text-embedding-3-large-fuchss25-lissa-requirements-to-code-whole-files-retrieval-k1377",
+    "title": "text-embedding-3-large on LiSSA requirements-to-code (whole requirements and code files, retrieval only)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1377",
+    "variantId": "text-embedding-3-large-fuchss25-lissa-requirements-to-code-whole-files-retrieval",
+    "alignment": "proxy",
+    "mappingRationale": "Recovering links between software artifacts exercises traceability practices. The link scores measure the outputs of this pipeline and provide indirect evidence of knowledge of those practices.",
+    "studyId": "fuchss-2025-lissa",
+    "citation": {
+      "locator": "Section IV-F1, Table IV; replication package Evaluation-Req2Code.xlsx, gpt-4o row 9; Table III for dataset scores"
+    },
+    "method": "Use embedding similarity to retrieve candidate links. Count each retrieved pair as a candidate link. Combine element-level matches into requirement-file to code-file links.",
+    "criteria": "Compare predicted links with the curated reference links. Report F1 and recall-weighted F2. The authors set no pass threshold.",
+    "outcome": "measured",
+    "result": "Mean F1 0.230 and F2 0.332; weighted mean F1 0.249 and F2 0.332. Project precision/recall/F1/F2: SMOS 0.325/0.418/0.366/0.395; eTour 0.216/0.815/0.342/0.525; iTrust 0.058/0.531/0.105/0.202; Dronology requirements 0.128/0.420/0.196/0.288; Dronology design definitions 0.085/0.482/0.144/0.249.",
+    "constraints": {
+      "Configuration": "Top 20 retrieval with text-embedding-3-large; whole requirements and code files; retrieval only.",
+      "Scope": "SMOS, eTour, iTrust and two Dronology link sets; SMOS has Italian text and identifiers."
+    },
+    "limitations": "The candidate limit bounds achievable recall and artifact granularity changes that bound. The number of projects was small, some artifacts were public, and closed training corpora leave overlap with the data unknown."
+  },
+  {
+    "id": "gpt-4o-fuchss25-lissa-requirements-to-code-whole-files-p1-k1377",
+    "title": "GPT-4o on LiSSA requirements-to-code (whole requirements and code files, Prompt 1 (KISS))",
+    "niceVersion": "2.2.0",
+    "niceId": "K1377",
+    "variantId": "gpt-4o-fuchss25-lissa-requirements-to-code-whole-files-p1",
+    "alignment": "proxy",
+    "mappingRationale": "Recovering links between software artifacts exercises traceability practices. The link scores measure the outputs of this pipeline and provide indirect evidence of knowledge of those practices.",
+    "studyId": "fuchss-2025-lissa",
+    "citation": {
+      "locator": "Section IV-F1, Table IV; replication package Evaluation-Req2Code.xlsx, gpt-4o row 10; Table III for dataset scores"
+    },
+    "method": "Use embedding similarity to retrieve candidate links. Classify candidate pairs with the selected prompt. Combine element-level matches into requirement-file to code-file links.",
+    "criteria": "Compare predicted links with the curated reference links. Report F1 and recall-weighted F2. The authors set no pass threshold.",
+    "outcome": "measured",
+    "result": "Mean F1 0.312 and F2 0.369; weighted mean F1 0.288 and F2 0.319. Project precision/recall/F1/F2: SMOS 0.632/0.184/0.285/0.214; eTour 0.378/0.711/0.493/0.604; iTrust 0.206/0.493/0.290/0.385; Dronology requirements 0.200/0.372/0.260/0.317; Dronology design definitions 0.155/0.442/0.229/0.322.",
+    "constraints": {
+      "Configuration": "Top 20 retrieval with text-embedding-3-large; whole requirements and code files; Prompt 1 (KISS). Classifier gpt-4o-2024-05-13, temperature 0, seeded.",
+      "Scope": "SMOS, eTour, iTrust and two Dronology link sets; SMOS has Italian text and identifiers."
+    },
+    "limitations": "The candidate limit bounds achievable recall and artifact granularity changes that bound. The number of projects was small, some artifacts were public, and closed training corpora leave overlap with the data unknown."
+  },
+  {
+    "id": "gpt-4o-fuchss25-lissa-requirements-to-code-whole-files-p2-k1377",
+    "title": "GPT-4o on LiSSA requirements-to-code (whole requirements and code files, Prompt 2 (chain of thought))",
+    "niceVersion": "2.2.0",
+    "niceId": "K1377",
+    "variantId": "gpt-4o-fuchss25-lissa-requirements-to-code-whole-files-p2",
+    "alignment": "proxy",
+    "mappingRationale": "Recovering links between software artifacts exercises traceability practices. The link scores measure the outputs of this pipeline and provide indirect evidence of knowledge of those practices.",
+    "studyId": "fuchss-2025-lissa",
+    "citation": {
+      "locator": "Section IV-F1, Table IV; replication package Evaluation-Req2Code.xlsx, gpt-4o row 11; Table III for dataset scores"
+    },
+    "method": "Use embedding similarity to retrieve candidate links. Classify candidate pairs with the selected prompt. Combine element-level matches into requirement-file to code-file links.",
+    "criteria": "Compare predicted links with the curated reference links. Report F1 and recall-weighted F2. The authors set no pass threshold.",
+    "outcome": "measured",
+    "result": "Mean F1 0.322 and F2 0.368; weighted mean F1 0.299 and F2 0.319. Project precision/recall/F1/F2: SMOS 0.590/0.195/0.294/0.226; eTour 0.409/0.734/0.526/0.633; iTrust 0.199/0.451/0.276/0.360; Dronology requirements 0.226/0.344/0.273/0.311; Dronology design definitions 0.177/0.380/0.241/0.309. The paper reports a better mean F1 than FTLR with its published thresholds (0.278).",
+    "constraints": {
+      "Configuration": "Top 20 retrieval with text-embedding-3-large; whole requirements and code files; Prompt 2 (chain of thought). Classifier gpt-4o-2024-05-13, temperature 0, seeded.",
+      "Scope": "SMOS, eTour, iTrust and two Dronology link sets; SMOS has Italian text and identifiers."
+    },
+    "limitations": "The candidate limit bounds achievable recall and artifact granularity changes that bound. The best-on-average setup performed worse than FTLR on SMOS and was the only GPT-4o setup tested across six seeds for significance. The number of projects was small, some artifacts were public, and closed training corpora leave overlap with the data unknown."
+  },
+  {
+    "id": "text-embedding-3-large-fuchss25-lissa-requirements-to-code-sentence-chunk-200-retrieval-k1377",
+    "title": "text-embedding-3-large on LiSSA requirements-to-code (requirement sentences and 200-character code chunks, retrieval only)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1377",
+    "variantId": "text-embedding-3-large-fuchss25-lissa-requirements-to-code-sentence-chunk-200-retrieval",
+    "alignment": "proxy",
+    "mappingRationale": "Recovering links between software artifacts exercises traceability practices. The link scores measure the outputs of this pipeline and provide indirect evidence of knowledge of those practices.",
+    "studyId": "fuchss-2025-lissa",
+    "citation": {
+      "locator": "Section IV-F1, Table IV; replication package Evaluation-Req2Code.xlsx, gpt-4o row 12; Table III for dataset scores"
+    },
+    "method": "Use embedding similarity to retrieve candidate links. Count each retrieved pair as a candidate link. Combine element-level matches into requirement-file to code-file links.",
+    "criteria": "Compare predicted links with the curated reference links. Report F1 and recall-weighted F2. The authors set no pass threshold.",
+    "outcome": "measured",
+    "result": "Mean F1 0.203 and F2 0.305; weighted mean F1 0.235 and F2 0.332. Project precision/recall/F1/F2: SMOS 0.247/0.546/0.340/0.439; eTour 0.091/0.815/0.164/0.315; iTrust 0.066/0.563/0.119/0.225; Dronology requirements 0.150/0.331/0.206/0.266; Dronology design definitions 0.119/0.424/0.186/0.281.",
+    "constraints": {
+      "Configuration": "Top 20 retrieval with text-embedding-3-large; requirement sentences and 200-character code chunks; retrieval only.",
+      "Scope": "SMOS, eTour, iTrust and two Dronology link sets; SMOS has Italian text and identifiers."
+    },
+    "limitations": "The candidate limit bounds achievable recall and artifact granularity changes that bound. The number of projects was small, some artifacts were public, and closed training corpora leave overlap with the data unknown."
+  },
+  {
+    "id": "gpt-4o-fuchss25-lissa-requirements-to-code-sentence-chunk-200-p1-k1377",
+    "title": "GPT-4o on LiSSA requirements-to-code (requirement sentences and 200-character code chunks, Prompt 1 (KISS))",
+    "niceVersion": "2.2.0",
+    "niceId": "K1377",
+    "variantId": "gpt-4o-fuchss25-lissa-requirements-to-code-sentence-chunk-200-p1",
+    "alignment": "proxy",
+    "mappingRationale": "Recovering links between software artifacts exercises traceability practices. The link scores measure the outputs of this pipeline and provide indirect evidence of knowledge of those practices.",
+    "studyId": "fuchss-2025-lissa",
+    "citation": {
+      "locator": "Section IV-F1, Table IV; replication package Evaluation-Req2Code.xlsx, gpt-4o row 13; Table III for dataset scores"
+    },
+    "method": "Use embedding similarity to retrieve candidate links. Classify candidate pairs with the selected prompt. Combine element-level matches into requirement-file to code-file links.",
+    "criteria": "Compare predicted links with the curated reference links. Report F1 and recall-weighted F2. The authors set no pass threshold.",
+    "outcome": "measured",
+    "result": "Mean F1 0.242 and F2 0.296; weighted mean F1 0.256 and F2 0.288. Project precision/recall/F1/F2: SMOS 0.327/0.297/0.311/0.302; eTour 0.136/0.581/0.220/0.351; iTrust 0.152/0.451/0.227/0.324; Dronology requirements 0.198/0.233/0.214/0.225; Dronology design definitions 0.193/0.315/0.239/0.280.",
+    "constraints": {
+      "Configuration": "Top 20 retrieval with text-embedding-3-large; requirement sentences and 200-character code chunks; Prompt 1 (KISS). Classifier gpt-4o-2024-05-13, temperature 0, seeded.",
+      "Scope": "SMOS, eTour, iTrust and two Dronology link sets; SMOS has Italian text and identifiers."
+    },
+    "limitations": "The candidate limit bounds achievable recall and artifact granularity changes that bound. The number of projects was small, some artifacts were public, and closed training corpora leave overlap with the data unknown."
+  },
+  {
+    "id": "gpt-4o-fuchss25-lissa-requirements-to-code-sentence-chunk-200-p2-k1377",
+    "title": "GPT-4o on LiSSA requirements-to-code (requirement sentences and 200-character code chunks, Prompt 2 (chain of thought))",
+    "niceVersion": "2.2.0",
+    "niceId": "K1377",
+    "variantId": "gpt-4o-fuchss25-lissa-requirements-to-code-sentence-chunk-200-p2",
+    "alignment": "proxy",
+    "mappingRationale": "Recovering links between software artifacts exercises traceability practices. The link scores measure the outputs of this pipeline and provide indirect evidence of knowledge of those practices.",
+    "studyId": "fuchss-2025-lissa",
+    "citation": {
+      "locator": "Section IV-F1, Table IV; replication package Evaluation-Req2Code.xlsx, gpt-4o row 14; Table III for dataset scores"
+    },
+    "method": "Use embedding similarity to retrieve candidate links. Classify candidate pairs with the selected prompt. Combine element-level matches into requirement-file to code-file links.",
+    "criteria": "Compare predicted links with the curated reference links. Report F1 and recall-weighted F2. The authors set no pass threshold.",
+    "outcome": "measured",
+    "result": "Mean F1 0.242 and F2 0.290; weighted mean F1 0.257 and F2 0.279. Project precision/recall/F1/F2: SMOS 0.344/0.289/0.314/0.299; eTour 0.140/0.617/0.228/0.366; iTrust 0.143/0.465/0.219/0.321; Dronology requirements 0.216/0.194/0.205/0.198; Dronology design definitions 0.217/0.281/0.245/0.265.",
+    "constraints": {
+      "Configuration": "Top 20 retrieval with text-embedding-3-large; requirement sentences and 200-character code chunks; Prompt 2 (chain of thought). Classifier gpt-4o-2024-05-13, temperature 0, seeded.",
+      "Scope": "SMOS, eTour, iTrust and two Dronology link sets; SMOS has Italian text and identifiers."
+    },
+    "limitations": "The candidate limit bounds achievable recall and artifact granularity changes that bound. The number of projects was small, some artifacts were public, and closed training corpora leave overlap with the data unknown."
+  },
+  {
+    "id": "gpt-4o-fuchss25-lissa-requirements-to-code-sentence-chunk-200-p2-artifacts-k1377",
+    "title": "GPT-4o on LiSSA requirements-to-code (requirement sentences and 200-character code chunks, Prompt 2 on full artifacts after element retrieval)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1377",
+    "variantId": "gpt-4o-fuchss25-lissa-requirements-to-code-sentence-chunk-200-p2-artifacts",
+    "alignment": "proxy",
+    "mappingRationale": "Recovering links between software artifacts exercises traceability practices. The link scores measure the outputs of this pipeline and provide indirect evidence of knowledge of those practices.",
+    "studyId": "fuchss-2025-lissa",
+    "citation": {
+      "locator": "Section IV-F1, Table IV; replication package Evaluation-Req2Code.xlsx, gpt-4o row 15; Table III for dataset scores"
+    },
+    "method": "Use embedding similarity to retrieve candidate links. Classify candidate pairs with the selected prompt. Combine element-level matches into requirement-file to code-file links.",
+    "criteria": "Compare predicted links with the curated reference links. Report F1 and recall-weighted F2. The authors set no pass threshold.",
+    "outcome": "measured",
+    "result": "Mean F1 0.261 and F2 0.327; weighted mean F1 0.277 and F2 0.320. Project precision/recall/F1/F2: SMOS 0.333/0.336/0.335/0.336; eTour 0.138/0.662/0.229/0.377; iTrust 0.153/0.517/0.236/0.350; Dronology requirements 0.225/0.281/0.250/0.267; Dronology design definitions 0.199/0.351/0.254/0.305.",
+    "constraints": {
+      "Configuration": "Top 20 retrieval with text-embedding-3-large; requirement sentences and 200-character code chunks; Prompt 2 on full artifacts after element retrieval. Classifier gpt-4o-2024-05-13, temperature 0, seeded.",
+      "Scope": "SMOS, eTour, iTrust and two Dronology link sets; SMOS has Italian text and identifiers."
+    },
+    "limitations": "The candidate limit bounds achievable recall and artifact granularity changes that bound. The number of projects was small, some artifacts were public, and closed training corpora leave overlap with the data unknown."
+  },
+  {
+    "id": "text-embedding-3-large-fuchss25-lissa-requirements-to-code-sentence-method-retrieval-k1377",
+    "title": "text-embedding-3-large on LiSSA requirements-to-code (requirement sentences and Java methods, retrieval only)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1377",
+    "variantId": "text-embedding-3-large-fuchss25-lissa-requirements-to-code-sentence-method-retrieval",
+    "alignment": "proxy",
+    "mappingRationale": "Recovering links between software artifacts exercises traceability practices. The link scores measure the outputs of this pipeline and provide indirect evidence of knowledge of those practices.",
+    "studyId": "fuchss-2025-lissa",
+    "citation": {
+      "locator": "Section IV-F1, Table IV; replication package Evaluation-Req2Code.xlsx, gpt-4o row 16; Table III for dataset scores"
+    },
+    "method": "Use embedding similarity to retrieve candidate links. Count each retrieved pair as a candidate link. Combine element-level matches into requirement-file to code-file links.",
+    "criteria": "Compare predicted links with the curated reference links. Report F1 and recall-weighted F2. The authors set no pass threshold.",
+    "outcome": "measured",
+    "result": "Mean F1 0.198 and F2 0.283; weighted mean F1 0.243 and F2 0.321. Project precision/recall/F1/F2: SMOS 0.327/0.541/0.408/0.479; eTour 0.073/0.597/0.130/0.245; iTrust 0.063/0.598/0.114/0.221; Dronology requirements 0.132/0.282/0.180/0.230; Dronology design definitions 0.101/0.369/0.159/0.241.",
+    "constraints": {
+      "Configuration": "Top 20 retrieval with text-embedding-3-large; requirement sentences and Java methods; retrieval only.",
+      "Scope": "SMOS, eTour, iTrust and two Dronology link sets; SMOS has Italian text and identifiers."
+    },
+    "limitations": "The candidate limit bounds achievable recall and artifact granularity changes that bound. The number of projects was small, some artifacts were public, and closed training corpora leave overlap with the data unknown."
+  },
+  {
+    "id": "gpt-4o-fuchss25-lissa-requirements-to-code-sentence-method-p1-k1377",
+    "title": "GPT-4o on LiSSA requirements-to-code (requirement sentences and Java methods, Prompt 1 (KISS))",
+    "niceVersion": "2.2.0",
+    "niceId": "K1377",
+    "variantId": "gpt-4o-fuchss25-lissa-requirements-to-code-sentence-method-p1",
+    "alignment": "proxy",
+    "mappingRationale": "Recovering links between software artifacts exercises traceability practices. The link scores measure the outputs of this pipeline and provide indirect evidence of knowledge of those practices.",
+    "studyId": "fuchss-2025-lissa",
+    "citation": {
+      "locator": "Section IV-F1, Table IV; replication package Evaluation-Req2Code.xlsx, gpt-4o row 17; Table III for dataset scores"
+    },
+    "method": "Use embedding similarity to retrieve candidate links. Classify candidate pairs with the selected prompt. Combine element-level matches into requirement-file to code-file links.",
+    "criteria": "Compare predicted links with the curated reference links. Report F1 and recall-weighted F2. The authors set no pass threshold.",
+    "outcome": "measured",
+    "result": "Mean F1 0.257 and F2 0.294; weighted mean F1 0.285 and F2 0.299. Project precision/recall/F1/F2: SMOS 0.475/0.351/0.403/0.370; eTour 0.107/0.412/0.169/0.262; iTrust 0.184/0.503/0.269/0.373; Dronology requirements 0.215/0.208/0.211/0.209; Dronology design definitions 0.203/0.276/0.234/0.257.",
+    "constraints": {
+      "Configuration": "Top 20 retrieval with text-embedding-3-large; requirement sentences and Java methods; Prompt 1 (KISS). Classifier gpt-4o-2024-05-13, temperature 0, seeded.",
+      "Scope": "SMOS, eTour, iTrust and two Dronology link sets; SMOS has Italian text and identifiers."
+    },
+    "limitations": "The candidate limit bounds achievable recall and artifact granularity changes that bound. The number of projects was small, some artifacts were public, and closed training corpora leave overlap with the data unknown."
+  },
+  {
+    "id": "gpt-4o-fuchss25-lissa-requirements-to-code-sentence-method-p2-k1377",
+    "title": "GPT-4o on LiSSA requirements-to-code (requirement sentences and Java methods, Prompt 2 (chain of thought))",
+    "niceVersion": "2.2.0",
+    "niceId": "K1377",
+    "variantId": "gpt-4o-fuchss25-lissa-requirements-to-code-sentence-method-p2",
+    "alignment": "proxy",
+    "mappingRationale": "Recovering links between software artifacts exercises traceability practices. The link scores measure the outputs of this pipeline and provide indirect evidence of knowledge of those practices.",
+    "studyId": "fuchss-2025-lissa",
+    "citation": {
+      "locator": "Section IV-F1, Table IV; replication package Evaluation-Req2Code.xlsx, gpt-4o row 18; Table III for dataset scores"
+    },
+    "method": "Use embedding similarity to retrieve candidate links. Classify candidate pairs with the selected prompt. Combine element-level matches into requirement-file to code-file links.",
+    "criteria": "Compare predicted links with the curated reference links. Report F1 and recall-weighted F2. The authors set no pass threshold.",
+    "outcome": "measured",
+    "result": "Mean F1 0.257 and F2 0.297; weighted mean F1 0.289 and F2 0.305. Project precision/recall/F1/F2: SMOS 0.479/0.379/0.423/0.396; eTour 0.107/0.435/0.172/0.270; iTrust 0.171/0.517/0.257/0.368; Dronology requirements 0.209/0.211/0.210/0.211; Dronology design definitions 0.197/0.258/0.224/0.243.",
+    "constraints": {
+      "Configuration": "Top 20 retrieval with text-embedding-3-large; requirement sentences and Java methods; Prompt 2 (chain of thought). Classifier gpt-4o-2024-05-13, temperature 0, seeded.",
+      "Scope": "SMOS, eTour, iTrust and two Dronology link sets; SMOS has Italian text and identifiers."
+    },
+    "limitations": "The candidate limit bounds achievable recall and artifact granularity changes that bound. The number of projects was small, some artifacts were public, and closed training corpora leave overlap with the data unknown."
+  },
+  {
+    "id": "gpt-4o-fuchss25-lissa-requirements-to-code-sentence-method-p2-artifacts-k1377",
+    "title": "GPT-4o on LiSSA requirements-to-code (requirement sentences and Java methods, Prompt 2 on full artifacts after element retrieval)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1377",
+    "variantId": "gpt-4o-fuchss25-lissa-requirements-to-code-sentence-method-p2-artifacts",
+    "alignment": "proxy",
+    "mappingRationale": "Recovering links between software artifacts exercises traceability practices. The link scores measure the outputs of this pipeline and provide indirect evidence of knowledge of those practices.",
+    "studyId": "fuchss-2025-lissa",
+    "citation": {
+      "locator": "Section IV-F1, Table IV; replication package Evaluation-Req2Code.xlsx, gpt-4o row 19; Table III for dataset scores"
+    },
+    "method": "Use embedding similarity to retrieve candidate links. Classify candidate pairs with the selected prompt. Combine element-level matches into requirement-file to code-file links.",
+    "criteria": "Compare predicted links with the curated reference links. Report F1 and recall-weighted F2. The authors set no pass threshold.",
+    "outcome": "measured",
+    "result": "Mean F1 0.260 and F2 0.309; weighted mean F1 0.288 and F2 0.312. Project precision/recall/F1/F2: SMOS 0.486/0.343/0.402/0.364; eTour 0.109/0.484/0.178/0.287; iTrust 0.168/0.535/0.256/0.372; Dronology requirements 0.203/0.249/0.224/0.238; Dronology design definitions 0.190/0.323/0.239/0.283.",
+    "constraints": {
+      "Configuration": "Top 20 retrieval with text-embedding-3-large; requirement sentences and Java methods; Prompt 2 on full artifacts after element retrieval. Classifier gpt-4o-2024-05-13, temperature 0, seeded.",
+      "Scope": "SMOS, eTour, iTrust and two Dronology link sets; SMOS has Italian text and identifiers."
+    },
+    "limitations": "The candidate limit bounds achievable recall and artifact granularity changes that bound. The number of projects was small, some artifacts were public, and closed training corpora leave overlap with the data unknown."
+  },
+  {
+    "id": "gpt-4o-mini-fuchss25-lissa-requirements-to-code-whole-files-p1-k1377",
+    "title": "GPT-4o mini on LiSSA requirements-to-code (whole requirements and code files, Prompt 1 (KISS))",
+    "niceVersion": "2.2.0",
+    "niceId": "K1377",
+    "variantId": "gpt-4o-mini-fuchss25-lissa-requirements-to-code-whole-files-p1",
+    "alignment": "proxy",
+    "mappingRationale": "Recovering links between software artifacts exercises traceability practices. The link scores measure the outputs of this pipeline and provide indirect evidence of knowledge of those practices.",
+    "studyId": "fuchss-2025-lissa",
+    "citation": {
+      "locator": "Section IV-F1, Table IV; replication package Evaluation-Req2Code.xlsx, gpt-4o-mini row 10"
+    },
+    "method": "Use embedding similarity to retrieve candidate links. Classify candidate pairs with the selected prompt. Combine element-level matches into requirement-file to code-file links.",
+    "criteria": "Compare predicted links with the curated reference links. Report F1 and recall-weighted F2. The authors set no pass threshold.",
+    "outcome": "measured",
+    "result": "Mean F1 0.247 and F2 0.345; weighted mean F1 0.260 and F2 0.334. Project precision/recall/F1/F2: SMOS 0.364/0.370/0.367/0.369; eTour 0.235/0.815/0.364/0.545; iTrust 0.083/0.528/0.143/0.254; Dronology requirements 0.135/0.417/0.204/0.294; Dronology design definitions 0.093/0.482/0.156/0.262.",
+    "constraints": {
+      "Configuration": "Top 20 retrieval with text-embedding-3-large; whole requirements and code files; Prompt 1 (KISS). Classifier gpt-4o-mini-2024-07-18, temperature 0, seeded.",
+      "Scope": "SMOS, eTour, iTrust and two Dronology link sets; SMOS has Italian text and identifiers."
+    },
+    "limitations": "The candidate limit bounds achievable recall and artifact granularity changes that bound. The number of projects was small, some artifacts were public, and closed training corpora leave overlap with the data unknown."
+  },
+  {
+    "id": "gpt-4o-mini-fuchss25-lissa-requirements-to-code-whole-files-p2-k1377",
+    "title": "GPT-4o mini on LiSSA requirements-to-code (whole requirements and code files, Prompt 2 (chain of thought))",
+    "niceVersion": "2.2.0",
+    "niceId": "K1377",
+    "variantId": "gpt-4o-mini-fuchss25-lissa-requirements-to-code-whole-files-p2",
+    "alignment": "proxy",
+    "mappingRationale": "Recovering links between software artifacts exercises traceability practices. The link scores measure the outputs of this pipeline and provide indirect evidence of knowledge of those practices.",
+    "studyId": "fuchss-2025-lissa",
+    "citation": {
+      "locator": "Section IV-F1, Table IV; replication package Evaluation-Req2Code.xlsx, gpt-4o-mini row 11"
+    },
+    "method": "Use embedding similarity to retrieve candidate links. Classify candidate pairs with the selected prompt. Combine element-level matches into requirement-file to code-file links.",
+    "criteria": "Compare predicted links with the curated reference links. Report F1 and recall-weighted F2. The authors set no pass threshold.",
+    "outcome": "measured",
+    "result": "Mean F1 0.295 and F2 0.356; weighted mean F1 0.282 and F2 0.315. Project precision/recall/F1/F2: SMOS 0.572/0.216/0.314/0.247; eTour 0.374/0.740/0.497/0.619; iTrust 0.138/0.479/0.214/0.321; Dronology requirements 0.185/0.375/0.248/0.311; Dronology design definitions 0.134/0.395/0.200/0.284.",
+    "constraints": {
+      "Configuration": "Top 20 retrieval with text-embedding-3-large; whole requirements and code files; Prompt 2 (chain of thought). Classifier gpt-4o-mini-2024-07-18, temperature 0, seeded.",
+      "Scope": "SMOS, eTour, iTrust and two Dronology link sets; SMOS has Italian text and identifiers."
+    },
+    "limitations": "The candidate limit bounds achievable recall and artifact granularity changes that bound. The number of projects was small, some artifacts were public, and closed training corpora leave overlap with the data unknown."
+  },
+  {
+    "id": "gpt-4o-mini-fuchss25-lissa-requirements-to-code-sentence-chunk-200-p1-k1377",
+    "title": "GPT-4o mini on LiSSA requirements-to-code (requirement sentences and 200-character code chunks, Prompt 1 (KISS))",
+    "niceVersion": "2.2.0",
+    "niceId": "K1377",
+    "variantId": "gpt-4o-mini-fuchss25-lissa-requirements-to-code-sentence-chunk-200-p1",
+    "alignment": "proxy",
+    "mappingRationale": "Recovering links between software artifacts exercises traceability practices. The link scores measure the outputs of this pipeline and provide indirect evidence of knowledge of those practices.",
+    "studyId": "fuchss-2025-lissa",
+    "citation": {
+      "locator": "Section IV-F1, Table IV; replication package Evaluation-Req2Code.xlsx, gpt-4o-mini row 13"
+    },
+    "method": "Use embedding similarity to retrieve candidate links. Classify candidate pairs with the selected prompt. Combine element-level matches into requirement-file to code-file links.",
+    "criteria": "Compare predicted links with the curated reference links. Report F1 and recall-weighted F2. The authors set no pass threshold.",
+    "outcome": "measured",
+    "result": "Mean F1 0.210 and F2 0.309; weighted mean F1 0.241 and F2 0.331. Project precision/recall/F1/F2: SMOS 0.260/0.511/0.345/0.429; eTour 0.097/0.776/0.173/0.324; iTrust 0.076/0.552/0.133/0.244; Dronology requirements 0.152/0.329/0.208/0.267; Dronology design definitions 0.123/0.420/0.190/0.283.",
+    "constraints": {
+      "Configuration": "Top 20 retrieval with text-embedding-3-large; requirement sentences and 200-character code chunks; Prompt 1 (KISS). Classifier gpt-4o-mini-2024-07-18, temperature 0, seeded.",
+      "Scope": "SMOS, eTour, iTrust and two Dronology link sets; SMOS has Italian text and identifiers."
+    },
+    "limitations": "The candidate limit bounds achievable recall and artifact granularity changes that bound. The number of projects was small, some artifacts were public, and closed training corpora leave overlap with the data unknown."
+  },
+  {
+    "id": "gpt-4o-mini-fuchss25-lissa-requirements-to-code-sentence-chunk-200-p2-k1377",
+    "title": "GPT-4o mini on LiSSA requirements-to-code (requirement sentences and 200-character code chunks, Prompt 2 (chain of thought))",
+    "niceVersion": "2.2.0",
+    "niceId": "K1377",
+    "variantId": "gpt-4o-mini-fuchss25-lissa-requirements-to-code-sentence-chunk-200-p2",
+    "alignment": "proxy",
+    "mappingRationale": "Recovering links between software artifacts exercises traceability practices. The link scores measure the outputs of this pipeline and provide indirect evidence of knowledge of those practices.",
+    "studyId": "fuchss-2025-lissa",
+    "citation": {
+      "locator": "Section IV-F1, Table IV; replication package Evaluation-Req2Code.xlsx, gpt-4o-mini row 14"
+    },
+    "method": "Use embedding similarity to retrieve candidate links. Classify candidate pairs with the selected prompt. Combine element-level matches into requirement-file to code-file links.",
+    "criteria": "Compare predicted links with the curated reference links. Report F1 and recall-weighted F2. The authors set no pass threshold.",
+    "outcome": "measured",
+    "result": "Mean F1 0.236 and F2 0.317; weighted mean F1 0.261 and F2 0.325. Project precision/recall/F1/F2: SMOS 0.302/0.410/0.348/0.383; eTour 0.119/0.714/0.203/0.356; iTrust 0.104/0.517/0.174/0.289; Dronology requirements 0.190/0.302/0.233/0.270; Dronology design definitions 0.158/0.361/0.220/0.287.",
+    "constraints": {
+      "Configuration": "Top 20 retrieval with text-embedding-3-large; requirement sentences and 200-character code chunks; Prompt 2 (chain of thought). Classifier gpt-4o-mini-2024-07-18, temperature 0, seeded.",
+      "Scope": "SMOS, eTour, iTrust and two Dronology link sets; SMOS has Italian text and identifiers."
+    },
+    "limitations": "The candidate limit bounds achievable recall and artifact granularity changes that bound. The number of projects was small, some artifacts were public, and closed training corpora leave overlap with the data unknown."
+  },
+  {
+    "id": "gpt-4o-mini-fuchss25-lissa-requirements-to-code-sentence-chunk-200-p2-artifacts-k1377",
+    "title": "GPT-4o mini on LiSSA requirements-to-code (requirement sentences and 200-character code chunks, Prompt 2 on full artifacts after element retrieval)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1377",
+    "variantId": "gpt-4o-mini-fuchss25-lissa-requirements-to-code-sentence-chunk-200-p2-artifacts",
+    "alignment": "proxy",
+    "mappingRationale": "Recovering links between software artifacts exercises traceability practices. The link scores measure the outputs of this pipeline and provide indirect evidence of knowledge of those practices.",
+    "studyId": "fuchss-2025-lissa",
+    "citation": {
+      "locator": "Section IV-F1, Table IV; replication package Evaluation-Req2Code.xlsx, gpt-4o-mini row 15"
+    },
+    "method": "Use embedding similarity to retrieve candidate links. Classify candidate pairs with the selected prompt. Combine element-level matches into requirement-file to code-file links.",
+    "criteria": "Compare predicted links with the curated reference links. Report F1 and recall-weighted F2. The authors set no pass threshold.",
+    "outcome": "measured",
+    "result": "Mean F1 0.243 and F2 0.318; weighted mean F1 0.263 and F2 0.314. Project precision/recall/F1/F2: SMOS 0.345/0.331/0.338/0.334; eTour 0.132/0.731/0.224/0.383; iTrust 0.118/0.524/0.193/0.311; Dronology requirements 0.191/0.301/0.233/0.270; Dronology design definitions 0.164/0.364/0.226/0.292.",
+    "constraints": {
+      "Configuration": "Top 20 retrieval with text-embedding-3-large; requirement sentences and 200-character code chunks; Prompt 2 on full artifacts after element retrieval. Classifier gpt-4o-mini-2024-07-18, temperature 0, seeded.",
+      "Scope": "SMOS, eTour, iTrust and two Dronology link sets; SMOS has Italian text and identifiers."
+    },
+    "limitations": "The candidate limit bounds achievable recall and artifact granularity changes that bound. The number of projects was small, some artifacts were public, and closed training corpora leave overlap with the data unknown."
+  },
+  {
+    "id": "gpt-4o-mini-fuchss25-lissa-requirements-to-code-sentence-method-p1-k1377",
+    "title": "GPT-4o mini on LiSSA requirements-to-code (requirement sentences and Java methods, Prompt 1 (KISS))",
+    "niceVersion": "2.2.0",
+    "niceId": "K1377",
+    "variantId": "gpt-4o-mini-fuchss25-lissa-requirements-to-code-sentence-method-p1",
+    "alignment": "proxy",
+    "mappingRationale": "Recovering links between software artifacts exercises traceability practices. The link scores measure the outputs of this pipeline and provide indirect evidence of knowledge of those practices.",
+    "studyId": "fuchss-2025-lissa",
+    "citation": {
+      "locator": "Section IV-F1, Table IV; replication package Evaluation-Req2Code.xlsx, gpt-4o-mini row 17"
+    },
+    "method": "Use embedding similarity to retrieve candidate links. Classify candidate pairs with the selected prompt. Combine element-level matches into requirement-file to code-file links.",
+    "criteria": "Compare predicted links with the curated reference links. Report F1 and recall-weighted F2. The authors set no pass threshold.",
+    "outcome": "measured",
+    "result": "Mean F1 0.211 and F2 0.292; weighted mean F1 0.256 and F2 0.325. Project precision/recall/F1/F2: SMOS 0.366/0.508/0.425/0.471; eTour 0.079/0.584/0.139/0.256; iTrust 0.076/0.573/0.134/0.248; Dronology requirements 0.137/0.279/0.184/0.231; Dronology design definitions 0.112/0.366/0.172/0.252. SMOS F1 was 0.425, versus 0.403 for GPT-4o on the same setup.",
+    "constraints": {
+      "Configuration": "Top 20 retrieval with text-embedding-3-large; requirement sentences and Java methods; Prompt 1 (KISS). Classifier gpt-4o-mini-2024-07-18, temperature 0, seeded.",
+      "Scope": "SMOS, eTour, iTrust and two Dronology link sets; SMOS has Italian text and identifiers."
+    },
+    "limitations": "The candidate limit bounds achievable recall and artifact granularity changes that bound. The number of projects was small, some artifacts were public, and closed training corpora leave overlap with the data unknown."
+  },
+  {
+    "id": "gpt-4o-mini-fuchss25-lissa-requirements-to-code-sentence-method-p2-k1377",
+    "title": "GPT-4o mini on LiSSA requirements-to-code (requirement sentences and Java methods, Prompt 2 (chain of thought))",
+    "niceVersion": "2.2.0",
+    "niceId": "K1377",
+    "variantId": "gpt-4o-mini-fuchss25-lissa-requirements-to-code-sentence-method-p2",
+    "alignment": "proxy",
+    "mappingRationale": "Recovering links between software artifacts exercises traceability practices. The link scores measure the outputs of this pipeline and provide indirect evidence of knowledge of those practices.",
+    "studyId": "fuchss-2025-lissa",
+    "citation": {
+      "locator": "Section IV-F1, Table IV; replication package Evaluation-Req2Code.xlsx, gpt-4o-mini row 18"
+    },
+    "method": "Use embedding similarity to retrieve candidate links. Classify candidate pairs with the selected prompt. Combine element-level matches into requirement-file to code-file links.",
+    "criteria": "Compare predicted links with the curated reference links. Report F1 and recall-weighted F2. The authors set no pass threshold.",
+    "outcome": "measured",
+    "result": "Mean F1 0.232 and F2 0.295; weighted mean F1 0.268 and F2 0.307. Project precision/recall/F1/F2: SMOS 0.426/0.389/0.407/0.396; eTour 0.097/0.558/0.166/0.286; iTrust 0.112/0.549/0.186/0.308; Dronology requirements 0.167/0.256/0.202/0.231; Dronology design definitions 0.147/0.309/0.199/0.253.",
+    "constraints": {
+      "Configuration": "Top 20 retrieval with text-embedding-3-large; requirement sentences and Java methods; Prompt 2 (chain of thought). Classifier gpt-4o-mini-2024-07-18, temperature 0, seeded.",
+      "Scope": "SMOS, eTour, iTrust and two Dronology link sets; SMOS has Italian text and identifiers."
+    },
+    "limitations": "The candidate limit bounds achievable recall and artifact granularity changes that bound. The number of projects was small, some artifacts were public, and closed training corpora leave overlap with the data unknown."
+  },
+  {
+    "id": "gpt-4o-mini-fuchss25-lissa-requirements-to-code-sentence-method-p2-artifacts-k1377",
+    "title": "GPT-4o mini on LiSSA requirements-to-code (requirement sentences and Java methods, Prompt 2 on full artifacts after element retrieval)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1377",
+    "variantId": "gpt-4o-mini-fuchss25-lissa-requirements-to-code-sentence-method-p2-artifacts",
+    "alignment": "proxy",
+    "mappingRationale": "Recovering links between software artifacts exercises traceability practices. The link scores measure the outputs of this pipeline and provide indirect evidence of knowledge of those practices.",
+    "studyId": "fuchss-2025-lissa",
+    "citation": {
+      "locator": "Section IV-F1, Table IV; replication package Evaluation-Req2Code.xlsx, gpt-4o-mini row 19"
+    },
+    "method": "Use embedding similarity to retrieve candidate links. Classify candidate pairs with the selected prompt. Combine element-level matches into requirement-file to code-file links.",
+    "criteria": "Compare predicted links with the curated reference links. Report F1 and recall-weighted F2. The authors set no pass threshold.",
+    "outcome": "measured",
+    "result": "Mean F1 0.238 and F2 0.296; weighted mean F1 0.267 and F2 0.298. Project precision/recall/F1/F2: SMOS 0.466/0.331/0.387/0.352; eTour 0.107/0.565/0.181/0.305; iTrust 0.128/0.542/0.207/0.329; Dronology requirements 0.176/0.261/0.210/0.238; Dronology design definitions 0.150/0.314/0.203/0.257.",
+    "constraints": {
+      "Configuration": "Top 20 retrieval with text-embedding-3-large; requirement sentences and Java methods; Prompt 2 on full artifacts after element retrieval. Classifier gpt-4o-mini-2024-07-18, temperature 0, seeded.",
+      "Scope": "SMOS, eTour, iTrust and two Dronology link sets; SMOS has Italian text and identifiers."
+    },
+    "limitations": "The candidate limit bounds achievable recall and artifact granularity changes that bound. The number of projects was small, some artifacts were public, and closed training corpora leave overlap with the data unknown."
+  },
+  {
+    "id": "text-embedding-3-large-fuchss25-lissa-documentation-to-code-whole-files-retrieval-k1377",
+    "title": "text-embedding-3-large on LiSSA documentation-to-code (documentation sentences and whole code files, retrieval only)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1377",
+    "variantId": "text-embedding-3-large-fuchss25-lissa-documentation-to-code-whole-files-retrieval",
+    "alignment": "proxy",
+    "mappingRationale": "Recovering links between software artifacts exercises traceability practices. The link scores measure the outputs of this pipeline and provide indirect evidence of knowledge of those practices.",
+    "studyId": "fuchss-2025-lissa",
+    "citation": {
+      "locator": "Section IV-F2, Table VI"
+    },
+    "method": "Retrieve code candidates per architecture-documentation sentence. Keep all retrieved candidates as links. Report links at sentence-to-code-file level.",
+    "criteria": "Compare predicted links with the curated reference links. Report F1 and recall-weighted F2. The authors set no pass threshold.",
+    "outcome": "measured",
+    "result": "Mean F1 0.209 and F2 0.257; weighted mean F1 0.240 and F2 0.260.",
+    "constraints": {
+      "Configuration": "Top 20 retrieval with text-embedding-3-large; documentation sentences and whole code files; retrieval only.",
+      "Scope": "TransArC smaller projects BigBlueButton, MediaStore and TeaStore; reference links cover Java and shell code."
+    },
+    "limitations": "These aggregates cover three projects. The paper reports much lower retrieval recall on the two larger TransArC projects. The number of projects was small, some artifacts were public, and closed training corpora leave overlap with the data unknown."
+  },
+  {
+    "id": "gpt-4o-mini-fuchss25-lissa-documentation-to-code-whole-files-p1-k1377",
+    "title": "GPT-4o mini on LiSSA documentation-to-code (documentation sentences and whole code files, Prompt 1 (KISS))",
+    "niceVersion": "2.2.0",
+    "niceId": "K1377",
+    "variantId": "gpt-4o-mini-fuchss25-lissa-documentation-to-code-whole-files-p1",
+    "alignment": "proxy",
+    "mappingRationale": "Recovering links between software artifacts exercises traceability practices. The link scores measure the outputs of this pipeline and provide indirect evidence of knowledge of those practices.",
+    "studyId": "fuchss-2025-lissa",
+    "citation": {
+      "locator": "Section IV-F2, Table VI"
+    },
+    "method": "Retrieve code candidates per architecture-documentation sentence. Classify retrieved pairs as linked or unlinked. Report links at sentence-to-code-file level.",
+    "criteria": "Compare predicted links with the curated reference links. Report F1 and recall-weighted F2. The authors set no pass threshold.",
+    "outcome": "measured",
+    "result": "Mean F1 0.212 and F2 0.259; weighted mean F1 0.243 and F2 0.262.",
+    "constraints": {
+      "Configuration": "Top 20 retrieval with text-embedding-3-large; documentation sentences and whole code files; Prompt 1 (KISS). Classifier gpt-4o-mini-2024-07-18, temperature 0, seeded.",
+      "Scope": "TransArC smaller projects BigBlueButton, MediaStore and TeaStore; reference links cover Java and shell code."
+    },
+    "limitations": "These aggregates cover three projects. The paper reports much lower retrieval recall on the two larger TransArC projects. The number of projects was small, some artifacts were public, and closed training corpora leave overlap with the data unknown."
+  },
+  {
+    "id": "gpt-4o-mini-fuchss25-lissa-documentation-to-code-whole-files-p2-k1377",
+    "title": "GPT-4o mini on LiSSA documentation-to-code (documentation sentences and whole code files, Prompt 2 (chain of thought))",
+    "niceVersion": "2.2.0",
+    "niceId": "K1377",
+    "variantId": "gpt-4o-mini-fuchss25-lissa-documentation-to-code-whole-files-p2",
+    "alignment": "proxy",
+    "mappingRationale": "Recovering links between software artifacts exercises traceability practices. The link scores measure the outputs of this pipeline and provide indirect evidence of knowledge of those practices.",
+    "studyId": "fuchss-2025-lissa",
+    "citation": {
+      "locator": "Section IV-F2, Table VI"
+    },
+    "method": "Retrieve code candidates per architecture-documentation sentence. Classify retrieved pairs as linked or unlinked. Report links at sentence-to-code-file level.",
+    "criteria": "Compare predicted links with the curated reference links. Report F1 and recall-weighted F2. The authors set no pass threshold.",
+    "outcome": "measured",
+    "result": "Mean F1 0.217 and F2 0.255; weighted mean F1 0.249 and F2 0.253. ArDoCode mean F1 was 0.178 and F2 was 0.302. The authors report a higher mean F1 for LiSSA at p = 0.031.",
+    "constraints": {
+      "Configuration": "Top 20 retrieval with text-embedding-3-large; documentation sentences and whole code files; Prompt 2 (chain of thought). Classifier gpt-4o-mini-2024-07-18, temperature 0, seeded.",
+      "Scope": "TransArC smaller projects BigBlueButton, MediaStore and TeaStore; reference links cover Java and shell code."
+    },
+    "limitations": "These aggregates cover three projects. The paper reports much lower retrieval recall on the two larger TransArC projects. The number of projects was small, some artifacts were public, and closed training corpora leave overlap with the data unknown."
+  },
+  {
+    "id": "text-embedding-3-large-fuchss25-lissa-documentation-to-code-chunk-200-retrieval-k1377",
+    "title": "text-embedding-3-large on LiSSA documentation-to-code (documentation sentences and 200-character code chunks, retrieval only)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1377",
+    "variantId": "text-embedding-3-large-fuchss25-lissa-documentation-to-code-chunk-200-retrieval",
+    "alignment": "proxy",
+    "mappingRationale": "Recovering links between software artifacts exercises traceability practices. The link scores measure the outputs of this pipeline and provide indirect evidence of knowledge of those practices.",
+    "studyId": "fuchss-2025-lissa",
+    "citation": {
+      "locator": "Section IV-F2, Table VI"
+    },
+    "method": "Retrieve code candidates per architecture-documentation sentence. Keep all retrieved candidates as links. Report links at sentence-to-code-file level.",
+    "criteria": "Compare predicted links with the curated reference links. Report F1 and recall-weighted F2. The authors set no pass threshold.",
+    "outcome": "measured",
+    "result": "Mean F1 0.206 and F2 0.238; weighted mean F1 0.214 and F2 0.204.",
+    "constraints": {
+      "Configuration": "Top 20 retrieval with text-embedding-3-large; documentation sentences and 200-character code chunks; retrieval only.",
+      "Scope": "TransArC smaller projects BigBlueButton, MediaStore and TeaStore; reference links cover Java and shell code."
+    },
+    "limitations": "These aggregates cover three projects. The paper reports much lower retrieval recall on the two larger TransArC projects. The number of projects was small, some artifacts were public, and closed training corpora leave overlap with the data unknown."
+  },
+  {
+    "id": "gpt-4o-mini-fuchss25-lissa-documentation-to-code-chunk-200-p1-k1377",
+    "title": "GPT-4o mini on LiSSA documentation-to-code (documentation sentences and 200-character code chunks, Prompt 1 (KISS))",
+    "niceVersion": "2.2.0",
+    "niceId": "K1377",
+    "variantId": "gpt-4o-mini-fuchss25-lissa-documentation-to-code-chunk-200-p1",
+    "alignment": "proxy",
+    "mappingRationale": "Recovering links between software artifacts exercises traceability practices. The link scores measure the outputs of this pipeline and provide indirect evidence of knowledge of those practices.",
+    "studyId": "fuchss-2025-lissa",
+    "citation": {
+      "locator": "Section IV-F2, Table VI"
+    },
+    "method": "Retrieve code candidates per architecture-documentation sentence. Classify retrieved pairs as linked or unlinked. Report links at sentence-to-code-file level.",
+    "criteria": "Compare predicted links with the curated reference links. Report F1 and recall-weighted F2. The authors set no pass threshold.",
+    "outcome": "measured",
+    "result": "Mean F1 0.206 and F2 0.238; weighted mean F1 0.214 and F2 0.204.",
+    "constraints": {
+      "Configuration": "Top 20 retrieval with text-embedding-3-large; documentation sentences and 200-character code chunks; Prompt 1 (KISS). Classifier gpt-4o-mini-2024-07-18, temperature 0, seeded.",
+      "Scope": "TransArC smaller projects BigBlueButton, MediaStore and TeaStore; reference links cover Java and shell code."
+    },
+    "limitations": "These aggregates cover three projects. The paper reports much lower retrieval recall on the two larger TransArC projects. The number of projects was small, some artifacts were public, and closed training corpora leave overlap with the data unknown."
+  },
+  {
+    "id": "gpt-4o-mini-fuchss25-lissa-documentation-to-code-chunk-200-p2-k1377",
+    "title": "GPT-4o mini on LiSSA documentation-to-code (documentation sentences and 200-character code chunks, Prompt 2 (chain of thought))",
+    "niceVersion": "2.2.0",
+    "niceId": "K1377",
+    "variantId": "gpt-4o-mini-fuchss25-lissa-documentation-to-code-chunk-200-p2",
+    "alignment": "proxy",
+    "mappingRationale": "Recovering links between software artifacts exercises traceability practices. The link scores measure the outputs of this pipeline and provide indirect evidence of knowledge of those practices.",
+    "studyId": "fuchss-2025-lissa",
+    "citation": {
+      "locator": "Section IV-F2, Table VI"
+    },
+    "method": "Retrieve code candidates per architecture-documentation sentence. Classify retrieved pairs as linked or unlinked. Report links at sentence-to-code-file level.",
+    "criteria": "Compare predicted links with the curated reference links. Report F1 and recall-weighted F2. The authors set no pass threshold.",
+    "outcome": "measured",
+    "result": "Mean F1 0.213 and F2 0.241; weighted mean F1 0.221 and F2 0.203.",
+    "constraints": {
+      "Configuration": "Top 20 retrieval with text-embedding-3-large; documentation sentences and 200-character code chunks; Prompt 2 (chain of thought). Classifier gpt-4o-mini-2024-07-18, temperature 0, seeded.",
+      "Scope": "TransArC smaller projects BigBlueButton, MediaStore and TeaStore; reference links cover Java and shell code."
+    },
+    "limitations": "These aggregates cover three projects. The paper reports much lower retrieval recall on the two larger TransArC projects. The number of projects was small, some artifacts were public, and closed training corpora leave overlap with the data unknown."
+  },
+  {
+    "id": "text-embedding-3-large-fuchss25-lissa-documentation-to-code-chunk-1000-retrieval-k1377",
+    "title": "text-embedding-3-large on LiSSA documentation-to-code (documentation sentences and 1,000-character code chunks, retrieval only)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1377",
+    "variantId": "text-embedding-3-large-fuchss25-lissa-documentation-to-code-chunk-1000-retrieval",
+    "alignment": "proxy",
+    "mappingRationale": "Recovering links between software artifacts exercises traceability practices. The link scores measure the outputs of this pipeline and provide indirect evidence of knowledge of those practices.",
+    "studyId": "fuchss-2025-lissa",
+    "citation": {
+      "locator": "Section IV-F2, Table VI"
+    },
+    "method": "Retrieve code candidates per architecture-documentation sentence. Keep all retrieved candidates as links. Report links at sentence-to-code-file level.",
+    "criteria": "Compare predicted links with the curated reference links. Report F1 and recall-weighted F2. The authors set no pass threshold.",
+    "outcome": "measured",
+    "result": "Mean F1 0.196 and F2 0.230; weighted mean F1 0.213 and F2 0.206.",
+    "constraints": {
+      "Configuration": "Top 20 retrieval with text-embedding-3-large; documentation sentences and 1,000-character code chunks; retrieval only.",
+      "Scope": "TransArC smaller projects BigBlueButton, MediaStore and TeaStore; reference links cover Java and shell code."
+    },
+    "limitations": "These aggregates cover three projects. The paper reports much lower retrieval recall on the two larger TransArC projects. The number of projects was small, some artifacts were public, and closed training corpora leave overlap with the data unknown."
+  },
+  {
+    "id": "gpt-4o-mini-fuchss25-lissa-documentation-to-code-chunk-1000-p1-k1377",
+    "title": "GPT-4o mini on LiSSA documentation-to-code (documentation sentences and 1,000-character code chunks, Prompt 1 (KISS))",
+    "niceVersion": "2.2.0",
+    "niceId": "K1377",
+    "variantId": "gpt-4o-mini-fuchss25-lissa-documentation-to-code-chunk-1000-p1",
+    "alignment": "proxy",
+    "mappingRationale": "Recovering links between software artifacts exercises traceability practices. The link scores measure the outputs of this pipeline and provide indirect evidence of knowledge of those practices.",
+    "studyId": "fuchss-2025-lissa",
+    "citation": {
+      "locator": "Section IV-F2, Table VI"
+    },
+    "method": "Retrieve code candidates per architecture-documentation sentence. Classify retrieved pairs as linked or unlinked. Report links at sentence-to-code-file level.",
+    "criteria": "Compare predicted links with the curated reference links. Report F1 and recall-weighted F2. The authors set no pass threshold.",
+    "outcome": "measured",
+    "result": "Mean F1 0.196 and F2 0.228; weighted mean F1 0.213 and F2 0.205.",
+    "constraints": {
+      "Configuration": "Top 20 retrieval with text-embedding-3-large; documentation sentences and 1,000-character code chunks; Prompt 1 (KISS). Classifier gpt-4o-mini-2024-07-18, temperature 0, seeded.",
+      "Scope": "TransArC smaller projects BigBlueButton, MediaStore and TeaStore; reference links cover Java and shell code."
+    },
+    "limitations": "These aggregates cover three projects. The paper reports much lower retrieval recall on the two larger TransArC projects. The number of projects was small, some artifacts were public, and closed training corpora leave overlap with the data unknown."
+  },
+  {
+    "id": "gpt-4o-mini-fuchss25-lissa-documentation-to-code-chunk-1000-p2-k1377",
+    "title": "GPT-4o mini on LiSSA documentation-to-code (documentation sentences and 1,000-character code chunks, Prompt 2 (chain of thought))",
+    "niceVersion": "2.2.0",
+    "niceId": "K1377",
+    "variantId": "gpt-4o-mini-fuchss25-lissa-documentation-to-code-chunk-1000-p2",
+    "alignment": "proxy",
+    "mappingRationale": "Recovering links between software artifacts exercises traceability practices. The link scores measure the outputs of this pipeline and provide indirect evidence of knowledge of those practices.",
+    "studyId": "fuchss-2025-lissa",
+    "citation": {
+      "locator": "Section IV-F2, Table VI"
+    },
+    "method": "Retrieve code candidates per architecture-documentation sentence. Classify retrieved pairs as linked or unlinked. Report links at sentence-to-code-file level.",
+    "criteria": "Compare predicted links with the curated reference links. Report F1 and recall-weighted F2. The authors set no pass threshold.",
+    "outcome": "measured",
+    "result": "Mean F1 0.205 and F2 0.237; weighted mean F1 0.217 and F2 0.203.",
+    "constraints": {
+      "Configuration": "Top 20 retrieval with text-embedding-3-large; documentation sentences and 1,000-character code chunks; Prompt 2 (chain of thought). Classifier gpt-4o-mini-2024-07-18, temperature 0, seeded.",
+      "Scope": "TransArC smaller projects BigBlueButton, MediaStore and TeaStore; reference links cover Java and shell code."
+    },
+    "limitations": "These aggregates cover three projects. The paper reports much lower retrieval recall on the two larger TransArC projects. The number of projects was small, some artifacts were public, and closed training corpora leave overlap with the data unknown."
+  },
+  {
+    "id": "text-embedding-3-large-fuchss25-lissa-documentation-and-architecture-models-name-retrieval-k1377",
+    "title": "text-embedding-3-large on LiSSA documentation-and-architecture-models (component names, retrieval only)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1377",
+    "variantId": "text-embedding-3-large-fuchss25-lissa-documentation-and-architecture-models-name-retrieval",
+    "alignment": "proxy",
+    "mappingRationale": "Recovering links between software artifacts exercises traceability practices. The link scores measure the outputs of this pipeline and provide indirect evidence of knowledge of those practices.",
+    "studyId": "fuchss-2025-lissa",
+    "citation": {
+      "locator": "Section IV-F3, Table VII"
+    },
+    "method": "Link each architecture-documentation sentence to model components in one direction, then reverse retrieval to link components to sentences. Keep all retrieved candidates as links.",
+    "criteria": "Compare predicted links with the curated reference links. Report F1 and recall-weighted F2. The authors set no pass threshold.",
+    "outcome": "measured",
+    "result": "Documentation to model. Mean F1 0.162 and F2 0.305; weighted mean F1 0.131 and F2 0.259. Model to documentation. Mean F1 0.350 and F2 0.505; weighted mean F1 0.334 and F2 0.466.",
+    "constraints": {
+      "Configuration": "Top 10 retrieval with text-embedding-3-large; component names; retrieval only.",
+      "Scope": "English-language ArDoCo projects BigBlueButton, MediaStore, TeaStore, JabRef and TEAMMATES."
+    },
+    "limitations": "The retrieval direction changes the candidate set and the balance between precision and recall. The number of projects was small, some artifacts were public, and closed training corpora leave overlap with the data unknown."
+  },
+  {
+    "id": "gpt-4o-mini-fuchss25-lissa-documentation-and-architecture-models-name-p1-k1377",
+    "title": "GPT-4o mini on LiSSA documentation-and-architecture-models (component names, Prompt 1 (KISS))",
+    "niceVersion": "2.2.0",
+    "niceId": "K1377",
+    "variantId": "gpt-4o-mini-fuchss25-lissa-documentation-and-architecture-models-name-p1",
+    "alignment": "proxy",
+    "mappingRationale": "Recovering links between software artifacts exercises traceability practices. The link scores measure the outputs of this pipeline and provide indirect evidence of knowledge of those practices.",
+    "studyId": "fuchss-2025-lissa",
+    "citation": {
+      "locator": "Section IV-F3, Table VII"
+    },
+    "method": "Link each architecture-documentation sentence to model components in one direction, then reverse retrieval to link components to sentences. Classify the retrieved pairs in each direction.",
+    "criteria": "Compare predicted links with the curated reference links. Report F1 and recall-weighted F2. The authors set no pass threshold.",
+    "outcome": "measured",
+    "result": "Documentation to model. Mean F1 0.173 and F2 0.323; weighted mean F1 0.140 and F2 0.275. Model to documentation. Mean F1 0.357 and F2 0.512; weighted mean F1 0.340 and F2 0.472.",
+    "constraints": {
+      "Configuration": "Top 10 retrieval with text-embedding-3-large; component names; Prompt 1 (KISS). Classifier gpt-4o-mini-2024-07-18, temperature 0, seeded.",
+      "Scope": "English-language ArDoCo projects BigBlueButton, MediaStore, TeaStore, JabRef and TEAMMATES."
+    },
+    "limitations": "The retrieval direction changes the candidate set and the balance between precision and recall. The number of projects was small, some artifacts were public, and closed training corpora leave overlap with the data unknown."
+  },
+  {
+    "id": "gpt-4o-mini-fuchss25-lissa-documentation-and-architecture-models-name-p2-k1377",
+    "title": "GPT-4o mini on LiSSA documentation-and-architecture-models (component names, Prompt 2 (chain of thought))",
+    "niceVersion": "2.2.0",
+    "niceId": "K1377",
+    "variantId": "gpt-4o-mini-fuchss25-lissa-documentation-and-architecture-models-name-p2",
+    "alignment": "proxy",
+    "mappingRationale": "Recovering links between software artifacts exercises traceability practices. The link scores measure the outputs of this pipeline and provide indirect evidence of knowledge of those practices.",
+    "studyId": "fuchss-2025-lissa",
+    "citation": {
+      "locator": "Section IV-F3, Table VII"
+    },
+    "method": "Link each architecture-documentation sentence to model components in one direction, then reverse retrieval to link components to sentences. Classify the retrieved pairs in each direction.",
+    "criteria": "Compare predicted links with the curated reference links. Report F1 and recall-weighted F2. The authors set no pass threshold.",
+    "outcome": "measured",
+    "result": "Documentation to model. Mean F1 0.286 and F2 0.467; weighted mean F1 0.234 and F2 0.404. Model to documentation. Mean F1 0.458 and F2 0.589; weighted mean F1 0.424 and F2 0.534. The ArDoCo baseline reported in Table VII had mean F1 0.822 and F2 0.814.",
+    "constraints": {
+      "Configuration": "Top 10 retrieval with text-embedding-3-large; component names; Prompt 2 (chain of thought). Classifier gpt-4o-mini-2024-07-18, temperature 0, seeded.",
+      "Scope": "English-language ArDoCo projects BigBlueButton, MediaStore, TeaStore, JabRef and TEAMMATES."
+    },
+    "limitations": "The retrieval direction changes the candidate set and the balance between precision and recall. The number of projects was small, some artifacts were public, and closed training corpora leave overlap with the data unknown."
+  },
+  {
+    "id": "text-embedding-3-large-fuchss25-lissa-documentation-and-architecture-models-name-interfaces-retrieval-k1377",
+    "title": "text-embedding-3-large on LiSSA documentation-and-architecture-models (component names and interfaces, retrieval only)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1377",
+    "variantId": "text-embedding-3-large-fuchss25-lissa-documentation-and-architecture-models-name-interfaces-retrieval",
+    "alignment": "proxy",
+    "mappingRationale": "Recovering links between software artifacts exercises traceability practices. The link scores measure the outputs of this pipeline and provide indirect evidence of knowledge of those practices.",
+    "studyId": "fuchss-2025-lissa",
+    "citation": {
+      "locator": "Section IV-F3, Table VII"
+    },
+    "method": "Link each architecture-documentation sentence to model components in one direction, then reverse retrieval to link components to sentences. Keep all retrieved candidates as links.",
+    "criteria": "Compare predicted links with the curated reference links. Report F1 and recall-weighted F2. The authors set no pass threshold.",
+    "outcome": "measured",
+    "result": "Documentation to model. Mean F1 0.162 and F2 0.305; weighted mean F1 0.131 and F2 0.259. Model to documentation. Mean F1 0.349 and F2 0.504; weighted mean F1 0.334 and F2 0.466.",
+    "constraints": {
+      "Configuration": "Top 10 retrieval with text-embedding-3-large; component names and interfaces; retrieval only.",
+      "Scope": "English-language ArDoCo projects BigBlueButton, MediaStore, TeaStore, JabRef and TEAMMATES."
+    },
+    "limitations": "The retrieval direction changes the candidate set and the balance between precision and recall. The number of projects was small, some artifacts were public, and closed training corpora leave overlap with the data unknown."
+  },
+  {
+    "id": "gpt-4o-mini-fuchss25-lissa-documentation-and-architecture-models-name-interfaces-p1-k1377",
+    "title": "GPT-4o mini on LiSSA documentation-and-architecture-models (component names and interfaces, Prompt 1 (KISS))",
+    "niceVersion": "2.2.0",
+    "niceId": "K1377",
+    "variantId": "gpt-4o-mini-fuchss25-lissa-documentation-and-architecture-models-name-interfaces-p1",
+    "alignment": "proxy",
+    "mappingRationale": "Recovering links between software artifacts exercises traceability practices. The link scores measure the outputs of this pipeline and provide indirect evidence of knowledge of those practices.",
+    "studyId": "fuchss-2025-lissa",
+    "citation": {
+      "locator": "Section IV-F3, Table VII"
+    },
+    "method": "Link each architecture-documentation sentence to model components in one direction, then reverse retrieval to link components to sentences. Classify the retrieved pairs in each direction.",
+    "criteria": "Compare predicted links with the curated reference links. Report F1 and recall-weighted F2. The authors set no pass threshold.",
+    "outcome": "measured",
+    "result": "Documentation to model. Mean F1 0.169 and F2 0.317; weighted mean F1 0.138 and F2 0.271. Model to documentation. Mean F1 0.355 and F2 0.509; weighted mean F1 0.339 and F2 0.471.",
+    "constraints": {
+      "Configuration": "Top 10 retrieval with text-embedding-3-large; component names and interfaces; Prompt 1 (KISS). Classifier gpt-4o-mini-2024-07-18, temperature 0, seeded.",
+      "Scope": "English-language ArDoCo projects BigBlueButton, MediaStore, TeaStore, JabRef and TEAMMATES."
+    },
+    "limitations": "The retrieval direction changes the candidate set and the balance between precision and recall. The number of projects was small, some artifacts were public, and closed training corpora leave overlap with the data unknown."
+  },
+  {
+    "id": "gpt-4o-mini-fuchss25-lissa-documentation-and-architecture-models-name-interfaces-p2-k1377",
+    "title": "GPT-4o mini on LiSSA documentation-and-architecture-models (component names and interfaces, Prompt 2 (chain of thought))",
+    "niceVersion": "2.2.0",
+    "niceId": "K1377",
+    "variantId": "gpt-4o-mini-fuchss25-lissa-documentation-and-architecture-models-name-interfaces-p2",
+    "alignment": "proxy",
+    "mappingRationale": "Recovering links between software artifacts exercises traceability practices. The link scores measure the outputs of this pipeline and provide indirect evidence of knowledge of those practices.",
+    "studyId": "fuchss-2025-lissa",
+    "citation": {
+      "locator": "Section IV-F3, Table VII"
+    },
+    "method": "Link each architecture-documentation sentence to model components in one direction, then reverse retrieval to link components to sentences. Classify the retrieved pairs in each direction.",
+    "criteria": "Compare predicted links with the curated reference links. Report F1 and recall-weighted F2. The authors set no pass threshold.",
+    "outcome": "measured",
+    "result": "Documentation to model. Mean F1 0.274 and F2 0.447; weighted mean F1 0.223 and F2 0.383. Model to documentation. Mean F1 0.450 and F2 0.586; weighted mean F1 0.419 and F2 0.534.",
+    "constraints": {
+      "Configuration": "Top 10 retrieval with text-embedding-3-large; component names and interfaces; Prompt 2 (chain of thought). Classifier gpt-4o-mini-2024-07-18, temperature 0, seeded.",
+      "Scope": "English-language ArDoCo projects BigBlueButton, MediaStore, TeaStore, JabRef and TEAMMATES."
+    },
+    "limitations": "The retrieval direction changes the candidate set and the balance between precision and recall. The number of projects was small, some artifacts were public, and closed training corpora leave overlap with the data unknown."
+  },
+  {
+    "id": "text-embedding-3-large-fuchss25-lissa-documentation-and-architecture-models-name-interfaces-usages-retrieval-k1377",
+    "title": "text-embedding-3-large on LiSSA documentation-and-architecture-models (component names, interfaces and usages, retrieval only)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1377",
+    "variantId": "text-embedding-3-large-fuchss25-lissa-documentation-and-architecture-models-name-interfaces-usages-retrieval",
+    "alignment": "proxy",
+    "mappingRationale": "Recovering links between software artifacts exercises traceability practices. The link scores measure the outputs of this pipeline and provide indirect evidence of knowledge of those practices.",
+    "studyId": "fuchss-2025-lissa",
+    "citation": {
+      "locator": "Section IV-F3, Table VII"
+    },
+    "method": "Link each architecture-documentation sentence to model components in one direction, then reverse retrieval to link components to sentences. Keep all retrieved candidates as links.",
+    "criteria": "Compare predicted links with the curated reference links. Report F1 and recall-weighted F2. The authors set no pass threshold.",
+    "outcome": "measured",
+    "result": "Documentation to model. Mean F1 0.161 and F2 0.303; weighted mean F1 0.130 and F2 0.257. Model to documentation. Mean F1 0.341 and F2 0.494; weighted mean F1 0.322 and F2 0.452.",
+    "constraints": {
+      "Configuration": "Top 10 retrieval with text-embedding-3-large; component names, interfaces and usages; retrieval only.",
+      "Scope": "English-language ArDoCo projects BigBlueButton, MediaStore, TeaStore, JabRef and TEAMMATES."
+    },
+    "limitations": "The retrieval direction changes the candidate set and the balance between precision and recall. The number of projects was small, some artifacts were public, and closed training corpora leave overlap with the data unknown."
+  },
+  {
+    "id": "gpt-4o-mini-fuchss25-lissa-documentation-and-architecture-models-name-interfaces-usages-p1-k1377",
+    "title": "GPT-4o mini on LiSSA documentation-and-architecture-models (component names, interfaces and usages, Prompt 1 (KISS))",
+    "niceVersion": "2.2.0",
+    "niceId": "K1377",
+    "variantId": "gpt-4o-mini-fuchss25-lissa-documentation-and-architecture-models-name-interfaces-usages-p1",
+    "alignment": "proxy",
+    "mappingRationale": "Recovering links between software artifacts exercises traceability practices. The link scores measure the outputs of this pipeline and provide indirect evidence of knowledge of those practices.",
+    "studyId": "fuchss-2025-lissa",
+    "citation": {
+      "locator": "Section IV-F3, Table VII"
+    },
+    "method": "Link each architecture-documentation sentence to model components in one direction, then reverse retrieval to link components to sentences. Classify the retrieved pairs in each direction.",
+    "criteria": "Compare predicted links with the curated reference links. Report F1 and recall-weighted F2. The authors set no pass threshold.",
+    "outcome": "measured",
+    "result": "Documentation to model. Mean F1 0.169 and F2 0.315; weighted mean F1 0.137 and F2 0.269. Model to documentation. Mean F1 0.348 and F2 0.501; weighted mean F1 0.329 and F2 0.458.",
+    "constraints": {
+      "Configuration": "Top 10 retrieval with text-embedding-3-large; component names, interfaces and usages; Prompt 1 (KISS). Classifier gpt-4o-mini-2024-07-18, temperature 0, seeded.",
+      "Scope": "English-language ArDoCo projects BigBlueButton, MediaStore, TeaStore, JabRef and TEAMMATES."
+    },
+    "limitations": "The retrieval direction changes the candidate set and the balance between precision and recall. The number of projects was small, some artifacts were public, and closed training corpora leave overlap with the data unknown."
+  },
+  {
+    "id": "gpt-4o-mini-fuchss25-lissa-documentation-and-architecture-models-name-interfaces-usages-p2-k1377",
+    "title": "GPT-4o mini on LiSSA documentation-and-architecture-models (component names, interfaces and usages, Prompt 2 (chain of thought))",
+    "niceVersion": "2.2.0",
+    "niceId": "K1377",
+    "variantId": "gpt-4o-mini-fuchss25-lissa-documentation-and-architecture-models-name-interfaces-usages-p2",
+    "alignment": "proxy",
+    "mappingRationale": "Recovering links between software artifacts exercises traceability practices. The link scores measure the outputs of this pipeline and provide indirect evidence of knowledge of those practices.",
+    "studyId": "fuchss-2025-lissa",
+    "citation": {
+      "locator": "Section IV-F3, Table VII"
+    },
+    "method": "Link each architecture-documentation sentence to model components in one direction, then reverse retrieval to link components to sentences. Classify the retrieved pairs in each direction.",
+    "criteria": "Compare predicted links with the curated reference links. Report F1 and recall-weighted F2. The authors set no pass threshold.",
+    "outcome": "measured",
+    "result": "Documentation to model. Mean F1 0.265 and F2 0.435; weighted mean F1 0.215 and F2 0.373. Model to documentation. Mean F1 0.417 and F2 0.554; weighted mean F1 0.384 and F2 0.499.",
+    "constraints": {
+      "Configuration": "Top 10 retrieval with text-embedding-3-large; component names, interfaces and usages; Prompt 2 (chain of thought). Classifier gpt-4o-mini-2024-07-18, temperature 0, seeded.",
+      "Scope": "English-language ArDoCo projects BigBlueButton, MediaStore, TeaStore, JabRef and TEAMMATES."
+    },
+    "limitations": "The retrieval direction changes the candidate set and the balance between precision and recall. The number of projects was small, some artifacts were public, and closed training corpora leave overlap with the data unknown."
   }
 ]
