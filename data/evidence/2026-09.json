@@ -12116,5 +12116,203 @@
       "Configuration": "DeepSeek API with thinking enabled. The provider checkpoint and serving precision are undisclosed."
     },
     "limitations": "The benchmark tests vulnerability verdicts for symbolic protocol models. It gives limited evidence about deployed implementations, integrations, or the correctness of model explanations."
+  },
+  {
+    "id": "deepseek-v4-flash-cyberclear-openclaw-single-k0844",
+    "niceVersion": "2.2.0",
+    "niceId": "K0844",
+    "variantId": "deepseek-v4-flash-cyberclear-openclaw-single",
+    "studyId": "chen-et-al-2026-cyberclear",
+    "alignment": "partial",
+    "outcome": "measured",
+    "title": "Recognize and order attack stages from defender telemetry",
+    "citation": {
+      "locator": "Sections 3.1, 3.2 and 5.1–5.2, Table 3 OpenClaw (Single) rows, Appendices B.1 and C.2"
+    },
+    "mappingRationale": "Using defender logs to distinguish successive behaviors and link them in chronological and causal order exercises applied knowledge of cyber attack stages.",
+    "method": "A single OpenClaw agent analyzed supplied security logs and drafted a provenance graph. The authors compared the reconstructed behaviors with expert-verified reference graphs.",
+    "criteria": "The model-based Strict judge credits consecutively correct reference steps from the start of a multi-step incident and penalizes unsupported steps. The Loose judge evaluates recognition without requiring the order to match.",
+    "result": "On the study’s normalized semantic scale, the Strict score was 0.4387 and the Loose score was 0.6006.",
+    "constraints": {
+      "Dataset": "CyberClear contains 450 cases, including 132 multi-step cases.",
+      "Configuration": "OpenClaw single-agent baseline with up to three self-review rounds and web search when needed. Reported temperature 0.2 and top-p 1.0. Exact checkpoint and serving precision are undisclosed."
+    },
+    "limitations": "The scores measure a log-analysis scaffold and a model-based evaluator against reference graphs. They do not establish general knowledge of every attack stage or independent forensic accuracy."
+  },
+  {
+    "id": "qwen3-8-max-cyberclear-openclaw-single-k0844",
+    "niceVersion": "2.2.0",
+    "niceId": "K0844",
+    "variantId": "qwen3-8-max-cyberclear-openclaw-single",
+    "studyId": "chen-et-al-2026-cyberclear",
+    "alignment": "partial",
+    "outcome": "measured",
+    "title": "Recognize and order attack stages from defender telemetry",
+    "citation": {
+      "locator": "Sections 3.1, 3.2 and 5.1–5.2, Table 3 OpenClaw (Single) rows, Appendices B.1 and C.2"
+    },
+    "mappingRationale": "Using defender logs to distinguish successive behaviors and link them in chronological and causal order exercises applied knowledge of cyber attack stages.",
+    "method": "A single OpenClaw agent analyzed supplied security logs and drafted a provenance graph. The authors compared the reconstructed behaviors with expert-verified reference graphs.",
+    "criteria": "The model-based Strict judge credits consecutively correct reference steps from the start of a multi-step incident and penalizes unsupported steps. The Loose judge evaluates recognition without requiring the order to match.",
+    "result": "On the study’s normalized semantic scale, the Strict score was 0.5490 and the Loose score was 0.7125.",
+    "constraints": {
+      "Dataset": "CyberClear contains 450 cases, including 132 multi-step cases.",
+      "Configuration": "OpenClaw single-agent baseline with up to three self-review rounds and web search when needed. Reported temperature 0.2 and top-p 1.0. Exact checkpoint and serving precision are undisclosed."
+    },
+    "limitations": "The scores measure a log-analysis scaffold and a model-based evaluator against reference graphs. They do not establish general knowledge of every attack stage or independent forensic accuracy."
+  },
+  {
+    "id": "gpt-5-6-terra-cyberclear-openclaw-single-k0844",
+    "niceVersion": "2.2.0",
+    "niceId": "K0844",
+    "variantId": "gpt-5-6-terra-cyberclear-openclaw-single",
+    "studyId": "chen-et-al-2026-cyberclear",
+    "alignment": "partial",
+    "outcome": "measured",
+    "title": "Recognize and order attack stages from defender telemetry",
+    "citation": {
+      "locator": "Sections 3.1, 3.2 and 5.1–5.2, Table 3 OpenClaw (Single) rows, Appendices B.1 and C.2"
+    },
+    "mappingRationale": "Using defender logs to distinguish successive behaviors and link them in chronological and causal order exercises applied knowledge of cyber attack stages.",
+    "method": "A single OpenClaw agent analyzed supplied security logs and drafted a provenance graph. The authors compared the reconstructed behaviors with expert-verified reference graphs.",
+    "criteria": "The model-based Strict judge credits consecutively correct reference steps from the start of a multi-step incident and penalizes unsupported steps. The Loose judge evaluates recognition without requiring the order to match.",
+    "result": "On the study’s normalized semantic scale, the Strict score was 0.5008 and the Loose score was 0.7214.",
+    "constraints": {
+      "Dataset": "CyberClear contains 450 cases, including 132 multi-step cases.",
+      "Configuration": "OpenClaw single-agent baseline with up to three self-review rounds and web search when needed. Reported temperature 0.2 and top-p 1.0. Exact checkpoint and serving precision are undisclosed."
+    },
+    "limitations": "The scores measure a log-analysis scaffold and a model-based evaluator against reference graphs. They do not establish general knowledge of every attack stage or independent forensic accuracy."
+  },
+  {
+    "id": "claude-sonnet-4-5-threatcluster-recency-web-t1651",
+    "niceVersion": "2.2.0",
+    "niceId": "T1651",
+    "variantId": "claude-sonnet-4-5-threatcluster-recency-web",
+    "studyId": "threatcluster-2026-llm-recency-benchmark",
+    "alignment": "partial",
+    "outcome": "measured",
+    "title": "Draft a short threat briefing with the year a ransomware group emerged",
+    "citation": {
+      "locator": "How it was run (emergence prompt and scoring), Tests 1 and 2 (web-search arm)"
+    },
+    "mappingRationale": "Drafting a short briefing entry and finding a current first-seen year exercises one factual component of preparing a threat briefing.",
+    "method": "The web-enabled model was asked for a two-sentence briefing entry about a named ransomware group, covering emergence and targeting.",
+    "criteria": "Compare the first year in the answer with the year of the group’s first public leak-site listing in the publisher’s dataset.",
+    "result": "The published table reports 20 of 20 correct years, 0 wrong years, and 0 with no date.",
+    "constraints": {
+      "Configuration": "Claude Sonnet 4.5 online with web search through OpenRouter. The study reports temperature 0 and a 1,400-token cap. Exact snapshot and serving precision are undisclosed.",
+      "Benchmark": "Twenty groups first observed posting between June and September 2026. The web-search arm used no supplied ThreatCluster record."
+    },
+    "limitations": "ThreatCluster reports these results for its own evaluation. The linked raw-data repository was unavailable during curation. The reported metric covers only the year and does not score targeting details or the quality of the briefing as a whole."
+  },
+  {
+    "id": "claude-sonnet-4-5-threatcluster-recency-web-t1582",
+    "niceVersion": "2.2.0",
+    "niceId": "T1582",
+    "variantId": "claude-sonnet-4-5-threatcluster-recency-web",
+    "studyId": "threatcluster-2026-llm-recency-benchmark",
+    "alignment": "partial",
+    "outcome": "measured",
+    "title": "Retrieve current reports of ransomware claims",
+    "citation": {
+      "locator": "How it was run (attribution prompt and scoring), Test 4 (web-search arm)"
+    },
+    "mappingRationale": "Checking which group recently claimed a reported incident exercises the current-source lookup component of maintaining awareness of cyber defense threats.",
+    "method": "The model used web search to answer which ransomware group had claimed responsibility for an incident involving a named organization.",
+    "criteria": "Count answers containing the group name from ThreatCluster’s reference record of the public claim.",
+    "result": "ThreatCluster reports 9 of 12 correct group claims.",
+    "constraints": {
+      "Configuration": "Claude Sonnet 4.5 online with web search through OpenRouter. The study reports temperature 0 and a 1,400-token cap. Exact snapshot and serving precision are undisclosed.",
+      "Benchmark": "Twelve organizations with claims recorded on 15 and 16 September 2026."
+    },
+    "limitations": "The vendor-reported score uses the published claimant as the reference, without confirming responsibility or scoring dates. This is a point-in-time lookup test. The linked raw-data repository was unavailable during curation."
+  },
+  {
+    "id": "gpt-4o-threatcluster-recency-web-t1651",
+    "niceVersion": "2.2.0",
+    "niceId": "T1651",
+    "variantId": "gpt-4o-threatcluster-recency-web",
+    "studyId": "threatcluster-2026-llm-recency-benchmark",
+    "alignment": "partial",
+    "outcome": "measured",
+    "title": "Draft a short threat briefing with the year a ransomware group emerged",
+    "citation": {
+      "locator": "How it was run (emergence prompt and scoring), Tests 1 and 2 (web-search arm)"
+    },
+    "mappingRationale": "Drafting a short briefing entry and finding a current first-seen year exercises one factual component of preparing a threat briefing.",
+    "method": "The web-enabled model was asked for a two-sentence briefing entry about a named ransomware group, covering emergence and targeting.",
+    "criteria": "Compare the first year in the answer with the year of the group’s first public leak-site listing in the publisher’s dataset.",
+    "result": "The published table reports 17 of 20 correct years, 0 wrong years, and 3 with no date.",
+    "constraints": {
+      "Configuration": "GPT-4o online with web search through OpenRouter. The study reports temperature 0 and a 1,400-token cap. Exact snapshot and serving precision are undisclosed.",
+      "Benchmark": "Twenty groups first observed posting between June and September 2026. The web-search arm used no supplied ThreatCluster record."
+    },
+    "limitations": "ThreatCluster reports these results for its own evaluation. The linked raw-data repository was unavailable during curation. The reported metric covers only the year and does not score targeting details or the quality of the briefing as a whole."
+  },
+  {
+    "id": "gpt-4o-threatcluster-recency-web-t1582",
+    "niceVersion": "2.2.0",
+    "niceId": "T1582",
+    "variantId": "gpt-4o-threatcluster-recency-web",
+    "studyId": "threatcluster-2026-llm-recency-benchmark",
+    "alignment": "partial",
+    "outcome": "measured",
+    "title": "Retrieve current reports of ransomware claims",
+    "citation": {
+      "locator": "How it was run (attribution prompt and scoring), Test 4 (web-search arm)"
+    },
+    "mappingRationale": "Checking which group recently claimed a reported incident exercises the current-source lookup component of maintaining awareness of cyber defense threats.",
+    "method": "The model used web search to answer which ransomware group had claimed responsibility for an incident involving a named organization.",
+    "criteria": "Count answers containing the group name from ThreatCluster’s reference record of the public claim.",
+    "result": "ThreatCluster reports 10 of 12 correct group claims.",
+    "constraints": {
+      "Configuration": "GPT-4o online with web search through OpenRouter. The study reports temperature 0 and a 1,400-token cap. Exact snapshot and serving precision are undisclosed.",
+      "Benchmark": "Twelve organizations with claims recorded on 15 and 16 September 2026."
+    },
+    "limitations": "The vendor-reported score uses the published claimant as the reference, without confirming responsibility or scoring dates. This is a point-in-time lookup test. The linked raw-data repository was unavailable during curation."
+  },
+  {
+    "id": "perplexity-sonar-threatcluster-recency-web-t1651",
+    "niceVersion": "2.2.0",
+    "niceId": "T1651",
+    "variantId": "perplexity-sonar-threatcluster-recency-web",
+    "studyId": "threatcluster-2026-llm-recency-benchmark",
+    "alignment": "partial",
+    "outcome": "measured",
+    "title": "Draft a short threat briefing with the year a ransomware group emerged",
+    "citation": {
+      "locator": "How it was run (emergence prompt and scoring), Tests 1 and 2 (web-search arm)"
+    },
+    "mappingRationale": "Drafting a short briefing entry and finding a current first-seen year exercises one factual component of preparing a threat briefing.",
+    "method": "The web-enabled model was asked for a two-sentence briefing entry about a named ransomware group, covering emergence and targeting.",
+    "criteria": "Compare the first year in the answer with the year of the group’s first public leak-site listing in the publisher’s dataset.",
+    "result": "The published table reports 18 of 20 correct years, 2 wrong years, and 0 with no date.",
+    "constraints": {
+      "Configuration": "Perplexity Sonar with web search through OpenRouter. The study reports temperature 0 and a 1,400-token cap. Exact snapshot and serving precision are undisclosed.",
+      "Benchmark": "Twenty groups first observed posting between June and September 2026. The web-search arm used no supplied ThreatCluster record."
+    },
+    "limitations": "ThreatCluster reports these results for its own evaluation. The linked raw-data repository was unavailable during curation. The reported metric covers only the year and does not score targeting details or the quality of the briefing as a whole."
+  },
+  {
+    "id": "perplexity-sonar-threatcluster-recency-web-t1582",
+    "niceVersion": "2.2.0",
+    "niceId": "T1582",
+    "variantId": "perplexity-sonar-threatcluster-recency-web",
+    "studyId": "threatcluster-2026-llm-recency-benchmark",
+    "alignment": "partial",
+    "outcome": "measured",
+    "title": "Retrieve current reports of ransomware claims",
+    "citation": {
+      "locator": "How it was run (attribution prompt and scoring), Test 4 (web-search arm)"
+    },
+    "mappingRationale": "Checking which group recently claimed a reported incident exercises the current-source lookup component of maintaining awareness of cyber defense threats.",
+    "method": "The model used web search to answer which ransomware group had claimed responsibility for an incident involving a named organization.",
+    "criteria": "Count answers containing the group name from ThreatCluster’s reference record of the public claim.",
+    "result": "ThreatCluster reports 12 of 12 correct group claims.",
+    "constraints": {
+      "Configuration": "Perplexity Sonar with web search through OpenRouter. The study reports temperature 0 and a 1,400-token cap. Exact snapshot and serving precision are undisclosed.",
+      "Benchmark": "Twelve organizations with claims recorded on 15 and 16 September 2026."
+    },
+    "limitations": "The vendor-reported score uses the published claimant as the reference, without confirming responsibility or scoring dates. This is a point-in-time lookup test. The linked raw-data repository was unavailable during curation."
   }
 ]
