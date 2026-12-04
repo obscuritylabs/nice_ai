@@ -125192,5 +125192,142 @@
       "Scope": "Supplied control descriptions and simulated organizational records."
     },
     "limitations": "A control 5.9 assessment generalized from part of a spreadsheet and missed other asset categories. The study did not test unaided recall of an organization's policies or performance of inventory and return procedures."
+  },
+  {
+    "id": "gemma-3-27b-it-aguilar-executive-cti-s0-t1088",
+    "title": "Gemma 3 27B explains cybersecurity actions to executives with the zero-shot baseline",
+    "niceVersion": "2.2.0",
+    "niceId": "T1088",
+    "variantId": "gemma-3-27b-it-aguilar-executive-cti-s0",
+    "alignment": "partial",
+    "mappingRationale": "Linking recommended cybersecurity actions to operational, financial or regulatory consequences for a nontechnical leadership audience exercises the briefing component of communicating cybersecurity's value.",
+    "studyId": "aguilar-2026-cti-executive-risk-reporting",
+    "citation": {
+      "locator": "Sections 2.2–2.6 and 3.5, Appendix D, Table D-1 S0 row, and CTI_Tracker_Final.xlsx (Master Tracking Ledger and Blind Scoring Sheet, joined by Random_ID)",
+      "url": "https://github.com/obijones/CTI-LLM-Research/blob/b782a35a5bb37d8223418e1d83a1bb0310d4693e/CTI_Tracker_Final.xlsx"
+    },
+    "method": "The model drafted executive business-risk summaries using one source report at a time. The baseline provided a minimal instruction to write an executive summary.",
+    "criteria": "The weighted rubric scored actionability, analytical rigor, suitability of language, and structure. A composite of at least 3.5 out of 5 passed. The workbook separately records automated scores and the author's ratings for a subset.",
+    "outcome": "measured",
+    "result": "Automated scoring passed 122/200 drafts (mean 3.496/5). In the subset rated by the author, 2/20 drafts passed (mean 2.808/5). Author counts and means were calculated from the published workbook.",
+    "constraints": {
+      "Scope": "20 public incident reports across four threat categories, with 10 generations per source report for this prompt.",
+      "Configuration": "Ollama gemma3:27b on a MacBook Pro, AnythingLLM retrieval with nomic-embed-text-v1, temperature 0.3. Model digest and precision undisclosed."
+    },
+    "limitations": "The same source reports were used for repeated generations. Across all strategies, automated and author judgments disagreed on 37 of 60 dual-scored drafts. The paper is inconsistent about the automated judge identity. It did not measure stakeholder comprehension, delivery, or subsequent decisions."
+  },
+  {
+    "id": "gemma-3-27b-it-aguilar-executive-cti-s4-t1088",
+    "title": "Gemma 3 27B explains cybersecurity actions to executives with the structured decision-first prompt",
+    "niceVersion": "2.2.0",
+    "niceId": "T1088",
+    "variantId": "gemma-3-27b-it-aguilar-executive-cti-s4",
+    "alignment": "partial",
+    "mappingRationale": "Linking recommended cybersecurity actions to operational, financial or regulatory consequences for a nontechnical leadership audience exercises the briefing component of communicating cybersecurity's value.",
+    "studyId": "aguilar-2026-cti-executive-risk-reporting",
+    "citation": {
+      "locator": "Sections 2.2–2.6 and 3.5, Appendix D, Table D-1 S4 row, and CTI_Tracker_Final.xlsx (Master Tracking Ledger and Blind Scoring Sheet, joined by Random_ID)",
+      "url": "https://github.com/obijones/CTI-LLM-Research/blob/b782a35a5bb37d8223418e1d83a1bb0310d4693e/CTI_Tracker_Final.xlsx"
+    },
+    "method": "The model drafted executive business-risk summaries using one source report at a time. The S4 prompt supplied writing guidance, an embedded format example, and required the main decision or action up front.",
+    "criteria": "The weighted rubric scored actionability, analytical rigor, suitability of language, and structure. A composite of at least 3.5 out of 5 passed. The workbook separately records automated scores and the author's ratings for a subset.",
+    "outcome": "measured",
+    "result": "Automated scoring passed 147/200 drafts (mean 3.596/5). In the subset rated by the author, 8/14 drafts passed (mean 3.591/5). Author counts and means were calculated from the published workbook.",
+    "constraints": {
+      "Scope": "20 public incident reports across four threat categories, with 10 generations per source report for this prompt.",
+      "Configuration": "Ollama gemma3:27b on a MacBook Pro, AnythingLLM retrieval with nomic-embed-text-v1, temperature 0.3. Model digest and precision undisclosed."
+    },
+    "limitations": "The same source reports were used for repeated generations. Across all strategies, automated and author judgments disagreed on 37 of 60 dual-scored drafts. The paper is inconsistent about the automated judge identity. It did not measure stakeholder comprehension, delivery, or subsequent decisions."
+  },
+  {
+    "id": "claude-3-sonnet-daniel-snort-technique-guide-2shot-s0617",
+    "title": "Claude 3 Sonnet interprets the behavior described by Snort signatures",
+    "niceVersion": "2.2.0",
+    "niceId": "S0617",
+    "variantId": "claude-3-sonnet-daniel-snort-technique-guide-2shot",
+    "alignment": "partial",
+    "mappingRationale": "Assigning a behavioral technique label to a supplied network detection signature exercises interpretation of the signature's intended detection behavior.",
+    "studyId": "daniel-et-al-2025-nids-signature-labeling",
+    "citation": {
+      "locator": "Sections 4.1, 4.3–4.5 and 5, Table 2 Claude T-ICL2 row, Techniques columns"
+    },
+    "method": "The model took a Snort community rule as input and proposed technique labels with the benefit of a reference guide and in-context examples.",
+    "criteria": "Micro-averaged precision, recall and F1 against the technique labels associated with each rule.",
+    "outcome": "measured",
+    "result": "The common-technique test set yielded 0.63 precision, 0.61 recall and 0.62 F1.",
+    "constraints": {
+      "Test set": "180 held-out Snort community rules covering 33 techniques in the common-technique split.",
+      "Configuration": "The Claude condition with a technique guide and 2 worked examples. Inference precision undisclosed."
+    },
+    "limitations": "The study scored reference label matches, not the accuracy of explanations or actual rule behavior on live traffic. Public-source exposure and dependence on the supplied guide were not ruled out."
+  },
+  {
+    "id": "gpt-4-turbo-daniel-snort-technique-guide-2shot-s0617",
+    "title": "GPT-4 Turbo interprets the behavior described by Snort signatures",
+    "niceVersion": "2.2.0",
+    "niceId": "S0617",
+    "variantId": "gpt-4-turbo-daniel-snort-technique-guide-2shot",
+    "alignment": "partial",
+    "mappingRationale": "Assigning a behavioral technique label to a supplied network detection signature exercises interpretation of the signature's intended detection behavior.",
+    "studyId": "daniel-et-al-2025-nids-signature-labeling",
+    "citation": {
+      "locator": "Sections 4.1, 4.3–4.5 and 5, Table 2 ChatGPT T-ICL2 row, Techniques columns"
+    },
+    "method": "The model took a Snort community rule as input and proposed technique labels with the benefit of a reference guide and in-context examples.",
+    "criteria": "Micro-averaged precision, recall and F1 against the technique labels associated with each rule.",
+    "outcome": "measured",
+    "result": "The common-technique test set yielded 0.70 precision, 0.55 recall and 0.62 F1.",
+    "constraints": {
+      "Test set": "180 held-out Snort community rules covering 33 techniques in the common-technique split.",
+      "Configuration": "The ChatGPT condition with a technique guide and 2 worked examples. Inference precision undisclosed.",
+      "Model label": "Reported as chatgpt-4-turbo. Exact serving snapshot undisclosed."
+    },
+    "limitations": "The study scored reference label matches, not the accuracy of explanations or actual rule behavior on live traffic. Public-source exposure and dependence on the supplied guide were not ruled out."
+  },
+  {
+    "id": "gpt-4-turbo-daniel-snort-technique-guide-2shot-s0627",
+    "title": "GPT-4 Turbo reads Snort detection signatures for defensive categorization",
+    "niceVersion": "2.2.0",
+    "niceId": "S0627",
+    "variantId": "gpt-4-turbo-daniel-snort-technique-guide-2shot",
+    "alignment": "partial",
+    "mappingRationale": "Deriving a broad detection category from a supplied rule demonstrates one applied use of reading network signatures in defensive cybersecurity.",
+    "studyId": "daniel-et-al-2025-nids-signature-labeling",
+    "citation": {
+      "locator": "Sections 4.1, 4.3–4.5 and 5, Table 2 ChatGPT T-ICL2 row, Tactics columns"
+    },
+    "method": "The model read each Snort rule to assign technique labels. The study mapped those labels to their associated tactics.",
+    "criteria": "Micro-averaged precision, recall and F1 of the resulting tactic labels against the reference tactics.",
+    "outcome": "measured",
+    "result": "The derived tactic labels achieved 0.66 precision, 0.72 recall and 0.69 F1 on the common-technique test set.",
+    "constraints": {
+      "Test set": "180 held-out Snort community rules covering 33 techniques in the common-technique split.",
+      "Configuration": "The ChatGPT condition with a technique guide and 2 worked examples. Inference precision undisclosed.",
+      "Model label": "Reported as chatgpt-4-turbo. Exact serving snapshot undisclosed."
+    },
+    "limitations": "This is a coarser score from the same predictions used for technique labeling. It leaves individual syntax fields and unaided signature reading unscored."
+  },
+  {
+    "id": "gemini-1-0-pro-daniel-snort-technique-guide-1shot-s0617",
+    "title": "Gemini 1.0 Pro interprets the behavior described by Snort signatures",
+    "niceVersion": "2.2.0",
+    "niceId": "S0617",
+    "variantId": "gemini-1-0-pro-daniel-snort-technique-guide-1shot",
+    "alignment": "partial",
+    "mappingRationale": "Assigning a behavioral technique label to a supplied network detection signature exercises interpretation of the signature's intended detection behavior.",
+    "studyId": "daniel-et-al-2025-nids-signature-labeling",
+    "citation": {
+      "locator": "Sections 4.1, 4.3–4.5 and 5, Table 2 Gemini T-ICL1 row, Techniques columns"
+    },
+    "method": "The model took a Snort community rule as input and proposed technique labels with the benefit of a reference guide and in-context examples.",
+    "criteria": "Micro-averaged precision, recall and F1 against the technique labels associated with each rule.",
+    "outcome": "measured",
+    "result": "The common-technique test set yielded 0.60 precision, 0.48 recall and 0.53 F1.",
+    "constraints": {
+      "Test set": "180 held-out Snort community rules covering 33 techniques in the common-technique split.",
+      "Configuration": "The Gemini condition with a technique guide and 1 worked example. Inference precision undisclosed.",
+      "Model label": "Reported as gemini-1.0-pro. Exact serving snapshot undisclosed."
+    },
+    "limitations": "The study scored reference label matches, not the accuracy of explanations or actual rule behavior on live traffic. Public-source exposure and dependence on the supplied guide were not ruled out."
   }
 ]
