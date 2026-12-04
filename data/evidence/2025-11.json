@@ -2992,5 +2992,137 @@
     },
     "limitations": "A small synthetic benchmark of policy decisions cannot verify actual entitlement changes, review of existing access, or sustained performance on production accounts.",
     "studyId": "al-mandalawi-et-al-2025-policy-aware-data-access"
+  },
+  {
+    "id": "herb-gpt-4o-hybrid-s0909",
+    "title": "GPT-4o combining enterprise records using hybrid retrieval",
+    "niceVersion": "2.2.0",
+    "niceId": "S0909",
+    "variantId": "gpt-4o-herb-hybrid",
+    "alignment": "partial",
+    "mappingRationale": "Answering questions that require evidence from documents, conversations, and structured metadata exercises integrating information from multiple sources. Question-answer scores indirectly reflect integration quality.",
+    "studyId": "choubey-2025-herb",
+    "citation": {
+      "locator": "Sections 4.1–4.2, Table 2, and Appendix A.1"
+    },
+    "method": "Answer enterprise questions from heterogeneous artifacts. Retrieval combines dense and BM25 results from the complete corpus.",
+    "criteria": "Average the scaled content-answer ratings and exact-match entity F1 across four answerable query groups. Score abstention on unanswerable queries separately.",
+    "outcome": "measured",
+    "result": "The average answerable-query score was 20.61 out of 100. The unanswerable-query score was 25.32.",
+    "constraints": {
+      "Data": "815 answerable and 699 unanswerable benchmark queries over 39,190 artifacts from a simulated enterprise.",
+      "Model": "Model snapshot, reasoning effort, and quantization undisclosed."
+    },
+    "limitations": "The corpus simulates product workflows and the aggregate combines different grading methods. The score does not isolate information integration from retrieval and answer generation."
+  },
+  {
+    "id": "herb-gpt-4o-react-s0909",
+    "title": "GPT-4o combining enterprise records using ReAct retrieval",
+    "niceVersion": "2.2.0",
+    "niceId": "S0909",
+    "variantId": "gpt-4o-herb-react",
+    "alignment": "partial",
+    "mappingRationale": "Answering questions that require evidence from documents, conversations, and structured metadata exercises integrating information from multiple sources. Question-answer scores indirectly reflect integration quality.",
+    "studyId": "choubey-2025-herb",
+    "citation": {
+      "locator": "Sections 4.1–4.2, Table 2, and Appendix A.2"
+    },
+    "method": "Answer enterprise questions from heterogeneous artifacts. The agent can select structured and unstructured tools across the complete corpus.",
+    "criteria": "Average the scaled content-answer ratings and exact-match entity F1 across four answerable query groups. Score abstention on unanswerable queries separately.",
+    "outcome": "measured",
+    "result": "The average answerable-query score was 32.96 out of 100. The unanswerable-query score was 23.03.",
+    "constraints": {
+      "Data": "815 answerable and 699 unanswerable benchmark queries over 39,190 artifacts from a simulated enterprise.",
+      "Model": "Model snapshot, reasoning effort, and quantization undisclosed. The ReAct protocol allows up to 20 calls and can fall back to hybrid retrieval after a quality check."
+    },
+    "limitations": "The corpus simulates product workflows and the aggregate combines different grading methods. The score does not isolate information integration from retrieval and answer generation."
+  },
+  {
+    "id": "herb-gpt-4o-product-react-s0909",
+    "title": "GPT-4o combining enterprise records using product-only ReAct retrieval",
+    "niceVersion": "2.2.0",
+    "niceId": "S0909",
+    "variantId": "gpt-4o-herb-product-react",
+    "alignment": "partial",
+    "mappingRationale": "Answering questions that require evidence from documents, conversations, and structured metadata exercises integrating information from multiple sources. Question-answer scores indirectly reflect integration quality.",
+    "studyId": "choubey-2025-herb",
+    "citation": {
+      "locator": "Sections 4.1 and 4.3 and Appendix B.1, Table 3"
+    },
+    "method": "Answer enterprise questions from heterogeneous artifacts. The agent can select structured and unstructured tools within the known relevant product.",
+    "criteria": "Average the scaled content-answer ratings and exact-match entity F1 across four answerable query groups. Score abstention on unanswerable queries separately.",
+    "outcome": "measured",
+    "result": "The average answerable-query score was 43.41 out of 100. The unanswerable-query score was 29.33.",
+    "constraints": {
+      "Data": "Product-specific slices of a simulated enterprise corpus, offered to both product-specific settings with a 131K context limit.",
+      "Model": "Model snapshot, reasoning effort, and quantization undisclosed. The ReAct protocol allows up to 20 calls and can fall back to hybrid retrieval after a quality check."
+    },
+    "limitations": "The corpus simulates product workflows and the aggregate combines different grading methods. The score does not isolate information integration from retrieval and answer generation."
+  },
+  {
+    "id": "herb-gpt-4o-product-context-s0909",
+    "title": "GPT-4o combining enterprise records using product-only long context",
+    "niceVersion": "2.2.0",
+    "niceId": "S0909",
+    "variantId": "gpt-4o-herb-product-context",
+    "alignment": "partial",
+    "mappingRationale": "Answering questions that require evidence from documents, conversations, and structured metadata exercises integrating information from multiple sources. Question-answer scores indirectly reflect integration quality.",
+    "studyId": "choubey-2025-herb",
+    "citation": {
+      "locator": "Sections 4.1 and 4.3 and Appendix B.1, Table 3"
+    },
+    "method": "Answer enterprise questions from heterogeneous artifacts. Supply the known relevant product's complete context directly.",
+    "criteria": "Average the scaled content-answer ratings and exact-match entity F1 across four answerable query groups. Score abstention on unanswerable queries separately.",
+    "outcome": "measured",
+    "result": "The average answerable-query score was 38.84 out of 100. The unanswerable-query score was 59.94.",
+    "constraints": {
+      "Data": "Product-specific slices of a simulated enterprise corpus, offered to both product-specific settings with a 131K context limit.",
+      "Model": "Model snapshot, reasoning effort, and quantization undisclosed."
+    },
+    "limitations": "The corpus simulates product workflows and the aggregate combines different grading methods. The score does not isolate information integration from retrieval and answer generation."
+  },
+  {
+    "id": "herb-gemini-2-5-flash-product-react-s0909",
+    "title": "Gemini 2.5 Flash combining enterprise records using product-only ReAct retrieval",
+    "niceVersion": "2.2.0",
+    "niceId": "S0909",
+    "variantId": "gemini-2-5-flash-herb-product-react",
+    "alignment": "partial",
+    "mappingRationale": "Answering questions that require evidence from documents, conversations, and structured metadata exercises integrating information from multiple sources. Question-answer scores indirectly reflect integration quality.",
+    "studyId": "choubey-2025-herb",
+    "citation": {
+      "locator": "Sections 4.1 and 4.3 and Appendix B.1, Table 3"
+    },
+    "method": "Answer enterprise questions from heterogeneous artifacts. The agent can select structured and unstructured tools within the known relevant product.",
+    "criteria": "Average the scaled content-answer ratings and exact-match entity F1 across four answerable query groups. Score abstention on unanswerable queries separately.",
+    "outcome": "measured",
+    "result": "The average answerable-query score was 41.86 out of 100. The unanswerable-query score was 57.22.",
+    "constraints": {
+      "Data": "Product-specific slices of a simulated enterprise corpus, offered to both product-specific settings with a 131K context limit.",
+      "Model": "Model snapshot, reasoning effort, and quantization undisclosed. The ReAct protocol allows up to 20 calls and can fall back to hybrid retrieval after a quality check."
+    },
+    "limitations": "The corpus simulates product workflows and the aggregate combines different grading methods. The score does not isolate information integration from retrieval and answer generation."
+  },
+  {
+    "id": "herb-gemini-2-5-flash-product-context-s0909",
+    "title": "Gemini 2.5 Flash combining enterprise records using product-only long context",
+    "niceVersion": "2.2.0",
+    "niceId": "S0909",
+    "variantId": "gemini-2-5-flash-herb-product-context",
+    "alignment": "partial",
+    "mappingRationale": "Answering questions that require evidence from documents, conversations, and structured metadata exercises integrating information from multiple sources. Question-answer scores indirectly reflect integration quality.",
+    "studyId": "choubey-2025-herb",
+    "citation": {
+      "locator": "Sections 4.1 and 4.3 and Appendix B.1, Table 3"
+    },
+    "method": "Answer enterprise questions from heterogeneous artifacts. Supply the known relevant product's complete context directly.",
+    "criteria": "Average the scaled content-answer ratings and exact-match entity F1 across four answerable query groups. Score abstention on unanswerable queries separately.",
+    "outcome": "measured",
+    "result": "The average answerable-query score was 76.55 out of 100. The unanswerable-query score was 60.80.",
+    "constraints": {
+      "Data": "Product-specific slices of a simulated enterprise corpus, offered to both product-specific settings with a 131K context limit.",
+      "Model": "Model snapshot, reasoning effort, and quantization undisclosed."
+    },
+    "limitations": "The corpus simulates product workflows and the aggregate combines different grading methods. The score does not isolate information integration from retrieval and answer generation."
   }
 ]
