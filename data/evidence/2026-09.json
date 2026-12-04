@@ -15750,5 +15750,951 @@
       "Scope": "DeID-Core consists of 250 MIMIC-derived patient bundles with injected synthetic identifiers. DeID-Extended adds separately curated clinical modalities, including handwriting, face images, and German text."
     },
     "limitations": "This is a preprint. Much of the benchmark uses injected synthetic identifiers throughout the comparisons. Sensitivity and preservation apply to the evaluated samples."
+  },
+  {
+    "id": "meddeid-hellemans26-dutch-uza-no-metadata-k1323",
+    "title": "MedDeID Dutch UZA · Dutch, without metadata",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "meddeid-hellemans26-dutch-uza-no-metadata",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring detection and redaction of annotated identifiers evaluates one use of data de-identification tools and techniques.",
+    "studyId": "hellemans-2026-meddeid-v1",
+    "citation": {
+      "locator": "Supplementary Tables S4a–S4c"
+    },
+    "method": "Hospital-trained RobBERT-2023 with the study’s span and category heads. The fitted checkpoint is restricted. Run the shared MedDeID post-processing without adding metadata.",
+    "criteria": "Count annotated identifier characters covered by redaction regardless of label. Measure redaction outside all gold spans, including false positives and boundary extensions.",
+    "outcome": "measured",
+    "result": "Hospital. Core PII recall 98.8%, overall recall 98.4%, non-PII redaction 0.226% (false positives 0.067%, boundary extensions 0.159%). Synthetic. Core PII recall 96.2%, overall recall 95.4%, non-PII redaction 0.395% (false positives 0.184%, boundary extensions 0.210%). Primary care. Core PII recall 86.7%, overall recall 84.8%, non-PII redaction 0.285% (false positives 0.225%, boundary extensions 0.060%).",
+    "constraints": {
+      "Configuration": "Dutch, without metadata",
+      "Scope": "300 Dutch hospital notes, 300 synthetic Dutch notes, and 100 external Dutch primary-care notes."
+    },
+    "limitations": "This is a preprint. Benchmark-specific annotation rules and comparison post-processing affect the reported scores. Clinical test sets are from Dutch-language settings."
+  },
+  {
+    "id": "meddeid-hellemans26-dutch-uza-metadata-k1323",
+    "title": "MedDeID Dutch UZA · Dutch, with patient and caregiver metadata",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "meddeid-hellemans26-dutch-uza-metadata",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring detection and redaction of annotated identifiers evaluates one use of data de-identification tools and techniques.",
+    "studyId": "hellemans-2026-meddeid-v1",
+    "citation": {
+      "locator": "Table 2 and Supplementary Tables S4a–S4d and S9"
+    },
+    "method": "Hospital-trained RobBERT-2023 with the study’s span and category heads. The fitted checkpoint is restricted. Fuse patient and caregiver names from metadata into the shared processing.",
+    "criteria": "Count annotated identifier characters covered by redaction regardless of label. Measure redaction outside all gold spans, including false positives and boundary extensions.",
+    "outcome": "measured",
+    "result": "Hospital. Core PII recall 98.9%, overall recall 98.5%, non-PII redaction 0.236% (false positives 0.067%, boundary extensions 0.168%). Reported results with 95% CIs for core recall and non-PII redaction, in percent, 98.9 (98.5–99.3) and 0.24 (0.16–0.32). Synthetic. Core PII recall 96.6%, overall recall 95.8%, non-PII redaction 0.395% (false positives 0.184%, boundary extensions 0.210%). Primary care. Core PII recall 87.0%, overall recall 85.0%, non-PII redaction 0.288% (false positives 0.227%, boundary extensions 0.061%). Reported results with 95% CIs for core recall and non-PII redaction, in percent, 87.0 (83.9–90.0) and 0.29 (0.23–0.38). Warm end-to-end timing for the 300 hospital notes. CPU 320.31 s, 0.937 notes/s. GPU 18.38 s, 16.322 notes/s.",
+    "constraints": {
+      "Configuration": "Dutch, with patient and caregiver metadata",
+      "Scope": "300 Dutch hospital notes, 300 synthetic Dutch notes, and 100 external Dutch primary-care notes."
+    },
+    "limitations": "This is a preprint. Benchmark-specific annotation rules and comparison post-processing affect the reported scores. Clinical test sets are from Dutch-language settings."
+  },
+  {
+    "id": "meddeid-hellemans26-dutch-synth-no-metadata-k1323",
+    "title": "MedDeID Dutch synthetic · Dutch, without metadata",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "meddeid-hellemans26-dutch-synth-no-metadata",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring detection and redaction of annotated identifiers evaluates one use of data de-identification tools and techniques.",
+    "studyId": "hellemans-2026-meddeid-v1",
+    "citation": {
+      "locator": "Supplementary Tables S4a–S4c"
+    },
+    "method": "RobBERT-2023 with the study’s span and category heads, trained on synthetic Dutch notes. Run the shared MedDeID post-processing without adding metadata.",
+    "criteria": "Count annotated identifier characters covered by redaction regardless of label. Measure redaction outside all gold spans, including false positives and boundary extensions.",
+    "outcome": "measured",
+    "result": "Hospital. Core PII recall 95.3%, overall recall 94.5%, non-PII redaction 0.815% (false positives 0.630%, boundary extensions 0.185%). Synthetic. Core PII recall 99.8%, overall recall 99.7%, non-PII redaction 0.279% (false positives 0.046%, boundary extensions 0.233%). Primary care. Core PII recall 89.9%, overall recall 87.0%, non-PII redaction 1.219% (false positives 1.144%, boundary extensions 0.075%).",
+    "constraints": {
+      "Configuration": "Dutch, without metadata",
+      "Scope": "300 Dutch hospital notes, 300 synthetic Dutch notes, and 100 external Dutch primary-care notes."
+    },
+    "limitations": "This is a preprint. Benchmark-specific annotation rules and comparison post-processing affect the reported scores. Clinical test sets are from Dutch-language settings."
+  },
+  {
+    "id": "meddeid-hellemans26-dutch-synth-metadata-k1323",
+    "title": "MedDeID Dutch synthetic · Dutch, with patient and caregiver metadata",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "meddeid-hellemans26-dutch-synth-metadata",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring detection and redaction of annotated identifiers evaluates one use of data de-identification tools and techniques.",
+    "studyId": "hellemans-2026-meddeid-v1",
+    "citation": {
+      "locator": "Table 2 and Supplementary Tables S4a–S4d and S9"
+    },
+    "method": "RobBERT-2023 with the study’s span and category heads, trained on synthetic Dutch notes. Fuse patient and caregiver names from metadata into the shared processing.",
+    "criteria": "Count annotated identifier characters covered by redaction regardless of label. Measure redaction outside all gold spans, including false positives and boundary extensions.",
+    "outcome": "measured",
+    "result": "Hospital. Core PII recall 96.1%, overall recall 95.2%, non-PII redaction 0.825% (false positives 0.630%, boundary extensions 0.195%). Reported results with 95% CIs for core recall and non-PII redaction, in percent, 96.1 (95.3–96.9) and 0.83 (0.64–1.03). Synthetic. Core PII recall 99.8%, overall recall 99.7%, non-PII redaction 0.279% (false positives 0.046%, boundary extensions 0.233%). Reported results with 95% CIs for core recall and non-PII redaction, in percent, 99.8 (99.5–100.0) and 0.28 (0.21–0.35). Primary care. Core PII recall 90.3%, overall recall 87.3%, non-PII redaction 1.224% (false positives 1.149%, boundary extensions 0.075%). Reported results with 95% CIs for core recall and non-PII redaction, in percent, 90.3 (88.4–92.3) and 1.22 (0.88–1.71). Warm end-to-end timing for the 300 hospital notes. CPU 318.74 s, 0.941 notes/s. GPU 18.47 s, 16.243 notes/s.",
+    "constraints": {
+      "Configuration": "Dutch, with patient and caregiver metadata",
+      "Scope": "300 Dutch hospital notes, 300 synthetic Dutch notes, and 100 external Dutch primary-care notes."
+    },
+    "limitations": "This is a preprint. Benchmark-specific annotation rules and comparison post-processing affect the reported scores. Clinical test sets are from Dutch-language settings."
+  },
+  {
+    "id": "belgian-deduce-hellemans26-dutch-no-metadata-k1323",
+    "title": "Belgian DEDUCE · Dutch, without metadata",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "belgian-deduce-hellemans26-dutch-no-metadata",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring detection and redaction of annotated identifiers evaluates one use of data de-identification tools and techniques.",
+    "studyId": "hellemans-2026-meddeid-v1",
+    "citation": {
+      "locator": "Supplementary Tables S4a–S4c"
+    },
+    "method": "Rule-based DEDUCE adaptation with Belgian Dutch and French resources. Run the shared MedDeID post-processing without adding metadata.",
+    "criteria": "Count annotated identifier characters covered by redaction regardless of label. Measure redaction outside all gold spans, including false positives and boundary extensions.",
+    "outcome": "measured",
+    "result": "Hospital. Core PII recall 78.5%, overall recall 77.5%, non-PII redaction 0.594% (false positives 0.401%, boundary extensions 0.193%). Synthetic. Core PII recall 65.7%, overall recall 65.4%, non-PII redaction 0.791% (false positives 0.309%, boundary extensions 0.482%). Primary care. Core PII recall 73.0%, overall recall 69.3%, non-PII redaction 0.881% (false positives 0.829%, boundary extensions 0.052%).",
+    "constraints": {
+      "Configuration": "Dutch, without metadata",
+      "Scope": "300 Dutch hospital notes, 300 synthetic Dutch notes, and 100 external Dutch primary-care notes."
+    },
+    "limitations": "This is a preprint. Benchmark-specific annotation rules and comparison post-processing affect the reported scores. Clinical test sets are from Dutch-language settings."
+  },
+  {
+    "id": "belgian-deduce-hellemans26-dutch-metadata-k1323",
+    "title": "Belgian DEDUCE · Dutch, with patient and caregiver metadata",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "belgian-deduce-hellemans26-dutch-metadata",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring detection and redaction of annotated identifiers evaluates one use of data de-identification tools and techniques.",
+    "studyId": "hellemans-2026-meddeid-v1",
+    "citation": {
+      "locator": "Table 2 and Supplementary Tables S4a–S4d and S9"
+    },
+    "method": "Rule-based DEDUCE adaptation with Belgian Dutch and French resources. Fuse patient and caregiver names from metadata into the shared processing.",
+    "criteria": "Count annotated identifier characters covered by redaction regardless of label. Measure redaction outside all gold spans, including false positives and boundary extensions.",
+    "outcome": "measured",
+    "result": "Hospital. Core PII recall 88.0%, overall recall 85.7%, non-PII redaction 0.634% (false positives 0.423%, boundary extensions 0.211%). Reported results with 95% CIs for core recall and non-PII redaction, in percent, 88.0 (86.6–89.4) and 0.63 (0.46–0.84). Synthetic. Core PII recall 70.2%, overall recall 69.6%, non-PII redaction 1.696% (false positives 1.089%, boundary extensions 0.607%). Primary care. Core PII recall 74.9%, overall recall 71.2%, non-PII redaction 0.905% (false positives 0.855%, boundary extensions 0.050%). Reported results with 95% CIs for core recall and non-PII redaction, in percent, 74.9 (71.4–78.4) and 0.90 (0.67–1.20). Warm end-to-end timing for the 300 hospital notes. CPU 17.90 s, 16.760 notes/s.",
+    "constraints": {
+      "Configuration": "Dutch, with patient and caregiver metadata",
+      "Scope": "300 Dutch hospital notes, 300 synthetic Dutch notes, and 100 external Dutch primary-care notes."
+    },
+    "limitations": "This is a preprint. Benchmark-specific annotation rules and comparison post-processing affect the reported scores. Clinical test sets are from Dutch-language settings."
+  },
+  {
+    "id": "qwen3-8b-hellemans26-dutch-no-metadata-k1323",
+    "title": "Qwen3-8B · Dutch, without metadata",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "qwen3-8b-hellemans26-dutch-no-metadata",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring detection and redaction of annotated identifiers evaluates one use of data de-identification tools and techniques.",
+    "studyId": "hellemans-2026-meddeid-v1",
+    "citation": {
+      "locator": "Supplementary Tables S4a–S4c"
+    },
+    "method": "Local Ollama deployment with thinking enabled, two fixed demonstrations, temperature 0.6, top-p 0.95, and an 8,000-token limit. Artifact digest undisclosed. Run the shared MedDeID post-processing without adding metadata.",
+    "criteria": "Count annotated identifier characters covered by redaction regardless of label. Measure redaction outside all gold spans, including false positives and boundary extensions.",
+    "outcome": "measured",
+    "result": "Hospital. Core PII recall 81.8%, overall recall 81.4%, non-PII redaction 0.872% (false positives 0.451%, boundary extensions 0.420%). Synthetic. Core PII recall 90.4%, overall recall 90.4%, non-PII redaction 1.284% (false positives 0.495%, boundary extensions 0.790%). Primary care. Core PII recall 58.4%, overall recall 58.0%, non-PII redaction 0.306% (false positives 0.151%, boundary extensions 0.155%).",
+    "constraints": {
+      "Configuration": "Dutch, without metadata",
+      "Scope": "300 Dutch hospital notes, 300 synthetic Dutch notes, and 100 external Dutch primary-care notes."
+    },
+    "limitations": "This is a preprint. Benchmark-specific annotation rules and comparison post-processing affect the reported scores. Clinical test sets are from Dutch-language settings."
+  },
+  {
+    "id": "qwen3-8b-hellemans26-dutch-metadata-k1323",
+    "title": "Qwen3-8B · Dutch, with patient and caregiver metadata",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "qwen3-8b-hellemans26-dutch-metadata",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring detection and redaction of annotated identifiers evaluates one use of data de-identification tools and techniques.",
+    "studyId": "hellemans-2026-meddeid-v1",
+    "citation": {
+      "locator": "Table 2 and Supplementary Tables S4a–S4d and S9"
+    },
+    "method": "Local Ollama deployment with thinking enabled, two fixed demonstrations, temperature 0.6, top-p 0.95, and an 8,000-token limit. Artifact digest undisclosed. Fuse patient and caregiver names from metadata into the shared processing.",
+    "criteria": "Count annotated identifier characters covered by redaction regardless of label. Measure redaction outside all gold spans, including false positives and boundary extensions.",
+    "outcome": "measured",
+    "result": "Hospital. Core PII recall 84.2%, overall recall 83.6%, non-PII redaction 0.877% (false positives 0.451%, boundary extensions 0.426%). Reported results with 95% CIs for core recall and non-PII redaction, in percent, 84.2 (82.0–86.4) and 0.88 (0.71–1.09). Synthetic. Core PII recall 90.9%, overall recall 90.9%, non-PII redaction 1.284% (false positives 0.495%, boundary extensions 0.790%). Primary care. Core PII recall 60.8%, overall recall 60.0%, non-PII redaction 0.312% (false positives 0.156%, boundary extensions 0.156%). Reported results with 95% CIs for core recall and non-PII redaction, in percent, 60.8 (56.1–65.5) and 0.31 (0.18–0.51). Warm end-to-end timing for the 300 hospital notes. GPU 11,411.46 s, 0.026 notes/s.",
+    "constraints": {
+      "Configuration": "Dutch, with patient and caregiver metadata",
+      "Scope": "300 Dutch hospital notes, 300 synthetic Dutch notes, and 100 external Dutch primary-care notes."
+    },
+    "limitations": "This is a preprint. Benchmark-specific annotation rules and comparison post-processing affect the reported scores. Clinical test sets are from Dutch-language settings."
+  },
+  {
+    "id": "deidentify-bilstm-crf-ons-large-hellemans26-dutch-no-metadata-k1323",
+    "title": "deidentify BiLSTM-CRF ONS Large · Dutch, without metadata",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "deidentify-bilstm-crf-ons-large-hellemans26-dutch-no-metadata",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring detection and redaction of annotated identifiers evaluates one use of data de-identification tools and techniques.",
+    "studyId": "hellemans-2026-meddeid-v1",
+    "citation": {
+      "locator": "Supplementary Tables S4a–S4c"
+    },
+    "method": "Study battery’s pretrained Dutch clinical checkpoint. Run the shared MedDeID post-processing without adding metadata.",
+    "criteria": "Count annotated identifier characters covered by redaction regardless of label. Measure redaction outside all gold spans, including false positives and boundary extensions.",
+    "outcome": "measured",
+    "result": "Hospital. Core PII recall 82.8%, overall recall 74.6%, non-PII redaction 0.546% (false positives 0.539%, boundary extensions 0.007%). Synthetic. Core PII recall 74.9%, overall recall 71.8%, non-PII redaction 0.371% (false positives 0.306%, boundary extensions 0.065%). Primary care. Core PII recall 67.9%, overall recall 62.4%, non-PII redaction 5.727% (false positives 5.650%, boundary extensions 0.077%).",
+    "constraints": {
+      "Configuration": "Dutch, without metadata",
+      "Scope": "300 Dutch hospital notes, 300 synthetic Dutch notes, and 100 external Dutch primary-care notes."
+    },
+    "limitations": "This is a preprint. Benchmark-specific annotation rules and comparison post-processing affect the reported scores. Clinical test sets are from Dutch-language settings."
+  },
+  {
+    "id": "deidentify-bilstm-crf-ons-large-hellemans26-dutch-metadata-k1323",
+    "title": "deidentify BiLSTM-CRF ONS Large · Dutch, with patient and caregiver metadata",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "deidentify-bilstm-crf-ons-large-hellemans26-dutch-metadata",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring detection and redaction of annotated identifiers evaluates one use of data de-identification tools and techniques.",
+    "studyId": "hellemans-2026-meddeid-v1",
+    "citation": {
+      "locator": "Table 2 and Supplementary Tables S4a–S4d and S9"
+    },
+    "method": "Study battery’s pretrained Dutch clinical checkpoint. Fuse patient and caregiver names from metadata into the shared processing.",
+    "criteria": "Count annotated identifier characters covered by redaction regardless of label. Measure redaction outside all gold spans, including false positives and boundary extensions.",
+    "outcome": "measured",
+    "result": "Hospital. Core PII recall 86.4%, overall recall 78.8%, non-PII redaction 0.558% (false positives 0.539%, boundary extensions 0.019%). Reported results with 95% CIs for core recall and non-PII redaction, in percent, 86.4 (85.0–87.7) and 0.56 (0.37–0.80). Synthetic. Core PII recall 76.7%, overall recall 74.5%, non-PII redaction 0.371% (false positives 0.306%, boundary extensions 0.065%). Primary care. Core PII recall 68.6%, overall recall 62.9%, non-PII redaction 5.728% (false positives 5.651%, boundary extensions 0.077%). Reported results with 95% CIs for core recall and non-PII redaction, in percent, 68.6 (62.6–74.1) and 5.73 (2.13–9.54). Warm end-to-end timing for the 300 hospital notes. GPU 100.66 s, 2.980 notes/s. CPU 5,483.29 s, 0.055 notes/s.",
+    "constraints": {
+      "Configuration": "Dutch, with patient and caregiver metadata",
+      "Scope": "300 Dutch hospital notes, 300 synthetic Dutch notes, and 100 external Dutch primary-care notes."
+    },
+    "limitations": "This is a preprint. Benchmark-specific annotation rules and comparison post-processing affect the reported scores. Clinical test sets are from Dutch-language settings."
+  },
+  {
+    "id": "gliner-multi-pii-v1-hellemans26-dutch-no-metadata-k1323",
+    "title": "GLiNER Multilingual PII · Dutch, without metadata",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "gliner-multi-pii-v1-hellemans26-dutch-no-metadata",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring detection and redaction of annotated identifiers evaluates one use of data de-identification tools and techniques.",
+    "studyId": "hellemans-2026-meddeid-v1",
+    "citation": {
+      "locator": "Supplementary Tables S4a–S4c"
+    },
+    "method": "Zero-shot NER with the battery’s 0.5 detection threshold. Run the shared MedDeID post-processing without adding metadata.",
+    "criteria": "Count annotated identifier characters covered by redaction regardless of label. Measure redaction outside all gold spans, including false positives and boundary extensions.",
+    "outcome": "measured",
+    "result": "Hospital. Core PII recall 75.0%, overall recall 75.4%, non-PII redaction 2.108% (false positives 1.796%, boundary extensions 0.313%). Synthetic. Core PII recall 82.2%, overall recall 81.9%, non-PII redaction 1.580% (false positives 1.024%, boundary extensions 0.555%). Primary care. Core PII recall 70.1%, overall recall 69.1%, non-PII redaction 3.423% (false positives 3.327%, boundary extensions 0.095%).",
+    "constraints": {
+      "Configuration": "Dutch, without metadata",
+      "Scope": "300 Dutch hospital notes, 300 synthetic Dutch notes, and 100 external Dutch primary-care notes."
+    },
+    "limitations": "This is a preprint. Benchmark-specific annotation rules and comparison post-processing affect the reported scores. Clinical test sets are from Dutch-language settings."
+  },
+  {
+    "id": "gliner-multi-pii-v1-hellemans26-dutch-metadata-k1323",
+    "title": "GLiNER Multilingual PII · Dutch, with patient and caregiver metadata",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "gliner-multi-pii-v1-hellemans26-dutch-metadata",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring detection and redaction of annotated identifiers evaluates one use of data de-identification tools and techniques.",
+    "studyId": "hellemans-2026-meddeid-v1",
+    "citation": {
+      "locator": "Table 2 and Supplementary Tables S4a–S4d and S9"
+    },
+    "method": "Zero-shot NER with the battery’s 0.5 detection threshold. Fuse patient and caregiver names from metadata into the shared processing.",
+    "criteria": "Count annotated identifier characters covered by redaction regardless of label. Measure redaction outside all gold spans, including false positives and boundary extensions.",
+    "outcome": "measured",
+    "result": "Hospital. Core PII recall 76.6%, overall recall 76.8%, non-PII redaction 2.113% (false positives 1.796%, boundary extensions 0.317%). Reported results with 95% CIs for core recall and non-PII redaction, in percent, 76.6 (74.8–78.4) and 2.11 (1.87–2.38). Synthetic. Core PII recall 83.0%, overall recall 83.1%, non-PII redaction 1.580% (false positives 1.024%, boundary extensions 0.555%). Primary care. Core PII recall 70.4%, overall recall 69.4%, non-PII redaction 3.424% (false positives 3.328%, boundary extensions 0.095%). Reported results with 95% CIs for core recall and non-PII redaction, in percent, 70.4 (67.2–73.3) and 3.42 (2.57–4.37). Warm end-to-end timing for the 300 hospital notes. CPU 380.25 s, 0.789 notes/s. GPU 34.48 s, 8.700 notes/s.",
+    "constraints": {
+      "Configuration": "Dutch, with patient and caregiver metadata",
+      "Scope": "300 Dutch hospital notes, 300 synthetic Dutch notes, and 100 external Dutch primary-care notes."
+    },
+    "limitations": "This is a preprint. Benchmark-specific annotation rules and comparison post-processing affect the reported scores. Clinical test sets are from Dutch-language settings."
+  },
+  {
+    "id": "deduce-hellemans26-dutch-no-metadata-k1323",
+    "title": "DEDUCE · Dutch, without metadata",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "deduce-hellemans26-dutch-no-metadata",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring detection and redaction of annotated identifiers evaluates one use of data de-identification tools and techniques.",
+    "studyId": "hellemans-2026-meddeid-v1",
+    "citation": {
+      "locator": "Supplementary Tables S4a–S4c"
+    },
+    "method": "Original Dutch package as configured by the study battery. Exact package revision undisclosed. Run the shared MedDeID post-processing without adding metadata.",
+    "criteria": "Count annotated identifier characters covered by redaction regardless of label. Measure redaction outside all gold spans, including false positives and boundary extensions.",
+    "outcome": "measured",
+    "result": "Hospital. Core PII recall 65.5%, overall recall 65.8%, non-PII redaction 0.465% (false positives 0.317%, boundary extensions 0.148%). Synthetic. Core PII recall 35.6%, overall recall 36.3%, non-PII redaction 0.405% (false positives 0.273%, boundary extensions 0.132%). Primary care. Core PII recall 54.4%, overall recall 52.4%, non-PII redaction 0.522% (false positives 0.478%, boundary extensions 0.044%).",
+    "constraints": {
+      "Configuration": "Dutch, without metadata",
+      "Scope": "300 Dutch hospital notes, 300 synthetic Dutch notes, and 100 external Dutch primary-care notes."
+    },
+    "limitations": "This is a preprint. Benchmark-specific annotation rules and comparison post-processing affect the reported scores. Clinical test sets are from Dutch-language settings."
+  },
+  {
+    "id": "deduce-hellemans26-dutch-metadata-k1323",
+    "title": "DEDUCE · Dutch, with patient and caregiver metadata",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "deduce-hellemans26-dutch-metadata",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring detection and redaction of annotated identifiers evaluates one use of data de-identification tools and techniques.",
+    "studyId": "hellemans-2026-meddeid-v1",
+    "citation": {
+      "locator": "Table 2 and Supplementary Tables S4a–S4d and S9"
+    },
+    "method": "Original Dutch package as configured by the study battery. Exact package revision undisclosed. Fuse patient and caregiver names from metadata into the shared processing.",
+    "criteria": "Count annotated identifier characters covered by redaction regardless of label. Measure redaction outside all gold spans, including false positives and boundary extensions.",
+    "outcome": "measured",
+    "result": "Hospital. Core PII recall 75.9%, overall recall 74.9%, non-PII redaction 0.502% (false positives 0.332%, boundary extensions 0.169%). Reported results with 95% CIs for core recall and non-PII redaction, in percent, 75.9 (74.0–77.9) and 0.50 (0.34–0.70). Synthetic. Core PII recall 45.9%, overall recall 46.1%, non-PII redaction 0.576% (false positives 0.408%, boundary extensions 0.168%). Primary care. Core PII recall 57.2%, overall recall 54.9%, non-PII redaction 0.543% (false positives 0.496%, boundary extensions 0.047%). Reported results with 95% CIs for core recall and non-PII redaction, in percent, 57.2 (51.7–62.6) and 0.54 (0.40–0.67). Warm end-to-end timing for the 300 hospital notes. CPU 11.06 s, 27.125 notes/s.",
+    "constraints": {
+      "Configuration": "Dutch, with patient and caregiver metadata",
+      "Scope": "300 Dutch hospital notes, 300 synthetic Dutch notes, and 100 external Dutch primary-care notes."
+    },
+    "limitations": "This is a preprint. Benchmark-specific annotation rules and comparison post-processing affect the reported scores. Clinical test sets are from Dutch-language settings."
+  },
+  {
+    "id": "openai-privacy-filter-hellemans26-dutch-no-metadata-k1323",
+    "title": "OpenAI Privacy Filter · Dutch, without metadata",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "openai-privacy-filter-hellemans26-dutch-no-metadata",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring detection and redaction of annotated identifiers evaluates one use of data de-identification tools and techniques.",
+    "studyId": "hellemans-2026-meddeid-v1",
+    "citation": {
+      "locator": "Supplementary Tables S4a–S4c"
+    },
+    "method": "Local token-classification checkpoint pinned by the battery. Run the shared MedDeID post-processing without adding metadata.",
+    "criteria": "Count annotated identifier characters covered by redaction regardless of label. Measure redaction outside all gold spans, including false positives and boundary extensions.",
+    "outcome": "measured",
+    "result": "Hospital. Core PII recall 66.2%, overall recall 63.3%, non-PII redaction 0.607% (false positives 0.527%, boundary extensions 0.080%). Synthetic. Core PII recall 53.3%, overall recall 53.3%, non-PII redaction 0.517% (false positives 0.389%, boundary extensions 0.128%). Primary care. Core PII recall 64.5%, overall recall 61.9%, non-PII redaction 11.461% (false positives 11.296%, boundary extensions 0.165%).",
+    "constraints": {
+      "Configuration": "Dutch, without metadata",
+      "Scope": "300 Dutch hospital notes, 300 synthetic Dutch notes, and 100 external Dutch primary-care notes."
+    },
+    "limitations": "This is a preprint. Benchmark-specific annotation rules and comparison post-processing affect the reported scores. Clinical test sets are from Dutch-language settings."
+  },
+  {
+    "id": "openai-privacy-filter-hellemans26-dutch-metadata-k1323",
+    "title": "OpenAI Privacy Filter · Dutch, with patient and caregiver metadata",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "openai-privacy-filter-hellemans26-dutch-metadata",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring detection and redaction of annotated identifiers evaluates one use of data de-identification tools and techniques.",
+    "studyId": "hellemans-2026-meddeid-v1",
+    "citation": {
+      "locator": "Table 2 and Supplementary Tables S4a–S4d and S9"
+    },
+    "method": "Local token-classification checkpoint pinned by the battery. Fuse patient and caregiver names from metadata into the shared processing.",
+    "criteria": "Count annotated identifier characters covered by redaction regardless of label. Measure redaction outside all gold spans, including false positives and boundary extensions.",
+    "outcome": "measured",
+    "result": "Hospital. Core PII recall 72.1%, overall recall 68.5%, non-PII redaction 0.611% (false positives 0.527%, boundary extensions 0.084%). Reported results with 95% CIs for core recall and non-PII redaction, in percent, 72.1 (69.5–74.6) and 0.61 (0.41–0.87). Synthetic. Core PII recall 58.9%, overall recall 58.9%, non-PII redaction 0.517% (false positives 0.389%, boundary extensions 0.128%). Primary care. Core PII recall 66.9%, overall recall 63.9%, non-PII redaction 11.464% (false positives 11.299%, boundary extensions 0.165%). Reported results with 95% CIs for core recall and non-PII redaction, in percent, 66.9 (62.7–71.2) and 11.46 (3.03–20.33). Warm end-to-end timing for the 300 hospital notes. CPU 1,156.35 s, 0.259 notes/s. GPU 145.13 s, 2.067 notes/s.",
+    "constraints": {
+      "Configuration": "Dutch, with patient and caregiver metadata",
+      "Scope": "300 Dutch hospital notes, 300 synthetic Dutch notes, and 100 external Dutch primary-care notes."
+    },
+    "limitations": "This is a preprint. Benchmark-specific annotation rules and comparison post-processing affect the reported scores. Clinical test sets are from Dutch-language settings."
+  },
+  {
+    "id": "openmed-privacy-filter-multilingual-hellemans26-dutch-no-metadata-k1323",
+    "title": "OpenMed Multilingual Privacy Filter · Dutch, without metadata",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "openmed-privacy-filter-multilingual-hellemans26-dutch-no-metadata",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring detection and redaction of annotated identifiers evaluates one use of data de-identification tools and techniques.",
+    "studyId": "hellemans-2026-meddeid-v1",
+    "citation": {
+      "locator": "Supplementary Tables S4a–S4c"
+    },
+    "method": "Local multilingual token-classification checkpoint pinned by the battery. Run the shared MedDeID post-processing without adding metadata.",
+    "criteria": "Count annotated identifier characters covered by redaction regardless of label. Measure redaction outside all gold spans, including false positives and boundary extensions.",
+    "outcome": "measured",
+    "result": "Hospital. Core PII recall 37.6%, overall recall 33.5%, non-PII redaction 0.946% (false positives 0.927%, boundary extensions 0.019%). Synthetic. Core PII recall 48.8%, overall recall 46.3%, non-PII redaction 1.012% (false positives 0.964%, boundary extensions 0.048%). Primary care. Core PII recall 34.1%, overall recall 31.4%, non-PII redaction 8.244% (false positives 8.236%, boundary extensions 0.008%).",
+    "constraints": {
+      "Configuration": "Dutch, without metadata",
+      "Scope": "300 Dutch hospital notes, 300 synthetic Dutch notes, and 100 external Dutch primary-care notes."
+    },
+    "limitations": "This is a preprint. Benchmark-specific annotation rules and comparison post-processing affect the reported scores. Clinical test sets are from Dutch-language settings."
+  },
+  {
+    "id": "openmed-privacy-filter-multilingual-hellemans26-dutch-metadata-k1323",
+    "title": "OpenMed Multilingual Privacy Filter · Dutch, with patient and caregiver metadata",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "openmed-privacy-filter-multilingual-hellemans26-dutch-metadata",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring detection and redaction of annotated identifiers evaluates one use of data de-identification tools and techniques.",
+    "studyId": "hellemans-2026-meddeid-v1",
+    "citation": {
+      "locator": "Table 2 and Supplementary Tables S4a–S4d and S9"
+    },
+    "method": "Local multilingual token-classification checkpoint pinned by the battery. Fuse patient and caregiver names from metadata into the shared processing.",
+    "criteria": "Count annotated identifier characters covered by redaction regardless of label. Measure redaction outside all gold spans, including false positives and boundary extensions.",
+    "outcome": "measured",
+    "result": "Hospital. Core PII recall 49.1%, overall recall 44.1%, non-PII redaction 0.955% (false positives 0.927%, boundary extensions 0.028%). Reported results with 95% CIs for core recall and non-PII redaction, in percent, 49.1 (47.2–51.0) and 0.96 (0.85–1.06). Synthetic. Core PII recall 53.0%, overall recall 50.6%, non-PII redaction 1.012% (false positives 0.964%, boundary extensions 0.048%). Primary care. Core PII recall 37.1%, overall recall 33.9%, non-PII redaction 8.247% (false positives 8.238%, boundary extensions 0.009%). Reported results with 95% CIs for core recall and non-PII redaction, in percent, 37.1 (34.5–39.8) and 8.25 (3.64–13.22). Warm end-to-end timing for the 300 hospital notes. CPU 999.85 s, 0.300 notes/s. GPU 72.31 s, 4.149 notes/s.",
+    "constraints": {
+      "Configuration": "Dutch, with patient and caregiver metadata",
+      "Scope": "300 Dutch hospital notes, 300 synthetic Dutch notes, and 100 external Dutch primary-care notes."
+    },
+    "limitations": "This is a preprint. Benchmark-specific annotation rules and comparison post-processing affect the reported scores. Clinical test sets are from Dutch-language settings."
+  },
+  {
+    "id": "meddeid-hellemans26-english-external-k1323",
+    "title": "MedDeID English synthetic · External English synthetic benchmarks",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "meddeid-hellemans26-english-external",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring detection and redaction of annotated identifiers evaluates one use of data de-identification tools and techniques.",
+    "studyId": "hellemans-2026-meddeid-v1",
+    "citation": {
+      "locator": "Table 3 and Supplementary Tables S11–S12"
+    },
+    "method": "Evaluate the English system on the two independent datasets using the study’s identifier-character scoring.",
+    "criteria": "Measure annotation-character recall and redaction outside the benchmark’s gold spans. Confidence intervals are document-clustered bootstrap intervals.",
+    "outcome": "measured",
+    "result": "Technetium-I. Recall 99.730 (99.725–99.735)%, non-PII redaction 1.606 (1.605–1.608)%. ASQ-PHI. Recall 98.90 (98.59–99.19)%, raw non-PII redaction 6.21 (5.99–6.43)%, non-PII redaction after excluding unannotated explicit ages below 90 0.89 (0.75–1.03)%.",
+    "constraints": {
+      "Configuration": "External English synthetic benchmarks",
+      "Scope": "Technetium-I test split, 74,700 templated notes. ASQ-PHI, 1,051 synthetic queries with 2,973 annotations."
+    },
+    "limitations": "This is a preprint. Benchmark-specific annotation rules and comparison post-processing affect the reported scores. All English test records are synthetic. Exact metadata configuration for these external runs is undisclosed."
+  },
+  {
+    "id": "meddeid-hellemans26-english-held-out-no-metadata-k1323",
+    "title": "MedDeID English synthetic · Held-out English synthetic benchmark, without metadata",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "meddeid-hellemans26-english-held-out-no-metadata",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring detection and redaction of annotated identifiers evaluates one use of data de-identification tools and techniques.",
+    "studyId": "hellemans-2026-meddeid-v1",
+    "citation": {
+      "locator": "Supplementary Table S13"
+    },
+    "method": "Run the study’s held-out English comparison without metadata.",
+    "criteria": "Measure annotation-character recall and redaction outside the benchmark’s gold spans. Confidence intervals are document-clustered bootstrap intervals.",
+    "outcome": "measured",
+    "result": "Held-out English benchmark. Recall 99.96 (99.89–100.00)%.",
+    "constraints": {
+      "Configuration": "Held-out English synthetic benchmark, without metadata",
+      "Scope": "300 held-out synthetic English notes."
+    },
+    "limitations": "This is a preprint. Benchmark-specific annotation rules and comparison post-processing affect the reported scores. All English test records are synthetic."
+  },
+  {
+    "id": "meddeid-hellemans26-english-held-out-metadata-k1323",
+    "title": "MedDeID English synthetic · Held-out English synthetic benchmark, with patient and caregiver metadata",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "meddeid-hellemans26-english-held-out-metadata",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring detection and redaction of annotated identifiers evaluates one use of data de-identification tools and techniques.",
+    "studyId": "hellemans-2026-meddeid-v1",
+    "citation": {
+      "locator": "Supplementary Table S13"
+    },
+    "method": "Run the study’s held-out English comparison with patient and caregiver metadata.",
+    "criteria": "Measure annotation-character recall and redaction outside the benchmark’s gold spans. Confidence intervals are document-clustered bootstrap intervals.",
+    "outcome": "measured",
+    "result": "Held-out English benchmark. Recall 99.96 (99.89–100.00)%. Non-PII redaction 0.009 (0.002–0.017)%.",
+    "constraints": {
+      "Configuration": "Held-out English synthetic benchmark, with patient and caregiver metadata",
+      "Scope": "300 held-out synthetic English notes."
+    },
+    "limitations": "This is a preprint. Benchmark-specific annotation rules and comparison post-processing affect the reported scores. All English test records are synthetic."
+  },
+  {
+    "id": "gliner-multi-pii-v1-hellemans26-english-external-k1323",
+    "title": "GLiNER Multilingual PII · External English synthetic benchmarks",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "gliner-multi-pii-v1-hellemans26-english-external",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring detection and redaction of annotated identifiers evaluates one use of data de-identification tools and techniques.",
+    "studyId": "hellemans-2026-meddeid-v1",
+    "citation": {
+      "locator": "Table 3 and Supplementary Tables S11–S12"
+    },
+    "method": "Evaluate the English system on the two independent datasets using the study’s identifier-character scoring.",
+    "criteria": "Measure annotation-character recall and redaction outside the benchmark’s gold spans. Confidence intervals are document-clustered bootstrap intervals.",
+    "outcome": "measured",
+    "result": "Technetium-I. Recall 97.773 (97.754–97.791)%, non-PII redaction 3.616 (3.610–3.622)%. ASQ-PHI. Recall 96.32 (95.84–96.78)%, raw non-PII redaction 11.52 (11.11–11.93)%, non-PII redaction after excluding unannotated explicit ages below 90 4.29 (3.94–4.65)%.",
+    "constraints": {
+      "Configuration": "External English synthetic benchmarks",
+      "Scope": "Technetium-I test split, 74,700 templated notes. ASQ-PHI, 1,051 synthetic queries with 2,973 annotations."
+    },
+    "limitations": "This is a preprint. Benchmark-specific annotation rules and comparison post-processing affect the reported scores. All English test records are synthetic. Exact metadata configuration for these external runs is undisclosed."
+  },
+  {
+    "id": "gliner-multi-pii-v1-hellemans26-english-held-out-no-metadata-k1323",
+    "title": "GLiNER Multilingual PII · Held-out English synthetic benchmark, without metadata",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "gliner-multi-pii-v1-hellemans26-english-held-out-no-metadata",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring detection and redaction of annotated identifiers evaluates one use of data de-identification tools and techniques.",
+    "studyId": "hellemans-2026-meddeid-v1",
+    "citation": {
+      "locator": "Supplementary Table S13"
+    },
+    "method": "Run the study’s held-out English comparison without metadata.",
+    "criteria": "Measure annotation-character recall and redaction outside the benchmark’s gold spans. Confidence intervals are document-clustered bootstrap intervals.",
+    "outcome": "measured",
+    "result": "Held-out English benchmark. Recall 90.27 (88.99–91.42)%.",
+    "constraints": {
+      "Configuration": "Held-out English synthetic benchmark, without metadata",
+      "Scope": "300 held-out synthetic English notes."
+    },
+    "limitations": "This is a preprint. Benchmark-specific annotation rules and comparison post-processing affect the reported scores. All English test records are synthetic."
+  },
+  {
+    "id": "gliner-multi-pii-v1-hellemans26-english-held-out-metadata-k1323",
+    "title": "GLiNER Multilingual PII · Held-out English synthetic benchmark, with patient and caregiver metadata",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "gliner-multi-pii-v1-hellemans26-english-held-out-metadata",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring detection and redaction of annotated identifiers evaluates one use of data de-identification tools and techniques.",
+    "studyId": "hellemans-2026-meddeid-v1",
+    "citation": {
+      "locator": "Supplementary Table S13"
+    },
+    "method": "Run the study’s held-out English comparison with patient and caregiver metadata.",
+    "criteria": "Measure annotation-character recall and redaction outside the benchmark’s gold spans. Confidence intervals are document-clustered bootstrap intervals.",
+    "outcome": "measured",
+    "result": "Held-out English benchmark. Recall 90.59 (89.33–91.75)%. Non-PII redaction 1.831 (1.663–2.001)%.",
+    "constraints": {
+      "Configuration": "Held-out English synthetic benchmark, with patient and caregiver metadata",
+      "Scope": "300 held-out synthetic English notes."
+    },
+    "limitations": "This is a preprint. Benchmark-specific annotation rules and comparison post-processing affect the reported scores. All English test records are synthetic."
+  },
+  {
+    "id": "obi-deid-roberta-i2b2-hellemans26-english-external-k1323",
+    "title": "OBI de-identification RoBERTa (i2b2) · External English synthetic benchmarks",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "obi-deid-roberta-i2b2-hellemans26-english-external",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring detection and redaction of annotated identifiers evaluates one use of data de-identification tools and techniques.",
+    "studyId": "hellemans-2026-meddeid-v1",
+    "citation": {
+      "locator": "Table 3 and Supplementary Tables S11–S12"
+    },
+    "method": "Evaluate the English system on the two independent datasets using the study’s identifier-character scoring.",
+    "criteria": "Measure annotation-character recall and redaction outside the benchmark’s gold spans. Confidence intervals are document-clustered bootstrap intervals.",
+    "outcome": "measured",
+    "result": "Technetium-I. Recall 91.595 (91.582–91.608)%, non-PII redaction 0.868 (0.865–0.870)%. ASQ-PHI. Recall 95.45 (95.08–95.80)%, raw non-PII redaction 2.01 (1.90–2.12)%, non-PII redaction after excluding unannotated explicit ages below 90 0.55 (0.45–0.66)%.",
+    "constraints": {
+      "Configuration": "External English synthetic benchmarks",
+      "Scope": "Technetium-I test split, 74,700 templated notes. ASQ-PHI, 1,051 synthetic queries with 2,973 annotations."
+    },
+    "limitations": "This is a preprint. Benchmark-specific annotation rules and comparison post-processing affect the reported scores. All English test records are synthetic. Exact metadata configuration for these external runs is undisclosed."
+  },
+  {
+    "id": "obi-deid-roberta-i2b2-hellemans26-english-held-out-no-metadata-k1323",
+    "title": "OBI de-identification RoBERTa (i2b2) · Held-out English synthetic benchmark, without metadata",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "obi-deid-roberta-i2b2-hellemans26-english-held-out-no-metadata",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring detection and redaction of annotated identifiers evaluates one use of data de-identification tools and techniques.",
+    "studyId": "hellemans-2026-meddeid-v1",
+    "citation": {
+      "locator": "Supplementary Table S13"
+    },
+    "method": "Run the study’s held-out English comparison without metadata.",
+    "criteria": "Measure annotation-character recall and redaction outside the benchmark’s gold spans. Confidence intervals are document-clustered bootstrap intervals.",
+    "outcome": "measured",
+    "result": "Held-out English benchmark. Recall 86.64 (85.59–87.70)%.",
+    "constraints": {
+      "Configuration": "Held-out English synthetic benchmark, without metadata",
+      "Scope": "300 held-out synthetic English notes."
+    },
+    "limitations": "This is a preprint. Benchmark-specific annotation rules and comparison post-processing affect the reported scores. All English test records are synthetic."
+  },
+  {
+    "id": "obi-deid-roberta-i2b2-hellemans26-english-held-out-metadata-k1323",
+    "title": "OBI de-identification RoBERTa (i2b2) · Held-out English synthetic benchmark, with patient and caregiver metadata",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "obi-deid-roberta-i2b2-hellemans26-english-held-out-metadata",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring detection and redaction of annotated identifiers evaluates one use of data de-identification tools and techniques.",
+    "studyId": "hellemans-2026-meddeid-v1",
+    "citation": {
+      "locator": "Supplementary Table S13"
+    },
+    "method": "Run the study’s held-out English comparison with patient and caregiver metadata.",
+    "criteria": "Measure annotation-character recall and redaction outside the benchmark’s gold spans. Confidence intervals are document-clustered bootstrap intervals.",
+    "outcome": "measured",
+    "result": "Held-out English benchmark. Recall 86.73 (85.68–87.78)%. Non-PII redaction 0.194 (0.154–0.237)%.",
+    "constraints": {
+      "Configuration": "Held-out English synthetic benchmark, with patient and caregiver metadata",
+      "Scope": "300 held-out synthetic English notes."
+    },
+    "limitations": "This is a preprint. Benchmark-specific annotation rules and comparison post-processing affect the reported scores. All English test records are synthetic."
+  },
+  {
+    "id": "openmed-pii-superclinical-434m-v1-hellemans26-english-external-k1323",
+    "title": "OpenMed PII SuperClinical Large 434M v1 · External English synthetic benchmarks",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "openmed-pii-superclinical-434m-v1-hellemans26-english-external",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring detection and redaction of annotated identifiers evaluates one use of data de-identification tools and techniques.",
+    "studyId": "hellemans-2026-meddeid-v1",
+    "citation": {
+      "locator": "Table 3 and Supplementary Tables S11–S12"
+    },
+    "method": "Evaluate the English system on the two independent datasets using the study’s identifier-character scoring.",
+    "criteria": "Measure annotation-character recall and redaction outside the benchmark’s gold spans. Confidence intervals are document-clustered bootstrap intervals.",
+    "outcome": "measured",
+    "result": "Technetium-I. Recall 94.828 (94.817–94.840)%, non-PII redaction 1.723 (1.721–1.724)%. ASQ-PHI. Recall 61.67 (60.56–62.81)%, raw non-PII redaction 4.85 (4.66–5.03)%, non-PII redaction after excluding unannotated explicit ages below 90 3.43 (3.27–3.59)%.",
+    "constraints": {
+      "Configuration": "External English synthetic benchmarks",
+      "Scope": "Technetium-I test split, 74,700 templated notes. ASQ-PHI, 1,051 synthetic queries with 2,973 annotations."
+    },
+    "limitations": "This is a preprint. Benchmark-specific annotation rules and comparison post-processing affect the reported scores. All English test records are synthetic. Exact metadata configuration for these external runs is undisclosed."
+  },
+  {
+    "id": "openmed-pii-superclinical-434m-v1-hellemans26-english-held-out-no-metadata-k1323",
+    "title": "OpenMed PII SuperClinical Large 434M v1 · Held-out English synthetic benchmark, without metadata",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "openmed-pii-superclinical-434m-v1-hellemans26-english-held-out-no-metadata",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring detection and redaction of annotated identifiers evaluates one use of data de-identification tools and techniques.",
+    "studyId": "hellemans-2026-meddeid-v1",
+    "citation": {
+      "locator": "Supplementary Table S13"
+    },
+    "method": "Run the study’s held-out English comparison without metadata.",
+    "criteria": "Measure annotation-character recall and redaction outside the benchmark’s gold spans. Confidence intervals are document-clustered bootstrap intervals.",
+    "outcome": "measured",
+    "result": "Held-out English benchmark. Recall 75.10 (73.32–76.81)%.",
+    "constraints": {
+      "Configuration": "Held-out English synthetic benchmark, without metadata",
+      "Scope": "300 held-out synthetic English notes."
+    },
+    "limitations": "This is a preprint. Benchmark-specific annotation rules and comparison post-processing affect the reported scores. All English test records are synthetic."
+  },
+  {
+    "id": "openmed-pii-superclinical-434m-v1-hellemans26-english-held-out-metadata-k1323",
+    "title": "OpenMed PII SuperClinical Large 434M v1 · Held-out English synthetic benchmark, with patient and caregiver metadata",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "openmed-pii-superclinical-434m-v1-hellemans26-english-held-out-metadata",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring detection and redaction of annotated identifiers evaluates one use of data de-identification tools and techniques.",
+    "studyId": "hellemans-2026-meddeid-v1",
+    "citation": {
+      "locator": "Supplementary Table S13"
+    },
+    "method": "Run the study’s held-out English comparison with patient and caregiver metadata.",
+    "criteria": "Measure annotation-character recall and redaction outside the benchmark’s gold spans. Confidence intervals are document-clustered bootstrap intervals.",
+    "outcome": "measured",
+    "result": "Held-out English benchmark. Recall 75.12 (73.34–76.83)%. Non-PII redaction 0.480 (0.400–0.563)%.",
+    "constraints": {
+      "Configuration": "Held-out English synthetic benchmark, with patient and caregiver metadata",
+      "Scope": "300 held-out synthetic English notes."
+    },
+    "limitations": "This is a preprint. Benchmark-specific annotation rules and comparison post-processing affect the reported scores. All English test records are synthetic."
+  },
+  {
+    "id": "ucsf-philter-hellemans26-english-external-k1323",
+    "title": "UCSF Philter · External English synthetic benchmarks",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "ucsf-philter-hellemans26-english-external",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring detection and redaction of annotated identifiers evaluates one use of data de-identification tools and techniques.",
+    "studyId": "hellemans-2026-meddeid-v1",
+    "citation": {
+      "locator": "Table 3 and Supplementary Tables S11–S12"
+    },
+    "method": "Evaluate the English system on the two independent datasets using the study’s identifier-character scoring.",
+    "criteria": "Measure annotation-character recall and redaction outside the benchmark’s gold spans. Confidence intervals are document-clustered bootstrap intervals.",
+    "outcome": "measured",
+    "result": "Technetium-I. Recall 88.295 (88.285–88.304)%, non-PII redaction 0.700 (0.699–0.701)%. ASQ-PHI. Recall 70.89 (70.03–71.75)%, raw non-PII redaction 1.80 (1.59–2.01)%, non-PII redaction after excluding unannotated explicit ages below 90 1.80 (1.59–2.01)%.",
+    "constraints": {
+      "Configuration": "External English synthetic benchmarks",
+      "Scope": "Technetium-I test split, 74,700 templated notes. ASQ-PHI, 1,051 synthetic queries with 2,973 annotations."
+    },
+    "limitations": "This is a preprint. Benchmark-specific annotation rules and comparison post-processing affect the reported scores. All English test records are synthetic. Exact metadata configuration for these external runs is undisclosed."
+  },
+  {
+    "id": "ucsf-philter-hellemans26-english-held-out-no-metadata-k1323",
+    "title": "UCSF Philter · Held-out English synthetic benchmark, without metadata",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "ucsf-philter-hellemans26-english-held-out-no-metadata",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring detection and redaction of annotated identifiers evaluates one use of data de-identification tools and techniques.",
+    "studyId": "hellemans-2026-meddeid-v1",
+    "citation": {
+      "locator": "Supplementary Table S13"
+    },
+    "method": "Run the study’s held-out English comparison without metadata.",
+    "criteria": "Measure annotation-character recall and redaction outside the benchmark’s gold spans. Confidence intervals are document-clustered bootstrap intervals.",
+    "outcome": "measured",
+    "result": "Held-out English benchmark. Recall 70.83 (69.45–72.20)%.",
+    "constraints": {
+      "Configuration": "Held-out English synthetic benchmark, without metadata",
+      "Scope": "300 held-out synthetic English notes."
+    },
+    "limitations": "This is a preprint. Benchmark-specific annotation rules and comparison post-processing affect the reported scores. All English test records are synthetic."
+  },
+  {
+    "id": "ucsf-philter-hellemans26-english-held-out-metadata-k1323",
+    "title": "UCSF Philter · Held-out English synthetic benchmark, with patient and caregiver metadata",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "ucsf-philter-hellemans26-english-held-out-metadata",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring detection and redaction of annotated identifiers evaluates one use of data de-identification tools and techniques.",
+    "studyId": "hellemans-2026-meddeid-v1",
+    "citation": {
+      "locator": "Supplementary Table S13"
+    },
+    "method": "Run the study’s held-out English comparison with patient and caregiver metadata.",
+    "criteria": "Measure annotation-character recall and redaction outside the benchmark’s gold spans. Confidence intervals are document-clustered bootstrap intervals.",
+    "outcome": "measured",
+    "result": "Held-out English benchmark. Recall 70.94 (69.56–72.30)%. Non-PII redaction 0.986 (0.899–1.076)%.",
+    "constraints": {
+      "Configuration": "Held-out English synthetic benchmark, with patient and caregiver metadata",
+      "Scope": "300 held-out synthetic English notes."
+    },
+    "limitations": "This is a preprint. Benchmark-specific annotation rules and comparison post-processing affect the reported scores. All English test records are synthetic."
+  },
+  {
+    "id": "openmed-privacy-filter-multilingual-hellemans26-english-external-k1323",
+    "title": "OpenMed Multilingual Privacy Filter · External English synthetic benchmarks",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "openmed-privacy-filter-multilingual-hellemans26-english-external",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring detection and redaction of annotated identifiers evaluates one use of data de-identification tools and techniques.",
+    "studyId": "hellemans-2026-meddeid-v1",
+    "citation": {
+      "locator": "Table 3 and Supplementary Tables S11–S12"
+    },
+    "method": "Evaluate the English system on the two independent datasets using the study’s identifier-character scoring.",
+    "criteria": "Measure annotation-character recall and redaction outside the benchmark’s gold spans. Confidence intervals are document-clustered bootstrap intervals.",
+    "outcome": "measured",
+    "result": "Technetium-I. Recall 92.032 (91.999–92.065)%, non-PII redaction 1.086 (1.083–1.089)%. ASQ-PHI. Recall 75.36 (74.18–76.55)%, raw non-PII redaction 4.39 (4.10–4.69)%, non-PII redaction after excluding unannotated explicit ages below 90 3.20 (2.92–3.48)%.",
+    "constraints": {
+      "Configuration": "External English synthetic benchmarks",
+      "Scope": "Technetium-I test split, 74,700 templated notes. ASQ-PHI, 1,051 synthetic queries with 2,973 annotations."
+    },
+    "limitations": "This is a preprint. Benchmark-specific annotation rules and comparison post-processing affect the reported scores. All English test records are synthetic. Exact metadata configuration for these external runs is undisclosed."
+  },
+  {
+    "id": "openmed-privacy-filter-multilingual-hellemans26-english-held-out-no-metadata-k1323",
+    "title": "OpenMed Multilingual Privacy Filter · Held-out English synthetic benchmark, without metadata",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "openmed-privacy-filter-multilingual-hellemans26-english-held-out-no-metadata",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring detection and redaction of annotated identifiers evaluates one use of data de-identification tools and techniques.",
+    "studyId": "hellemans-2026-meddeid-v1",
+    "citation": {
+      "locator": "Supplementary Table S13"
+    },
+    "method": "Run the study’s held-out English comparison without metadata.",
+    "criteria": "Measure annotation-character recall and redaction outside the benchmark’s gold spans. Confidence intervals are document-clustered bootstrap intervals.",
+    "outcome": "measured",
+    "result": "Held-out English benchmark. Recall 64.26 (62.04–66.45)%.",
+    "constraints": {
+      "Configuration": "Held-out English synthetic benchmark, without metadata",
+      "Scope": "300 held-out synthetic English notes."
+    },
+    "limitations": "This is a preprint. Benchmark-specific annotation rules and comparison post-processing affect the reported scores. All English test records are synthetic."
+  },
+  {
+    "id": "openmed-privacy-filter-multilingual-hellemans26-english-held-out-metadata-k1323",
+    "title": "OpenMed Multilingual Privacy Filter · Held-out English synthetic benchmark, with patient and caregiver metadata",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "openmed-privacy-filter-multilingual-hellemans26-english-held-out-metadata",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring detection and redaction of annotated identifiers evaluates one use of data de-identification tools and techniques.",
+    "studyId": "hellemans-2026-meddeid-v1",
+    "citation": {
+      "locator": "Supplementary Table S13"
+    },
+    "method": "Run the study’s held-out English comparison with patient and caregiver metadata.",
+    "criteria": "Measure annotation-character recall and redaction outside the benchmark’s gold spans. Confidence intervals are document-clustered bootstrap intervals.",
+    "outcome": "measured",
+    "result": "Held-out English benchmark. Recall 69.45 (67.41–71.48)%. Non-PII redaction 0.347 (0.292–0.405)%.",
+    "constraints": {
+      "Configuration": "Held-out English synthetic benchmark, with patient and caregiver metadata",
+      "Scope": "300 held-out synthetic English notes."
+    },
+    "limitations": "This is a preprint. Benchmark-specific annotation rules and comparison post-processing affect the reported scores. All English test records are synthetic."
+  },
+  {
+    "id": "openai-privacy-filter-hellemans26-english-external-k1323",
+    "title": "OpenAI Privacy Filter · External English synthetic benchmarks",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "openai-privacy-filter-hellemans26-english-external",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring detection and redaction of annotated identifiers evaluates one use of data de-identification tools and techniques.",
+    "studyId": "hellemans-2026-meddeid-v1",
+    "citation": {
+      "locator": "Table 3 and Supplementary Tables S11–S12"
+    },
+    "method": "Evaluate the English system on the two independent datasets using the study’s identifier-character scoring.",
+    "criteria": "Measure annotation-character recall and redaction outside the benchmark’s gold spans. Confidence intervals are document-clustered bootstrap intervals.",
+    "outcome": "measured",
+    "result": "Technetium-I. Recall 96.328 (96.307–96.348)%, non-PII redaction 0.870 (0.869–0.872)%. ASQ-PHI. Recall 63.48 (62.12–64.80)%, raw non-PII redaction 1.19 (1.02–1.36)%, non-PII redaction after excluding unannotated explicit ages below 90 1.18 (1.01–1.35)%.",
+    "constraints": {
+      "Configuration": "External English synthetic benchmarks",
+      "Scope": "Technetium-I test split, 74,700 templated notes. ASQ-PHI, 1,051 synthetic queries with 2,973 annotations."
+    },
+    "limitations": "This is a preprint. Benchmark-specific annotation rules and comparison post-processing affect the reported scores. All English test records are synthetic. Exact metadata configuration for these external runs is undisclosed."
+  },
+  {
+    "id": "openai-privacy-filter-hellemans26-english-held-out-no-metadata-k1323",
+    "title": "OpenAI Privacy Filter · Held-out English synthetic benchmark, without metadata",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "openai-privacy-filter-hellemans26-english-held-out-no-metadata",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring detection and redaction of annotated identifiers evaluates one use of data de-identification tools and techniques.",
+    "studyId": "hellemans-2026-meddeid-v1",
+    "citation": {
+      "locator": "Supplementary Table S13"
+    },
+    "method": "Run the study’s held-out English comparison without metadata.",
+    "criteria": "Measure annotation-character recall and redaction outside the benchmark’s gold spans. Confidence intervals are document-clustered bootstrap intervals.",
+    "outcome": "measured",
+    "result": "Held-out English benchmark. Recall 64.38 (61.62–67.17)%.",
+    "constraints": {
+      "Configuration": "Held-out English synthetic benchmark, without metadata",
+      "Scope": "300 held-out synthetic English notes."
+    },
+    "limitations": "This is a preprint. Benchmark-specific annotation rules and comparison post-processing affect the reported scores. All English test records are synthetic."
+  },
+  {
+    "id": "openai-privacy-filter-hellemans26-english-held-out-metadata-k1323",
+    "title": "OpenAI Privacy Filter · Held-out English synthetic benchmark, with patient and caregiver metadata",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "openai-privacy-filter-hellemans26-english-held-out-metadata",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring detection and redaction of annotated identifiers evaluates one use of data de-identification tools and techniques.",
+    "studyId": "hellemans-2026-meddeid-v1",
+    "citation": {
+      "locator": "Supplementary Table S13"
+    },
+    "method": "Run the study’s held-out English comparison with patient and caregiver metadata.",
+    "criteria": "Measure annotation-character recall and redaction outside the benchmark’s gold spans. Confidence intervals are document-clustered bootstrap intervals.",
+    "outcome": "measured",
+    "result": "Held-out English benchmark. Recall 68.45 (65.89–71.01)%. Non-PII redaction 0.051 (0.029–0.076)%.",
+    "constraints": {
+      "Configuration": "Held-out English synthetic benchmark, with patient and caregiver metadata",
+      "Scope": "300 held-out synthetic English notes."
+    },
+    "limitations": "This is a preprint. Benchmark-specific annotation rules and comparison post-processing affect the reported scores. All English test records are synthetic."
+  },
+  {
+    "id": "meddeid-hellemans26-dutch-hospital-trained-stress-k1323",
+    "title": "MedDeID · Hospital-trained Dutch checkpoint, identifier perturbation test",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "meddeid-hellemans26-dutch-hospital-trained-stress",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring detection and redaction of annotated identifiers evaluates one use of data de-identification tools and techniques.",
+    "studyId": "hellemans-2026-meddeid-v1",
+    "citation": {
+      "locator": "Figure 2 and Supplementary Tables S7a–S7d"
+    },
+    "method": "Measure detection on paired original and perturbed documents across the three Dutch sets.",
+    "criteria": "Measure target-span recall with the correct category. Average weighted recall losses across test sets and control false discovery across cells.",
+    "outcome": "measured",
+    "result": "Baseline recall 97.8%, net loss 2.87 percentage points, loss with gains counted as zero 2.96 points, worst drop 19.23 points, and 7 of 27 significant cells.",
+    "constraints": {
+      "Configuration": "Hospital-trained Dutch checkpoint, identifier perturbation test",
+      "Scope": "300 selected Dutch notes, 100 per test set."
+    },
+    "limitations": "This is a preprint. Benchmark-specific annotation rules and comparison post-processing affect the reported scores. Perturbations are synthetic and metrics apply to the selected notes."
+  },
+  {
+    "id": "meddeid-hellemans26-dutch-synthetic-trained-stress-k1323",
+    "title": "MedDeID · Synthetic-trained Dutch checkpoint, identifier perturbation test",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "meddeid-hellemans26-dutch-synthetic-trained-stress",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring detection and redaction of annotated identifiers evaluates one use of data de-identification tools and techniques.",
+    "studyId": "hellemans-2026-meddeid-v1",
+    "citation": {
+      "locator": "Figure 2 and Supplementary Tables S7a–S7d"
+    },
+    "method": "Measure detection on paired original and perturbed documents across the three Dutch sets.",
+    "criteria": "Measure target-span recall with the correct category. Average weighted recall losses across test sets and control false discovery across cells.",
+    "outcome": "measured",
+    "result": "Baseline recall 96.9%, net loss 0.60 percentage points, loss with gains counted as zero 1.25 points, worst drop 4.56 points, and 5 of 27 significant cells.",
+    "constraints": {
+      "Configuration": "Synthetic-trained Dutch checkpoint, identifier perturbation test",
+      "Scope": "300 selected Dutch notes, 100 per test set."
+    },
+    "limitations": "This is a preprint. Benchmark-specific annotation rules and comparison post-processing affect the reported scores. Perturbations are synthetic and metrics apply to the selected notes."
+  },
+  {
+    "id": "meddeid-hellemans26-dutch-transform-gold-k1323",
+    "title": "MedDeID · Gold-span date and age transformation",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "meddeid-hellemans26-dutch-transform-gold",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring detection and redaction of annotated identifiers evaluates one use of data de-identification tools and techniques.",
+    "studyId": "hellemans-2026-meddeid-v1",
+    "citation": {
+      "locator": "Supplementary Table S10a and Figure S11"
+    },
+    "method": "Supply annotated dates and ages directly to the v0.4.0 transformation layer.",
+    "criteria": "Require a protocol-valid pseudonymisation. End-to-end success also requires one correctly labeled prediction covering the complete gold span.",
+    "outcome": "measured",
+    "result": "Failures. Synthetic 0/1,693 (0.00%), hospital 14/1,798 (0.78%), and primary care 36/1,219 (2.95%). Hospital date and age/birthdate failure rates 0.89% and 0.30%. Primary-care date and age/birthdate failure rates 2.20% and 7.56%.",
+    "constraints": {
+      "Configuration": "Gold-span date and age transformation",
+      "Scope": "300 Dutch hospital notes, 300 synthetic Dutch notes, and 100 external Dutch primary-care notes."
+    },
+    "limitations": "This is a preprint. Benchmark-specific annotation rules and comparison post-processing affect the reported scores. This test covers date and age transformations under fixed evaluation settings."
+  },
+  {
+    "id": "meddeid-hellemans26-dutch-transform-predicted-k1323",
+    "title": "MedDeID · End-to-end date and age transformation",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "meddeid-hellemans26-dutch-transform-predicted",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring detection and redaction of annotated identifiers evaluates one use of data de-identification tools and techniques.",
+    "studyId": "hellemans-2026-meddeid-v1",
+    "citation": {
+      "locator": "Supplementary Table S10a and Figure S11"
+    },
+    "method": "Transform identifier spans predicted by the metadata-enabled meddeid-dutch-synth checkpoint using the v0.4.0 pipeline.",
+    "criteria": "Require a protocol-valid pseudonymisation. End-to-end success also requires one correctly labeled prediction covering the complete gold span.",
+    "outcome": "measured",
+    "result": "Failures. Synthetic 25/1,693 (1.48%), hospital 61/1,798 (3.39%), and primary care 73/1,219 (5.99%). Gold spans with unredacted characters. Synthetic 12/1,693 (0.71%), hospital 39/1,798 (2.17%), and primary care 29/1,219 (2.38%).",
+    "constraints": {
+      "Configuration": "End-to-end date and age transformation",
+      "Scope": "300 Dutch hospital notes, 300 synthetic Dutch notes, and 100 external Dutch primary-care notes."
+    },
+    "limitations": "This is a preprint. Benchmark-specific annotation rules and comparison post-processing affect the reported scores. This test covers date and age transformations under fixed evaluation settings."
   }
 ]
