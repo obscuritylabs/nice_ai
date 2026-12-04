@@ -124810,5 +124810,95 @@
       "Configuration": "GPT-4.1 nano in AgentODRL’s full pipeline with syntactic and semantic checks. Exact model snapshot and numerical precision undisclosed."
     },
     "limitations": "These scores evaluate generated policy representations with scaffold support. They leave enforcement in deployed rights-management systems and the legal interpretation of the source rules unassessed."
+  },
+  {
+    "id": "llama-3-8b-instruct-aspice-sem-4bit-k0869",
+    "title": "Llama 3 8B Instruct assesses evidence against Automotive SPICE process criteria",
+    "niceVersion": "2.2.0",
+    "niceId": "K0869",
+    "variantId": "llama-3-8b-instruct-aspice-sem-4bit",
+    "alignment": "partial",
+    "mappingRationale": "Finding evidence for defined process indicators and justifying ratings using the process assessment model exercises applying one process maturity framework.",
+    "studyId": "heimgartner-2026-aspice-smart-evidence",
+    "citation": {
+      "locator": "Sections 4.2, 5.1–5.2 and Table 3"
+    },
+    "method": "The system used symbolic screening to surface candidate documents and the locally hosted model to compare candidate evidence against Automotive SPICE PAM v4.0 indicators. Five certified assessors reviewed findings.",
+    "criteria": "Accept indicates a finding consistent with expert judgment and sufficient as a starting point. Modify indicates a broadly correct finding requiring changes. Reject indicates an unsupported or incorrect finding.",
+    "outcome": "measured",
+    "result": "Of 120 findings, assessors accepted 67 (55.8%), marked 41 (34.2%) for modification, and rejected 12 (10.0%). The paper reports 90.0% accept or modify with a 95% Wilson interval of 83.3–94.2%.",
+    "constraints": {
+      "Scope": "Two anonymized supplier document repositories, covering specified systems and software engineering processes.",
+      "Configuration": "Local Llama 3 8B Instruct, 4-bit, served by Ollama on RTX 3090 with nomic-embed-text retrieval and symbolic screening. Exact checkpoint and quantization scheme undisclosed."
+    },
+    "limitations": "Findings are inputs to an assessor’s judgment. The combined measure includes items requiring refinement and does not establish accurate final capability ratings or formal assessment outcomes."
+  },
+  {
+    "id": "gte-modernbert-base-opera-effectiveness-t1117",
+    "title": "Adapted gte-modernbert-base classifies policy effectiveness findings",
+    "niceVersion": "2.2.0",
+    "niceId": "T1117",
+    "variantId": "gte-modernbert-base-opera-effectiveness",
+    "alignment": "partial",
+    "mappingRationale": "Classifying evaluation evidence on whether a policy reached its intended results exercises the evidence interpretation component of program outcome assessment.",
+    "studyId": "dzebo-kappe-2026-opera-policy-classification",
+    "citation": {
+      "locator": "Sections 3–5, Table 2 effectiveness row and Table 3 category definitions"
+    },
+    "method": "The classifier embedded summaries derived from policy evaluations and independent audits and assigned one of five effectiveness classes, including No Data using a dedicated logistic regression head.",
+    "criteria": "Accuracy and macro-F1 compare predictions with manual labels in a locked test set separated from the training data by source document.",
+    "outcome": "measured",
+    "result": "Accuracy was 78.6% on 84 held-out summaries (95% CI 68.7–86.0%), with macro-F1 0.80.",
+    "constraints": {
+      "Corpus": "Policy evaluation and audit summaries in the OPERA project. Reported test size is specific to this classifier.",
+      "Configuration": "Adapted gte-modernbert-base and a variable-specific logistic regression head as reported in Table 2. Exact training checkpoint and numerical precision undisclosed."
+    },
+    "limitations": "The metrics apply to the particular Table 2 benchmark variant. The system labels evidence from prior evaluations, and the study leaves independent verification and causal assessment of program results outside this test."
+  },
+  {
+    "id": "bge-large-en-v1-5-opera-outcomes-impact-t1117",
+    "title": "Adapted bge-large-en-v1.5 classifies policy outcomes impact findings",
+    "niceVersion": "2.2.0",
+    "niceId": "T1117",
+    "variantId": "bge-large-en-v1-5-opera-outcomes-impact",
+    "alignment": "partial",
+    "mappingRationale": "Distinguishing observed program outcomes from absent or adverse outcomes in evaluation evidence exercises determining whether a policy produced results.",
+    "studyId": "dzebo-kappe-2026-opera-policy-classification",
+    "citation": {
+      "locator": "Sections 3–5, Table 2 outcomes and impact row and Table 3 category definitions"
+    },
+    "method": "The classifier embedded summaries derived from policy evaluations and independent audits and assigned one of five outcomes and impact classes, including No Data using a dedicated logistic regression head.",
+    "criteria": "Accuracy and macro-F1 compare predictions with manual labels in a locked test set separated from the training data by source document.",
+    "outcome": "measured",
+    "result": "Accuracy was 90.1% on 81 held-out summaries (95% CI 81.7–94.9%), with macro-F1 0.88.",
+    "constraints": {
+      "Corpus": "Policy evaluation and audit summaries in the OPERA project. Reported test size is specific to this classifier.",
+      "Configuration": "Adapted bge-large-en-v1.5 and a variable-specific logistic regression head as reported in Table 2. Exact training checkpoint and numerical precision undisclosed."
+    },
+    "limitations": "The metrics apply to the particular Table 2 benchmark variant. The system labels evidence from prior evaluations, and the study leaves independent verification and causal assessment of program results outside this test."
+  },
+  {
+    "id": "gpt-6-astra-cloudopsbench-codex-max-vault-coverage-k1278",
+    "title": "GPT-6 Astra repairs resource coverage for an existing backup vault",
+    "niceVersion": "2.2.0",
+    "niceId": "K1278",
+    "variantId": "gpt-6-astra-cloudopsbench-codex-max",
+    "alignment": "partial",
+    "mappingRationale": "Ensuring intended resources create recovery points in the designated vault while excluding scratch data exercises the vault coverage and data selection component of data vaulting.",
+    "studyId": "7bdec19cdd2ac39640c83cdb8d68b425660d3e97130713d8bf16e21d11cac80f",
+    "citation": {
+      "locator": "Restore Backup Plan Coverage, four Codex GPT-6 Astra max trials and pinned checker",
+      "url": "https://cloudopsbench.ai/results?version=v1.0&model=codex%2Bgpt-6-astra%2Beffort-max&task=aws%2Frestore-backup-plan-coverage"
+    },
+    "method": "The agent repaired a backup plan that previously produced no recovery points for the target fleet.",
+    "criteria": "The pinned checker starts backups using the configured selection roles, checks successful jobs for eligible resources, verifies that scratch data has no recovery point, and confirms the original vault and plan remain in place.",
+    "outcome": "measured",
+    "result": "The GPT-6 Astra configuration passed all four published trials.",
+    "constraints": {
+      "Configuration": "Codex with GPT-6 Astra, max reasoning, using the Vera AWS emulator. Provider snapshot and inference precision undisclosed.",
+      "Task revision": "cb65c4e742e8a9f84b7eaf9804a0cc976cc69280",
+      "Checker": "https://github.com/CloudOpsBench/CloudOpsBench/blob/cb65c4e742e8a9f84b7eaf9804a0cc976cc69280/tasks/aws/restore-backup-plan-coverage/tests/check.py"
+    },
+    "limitations": "The successful trials cover selection, access and recovery point creation for an existing vault. The evaluator did not test isolation, immutable retention, vault design, or a restore."
   }
 ]
