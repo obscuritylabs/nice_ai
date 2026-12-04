@@ -16911,5 +16911,71 @@
       "Scope": "BIRD-CU with perturbed four-category column-use policies."
     },
     "limitations": "The comparisons use rule-derived policy assignments and query-level compliance metrics. The constrained decoder covers a defined SQL fragment and can refuse outputs outside it. The study does not test production enforcement or multi-query privacy guarantees."
+  },
+  {
+    "id": "fu-psychiatric-transcript-deid-rules-fu26-direct-only-k1323",
+    "title": "Direct-only baseline · Semantic de-identification",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "fu-psychiatric-transcript-deid-rules-fu26-direct-only",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring the removal of identifiers while retaining clinical concepts tests one use of data de-identification tools and techniques.",
+    "studyId": "fu-2026-psychiatric-audio-deid",
+    "citation": {
+      "locator": "Supplementary Table S2"
+    },
+    "method": "Apply rules targeting direct identifiers in the transcript.",
+    "criteria": "Match predictions to gold identifiers for precision, recall, F1, and missed-identifier rates. Measure the fraction of annotated clinical concepts retained after redaction.",
+    "outcome": "measured",
+    "result": "150 records, 744 gold identifiers, and 471 predictions. Identifier precision 0.837, recall 0.530, F1 0.649, direct recall 0.868, contextual recall 0.000, residual rate 0.470, high-risk residual rate 0.208, clinical concept preservation 0.923, and over-redaction rate 0.077.",
+    "constraints": {
+      "Configuration": "Direct-only baseline from the archived study implementation.",
+      "Scope": "150 synthetic psychiatric interview-like utterances with 744 annotated identifiers. Three balanced subsets cover clean direct identifiers, contextual paraphrases, and ASR-like transcript noise."
+    },
+    "limitations": "The semantic benchmark uses synthetic transcripts. Noise is simulated and the evaluation uses text input. The results do not establish performance on real psychiatric recordings or downstream clinical tasks."
+  },
+  {
+    "id": "fu-psychiatric-transcript-deid-rules-fu26-expanded-k1323",
+    "title": "Expanded rule-based semantic layer · Semantic de-identification",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "fu-psychiatric-transcript-deid-rules-fu26-expanded",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring the removal of identifiers while retaining clinical concepts tests one use of data de-identification tools and techniques.",
+    "studyId": "fu-2026-psychiatric-audio-deid",
+    "citation": {
+      "locator": "Supplementary Table S2"
+    },
+    "method": "Apply the study’s expanded rules to direct and contextual identifiers in the transcript.",
+    "criteria": "Match predictions to gold identifiers for precision, recall, F1, and missed-identifier rates. Measure the fraction of annotated clinical concepts retained after redaction.",
+    "outcome": "measured",
+    "result": "150 records, 744 gold identifiers, and 788 predictions. Identifier precision 0.854, recall 0.905, F1 0.879, direct recall 0.956, contextual recall 0.824, residual rate 0.095, high-risk residual rate 0.030, clinical concept preservation 0.888, and over-redaction rate 0.112.",
+    "constraints": {
+      "Configuration": "Expanded rule-based semantic layer from the archived study implementation.",
+      "Scope": "150 synthetic psychiatric interview-like utterances with 744 annotated identifiers. Three balanced subsets cover clean direct identifiers, contextual paraphrases, and ASR-like transcript noise."
+    },
+    "limitations": "The semantic benchmark uses synthetic transcripts. Noise is simulated and the evaluation uses text input. The results do not establish performance on real psychiatric recordings or downstream clinical tasks."
+  },
+  {
+    "id": "qwen3-6-27b-fu26-qwen-openrouter-k1323",
+    "title": "Qwen3.6-27B, Fu et al. psychiatric transcript evaluation · Semantic de-identification",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "qwen3-6-27b-fu26-qwen-openrouter",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring the removal of identifiers while retaining clinical concepts tests one use of data de-identification tools and techniques.",
+    "studyId": "fu-2026-psychiatric-audio-deid",
+    "citation": {
+      "locator": "Table 5 and Supplementary Tables S2–S3"
+    },
+    "method": "Use Qwen3.6-27B to identify spans from the synthetic transcript, then normalize the predictions and redact matching spans. Gold annotations are held out until scoring.",
+    "criteria": "Match predictions to gold identifiers for precision, recall, F1, and missed-identifier rates. Measure the fraction of annotated clinical concepts retained after redaction.",
+    "outcome": "measured",
+    "result": "150 records, 744 gold identifiers, and 777 predictions. Identifier precision 0.955, recall 0.997, F1 0.976, direct recall 1.000, contextual recall 0.993, residual rate 0.003, high-risk residual rate 0.000, clinical concept preservation 0.983, and over-redaction rate 0.017. Table 5 reports residual identifier rate to four places as 0.0027. ASR-like noisy transcripts. 50 records, 243 gold identifiers, and 255 predictions. Identifier precision 0.953, recall 1.000, F1 0.976, direct recall 1.000, contextual recall 1.000, residual rate 0.000, high-risk residual rate 0.000, clinical concept preservation 0.978, and over-redaction rate 0.022. Clean direct identifiers. 50 records, 250 gold identifiers, and 254 predictions. Identifier precision 0.984, recall 1.000, F1 0.992, direct recall 1.000, contextual recall 1.000, residual rate 0.000, high-risk residual rate 0.000, clinical concept preservation 1.000, and over-redaction rate 0.000. Contextual paraphrased identifiers. 50 records, 251 gold identifiers, and 268 predictions. Identifier precision 0.929, recall 0.992, F1 0.960, direct recall 1.000, contextual recall 0.989, residual rate 0.008, high-risk residual rate 0.000, clinical concept preservation 0.970, and over-redaction rate 0.030.",
+    "constraints": {
+      "Configuration": "Qwen3.6-27B via OpenRouter, routed to SiliconFlow without fallback. JSON output, temperature 0, top-p 0.7, and a 2,000-token output limit. Model revision, quantization, and reasoning setting undisclosed.",
+      "Scope": "150 synthetic psychiatric interview-like utterances with 744 annotated identifiers. Three balanced subsets cover clean direct identifiers, contextual paraphrases, and ASR-like transcript noise."
+    },
+    "limitations": "The semantic benchmark uses synthetic transcripts. Noise is simulated and the evaluation uses text input. The results do not establish performance on real psychiatric recordings or downstream clinical tasks."
   }
 ]
