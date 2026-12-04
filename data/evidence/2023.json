@@ -2822,5 +2822,28 @@
       "Scope": "Synthetic evaluation with 1,000 instances per condition. Results reported here use ten service demands and three modeled node-failure probabilities."
     },
     "limitations": "The evaluation uses the same physical network topology for training and testing while varying service demands and failures. It does not measure real restoration times or operational recovery."
+  },
+  {
+    "id": "meng-logsummary-logie-textrank-t1290",
+    "title": "LogSummary distills switch events into an operator-reviewed summary",
+    "niceVersion": "2.2.0",
+    "niceId": "T1290",
+    "variantId": "meng-logsummary-logie-textrank",
+    "alignment": "partial",
+    "mappingRationale": "Summarizing network switch activity gives operators source material for recurring network event reports.",
+    "studyId": "meng-et-al-2023-logsummary",
+    "citation": {
+      "locator": "Sections VI-C and VII, Table VII and Figure 8",
+      "url": "https://netman.aiops.org/wp-content/uploads/2023/07/LogSummary_Unstructured_Log_Summarization_for_Software_Systems.pdf"
+    },
+    "method": "LogSummary extracted event descriptions, represented them with domain-specific embeddings and ranked their importance. The study evaluated reference summaries and included a case study on operational switch logs.",
+    "criteria": "The benchmark used ROUGE-1 against manual references. For the separate switch case, operators reviewed the summary.",
+    "outcome": "measured",
+    "result": "The authors reported average ROUGE-1 F1 of 0.741 across four public datasets. The five-item summary generated from a sequence of 300 production switch logs was confirmed by operators.",
+    "constraints": {
+      "Configuration": "LogIE information extraction and learned Log2Vec embeddings with graph-based ranking. Five event descriptions selected per summary.",
+      "Scope": "Public BGL, HDFS, HPC and Proxifier evaluations, plus a separate switch-log illustration from a cloud service provider."
+    },
+    "limitations": "The overlap score summarizes the public datasets rather than the switch case. The study does not measure sustained daily reporting, completeness over a full day, or distribution to recipients."
   }
 ]
