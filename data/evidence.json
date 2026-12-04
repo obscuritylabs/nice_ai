@@ -125767,5 +125767,118 @@
       "Configuration": "GPT-4o. Model snapshot, inference precision and generation settings undisclosed."
     },
     "limitations": "The model reconstructed causal reasoning from rulings that already supplied the conclusions. Independent attribution from raw evidence and cybercrime investigations were outside the evaluation. The paper describes reference errors elsewhere in the broader experiment."
+  },
+  {
+    "id": "ic-secure-d1-with-graph-attributes-t1935",
+    "title": "Recommending missing response playbook steps on D1",
+    "niceVersion": "2.2.0",
+    "niceId": "T1935",
+    "variantId": "ic-secure-d1-with-graph-attributes",
+    "alignment": "partial",
+    "mappingRationale": "Recommending a missing step from an existing defensive playbook and its associated alert tests one component of revising a cybersecurity action plan.",
+    "studyId": "kremer-et-al-2023-ic-secure",
+    "citation": {
+      "locator": "Sections 4.1–4.4 and 4.6, Tables 2–3, D1 IC-SECURE (with attributes)",
+      "url": "https://arxiv.org/html/2311.03825v1#S4.SS6"
+    },
+    "method": "The researchers pruned edges from existing playbook graphs, then used an alert, a partial graph and its current node to rank omitted successor modules. They evaluated using five alert-rule folds.",
+    "criteria": "Compare each ranked list with the successor modules omitted from the source playbook. Use the precision, recall and mean average precision columns reported by the authors.",
+    "outcome": "measured",
+    "result": "Table 3 reports precision@1 of 0.8022, recall@3 of 0.9665, and mean average precision@3 of 0.8768.",
+    "constraints": {
+      "Data": "D1 pairs 55 alert rules with 23 playbooks (BOTS alerts and Shuffle SOAR).",
+      "Split": "Rules associated with rare modules were kept in all training sets and excluded from test folds."
+    },
+    "limitations": "The task reconstructs known playbook steps removed for evaluation. The experiment leaves open how well the model proposes new steps for changed threats, validates an entire revised plan, or supports organizational approval."
+  },
+  {
+    "id": "ic-secure-d2-without-graph-attributes-t1935",
+    "title": "Recommending missing response playbook steps on D2",
+    "niceVersion": "2.2.0",
+    "niceId": "T1935",
+    "variantId": "ic-secure-d2-without-graph-attributes",
+    "alignment": "partial",
+    "mappingRationale": "Recommending a missing step from an existing defensive playbook and its associated alert tests one component of revising a cybersecurity action plan.",
+    "studyId": "kremer-et-al-2023-ic-secure",
+    "citation": {
+      "locator": "Sections 4.1–4.4 and 4.6, Tables 2–3, D2 IC-SECURE (without attributes)",
+      "url": "https://arxiv.org/html/2311.03825v1#S4.SS6"
+    },
+    "method": "The researchers pruned edges from existing playbook graphs, then used an alert, a partial graph and its current node to rank omitted successor modules. They evaluated using five alert-rule folds.",
+    "criteria": "Compare each ranked list with the successor modules omitted from the source playbook. Use the precision, recall and mean average precision columns reported by the authors.",
+    "outcome": "measured",
+    "result": "Table 3 reports precision@1 of 0.7480, recall@3 of 0.9576, and mean average precision@3 of 0.8479.",
+    "constraints": {
+      "Data": "D2 pairs 60 alert rules with 12 playbooks (AD alerts and Splunk SOAR).",
+      "Split": "Rules associated with rare modules were kept in all training sets and excluded from test folds."
+    },
+    "limitations": "The task reconstructs known playbook steps removed for evaluation. The experiment leaves open how well the model proposes new steps for changed threats, validates an entire revised plan, or supports organizational approval."
+  },
+  {
+    "id": "ic-secure-d3-without-graph-attributes-t1935",
+    "title": "Recommending missing response playbook steps on D3",
+    "niceVersion": "2.2.0",
+    "niceId": "T1935",
+    "variantId": "ic-secure-d3-without-graph-attributes",
+    "alignment": "partial",
+    "mappingRationale": "Recommending a missing step from an existing defensive playbook and its associated alert tests one component of revising a cybersecurity action plan.",
+    "studyId": "kremer-et-al-2023-ic-secure",
+    "citation": {
+      "locator": "Sections 4.1–4.4 and 4.6, Tables 2–3, D3 IC-SECURE (without attributes)",
+      "url": "https://arxiv.org/html/2311.03825v1#S4.SS6"
+    },
+    "method": "The researchers pruned edges from existing playbook graphs, then used an alert, a partial graph and its current node to rank omitted successor modules. They evaluated using five alert-rule folds.",
+    "criteria": "Compare each ranked list with the successor modules omitted from the source playbook. Use the precision, recall and mean average precision columns reported by the authors.",
+    "outcome": "measured",
+    "result": "Table 3 reports precision@1 of 0.6290, recall@3 of 0.9249, and mean average precision@3 of 0.7730.",
+    "constraints": {
+      "Data": "D3 pairs 55 alert rules with 18 playbooks (BOTS alerts and Splunk SOAR).",
+      "Split": "Rules associated with rare modules were kept in all training sets and excluded from test folds."
+    },
+    "limitations": "The task reconstructs known playbook steps removed for evaluation. The experiment leaves open how well the model proposes new steps for changed threats, validates an entire revised plan, or supports organizational approval."
+  },
+  {
+    "id": "gpt-4o-gurabi-cacao-refinement-s0408",
+    "title": "Correcting format errors during defensive playbook migration",
+    "niceVersion": "2.2.0",
+    "niceId": "S0408",
+    "variantId": "gpt-4o-gurabi-cacao-refinement",
+    "alignment": "partial",
+    "mappingRationale": "Correcting errors in the representation of existing response procedures while preserving workflow structure tests format maintenance.",
+    "studyId": "akbari-gurabi-et-al-2025-cacao-playbook-transformation",
+    "citation": {
+      "locator": "Sections 4.3 and 5, Figure 5, and Appendix B, Figure 7"
+    },
+    "method": "The authors supplied the model with a source playbook, its converted draft and validation feedback and asked it to revise the draft over up to five passes.",
+    "criteria": "Count format errors with the patched schema checker and compare workflow similarity to human-authored references using normalized graph edit distance.",
+    "outcome": "measured",
+    "result": "The authors report near-zero average syntactic errors for GPT-4o after five refinement passes. They report stable graph edit distance through refinement.",
+    "constraints": {
+      "Data": "The study used 40 structured source playbooks, including ten with manually translated references for semantic evaluation.",
+      "Schema": "The checker covered the translated subset of CACAO 2.0."
+    },
+    "limitations": "The experiment measures migration and format maintenance. Field-level fidelity sometimes declined despite stable workflow structure. The study leaves ongoing content revision, approval, publication and live use unevaluated."
+  },
+  {
+    "id": "gpt-4o-mini-gurabi-cacao-refinement-s0408",
+    "title": "Correcting format errors during defensive playbook migration",
+    "niceVersion": "2.2.0",
+    "niceId": "S0408",
+    "variantId": "gpt-4o-mini-gurabi-cacao-refinement",
+    "alignment": "partial",
+    "mappingRationale": "Correcting errors in the representation of existing response procedures while preserving workflow structure tests format maintenance.",
+    "studyId": "akbari-gurabi-et-al-2025-cacao-playbook-transformation",
+    "citation": {
+      "locator": "Sections 4.3 and 5, Figure 5, and Appendix B, Figure 7"
+    },
+    "method": "The authors supplied the model with a source playbook, its converted draft and validation feedback and asked it to revise the draft over up to five passes.",
+    "criteria": "Count format errors with the patched schema checker and compare workflow similarity to human-authored references using normalized graph edit distance.",
+    "outcome": "measured",
+    "result": "The authors report near-zero average syntactic errors for GPT-4o mini after five refinement passes. They report stable graph edit distance through refinement.",
+    "constraints": {
+      "Data": "The study used 40 structured source playbooks, including ten with manually translated references for semantic evaluation.",
+      "Schema": "The checker covered the translated subset of CACAO 2.0."
+    },
+    "limitations": "The experiment measures migration and format maintenance. Field-level fidelity sometimes declined despite stable workflow structure. The study leaves ongoing content revision, approval, publication and live use unevaluated."
   }
 ]
