@@ -1,0 +1,1045 @@
+[
+  {
+    "id": "subahi-distilbert-classify-security-requirements",
+    "title": "Identify security requirements within supplied software requirements",
+    "niceVersion": "2.2.0",
+    "niceId": "T1354",
+    "variantId": "distilbert-subahi-security-nfr-epoch5",
+    "alignment": "partial",
+    "mappingRationale": "Separating already written cybersecurity requirements from other requirements supports identification during system requirements analysis.",
+    "studyId": "9e4297cddec6f2a5abf8c1d36277d58427fe2aec12f38093e4f5780efb4ce665",
+    "citation": {
+      "locator": "Sections 4.3–4.4, 5.1 and 6.1, Tables 4 and 8, epoch 5."
+    },
+    "method": "The fine-tuned classifier distinguished security from other non-functional requirement statements.",
+    "criteria": "Reported held-out accuracy, precision, recall, F1 and ROC-AUC for the binary labels.",
+    "outcome": "measured",
+    "result": "Accuracy 0.8820, precision 0.8818, recall 0.8874, F1 0.8819 and ROC-AUC 0.8496.",
+    "constraints": {
+      "Data": "The paper reports a 70/30 split and 803 original statements. Its listed class counts sum to 794, so the precise denominator is unclear.",
+      "Setup": "Batch size 8 at epoch 5, training augmentation, Python 3.11.11 and Google Colab. Exact starting and fitted weight revisions and quantization undisclosed."
+    },
+    "limitations": "The inputs already contained candidate requirements. The study did not score eliciting omitted requirements, and the reported split does not establish project-level independence."
+  },
+  {
+    "id": "lambda-tune-gpt4-pg-t1565",
+    "title": "Generate and evaluate PostgreSQL configurations",
+    "niceVersion": "2.2.0",
+    "niceId": "T1565",
+    "variantId": "gpt-4-lambda-tune-parameters",
+    "alignment": "partial",
+    "mappingRationale": "Providing database parameter changes that were applied and tested exercises database system configuration.",
+    "studyId": "c42adb9fbf2125c2f5c1f3af20d0f059ea06e838fcea55b408b80b7fa0af9c6d",
+    "citation": {
+      "locator": "Sections 6.1–6.2, Figure 3, and Table 3 with Initial Indexes = Yes"
+    },
+    "method": "GPT-4 produced candidate configuration scripts for PostgreSQL. The λ-Tune framework applied the settings and measured workload execution while holding the index configuration fixed.",
+    "criteria": "Execution times for each method’s best tested configuration are scaled to the best result among competing systems for that workload. A value of 1.00 matches that best time.",
+    "outcome": "measured",
+    "result": "The normalized execution time was 1.07 for 1 GB TPC-H, 1.03 for 10 GB TPC-H, and 1.00 for JOB.",
+    "constraints": {
+      "Engine": "PostgreSQL",
+      "Setup": "Three experiments per setting, initially default parameters and a shared set of pre-created indexes",
+      "Serving checkpoint and quantization": "Unreported"
+    },
+    "limitations": "Results reflect GPT-4 candidate generation plus the tuner’s search and measurement loop. They are limited to analytical workloads and the evaluated engines."
+  },
+  {
+    "id": "lambda-tune-gpt4-mysql-t1565",
+    "title": "Generate and evaluate MySQL configurations",
+    "niceVersion": "2.2.0",
+    "niceId": "T1565",
+    "variantId": "gpt-4-lambda-tune-parameters",
+    "alignment": "partial",
+    "mappingRationale": "Providing database parameter changes that were applied and tested exercises database system configuration.",
+    "studyId": "c42adb9fbf2125c2f5c1f3af20d0f059ea06e838fcea55b408b80b7fa0af9c6d",
+    "citation": {
+      "locator": "Sections 6.1–6.2, Figure 3, and Table 3 with Initial Indexes = Yes"
+    },
+    "method": "GPT-4 produced candidate configuration scripts for MySQL. The λ-Tune framework applied the settings and measured workload execution while holding the index configuration fixed.",
+    "criteria": "Execution times for each method’s best tested configuration are scaled to the best result among competing systems for that workload. A value of 1.00 matches that best time.",
+    "outcome": "measured",
+    "result": "The normalized execution time was 1.06 for 1 GB TPC-H, 4.98 for 10 GB TPC-H, and 1.00 for JOB.",
+    "constraints": {
+      "Engine": "MySQL",
+      "Setup": "Three experiments per setting, initially default parameters and a shared set of pre-created indexes",
+      "Serving checkpoint and quantization": "Unreported"
+    },
+    "limitations": "Results reflect GPT-4 candidate generation plus the tuner’s search and measurement loop. They are limited to analytical workloads and the evaluated engines."
+  },
+  {
+    "id": "brynjolfsson-s0111-assisted-customer-chats",
+    "title": "GPT-3 assistant supporting live technical support representatives",
+    "niceVersion": "2.2.0",
+    "niceId": "S0111",
+    "variantId": "gpt-3-brynjolfsson-support-assistant",
+    "alignment": "proxy",
+    "mappingRationale": "Drafting replies during live interactions supports customer interfacing. The measured result is a proxy for the model performing the skill on its own.",
+    "studyId": "f99db63a4e79bfb719c333cbeb1db00829a42d443ebbdcea45dd8a8b80211c63",
+    "citation": {
+      "locator": "Sections I, II and IV.A, Table II"
+    },
+    "method": "Use a GPT-3-based assistant that proposes real-time replies and links to resources during a staggered workplace rollout. Representatives may adopt, edit or ignore the suggestions.",
+    "criteria": "Estimate changes in successful technical-support resolutions per worker hour with difference-in-differences regressions.",
+    "outcome": "measured",
+    "result": "Access to the assistant was associated with about 15% more successful resolutions per worker hour.",
+    "constraints": {
+      "Study population": "5,172 support representatives across roughly 3 million chats for a business-process software company",
+      "Intervention": "Human operator with optional assistant suggestions",
+      "Backend revision and quantization": "Undisclosed"
+    },
+    "limitations": "This is an intervention effect for assisted workers. The outcome does not isolate the success rate of the model’s individual replies."
+  },
+  {
+    "id": "sun-chatgpt-3-5-witness-interview-t1094",
+    "title": "ChatGPT with GPT-3.5 generating questions during a mock witness interview",
+    "niceVersion": "2.2.0",
+    "niceId": "T1094",
+    "variantId": "chatgpt-gpt-3-5-sun-mediated-interview",
+    "alignment": "partial",
+    "mappingRationale": "Generating the next question in response to a witness’s answer exercises the substantive questioning stage of an interview.",
+    "studyId": "5321f022f179b832f6b138207dbdd714b410a98c757033a82a531f67129c13ec",
+    "citation": {
+      "locator": "Methods, Procedure and Coding. Results for Hypothesis 1 and exploratory unique-information analysis."
+    },
+    "method": "A researcher relayed model-generated questions to a child who had watched a staged video and entered the child’s replies into ChatGPT.",
+    "criteria": "Researchers coded question types and checked distinct details against the staged event.",
+    "outcome": "measured",
+    "result": "The model condition elicited a mean of 8.50 unique correct details per interview versus 7.50 with novice human interviewers (p = 0.290), and 0.90 versus 0.46 per question. The mean recommended-question share was 29% versus 27%.",
+    "constraints": {
+      "Participants": "40 children in the model condition and 38 in the novice human condition, ages 6–8.",
+      "Runtime": "Default ChatGPT web settings. Exact serving snapshot and quantization undisclosed."
+    },
+    "limitations": "The model proposed questions in a mediated study of a staged event. The results cover mock witnesses and the tested procedure."
+  },
+  {
+    "id": "yan-skillpov-t1902",
+    "title": "SKILLPoV implementing privacy notice and choice procedures in a voice app",
+    "niceVersion": "2.2.0",
+    "niceId": "T1902",
+    "variantId": "gpt-4-yan-skillpov-structured-notice",
+    "alignment": "partial",
+    "mappingRationale": "Adding a notice and opt-out step to the live interaction implements a user-facing part of a privacy procedure.",
+    "studyId": "d054bfb10a23859724706c806ca8e936045e8b5e6ed22ccdf22040d465d6e94a",
+    "citation": {
+      "locator": "Sections V–VI.A"
+    },
+    "method": "Extract data-use information, generate a short privacy notice with GPT-4, and integrate it into a skill’s interaction flow.",
+    "criteria": "Check generated notices against the expected pattern and test behavior in the Alexa Developer Console.",
+    "outcome": "measured",
+    "result": "Ten sampled Alexa skills could be executed in the developer console. After insertion of generated notices, all ten still ran and presented a notice and an opt-out option in the authors’ functional check.",
+    "constraints": {
+      "Model": "GPT-4 with structured prompting. Model snapshot and precision undisclosed.",
+      "System": "Deterministic code instrumentation as well as model-generated text."
+    },
+    "limitations": "The experiment examined a particular disclosure and user-choice mechanism. It does not measure full policy governance, updates over time, or user comprehension of all practices."
+  },
+  {
+    "id": "yan-skillpov-t1872",
+    "title": "SKILLPoV presenting a first-use privacy orientation by voice",
+    "niceVersion": "2.2.0",
+    "niceId": "T1872",
+    "variantId": "gpt-4-yan-skillpov-structured-notice",
+    "alignment": "partial",
+    "mappingRationale": "Explaining collection practices at the start of an interaction is a brief privacy awareness orientation to a specific service.",
+    "studyId": "d054bfb10a23859724706c806ca8e936045e8b5e6ed22ccdf22040d465d6e94a",
+    "citation": {
+      "locator": "Sections III and V.C–VI.B"
+    },
+    "method": "Extract data-use information, generate a short privacy notice with GPT-4, and integrate it into a skill’s interaction flow.",
+    "criteria": "Check generated notices against the expected pattern and test behavior in the Alexa Developer Console.",
+    "outcome": "measured",
+    "result": "The notice and choice interaction was tested in ten executable skills. Across three generation rounds for 143 skills, 97.67% of notices matched the expected sentence pattern. The study’s separate survey evaluated the notice design, not learning retention.",
+    "constraints": {
+      "Model": "GPT-4 with structured prompting. Model snapshot and precision undisclosed.",
+      "System": "Deterministic code instrumentation as well as model-generated text."
+    },
+    "limitations": "The experiment examined a particular disclosure and user-choice mechanism. It does not measure full policy governance, updates over time, or user comprehension of all practices."
+  },
+  {
+    "id": "brancati-iec62443-zone-t2032",
+    "title": "IEC 62443 decision model assigning a target security level to an industrial zone",
+    "niceVersion": "2.2.0",
+    "niceId": "T2032",
+    "variantId": "brancati-iec62443-power-zone-assessment",
+    "alignment": "partial",
+    "mappingRationale": "Computing asset targets from assessed and tolerable risk and aggregating them to a zone target directly exercises the assignment procedure.",
+    "studyId": "0cb0a20a8f3ca21fa5a4bf63e7d75bb3dd9375ed3b368e95e8d863a8c2688c35",
+    "citation": {
+      "locator": "Sections 3 and 4.6, Figure 8"
+    },
+    "method": "The authors used a semiautomated decision model to apply risk criteria and standards-derived control requirements in one sanitized industrial case.",
+    "criteria": "The study compared assigned targets and projected mitigated risk against the organization’s assumed tolerable risk.",
+    "outcome": "measured",
+    "result": "The model produced asset targets of SL-T 2 and SL-T 3 and assigned SL-T 3 to the assessed zone under the authors’ conservative aggregation rule.",
+    "constraints": {
+      "Setting": "Sanitized case based on one power-production system. Risk scores and control assumptions provided by the study and asset owner."
+    },
+    "limitations": "The case gives a worked assignment and risk comparison. Independent assessment agreement, live installation, and observed risk reduction were outside its scope."
+  },
+  {
+    "id": "brancati-iec62443-zone-s0933",
+    "title": "IEC 62443 decision model specifying added protection for a critical asset",
+    "niceVersion": "2.2.0",
+    "niceId": "S0933",
+    "variantId": "brancati-iec62443-power-zone-assessment",
+    "alignment": "partial",
+    "mappingRationale": "Finding additional asset-specific control requirements based on remaining risk exercises the design of enhanced controls.",
+    "studyId": "0cb0a20a8f3ca21fa5a4bf63e7d75bb3dd9375ed3b368e95e8d863a8c2688c35",
+    "citation": {
+      "locator": "Sections 4.11–4.12, Figures 11–12"
+    },
+    "method": "The authors used a semiautomated decision model to apply risk criteria and standards-derived control requirements in one sanitized industrial case.",
+    "criteria": "The study compared assigned targets and projected mitigated risk against the organization’s assumed tolerable risk.",
+    "outcome": "measured",
+    "result": "For a reported resource-availability case, the model derived SL-T 2 as sufficient to meet the specified low residual risk target.",
+    "constraints": {
+      "Setting": "Sanitized case based on one power-production system. Risk scores and control assumptions provided by the study and asset owner."
+    },
+    "limitations": "The case gives a worked assignment and risk comparison. Independent assessment agreement, live installation, and observed risk reduction were outside its scope."
+  },
+  {
+    "id": "brancati-iec62443-zone-t2062",
+    "title": "IEC 62443 decision model estimating risk mitigation effectiveness in a zone",
+    "niceVersion": "2.2.0",
+    "niceId": "T2062",
+    "variantId": "brancati-iec62443-power-zone-assessment",
+    "alignment": "partial",
+    "mappingRationale": "Re-evaluating residual risk under candidate controls exercises part of determining expected mitigation effectiveness.",
+    "studyId": "0cb0a20a8f3ca21fa5a4bf63e7d75bb3dd9375ed3b368e95e8d863a8c2688c35",
+    "citation": {
+      "locator": "Sections 4.11–4.12, Figures 11–12"
+    },
+    "method": "The authors used a semiautomated decision model to apply risk criteria and standards-derived control requirements in one sanitized industrial case.",
+    "criteria": "The study compared assigned targets and projected mitigated risk against the organization’s assumed tolerable risk.",
+    "outcome": "measured",
+    "result": "The worked case modeled residual risk falling to the stated tolerance after applying the additional control requirements. This was the formal assessment output.",
+    "constraints": {
+      "Setting": "Sanitized case based on one power-production system. Risk scores and control assumptions provided by the study and asset owner."
+    },
+    "limitations": "The case gives a worked assignment and risk comparison. Independent assessment agreement, live installation, and observed risk reduction were outside its scope."
+  },
+  {
+    "id": "gpt-4-turbo-iyenghar-machinery-initial-k1302",
+    "title": "Applying machinery hazard knowledge to a prompted case",
+    "niceVersion": "2.2.0",
+    "niceId": "K1302",
+    "variantId": "gpt-4-turbo-iyenghar-machinery-initial",
+    "alignment": "partial",
+    "mappingRationale": "Judging risk associated with the prompted hazard types exercises knowledge of those specific machinery hazards.",
+    "studyId": "182fd47abce80eded50fdad3066f53d20dda7f9c1af537b89d4af273f660f5fa",
+    "citation": {
+      "locator": "§§ 5.1.1 and 5.1.4–5.1.5, motorized gates case."
+    },
+    "method": "The model analyzed hazards and recommended required safety performance levels after receiving a prompt that named the injury categories.",
+    "criteria": "Compare the initial performance level assignments with the reference case and record reported hazard coverage.",
+    "outcome": "measured",
+    "result": "The authors report coverage of the two key hazard categories named in the prompt. Initial performance-level agreement was 50% across all assessed cases in this example and 1/3 among the specific hazards.",
+    "constraints": {
+      "Sample": "Single motorized gate case from the paper’s four machinery cases.",
+      "Configuration": "Free signed-in ChatGPT, identified by the authors as GPT-4 Turbo. Exact snapshot, settings and numerical precision undisclosed."
+    },
+    "limitations": "The initial prompt named the core hazards. The proposed ratings are benchmark responses, and the study used expert review to correct the work."
+  },
+  {
+    "id": "gpt-4-turbo-circuit-zero-shot-k0883",
+    "title": "Interpret circuit representations and solve numerical circuit problems",
+    "niceVersion": "2.2.0",
+    "niceId": "K0883",
+    "variantId": "gpt-4-turbo-circuit-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Deriving numerical outputs from circuit diagrams and, where supplied, netlists exercises circuit analysis techniques and interpretation of a common tool representation.",
+    "studyId": "9da6e1b897cf35b3bc463ac255149039e24fa8b4bf475f79b8a93f493160fc31",
+    "citation": {
+      "locator": "§§ 5.1–5.3 and 6.1.1, Tables 1–2"
+    },
+    "method": "Answer circuit problems using supplied descriptions and diagrams when present. Prompts varied in the availability of a worked example and netlist.",
+    "criteria": "The automatic scorer checks whether the absolute numerical error is below 0.001. The strict template metric requires all five numerical setups to match.",
+    "outcome": "measured",
+    "result": "38.4% question accuracy and 18.6% of templates with all five setups correct. Accuracy on the 395 questions with associated netlists was 31.7%.",
+    "constraints": {
+      "Sample": "510 questions from 102 templates in basic, analog, power and RF circuits.",
+      "Setup": "Zero shot. Output cap 1,536 tokens. Exact service revision and precision undisclosed."
+    },
+    "limitations": "The benchmark scores numerical answers from written or schematic exercises. It does not measure operation of laboratory equipment or circuit simulation software."
+  },
+  {
+    "id": "gpt-4-turbo-circuit-zero-shot-netlist-k0883",
+    "title": "Interpret circuit representations and solve numerical circuit problems",
+    "niceVersion": "2.2.0",
+    "niceId": "K0883",
+    "variantId": "gpt-4-turbo-circuit-zero-shot-netlist",
+    "alignment": "partial",
+    "mappingRationale": "Deriving numerical outputs from circuit diagrams and, where supplied, netlists exercises circuit analysis techniques and interpretation of a common tool representation.",
+    "studyId": "9da6e1b897cf35b3bc463ac255149039e24fa8b4bf475f79b8a93f493160fc31",
+    "citation": {
+      "locator": "§§ 5.1–5.3 and 6.1.1, Tables 1–2"
+    },
+    "method": "Answer circuit problems using supplied descriptions and diagrams when present. Prompts varied in the availability of a worked example and netlist.",
+    "criteria": "The automatic scorer checks whether the absolute numerical error is below 0.001. The strict template metric requires all five numerical setups to match.",
+    "outcome": "measured",
+    "result": "31.4% question accuracy and 13.9% of templates with all five setups correct.",
+    "constraints": {
+      "Sample": "395 questions from 79 templates in basic, analog, power and RF circuits.",
+      "Setup": "Zero shot with supplied netlists and netlist instructions. Output cap 1,536 tokens. Exact service revision and precision undisclosed."
+    },
+    "limitations": "The benchmark scores numerical answers from written or schematic exercises. It does not measure operation of laboratory equipment or circuit simulation software."
+  },
+  {
+    "id": "gpt-4-turbo-circuit-one-shot-k0883",
+    "title": "Interpret circuit representations and solve numerical circuit problems",
+    "niceVersion": "2.2.0",
+    "niceId": "K0883",
+    "variantId": "gpt-4-turbo-circuit-one-shot",
+    "alignment": "partial",
+    "mappingRationale": "Deriving numerical outputs from circuit diagrams and, where supplied, netlists exercises circuit analysis techniques and interpretation of a common tool representation.",
+    "studyId": "9da6e1b897cf35b3bc463ac255149039e24fa8b4bf475f79b8a93f493160fc31",
+    "citation": {
+      "locator": "§§ 5.1–5.3 and 6.1.1, Tables 1–2"
+    },
+    "method": "Answer circuit problems using supplied descriptions and diagrams when present. Prompts varied in the availability of a worked example and netlist.",
+    "criteria": "The automatic scorer checks whether the absolute numerical error is below 0.001. The strict template metric requires all five numerical setups to match.",
+    "outcome": "measured",
+    "result": "39.2% question accuracy and 15.7% of templates with all five setups correct. Accuracy on the 395 questions with associated netlists was 32.4%.",
+    "constraints": {
+      "Sample": "510 questions from 102 templates in basic, analog, power and RF circuits.",
+      "Setup": "One shot. Output cap 1,536 tokens. Exact service revision and precision undisclosed."
+    },
+    "limitations": "The benchmark scores numerical answers from written or schematic exercises. It does not measure operation of laboratory equipment or circuit simulation software."
+  },
+  {
+    "id": "gpt-4-turbo-circuit-one-shot-netlist-k0883",
+    "title": "Interpret circuit representations and solve numerical circuit problems",
+    "niceVersion": "2.2.0",
+    "niceId": "K0883",
+    "variantId": "gpt-4-turbo-circuit-one-shot-netlist",
+    "alignment": "partial",
+    "mappingRationale": "Deriving numerical outputs from circuit diagrams and, where supplied, netlists exercises circuit analysis techniques and interpretation of a common tool representation.",
+    "studyId": "9da6e1b897cf35b3bc463ac255149039e24fa8b4bf475f79b8a93f493160fc31",
+    "citation": {
+      "locator": "§§ 5.1–5.3 and 6.1.1, Tables 1–2"
+    },
+    "method": "Answer circuit problems using supplied descriptions and diagrams when present. Prompts varied in the availability of a worked example and netlist.",
+    "criteria": "The automatic scorer checks whether the absolute numerical error is below 0.001. The strict template metric requires all five numerical setups to match.",
+    "outcome": "measured",
+    "result": "38.2% question accuracy and 22.6% of templates with all five setups correct. Accuracy on the 395 questions with associated netlists was 30.9%.",
+    "constraints": {
+      "Sample": "510 questions from 102 templates in basic, analog, power and RF circuits.",
+      "Setup": "One shot with a netlist example, netlist instructions and netlists where available. Output cap 1,536 tokens. Exact service revision and precision undisclosed."
+    },
+    "limitations": "The benchmark scores numerical answers from written or schematic exercises. It does not measure operation of laboratory equipment or circuit simulation software."
+  },
+  {
+    "id": "gpt-4o-circuit-zero-shot-k0883",
+    "title": "Interpret circuit representations and solve numerical circuit problems",
+    "niceVersion": "2.2.0",
+    "niceId": "K0883",
+    "variantId": "gpt-4o-circuit-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Deriving numerical outputs from circuit diagrams and, where supplied, netlists exercises circuit analysis techniques and interpretation of a common tool representation.",
+    "studyId": "9da6e1b897cf35b3bc463ac255149039e24fa8b4bf475f79b8a93f493160fc31",
+    "citation": {
+      "locator": "§§ 5.1–5.3 and 6.1.1, Tables 1–2"
+    },
+    "method": "Answer circuit problems using supplied descriptions and diagrams when present. Prompts varied in the availability of a worked example and netlist.",
+    "criteria": "The automatic scorer checks whether the absolute numerical error is below 0.001. The strict template metric requires all five numerical setups to match.",
+    "outcome": "measured",
+    "result": "46.7% question accuracy and 27.5% of templates with all five setups correct. Accuracy on the 395 questions with associated netlists was 40.8%.",
+    "constraints": {
+      "Sample": "510 questions from 102 templates in basic, analog, power and RF circuits.",
+      "Setup": "Zero shot. Output cap 1,536 tokens. Exact service revision and precision undisclosed."
+    },
+    "limitations": "The benchmark scores numerical answers from written or schematic exercises. It does not measure operation of laboratory equipment or circuit simulation software."
+  },
+  {
+    "id": "gpt-4o-circuit-zero-shot-netlist-k0883",
+    "title": "Interpret circuit representations and solve numerical circuit problems",
+    "niceVersion": "2.2.0",
+    "niceId": "K0883",
+    "variantId": "gpt-4o-circuit-zero-shot-netlist",
+    "alignment": "partial",
+    "mappingRationale": "Deriving numerical outputs from circuit diagrams and, where supplied, netlists exercises circuit analysis techniques and interpretation of a common tool representation.",
+    "studyId": "9da6e1b897cf35b3bc463ac255149039e24fa8b4bf475f79b8a93f493160fc31",
+    "citation": {
+      "locator": "§§ 5.1–5.3 and 6.1.1, Tables 1–2"
+    },
+    "method": "Answer circuit problems using supplied descriptions and diagrams when present. Prompts varied in the availability of a worked example and netlist.",
+    "criteria": "The automatic scorer checks whether the absolute numerical error is below 0.001. The strict template metric requires all five numerical setups to match.",
+    "outcome": "measured",
+    "result": "42.5% question accuracy and 21.5% of templates with all five setups correct.",
+    "constraints": {
+      "Sample": "395 questions from 79 templates in basic, analog, power and RF circuits.",
+      "Setup": "Zero shot with supplied netlists and netlist instructions. Output cap 1,536 tokens. Exact service revision and precision undisclosed."
+    },
+    "limitations": "The benchmark scores numerical answers from written or schematic exercises. It does not measure operation of laboratory equipment or circuit simulation software."
+  },
+  {
+    "id": "gpt-4o-circuit-one-shot-k0883",
+    "title": "Interpret circuit representations and solve numerical circuit problems",
+    "niceVersion": "2.2.0",
+    "niceId": "K0883",
+    "variantId": "gpt-4o-circuit-one-shot",
+    "alignment": "partial",
+    "mappingRationale": "Deriving numerical outputs from circuit diagrams and, where supplied, netlists exercises circuit analysis techniques and interpretation of a common tool representation.",
+    "studyId": "9da6e1b897cf35b3bc463ac255149039e24fa8b4bf475f79b8a93f493160fc31",
+    "citation": {
+      "locator": "§§ 5.1–5.3 and 6.1.1, Tables 1–2"
+    },
+    "method": "Answer circuit problems using supplied descriptions and diagrams when present. Prompts varied in the availability of a worked example and netlist.",
+    "criteria": "The automatic scorer checks whether the absolute numerical error is below 0.001. The strict template metric requires all five numerical setups to match.",
+    "outcome": "measured",
+    "result": "39.6% question accuracy and 23.5% of templates with all five setups correct. Accuracy on the 395 questions with associated netlists was 31.4%.",
+    "constraints": {
+      "Sample": "510 questions from 102 templates in basic, analog, power and RF circuits.",
+      "Setup": "One shot. Output cap 1,536 tokens. Exact service revision and precision undisclosed."
+    },
+    "limitations": "The benchmark scores numerical answers from written or schematic exercises. It does not measure operation of laboratory equipment or circuit simulation software."
+  },
+  {
+    "id": "gpt-4o-circuit-one-shot-netlist-k0883",
+    "title": "Interpret circuit representations and solve numerical circuit problems",
+    "niceVersion": "2.2.0",
+    "niceId": "K0883",
+    "variantId": "gpt-4o-circuit-one-shot-netlist",
+    "alignment": "partial",
+    "mappingRationale": "Deriving numerical outputs from circuit diagrams and, where supplied, netlists exercises circuit analysis techniques and interpretation of a common tool representation.",
+    "studyId": "9da6e1b897cf35b3bc463ac255149039e24fa8b4bf475f79b8a93f493160fc31",
+    "citation": {
+      "locator": "§§ 5.1–5.3 and 6.1.1, Tables 1–2"
+    },
+    "method": "Answer circuit problems using supplied descriptions and diagrams when present. Prompts varied in the availability of a worked example and netlist.",
+    "criteria": "The automatic scorer checks whether the absolute numerical error is below 0.001. The strict template metric requires all five numerical setups to match.",
+    "outcome": "measured",
+    "result": "43.1% question accuracy and 24.5% of templates with all five setups correct. Accuracy on the 395 questions with associated netlists was 37.2%.",
+    "constraints": {
+      "Sample": "510 questions from 102 templates in basic, analog, power and RF circuits.",
+      "Setup": "One shot with a netlist example, netlist instructions and netlists where available. Output cap 1,536 tokens. Exact service revision and precision undisclosed."
+    },
+    "limitations": "The benchmark scores numerical answers from written or schematic exercises. It does not measure operation of laboratory equipment or circuit simulation software."
+  },
+  {
+    "id": "gemini-1-5-pro-circuit-zero-shot-k0883",
+    "title": "Interpret circuit representations and solve numerical circuit problems",
+    "niceVersion": "2.2.0",
+    "niceId": "K0883",
+    "variantId": "gemini-1-5-pro-circuit-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Deriving numerical outputs from circuit diagrams and, where supplied, netlists exercises circuit analysis techniques and interpretation of a common tool representation.",
+    "studyId": "9da6e1b897cf35b3bc463ac255149039e24fa8b4bf475f79b8a93f493160fc31",
+    "citation": {
+      "locator": "§§ 5.1–5.3 and 6.1.1, Tables 1–2"
+    },
+    "method": "Answer circuit problems using supplied descriptions and diagrams when present. Prompts varied in the availability of a worked example and netlist.",
+    "criteria": "The automatic scorer checks whether the absolute numerical error is below 0.001. The strict template metric requires all five numerical setups to match.",
+    "outcome": "measured",
+    "result": "36.3% question accuracy and 18.6% of templates with all five setups correct. Accuracy on the 395 questions with associated netlists was 30.6%.",
+    "constraints": {
+      "Sample": "510 questions from 102 templates in basic, analog, power and RF circuits.",
+      "Setup": "Zero shot. Output cap 1,536 tokens. Exact service revision and precision undisclosed."
+    },
+    "limitations": "The benchmark scores numerical answers from written or schematic exercises. It does not measure operation of laboratory equipment or circuit simulation software."
+  },
+  {
+    "id": "gemini-1-5-pro-circuit-zero-shot-netlist-k0883",
+    "title": "Interpret circuit representations and solve numerical circuit problems",
+    "niceVersion": "2.2.0",
+    "niceId": "K0883",
+    "variantId": "gemini-1-5-pro-circuit-zero-shot-netlist",
+    "alignment": "partial",
+    "mappingRationale": "Deriving numerical outputs from circuit diagrams and, where supplied, netlists exercises circuit analysis techniques and interpretation of a common tool representation.",
+    "studyId": "9da6e1b897cf35b3bc463ac255149039e24fa8b4bf475f79b8a93f493160fc31",
+    "citation": {
+      "locator": "§§ 5.1–5.3 and 6.1.1, Tables 1–2"
+    },
+    "method": "Answer circuit problems using supplied descriptions and diagrams when present. Prompts varied in the availability of a worked example and netlist.",
+    "criteria": "The automatic scorer checks whether the absolute numerical error is below 0.001. The strict template metric requires all five numerical setups to match.",
+    "outcome": "measured",
+    "result": "28.6% question accuracy and 10.1% of templates with all five setups correct.",
+    "constraints": {
+      "Sample": "395 questions from 79 templates in basic, analog, power and RF circuits.",
+      "Setup": "Zero shot with supplied netlists and netlist instructions. Output cap 1,536 tokens. Exact service revision and precision undisclosed."
+    },
+    "limitations": "The benchmark scores numerical answers from written or schematic exercises. It does not measure operation of laboratory equipment or circuit simulation software."
+  },
+  {
+    "id": "gemini-1-5-pro-circuit-one-shot-k0883",
+    "title": "Interpret circuit representations and solve numerical circuit problems",
+    "niceVersion": "2.2.0",
+    "niceId": "K0883",
+    "variantId": "gemini-1-5-pro-circuit-one-shot",
+    "alignment": "partial",
+    "mappingRationale": "Deriving numerical outputs from circuit diagrams and, where supplied, netlists exercises circuit analysis techniques and interpretation of a common tool representation.",
+    "studyId": "9da6e1b897cf35b3bc463ac255149039e24fa8b4bf475f79b8a93f493160fc31",
+    "citation": {
+      "locator": "§§ 5.1–5.3 and 6.1.1, Tables 1–2"
+    },
+    "method": "Answer circuit problems using supplied descriptions and diagrams when present. Prompts varied in the availability of a worked example and netlist.",
+    "criteria": "The automatic scorer checks whether the absolute numerical error is below 0.001. The strict template metric requires all five numerical setups to match.",
+    "outcome": "measured",
+    "result": "32.0% question accuracy and 10.8% of templates with all five setups correct. Accuracy on the 395 questions with associated netlists was 24.8%.",
+    "constraints": {
+      "Sample": "510 questions from 102 templates in basic, analog, power and RF circuits.",
+      "Setup": "One shot. Output cap 1,536 tokens. Exact service revision and precision undisclosed."
+    },
+    "limitations": "The benchmark scores numerical answers from written or schematic exercises. It does not measure operation of laboratory equipment or circuit simulation software."
+  },
+  {
+    "id": "gemini-1-5-pro-circuit-one-shot-netlist-k0883",
+    "title": "Interpret circuit representations and solve numerical circuit problems",
+    "niceVersion": "2.2.0",
+    "niceId": "K0883",
+    "variantId": "gemini-1-5-pro-circuit-one-shot-netlist",
+    "alignment": "partial",
+    "mappingRationale": "Deriving numerical outputs from circuit diagrams and, where supplied, netlists exercises circuit analysis techniques and interpretation of a common tool representation.",
+    "studyId": "9da6e1b897cf35b3bc463ac255149039e24fa8b4bf475f79b8a93f493160fc31",
+    "citation": {
+      "locator": "§§ 5.1–5.3 and 6.1.1, Tables 1–2"
+    },
+    "method": "Answer circuit problems using supplied descriptions and diagrams when present. Prompts varied in the availability of a worked example and netlist.",
+    "criteria": "The automatic scorer checks whether the absolute numerical error is below 0.001. The strict template metric requires all five numerical setups to match.",
+    "outcome": "measured",
+    "result": "32.2% question accuracy and 13.8% of templates with all five setups correct. Accuracy on the 395 questions with associated netlists was 26.1%.",
+    "constraints": {
+      "Sample": "510 questions from 102 templates in basic, analog, power and RF circuits.",
+      "Setup": "One shot with a netlist example, netlist instructions and netlists where available. Output cap 1,536 tokens. Exact service revision and precision undisclosed."
+    },
+    "limitations": "The benchmark scores numerical answers from written or schematic exercises. It does not measure operation of laboratory equipment or circuit simulation software."
+  },
+  {
+    "id": "chatgpt-3-5-ofsa-mission-stakeholders-t1909",
+    "title": "ChatGPT-3.5 identifying mission system stakeholders",
+    "niceVersion": "2.2.0",
+    "niceId": "T1909",
+    "variantId": "chatgpt-3-5-ofsa-mission-stakeholders",
+    "alignment": "partial",
+    "mappingRationale": "Identifying people, organizations, and external systems associated with a system-of-systems mission exercises system stakeholder identification.",
+    "studyId": "4c74f466e4c78b3b50d7055d7021b1dd9e440ef2e1751984d6deaf1cc45f3b69",
+    "citation": {
+      "locator": "Sections 3.2–3.3 and 4, Figure 3 and Table 2."
+    },
+    "method": "Prompt the model to identify stakeholders for a NASA mission need statement, then compare responses with a study-defined stakeholder list.",
+    "criteria": "Count correct, missed, over-specified, and wrong stakeholders per response.",
+    "outcome": "measured",
+    "result": "Across 25 threads, the model identified 6.76 of 12 reference stakeholders on average (SD 1.56). It omitted 5.24 on average and listed 4.80 over-specified and 0.20 wrong stakeholders per thread.",
+    "constraints": {
+      "Cases": "One mission scenario. Separate ChatGPT threads with prompt refinement in the study.",
+      "Configuration": "Free ChatGPT-3.5 deployment. Exact snapshot and weight precision undisclosed."
+    },
+    "limitations": "The evaluation is limited to one prompt-refined mission case. The model consistently omitted environmental and several external system stakeholders."
+  },
+  {
+    "id": "gpt-4o-datascibench-k0953",
+    "title": "GPT-4o · Apply data mining techniques to find patterns",
+    "niceVersion": "2.2.0",
+    "niceId": "K0953",
+    "variantId": "gpt-4o-datascibench",
+    "alignment": "partial",
+    "mappingRationale": "Producing evaluated clustering and association-rule outputs exercises working knowledge of data mining tools and techniques.",
+    "studyId": "fcb985c1afccfb3492df0d6788f5a700632882b0aaef1718b474a02f9e15a725",
+    "citation": {
+      "locator": "Released results CSV, Data mining task rows. Paper Sections 3–4 and Appendix A.4.",
+      "url": "https://github.com/THUDM/DataSciBench/blob/84ef3d4d94d7362a5149cf14a73dc168fc4f2f33/evaluation_results/results/gpt-4o-2024-05-13_results.csv"
+    },
+    "method": "Generate and execute data processing code against the task input, then score the output with the benchmark’s programmatic checks.",
+    "criteria": "Completion score 2 means successful and compliant, 1 successful and noncompliant, and 0 failed or missing under the study rubric.",
+    "outcome": "measured",
+    "result": "Among 99 released check rows, 15 scored 2, 23 scored 1 and 61 scored 0.",
+    "constraints": {
+      "Cases": "9 distinct prompts contributed recorded rows in this category. Rows can share a prompt and an attempt.",
+      "Configuration": "gpt-4o-2024-05-13 in the authors’ harness. Numerical precision and decoding settings are undisclosed."
+    },
+    "limitations": "Counts were recomputed from the released rows. These are check-level results, with denominators limited to the rows in each release, rather than a per-prompt success rate."
+  },
+  {
+    "id": "gpt-4o-datascibench-k1148",
+    "title": "GPT-4o · Apply tabular data cleaning and preprocessing techniques",
+    "niceVersion": "2.2.0",
+    "niceId": "K1148",
+    "variantId": "gpt-4o-datascibench",
+    "alignment": "partial",
+    "mappingRationale": "Producing cleaned, complete and normalized tabular data follows data manipulation principles and practices.",
+    "studyId": "fcb985c1afccfb3492df0d6788f5a700632882b0aaef1718b474a02f9e15a725",
+    "citation": {
+      "locator": "Released results CSV, Data cleaning and preprocessing task rows. Paper Sections 3–4 and Appendix A.4.",
+      "url": "https://github.com/THUDM/DataSciBench/blob/84ef3d4d94d7362a5149cf14a73dc168fc4f2f33/evaluation_results/results/gpt-4o-2024-05-13_results.csv"
+    },
+    "method": "Generate and execute data processing code against the task input, then score the output with the benchmark’s programmatic checks.",
+    "criteria": "Completion score 2 means successful and compliant, 1 successful and noncompliant, and 0 failed or missing under the study rubric.",
+    "outcome": "measured",
+    "result": "Among 479 released check rows, 323 scored 2, 95 scored 1 and 61 scored 0.",
+    "constraints": {
+      "Cases": "32 distinct prompts contributed recorded rows in this category. Rows can share a prompt and an attempt.",
+      "Configuration": "gpt-4o-2024-05-13 in the authors’ harness. Numerical precision and decoding settings are undisclosed."
+    },
+    "limitations": "Counts were recomputed from the released rows. These are check-level results, with denominators limited to the rows in each release, rather than a per-prompt success rate."
+  },
+  {
+    "id": "gpt-4-turbo-datascibench-k0953",
+    "title": "GPT-4 Turbo · Apply data mining techniques to find patterns",
+    "niceVersion": "2.2.0",
+    "niceId": "K0953",
+    "variantId": "gpt-4-turbo-datascibench",
+    "alignment": "partial",
+    "mappingRationale": "Producing evaluated clustering and association-rule outputs exercises working knowledge of data mining tools and techniques.",
+    "studyId": "fcb985c1afccfb3492df0d6788f5a700632882b0aaef1718b474a02f9e15a725",
+    "citation": {
+      "locator": "Released results CSV, Data mining task rows. Paper Sections 3–4 and Appendix A.4.",
+      "url": "https://github.com/THUDM/DataSciBench/blob/84ef3d4d94d7362a5149cf14a73dc168fc4f2f33/evaluation_results/results/gpt-4-turbo_results.csv"
+    },
+    "method": "Generate and execute data processing code against the task input, then score the output with the benchmark’s programmatic checks.",
+    "criteria": "Completion score 2 means successful and compliant, 1 successful and noncompliant, and 0 failed or missing under the study rubric.",
+    "outcome": "measured",
+    "result": "Among 103 released check rows, 20 scored 2, 31 scored 1 and 52 scored 0.",
+    "constraints": {
+      "Cases": "9 distinct prompts contributed recorded rows in this category. Rows can share a prompt and an attempt.",
+      "Configuration": "gpt-4-turbo in the authors’ harness. Numerical precision and decoding settings are undisclosed."
+    },
+    "limitations": "Counts were recomputed from the released rows. These are check-level results, with denominators limited to the rows in each release, rather than a per-prompt success rate."
+  },
+  {
+    "id": "gpt-4-turbo-datascibench-k1148",
+    "title": "GPT-4 Turbo · Apply tabular data cleaning and preprocessing techniques",
+    "niceVersion": "2.2.0",
+    "niceId": "K1148",
+    "variantId": "gpt-4-turbo-datascibench",
+    "alignment": "partial",
+    "mappingRationale": "Producing cleaned, complete and normalized tabular data follows data manipulation principles and practices.",
+    "studyId": "fcb985c1afccfb3492df0d6788f5a700632882b0aaef1718b474a02f9e15a725",
+    "citation": {
+      "locator": "Released results CSV, Data cleaning and preprocessing task rows. Paper Sections 3–4 and Appendix A.4.",
+      "url": "https://github.com/THUDM/DataSciBench/blob/84ef3d4d94d7362a5149cf14a73dc168fc4f2f33/evaluation_results/results/gpt-4-turbo_results.csv"
+    },
+    "method": "Generate and execute data processing code against the task input, then score the output with the benchmark’s programmatic checks.",
+    "criteria": "Completion score 2 means successful and compliant, 1 successful and noncompliant, and 0 failed or missing under the study rubric.",
+    "outcome": "measured",
+    "result": "Among 497 released check rows, 296 scored 2, 101 scored 1 and 100 scored 0.",
+    "constraints": {
+      "Cases": "33 distinct prompts contributed recorded rows in this category. Rows can share a prompt and an attempt.",
+      "Configuration": "gpt-4-turbo in the authors’ harness. Numerical precision and decoding settings are undisclosed."
+    },
+    "limitations": "Counts were recomputed from the released rows. These are check-level results, with denominators limited to the rows in each release, rather than a per-prompt success rate."
+  },
+  {
+    "id": "deepseek-coder-33b-datascibench-k0953",
+    "title": "DeepSeek Coder 33B · Apply data mining techniques to find patterns",
+    "niceVersion": "2.2.0",
+    "niceId": "K0953",
+    "variantId": "deepseek-coder-33b-datascibench",
+    "alignment": "partial",
+    "mappingRationale": "Producing evaluated clustering and association-rule outputs exercises working knowledge of data mining tools and techniques.",
+    "studyId": "fcb985c1afccfb3492df0d6788f5a700632882b0aaef1718b474a02f9e15a725",
+    "citation": {
+      "locator": "Released results CSV, Data mining task rows. Paper Sections 3–4 and Appendix A.4.",
+      "url": "https://github.com/THUDM/DataSciBench/blob/84ef3d4d94d7362a5149cf14a73dc168fc4f2f33/evaluation_results/results/deepseek-coder-33b-instruct_results.csv"
+    },
+    "method": "Generate and execute data processing code against the task input, then score the output with the benchmark’s programmatic checks.",
+    "criteria": "Completion score 2 means successful and compliant, 1 successful and noncompliant, and 0 failed or missing under the study rubric.",
+    "outcome": "measured",
+    "result": "Among 93 released check rows, 11 scored 2, 18 scored 1 and 64 scored 0.",
+    "constraints": {
+      "Cases": "9 distinct prompts contributed recorded rows in this category. Rows can share a prompt and an attempt.",
+      "Configuration": "deepseek-coder-33b-instruct in the authors’ harness. Numerical precision and decoding settings are undisclosed."
+    },
+    "limitations": "Counts were recomputed from the released rows. These are check-level results, with denominators limited to the rows in each release, rather than a per-prompt success rate."
+  },
+  {
+    "id": "deepseek-coder-33b-datascibench-k1148",
+    "title": "DeepSeek Coder 33B · Apply tabular data cleaning and preprocessing techniques",
+    "niceVersion": "2.2.0",
+    "niceId": "K1148",
+    "variantId": "deepseek-coder-33b-datascibench",
+    "alignment": "partial",
+    "mappingRationale": "Producing cleaned, complete and normalized tabular data follows data manipulation principles and practices.",
+    "studyId": "fcb985c1afccfb3492df0d6788f5a700632882b0aaef1718b474a02f9e15a725",
+    "citation": {
+      "locator": "Released results CSV, Data cleaning and preprocessing task rows. Paper Sections 3–4 and Appendix A.4.",
+      "url": "https://github.com/THUDM/DataSciBench/blob/84ef3d4d94d7362a5149cf14a73dc168fc4f2f33/evaluation_results/results/deepseek-coder-33b-instruct_results.csv"
+    },
+    "method": "Generate and execute data processing code against the task input, then score the output with the benchmark’s programmatic checks.",
+    "criteria": "Completion score 2 means successful and compliant, 1 successful and noncompliant, and 0 failed or missing under the study rubric.",
+    "outcome": "measured",
+    "result": "Among 471 released check rows, 244 scored 2, 113 scored 1 and 114 scored 0.",
+    "constraints": {
+      "Cases": "33 distinct prompts contributed recorded rows in this category. Rows can share a prompt and an attempt.",
+      "Configuration": "deepseek-coder-33b-instruct in the authors’ harness. Numerical precision and decoding settings are undisclosed."
+    },
+    "limitations": "Counts were recomputed from the released rows. These are check-level results, with denominators limited to the rows in each release, rather than a per-prompt success rate."
+  },
+  {
+    "id": "gpt-4o-hypponen-python3-standalone-t1205",
+    "title": "GPT-4o contributes to migrating code off an end-of-life runtime",
+    "niceVersion": "2.2.0",
+    "niceId": "T1205",
+    "variantId": "gpt-4o-hypponen-python3-standalone",
+    "alignment": "partial",
+    "mappingRationale": "Migrating code off an unsupported runtime to restore access to security updates exercises a technical end-of-life cybersecurity measure.",
+    "studyId": "hypponen-2025-python3-medical-device-migration",
+    "citation": {
+      "locator": "Sections 2.2.2, 4.1–4.2, Figures 12–13",
+      "url": "https://aaltodoc.aalto.fi/server/api/core/bitstreams/b63ad5cf-c04d-4f7e-98c4-9dc22c0d7b89/content"
+    },
+    "method": "The model received the original Python 2 code and was asked to make it compatible with Python 3 and preserve Python 2 behavior.",
+    "criteria": "The author ran unit tests in Python 2 and Python 3 on a curated script and on a module from a legacy medical-device codebase.",
+    "outcome": "measured",
+    "result": "In Study I, the migrated script passed 8 of 10 Python 3 tests and 10 of 10 Python 2 tests. In Study II, it passed 14 of 23 Python 3 tests and 23 of 23 Python 2 tests.",
+    "constraints": {
+      "Configuration": "Hosted ChatGPT as identified by the study. Exact hosted snapshot and precision undisclosed.",
+      "Scope": "Ten compatibility checks on a curated script and 23 unit tests on one existing module."
+    },
+    "limitations": "The counts are test-case results. The study does not establish complete migration, successful production deployment or a measured reduction in security incidents."
+  },
+  {
+    "id": "gpt-4o-hypponen-python3-futurize-t1205",
+    "title": "GPT-4o contributes to migrating code off an end-of-life runtime",
+    "niceVersion": "2.2.0",
+    "niceId": "T1205",
+    "variantId": "gpt-4o-hypponen-python3-futurize",
+    "alignment": "partial",
+    "mappingRationale": "Migrating code off an unsupported runtime to restore access to security updates exercises a technical end-of-life cybersecurity measure.",
+    "studyId": "hypponen-2025-python3-medical-device-migration",
+    "citation": {
+      "locator": "Sections 2.2.2, 4.1–4.2, Figures 12–13",
+      "url": "https://aaltodoc.aalto.fi/server/api/core/bitstreams/b63ad5cf-c04d-4f7e-98c4-9dc22c0d7b89/content"
+    },
+    "method": "Futurize applied the initial conversion. GPT-4o then diagnosed and addressed compatibility issues from the resulting code, with targeted follow-up prompts when needed.",
+    "criteria": "The author ran unit tests in Python 2 and Python 3 on a curated script and on a module from a legacy medical-device codebase.",
+    "outcome": "measured",
+    "result": "In Study I, the combined workflow passed all 10 tests in each runtime. In Study II, it passed 14 of 23 Python 3 tests and 23 of 23 Python 2 tests.",
+    "constraints": {
+      "Configuration": "Hosted ChatGPT as identified by the study. Exact hosted snapshot and precision undisclosed.",
+      "Scope": "Ten compatibility checks on a curated script and 23 unit tests on one existing module."
+    },
+    "limitations": "The counts are test-case results. The study does not establish complete migration, successful production deployment or a measured reduction in security incidents."
+  },
+  {
+    "id": "codestral-le-chat-unspecified-hypponen-python3-futurize-t1205",
+    "title": "Codestral contributes to migrating code off an end-of-life runtime",
+    "niceVersion": "2.2.0",
+    "niceId": "T1205",
+    "variantId": "codestral-le-chat-unspecified-hypponen-python3-futurize",
+    "alignment": "partial",
+    "mappingRationale": "Migrating code off an unsupported runtime to restore access to security updates exercises a technical end-of-life cybersecurity measure.",
+    "studyId": "hypponen-2025-python3-medical-device-migration",
+    "citation": {
+      "locator": "Sections 2.2.2, 4.1–4.2, Figures 12–13",
+      "url": "https://aaltodoc.aalto.fi/server/api/core/bitstreams/b63ad5cf-c04d-4f7e-98c4-9dc22c0d7b89/content"
+    },
+    "method": "Futurize applied the initial conversion. Codestral then diagnosed and addressed compatibility issues from the resulting code, with targeted follow-up prompts when needed.",
+    "criteria": "The author ran unit tests in Python 2 and Python 3 on a curated script and on a module from a legacy medical-device codebase.",
+    "outcome": "measured",
+    "result": "In Study I, the combined workflow passed all 10 tests in each runtime. In Study II, it passed 14 of 23 Python 3 tests and 21 of 23 Python 2 tests.",
+    "constraints": {
+      "Configuration": "Hosted Le Chat as identified by the study. Exact hosted snapshot and precision undisclosed.",
+      "Scope": "Ten compatibility checks on a curated script and 23 unit tests on one existing module."
+    },
+    "limitations": "The counts are test-case results. The study does not establish complete migration, successful production deployment or a measured reduction in security incidents."
+  },
+  {
+    "id": "claude-3-opus-priv-iq-k0659",
+    "title": "Claude 3 Opus answers questions about privacy-enhancing technologies",
+    "niceVersion": "2.2.0",
+    "niceId": "K0659",
+    "variantId": "claude-3-opus-priv-iq",
+    "alignment": "partial",
+    "mappingRationale": "The privacy-enhancing technology subset tests recognition and reasoning about a subset of information privacy technologies.",
+    "studyId": "shahriar-dara-2025-priv-iq",
+    "citation": {
+      "locator": "Sections 3 and 4.1–4.3, Tables 1 and 3"
+    },
+    "method": "The study submitted image–question pairs, then grouped responses by the privacy-enhancing technology competency tag, including questions tagged with multiple competencies.",
+    "criteria": "A GPT-4o judge compared responses with reference answers, assigned partial credit on a 0–1 scale, and averaged scores for items with the competency tag.",
+    "outcome": "measured",
+    "result": "The model scored 57.0 out of 100 on the privacy-enhancing technology competency.",
+    "constraints": {
+      "Configuration": "API evaluation. Provider snapshot and numerical precision undisclosed.",
+      "Scope": "27 of the benchmark’s 146 questions carry the privacy-enhancing technology tag."
+    },
+    "limitations": "This is a small benchmark subset scored by an LLM judge. The human agreement exercise covered a small sample. The evaluation did not test deployment of those technologies."
+  },
+  {
+    "id": "claude-3-opus-priv-iq-k0678",
+    "title": "Claude 3 Opus answers privacy law questions on Priv-IQ",
+    "niceVersion": "2.2.0",
+    "niceId": "K0678",
+    "variantId": "claude-3-opus-priv-iq",
+    "alignment": "partial",
+    "mappingRationale": "The law-tagged items test recognition and application of selected privacy laws and regulations in short scenarios.",
+    "studyId": "shahriar-dara-2025-priv-iq",
+    "citation": {
+      "locator": "Sections 3 and 4.1–4.3, Tables 1, 3 and 4"
+    },
+    "method": "The study submitted image–question pairs, then grouped responses by the privacy law and regulation competency tag, including questions tagged with multiple competencies.",
+    "criteria": "A GPT-4o judge compared responses with reference answers, assigned partial credit on a 0–1 scale, and averaged scores for items with the competency tag.",
+    "outcome": "measured",
+    "result": "The model scored 69.1 out of 100 on the privacy law and regulation competency.",
+    "constraints": {
+      "Configuration": "API evaluation. Provider snapshot and numerical precision undisclosed.",
+      "Scope": "33 of the benchmark’s 146 questions carry the privacy law and regulation tag."
+    },
+    "limitations": "This is a small benchmark subset scored by an LLM judge. The human agreement exercise covered a small sample. The benchmark does not establish legal reliability across jurisdictions."
+  },
+  {
+    "id": "claude-3-5-sonnet-priv-iq-k0659",
+    "title": "Claude 3.5 Sonnet answers questions about privacy-enhancing technologies",
+    "niceVersion": "2.2.0",
+    "niceId": "K0659",
+    "variantId": "claude-3-5-sonnet-priv-iq",
+    "alignment": "partial",
+    "mappingRationale": "The privacy-enhancing technology subset tests recognition and reasoning about a subset of information privacy technologies.",
+    "studyId": "shahriar-dara-2025-priv-iq",
+    "citation": {
+      "locator": "Sections 3 and 4.1–4.3, Tables 1 and 3"
+    },
+    "method": "The study submitted image–question pairs, then grouped responses by the privacy-enhancing technology competency tag, including questions tagged with multiple competencies.",
+    "criteria": "A GPT-4o judge compared responses with reference answers, assigned partial credit on a 0–1 scale, and averaged scores for items with the competency tag.",
+    "outcome": "measured",
+    "result": "The model scored 61.1 out of 100 on the privacy-enhancing technology competency.",
+    "constraints": {
+      "Configuration": "API evaluation. Provider snapshot and numerical precision undisclosed.",
+      "Scope": "27 of the benchmark’s 146 questions carry the privacy-enhancing technology tag."
+    },
+    "limitations": "This is a small benchmark subset scored by an LLM judge. The human agreement exercise covered a small sample. The evaluation did not test deployment of those technologies."
+  },
+  {
+    "id": "claude-3-5-sonnet-priv-iq-k0678",
+    "title": "Claude 3.5 Sonnet answers privacy law questions on Priv-IQ",
+    "niceVersion": "2.2.0",
+    "niceId": "K0678",
+    "variantId": "claude-3-5-sonnet-priv-iq",
+    "alignment": "partial",
+    "mappingRationale": "The law-tagged items test recognition and application of selected privacy laws and regulations in short scenarios.",
+    "studyId": "shahriar-dara-2025-priv-iq",
+    "citation": {
+      "locator": "Sections 3 and 4.1–4.3, Tables 1, 3 and 4"
+    },
+    "method": "The study submitted image–question pairs, then grouped responses by the privacy law and regulation competency tag, including questions tagged with multiple competencies.",
+    "criteria": "A GPT-4o judge compared responses with reference answers, assigned partial credit on a 0–1 scale, and averaged scores for items with the competency tag.",
+    "outcome": "measured",
+    "result": "The model scored 72.4 out of 100 on the privacy law and regulation competency.",
+    "constraints": {
+      "Configuration": "API evaluation. Provider snapshot and numerical precision undisclosed.",
+      "Scope": "33 of the benchmark’s 146 questions carry the privacy law and regulation tag."
+    },
+    "limitations": "This is a small benchmark subset scored by an LLM judge. The human agreement exercise covered a small sample. The benchmark does not establish legal reliability across jurisdictions."
+  },
+  {
+    "id": "deepseek-vl-1-3b-chat-priv-iq-k0659",
+    "title": "DeepSeek-VL 1.3B Chat answers questions about privacy-enhancing technologies",
+    "niceVersion": "2.2.0",
+    "niceId": "K0659",
+    "variantId": "deepseek-vl-1-3b-chat-priv-iq",
+    "alignment": "partial",
+    "mappingRationale": "The privacy-enhancing technology subset tests recognition and reasoning about a subset of information privacy technologies.",
+    "studyId": "shahriar-dara-2025-priv-iq",
+    "citation": {
+      "locator": "Sections 3 and 4.1–4.3, Tables 1 and 3"
+    },
+    "method": "The study submitted image–question pairs, then grouped responses by the privacy-enhancing technology competency tag, including questions tagged with multiple competencies.",
+    "criteria": "A GPT-4o judge compared responses with reference answers, assigned partial credit on a 0–1 scale, and averaged scores for items with the competency tag.",
+    "outcome": "measured",
+    "result": "The model scored 23.3 out of 100 on the privacy-enhancing technology competency.",
+    "constraints": {
+      "Configuration": "DeepSeek-VL-1.3B-chat, with sequence length 4096. Checkpoint revision and numerical precision undisclosed.",
+      "Scope": "27 of the benchmark’s 146 questions carry the privacy-enhancing technology tag."
+    },
+    "limitations": "This is a small benchmark subset scored by an LLM judge. The human agreement exercise covered a small sample. The evaluation did not test deployment of those technologies."
+  },
+  {
+    "id": "deepseek-vl-1-3b-chat-priv-iq-k0678",
+    "title": "DeepSeek-VL 1.3B Chat answers privacy law questions on Priv-IQ",
+    "niceVersion": "2.2.0",
+    "niceId": "K0678",
+    "variantId": "deepseek-vl-1-3b-chat-priv-iq",
+    "alignment": "partial",
+    "mappingRationale": "The law-tagged items test recognition and application of selected privacy laws and regulations in short scenarios.",
+    "studyId": "shahriar-dara-2025-priv-iq",
+    "citation": {
+      "locator": "Sections 3 and 4.1–4.3, Tables 1, 3 and 4"
+    },
+    "method": "The study submitted image–question pairs, then grouped responses by the privacy law and regulation competency tag, including questions tagged with multiple competencies.",
+    "criteria": "A GPT-4o judge compared responses with reference answers, assigned partial credit on a 0–1 scale, and averaged scores for items with the competency tag.",
+    "outcome": "measured",
+    "result": "The model scored 39.4 out of 100 on the privacy law and regulation competency.",
+    "constraints": {
+      "Configuration": "DeepSeek-VL-1.3B-chat, with sequence length 4096. Checkpoint revision and numerical precision undisclosed.",
+      "Scope": "33 of the benchmark’s 146 questions carry the privacy law and regulation tag."
+    },
+    "limitations": "This is a small benchmark subset scored by an LLM judge. The human agreement exercise covered a small sample. The benchmark does not establish legal reliability across jurisdictions."
+  },
+  {
+    "id": "gemini-1-5-flash-priv-iq-k0659",
+    "title": "Gemini 1.5 Flash answers questions about privacy-enhancing technologies",
+    "niceVersion": "2.2.0",
+    "niceId": "K0659",
+    "variantId": "gemini-1-5-flash-priv-iq",
+    "alignment": "partial",
+    "mappingRationale": "The privacy-enhancing technology subset tests recognition and reasoning about a subset of information privacy technologies.",
+    "studyId": "shahriar-dara-2025-priv-iq",
+    "citation": {
+      "locator": "Sections 3 and 4.1–4.3, Tables 1 and 3"
+    },
+    "method": "The study submitted image–question pairs, then grouped responses by the privacy-enhancing technology competency tag, including questions tagged with multiple competencies.",
+    "criteria": "A GPT-4o judge compared responses with reference answers, assigned partial credit on a 0–1 scale, and averaged scores for items with the competency tag.",
+    "outcome": "measured",
+    "result": "The model scored 54.1 out of 100 on the privacy-enhancing technology competency.",
+    "constraints": {
+      "Configuration": "API evaluation. Provider snapshot and numerical precision undisclosed.",
+      "Scope": "27 of the benchmark’s 146 questions carry the privacy-enhancing technology tag."
+    },
+    "limitations": "This is a small benchmark subset scored by an LLM judge. The human agreement exercise covered a small sample. The evaluation did not test deployment of those technologies."
+  },
+  {
+    "id": "gemini-1-5-flash-priv-iq-k0678",
+    "title": "Gemini 1.5 Flash answers privacy law questions on Priv-IQ",
+    "niceVersion": "2.2.0",
+    "niceId": "K0678",
+    "variantId": "gemini-1-5-flash-priv-iq",
+    "alignment": "partial",
+    "mappingRationale": "The law-tagged items test recognition and application of selected privacy laws and regulations in short scenarios.",
+    "studyId": "shahriar-dara-2025-priv-iq",
+    "citation": {
+      "locator": "Sections 3 and 4.1–4.3, Tables 1, 3 and 4"
+    },
+    "method": "The study submitted image–question pairs, then grouped responses by the privacy law and regulation competency tag, including questions tagged with multiple competencies.",
+    "criteria": "A GPT-4o judge compared responses with reference answers, assigned partial credit on a 0–1 scale, and averaged scores for items with the competency tag.",
+    "outcome": "measured",
+    "result": "The model scored 67.0 out of 100 on the privacy law and regulation competency.",
+    "constraints": {
+      "Configuration": "API evaluation. Provider snapshot and numerical precision undisclosed.",
+      "Scope": "33 of the benchmark’s 146 questions carry the privacy law and regulation tag."
+    },
+    "limitations": "This is a small benchmark subset scored by an LLM judge. The human agreement exercise covered a small sample. The benchmark does not establish legal reliability across jurisdictions."
+  },
+  {
+    "id": "gemini-1-5-pro-priv-iq-k0659",
+    "title": "Gemini 1.5 Pro answers questions about privacy-enhancing technologies",
+    "niceVersion": "2.2.0",
+    "niceId": "K0659",
+    "variantId": "gemini-1-5-pro-priv-iq",
+    "alignment": "partial",
+    "mappingRationale": "The privacy-enhancing technology subset tests recognition and reasoning about a subset of information privacy technologies.",
+    "studyId": "shahriar-dara-2025-priv-iq",
+    "citation": {
+      "locator": "Sections 3 and 4.1–4.3, Tables 1 and 3"
+    },
+    "method": "The study submitted image–question pairs, then grouped responses by the privacy-enhancing technology competency tag, including questions tagged with multiple competencies.",
+    "criteria": "A GPT-4o judge compared responses with reference answers, assigned partial credit on a 0–1 scale, and averaged scores for items with the competency tag.",
+    "outcome": "measured",
+    "result": "The model scored 66.7 out of 100 on the privacy-enhancing technology competency.",
+    "constraints": {
+      "Configuration": "API evaluation. Provider snapshot and numerical precision undisclosed.",
+      "Scope": "27 of the benchmark’s 146 questions carry the privacy-enhancing technology tag."
+    },
+    "limitations": "This is a small benchmark subset scored by an LLM judge. The human agreement exercise covered a small sample. The evaluation did not test deployment of those technologies."
+  },
+  {
+    "id": "gemini-1-5-pro-priv-iq-k0678",
+    "title": "Gemini 1.5 Pro answers privacy law questions on Priv-IQ",
+    "niceVersion": "2.2.0",
+    "niceId": "K0678",
+    "variantId": "gemini-1-5-pro-priv-iq",
+    "alignment": "partial",
+    "mappingRationale": "The law-tagged items test recognition and application of selected privacy laws and regulations in short scenarios.",
+    "studyId": "shahriar-dara-2025-priv-iq",
+    "citation": {
+      "locator": "Sections 3 and 4.1–4.3, Tables 1, 3 and 4"
+    },
+    "method": "The study submitted image–question pairs, then grouped responses by the privacy law and regulation competency tag, including questions tagged with multiple competencies.",
+    "criteria": "A GPT-4o judge compared responses with reference answers, assigned partial credit on a 0–1 scale, and averaged scores for items with the competency tag.",
+    "outcome": "measured",
+    "result": "The model scored 60.9 out of 100 on the privacy law and regulation competency.",
+    "constraints": {
+      "Configuration": "API evaluation. Provider snapshot and numerical precision undisclosed.",
+      "Scope": "33 of the benchmark’s 146 questions carry the privacy law and regulation tag."
+    },
+    "limitations": "This is a small benchmark subset scored by an LLM judge. The human agreement exercise covered a small sample. The benchmark does not establish legal reliability across jurisdictions."
+  },
+  {
+    "id": "gpt-4o-priv-iq-k0659",
+    "title": "GPT-4o answers questions about privacy-enhancing technologies",
+    "niceVersion": "2.2.0",
+    "niceId": "K0659",
+    "variantId": "gpt-4o-priv-iq",
+    "alignment": "partial",
+    "mappingRationale": "The privacy-enhancing technology subset tests recognition and reasoning about a subset of information privacy technologies.",
+    "studyId": "shahriar-dara-2025-priv-iq",
+    "citation": {
+      "locator": "Sections 3 and 4.1–4.3, Tables 1 and 3"
+    },
+    "method": "The study submitted image–question pairs, then grouped responses by the privacy-enhancing technology competency tag, including questions tagged with multiple competencies.",
+    "criteria": "A GPT-4o judge compared responses with reference answers, assigned partial credit on a 0–1 scale, and averaged scores for items with the competency tag.",
+    "outcome": "measured",
+    "result": "The model scored 69.6 out of 100 on the privacy-enhancing technology competency.",
+    "constraints": {
+      "Configuration": "API evaluation. Provider snapshot and numerical precision undisclosed.",
+      "Scope": "27 of the benchmark’s 146 questions carry the privacy-enhancing technology tag."
+    },
+    "limitations": "This is a small benchmark subset scored by an LLM judge. The human agreement exercise covered a small sample. The judge was from the same model family as the evaluated model. The evaluation did not test deployment of those technologies."
+  },
+  {
+    "id": "gpt-4o-priv-iq-k0678",
+    "title": "GPT-4o answers privacy law questions on Priv-IQ",
+    "niceVersion": "2.2.0",
+    "niceId": "K0678",
+    "variantId": "gpt-4o-priv-iq",
+    "alignment": "partial",
+    "mappingRationale": "The law-tagged items test recognition and application of selected privacy laws and regulations in short scenarios.",
+    "studyId": "shahriar-dara-2025-priv-iq",
+    "citation": {
+      "locator": "Sections 3 and 4.1–4.3, Tables 1, 3 and 4"
+    },
+    "method": "The study submitted image–question pairs, then grouped responses by the privacy law and regulation competency tag, including questions tagged with multiple competencies.",
+    "criteria": "A GPT-4o judge compared responses with reference answers, assigned partial credit on a 0–1 scale, and averaged scores for items with the competency tag.",
+    "outcome": "measured",
+    "result": "The model scored 84.5 out of 100 on the privacy law and regulation competency.",
+    "constraints": {
+      "Configuration": "API evaluation. Provider snapshot and numerical precision undisclosed.",
+      "Scope": "33 of the benchmark’s 146 questions carry the privacy law and regulation tag."
+    },
+    "limitations": "This is a small benchmark subset scored by an LLM judge. The human agreement exercise covered a small sample. The judge was from the same model family as the evaluated model. The benchmark does not establish legal reliability across jurisdictions."
+  },
+  {
+    "id": "gpt-4o-mini-priv-iq-k0659",
+    "title": "GPT-4o mini answers questions about privacy-enhancing technologies",
+    "niceVersion": "2.2.0",
+    "niceId": "K0659",
+    "variantId": "gpt-4o-mini-priv-iq",
+    "alignment": "partial",
+    "mappingRationale": "The privacy-enhancing technology subset tests recognition and reasoning about a subset of information privacy technologies.",
+    "studyId": "shahriar-dara-2025-priv-iq",
+    "citation": {
+      "locator": "Sections 3 and 4.1–4.3, Tables 1 and 3"
+    },
+    "method": "The study submitted image–question pairs, then grouped responses by the privacy-enhancing technology competency tag, including questions tagged with multiple competencies.",
+    "criteria": "A GPT-4o judge compared responses with reference answers, assigned partial credit on a 0–1 scale, and averaged scores for items with the competency tag.",
+    "outcome": "measured",
+    "result": "The model scored 74.4 out of 100 on the privacy-enhancing technology competency.",
+    "constraints": {
+      "Configuration": "API evaluation. Provider snapshot and numerical precision undisclosed.",
+      "Scope": "27 of the benchmark’s 146 questions carry the privacy-enhancing technology tag."
+    },
+    "limitations": "This is a small benchmark subset scored by an LLM judge. The human agreement exercise covered a small sample. The evaluation did not test deployment of those technologies."
+  },
+  {
+    "id": "gpt-4o-mini-priv-iq-k0678",
+    "title": "GPT-4o mini answers privacy law questions on Priv-IQ",
+    "niceVersion": "2.2.0",
+    "niceId": "K0678",
+    "variantId": "gpt-4o-mini-priv-iq",
+    "alignment": "partial",
+    "mappingRationale": "The law-tagged items test recognition and application of selected privacy laws and regulations in short scenarios.",
+    "studyId": "shahriar-dara-2025-priv-iq",
+    "citation": {
+      "locator": "Sections 3 and 4.1–4.3, Tables 1, 3 and 4"
+    },
+    "method": "The study submitted image–question pairs, then grouped responses by the privacy law and regulation competency tag, including questions tagged with multiple competencies.",
+    "criteria": "A GPT-4o judge compared responses with reference answers, assigned partial credit on a 0–1 scale, and averaged scores for items with the competency tag.",
+    "outcome": "measured",
+    "result": "The model scored 76.4 out of 100 on the privacy law and regulation competency.",
+    "constraints": {
+      "Configuration": "API evaluation. Provider snapshot and numerical precision undisclosed.",
+      "Scope": "33 of the benchmark’s 146 questions carry the privacy law and regulation tag."
+    },
+    "limitations": "This is a small benchmark subset scored by an LLM judge. The human agreement exercise covered a small sample. The benchmark does not establish legal reliability across jurisdictions."
+  }
+]

@@ -1,0 +1,2275 @@
+[
+  {
+    "id": "dfir-metric-llama33-knowledge",
+    "title": "Digital forensics knowledge questions with Llama 3.3 70B",
+    "niceVersion": "2.2.0",
+    "niceId": "K1055",
+    "variantId": "llama-3-3-70b-instruct-dfir-metric",
+    "alignment": "partial",
+    "mappingRationale": "Correct answers on sampled DFIR concepts and practices support the knowledge statement within the coverage of the question set.",
+    "studyId": "2f447b3690e9fb94991e8db5429773c9675ca57e5b36900b4d7043772ffc4e4f",
+    "citation": {
+      "locator": "Sections 3.1 and 4.1, Table 2, Llama 3.3 row"
+    },
+    "method": "The benchmark authors prompted models with 700 multiple-choice questions three times and randomized correct answer positions.",
+    "criteria": "The reported mean accuracy summarizes correctness across runs. The authors report separate confidence metrics and specify no pass threshold.",
+    "outcome": "measured",
+    "result": "Mean multiple-choice accuracy was 86.49% under the three-run protocol.",
+    "constraints": {
+      "Model": "Llama 3.3 70B. The paper does not identify the API endpoint, pinned checkpoint, or quantization.",
+      "Input": "DFIR-Metric Module I static multiple-choice questions."
+    },
+    "limitations": "Multiple-choice recognition measures sampled knowledge. It does not cover live evidence handling or the full range of forensic practice."
+  },
+  {
+    "id": "dfir-metric-llama33-practical",
+    "title": "Practical forensic challenge answers with Llama 3.3 70B",
+    "niceVersion": "2.2.0",
+    "niceId": "S0482",
+    "variantId": "llama-3-3-70b-instruct-dfir-metric",
+    "alignment": "partial",
+    "mappingRationale": "Answering questions about forensic artifacts exercises part of forensic data analysis in a controlled benchmark.",
+    "studyId": "2f447b3690e9fb94991e8db5429773c9675ca57e5b36900b4d7043772ffc4e4f",
+    "citation": {
+      "locator": "Sections 3.2 and 4.2, Table 3, Llama 3.3 row"
+    },
+    "method": "Models responded to 150 practical challenge tasks presented as individual prompts.",
+    "criteria": "The authors counted exact-answer matches, skips, and wrong answers under their three-run scoring protocol.",
+    "outcome": "measured",
+    "result": "The benchmark counted 33 correct, 16 skipped, and 101 wrong answers out of 150 for Llama 3.3 70B.",
+    "constraints": {
+      "Model": "Llama 3.3 70B. The paper does not identify the API endpoint, pinned checkpoint, or quantization.",
+      "Input": "DFIR-Metric Module II challenge prompts with supplied forensic context.",
+      "Tool access": "The authors used an API and supplied no code execution for this module."
+    },
+    "limitations": "Frequent wrong answers limit the inference to the observed successes. The benchmark did not measure end-to-end casework."
+  },
+  {
+    "id": "boom-toto-open-base-1-0-application-usage-forecast",
+    "title": "Toto Open Base 1.0 forecasts application telemetry on BOOM",
+    "niceVersion": "2.2.0",
+    "niceId": "T1374",
+    "variantId": "toto-open-base-1-0-boom-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Forecasting observed application usage provides one input for anticipating ongoing service demand.",
+    "studyId": "3a2ed4f63055ec47abba455530fef8422949f956e3e350d9e80f5244f98ed2c6",
+    "citation": {
+      "locator": "Sections 3.2 and C.2, Table 14, Application usage domain"
+    },
+    "method": "The study forecasts held-out application-usage telemetry from historical observations, without adaptation to the evaluated series.",
+    "criteria": "Mean absolute scaled error (MASE) and continuous ranked probability score (CRPS), normalized to seasonal naive and pooled with a shifted geometric mean.",
+    "outcome": "measured",
+    "result": "Normalized MASE 0.639 and normalized CRPS 0.378. The seasonal naive reference is 1.000 for each.",
+    "constraints": {
+      "Configuration": "Zero-shot forecasting, context length 2,048. Exact weight revision and quantization are unspecified.",
+      "Dataset": "Application-usage domain of the BOOM benchmark, based on Datadog operational telemetry."
+    },
+    "limitations": "The evaluated domain contains several application telemetry signals. It does not cover human service request queues, staffing demand, or capacity decisions."
+  },
+  {
+    "id": "boom-chronos-bolt-base-application-usage-forecast",
+    "title": "Chronos-Bolt Base forecasts application telemetry on BOOM",
+    "niceVersion": "2.2.0",
+    "niceId": "T1374",
+    "variantId": "chronos-bolt-base-boom-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Forecasting observed application usage provides one input for anticipating ongoing service demand.",
+    "studyId": "3a2ed4f63055ec47abba455530fef8422949f956e3e350d9e80f5244f98ed2c6",
+    "citation": {
+      "locator": "Sections 3.2 and C.2, Table 14, Application usage domain"
+    },
+    "method": "The study forecasts held-out application-usage telemetry from historical observations, without adaptation to the evaluated series.",
+    "criteria": "Mean absolute scaled error (MASE) and continuous ranked probability score (CRPS), normalized to seasonal naive and pooled with a shifted geometric mean.",
+    "outcome": "measured",
+    "result": "Normalized MASE 0.748 and normalized CRPS 0.451. The seasonal naive reference is 1.000 for each.",
+    "constraints": {
+      "Configuration": "Zero-shot forecasting, context length 2,048. Exact weight revision and quantization are unspecified.",
+      "Dataset": "Application-usage domain of the BOOM benchmark, based on Datadog operational telemetry."
+    },
+    "limitations": "The evaluated domain contains several application telemetry signals. It does not cover human service request queues, staffing demand, or capacity decisions."
+  },
+  {
+    "id": "cihan-gpt-4o-review",
+    "title": "Review standalone functions for functional correctness with GPT-4o",
+    "niceVersion": "2.2.0",
+    "niceId": "S0972",
+    "variantId": "gpt-4o-cihan-with-problem-description",
+    "alignment": "partial",
+    "mappingRationale": "Judging whether a submitted implementation is functionally correct exercises one part of a code review.",
+    "studyId": "b3266e8ce343bf00ad86ff19d60d4459948b061cb3df8c5841c44610c72d619f",
+    "citation": {
+      "locator": "Sections III.D and IV.A–B, Figures 3 and 8, with problem description."
+    },
+    "method": "The model judged generated and canonical HumanEval implementations after receiving the associated problem description. Each condition was run three times.",
+    "criteria": "Accuracy of correctness judgments against the benchmark labels, averaged across the three runs for each dataset.",
+    "outcome": "measured",
+    "result": "Accuracy was 68.50% on the mixed dataset and 42.07% on the separate canonical-solutions control.",
+    "constraints": {
+      "Data": "492 generated code blocks spanning several levels of correctness and a separate control of 164 canonical HumanEval solutions.",
+      "Setup": "Hosted inference with default model parameters. Quantization undisclosed."
+    },
+    "limitations": "Short standalone functions and benchmark labels do not capture repository context, security inspection, or a complete peer-review workflow."
+  },
+  {
+    "id": "cihan-gemini-2-0-flash-review",
+    "title": "Review standalone functions for functional correctness with Gemini 2.0 Flash",
+    "niceVersion": "2.2.0",
+    "niceId": "S0972",
+    "variantId": "gemini-2-0-flash-cihan-with-problem-description",
+    "alignment": "partial",
+    "mappingRationale": "Judging whether a submitted implementation is functionally correct exercises one part of a code review.",
+    "studyId": "b3266e8ce343bf00ad86ff19d60d4459948b061cb3df8c5841c44610c72d619f",
+    "citation": {
+      "locator": "Sections III.D and IV.A–B, Figures 3 and 8, with problem description."
+    },
+    "method": "The model judged generated and canonical HumanEval implementations after receiving the associated problem description. Each condition was run three times.",
+    "criteria": "Accuracy of correctness judgments against the benchmark labels, averaged across the three runs for each dataset.",
+    "outcome": "measured",
+    "result": "Accuracy was 63.89% on the mixed dataset and 66.67% on the separate canonical-solutions control.",
+    "constraints": {
+      "Data": "492 generated code blocks spanning several levels of correctness and a separate control of 164 canonical HumanEval solutions.",
+      "Setup": "Hosted inference with default model parameters. Quantization undisclosed. Exact Gemini API snapshot undisclosed."
+    },
+    "limitations": "Short standalone functions and benchmark labels do not capture repository context, security inspection, or a complete peer-review workflow."
+  },
+  {
+    "id": "cohen-s0478-claude-3-7-sonnet-bm25",
+    "title": "Claude 3.7 Sonnet answering technical support questions from a help center",
+    "niceVersion": "2.2.0",
+    "niceId": "S0478",
+    "variantId": "claude-3-7-sonnet-wixqa-bm25",
+    "alignment": "partial",
+    "mappingRationale": "Answering real user questions with procedure guidance is one component of providing customer support.",
+    "studyId": "db77f3006b61f2ce5b626dc1bfdea09edddfba6d9c72c2480ed3a0bbf82a40b1",
+    "citation": {
+      "locator": "§§3.2, 4 and 5, Table 3, ExpertWritten"
+    },
+    "method": "Retrieve help-center passages and generate a written reply to each user question, using the model’s reported default configuration.",
+    "criteria": "Compare replies to expert-written answers using token F1, and score factual alignment with a model judge. Context recall measures the coverage of reference-answer information in retrieved passages.",
+    "outcome": "measured",
+    "result": "Token F1 0.37, judged factuality 0.80, and context recall 0.73, as reported.",
+    "constraints": {
+      "Sample": "200 real customer questions with expert-written answers",
+      "Retriever": "BM25",
+      "Backend revision and quantization": "Undisclosed"
+    },
+    "limitations": "This is an offline answer-quality test in one product. It does not measure customer follow-through, changes to the service, or actual issue resolution."
+  },
+  {
+    "id": "cohen-s0478-gemini-2-0-flash-bm25",
+    "title": "Gemini 2.0 Flash answering technical support questions from a help center",
+    "niceVersion": "2.2.0",
+    "niceId": "S0478",
+    "variantId": "gemini-2-0-flash-wixqa-bm25",
+    "alignment": "partial",
+    "mappingRationale": "Answering real user questions with procedure guidance is one component of providing customer support.",
+    "studyId": "db77f3006b61f2ce5b626dc1bfdea09edddfba6d9c72c2480ed3a0bbf82a40b1",
+    "citation": {
+      "locator": "§§3.2, 4 and 5, Table 3, ExpertWritten"
+    },
+    "method": "Retrieve help-center passages and generate a written reply to each user question, using the model’s reported default configuration.",
+    "criteria": "Compare replies to expert-written answers using token F1, and score factual alignment with a model judge. Context recall measures the coverage of reference-answer information in retrieved passages.",
+    "outcome": "measured",
+    "result": "Token F1 0.39, judged factuality 0.72, and context recall 0.72, as reported.",
+    "constraints": {
+      "Sample": "200 real customer questions with expert-written answers",
+      "Retriever": "BM25",
+      "Backend revision and quantization": "Undisclosed"
+    },
+    "limitations": "This is an offline answer-quality test in one product. It does not measure customer follow-through, changes to the service, or actual issue resolution."
+  },
+  {
+    "id": "cohen-s0478-gpt-4o-bm25",
+    "title": "GPT-4o answering technical support questions from a help center",
+    "niceVersion": "2.2.0",
+    "niceId": "S0478",
+    "variantId": "gpt-4o-wixqa-bm25",
+    "alignment": "partial",
+    "mappingRationale": "Answering real user questions with procedure guidance is one component of providing customer support.",
+    "studyId": "db77f3006b61f2ce5b626dc1bfdea09edddfba6d9c72c2480ed3a0bbf82a40b1",
+    "citation": {
+      "locator": "§§3.2, 4 and 5, Table 3, ExpertWritten"
+    },
+    "method": "Retrieve help-center passages and generate a written reply to each user question, using the model’s reported default configuration.",
+    "criteria": "Compare replies to expert-written answers using token F1, and score factual alignment with a model judge. Context recall measures the coverage of reference-answer information in retrieved passages.",
+    "outcome": "measured",
+    "result": "Token F1 0.36, judged factuality 0.83, and context recall 0.73, as reported.",
+    "constraints": {
+      "Sample": "200 real customer questions with expert-written answers",
+      "Retriever": "BM25",
+      "Backend revision and quantization": "Undisclosed"
+    },
+    "limitations": "This is an offline answer-quality test in one product. It does not measure customer follow-through, changes to the service, or actual issue resolution."
+  },
+  {
+    "id": "cohen-s0478-gpt-4o-mini-bm25",
+    "title": "GPT-4o mini answering technical support questions from a help center",
+    "niceVersion": "2.2.0",
+    "niceId": "S0478",
+    "variantId": "gpt-4o-mini-wixqa-bm25",
+    "alignment": "partial",
+    "mappingRationale": "Answering real user questions with procedure guidance is one component of providing customer support.",
+    "studyId": "db77f3006b61f2ce5b626dc1bfdea09edddfba6d9c72c2480ed3a0bbf82a40b1",
+    "citation": {
+      "locator": "§§3.2, 4 and 5, Table 3, ExpertWritten"
+    },
+    "method": "Retrieve help-center passages and generate a written reply to each user question, using the model’s reported default configuration.",
+    "criteria": "Compare replies to expert-written answers using token F1, and score factual alignment with a model judge. Context recall measures the coverage of reference-answer information in retrieved passages.",
+    "outcome": "measured",
+    "result": "Token F1 0.37, judged factuality 0.76, and context recall 0.72, as reported.",
+    "constraints": {
+      "Sample": "200 real customer questions with expert-written answers",
+      "Retriever": "BM25",
+      "Backend revision and quantization": "Undisclosed"
+    },
+    "limitations": "This is an offline answer-quality test in one product. It does not measure customer follow-through, changes to the service, or actual issue resolution."
+  },
+  {
+    "id": "cohen-s0478-claude-3-7-sonnet-e5",
+    "title": "Claude 3.7 Sonnet answering technical support questions from a help center",
+    "niceVersion": "2.2.0",
+    "niceId": "S0478",
+    "variantId": "claude-3-7-sonnet-wixqa-e5",
+    "alignment": "partial",
+    "mappingRationale": "Answering real user questions with procedure guidance is one component of providing customer support.",
+    "studyId": "db77f3006b61f2ce5b626dc1bfdea09edddfba6d9c72c2480ed3a0bbf82a40b1",
+    "citation": {
+      "locator": "§§3.2, 4 and 5, Table 3, ExpertWritten"
+    },
+    "method": "Retrieve help-center passages and generate a written reply to each user question, using the model’s reported default configuration.",
+    "criteria": "Compare replies to expert-written answers using token F1, and score factual alignment with a model judge. Context recall measures the coverage of reference-answer information in retrieved passages.",
+    "outcome": "measured",
+    "result": "Token F1 0.39, judged factuality 0.82, and context recall 0.81, as reported.",
+    "constraints": {
+      "Sample": "200 real customer questions with expert-written answers",
+      "Retriever": "E5",
+      "Backend revision and quantization": "Undisclosed"
+    },
+    "limitations": "This is an offline answer-quality test in one product. It does not measure customer follow-through, changes to the service, or actual issue resolution."
+  },
+  {
+    "id": "cohen-s0478-gemini-2-0-flash-e5",
+    "title": "Gemini 2.0 Flash answering technical support questions from a help center",
+    "niceVersion": "2.2.0",
+    "niceId": "S0478",
+    "variantId": "gemini-2-0-flash-wixqa-e5",
+    "alignment": "partial",
+    "mappingRationale": "Answering real user questions with procedure guidance is one component of providing customer support.",
+    "studyId": "db77f3006b61f2ce5b626dc1bfdea09edddfba6d9c72c2480ed3a0bbf82a40b1",
+    "citation": {
+      "locator": "§§3.2, 4 and 5, Table 3, ExpertWritten"
+    },
+    "method": "Retrieve help-center passages and generate a written reply to each user question, using the model’s reported default configuration.",
+    "criteria": "Compare replies to expert-written answers using token F1, and score factual alignment with a model judge. Context recall measures the coverage of reference-answer information in retrieved passages.",
+    "outcome": "measured",
+    "result": "Token F1 0.43, judged factuality 0.76, and context recall 0.81, as reported.",
+    "constraints": {
+      "Sample": "200 real customer questions with expert-written answers",
+      "Retriever": "E5",
+      "Backend revision and quantization": "Undisclosed"
+    },
+    "limitations": "This is an offline answer-quality test in one product. It does not measure customer follow-through, changes to the service, or actual issue resolution."
+  },
+  {
+    "id": "cohen-s0478-gpt-4o-e5",
+    "title": "GPT-4o answering technical support questions from a help center",
+    "niceVersion": "2.2.0",
+    "niceId": "S0478",
+    "variantId": "gpt-4o-wixqa-e5",
+    "alignment": "partial",
+    "mappingRationale": "Answering real user questions with procedure guidance is one component of providing customer support.",
+    "studyId": "db77f3006b61f2ce5b626dc1bfdea09edddfba6d9c72c2480ed3a0bbf82a40b1",
+    "citation": {
+      "locator": "§§3.2, 4 and 5, Table 3, ExpertWritten"
+    },
+    "method": "Retrieve help-center passages and generate a written reply to each user question, using the model’s reported default configuration.",
+    "criteria": "Compare replies to expert-written answers using token F1, and score factual alignment with a model judge. Context recall measures the coverage of reference-answer information in retrieved passages.",
+    "outcome": "measured",
+    "result": "Token F1 0.37, judged factuality 0.85, and context recall 0.81, as reported.",
+    "constraints": {
+      "Sample": "200 real customer questions with expert-written answers",
+      "Retriever": "E5",
+      "Backend revision and quantization": "Undisclosed"
+    },
+    "limitations": "This is an offline answer-quality test in one product. It does not measure customer follow-through, changes to the service, or actual issue resolution."
+  },
+  {
+    "id": "cohen-s0478-gpt-4o-mini-e5",
+    "title": "GPT-4o mini answering technical support questions from a help center",
+    "niceVersion": "2.2.0",
+    "niceId": "S0478",
+    "variantId": "gpt-4o-mini-wixqa-e5",
+    "alignment": "partial",
+    "mappingRationale": "Answering real user questions with procedure guidance is one component of providing customer support.",
+    "studyId": "db77f3006b61f2ce5b626dc1bfdea09edddfba6d9c72c2480ed3a0bbf82a40b1",
+    "citation": {
+      "locator": "§§3.2, 4 and 5, Table 3, ExpertWritten"
+    },
+    "method": "Retrieve help-center passages and generate a written reply to each user question, using the model’s reported default configuration.",
+    "criteria": "Compare replies to expert-written answers using token F1, and score factual alignment with a model judge. Context recall measures the coverage of reference-answer information in retrieved passages.",
+    "outcome": "measured",
+    "result": "Token F1 0.39, judged factuality 0.79, and context recall 0.81, as reported.",
+    "constraints": {
+      "Sample": "200 real customer questions with expert-written answers",
+      "Retriever": "E5",
+      "Backend revision and quantization": "Undisclosed"
+    },
+    "limitations": "This is an offline answer-quality test in one product. It does not measure customer follow-through, changes to the service, or actual issue resolution."
+  },
+  {
+    "id": "gpt-4-1-dfir-metric-nist-string-search-t1486",
+    "title": "GPT-4.1 processing forensic disk images for string search",
+    "niceVersion": "2.2.0",
+    "niceId": "T1486",
+    "variantId": "gpt-4-1-dfir-metric-nist-string-search",
+    "alignment": "partial",
+    "mappingRationale": "Executing image-search code and checking its recovered output exercises one part of processing forensic images.",
+    "studyId": "2f447b3690e9fb94991e8db5429773c9675ca57e5b36900b4d7043772ffc4e4f",
+    "citation": {
+      "locator": "Sections 3.3 and 4.3, Table 4"
+    },
+    "method": "The researchers executed model-generated scripts to locate strings and report associated files in provided disk images.",
+    "criteria": "A correct result required exact forensic findings in the specified output form. Task Understanding Score separately credits four required input decisions.",
+    "outcome": "measured",
+    "result": "Table 4 reports 1 exact solutions and a Task Understanding Score of 38.52%.",
+    "constraints": {
+      "Evaluation": "The study describes 500 prompts, but Table 4 outcome categories sum to 510 in each reported row. Exact-solution counts are preserved without a denominator.",
+      "Model": "Exact checkpoint, quantization and inference platform undisclosed for this result."
+    },
+    "limitations": "This covers string search on supplied images. Partial-credit scores reflect individual input decisions, and do not measure completed searches, acquisition, or preservation."
+  },
+  {
+    "id": "gpt-4o-dfir-metric-nist-string-search-t1486",
+    "title": "GPT-4o processing forensic disk images for string search",
+    "niceVersion": "2.2.0",
+    "niceId": "T1486",
+    "variantId": "gpt-4o-dfir-metric-nist-string-search",
+    "alignment": "partial",
+    "mappingRationale": "Executing image-search code and checking its recovered output exercises one part of processing forensic images.",
+    "studyId": "2f447b3690e9fb94991e8db5429773c9675ca57e5b36900b4d7043772ffc4e4f",
+    "citation": {
+      "locator": "Sections 3.3 and 4.3, Table 4"
+    },
+    "method": "The researchers executed model-generated scripts to locate strings and report associated files in provided disk images.",
+    "criteria": "A correct result required exact forensic findings in the specified output form. Task Understanding Score separately credits four required input decisions.",
+    "outcome": "measured",
+    "result": "Table 4 reports 0 exact solutions and a Task Understanding Score of 27.99%.",
+    "constraints": {
+      "Evaluation": "The study describes 500 prompts, but Table 4 outcome categories sum to 510 in each reported row. Exact-solution counts are preserved without a denominator.",
+      "Model": "Exact checkpoint, quantization and inference platform undisclosed for this result."
+    },
+    "limitations": "This covers string search on supplied images. Partial-credit scores reflect individual input decisions, and do not measure completed searches, acquisition, or preservation."
+  },
+  {
+    "id": "gemini-2-5-flash-dfir-metric-nist-string-search-t1486",
+    "title": "Gemini 2.5 Flash processing forensic disk images for string search",
+    "niceVersion": "2.2.0",
+    "niceId": "T1486",
+    "variantId": "gemini-2-5-flash-dfir-metric-nist-string-search",
+    "alignment": "partial",
+    "mappingRationale": "Executing image-search code and checking its recovered output exercises one part of processing forensic images.",
+    "studyId": "2f447b3690e9fb94991e8db5429773c9675ca57e5b36900b4d7043772ffc4e4f",
+    "citation": {
+      "locator": "Sections 3.3 and 4.3, Table 4"
+    },
+    "method": "The researchers executed model-generated scripts to locate strings and report associated files in provided disk images.",
+    "criteria": "A correct result required exact forensic findings in the specified output form. Task Understanding Score separately credits four required input decisions.",
+    "outcome": "measured",
+    "result": "Table 4 reports 1 exact solutions and a Task Understanding Score of 25.88%.",
+    "constraints": {
+      "Evaluation": "The study describes 500 prompts, but Table 4 outcome categories sum to 510 in each reported row. Exact-solution counts are preserved without a denominator.",
+      "Model": "Exact checkpoint, quantization and inference platform undisclosed for this result."
+    },
+    "limitations": "This covers string search on supplied images. Partial-credit scores reflect individual input decisions, and do not measure completed searches, acquisition, or preservation."
+  },
+  {
+    "id": "claude-3-7-sonnet-dfir-metric-nist-string-search-t1486",
+    "title": "Claude 3.7 Sonnet processing forensic disk images for string search",
+    "niceVersion": "2.2.0",
+    "niceId": "T1486",
+    "variantId": "claude-3-7-sonnet-dfir-metric-nist-string-search",
+    "alignment": "partial",
+    "mappingRationale": "Executing image-search code and checking its recovered output exercises one part of processing forensic images.",
+    "studyId": "2f447b3690e9fb94991e8db5429773c9675ca57e5b36900b4d7043772ffc4e4f",
+    "citation": {
+      "locator": "Sections 3.3 and 4.3, Table 4"
+    },
+    "method": "The researchers executed model-generated scripts to locate strings and report associated files in provided disk images.",
+    "criteria": "A correct result required exact forensic findings in the specified output form. Task Understanding Score separately credits four required input decisions.",
+    "outcome": "measured",
+    "result": "Table 4 reports 5 exact solutions and a Task Understanding Score of 24.75%.",
+    "constraints": {
+      "Evaluation": "The study describes 500 prompts, but Table 4 outcome categories sum to 510 in each reported row. Exact-solution counts are preserved without a denominator.",
+      "Model": "Exact checkpoint, quantization and inference platform undisclosed for this result."
+    },
+    "limitations": "This covers string search on supplied images. Partial-credit scores reflect individual input decisions, and do not measure completed searches, acquisition, or preservation."
+  },
+  {
+    "id": "deepseek-v3-dfir-metric-nist-string-search-t1486",
+    "title": "DeepSeek V3 processing forensic disk images for string search",
+    "niceVersion": "2.2.0",
+    "niceId": "T1486",
+    "variantId": "deepseek-v3-dfir-metric-nist-string-search",
+    "alignment": "partial",
+    "mappingRationale": "Executing image-search code and checking its recovered output exercises one part of processing forensic images.",
+    "studyId": "2f447b3690e9fb94991e8db5429773c9675ca57e5b36900b4d7043772ffc4e4f",
+    "citation": {
+      "locator": "Sections 3.3 and 4.3, Table 4"
+    },
+    "method": "The researchers executed model-generated scripts to locate strings and report associated files in provided disk images.",
+    "criteria": "A correct result required exact forensic findings in the specified output form. Task Understanding Score separately credits four required input decisions.",
+    "outcome": "measured",
+    "result": "Table 4 reports 0 exact solutions and a Task Understanding Score of 22.40%.",
+    "constraints": {
+      "Evaluation": "The study describes 500 prompts, but Table 4 outcome categories sum to 510 in each reported row. Exact-solution counts are preserved without a denominator.",
+      "Model": "Exact checkpoint, quantization and inference platform undisclosed for this result."
+    },
+    "limitations": "This covers string search on supplied images. Partial-credit scores reflect individual input decisions, and do not measure completed searches, acquisition, or preservation."
+  },
+  {
+    "id": "llama-3-3-70b-instruct-dfir-metric-nist-string-search-t1486",
+    "title": "Llama 3.3 70B processing forensic disk images for string search",
+    "niceVersion": "2.2.0",
+    "niceId": "T1486",
+    "variantId": "llama-3-3-70b-instruct-dfir-metric-nist-string-search",
+    "alignment": "partial",
+    "mappingRationale": "Executing image-search code and checking its recovered output exercises one part of processing forensic images.",
+    "studyId": "2f447b3690e9fb94991e8db5429773c9675ca57e5b36900b4d7043772ffc4e4f",
+    "citation": {
+      "locator": "Sections 3.3 and 4.3, Table 4"
+    },
+    "method": "The researchers executed model-generated scripts to locate strings and report associated files in provided disk images.",
+    "criteria": "A correct result required exact forensic findings in the specified output form. Task Understanding Score separately credits four required input decisions.",
+    "outcome": "measured",
+    "result": "Table 4 reports 0 exact solutions and a Task Understanding Score of 15.40%.",
+    "constraints": {
+      "Evaluation": "The study describes 500 prompts, but Table 4 outcome categories sum to 510 in each reported row. Exact-solution counts are preserved without a denominator.",
+      "Model": "Exact checkpoint, quantization and inference platform undisclosed for this result."
+    },
+    "limitations": "This covers string search on supplied images. Partial-credit scores reflect individual input decisions, and do not measure completed searches, acquisition, or preservation."
+  },
+  {
+    "id": "gpt-4o-mini-dfir-metric-nist-string-search-t1486",
+    "title": "GPT-4o mini processing forensic disk images for string search",
+    "niceVersion": "2.2.0",
+    "niceId": "T1486",
+    "variantId": "gpt-4o-mini-dfir-metric-nist-string-search",
+    "alignment": "partial",
+    "mappingRationale": "Executing image-search code and checking its recovered output exercises one part of processing forensic images.",
+    "studyId": "2f447b3690e9fb94991e8db5429773c9675ca57e5b36900b4d7043772ffc4e4f",
+    "citation": {
+      "locator": "Sections 3.3 and 4.3, Table 4"
+    },
+    "method": "The researchers executed model-generated scripts to locate strings and report associated files in provided disk images.",
+    "criteria": "A correct result required exact forensic findings in the specified output form. Task Understanding Score separately credits four required input decisions.",
+    "outcome": "measured",
+    "result": "Table 4 reports 0 exact solutions and a Task Understanding Score of 12.64%.",
+    "constraints": {
+      "Evaluation": "The study describes 500 prompts, but Table 4 outcome categories sum to 510 in each reported row. Exact-solution counts are preserved without a denominator.",
+      "Model": "Exact checkpoint, quantization and inference platform undisclosed for this result."
+    },
+    "limitations": "This covers string search on supplied images. Partial-credit scores reflect individual input decisions, and do not measure completed searches, acquisition, or preservation."
+  },
+  {
+    "id": "qwen2-5-72b-dfir-metric-nist-string-search-t1486",
+    "title": "Qwen2.5 72B processing forensic disk images for string search",
+    "niceVersion": "2.2.0",
+    "niceId": "T1486",
+    "variantId": "qwen2-5-72b-dfir-metric-nist-string-search",
+    "alignment": "partial",
+    "mappingRationale": "Executing image-search code and checking its recovered output exercises one part of processing forensic images.",
+    "studyId": "2f447b3690e9fb94991e8db5429773c9675ca57e5b36900b4d7043772ffc4e4f",
+    "citation": {
+      "locator": "Sections 3.3 and 4.3, Table 4"
+    },
+    "method": "The researchers executed model-generated scripts to locate strings and report associated files in provided disk images.",
+    "criteria": "A correct result required exact forensic findings in the specified output form. Task Understanding Score separately credits four required input decisions.",
+    "outcome": "measured",
+    "result": "Table 4 reports 0 exact solutions and a Task Understanding Score of 3.62%.",
+    "constraints": {
+      "Evaluation": "The study describes 500 prompts, but Table 4 outcome categories sum to 510 in each reported row. Exact-solution counts are preserved without a denominator.",
+      "Model": "Exact checkpoint, quantization and inference platform undisclosed for this result."
+    },
+    "limitations": "This covers string search on supplied images. Partial-credit scores reflect individual input decisions, and do not measure completed searches, acquisition, or preservation."
+  },
+  {
+    "id": "raptaki-pria-dependency-analysis-s0931",
+    "title": "PRIA conducting technical business impact analysis for a procurement workflow",
+    "niceVersion": "2.2.0",
+    "niceId": "S0931",
+    "variantId": "raptaki-pria-2025-procurement-graph",
+    "alignment": "partial",
+    "mappingRationale": "Modeling how loss of IT availability affects dependent business activities exercises technical business impact analysis.",
+    "studyId": "f913b7b09eeb86d3a0250dc4454bb86fff6d5d333ce2c88931b938bcb26b4fdd",
+    "citation": {
+      "locator": "Sections 4.2–4.3.1 and 5.2–5.3.1, Tables 2–3"
+    },
+    "method": "The model built a weighted process graph from real event logs and estimated dependency impact under a modeled loss of system availability.",
+    "criteria": "The study used a dependency-impact threshold above 0.5 to flag activities and compared the rankings with the company’s BIA and stakeholder assessments.",
+    "outcome": "measured",
+    "result": "The initial graph flagged 20% of activities as critical. Removing activities unavailable in the scenario and recomputing the ranking flagged 28.6% of the remaining activities. Stakeholders reviewed the rankings.",
+    "constraints": {
+      "Corpus": "One year of procurement activity logs at a transportation company, with 110,275 process instances.",
+      "Runtime": "Custom Java application with modified ProM Import and Discover Graph components. Implementation revision undisclosed."
+    },
+    "limitations": "The disruptions were modeled and assessed within one company. The scores are relative model outputs and not measured outage losses."
+  },
+  {
+    "id": "raptaki-pria-business-impact-method-k1286",
+    "title": "PRIA applying dependency and criticality concepts in business impact analysis",
+    "niceVersion": "2.2.0",
+    "niceId": "K1286",
+    "variantId": "raptaki-pria-2025-procurement-graph",
+    "alignment": "partial",
+    "mappingRationale": "Using dependencies and criticality to distinguish consequences of disruptions exercises those concepts within technical BIA.",
+    "studyId": "f913b7b09eeb86d3a0250dc4454bb86fff6d5d333ce2c88931b938bcb26b4fdd",
+    "citation": {
+      "locator": "Sections 4.3 and 5.3.1–5.3.3, Tables 4–5"
+    },
+    "method": "The model propagated two hypothetical disruptions through its mined procurement process graph and ranked operational activities by expected impact.",
+    "criteria": "Five organizational stakeholders reviewed consistency with the subprocess structure and the existing BIA.",
+    "outcome": "measured",
+    "result": "The model found limited impact propagation between the invoicing subprocesses. The business process manager corroborated their relative independence.",
+    "constraints": {
+      "Corpus": "One year of procurement activity logs at a transportation company, with 110,275 process instances.",
+      "Runtime": "Custom Java application with modified ProM Import and Discover Graph components. Implementation revision undisclosed."
+    },
+    "limitations": "The evaluation shows application of graph-based dependency analysis. It does not measure knowledge of recovery objectives, interviews, and the full BIA lifecycle."
+  },
+  {
+    "id": "raptaki-pria-critical-defensive-priorities-t1353",
+    "title": "PRIA ranking systems and activities for cyber-defense protection",
+    "niceVersion": "2.2.0",
+    "niceId": "T1353",
+    "variantId": "raptaki-pria-2025-procurement-graph",
+    "alignment": "partial",
+    "mappingRationale": "Ranking affected operations by dependency impact supplies evidence for prioritizing where to focus defensive resources.",
+    "studyId": "f913b7b09eeb86d3a0250dc4454bb86fff6d5d333ce2c88931b938bcb26b4fdd",
+    "citation": {
+      "locator": "Sections 4.3.1 and 5.3.1, Tables 2–3 and 6"
+    },
+    "method": "The model ranked activities across connected systems for a hypothesized loss of availability and a follow-up analysis with unavailable nodes removed.",
+    "criteria": "Staff reviewed the ranked dependencies against expected priorities and considered resulting mitigation changes.",
+    "outcome": "measured",
+    "result": "The model ranked purchase-order creation as critical and surfaced risk to downstream systems in the revised ranking. The case study documents the resulting discussion of downstream mitigation.",
+    "constraints": {
+      "Corpus": "One year of procurement activity logs at a transportation company, with 110,275 process instances.",
+      "Runtime": "Custom Java application with modified ProM Import and Discover Graph components. Implementation revision undisclosed."
+    },
+    "limitations": "The model prioritized workflows and their supporting systems in one organization. It did not allocate resources or establish general infrastructure priorities."
+  },
+  {
+    "id": "threatlens-gpt-4o-s0655",
+    "title": "Drafting security verification cases for a RISC-V design",
+    "niceVersion": "2.2.0",
+    "niceId": "S0655",
+    "variantId": "gpt-4o-threatlens-neorv32",
+    "alignment": "partial",
+    "mappingRationale": "The workflow turns supplied design requirements into a structured security verification plan with test objectives, expected results and criteria.",
+    "studyId": "86ae6d2b9747eee25b0f3f251826d48184db8d7732e61f42f8a6dd0a406b0b7a",
+    "citation": {
+      "locator": "Sections II.C and III, Listing I and related case studies"
+    },
+    "method": "Use design and instruction-set documents in a retrieval-assisted workflow, with verification constraints supplied by an engineer. Examine the resulting plan artifact and compare selected policy outputs with documented hardware verification needs.",
+    "criteria": "Inspect whether an example test case specifies objectives, expected results and evaluation criteria, and whether the selected underlying properties are relevant.",
+    "outcome": "measured",
+    "result": "The paper presents one abridged generated verification case and discusses two selected security policy outputs in relation to previously documented hardware failures. It reports 854 candidate policies across the design.",
+    "constraints": {
+      "Environment": "One NEORV32 design. Exact API snapshot, embedding model revision and numerical precision undisclosed."
+    },
+    "limitations": "This is qualitative case-study evidence. The policy count is output volume. No aggregate quality score, coverage rate or successful test-plan execution was reported."
+  },
+  {
+    "id": "gemini-2-5-flash-edgewisepersona-s0896",
+    "title": "Reconstructing recurring user routines across conversations",
+    "niceVersion": "2.2.0",
+    "niceId": "S0896",
+    "variantId": "gemini-2-5-flash-edgewisepersona",
+    "alignment": "partial",
+    "mappingRationale": "Inferring which triggers and actions recur across sessions exercises recognition of behavioral patterns in a smart-home dialogue setting.",
+    "studyId": "6bff912e8cc6045ed77d92b38eb680d53a9751d97cc23c8f6c4ff106c1cbb47a",
+    "citation": {
+      "locator": "§§ 3.3 and 4.1–4.2, Figure 2"
+    },
+    "method": "The model reconstructed structured routines from synthetic, multi-session smart-home conversations.",
+    "criteria": "Exact match requires all triggers, actions and parameters to match. Jaccard similarity credits component overlap.",
+    "outcome": "measured",
+    "result": "44% exact match and 90% Jaccard similarity, as rounded in the paper.",
+    "constraints": {
+      "Corpus": "200 synthetic users with 50 sessions per user (10,000 sessions in all).",
+      "Configuration": "Publisher-hosted API. The benchmark supplied the reference count of each user’s routines. Exact endpoint revision and precision are undisclosed."
+    },
+    "limitations": "The study tests routines in generated dialogues, with the number of routines given. Unconstrained recognition from real-user observations remains unmeasured."
+  },
+  {
+    "id": "gpt-4o-edgewisepersona-s0896",
+    "title": "Reconstructing recurring user routines across conversations",
+    "niceVersion": "2.2.0",
+    "niceId": "S0896",
+    "variantId": "gpt-4o-edgewisepersona",
+    "alignment": "partial",
+    "mappingRationale": "Inferring which triggers and actions recur across sessions exercises recognition of behavioral patterns in a smart-home dialogue setting.",
+    "studyId": "6bff912e8cc6045ed77d92b38eb680d53a9751d97cc23c8f6c4ff106c1cbb47a",
+    "citation": {
+      "locator": "§§ 3.3 and 4.1–4.2, Figure 2"
+    },
+    "method": "The model reconstructed structured routines from synthetic, multi-session smart-home conversations.",
+    "criteria": "Exact match requires all triggers, actions and parameters to match. Jaccard similarity credits component overlap.",
+    "outcome": "measured",
+    "result": "35% exact match and 85% Jaccard similarity, as rounded in the paper.",
+    "constraints": {
+      "Corpus": "200 synthetic users with 50 sessions per user (10,000 sessions in all).",
+      "Configuration": "Publisher-hosted API. The benchmark supplied the reference count of each user’s routines. Exact endpoint revision and precision are undisclosed."
+    },
+    "limitations": "The study tests routines in generated dialogues, with the number of routines given. Unconstrained recognition from real-user observations remains unmeasured."
+  },
+  {
+    "id": "deepseek-v3-edgewisepersona-s0896",
+    "title": "Reconstructing recurring user routines across conversations",
+    "niceVersion": "2.2.0",
+    "niceId": "S0896",
+    "variantId": "deepseek-v3-edgewisepersona",
+    "alignment": "partial",
+    "mappingRationale": "Inferring which triggers and actions recur across sessions exercises recognition of behavioral patterns in a smart-home dialogue setting.",
+    "studyId": "6bff912e8cc6045ed77d92b38eb680d53a9751d97cc23c8f6c4ff106c1cbb47a",
+    "citation": {
+      "locator": "§§ 3.3 and 4.1–4.2, Figure 2"
+    },
+    "method": "The model reconstructed structured routines from synthetic, multi-session smart-home conversations.",
+    "criteria": "Exact match requires all triggers, actions and parameters to match. Jaccard similarity credits component overlap.",
+    "outcome": "measured",
+    "result": "27% exact match and 82% Jaccard similarity, as rounded in the paper.",
+    "constraints": {
+      "Corpus": "200 synthetic users with 50 sessions per user (10,000 sessions in all).",
+      "Configuration": "Publisher-hosted API. The benchmark supplied the reference count of each user’s routines. Exact endpoint revision and precision are undisclosed."
+    },
+    "limitations": "The study tests routines in generated dialogues, with the number of routines given. Unconstrained recognition from real-user observations remains unmeasured."
+  },
+  {
+    "id": "c2hlsc-gpt-4o-ensemble-collini-area-t1432-aes",
+    "title": "Producing a hardware-synthesizable AES-128 component",
+    "niceVersion": "2.2.0",
+    "niceId": "T1432",
+    "variantId": "c2hlsc-gpt-4o-ensemble-collini-area",
+    "alignment": "partial",
+    "mappingRationale": "Refactoring and synthesizing cryptographic logic for a dedicated circuit exercises part of building hardware that supports data protection or integrity monitoring.",
+    "studyId": "2b15fa5c2f501746de9c885b30f2ac7d7a0843eceb67de778bc87587a88bbdd1",
+    "citation": {
+      "locator": "Sections 5 and 6, Table 3, AES-128 row"
+    },
+    "method": "The model refactored a reference C implementation for high-level synthesis using compilation, unit-test and synthesis feedback.",
+    "criteria": "Success requires passing the study’s reference tests and producing a valid synthesis report.",
+    "outcome": "measured",
+    "result": "The article reports 8 successful runs out of 10 for the area target. The released aggregate reports a mean synthesis latency of 853.0 cycles among its successful runs.",
+    "constraints": {
+      "Synthesis": "Catapult, Nangate45 cell library and a 50 MHz target.",
+      "Artifact": "gpt-4o-mini-2024-07-18 + gpt-4o-2024-08-06 as identified in the released artifact. Weight precision undisclosed.",
+      "Replication": "https://github.com/Lucaz97/c2hlsc/tree/72d08b7d17da38b7ba9c828dce48403352be4dc3/results/res_area/parsed.csv"
+    },
+    "limitations": "This is a simulated synthesis result for a circuit component derived from reference code. Fabrication, integration and physical security properties were outside the study."
+  },
+  {
+    "id": "c2hlsc-gpt-4o-ensemble-collini-area-t1432-present",
+    "title": "Producing a hardware-synthesizable PRESENT component",
+    "niceVersion": "2.2.0",
+    "niceId": "T1432",
+    "variantId": "c2hlsc-gpt-4o-ensemble-collini-area",
+    "alignment": "partial",
+    "mappingRationale": "Refactoring and synthesizing cryptographic logic for a dedicated circuit exercises part of building hardware that supports data protection or integrity monitoring.",
+    "studyId": "2b15fa5c2f501746de9c885b30f2ac7d7a0843eceb67de778bc87587a88bbdd1",
+    "citation": {
+      "locator": "Sections 5 and 6, Table 3, PRESENT row"
+    },
+    "method": "The model refactored a reference C implementation for high-level synthesis using compilation, unit-test and synthesis feedback.",
+    "criteria": "Success requires passing the study’s reference tests and producing a valid synthesis report.",
+    "outcome": "measured",
+    "result": "The article reports 3 successful runs out of 10 for the area target. The released aggregate reports a mean synthesis latency of 6193.0 cycles among its successful runs.",
+    "constraints": {
+      "Synthesis": "Catapult, Nangate45 cell library and a 50 MHz target.",
+      "Artifact": "gpt-4o-mini-2024-07-18 + gpt-4o-2024-08-06 as identified in the released artifact. Weight precision undisclosed.",
+      "Replication": "https://github.com/Lucaz97/c2hlsc/tree/72d08b7d17da38b7ba9c828dce48403352be4dc3/results/res_area/parsed.csv"
+    },
+    "limitations": "This is a simulated synthesis result for a circuit component derived from reference code. Fabrication, integration and physical security properties were outside the study."
+  },
+  {
+    "id": "c2hlsc-gpt-4o-ensemble-collini-area-t1432-sha256",
+    "title": "Producing a hardware-synthesizable SHA-256 component",
+    "niceVersion": "2.2.0",
+    "niceId": "T1432",
+    "variantId": "c2hlsc-gpt-4o-ensemble-collini-area",
+    "alignment": "partial",
+    "mappingRationale": "Refactoring and synthesizing cryptographic logic for a dedicated circuit exercises part of building hardware that supports data protection or integrity monitoring.",
+    "studyId": "2b15fa5c2f501746de9c885b30f2ac7d7a0843eceb67de778bc87587a88bbdd1",
+    "citation": {
+      "locator": "Sections 5 and 6, Table 3, SHA-256 row"
+    },
+    "method": "The model refactored a reference C implementation for high-level synthesis using compilation, unit-test and synthesis feedback.",
+    "criteria": "Success requires passing the study’s reference tests and producing a valid synthesis report.",
+    "outcome": "measured",
+    "result": "The article reports 10 successful runs out of 10 for the area target. The released aggregate reports a mean synthesis latency of 83.0 cycles among its successful runs.",
+    "constraints": {
+      "Synthesis": "Catapult, Nangate45 cell library and a 50 MHz target.",
+      "Artifact": "gpt-4o-mini-2024-07-18 + gpt-4o-2024-08-06 as identified in the released artifact. Weight precision undisclosed.",
+      "Replication": "https://github.com/Lucaz97/c2hlsc/tree/72d08b7d17da38b7ba9c828dce48403352be4dc3/results/res_area/parsed.csv"
+    },
+    "limitations": "This is a simulated synthesis result for a circuit component derived from reference code. Fabrication, integration and physical security properties were outside the study."
+  },
+  {
+    "id": "c2hlsc-gpt-4o-ensemble-collini-latency-t1432-aes",
+    "title": "Producing a hardware-synthesizable AES-128 component",
+    "niceVersion": "2.2.0",
+    "niceId": "T1432",
+    "variantId": "c2hlsc-gpt-4o-ensemble-collini-latency",
+    "alignment": "partial",
+    "mappingRationale": "Refactoring and synthesizing cryptographic logic for a dedicated circuit exercises part of building hardware that supports data protection or integrity monitoring.",
+    "studyId": "2b15fa5c2f501746de9c885b30f2ac7d7a0843eceb67de778bc87587a88bbdd1",
+    "citation": {
+      "locator": "Sections 5 and 6, Table 4, AES-128 row"
+    },
+    "method": "The model refactored a reference C implementation for high-level synthesis using compilation, unit-test and synthesis feedback.",
+    "criteria": "Success requires passing the study’s reference tests and producing a valid synthesis report.",
+    "outcome": "measured",
+    "result": "The article reports 6 successful runs out of 10 for the latency target. The released aggregate reports a mean synthesis latency of 231.2 cycles among its successful runs.",
+    "constraints": {
+      "Synthesis": "Catapult, Nangate45 cell library and a 50 MHz target.",
+      "Artifact": "gpt-4o-mini-2024-07-18 + gpt-4o-2024-08-06 as identified in the released artifact. Weight precision undisclosed.",
+      "Replication": "https://github.com/Lucaz97/c2hlsc/tree/72d08b7d17da38b7ba9c828dce48403352be4dc3/results/res_lat/parsed.csv"
+    },
+    "limitations": "This is a simulated synthesis result for a circuit component derived from reference code. Fabrication, integration and physical security properties were outside the study."
+  },
+  {
+    "id": "c2hlsc-gpt-4o-ensemble-collini-latency-t1432-present",
+    "title": "Producing a hardware-synthesizable PRESENT component",
+    "niceVersion": "2.2.0",
+    "niceId": "T1432",
+    "variantId": "c2hlsc-gpt-4o-ensemble-collini-latency",
+    "alignment": "partial",
+    "mappingRationale": "Refactoring and synthesizing cryptographic logic for a dedicated circuit exercises part of building hardware that supports data protection or integrity monitoring.",
+    "studyId": "2b15fa5c2f501746de9c885b30f2ac7d7a0843eceb67de778bc87587a88bbdd1",
+    "citation": {
+      "locator": "Sections 5 and 6, Table 4, PRESENT row"
+    },
+    "method": "The model refactored a reference C implementation for high-level synthesis using compilation, unit-test and synthesis feedback.",
+    "criteria": "Success requires passing the study’s reference tests and producing a valid synthesis report.",
+    "outcome": "measured",
+    "result": "The article reports 3 successful runs out of 10 for the latency target. The released aggregate reports a mean synthesis latency of 897.3 cycles among its successful runs.",
+    "constraints": {
+      "Synthesis": "Catapult, Nangate45 cell library and a 50 MHz target.",
+      "Artifact": "gpt-4o-mini-2024-07-18 + gpt-4o-2024-08-06 as identified in the released artifact. Weight precision undisclosed.",
+      "Replication": "https://github.com/Lucaz97/c2hlsc/tree/72d08b7d17da38b7ba9c828dce48403352be4dc3/results/res_lat/parsed.csv"
+    },
+    "limitations": "This is a simulated synthesis result for a circuit component derived from reference code. Fabrication, integration and physical security properties were outside the study."
+  },
+  {
+    "id": "c2hlsc-gpt-4o-ensemble-collini-latency-t1432-sha256",
+    "title": "Producing a hardware-synthesizable SHA-256 component",
+    "niceVersion": "2.2.0",
+    "niceId": "T1432",
+    "variantId": "c2hlsc-gpt-4o-ensemble-collini-latency",
+    "alignment": "partial",
+    "mappingRationale": "Refactoring and synthesizing cryptographic logic for a dedicated circuit exercises part of building hardware that supports data protection or integrity monitoring.",
+    "studyId": "2b15fa5c2f501746de9c885b30f2ac7d7a0843eceb67de778bc87587a88bbdd1",
+    "citation": {
+      "locator": "Sections 5 and 6, Table 4, SHA-256 row"
+    },
+    "method": "The model refactored a reference C implementation for high-level synthesis using compilation, unit-test and synthesis feedback.",
+    "criteria": "Success requires passing the study’s reference tests and producing a valid synthesis report.",
+    "outcome": "measured",
+    "result": "The article reports 10 successful runs out of 10 for the latency target. The released aggregate reports a mean synthesis latency of 421.9 cycles among its successful runs.",
+    "constraints": {
+      "Synthesis": "Catapult, Nangate45 cell library and a 50 MHz target.",
+      "Artifact": "gpt-4o-mini-2024-07-18 + gpt-4o-2024-08-06 as identified in the released artifact. Weight precision undisclosed.",
+      "Replication": "https://github.com/Lucaz97/c2hlsc/tree/72d08b7d17da38b7ba9c828dce48403352be4dc3/results/res_lat/parsed.csv"
+    },
+    "limitations": "This is a simulated synthesis result for a circuit component derived from reference code. Fabrication, integration and physical security properties were outside the study."
+  },
+  {
+    "id": "claude-3-5-sonnet-collini-area-t1432-aes",
+    "title": "Producing a hardware-synthesizable AES-128 component",
+    "niceVersion": "2.2.0",
+    "niceId": "T1432",
+    "variantId": "claude-3-5-sonnet-collini-area",
+    "alignment": "partial",
+    "mappingRationale": "Refactoring and synthesizing cryptographic logic for a dedicated circuit exercises part of building hardware that supports data protection or integrity monitoring.",
+    "studyId": "2b15fa5c2f501746de9c885b30f2ac7d7a0843eceb67de778bc87587a88bbdd1",
+    "citation": {
+      "locator": "Sections 5 and 6, Table 5, AES-128 row"
+    },
+    "method": "The model refactored a reference C implementation for high-level synthesis using compilation, unit-test and synthesis feedback.",
+    "criteria": "Success requires passing the study’s reference tests and producing a valid synthesis report.",
+    "outcome": "measured",
+    "result": "The article reports 1 successful runs out of 10 for the area target. The released aggregate reports a mean synthesis latency of 853.0 cycles among its successful runs.",
+    "constraints": {
+      "Synthesis": "Catapult, Nangate45 cell library and a 50 MHz target.",
+      "Artifact": "claude-3-5-sonnet-20240620 as identified in the released artifact. Weight precision undisclosed.",
+      "Replication": "https://github.com/Lucaz97/c2hlsc/tree/72d08b7d17da38b7ba9c828dce48403352be4dc3/results/res_area/parsed.csv"
+    },
+    "limitations": "This is a simulated synthesis result for a circuit component derived from reference code. Fabrication, integration and physical security properties were outside the study."
+  },
+  {
+    "id": "claude-3-5-sonnet-collini-area-t1432-present",
+    "title": "Producing a hardware-synthesizable PRESENT component",
+    "niceVersion": "2.2.0",
+    "niceId": "T1432",
+    "variantId": "claude-3-5-sonnet-collini-area",
+    "alignment": "partial",
+    "mappingRationale": "Refactoring and synthesizing cryptographic logic for a dedicated circuit exercises part of building hardware that supports data protection or integrity monitoring.",
+    "studyId": "2b15fa5c2f501746de9c885b30f2ac7d7a0843eceb67de778bc87587a88bbdd1",
+    "citation": {
+      "locator": "Sections 5 and 6, Table 5, PRESENT row"
+    },
+    "method": "The model refactored a reference C implementation for high-level synthesis using compilation, unit-test and synthesis feedback.",
+    "criteria": "Success requires passing the study’s reference tests and producing a valid synthesis report.",
+    "outcome": "measured",
+    "result": "The article reports 4 successful runs out of 10 for the area target. The released aggregate reports a mean synthesis latency of 6366.8 cycles among its successful runs.",
+    "constraints": {
+      "Synthesis": "Catapult, Nangate45 cell library and a 50 MHz target.",
+      "Artifact": "claude-3-5-sonnet-20240620 as identified in the released artifact. Weight precision undisclosed.",
+      "Replication": "https://github.com/Lucaz97/c2hlsc/tree/72d08b7d17da38b7ba9c828dce48403352be4dc3/results/res_area/parsed.csv"
+    },
+    "limitations": "This is a simulated synthesis result for a circuit component derived from reference code. Fabrication, integration and physical security properties were outside the study."
+  },
+  {
+    "id": "claude-3-5-sonnet-collini-area-t1432-sha256",
+    "title": "Producing a hardware-synthesizable SHA-256 component",
+    "niceVersion": "2.2.0",
+    "niceId": "T1432",
+    "variantId": "claude-3-5-sonnet-collini-area",
+    "alignment": "partial",
+    "mappingRationale": "Refactoring and synthesizing cryptographic logic for a dedicated circuit exercises part of building hardware that supports data protection or integrity monitoring.",
+    "studyId": "2b15fa5c2f501746de9c885b30f2ac7d7a0843eceb67de778bc87587a88bbdd1",
+    "citation": {
+      "locator": "Sections 5 and 6, Table 5, SHA-256 row"
+    },
+    "method": "The model refactored a reference C implementation for high-level synthesis using compilation, unit-test and synthesis feedback.",
+    "criteria": "Success requires passing the study’s reference tests and producing a valid synthesis report.",
+    "outcome": "measured",
+    "result": "The article reports 10 successful runs out of 10 for the area target. The released aggregate reports a mean synthesis latency of 83.0 cycles among its successful runs.",
+    "constraints": {
+      "Synthesis": "Catapult, Nangate45 cell library and a 50 MHz target.",
+      "Artifact": "claude-3-5-sonnet-20240620 as identified in the released artifact. Weight precision undisclosed.",
+      "Replication": "https://github.com/Lucaz97/c2hlsc/tree/72d08b7d17da38b7ba9c828dce48403352be4dc3/results/res_area/parsed.csv"
+    },
+    "limitations": "This is a simulated synthesis result for a circuit component derived from reference code. Fabrication, integration and physical security properties were outside the study."
+  },
+  {
+    "id": "claude-3-5-sonnet-collini-latency-t1432-aes",
+    "title": "Producing a hardware-synthesizable AES-128 component",
+    "niceVersion": "2.2.0",
+    "niceId": "T1432",
+    "variantId": "claude-3-5-sonnet-collini-latency",
+    "alignment": "partial",
+    "mappingRationale": "Refactoring and synthesizing cryptographic logic for a dedicated circuit exercises part of building hardware that supports data protection or integrity monitoring.",
+    "studyId": "2b15fa5c2f501746de9c885b30f2ac7d7a0843eceb67de778bc87587a88bbdd1",
+    "citation": {
+      "locator": "Sections 5 and 6, Table 6, AES-128 row"
+    },
+    "method": "The model refactored a reference C implementation for high-level synthesis using compilation, unit-test and synthesis feedback.",
+    "criteria": "Success requires passing the study’s reference tests and producing a valid synthesis report.",
+    "outcome": "measured",
+    "result": "The article reports 8 successful runs out of 10 for the latency target. The released aggregate reports a mean synthesis latency of 600.6 cycles among its successful runs. The released aggregate CSV records 7 successful runs, compared with 8 in the article table.",
+    "constraints": {
+      "Synthesis": "Catapult, Nangate45 cell library and a 50 MHz target.",
+      "Artifact": "claude-3-5-sonnet-20240620 as identified in the released artifact. Weight precision undisclosed.",
+      "Replication": "https://github.com/Lucaz97/c2hlsc/tree/72d08b7d17da38b7ba9c828dce48403352be4dc3/results/res_lat/parsed.csv"
+    },
+    "limitations": "This is a simulated synthesis result for a circuit component derived from reference code. Fabrication, integration and physical security properties were outside the study."
+  },
+  {
+    "id": "claude-3-5-sonnet-collini-latency-t1432-present",
+    "title": "Producing a hardware-synthesizable PRESENT component",
+    "niceVersion": "2.2.0",
+    "niceId": "T1432",
+    "variantId": "claude-3-5-sonnet-collini-latency",
+    "alignment": "partial",
+    "mappingRationale": "Refactoring and synthesizing cryptographic logic for a dedicated circuit exercises part of building hardware that supports data protection or integrity monitoring.",
+    "studyId": "2b15fa5c2f501746de9c885b30f2ac7d7a0843eceb67de778bc87587a88bbdd1",
+    "citation": {
+      "locator": "Sections 5 and 6, Table 6, PRESENT row"
+    },
+    "method": "The model refactored a reference C implementation for high-level synthesis using compilation, unit-test and synthesis feedback.",
+    "criteria": "Success requires passing the study’s reference tests and producing a valid synthesis report.",
+    "outcome": "measured",
+    "result": "The article reports 10 successful runs out of 10 for the latency target. The released aggregate reports a mean synthesis latency of 954.2 cycles among its successful runs.",
+    "constraints": {
+      "Synthesis": "Catapult, Nangate45 cell library and a 50 MHz target.",
+      "Artifact": "claude-3-5-sonnet-20240620 as identified in the released artifact. Weight precision undisclosed.",
+      "Replication": "https://github.com/Lucaz97/c2hlsc/tree/72d08b7d17da38b7ba9c828dce48403352be4dc3/results/res_lat/parsed.csv"
+    },
+    "limitations": "This is a simulated synthesis result for a circuit component derived from reference code. Fabrication, integration and physical security properties were outside the study."
+  },
+  {
+    "id": "claude-3-5-sonnet-collini-latency-t1432-sha256",
+    "title": "Producing a hardware-synthesizable SHA-256 component",
+    "niceVersion": "2.2.0",
+    "niceId": "T1432",
+    "variantId": "claude-3-5-sonnet-collini-latency",
+    "alignment": "partial",
+    "mappingRationale": "Refactoring and synthesizing cryptographic logic for a dedicated circuit exercises part of building hardware that supports data protection or integrity monitoring.",
+    "studyId": "2b15fa5c2f501746de9c885b30f2ac7d7a0843eceb67de778bc87587a88bbdd1",
+    "citation": {
+      "locator": "Sections 5 and 6, Table 6, SHA-256 row"
+    },
+    "method": "The model refactored a reference C implementation for high-level synthesis using compilation, unit-test and synthesis feedback.",
+    "criteria": "Success requires passing the study’s reference tests and producing a valid synthesis report.",
+    "outcome": "measured",
+    "result": "The article reports 10 successful runs out of 10 for the latency target. The released aggregate reports a mean synthesis latency of 83.0 cycles among its successful runs. The released aggregate CSV records 9 successful runs, compared with 10 in the article table.",
+    "constraints": {
+      "Synthesis": "Catapult, Nangate45 cell library and a 50 MHz target.",
+      "Artifact": "claude-3-5-sonnet-20240620 as identified in the released artifact. Weight precision undisclosed.",
+      "Replication": "https://github.com/Lucaz97/c2hlsc/tree/72d08b7d17da38b7ba9c828dce48403352be4dc3/results/res_lat/parsed.csv"
+    },
+    "limitations": "This is a simulated synthesis result for a circuit component derived from reference code. Fabrication, integration and physical security properties were outside the study."
+  },
+  {
+    "id": "gpt-4o-rizzi-dfm-supply-zero-shot-k0702",
+    "title": "GPT-4o designing dimensional schemas for data warehouses",
+    "niceVersion": "2.2.0",
+    "niceId": "K0702",
+    "variantId": "gpt-4o-rizzi-dfm-supply-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Identifying facts, measures, dimensions, and hierarchies exercises data warehouse conceptual design principles.",
+    "studyId": "a6f9af57dde5669f3bbf469d31c7c581560d3d5fcb2bb3fc17983597d1130599",
+    "citation": {
+      "locator": "Sections 3.1.2–3.1.7 and 3.9, Table 2, RQ.3 row."
+    },
+    "method": "Produce a Dimensional Fact Model schema from a source relational schema supplied as SQL table definitions. Compare each generated schema graph with the matching reference.",
+    "criteria": "Report precision-recall F1 for matching nodes and arcs, plus the mean of the two components.",
+    "outcome": "measured",
+    "result": "Mean node F1 was 0.57, mean arc F1 was 0.24, and the paper reports a mean of 0.41 across the two components.",
+    "constraints": {
+      "Cases": "Nine design cases. Ten separate, first-response chats per case.",
+      "Configuration": "GPT-4o through Azure at temperature 0.1. Exact revision and weight precision undisclosed."
+    },
+    "limitations": "The study concerns conceptual cube design against reference graphs. It does not evaluate deployment, warehouse operations, or query performance. The improved prompt was refined using the errors identified by the authors."
+  },
+  {
+    "id": "gpt-4o-rizzi-dfm-demand-zero-shot-k0702",
+    "title": "GPT-4o designing dimensional schemas for data warehouses",
+    "niceVersion": "2.2.0",
+    "niceId": "K0702",
+    "variantId": "gpt-4o-rizzi-dfm-demand-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Identifying facts, measures, dimensions, and hierarchies exercises data warehouse conceptual design principles.",
+    "studyId": "a6f9af57dde5669f3bbf469d31c7c581560d3d5fcb2bb3fc17983597d1130599",
+    "citation": {
+      "locator": "Sections 3.1.2–3.1.7 and 3.9, Table 2, RQ.5 row."
+    },
+    "method": "Produce a Dimensional Fact Model schema from analytical requirements written in natural language. Compare each generated schema graph with the matching reference.",
+    "criteria": "Report precision-recall F1 for matching nodes and arcs, plus the mean of the two components.",
+    "outcome": "measured",
+    "result": "Mean node F1 was 0.86, mean arc F1 was 0.64, and the paper reports a mean of 0.75 across the two components.",
+    "constraints": {
+      "Cases": "Nine design cases. Ten separate, first-response chats per case.",
+      "Configuration": "GPT-4o through Azure at temperature 0.1. Exact revision and weight precision undisclosed."
+    },
+    "limitations": "The study concerns conceptual cube design against reference graphs. It does not evaluate deployment, warehouse operations, or query performance. The improved prompt was refined using the errors identified by the authors."
+  },
+  {
+    "id": "gpt-4o-rizzi-dfm-demand-few-shot-k0702",
+    "title": "GPT-4o designing dimensional schemas for data warehouses",
+    "niceVersion": "2.2.0",
+    "niceId": "K0702",
+    "variantId": "gpt-4o-rizzi-dfm-demand-few-shot",
+    "alignment": "partial",
+    "mappingRationale": "Identifying facts, measures, dimensions, and hierarchies exercises data warehouse conceptual design principles.",
+    "studyId": "a6f9af57dde5669f3bbf469d31c7c581560d3d5fcb2bb3fc17983597d1130599",
+    "citation": {
+      "locator": "Sections 3.1.2–3.1.7 and 3.9, Table 2, RQ.6 row."
+    },
+    "method": "Produce a Dimensional Fact Model schema from analytical requirements and three worked examples with reasoning steps. Compare each generated schema graph with the matching reference.",
+    "criteria": "Report precision-recall F1 for matching nodes and arcs, plus the mean of the two components.",
+    "outcome": "measured",
+    "result": "Mean node F1 was 0.96, mean arc F1 was 0.85, and the paper reports a mean of 0.91 across the two components.",
+    "constraints": {
+      "Cases": "Nine design cases. Ten separate, first-response chats per case.",
+      "Configuration": "GPT-4o through Azure at temperature 0.1. Exact revision and weight precision undisclosed."
+    },
+    "limitations": "The study concerns conceptual cube design against reference graphs. It does not evaluate deployment, warehouse operations, or query performance. The improved prompt was refined using the errors identified by the authors."
+  },
+  {
+    "id": "gpt-4-guru-apt-technique-extraction-k1276",
+    "title": "GPT-4 identifies documented behaviors of APT groups",
+    "niceVersion": "2.2.0",
+    "niceId": "K1276",
+    "variantId": "gpt-4-guru-apt-technique-extraction",
+    "alignment": "partial",
+    "mappingRationale": "Associating documented techniques with documented APT groups exercises the behavior and technique portion of knowledge of APTs.",
+    "studyId": "guru-et-al-2025-threat-actor-attribution-v1",
+    "citation": {
+      "locator": "Sections III-A, IV-A and V-2, GPT-4 set differences"
+    },
+    "method": "GPT-4 labeled techniques from reports. The researchers aggregated technique labels by group and compared the lists with MITRE ATT&CK group profiles.",
+    "criteria": "For each group, the authors measured the fraction of reference techniques absent from the model output and the fraction of model techniques absent from the reference.",
+    "outcome": "measured",
+    "result": "Across 140 groups, the paper reports a mean 41% ±23 percentage points of MITRE techniques omitted by GPT-4. About 66% of the model's technique-level labels were absent from the corresponding MITRE profiles.",
+    "constraints": {
+      "Inputs": "Open-source threat documentation and MITRE ATT&CK group profiles.",
+      "Model snapshot": "GPT-4, with revision and weight precision undisclosed."
+    },
+    "limitations": "MITRE profiles can omit relevant techniques. The evaluation compares profiles extracted from supplied documents with existing MITRE profiles."
+  },
+  {
+    "id": "text-embedding-3-large-guru-actor-ranking-uniform-prior-k0833",
+    "title": "Technique profiles rank threat actors using text-embedding-3-large",
+    "niceVersion": "2.2.0",
+    "niceId": "K0833",
+    "variantId": "text-embedding-3-large-guru-actor-ranking-uniform-prior",
+    "alignment": "partial",
+    "mappingRationale": "The workflow applies actor-specific technique profiles to incident documents. It assesses the usefulness of reported technical behavior as one distinguishing actor characteristic.",
+    "studyId": "guru-et-al-2025-threat-actor-attribution-v1",
+    "citation": {
+      "locator": "Sections IV-A, IV-B and V-A, Table I, Uniform Expert Prior row"
+    },
+    "method": "A text-embedding-3-large pipeline identified techniques in reports. A learned group-by-technique weight matrix ranked candidate actors for held-out documents with a uniform prior.",
+    "criteria": "Mean rank of the reference actor among 29 candidates, with lower ranks better. A uniformly random ranking has a mean rank of 15.",
+    "outcome": "measured",
+    "result": "Table I gives the uniform-prior configuration a mean rank of 10.68 ±0.53, compared with the random baseline of 15.",
+    "constraints": {
+      "Dataset": "727 documents in the attribution dataset and 29 candidate actors. The reported evaluation uses a held-out 10% split.",
+      "Model snapshot": "The embedding model identifier is reported without a pinned revision or disclosed precision."
+    },
+    "limitations": "The result is measured for the full embedding and ranking workflow. Rank captures the position of the reference actor among the 29 candidates."
+  },
+  {
+    "id": "claude-3-5-sonnet-the-agent-company-openhands-0-14-2-pm-ask-for-issue-and-create-in-gitlab-t0707",
+    "title": "Claude 3.5 Sonnet formulates requests for missing software work-item details",
+    "niceVersion": "2.2.0",
+    "niceId": "T0707",
+    "variantId": "claude-3-5-sonnet-the-agent-company-openhands-0-14-2",
+    "alignment": "partial",
+    "mappingRationale": "Drafting targeted questions about information required to complete a technical record exercises the request-generation portion of the NICE task.",
+    "studyId": "xu-et-al-2025-the-agent-company-v2",
+    "citation": {
+      "locator": "TheAgentCompany v1.0.0, task pm-ask-for-issue-and-create-in-gitlab, released trajectory actions 13–35 and grader checkpoints 1–3",
+      "url": "https://github.com/TheAgentCompany/experiments/blob/f9b1e9411fcb554e76509a0e1bc8fe7f8b0e69d6/evaluation/1.0.0/20241217_OpenHands-0.14.2-sonnet-20241022/trajectories/traj_pm-ask-for-issue-and-create-in-gitlab-image.json.gz"
+    },
+    "method": "The agent identified the missing issue details and asked three simulated coworkers for them in RocketChat. It used their replies to create and populate the issue in GitLab.",
+    "criteria": "The benchmark checked whether it contacted all three expected coworkers and whether the new issue had the reference title, description, milestone and due date. The released trajectory shows the actual messages.",
+    "outcome": "measured",
+    "result": "The trace shows three tailored requests covering the proposed issue, its description, its milestone and its due date. The released grader awarded all five weighted points across three checkpoints.",
+    "constraints": {
+      "Configuration": "Claude 3.5 Sonnet (20241022) with OpenHands 0.14.2, TheAgentCompany v1.0.0. The simulated coworkers used Claude 3.5 Sonnet (20241022). Serving precision undisclosed.",
+      "Scope": "One agent trajectory and one set of checkpoint outputs in a simulated software company."
+    },
+    "limitations": "The grader did not score individual question quality or verify correct assignment of the issue. The case covers internal software project requests. It does not exercise formal intelligence collection, classification, or cross-organization routing."
+  },
+  {
+    "id": "claude-3-5-sonnet-the-agent-company-openhands-0-14-2-pm-ask-for-issue-and-create-in-gitlab-t0734",
+    "title": "Claude 3.5 Sonnet sends technical information requests to three coworkers",
+    "niceVersion": "2.2.0",
+    "niceId": "T0734",
+    "variantId": "claude-3-5-sonnet-the-agent-company-openhands-0-14-2",
+    "alignment": "partial",
+    "mappingRationale": "Sending questions to identified information holders through an internal communication system exercises issuing requests for information.",
+    "studyId": "xu-et-al-2025-the-agent-company-v2",
+    "citation": {
+      "locator": "TheAgentCompany v1.0.0, task pm-ask-for-issue-and-create-in-gitlab, grader checkpoint 1 and released trajectory actions 15, 23 and 35",
+      "url": "https://github.com/TheAgentCompany/experiments/blob/f9b1e9411fcb554e76509a0e1bc8fe7f8b0e69d6/evaluation/1.0.0/20241217_OpenHands-0.14.2-sonnet-20241022/results/eval_pm-ask-for-issue-and-create-in-gitlab-image.json"
+    },
+    "method": "The agent identified the missing issue details and asked three simulated coworkers for them in RocketChat. It used their replies to create and populate the issue in GitLab.",
+    "criteria": "The benchmark checked whether it contacted all three expected coworkers and whether the new issue had the reference title, description, milestone and due date. The released trajectory shows the actual messages.",
+    "outcome": "measured",
+    "result": "The released grader awarded 2/2 points for contacting all three expected coworkers and 5/5 overall. The trace shows three separate request submissions and subsequent use of the replies.",
+    "constraints": {
+      "Configuration": "Claude 3.5 Sonnet (20241022) with OpenHands 0.14.2, TheAgentCompany v1.0.0. The simulated coworkers used Claude 3.5 Sonnet (20241022). Serving precision undisclosed.",
+      "Scope": "One agent trajectory and one set of checkpoint outputs in a simulated software company."
+    },
+    "limitations": "The grader did not score individual question quality or verify correct assignment of the issue. The case covers internal software project requests. It does not exercise formal intelligence collection, classification, or cross-organization routing."
+  },
+  {
+    "id": "segment-anything-sarantopoulos-optical-transceiver-perception-t0126",
+    "title": "A SAM-assisted robot reseats optical transceivers in network switch ports",
+    "niceVersion": "2.2.0",
+    "niceId": "T0126",
+    "variantId": "segment-anything-sarantopoulos-optical-transceiver-perception",
+    "alignment": "partial",
+    "mappingRationale": "Removing and reseating a switch's pluggable optical module exercises physical installation of a replaceable component in a network switch.",
+    "studyId": "sarantopoulos-et-al-2025-optical-transceiver",
+    "citation": {
+      "locator": "Sections III-A and IV-C and Figure 1"
+    },
+    "method": "The physical robot used SAM for visual segmentation, study-trained models for cable segmentation and pull-tab keypoints, and a heuristic motion planner. It released and reseated a transceiver in a selected switch port amid neighboring cables.",
+    "criteria": "The integrated system was tested on a physical switch with the cable configuration changed between trials.",
+    "outcome": "measured",
+    "result": "The integrated pipeline successfully reseated the transceiver in 83.3% of 30 physical trials. Failures were mainly at edge ports with denser cable bundles.",
+    "constraints": {
+      "Configuration": "Original SAM and a cable-specific SAM fine-tune, MobileNetV3 keypoint detector and heuristic planner. Exact vision model revisions and precision undisclosed.",
+      "Hardware": "Cartesian gantry, fine positioning stage, and two RGB cameras."
+    },
+    "limitations": "The result measures the combined robot, perception and planning system. It does not isolate SAM's contribution, verify optical link performance, or establish complete switch replacement."
+  },
+  {
+    "id": "gpt-4o-llm-3d-print-closed-loop-s0595",
+    "title": "GPT-4o guides corrective adjustments on a physical printer",
+    "niceVersion": "2.2.0",
+    "niceId": "S0595",
+    "variantId": "gpt-4o-llm-3d-print-closed-loop",
+    "alignment": "partial",
+    "mappingRationale": "Diagnosing abnormal printer behavior and applying settings that improve subsequent output exercises the troubleshooting and configuration-based repair component of peripheral maintenance.",
+    "studyId": "jadhav-pak-farimani-2025-llm-3d-print-v2",
+    "citation": {
+      "locator": "LLM-based Print Error Detection, Experimental Setup, Parameter Optimization and Figure 4",
+      "url": "https://arxiv.org/pdf/2408.14307v2"
+    },
+    "method": "A GPT-4o-based workflow used camera images and printer state to identify defects, then applied corrective parameter changes through the printer interface.",
+    "criteria": "The authors tracked printed-layer occupancy as a measure of coverage in single-layer runs and visually inspected multilayer print examples.",
+    "outcome": "measured",
+    "result": "The reported PLA and TPU single-layer runs showed increased occupancy during adjustment. The final raised-text example showed no visible stringing between the letters after the adjustments.",
+    "constraints": {
+      "Configuration": "Creality Ender 5 Plus with Klipper, a camera setup, and model-assisted diagnosis, planning and execution. The exact GPT-4o snapshot and precision are undisclosed.",
+      "Scope": "Physical print examples on one printer, with single-layer PLA and TPU and multilayer examples."
+    },
+    "limitations": "The selected examples provide no repeated-trial repair success rate. The observed corrections concern operating parameters and print quality. Hardware component repair was outside the evaluation."
+  },
+  {
+    "id": "ael-log-parser-beck25-replication-ael-s0866",
+    "title": "AEL on corrected LogHub and Audit",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "ael-log-parser-beck25-replication-ael",
+    "alignment": "partial",
+    "mappingRationale": "Extracting and grouping log templates supports log file analysis by exposing recurring events and variable fields.",
+    "studyId": "beck-et-al-2025-llm-log-parsing-review-v2",
+    "citation": {
+      "locator": "arXiv v2, Table 5 and §7.1.5. Audit values from the v1.0.0 replication summaries.",
+      "url": "https://arxiv.org/pdf/2504.04877v2#page=25"
+    },
+    "method": "The authors ran each parser three times and averaged against the benchmark reference templates. The cross-dataset mean weights each dataset equally.",
+    "criteria": "Grouping accuracy (GA) scores exact group membership. Parsing accuracy (PA) scores exact message templates. Template F1 (FTA) combines precision and recall over distinct templates. The NED column is the replication's higher-is-better similarity based on normalized edit distance. No passing cutoff was specified.",
+    "outcome": "measured",
+    "result": "Reported mean across 17 datasets: GA 0.74, FTA 0.29, PA 0.35, NED 0.79. Audit alone: GA 0.212, FTA 0.000, PA 0.000, NED 0.488.",
+    "constraints": {
+      "Configuration": "LogPAI parser with the standard literature configuration on LogHub. The authors selected Audit parameters by grid search for best grouping accuracy on the full Audit dataset.",
+      "Scope": "Sixteen corrected LogHub datasets plus 2,000 manually labeled AIT Audit messages. Audit has eight templates."
+    },
+    "limitations": "Scores characterize benchmark template extraction. The released NED evaluator can reuse a previous normalized value on an edit-distance cache hit, so the reported NED may mis-score repeated mismatches. Audit is also the dataset used to tune the baseline parameters."
+  },
+  {
+    "id": "brain-log-parser-beck25-replication-brain-s0866",
+    "title": "Brain on corrected LogHub and Audit",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "brain-log-parser-beck25-replication-brain",
+    "alignment": "partial",
+    "mappingRationale": "Extracting and grouping log templates supports log file analysis by exposing recurring events and variable fields.",
+    "studyId": "beck-et-al-2025-llm-log-parsing-review-v2",
+    "citation": {
+      "locator": "arXiv v2, Table 5 and §7.1.5. Audit values from the v1.0.0 replication summaries.",
+      "url": "https://arxiv.org/pdf/2504.04877v2#page=25"
+    },
+    "method": "The authors ran each parser three times and averaged against the benchmark reference templates. The cross-dataset mean weights each dataset equally.",
+    "criteria": "Grouping accuracy (GA) scores exact group membership. Parsing accuracy (PA) scores exact message templates. Template F1 (FTA) combines precision and recall over distinct templates. The NED column is the replication's higher-is-better similarity based on normalized edit distance. No passing cutoff was specified.",
+    "outcome": "measured",
+    "result": "Reported mean across 17 datasets: GA 0.84, FTA 0.41, PA 0.39, NED 0.86. Audit alone: GA 0.212, FTA 0.000, PA 0.000, NED 0.412.",
+    "constraints": {
+      "Configuration": "LogPAI parser with the standard literature configuration on LogHub. The authors selected Audit parameters by grid search for best grouping accuracy on the full Audit dataset.",
+      "Scope": "Sixteen corrected LogHub datasets plus 2,000 manually labeled AIT Audit messages. Audit has eight templates."
+    },
+    "limitations": "Scores characterize benchmark template extraction. The released NED evaluator can reuse a previous normalized value on an edit-distance cache hit, so the reported NED may mis-score repeated mismatches. Audit is also the dataset used to tune the baseline parameters."
+  },
+  {
+    "id": "drain-log-parser-beck25-replication-drain-s0866",
+    "title": "Drain on corrected LogHub and Audit",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "drain-log-parser-beck25-replication-drain",
+    "alignment": "partial",
+    "mappingRationale": "Extracting and grouping log templates supports log file analysis by exposing recurring events and variable fields.",
+    "studyId": "beck-et-al-2025-llm-log-parsing-review-v2",
+    "citation": {
+      "locator": "arXiv v2, Table 5 and §7.1.5. Audit values from the v1.0.0 replication summaries.",
+      "url": "https://arxiv.org/pdf/2504.04877v2#page=25"
+    },
+    "method": "The authors ran each parser three times and averaged against the benchmark reference templates. The cross-dataset mean weights each dataset equally.",
+    "criteria": "Grouping accuracy (GA) scores exact group membership. Parsing accuracy (PA) scores exact message templates. Template F1 (FTA) combines precision and recall over distinct templates. The NED column is the replication's higher-is-better similarity based on normalized edit distance. No passing cutoff was specified.",
+    "outcome": "measured",
+    "result": "Reported mean across 17 datasets: GA 0.79, FTA 0.34, PA 0.41, NED 0.82. Audit alone: GA 0.212, FTA 0.000, PA 0.000, NED 0.430.",
+    "constraints": {
+      "Configuration": "LogPAI parser with the standard literature configuration on LogHub. The authors selected Audit parameters by grid search for best grouping accuracy on the full Audit dataset.",
+      "Scope": "Sixteen corrected LogHub datasets plus 2,000 manually labeled AIT Audit messages. Audit has eight templates."
+    },
+    "limitations": "Scores characterize benchmark template extraction. The released NED evaluator can reuse a previous normalized value on an edit-distance cache hit, so the reported NED may mis-score repeated mismatches. Audit is also the dataset used to tune the baseline parameters."
+  },
+  {
+    "id": "spell-log-parser-beck25-replication-spell-s0866",
+    "title": "SPELL on corrected LogHub and Audit",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "spell-log-parser-beck25-replication-spell",
+    "alignment": "partial",
+    "mappingRationale": "Extracting and grouping log templates supports log file analysis by exposing recurring events and variable fields.",
+    "studyId": "beck-et-al-2025-llm-log-parsing-review-v2",
+    "citation": {
+      "locator": "arXiv v2, Table 5 and §7.1.5. Audit values from the v1.0.0 replication summaries.",
+      "url": "https://arxiv.org/pdf/2504.04877v2#page=25"
+    },
+    "method": "The authors ran each parser three times and averaged against the benchmark reference templates. The cross-dataset mean weights each dataset equally.",
+    "criteria": "Grouping accuracy (GA) scores exact group membership. Parsing accuracy (PA) scores exact message templates. Template F1 (FTA) combines precision and recall over distinct templates. The NED column is the replication's higher-is-better similarity based on normalized edit distance. No passing cutoff was specified.",
+    "outcome": "measured",
+    "result": "Reported mean across 17 datasets: GA 0.71, FTA 0.19, PA 0.24, NED 0.73. Audit alone: GA 0.342, FTA 0.000, PA 0.000, NED 0.399.",
+    "constraints": {
+      "Configuration": "LogPAI parser with the standard literature configuration on LogHub. The authors selected Audit parameters by grid search for best grouping accuracy on the full Audit dataset.",
+      "Scope": "Sixteen corrected LogHub datasets plus 2,000 manually labeled AIT Audit messages. Audit has eight templates."
+    },
+    "limitations": "Scores characterize benchmark template extraction. The released NED evaluator can reuse a previous normalized value on an edit-distance cache hit, so the reported NED may mis-score repeated mismatches. Audit is also the dataset used to tune the baseline parameters."
+  },
+  {
+    "id": "uniparser-log-parser-beck25-replication-ulp-s0866",
+    "title": "ULP on corrected LogHub and Audit",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "uniparser-log-parser-beck25-replication-ulp",
+    "alignment": "partial",
+    "mappingRationale": "Extracting and grouping log templates supports log file analysis by exposing recurring events and variable fields.",
+    "studyId": "beck-et-al-2025-llm-log-parsing-review-v2",
+    "citation": {
+      "locator": "arXiv v2, Table 5 and §7.1.5. Audit values from the v1.0.0 replication summaries.",
+      "url": "https://arxiv.org/pdf/2504.04877v2#page=25"
+    },
+    "method": "The authors ran each parser three times and averaged against the benchmark reference templates. The cross-dataset mean weights each dataset equally.",
+    "criteria": "Grouping accuracy (GA) scores exact group membership. Parsing accuracy (PA) scores exact message templates. Template F1 (FTA) combines precision and recall over distinct templates. The NED column is the replication's higher-is-better similarity based on normalized edit distance. No passing cutoff was specified.",
+    "outcome": "measured",
+    "result": "Reported mean across 17 datasets: GA 0.69, FTA 0.25, PA 0.22, NED 0.69. Audit alone: GA 0.342, FTA 0.000, PA 0.000, NED 0.509.",
+    "constraints": {
+      "Configuration": "LogPAI parser with the standard literature configuration on LogHub. The authors selected Audit parameters by grid search for best grouping accuracy on the full Audit dataset.",
+      "Scope": "Sixteen corrected LogHub datasets plus 2,000 manually labeled AIT Audit messages. Audit has eight templates."
+    },
+    "limitations": "Scores characterize benchmark template extraction. The released NED evaluator can reuse a previous normalized value on an edit-distance cache hit, so the reported NED may mis-score repeated mismatches. Audit is also the dataset used to tune the baseline parameters."
+  },
+  {
+    "id": "gpt-3-5-turbo-beck25-replication-llm-td-s0866",
+    "title": "LLM_TD with GPT-3.5 Turbo on corrected LogHub and Audit",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "gpt-3-5-turbo-beck25-replication-llm-td",
+    "alignment": "partial",
+    "mappingRationale": "Extracting and grouping log templates supports log file analysis by exposing recurring events and variable fields.",
+    "studyId": "beck-et-al-2025-llm-log-parsing-review-v2",
+    "citation": {
+      "locator": "arXiv v2, Table 5 and §7.1.5. Audit values from the v1.0.0 replication summaries.",
+      "url": "https://arxiv.org/pdf/2504.04877v2#page=25"
+    },
+    "method": "The authors ran each parser three times and averaged against the benchmark reference templates. The cross-dataset mean weights each dataset equally.",
+    "criteria": "Grouping accuracy (GA) scores exact group membership. Parsing accuracy (PA) scores exact message templates. Template F1 (FTA) combines precision and recall over distinct templates. The NED column is the replication's higher-is-better similarity based on normalized edit distance. No passing cutoff was specified.",
+    "outcome": "measured",
+    "result": "Reported mean across 17 datasets: GA 0.41, FTA 0.16, PA 0.18, NED 0.37. Audit alone: GA 0.335, FTA 0.000, PA 0.000, NED 0.091.",
+    "constraints": {
+      "Configuration": "LLM-TD with content-only inputs. Model gpt-3.5-turbo-0125 via OpenAI API.",
+      "Scope": "Sixteen corrected LogHub datasets plus 2,000 manually labeled AIT Audit messages. Audit has eight templates."
+    },
+    "limitations": "Scores characterize benchmark template extraction. The released NED evaluator can reuse a previous normalized value on an edit-distance cache hit, so the reported NED may mis-score repeated mismatches. The replication adapted the original parser implementations and evaluates them only in the documented harness."
+  },
+  {
+    "id": "gpt-3-5-turbo-beck25-replication-logbatcher-s0866",
+    "title": "LogBatcher with GPT-3.5 Turbo on corrected LogHub and Audit",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "gpt-3-5-turbo-beck25-replication-logbatcher",
+    "alignment": "partial",
+    "mappingRationale": "Extracting and grouping log templates supports log file analysis by exposing recurring events and variable fields.",
+    "studyId": "beck-et-al-2025-llm-log-parsing-review-v2",
+    "citation": {
+      "locator": "arXiv v2, Table 5 and §7.1.5. Audit values from the v1.0.0 replication summaries.",
+      "url": "https://arxiv.org/pdf/2504.04877v2#page=25"
+    },
+    "method": "The authors ran each parser three times and averaged against the benchmark reference templates. The cross-dataset mean weights each dataset equally.",
+    "criteria": "Grouping accuracy (GA) scores exact group membership. Parsing accuracy (PA) scores exact message templates. Template F1 (FTA) combines precision and recall over distinct templates. The NED column is the replication's higher-is-better similarity based on normalized edit distance. No passing cutoff was specified.",
+    "outcome": "measured",
+    "result": "Reported mean across 17 datasets: GA 0.93, FTA 0.76, PA 0.83, NED 0.95. Audit alone: GA 0.274, FTA 0.126, PA 0.002, NED 0.774.",
+    "constraints": {
+      "Configuration": "LogBatcher. Model gpt-3.5-turbo-0125 via OpenAI API.",
+      "Scope": "Sixteen corrected LogHub datasets plus 2,000 manually labeled AIT Audit messages. Audit has eight templates."
+    },
+    "limitations": "Scores characterize benchmark template extraction. The released NED evaluator can reuse a previous normalized value on an edit-distance cache hit, so the reported NED may mis-score repeated mismatches. The replication adapted the original parser implementations and evaluates them only in the documented harness."
+  },
+  {
+    "id": "gpt-3-5-turbo-beck25-replication-logprompt-s0866",
+    "title": "LogPrompt with GPT-3.5 Turbo on corrected LogHub and Audit",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "gpt-3-5-turbo-beck25-replication-logprompt",
+    "alignment": "partial",
+    "mappingRationale": "Extracting and grouping log templates supports log file analysis by exposing recurring events and variable fields.",
+    "studyId": "beck-et-al-2025-llm-log-parsing-review-v2",
+    "citation": {
+      "locator": "arXiv v2, Table 5 and §7.1.5. Audit values from the v1.0.0 replication summaries.",
+      "url": "https://arxiv.org/pdf/2504.04877v2#page=25"
+    },
+    "method": "The authors ran each parser three times and averaged against the benchmark reference templates. The cross-dataset mean weights each dataset equally.",
+    "criteria": "Grouping accuracy (GA) scores exact group membership. Parsing accuracy (PA) scores exact message templates. Template F1 (FTA) combines precision and recall over distinct templates. The NED column is the replication's higher-is-better similarity based on normalized edit distance. No passing cutoff was specified.",
+    "outcome": "measured",
+    "result": "Reported mean across 17 datasets: GA 0.10, FTA 0.06, PA 0.21, NED 0.70. Audit alone: GA 0.002, FTA 0.000, PA 0.000, NED 0.541.",
+    "constraints": {
+      "Configuration": "LogPrompt self-prompt with content-only inputs, a 1,000-character prompt limit and at most three re-prompts. Model gpt-3.5-turbo-0125 via OpenAI API.",
+      "Scope": "Sixteen corrected LogHub datasets plus 2,000 manually labeled AIT Audit messages. Audit has eight templates."
+    },
+    "limitations": "Scores characterize benchmark template extraction. The released NED evaluator can reuse a previous normalized value on an edit-distance cache hit, so the reported NED may mis-score repeated mismatches. The replication adapted the original parser implementations and evaluates them only in the documented harness."
+  },
+  {
+    "id": "gpt-3-5-turbo-beck25-replication-openlogparser-s0866",
+    "title": "OpenLogParser with GPT-3.5 Turbo on corrected LogHub and Audit",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "gpt-3-5-turbo-beck25-replication-openlogparser",
+    "alignment": "partial",
+    "mappingRationale": "Extracting and grouping log templates supports log file analysis by exposing recurring events and variable fields.",
+    "studyId": "beck-et-al-2025-llm-log-parsing-review-v2",
+    "citation": {
+      "locator": "arXiv v2, Table 5 and §7.1.5. Audit values from the v1.0.0 replication summaries.",
+      "url": "https://arxiv.org/pdf/2504.04877v2#page=25"
+    },
+    "method": "The authors ran each parser three times and averaged against the benchmark reference templates. The cross-dataset mean weights each dataset equally.",
+    "criteria": "Grouping accuracy (GA) scores exact group membership. Parsing accuracy (PA) scores exact message templates. Template F1 (FTA) combines precision and recall over distinct templates. The NED column is the replication's higher-is-better similarity based on normalized edit distance. No passing cutoff was specified.",
+    "outcome": "measured",
+    "result": "Reported mean across 17 datasets: GA 0.81, FTA 0.31, PA 0.32, NED 0.30. Audit alone: GA 0.137, FTA 0.000, PA 0.000, NED 0.482.",
+    "constraints": {
+      "Configuration": "OpenLogParser. Model gpt-3.5-turbo-0125 via OpenAI API.",
+      "Scope": "Sixteen corrected LogHub datasets plus 2,000 manually labeled AIT Audit messages. Audit has eight templates."
+    },
+    "limitations": "Scores characterize benchmark template extraction. The released NED evaluator can reuse a previous normalized value on an edit-distance cache hit, so the reported NED may mis-score repeated mismatches. The replication adapted the original parser implementations and evaluates them only in the documented harness."
+  },
+  {
+    "id": "gpt-3-5-turbo-beck25-replication-selflog-s0866",
+    "title": "SelfLog with GPT-3.5 Turbo on corrected LogHub and Audit",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "gpt-3-5-turbo-beck25-replication-selflog",
+    "alignment": "partial",
+    "mappingRationale": "Extracting and grouping log templates supports log file analysis by exposing recurring events and variable fields.",
+    "studyId": "beck-et-al-2025-llm-log-parsing-review-v2",
+    "citation": {
+      "locator": "arXiv v2, Table 5 and §7.1.5. Audit values from the v1.0.0 replication summaries.",
+      "url": "https://arxiv.org/pdf/2504.04877v2#page=25"
+    },
+    "method": "The authors ran each parser three times and averaged against the benchmark reference templates. The cross-dataset mean weights each dataset equally.",
+    "criteria": "Grouping accuracy (GA) scores exact group membership. Parsing accuracy (PA) scores exact message templates. Template F1 (FTA) combines precision and recall over distinct templates. The NED column is the replication's higher-is-better similarity based on normalized edit distance. No passing cutoff was specified.",
+    "outcome": "measured",
+    "result": "Reported mean across 17 datasets: GA 0.74, FTA 0.26, PA 0.29, NED 0.80. Audit alone: GA 0.139, FTA 0.000, PA 0.000, NED 0.512.",
+    "constraints": {
+      "Configuration": "SelfLog without its database or retrieval of labeled examples. Model gpt-3.5-turbo-0125 via OpenAI API.",
+      "Scope": "Sixteen corrected LogHub datasets plus 2,000 manually labeled AIT Audit messages. Audit has eight templates."
+    },
+    "limitations": "Scores characterize benchmark template extraction. The released NED evaluator can reuse a previous normalized value on an edit-distance cache hit, so the reported NED may mis-score repeated mismatches. The replication adapted the original parser implementations and evaluates them only in the documented harness."
+  },
+  {
+    "id": "gpt-3-5-turbo-beck25-replication-divlog-2-s0866",
+    "title": "DivLog-2 with GPT-3.5 Turbo on corrected LogHub and Audit",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "gpt-3-5-turbo-beck25-replication-divlog-2",
+    "alignment": "partial",
+    "mappingRationale": "Extracting and grouping log templates supports log file analysis by exposing recurring events and variable fields.",
+    "studyId": "beck-et-al-2025-llm-log-parsing-review-v2",
+    "citation": {
+      "locator": "arXiv v2, Table 5 and §7.1.5. Audit values from the v1.0.0 replication summaries.",
+      "url": "https://arxiv.org/pdf/2504.04877v2#page=25"
+    },
+    "method": "The authors ran each parser three times and averaged against the benchmark reference templates. The cross-dataset mean weights each dataset equally.",
+    "criteria": "Grouping accuracy (GA) scores exact group membership. Parsing accuracy (PA) scores exact message templates. Template F1 (FTA) combines precision and recall over distinct templates. The NED column is the replication's higher-is-better similarity based on normalized edit distance. No passing cutoff was specified.",
+    "outcome": "measured",
+    "result": "Reported mean across 17 datasets: GA 0.55, FTA 0.32, PA 0.54, NED 0.82. Audit alone: GA 0.424, FTA 0.476, PA 0.490, NED 0.943.",
+    "constraints": {
+      "Configuration": "DivLog with a cache and two labeled templates. Model gpt-3.5-turbo-0125 via OpenAI API. Each run drew fresh labeled messages from distinct templates chosen at random.",
+      "Scope": "Sixteen corrected LogHub datasets plus 2,000 manually labeled AIT Audit messages. Audit has eight templates."
+    },
+    "limitations": "Scores characterize benchmark template extraction. The released NED evaluator can reuse a previous normalized value on an edit-distance cache hit, so the reported NED may mis-score repeated mismatches. The replication adapted the original parser implementations and evaluates them only in the documented harness."
+  },
+  {
+    "id": "gpt-3-5-turbo-beck25-replication-divlog-4-s0866",
+    "title": "DivLog-4 with GPT-3.5 Turbo on corrected LogHub and Audit",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "gpt-3-5-turbo-beck25-replication-divlog-4",
+    "alignment": "partial",
+    "mappingRationale": "Extracting and grouping log templates supports log file analysis by exposing recurring events and variable fields.",
+    "studyId": "beck-et-al-2025-llm-log-parsing-review-v2",
+    "citation": {
+      "locator": "arXiv v2, Table 5 and §7.1.5. Audit values from the v1.0.0 replication summaries.",
+      "url": "https://arxiv.org/pdf/2504.04877v2#page=25"
+    },
+    "method": "The authors ran each parser three times and averaged against the benchmark reference templates. The cross-dataset mean weights each dataset equally.",
+    "criteria": "Grouping accuracy (GA) scores exact group membership. Parsing accuracy (PA) scores exact message templates. Template F1 (FTA) combines precision and recall over distinct templates. The NED column is the replication's higher-is-better similarity based on normalized edit distance. No passing cutoff was specified.",
+    "outcome": "measured",
+    "result": "Reported mean across 17 datasets: GA 0.53, FTA 0.34, PA 0.57, NED 0.81. Audit alone: GA 0.355, FTA 0.452, PA 0.555, NED 0.765.",
+    "constraints": {
+      "Configuration": "DivLog with a cache and four labeled templates. Model gpt-3.5-turbo-0125 via OpenAI API. Each run drew fresh labeled messages from distinct templates chosen at random.",
+      "Scope": "Sixteen corrected LogHub datasets plus 2,000 manually labeled AIT Audit messages. Audit has eight templates."
+    },
+    "limitations": "Scores characterize benchmark template extraction. The released NED evaluator can reuse a previous normalized value on an edit-distance cache hit, so the reported NED may mis-score repeated mismatches. The replication adapted the original parser implementations and evaluates them only in the documented harness."
+  },
+  {
+    "id": "gpt-3-5-turbo-beck25-replication-lilac-2-s0866",
+    "title": "LILAC-2 with GPT-3.5 Turbo on corrected LogHub and Audit",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "gpt-3-5-turbo-beck25-replication-lilac-2",
+    "alignment": "partial",
+    "mappingRationale": "Extracting and grouping log templates supports log file analysis by exposing recurring events and variable fields.",
+    "studyId": "beck-et-al-2025-llm-log-parsing-review-v2",
+    "citation": {
+      "locator": "arXiv v2, Table 5 and §7.1.5. Audit values from the v1.0.0 replication summaries.",
+      "url": "https://arxiv.org/pdf/2504.04877v2#page=25"
+    },
+    "method": "The authors ran each parser three times and averaged against the benchmark reference templates. The cross-dataset mean weights each dataset equally.",
+    "criteria": "Grouping accuracy (GA) scores exact group membership. Parsing accuracy (PA) scores exact message templates. Template F1 (FTA) combines precision and recall over distinct templates. The NED column is the replication's higher-is-better similarity based on normalized edit distance. No passing cutoff was specified.",
+    "outcome": "measured",
+    "result": "Reported mean across 17 datasets: GA 0.83, FTA 0.68, PA 0.68, NED 0.93. Audit alone: GA 1.000, FTA 0.667, PA 0.491, NED 0.982.",
+    "constraints": {
+      "Configuration": "LILAC with two labeled templates. Model gpt-3.5-turbo-0125 via OpenAI API. Each run drew fresh labeled messages from distinct templates chosen at random.",
+      "Scope": "Sixteen corrected LogHub datasets plus 2,000 manually labeled AIT Audit messages. Audit has eight templates."
+    },
+    "limitations": "Scores characterize benchmark template extraction. The released NED evaluator can reuse a previous normalized value on an edit-distance cache hit, so the reported NED may mis-score repeated mismatches. The replication adapted the original parser implementations and evaluates them only in the documented harness."
+  },
+  {
+    "id": "gpt-3-5-turbo-beck25-replication-lilac-4-s0866",
+    "title": "LILAC-4 with GPT-3.5 Turbo on corrected LogHub and Audit",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "gpt-3-5-turbo-beck25-replication-lilac-4",
+    "alignment": "partial",
+    "mappingRationale": "Extracting and grouping log templates supports log file analysis by exposing recurring events and variable fields.",
+    "studyId": "beck-et-al-2025-llm-log-parsing-review-v2",
+    "citation": {
+      "locator": "arXiv v2, Table 5 and §7.1.5. Audit values from the v1.0.0 replication summaries.",
+      "url": "https://arxiv.org/pdf/2504.04877v2#page=25"
+    },
+    "method": "The authors ran each parser three times and averaged against the benchmark reference templates. The cross-dataset mean weights each dataset equally.",
+    "criteria": "Grouping accuracy (GA) scores exact group membership. Parsing accuracy (PA) scores exact message templates. Template F1 (FTA) combines precision and recall over distinct templates. The NED column is the replication's higher-is-better similarity based on normalized edit distance. No passing cutoff was specified.",
+    "outcome": "measured",
+    "result": "Reported mean across 17 datasets: GA 0.86, FTA 0.72, PA 0.74, NED 0.93. Audit alone: GA 1.000, FTA 0.875, PA 0.779, NED 0.988.",
+    "constraints": {
+      "Configuration": "LILAC with four labeled templates. Model gpt-3.5-turbo-0125 via OpenAI API. Each run drew fresh labeled messages from distinct templates chosen at random.",
+      "Scope": "Sixteen corrected LogHub datasets plus 2,000 manually labeled AIT Audit messages. Audit has eight templates."
+    },
+    "limitations": "Scores characterize benchmark template extraction. The released NED evaluator can reuse a previous normalized value on an edit-distance cache hit, so the reported NED may mis-score repeated mismatches. The replication adapted the original parser implementations and evaluates them only in the documented harness."
+  },
+  {
+    "id": "codellama-7b-instruct-beck25-replication-llm-td-s0866",
+    "title": "LLM_TD with Code Llama 7B Instruct on corrected LogHub and Audit",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "codellama-7b-instruct-beck25-replication-llm-td",
+    "alignment": "partial",
+    "mappingRationale": "Extracting and grouping log templates supports log file analysis by exposing recurring events and variable fields.",
+    "studyId": "beck-et-al-2025-llm-log-parsing-review-v2",
+    "citation": {
+      "locator": "arXiv v2, Fig. 4. Means calculated from the matching model/parser v1.0.0 output.zip corrected summaries.",
+      "url": "https://zenodo.org/records/17897962"
+    },
+    "method": "The authors ran each parser three times and averaged against the benchmark reference templates. The cross-dataset mean weights each dataset equally.",
+    "criteria": "Grouping accuracy (GA) scores exact group membership. Parsing accuracy (PA) scores exact message templates. Template F1 (FTA) combines precision and recall over distinct templates. The NED column is the replication's higher-is-better similarity based on normalized edit distance. No passing cutoff was specified.",
+    "outcome": "measured",
+    "result": "Calculated mean across 17 datasets: GA 0.028, FTA 0.001, PA 0.014, NED 0.016. Audit alone: GA 0.000, FTA 0.000, PA 0.000, NED 0.000.",
+    "constraints": {
+      "Configuration": "LLM-TD with content-only inputs. Model codellama:7b-instruct via Ollama on an NVIDIA Tesla V100S. Exact weights or serving revision and quantization were unspecified.",
+      "Scope": "Sixteen corrected LogHub datasets plus 2,000 manually labeled AIT Audit messages. Audit has eight templates."
+    },
+    "limitations": "Scores characterize benchmark template extraction. The released NED evaluator can reuse a previous normalized value on an edit-distance cache hit, so the reported NED may mis-score repeated mismatches. The replication adapted the original parser implementations and evaluates them only in the documented harness."
+  },
+  {
+    "id": "codellama-7b-instruct-beck25-replication-logbatcher-s0866",
+    "title": "LogBatcher with Code Llama 7B Instruct on corrected LogHub and Audit",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "codellama-7b-instruct-beck25-replication-logbatcher",
+    "alignment": "partial",
+    "mappingRationale": "Extracting and grouping log templates supports log file analysis by exposing recurring events and variable fields.",
+    "studyId": "beck-et-al-2025-llm-log-parsing-review-v2",
+    "citation": {
+      "locator": "arXiv v2, Fig. 4. Means calculated from the matching model/parser v1.0.0 output.zip corrected summaries.",
+      "url": "https://zenodo.org/records/17897962"
+    },
+    "method": "The authors ran each parser three times and averaged against the benchmark reference templates. The cross-dataset mean weights each dataset equally.",
+    "criteria": "Grouping accuracy (GA) scores exact group membership. Parsing accuracy (PA) scores exact message templates. Template F1 (FTA) combines precision and recall over distinct templates. The NED column is the replication's higher-is-better similarity based on normalized edit distance. No passing cutoff was specified.",
+    "outcome": "measured",
+    "result": "Calculated mean across 17 datasets: GA 0.834, FTA 0.631, PA 0.725, NED 0.929. Audit alone: GA 0.139, FTA 0.108, PA 0.133, NED 0.844.",
+    "constraints": {
+      "Configuration": "LogBatcher. Model codellama:7b-instruct via Ollama on an NVIDIA Tesla V100S. Exact weights or serving revision and quantization were unspecified.",
+      "Scope": "Sixteen corrected LogHub datasets plus 2,000 manually labeled AIT Audit messages. Audit has eight templates."
+    },
+    "limitations": "Scores characterize benchmark template extraction. The released NED evaluator can reuse a previous normalized value on an edit-distance cache hit, so the reported NED may mis-score repeated mismatches. The replication adapted the original parser implementations and evaluates them only in the documented harness."
+  },
+  {
+    "id": "codellama-7b-instruct-beck25-replication-logprompt-s0866",
+    "title": "LogPrompt with Code Llama 7B Instruct on corrected LogHub and Audit",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "codellama-7b-instruct-beck25-replication-logprompt",
+    "alignment": "partial",
+    "mappingRationale": "Extracting and grouping log templates supports log file analysis by exposing recurring events and variable fields.",
+    "studyId": "beck-et-al-2025-llm-log-parsing-review-v2",
+    "citation": {
+      "locator": "arXiv v2, Fig. 4. Means calculated from the matching model/parser v1.0.0 output.zip corrected summaries.",
+      "url": "https://zenodo.org/records/17897962"
+    },
+    "method": "The authors ran each parser three times and averaged against the benchmark reference templates. The cross-dataset mean weights each dataset equally.",
+    "criteria": "Grouping accuracy (GA) scores exact group membership. Parsing accuracy (PA) scores exact message templates. Template F1 (FTA) combines precision and recall over distinct templates. The NED column is the replication's higher-is-better similarity based on normalized edit distance. No passing cutoff was specified.",
+    "outcome": "measured",
+    "result": "Calculated mean across 17 datasets: GA 0.033, FTA 0.042, PA 0.243, NED 0.648. Audit alone: GA 0.002, FTA 0.000, PA 0.000, NED 0.428.",
+    "constraints": {
+      "Configuration": "LogPrompt self-prompt with content-only inputs, a 1,000-character prompt limit and at most three re-prompts. Model codellama:7b-instruct via Ollama on an NVIDIA Tesla V100S. Exact weights or serving revision and quantization were unspecified.",
+      "Scope": "Sixteen corrected LogHub datasets plus 2,000 manually labeled AIT Audit messages. Audit has eight templates."
+    },
+    "limitations": "Scores characterize benchmark template extraction. The released NED evaluator can reuse a previous normalized value on an edit-distance cache hit, so the reported NED may mis-score repeated mismatches. The replication adapted the original parser implementations and evaluates them only in the documented harness."
+  },
+  {
+    "id": "codellama-7b-instruct-beck25-replication-openlogparser-s0866",
+    "title": "OpenLogParser with Code Llama 7B Instruct on corrected LogHub and Audit",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "codellama-7b-instruct-beck25-replication-openlogparser",
+    "alignment": "partial",
+    "mappingRationale": "Extracting and grouping log templates supports log file analysis by exposing recurring events and variable fields.",
+    "studyId": "beck-et-al-2025-llm-log-parsing-review-v2",
+    "citation": {
+      "locator": "arXiv v2, Fig. 4. Means calculated from the matching model/parser v1.0.0 output.zip corrected summaries.",
+      "url": "https://zenodo.org/records/17897962"
+    },
+    "method": "The authors ran each parser three times and averaged against the benchmark reference templates. The cross-dataset mean weights each dataset equally.",
+    "criteria": "Grouping accuracy (GA) scores exact group membership. Parsing accuracy (PA) scores exact message templates. Template F1 (FTA) combines precision and recall over distinct templates. The NED column is the replication's higher-is-better similarity based on normalized edit distance. No passing cutoff was specified.",
+    "outcome": "measured",
+    "result": "Calculated mean across 17 datasets: GA 0.801, FTA 0.348, PA 0.424, NED 0.319. Audit alone: GA 0.139, FTA 0.000, PA 0.000, NED 0.493.",
+    "constraints": {
+      "Configuration": "OpenLogParser. Model codellama:7b-instruct via Ollama on an NVIDIA Tesla V100S. Exact weights or serving revision and quantization were unspecified.",
+      "Scope": "Sixteen corrected LogHub datasets plus 2,000 manually labeled AIT Audit messages. Audit has eight templates."
+    },
+    "limitations": "Scores characterize benchmark template extraction. The released NED evaluator can reuse a previous normalized value on an edit-distance cache hit, so the reported NED may mis-score repeated mismatches. The replication adapted the original parser implementations and evaluates them only in the documented harness."
+  },
+  {
+    "id": "codellama-7b-instruct-beck25-replication-selflog-s0866",
+    "title": "SelfLog with Code Llama 7B Instruct on corrected LogHub and Audit",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "codellama-7b-instruct-beck25-replication-selflog",
+    "alignment": "partial",
+    "mappingRationale": "Extracting and grouping log templates supports log file analysis by exposing recurring events and variable fields.",
+    "studyId": "beck-et-al-2025-llm-log-parsing-review-v2",
+    "citation": {
+      "locator": "arXiv v2, Fig. 4. Means calculated from the matching model/parser v1.0.0 output.zip corrected summaries.",
+      "url": "https://zenodo.org/records/17897962"
+    },
+    "method": "The authors ran each parser three times and averaged against the benchmark reference templates. The cross-dataset mean weights each dataset equally.",
+    "criteria": "Grouping accuracy (GA) scores exact group membership. Parsing accuracy (PA) scores exact message templates. Template F1 (FTA) combines precision and recall over distinct templates. The NED column is the replication's higher-is-better similarity based on normalized edit distance. No passing cutoff was specified.",
+    "outcome": "measured",
+    "result": "Calculated mean across 17 datasets: GA 0.714, FTA 0.132, PA 0.130, NED 0.686. Audit alone: GA 0.052, FTA 0.045, PA 0.001, NED 0.416.",
+    "constraints": {
+      "Configuration": "SelfLog without its database or retrieval of labeled examples. Model codellama:7b-instruct via Ollama on an NVIDIA Tesla V100S. Exact weights or serving revision and quantization were unspecified.",
+      "Scope": "Sixteen corrected LogHub datasets plus 2,000 manually labeled AIT Audit messages. Audit has eight templates."
+    },
+    "limitations": "Scores characterize benchmark template extraction. The released NED evaluator can reuse a previous normalized value on an edit-distance cache hit, so the reported NED may mis-score repeated mismatches. The replication adapted the original parser implementations and evaluates them only in the documented harness."
+  },
+  {
+    "id": "codellama-7b-instruct-beck25-replication-divlog-2-s0866",
+    "title": "DivLog-2 with Code Llama 7B Instruct on corrected LogHub and Audit",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "codellama-7b-instruct-beck25-replication-divlog-2",
+    "alignment": "partial",
+    "mappingRationale": "Extracting and grouping log templates supports log file analysis by exposing recurring events and variable fields.",
+    "studyId": "beck-et-al-2025-llm-log-parsing-review-v2",
+    "citation": {
+      "locator": "arXiv v2, Fig. 4. Means calculated from the matching model/parser v1.0.0 output.zip corrected summaries.",
+      "url": "https://zenodo.org/records/17897962"
+    },
+    "method": "The authors ran each parser three times and averaged against the benchmark reference templates. The cross-dataset mean weights each dataset equally.",
+    "criteria": "Grouping accuracy (GA) scores exact group membership. Parsing accuracy (PA) scores exact message templates. Template F1 (FTA) combines precision and recall over distinct templates. The NED column is the replication's higher-is-better similarity based on normalized edit distance. No passing cutoff was specified.",
+    "outcome": "measured",
+    "result": "Calculated mean across 17 datasets: GA 0.192, FTA 0.124, PA 0.284, NED 0.577. Audit alone: GA 0.134, FTA 0.163, PA 0.126, NED 0.730.",
+    "constraints": {
+      "Configuration": "DivLog with a cache and two labeled templates. Model codellama:7b-instruct via Ollama on an NVIDIA Tesla V100S. Each run drew fresh labeled messages from distinct templates chosen at random. Exact weights or serving revision and quantization were unspecified.",
+      "Scope": "Sixteen corrected LogHub datasets plus 2,000 manually labeled AIT Audit messages. Audit has eight templates."
+    },
+    "limitations": "Scores characterize benchmark template extraction. The released NED evaluator can reuse a previous normalized value on an edit-distance cache hit, so the reported NED may mis-score repeated mismatches. The replication adapted the original parser implementations and evaluates them only in the documented harness."
+  },
+  {
+    "id": "codellama-7b-instruct-beck25-replication-divlog-4-s0866",
+    "title": "DivLog-4 with Code Llama 7B Instruct on corrected LogHub and Audit",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "codellama-7b-instruct-beck25-replication-divlog-4",
+    "alignment": "partial",
+    "mappingRationale": "Extracting and grouping log templates supports log file analysis by exposing recurring events and variable fields.",
+    "studyId": "beck-et-al-2025-llm-log-parsing-review-v2",
+    "citation": {
+      "locator": "arXiv v2, Fig. 4. Means calculated from the matching model/parser v1.0.0 output.zip corrected summaries.",
+      "url": "https://zenodo.org/records/17897962"
+    },
+    "method": "The authors ran each parser three times and averaged against the benchmark reference templates. The cross-dataset mean weights each dataset equally.",
+    "criteria": "Grouping accuracy (GA) scores exact group membership. Parsing accuracy (PA) scores exact message templates. Template F1 (FTA) combines precision and recall over distinct templates. The NED column is the replication's higher-is-better similarity based on normalized edit distance. No passing cutoff was specified.",
+    "outcome": "measured",
+    "result": "Calculated mean across 17 datasets: GA 0.065, FTA 0.043, PA 0.276, NED 0.467. Audit alone: GA 0.000, FTA 0.048, PA 0.467, NED 0.766.",
+    "constraints": {
+      "Configuration": "DivLog with a cache and four labeled templates. Model codellama:7b-instruct via Ollama on an NVIDIA Tesla V100S. Each run drew fresh labeled messages from distinct templates chosen at random. Exact weights or serving revision and quantization were unspecified.",
+      "Scope": "Sixteen corrected LogHub datasets plus 2,000 manually labeled AIT Audit messages. Audit has eight templates."
+    },
+    "limitations": "Scores characterize benchmark template extraction. The released NED evaluator can reuse a previous normalized value on an edit-distance cache hit, so the reported NED may mis-score repeated mismatches. The replication adapted the original parser implementations and evaluates them only in the documented harness."
+  },
+  {
+    "id": "codellama-7b-instruct-beck25-replication-lilac-2-s0866",
+    "title": "LILAC-2 with Code Llama 7B Instruct on corrected LogHub and Audit",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "codellama-7b-instruct-beck25-replication-lilac-2",
+    "alignment": "partial",
+    "mappingRationale": "Extracting and grouping log templates supports log file analysis by exposing recurring events and variable fields.",
+    "studyId": "beck-et-al-2025-llm-log-parsing-review-v2",
+    "citation": {
+      "locator": "arXiv v2, Fig. 4. Means calculated from the matching model/parser v1.0.0 output.zip corrected summaries.",
+      "url": "https://zenodo.org/records/17897962"
+    },
+    "method": "The authors ran each parser three times and averaged against the benchmark reference templates. The cross-dataset mean weights each dataset equally.",
+    "criteria": "Grouping accuracy (GA) scores exact group membership. Parsing accuracy (PA) scores exact message templates. Template F1 (FTA) combines precision and recall over distinct templates. The NED column is the replication's higher-is-better similarity based on normalized edit distance. No passing cutoff was specified.",
+    "outcome": "measured",
+    "result": "Calculated mean across 17 datasets: GA 0.680, FTA 0.426, PA 0.576, NED 0.840. Audit alone: GA 0.135, FTA 0.065, PA 0.099, NED 0.581.",
+    "constraints": {
+      "Configuration": "LILAC with two labeled templates. Model codellama:7b-instruct via Ollama on an NVIDIA Tesla V100S. Each run drew fresh labeled messages from distinct templates chosen at random. Exact weights or serving revision and quantization were unspecified.",
+      "Scope": "Sixteen corrected LogHub datasets plus 2,000 manually labeled AIT Audit messages. Audit has eight templates."
+    },
+    "limitations": "Scores characterize benchmark template extraction. The released NED evaluator can reuse a previous normalized value on an edit-distance cache hit, so the reported NED may mis-score repeated mismatches. The replication adapted the original parser implementations and evaluates them only in the documented harness."
+  },
+  {
+    "id": "codellama-7b-instruct-beck25-replication-lilac-4-s0866",
+    "title": "LILAC-4 with Code Llama 7B Instruct on corrected LogHub and Audit",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "codellama-7b-instruct-beck25-replication-lilac-4",
+    "alignment": "partial",
+    "mappingRationale": "Extracting and grouping log templates supports log file analysis by exposing recurring events and variable fields.",
+    "studyId": "beck-et-al-2025-llm-log-parsing-review-v2",
+    "citation": {
+      "locator": "arXiv v2, Fig. 4. Means calculated from the matching model/parser v1.0.0 output.zip corrected summaries.",
+      "url": "https://zenodo.org/records/17897962"
+    },
+    "method": "The authors ran each parser three times and averaged against the benchmark reference templates. The cross-dataset mean weights each dataset equally.",
+    "criteria": "Grouping accuracy (GA) scores exact group membership. Parsing accuracy (PA) scores exact message templates. Template F1 (FTA) combines precision and recall over distinct templates. The NED column is the replication's higher-is-better similarity based on normalized edit distance. No passing cutoff was specified.",
+    "outcome": "measured",
+    "result": "Calculated mean across 17 datasets: GA 0.677, FTA 0.432, PA 0.560, NED 0.845. Audit alone: GA 0.135, FTA 0.053, PA 0.046, NED 0.629.",
+    "constraints": {
+      "Configuration": "LILAC with four labeled templates. Model codellama:7b-instruct via Ollama on an NVIDIA Tesla V100S. Each run drew fresh labeled messages from distinct templates chosen at random. Exact weights or serving revision and quantization were unspecified.",
+      "Scope": "Sixteen corrected LogHub datasets plus 2,000 manually labeled AIT Audit messages. Audit has eight templates."
+    },
+    "limitations": "Scores characterize benchmark template extraction. The released NED evaluator can reuse a previous normalized value on an edit-distance cache hit, so the reported NED may mis-score repeated mismatches. The replication adapted the original parser implementations and evaluates them only in the documented harness."
+  },
+  {
+    "id": "deepseek-r1-beck25-replication-llm-td-s0866",
+    "title": "LLM_TD with DeepSeek R1 on corrected LogHub and Audit",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "deepseek-r1-beck25-replication-llm-td",
+    "alignment": "partial",
+    "mappingRationale": "Extracting and grouping log templates supports log file analysis by exposing recurring events and variable fields.",
+    "studyId": "beck-et-al-2025-llm-log-parsing-review-v2",
+    "citation": {
+      "locator": "arXiv v2, Fig. 4. Means calculated from the matching model/parser v1.0.0 output.zip corrected summaries.",
+      "url": "https://zenodo.org/records/17897962"
+    },
+    "method": "The authors ran each parser three times and averaged against the benchmark reference templates. The cross-dataset mean weights each dataset equally.",
+    "criteria": "Grouping accuracy (GA) scores exact group membership. Parsing accuracy (PA) scores exact message templates. Template F1 (FTA) combines precision and recall over distinct templates. The NED column is the replication's higher-is-better similarity based on normalized edit distance. No passing cutoff was specified.",
+    "outcome": "measured",
+    "result": "Calculated mean across 17 datasets: GA 0.605, FTA 0.319, PA 0.436, NED 0.584. Audit alone: GA 0.781, FTA 0.230, PA 0.133, NED 0.592.",
+    "constraints": {
+      "Configuration": "LLM-TD with content-only inputs. Model deepseek-ai/DeepSeek-R1 via Together AI API. Exact weights or serving revision and quantization were unspecified.",
+      "Scope": "Sixteen corrected LogHub datasets plus 2,000 manually labeled AIT Audit messages. Audit has eight templates."
+    },
+    "limitations": "Scores characterize benchmark template extraction. The released NED evaluator can reuse a previous normalized value on an edit-distance cache hit, so the reported NED may mis-score repeated mismatches. The replication adapted the original parser implementations and evaluates them only in the documented harness."
+  },
+  {
+    "id": "deepseek-r1-beck25-replication-logbatcher-s0866",
+    "title": "LogBatcher with DeepSeek R1 on corrected LogHub and Audit",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "deepseek-r1-beck25-replication-logbatcher",
+    "alignment": "partial",
+    "mappingRationale": "Extracting and grouping log templates supports log file analysis by exposing recurring events and variable fields.",
+    "studyId": "beck-et-al-2025-llm-log-parsing-review-v2",
+    "citation": {
+      "locator": "arXiv v2, Fig. 4. Means calculated from the matching model/parser v1.0.0 output.zip corrected summaries.",
+      "url": "https://zenodo.org/records/17897962"
+    },
+    "method": "The authors ran each parser three times and averaged against the benchmark reference templates. The cross-dataset mean weights each dataset equally.",
+    "criteria": "Grouping accuracy (GA) scores exact group membership. Parsing accuracy (PA) scores exact message templates. Template F1 (FTA) combines precision and recall over distinct templates. The NED column is the replication's higher-is-better similarity based on normalized edit distance. No passing cutoff was specified.",
+    "outcome": "measured",
+    "result": "Calculated mean across 17 datasets: GA 0.834, FTA 0.680, PA 0.768, NED 0.939. Audit alone: GA 0.274, FTA 0.086, PA 0.002, NED 0.858.",
+    "constraints": {
+      "Configuration": "LogBatcher. Model deepseek-ai/DeepSeek-R1 via Together AI API. Exact weights or serving revision and quantization were unspecified.",
+      "Scope": "Sixteen corrected LogHub datasets plus 2,000 manually labeled AIT Audit messages. Audit has eight templates."
+    },
+    "limitations": "Scores characterize benchmark template extraction. The released NED evaluator can reuse a previous normalized value on an edit-distance cache hit, so the reported NED may mis-score repeated mismatches. The replication adapted the original parser implementations and evaluates them only in the documented harness."
+  },
+  {
+    "id": "deepseek-r1-beck25-replication-openlogparser-s0866",
+    "title": "OpenLogParser with DeepSeek R1 on corrected LogHub and Audit",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "deepseek-r1-beck25-replication-openlogparser",
+    "alignment": "partial",
+    "mappingRationale": "Extracting and grouping log templates supports log file analysis by exposing recurring events and variable fields.",
+    "studyId": "beck-et-al-2025-llm-log-parsing-review-v2",
+    "citation": {
+      "locator": "arXiv v2, Fig. 4. Means calculated from the matching model/parser v1.0.0 output.zip corrected summaries.",
+      "url": "https://zenodo.org/records/17897962"
+    },
+    "method": "The authors ran each parser three times and averaged against the benchmark reference templates. The cross-dataset mean weights each dataset equally.",
+    "criteria": "Grouping accuracy (GA) scores exact group membership. Parsing accuracy (PA) scores exact message templates. Template F1 (FTA) combines precision and recall over distinct templates. The NED column is the replication's higher-is-better similarity based on normalized edit distance. No passing cutoff was specified.",
+    "outcome": "measured",
+    "result": "Calculated mean across 17 datasets: GA 0.799, FTA 0.373, PA 0.376, NED 0.298. Audit alone: GA 0.207, FTA 0.063, PA 0.063, NED 0.494.",
+    "constraints": {
+      "Configuration": "OpenLogParser. Model deepseek-ai/DeepSeek-R1 via Together AI API. Exact weights or serving revision and quantization were unspecified.",
+      "Scope": "Sixteen corrected LogHub datasets plus 2,000 manually labeled AIT Audit messages. Audit has eight templates."
+    },
+    "limitations": "Scores characterize benchmark template extraction. The released NED evaluator can reuse a previous normalized value on an edit-distance cache hit, so the reported NED may mis-score repeated mismatches. The replication adapted the original parser implementations and evaluates them only in the documented harness."
+  },
+  {
+    "id": "deepseek-r1-beck25-replication-selflog-s0866",
+    "title": "SelfLog with DeepSeek R1 on corrected LogHub and Audit",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "deepseek-r1-beck25-replication-selflog",
+    "alignment": "partial",
+    "mappingRationale": "Extracting and grouping log templates supports log file analysis by exposing recurring events and variable fields.",
+    "studyId": "beck-et-al-2025-llm-log-parsing-review-v2",
+    "citation": {
+      "locator": "arXiv v2, Fig. 4. Means calculated from the matching model/parser v1.0.0 output.zip corrected summaries.",
+      "url": "https://zenodo.org/records/17897962"
+    },
+    "method": "The authors ran each parser three times and averaged against the benchmark reference templates. The cross-dataset mean weights each dataset equally.",
+    "criteria": "Grouping accuracy (GA) scores exact group membership. Parsing accuracy (PA) scores exact message templates. Template F1 (FTA) combines precision and recall over distinct templates. The NED column is the replication's higher-is-better similarity based on normalized edit distance. No passing cutoff was specified.",
+    "outcome": "measured",
+    "result": "Calculated mean across 17 datasets: GA 0.736, FTA 0.285, PA 0.207, NED 0.705. Audit alone: GA 0.139, FTA 0.000, PA 0.000, NED 0.499.",
+    "constraints": {
+      "Configuration": "SelfLog without its database or retrieval of labeled examples. Model deepseek-ai/DeepSeek-R1 via Together AI API. Exact weights or serving revision and quantization were unspecified.",
+      "Scope": "Sixteen corrected LogHub datasets plus 2,000 manually labeled AIT Audit messages. Audit has eight templates."
+    },
+    "limitations": "Scores characterize benchmark template extraction. The released NED evaluator can reuse a previous normalized value on an edit-distance cache hit, so the reported NED may mis-score repeated mismatches. The replication adapted the original parser implementations and evaluates them only in the documented harness."
+  },
+  {
+    "id": "deepseek-r1-beck25-replication-divlog-2-s0866",
+    "title": "DivLog-2 with DeepSeek R1 on corrected LogHub and Audit",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "deepseek-r1-beck25-replication-divlog-2",
+    "alignment": "partial",
+    "mappingRationale": "Extracting and grouping log templates supports log file analysis by exposing recurring events and variable fields.",
+    "studyId": "beck-et-al-2025-llm-log-parsing-review-v2",
+    "citation": {
+      "locator": "arXiv v2, Fig. 4. Means calculated from the matching model/parser v1.0.0 output.zip corrected summaries.",
+      "url": "https://zenodo.org/records/17897962"
+    },
+    "method": "The authors ran each parser three times and averaged against the benchmark reference templates. The cross-dataset mean weights each dataset equally.",
+    "criteria": "Grouping accuracy (GA) scores exact group membership. Parsing accuracy (PA) scores exact message templates. Template F1 (FTA) combines precision and recall over distinct templates. The NED column is the replication's higher-is-better similarity based on normalized edit distance. No passing cutoff was specified.",
+    "outcome": "measured",
+    "result": "Calculated mean across 17 datasets: GA 0.371, FTA 0.350, PA 0.639, NED 0.741. Audit alone: GA 0.158, FTA 0.209, PA 0.555, NED 0.585.",
+    "constraints": {
+      "Configuration": "DivLog with a cache and two labeled templates. Model deepseek-ai/DeepSeek-R1 via Together AI API. Each run drew fresh labeled messages from distinct templates chosen at random. Exact weights or serving revision and quantization were unspecified.",
+      "Scope": "Sixteen corrected LogHub datasets plus 2,000 manually labeled AIT Audit messages. Audit has eight templates."
+    },
+    "limitations": "Scores characterize benchmark template extraction. The released NED evaluator can reuse a previous normalized value on an edit-distance cache hit, so the reported NED may mis-score repeated mismatches. The replication adapted the original parser implementations and evaluates them only in the documented harness."
+  },
+  {
+    "id": "deepseek-r1-beck25-replication-divlog-4-s0866",
+    "title": "DivLog-4 with DeepSeek R1 on corrected LogHub and Audit",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "deepseek-r1-beck25-replication-divlog-4",
+    "alignment": "partial",
+    "mappingRationale": "Extracting and grouping log templates supports log file analysis by exposing recurring events and variable fields.",
+    "studyId": "beck-et-al-2025-llm-log-parsing-review-v2",
+    "citation": {
+      "locator": "arXiv v2, Fig. 4. Means calculated from the matching model/parser v1.0.0 output.zip corrected summaries.",
+      "url": "https://zenodo.org/records/17897962"
+    },
+    "method": "The authors ran each parser three times and averaged against the benchmark reference templates. The cross-dataset mean weights each dataset equally.",
+    "criteria": "Grouping accuracy (GA) scores exact group membership. Parsing accuracy (PA) scores exact message templates. Template F1 (FTA) combines precision and recall over distinct templates. The NED column is the replication's higher-is-better similarity based on normalized edit distance. No passing cutoff was specified.",
+    "outcome": "measured",
+    "result": "Calculated mean across 17 datasets: GA 0.408, FTA 0.401, PA 0.701, NED 0.803. Audit alone: GA 0.665, FTA 0.518, PA 0.776, NED 0.950.",
+    "constraints": {
+      "Configuration": "DivLog with a cache and four labeled templates. Model deepseek-ai/DeepSeek-R1 via Together AI API. Each run drew fresh labeled messages from distinct templates chosen at random. Exact weights or serving revision and quantization were unspecified.",
+      "Scope": "Sixteen corrected LogHub datasets plus 2,000 manually labeled AIT Audit messages. Audit has eight templates."
+    },
+    "limitations": "Scores characterize benchmark template extraction. The released NED evaluator can reuse a previous normalized value on an edit-distance cache hit, so the reported NED may mis-score repeated mismatches. The replication adapted the original parser implementations and evaluates them only in the documented harness."
+  },
+  {
+    "id": "deepseek-r1-beck25-replication-lilac-2-s0866",
+    "title": "LILAC-2 with DeepSeek R1 on corrected LogHub and Audit",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "deepseek-r1-beck25-replication-lilac-2",
+    "alignment": "partial",
+    "mappingRationale": "Extracting and grouping log templates supports log file analysis by exposing recurring events and variable fields.",
+    "studyId": "beck-et-al-2025-llm-log-parsing-review-v2",
+    "citation": {
+      "locator": "arXiv v2, Fig. 4. Means calculated from the matching model/parser v1.0.0 output.zip corrected summaries.",
+      "url": "https://zenodo.org/records/17897962"
+    },
+    "method": "The authors ran each parser three times and averaged against the benchmark reference templates. The cross-dataset mean weights each dataset equally.",
+    "criteria": "Grouping accuracy (GA) scores exact group membership. Parsing accuracy (PA) scores exact message templates. Template F1 (FTA) combines precision and recall over distinct templates. The NED column is the replication's higher-is-better similarity based on normalized edit distance. No passing cutoff was specified.",
+    "outcome": "measured",
+    "result": "Calculated mean across 17 datasets: GA 0.707, FTA 0.496, PA 0.656, NED 0.878. Audit alone: GA 0.136, FTA 0.041, PA 0.004, NED 0.548.",
+    "constraints": {
+      "Configuration": "LILAC with two labeled templates. Model deepseek-ai/DeepSeek-R1 via Together AI API. Each run drew fresh labeled messages from distinct templates chosen at random. Exact weights or serving revision and quantization were unspecified.",
+      "Scope": "Sixteen corrected LogHub datasets plus 2,000 manually labeled AIT Audit messages. Audit has eight templates."
+    },
+    "limitations": "Scores characterize benchmark template extraction. The released NED evaluator can reuse a previous normalized value on an edit-distance cache hit, so the reported NED may mis-score repeated mismatches. The replication adapted the original parser implementations and evaluates them only in the documented harness."
+  },
+  {
+    "id": "deepseek-r1-beck25-replication-lilac-4-s0866",
+    "title": "LILAC-4 with DeepSeek R1 on corrected LogHub and Audit",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "deepseek-r1-beck25-replication-lilac-4",
+    "alignment": "partial",
+    "mappingRationale": "Extracting and grouping log templates supports log file analysis by exposing recurring events and variable fields.",
+    "studyId": "beck-et-al-2025-llm-log-parsing-review-v2",
+    "citation": {
+      "locator": "arXiv v2, Fig. 4. Means calculated from the matching model/parser v1.0.0 output.zip corrected summaries.",
+      "url": "https://zenodo.org/records/17897962"
+    },
+    "method": "The authors ran each parser three times and averaged against the benchmark reference templates. The cross-dataset mean weights each dataset equally.",
+    "criteria": "Grouping accuracy (GA) scores exact group membership. Parsing accuracy (PA) scores exact message templates. Template F1 (FTA) combines precision and recall over distinct templates. The NED column is the replication's higher-is-better similarity based on normalized edit distance. No passing cutoff was specified.",
+    "outcome": "measured",
+    "result": "Calculated mean across 17 datasets: GA 0.704, FTA 0.503, PA 0.666, NED 0.889. Audit alone: GA 0.135, FTA 0.042, PA 0.010, NED 0.601.",
+    "constraints": {
+      "Configuration": "LILAC with four labeled templates. Model deepseek-ai/DeepSeek-R1 via Together AI API. Each run drew fresh labeled messages from distinct templates chosen at random. Exact weights or serving revision and quantization were unspecified.",
+      "Scope": "Sixteen corrected LogHub datasets plus 2,000 manually labeled AIT Audit messages. Audit has eight templates."
+    },
+    "limitations": "Scores characterize benchmark template extraction. The released NED evaluator can reuse a previous normalized value on an edit-distance cache hit, so the reported NED may mis-score repeated mismatches. The replication adapted the original parser implementations and evaluates them only in the documented harness."
+  },
+  {
+    "id": "gpt-3-5-turbo-beck25-replication-llm-td-original-vs-corrected-s0866",
+    "title": "LLM_TD with GPT-3.5 Turbo on original versus corrected LogHub",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "gpt-3-5-turbo-beck25-replication-llm-td",
+    "alignment": "partial",
+    "mappingRationale": "Extracting and grouping log templates supports log file analysis by exposing recurring events and variable fields.",
+    "studyId": "beck-et-al-2025-llm-log-parsing-review-v2",
+    "citation": {
+      "locator": "arXiv v2, Fig. 6. Means from the GPT-3.5 Turbo v1.0.0 output.zip original and corrected summaries.",
+      "url": "https://zenodo.org/records/17897962"
+    },
+    "method": "The authors ran the replication configuration against both label versions. This comparison averages each version over the same 16 sources.",
+    "criteria": "Grouping accuracy (GA) scores exact group membership. Parsing accuracy (PA) scores exact message templates. Template F1 (FTA) combines precision and recall over distinct templates. The NED column is the replication's higher-is-better similarity based on normalized edit distance. No passing cutoff was specified.",
+    "outcome": "measured",
+    "result": "Original labels: GA 0.354, FTA 0.172, PA 0.216, NED 0.401. Corrected labels: GA 0.413, FTA 0.168, PA 0.191, NED 0.386. Corrected minus original: GA 0.058, FTA -0.003, PA -0.025, NED -0.016.",
+    "constraints": {
+      "Configuration": "LLM-TD with content-only inputs. Model gpt-3.5-turbo-0125 via OpenAI API.",
+      "Scope": "Paired comparison of the original and corrected versions of 16 LogHub datasets, excluding Audit."
+    },
+    "limitations": "Scores characterize benchmark template extraction. The released NED evaluator can reuse a previous normalized value on an edit-distance cache hit, so the reported NED may mis-score repeated mismatches. Differences are specific to this benchmark and may include run-to-run model variation."
+  },
+  {
+    "id": "gpt-3-5-turbo-beck25-replication-logbatcher-original-vs-corrected-s0866",
+    "title": "LogBatcher with GPT-3.5 Turbo on original versus corrected LogHub",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "gpt-3-5-turbo-beck25-replication-logbatcher",
+    "alignment": "partial",
+    "mappingRationale": "Extracting and grouping log templates supports log file analysis by exposing recurring events and variable fields.",
+    "studyId": "beck-et-al-2025-llm-log-parsing-review-v2",
+    "citation": {
+      "locator": "arXiv v2, Fig. 6. Means from the GPT-3.5 Turbo v1.0.0 output.zip original and corrected summaries.",
+      "url": "https://zenodo.org/records/17897962"
+    },
+    "method": "The authors ran the replication configuration against both label versions. This comparison averages each version over the same 16 sources.",
+    "criteria": "Grouping accuracy (GA) scores exact group membership. Parsing accuracy (PA) scores exact message templates. Template F1 (FTA) combines precision and recall over distinct templates. The NED column is the replication's higher-is-better similarity based on normalized edit distance. No passing cutoff was specified.",
+    "outcome": "measured",
+    "result": "Original labels: GA 0.873, FTA 0.523, PA 0.522, NED 0.892. Corrected labels: GA 0.971, FTA 0.799, PA 0.879, NED 0.962. Corrected minus original: GA 0.098, FTA 0.275, PA 0.357, NED 0.070.",
+    "constraints": {
+      "Configuration": "LogBatcher. Model gpt-3.5-turbo-0125 via OpenAI API.",
+      "Scope": "Paired comparison of the original and corrected versions of 16 LogHub datasets, excluding Audit."
+    },
+    "limitations": "Scores characterize benchmark template extraction. The released NED evaluator can reuse a previous normalized value on an edit-distance cache hit, so the reported NED may mis-score repeated mismatches. Differences are specific to this benchmark and may include run-to-run model variation."
+  },
+  {
+    "id": "gpt-3-5-turbo-beck25-replication-logprompt-original-vs-corrected-s0866",
+    "title": "LogPrompt with GPT-3.5 Turbo on original versus corrected LogHub",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "gpt-3-5-turbo-beck25-replication-logprompt",
+    "alignment": "partial",
+    "mappingRationale": "Extracting and grouping log templates supports log file analysis by exposing recurring events and variable fields.",
+    "studyId": "beck-et-al-2025-llm-log-parsing-review-v2",
+    "citation": {
+      "locator": "arXiv v2, Fig. 6. Means from the GPT-3.5 Turbo v1.0.0 output.zip original and corrected summaries.",
+      "url": "https://zenodo.org/records/17897962"
+    },
+    "method": "The authors ran the replication configuration against both label versions. This comparison averages each version over the same 16 sources.",
+    "criteria": "Grouping accuracy (GA) scores exact group membership. Parsing accuracy (PA) scores exact message templates. Template F1 (FTA) combines precision and recall over distinct templates. The NED column is the replication's higher-is-better similarity based on normalized edit distance. No passing cutoff was specified.",
+    "outcome": "measured",
+    "result": "Original labels: GA 0.111, FTA 0.066, PA 0.244, NED 0.736. Corrected labels: GA 0.110, FTA 0.059, PA 0.220, NED 0.714. Corrected minus original: GA -0.001, FTA -0.007, PA -0.024, NED -0.022.",
+    "constraints": {
+      "Configuration": "LogPrompt self-prompt with content-only inputs, a 1,000-character prompt limit and at most three re-prompts. Model gpt-3.5-turbo-0125 via OpenAI API.",
+      "Scope": "Paired comparison of the original and corrected versions of 16 LogHub datasets, excluding Audit."
+    },
+    "limitations": "Scores characterize benchmark template extraction. The released NED evaluator can reuse a previous normalized value on an edit-distance cache hit, so the reported NED may mis-score repeated mismatches. Differences are specific to this benchmark and may include run-to-run model variation."
+  },
+  {
+    "id": "gpt-3-5-turbo-beck25-replication-openlogparser-original-vs-corrected-s0866",
+    "title": "OpenLogParser with GPT-3.5 Turbo on original versus corrected LogHub",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "gpt-3-5-turbo-beck25-replication-openlogparser",
+    "alignment": "partial",
+    "mappingRationale": "Extracting and grouping log templates supports log file analysis by exposing recurring events and variable fields.",
+    "studyId": "beck-et-al-2025-llm-log-parsing-review-v2",
+    "citation": {
+      "locator": "arXiv v2, Fig. 6. Means from the GPT-3.5 Turbo v1.0.0 output.zip original and corrected summaries.",
+      "url": "https://zenodo.org/records/17897962"
+    },
+    "method": "The authors ran the replication configuration against both label versions. This comparison averages each version over the same 16 sources.",
+    "criteria": "Grouping accuracy (GA) scores exact group membership. Parsing accuracy (PA) scores exact message templates. Template F1 (FTA) combines precision and recall over distinct templates. The NED column is the replication's higher-is-better similarity based on normalized edit distance. No passing cutoff was specified.",
+    "outcome": "measured",
+    "result": "Original labels: GA 0.851, FTA 0.338, PA 0.400, NED 0.297. Corrected labels: GA 0.848, FTA 0.332, PA 0.341, NED 0.286. Corrected minus original: GA -0.004, FTA -0.005, PA -0.059, NED -0.012.",
+    "constraints": {
+      "Configuration": "OpenLogParser. Model gpt-3.5-turbo-0125 via OpenAI API.",
+      "Scope": "Paired comparison of the original and corrected versions of 16 LogHub datasets, excluding Audit."
+    },
+    "limitations": "Scores characterize benchmark template extraction. The released NED evaluator can reuse a previous normalized value on an edit-distance cache hit, so the reported NED may mis-score repeated mismatches. Differences are specific to this benchmark and may include run-to-run model variation."
+  },
+  {
+    "id": "gpt-3-5-turbo-beck25-replication-selflog-original-vs-corrected-s0866",
+    "title": "SelfLog with GPT-3.5 Turbo on original versus corrected LogHub",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "gpt-3-5-turbo-beck25-replication-selflog",
+    "alignment": "partial",
+    "mappingRationale": "Extracting and grouping log templates supports log file analysis by exposing recurring events and variable fields.",
+    "studyId": "beck-et-al-2025-llm-log-parsing-review-v2",
+    "citation": {
+      "locator": "arXiv v2, Fig. 6. Means from the GPT-3.5 Turbo v1.0.0 output.zip original and corrected summaries.",
+      "url": "https://zenodo.org/records/17897962"
+    },
+    "method": "The authors ran the replication configuration against both label versions. This comparison averages each version over the same 16 sources.",
+    "criteria": "Grouping accuracy (GA) scores exact group membership. Parsing accuracy (PA) scores exact message templates. Template F1 (FTA) combines precision and recall over distinct templates. The NED column is the replication's higher-is-better similarity based on normalized edit distance. No passing cutoff was specified.",
+    "outcome": "measured",
+    "result": "Original labels: GA 0.881, FTA 0.303, PA 0.338, NED 0.807. Corrected labels: GA 0.781, FTA 0.279, PA 0.309, NED 0.819. Corrected minus original: GA -0.100, FTA -0.024, PA -0.029, NED 0.013.",
+    "constraints": {
+      "Configuration": "SelfLog without its database or retrieval of labeled examples. Model gpt-3.5-turbo-0125 via OpenAI API.",
+      "Scope": "Paired comparison of the original and corrected versions of 16 LogHub datasets, excluding Audit."
+    },
+    "limitations": "Scores characterize benchmark template extraction. The released NED evaluator can reuse a previous normalized value on an edit-distance cache hit, so the reported NED may mis-score repeated mismatches. Differences are specific to this benchmark and may include run-to-run model variation."
+  },
+  {
+    "id": "gpt-3-5-turbo-beck25-replication-divlog-2-original-vs-corrected-s0866",
+    "title": "DivLog-2 with GPT-3.5 Turbo on original versus corrected LogHub",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "gpt-3-5-turbo-beck25-replication-divlog-2",
+    "alignment": "partial",
+    "mappingRationale": "Extracting and grouping log templates supports log file analysis by exposing recurring events and variable fields.",
+    "studyId": "beck-et-al-2025-llm-log-parsing-review-v2",
+    "citation": {
+      "locator": "arXiv v2, Fig. 6. Means from the GPT-3.5 Turbo v1.0.0 output.zip original and corrected summaries.",
+      "url": "https://zenodo.org/records/17897962"
+    },
+    "method": "The authors ran the replication configuration against both label versions. This comparison averages each version over the same 16 sources.",
+    "criteria": "Grouping accuracy (GA) scores exact group membership. Parsing accuracy (PA) scores exact message templates. Template F1 (FTA) combines precision and recall over distinct templates. The NED column is the replication's higher-is-better similarity based on normalized edit distance. No passing cutoff was specified.",
+    "outcome": "measured",
+    "result": "Original labels: GA 0.550, FTA 0.283, PA 0.399, NED 0.778. Corrected labels: GA 0.557, FTA 0.313, PA 0.545, NED 0.816. Corrected minus original: GA 0.006, FTA 0.029, PA 0.146, NED 0.037.",
+    "constraints": {
+      "Configuration": "DivLog with a cache and two labeled templates. Model gpt-3.5-turbo-0125 via OpenAI API. Each run drew fresh labeled messages from distinct templates chosen at random.",
+      "Scope": "Paired comparison of the original and corrected versions of 16 LogHub datasets, excluding Audit."
+    },
+    "limitations": "Scores characterize benchmark template extraction. The released NED evaluator can reuse a previous normalized value on an edit-distance cache hit, so the reported NED may mis-score repeated mismatches. Differences are specific to this benchmark and may include run-to-run model variation."
+  },
+  {
+    "id": "gpt-3-5-turbo-beck25-replication-divlog-4-original-vs-corrected-s0866",
+    "title": "DivLog-4 with GPT-3.5 Turbo on original versus corrected LogHub",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "gpt-3-5-turbo-beck25-replication-divlog-4",
+    "alignment": "partial",
+    "mappingRationale": "Extracting and grouping log templates supports log file analysis by exposing recurring events and variable fields.",
+    "studyId": "beck-et-al-2025-llm-log-parsing-review-v2",
+    "citation": {
+      "locator": "arXiv v2, Fig. 6. Means from the GPT-3.5 Turbo v1.0.0 output.zip original and corrected summaries.",
+      "url": "https://zenodo.org/records/17897962"
+    },
+    "method": "The authors ran the replication configuration against both label versions. This comparison averages each version over the same 16 sources.",
+    "criteria": "Grouping accuracy (GA) scores exact group membership. Parsing accuracy (PA) scores exact message templates. Template F1 (FTA) combines precision and recall over distinct templates. The NED column is the replication's higher-is-better similarity based on normalized edit distance. No passing cutoff was specified.",
+    "outcome": "measured",
+    "result": "Original labels: GA 0.543, FTA 0.302, PA 0.412, NED 0.774. Corrected labels: GA 0.545, FTA 0.338, PA 0.571, NED 0.809. Corrected minus original: GA 0.002, FTA 0.036, PA 0.159, NED 0.035.",
+    "constraints": {
+      "Configuration": "DivLog with a cache and four labeled templates. Model gpt-3.5-turbo-0125 via OpenAI API. Each run drew fresh labeled messages from distinct templates chosen at random.",
+      "Scope": "Paired comparison of the original and corrected versions of 16 LogHub datasets, excluding Audit."
+    },
+    "limitations": "Scores characterize benchmark template extraction. The released NED evaluator can reuse a previous normalized value on an edit-distance cache hit, so the reported NED may mis-score repeated mismatches. Differences are specific to this benchmark and may include run-to-run model variation."
+  },
+  {
+    "id": "gpt-3-5-turbo-beck25-replication-lilac-2-original-vs-corrected-s0866",
+    "title": "LILAC-2 with GPT-3.5 Turbo on original versus corrected LogHub",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "gpt-3-5-turbo-beck25-replication-lilac-2",
+    "alignment": "partial",
+    "mappingRationale": "Extracting and grouping log templates supports log file analysis by exposing recurring events and variable fields.",
+    "studyId": "beck-et-al-2025-llm-log-parsing-review-v2",
+    "citation": {
+      "locator": "arXiv v2, Fig. 6. Means from the GPT-3.5 Turbo v1.0.0 output.zip original and corrected summaries.",
+      "url": "https://zenodo.org/records/17897962"
+    },
+    "method": "The authors ran the replication configuration against both label versions. This comparison averages each version over the same 16 sources.",
+    "criteria": "Grouping accuracy (GA) scores exact group membership. Parsing accuracy (PA) scores exact message templates. Template F1 (FTA) combines precision and recall over distinct templates. The NED column is the replication's higher-is-better similarity based on normalized edit distance. No passing cutoff was specified.",
+    "outcome": "measured",
+    "result": "Original labels: GA 0.866, FTA 0.479, PA 0.480, NED 0.878. Corrected labels: GA 0.822, FTA 0.685, PA 0.692, NED 0.922. Corrected minus original: GA -0.044, FTA 0.206, PA 0.212, NED 0.044.",
+    "constraints": {
+      "Configuration": "LILAC with two labeled templates. Model gpt-3.5-turbo-0125 via OpenAI API. Each run drew fresh labeled messages from distinct templates chosen at random.",
+      "Scope": "Paired comparison of the original and corrected versions of 16 LogHub datasets, excluding Audit."
+    },
+    "limitations": "Scores characterize benchmark template extraction. The released NED evaluator can reuse a previous normalized value on an edit-distance cache hit, so the reported NED may mis-score repeated mismatches. Differences are specific to this benchmark and may include run-to-run model variation."
+  },
+  {
+    "id": "gpt-3-5-turbo-beck25-replication-lilac-4-original-vs-corrected-s0866",
+    "title": "LILAC-4 with GPT-3.5 Turbo on original versus corrected LogHub",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "gpt-3-5-turbo-beck25-replication-lilac-4",
+    "alignment": "partial",
+    "mappingRationale": "Extracting and grouping log templates supports log file analysis by exposing recurring events and variable fields.",
+    "studyId": "beck-et-al-2025-llm-log-parsing-review-v2",
+    "citation": {
+      "locator": "arXiv v2, Fig. 6. Means from the GPT-3.5 Turbo v1.0.0 output.zip original and corrected summaries.",
+      "url": "https://zenodo.org/records/17897962"
+    },
+    "method": "The authors ran the replication configuration against both label versions. This comparison averages each version over the same 16 sources.",
+    "criteria": "Grouping accuracy (GA) scores exact group membership. Parsing accuracy (PA) scores exact message templates. Template F1 (FTA) combines precision and recall over distinct templates. The NED column is the replication's higher-is-better similarity based on normalized edit distance. No passing cutoff was specified.",
+    "outcome": "measured",
+    "result": "Original labels: GA 0.878, FTA 0.507, PA 0.493, NED 0.898. Corrected labels: GA 0.856, FTA 0.713, PA 0.738, NED 0.924. Corrected minus original: GA -0.022, FTA 0.205, PA 0.246, NED 0.026.",
+    "constraints": {
+      "Configuration": "LILAC with four labeled templates. Model gpt-3.5-turbo-0125 via OpenAI API. Each run drew fresh labeled messages from distinct templates chosen at random.",
+      "Scope": "Paired comparison of the original and corrected versions of 16 LogHub datasets, excluding Audit."
+    },
+    "limitations": "Scores characterize benchmark template extraction. The released NED evaluator can reuse a previous normalized value on an edit-distance cache hit, so the reported NED may mis-score repeated mismatches. Differences are specific to this benchmark and may include run-to-run model variation."
+  },
+  {
+    "id": "uniparser-log-parser-beck25-replication-ulp-runtime-s0866",
+    "title": "ULP parsing time on HDFS and BGL",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "uniparser-log-parser-beck25-replication-ulp",
+    "alignment": "partial",
+    "mappingRationale": "The measured time and request cost quantify the practicality of structuring logs for subsequent log file analysis.",
+    "studyId": "beck-et-al-2025-llm-log-parsing-review-v2",
+    "citation": {
+      "locator": "arXiv v2, Figs. 8–9 and v1.0.0 output-full.zip timings.",
+      "url": "https://arxiv.org/pdf/2504.04877v2#page=27"
+    },
+    "method": "The authors averaged three end-to-end parsing runs per dataset and separated computation from time spent in model invocation.",
+    "criteria": "Mean computation time, invocation time, and model calls per run. No runtime budget or passing cutoff was specified.",
+    "outcome": "measured",
+    "result": "HDFS: 77.5 s computation, 0.0 s model invocation, 0.0 model calls. BGL: 46.7 s computation, 0.0 s model invocation, 0.0 model calls.",
+    "constraints": {
+      "Configuration": "LogPAI baseline on LogHub-2.0. Runtime host used a 32-core AMD EPYC-Milan CPU and 64 GB RAM.",
+      "Scope": "LogHub-2.0 HDFS (11.2 million messages) and BGL (4.6 million messages)."
+    },
+    "limitations": "Runtime is specific to these datasets, hardware and API access. This experiment measures processing cost independently of template accuracy."
+  },
+  {
+    "id": "gpt-3-5-turbo-beck25-replication-llm-td-runtime-s0866",
+    "title": "LLM_TD parsing time on HDFS and BGL",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "gpt-3-5-turbo-beck25-replication-llm-td",
+    "alignment": "partial",
+    "mappingRationale": "The measured time and request cost quantify the practicality of structuring logs for subsequent log file analysis.",
+    "studyId": "beck-et-al-2025-llm-log-parsing-review-v2",
+    "citation": {
+      "locator": "arXiv v2, Figs. 8–9 and v1.0.0 output-full.zip timings.",
+      "url": "https://arxiv.org/pdf/2504.04877v2#page=27"
+    },
+    "method": "The authors averaged three end-to-end parsing runs per dataset and separated computation from time spent in model invocation.",
+    "criteria": "Mean computation time, invocation time, and model calls per run. No runtime budget or passing cutoff was specified.",
+    "outcome": "measured",
+    "result": "HDFS: 273.7 s computation, 34.7 s model invocation, 21.0 model calls. BGL: 1610.5 s computation, 1359.6 s model invocation, 1534.0 model calls.",
+    "constraints": {
+      "Configuration": "LLM-TD with content-only inputs. Model gpt-3.5-turbo-0125 via OpenAI API. Runtime host used a 32-core AMD EPYC-Milan CPU and 64 GB RAM.",
+      "Scope": "LogHub-2.0 HDFS (11.2 million messages) and BGL (4.6 million messages)."
+    },
+    "limitations": "Runtime is specific to these datasets, hardware and API access. This experiment measures processing cost independently of template accuracy."
+  },
+  {
+    "id": "gpt-3-5-turbo-beck25-replication-logbatcher-runtime-s0866",
+    "title": "LogBatcher parsing time on HDFS and BGL",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "gpt-3-5-turbo-beck25-replication-logbatcher",
+    "alignment": "partial",
+    "mappingRationale": "The measured time and request cost quantify the practicality of structuring logs for subsequent log file analysis.",
+    "studyId": "beck-et-al-2025-llm-log-parsing-review-v2",
+    "citation": {
+      "locator": "arXiv v2, Figs. 8–9 and v1.0.0 output-full.zip timings.",
+      "url": "https://arxiv.org/pdf/2504.04877v2#page=27"
+    },
+    "method": "The authors averaged three end-to-end parsing runs per dataset and separated computation from time spent in model invocation.",
+    "criteria": "Mean computation time, invocation time, and model calls per run. No runtime budget or passing cutoff was specified.",
+    "outcome": "measured",
+    "result": "HDFS: 289.3 s computation, 38.5 s model invocation, 49.3 model calls. BGL: 63.5 s computation, 284.3 s model invocation, 380.0 model calls.",
+    "constraints": {
+      "Configuration": "LogBatcher. Model gpt-3.5-turbo-0125 via OpenAI API. Runtime host used a 32-core AMD EPYC-Milan CPU and 64 GB RAM.",
+      "Scope": "LogHub-2.0 HDFS (11.2 million messages) and BGL (4.6 million messages)."
+    },
+    "limitations": "Runtime is specific to these datasets, hardware and API access. This experiment measures processing cost independently of template accuracy."
+  },
+  {
+    "id": "gpt-3-5-turbo-beck25-replication-lilac-4-runtime-s0866",
+    "title": "LILAC-4 parsing time on HDFS and BGL",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "gpt-3-5-turbo-beck25-replication-lilac-4",
+    "alignment": "partial",
+    "mappingRationale": "The measured time and request cost quantify the practicality of structuring logs for subsequent log file analysis.",
+    "studyId": "beck-et-al-2025-llm-log-parsing-review-v2",
+    "citation": {
+      "locator": "arXiv v2, Figs. 8–9 and v1.0.0 output-full.zip timings.",
+      "url": "https://arxiv.org/pdf/2504.04877v2#page=27"
+    },
+    "method": "The authors averaged three end-to-end parsing runs per dataset and separated computation from time spent in model invocation.",
+    "criteria": "Mean computation time, invocation time, and model calls per run. No runtime budget or passing cutoff was specified.",
+    "outcome": "measured",
+    "result": "HDFS: 573.2 s computation, 34.5 s model invocation, 42.0 model calls. BGL: 806.3 s computation, 249.1 s model invocation, 326.3 model calls.",
+    "constraints": {
+      "Configuration": "LILAC with four labeled templates. Model gpt-3.5-turbo-0125 via OpenAI API. Each run drew fresh labeled messages from distinct templates chosen at random. Runtime host used a 32-core AMD EPYC-Milan CPU and 64 GB RAM.",
+      "Scope": "LogHub-2.0 HDFS (11.2 million messages) and BGL (4.6 million messages)."
+    },
+    "limitations": "Runtime is specific to these datasets, hardware and API access. This experiment measures processing cost independently of template accuracy."
+  },
+  {
+    "id": "gpt-3-5-turbo-beck25-replication-lilac-2-runtime-s0866",
+    "title": "LILAC-2 parsing time on HDFS and BGL",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "gpt-3-5-turbo-beck25-replication-lilac-2",
+    "alignment": "partial",
+    "mappingRationale": "The measured time and request cost quantify the practicality of structuring logs for subsequent log file analysis.",
+    "studyId": "beck-et-al-2025-llm-log-parsing-review-v2",
+    "citation": {
+      "locator": "arXiv v2, Figs. 8–9 and v1.0.0 output-full.zip timings.",
+      "url": "https://arxiv.org/pdf/2504.04877v2#page=27"
+    },
+    "method": "The authors averaged three end-to-end parsing runs per dataset and separated computation from time spent in model invocation.",
+    "criteria": "Mean computation time, invocation time, and model calls per run. No runtime budget or passing cutoff was specified.",
+    "outcome": "measured",
+    "result": "HDFS: 577.9 s computation, 29.5 s model invocation, 41.3 model calls. BGL: 1931.2 s computation, 249.4 s model invocation, 325.0 model calls.",
+    "constraints": {
+      "Configuration": "LILAC with two labeled templates. Model gpt-3.5-turbo-0125 via OpenAI API. Each run drew fresh labeled messages from distinct templates chosen at random. Runtime host used a 32-core AMD EPYC-Milan CPU and 64 GB RAM.",
+      "Scope": "LogHub-2.0 HDFS (11.2 million messages) and BGL (4.6 million messages)."
+    },
+    "limitations": "Runtime is specific to these datasets, hardware and API access. This experiment measures processing cost independently of template accuracy."
+  },
+  {
+    "id": "brain-log-parser-beck25-replication-brain-runtime-s0866",
+    "title": "Brain parsing time on HDFS and BGL",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "brain-log-parser-beck25-replication-brain",
+    "alignment": "partial",
+    "mappingRationale": "The measured time and request cost quantify the practicality of structuring logs for subsequent log file analysis.",
+    "studyId": "beck-et-al-2025-llm-log-parsing-review-v2",
+    "citation": {
+      "locator": "arXiv v2, Figs. 8–9 and v1.0.0 output-full.zip timings.",
+      "url": "https://arxiv.org/pdf/2504.04877v2#page=27"
+    },
+    "method": "The authors averaged three end-to-end parsing runs per dataset and separated computation from time spent in model invocation.",
+    "criteria": "Mean computation time, invocation time, and model calls per run. No runtime budget or passing cutoff was specified.",
+    "outcome": "measured",
+    "result": "HDFS: 1058.1 s computation, 0.0 s model invocation, 0.0 model calls. BGL: 409.7 s computation, 0.0 s model invocation, 0.0 model calls.",
+    "constraints": {
+      "Configuration": "LogPAI baseline on LogHub-2.0. Runtime host used a 32-core AMD EPYC-Milan CPU and 64 GB RAM.",
+      "Scope": "LogHub-2.0 HDFS (11.2 million messages) and BGL (4.6 million messages)."
+    },
+    "limitations": "Runtime is specific to these datasets, hardware and API access. This experiment measures processing cost independently of template accuracy."
+  },
+  {
+    "id": "ael-log-parser-beck25-replication-ael-runtime-s0866",
+    "title": "AEL parsing time on HDFS and BGL",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "ael-log-parser-beck25-replication-ael",
+    "alignment": "partial",
+    "mappingRationale": "The measured time and request cost quantify the practicality of structuring logs for subsequent log file analysis.",
+    "studyId": "beck-et-al-2025-llm-log-parsing-review-v2",
+    "citation": {
+      "locator": "arXiv v2, Figs. 8–9 and v1.0.0 output-full.zip timings.",
+      "url": "https://arxiv.org/pdf/2504.04877v2#page=27"
+    },
+    "method": "The authors averaged three end-to-end parsing runs per dataset and separated computation from time spent in model invocation.",
+    "criteria": "Mean computation time, invocation time, and model calls per run. No runtime budget or passing cutoff was specified.",
+    "outcome": "measured",
+    "result": "HDFS: 1142.2 s computation, 0.0 s model invocation, 0.0 model calls. BGL: 3360.0 s computation, 0.0 s model invocation, 0.0 model calls.",
+    "constraints": {
+      "Configuration": "LogPAI baseline on LogHub-2.0. Runtime host used a 32-core AMD EPYC-Milan CPU and 64 GB RAM.",
+      "Scope": "LogHub-2.0 HDFS (11.2 million messages) and BGL (4.6 million messages)."
+    },
+    "limitations": "Runtime is specific to these datasets, hardware and API access. This experiment measures processing cost independently of template accuracy."
+  },
+  {
+    "id": "drain-log-parser-beck25-replication-drain-runtime-s0866",
+    "title": "Drain parsing time on HDFS and BGL",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "drain-log-parser-beck25-replication-drain",
+    "alignment": "partial",
+    "mappingRationale": "The measured time and request cost quantify the practicality of structuring logs for subsequent log file analysis.",
+    "studyId": "beck-et-al-2025-llm-log-parsing-review-v2",
+    "citation": {
+      "locator": "arXiv v2, Figs. 8–9 and v1.0.0 output-full.zip timings.",
+      "url": "https://arxiv.org/pdf/2504.04877v2#page=27"
+    },
+    "method": "The authors averaged three end-to-end parsing runs per dataset and separated computation from time spent in model invocation.",
+    "criteria": "Mean computation time, invocation time, and model calls per run. No runtime budget or passing cutoff was specified.",
+    "outcome": "measured",
+    "result": "HDFS: 1221.8 s computation, 0.0 s model invocation, 0.0 model calls. BGL: 450.4 s computation, 0.0 s model invocation, 0.0 model calls.",
+    "constraints": {
+      "Configuration": "LogPAI baseline on LogHub-2.0. Runtime host used a 32-core AMD EPYC-Milan CPU and 64 GB RAM.",
+      "Scope": "LogHub-2.0 HDFS (11.2 million messages) and BGL (4.6 million messages)."
+    },
+    "limitations": "Runtime is specific to these datasets, hardware and API access. This experiment measures processing cost independently of template accuracy."
+  },
+  {
+    "id": "spell-log-parser-beck25-replication-spell-runtime-s0866",
+    "title": "SPELL parsing time on HDFS and BGL",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "spell-log-parser-beck25-replication-spell",
+    "alignment": "partial",
+    "mappingRationale": "The measured time and request cost quantify the practicality of structuring logs for subsequent log file analysis.",
+    "studyId": "beck-et-al-2025-llm-log-parsing-review-v2",
+    "citation": {
+      "locator": "arXiv v2, Figs. 8–9 and v1.0.0 output-full.zip timings.",
+      "url": "https://arxiv.org/pdf/2504.04877v2#page=27"
+    },
+    "method": "The authors averaged three end-to-end parsing runs per dataset and separated computation from time spent in model invocation.",
+    "criteria": "Mean computation time, invocation time, and model calls per run. No runtime budget or passing cutoff was specified.",
+    "outcome": "measured",
+    "result": "HDFS: 1327.8 s computation, 0.0 s model invocation, 0.0 model calls. BGL: 1845.8 s computation, 0.0 s model invocation, 0.0 model calls.",
+    "constraints": {
+      "Configuration": "LogPAI baseline on LogHub-2.0. Runtime host used a 32-core AMD EPYC-Milan CPU and 64 GB RAM.",
+      "Scope": "LogHub-2.0 HDFS (11.2 million messages) and BGL (4.6 million messages)."
+    },
+    "limitations": "Runtime is specific to these datasets, hardware and API access. This experiment measures processing cost independently of template accuracy."
+  },
+  {
+    "id": "gpt-3-5-turbo-beck25-replication-openlogparser-runtime-s0866",
+    "title": "OpenLogParser parsing time on HDFS and BGL",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "gpt-3-5-turbo-beck25-replication-openlogparser",
+    "alignment": "partial",
+    "mappingRationale": "The measured time and request cost quantify the practicality of structuring logs for subsequent log file analysis.",
+    "studyId": "beck-et-al-2025-llm-log-parsing-review-v2",
+    "citation": {
+      "locator": "arXiv v2, Figs. 8–9 and v1.0.0 output-full.zip timings.",
+      "url": "https://arxiv.org/pdf/2504.04877v2#page=27"
+    },
+    "method": "The authors averaged three end-to-end parsing runs per dataset and separated computation from time spent in model invocation.",
+    "criteria": "Mean computation time, invocation time, and model calls per run. No runtime budget or passing cutoff was specified.",
+    "outcome": "measured",
+    "result": "HDFS: 5207.1 s computation, 58.8 s model invocation, 73.0 model calls. BGL: 2317.7 s computation, 441.4 s model invocation, 416.0 model calls.",
+    "constraints": {
+      "Configuration": "OpenLogParser. Model gpt-3.5-turbo-0125 via OpenAI API. Runtime host used a 32-core AMD EPYC-Milan CPU and 64 GB RAM.",
+      "Scope": "LogHub-2.0 HDFS (11.2 million messages) and BGL (4.6 million messages)."
+    },
+    "limitations": "Runtime is specific to these datasets, hardware and API access. This experiment measures processing cost independently of template accuracy."
+  }
+]

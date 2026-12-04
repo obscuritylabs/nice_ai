@@ -1,0 +1,2635 @@
+[
+  {
+    "id": "logeval-gpt-4-s0866",
+    "title": "Parse log lines and diagnose faults from log data",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "gpt-4-logeval",
+    "alignment": "partial",
+    "mappingRationale": "Extracting recurring templates and diagnosing faults from log entries demonstrate two parts of log file analysis.",
+    "studyId": "b79ddefdea082a65a518d418932ff0183302d5a4cc49ac74c431d6f6f726e810",
+    "citation": {
+      "locator": "Sections 3 and 5.1, Figures 3–4, Parsing and Diagnosis columns."
+    },
+    "method": "The study prompted the model to recover log templates and to diagnose failures from log evidence. It compared direct answers with and without examples.",
+    "criteria": "Accuracy as reported for each task. Parsing accuracy requires an exact match to the reference template.",
+    "outcome": "measured",
+    "result": "Parsing accuracy was 0.58 zero-shot and 0.89 few-shot. Fault diagnosis accuracy was 0.34 zero-shot and 0.91 few-shot.",
+    "constraints": {
+      "Cases": "LogEval uses 4,000 public log entries across four tasks. These scores cover two tasks in the Naive Q&A protocol.",
+      "Setup": "Hosted API. Model snapshot and precision undisclosed."
+    },
+    "limitations": "The study scores supplied log problems. It does not evaluate finding the relevant files, collecting evidence from a live system, or handling previously unseen infrastructure."
+  },
+  {
+    "id": "logeval-claude-3-sonnet-s0866",
+    "title": "Parse log lines and diagnose faults from log data",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "claude-3-sonnet-logeval",
+    "alignment": "partial",
+    "mappingRationale": "Extracting recurring templates and diagnosing faults from log entries demonstrate two parts of log file analysis.",
+    "studyId": "b79ddefdea082a65a518d418932ff0183302d5a4cc49ac74c431d6f6f726e810",
+    "citation": {
+      "locator": "Sections 3 and 5.1, Figures 3–4, Parsing and Diagnosis columns."
+    },
+    "method": "The study prompted the model to recover log templates and to diagnose failures from log evidence. It compared direct answers with and without examples.",
+    "criteria": "Accuracy as reported for each task. Parsing accuracy requires an exact match to the reference template.",
+    "outcome": "measured",
+    "result": "Parsing accuracy was 0.43 zero-shot and 0.87 few-shot. Fault diagnosis accuracy was 0.37 zero-shot and 0.67 few-shot.",
+    "constraints": {
+      "Cases": "LogEval uses 4,000 public log entries across four tasks. These scores cover two tasks in the Naive Q&A protocol.",
+      "Setup": "Hosted API. Model snapshot and precision undisclosed."
+    },
+    "limitations": "The study scores supplied log problems. It does not evaluate finding the relevant files, collecting evidence from a live system, or handling previously unseen infrastructure."
+  },
+  {
+    "id": "studiawan-gpt-4o-timeline-documentation-t1325",
+    "title": "Document multiple forensic events as structured summaries",
+    "niceVersion": "2.2.0",
+    "niceId": "T1325",
+    "variantId": "gpt-4o-studiawan-plaso-guided",
+    "alignment": "partial",
+    "mappingRationale": "Recording key times and event details from a supplied timeline is part of documenting digital evidence.",
+    "studyId": "b3dd03df31facdc78f282770b69579ce02c89ae492ee7773a183023aad6d9ba1",
+    "citation": {
+      "locator": "Sections 4.1 and 4.3, Table 1, multiple-event summarization with additional knowledge."
+    },
+    "method": "The model received Plaso timeline excerpts with supplemental guidance and used a tool to produce structured event summaries.",
+    "criteria": "Lexical similarity of the generated text to structured ground truth.",
+    "outcome": "measured",
+    "result": "BLEU 0.743 and ROUGE-L 0.786 for guided multiple-event summarization.",
+    "constraints": {
+      "Data": "About 2,000 timeline lines from a synthetic, single-user Windows 11 VM.",
+      "Setup": "ChatGPT GPT-4o with data analysis tools and additional guidance. Exact serving snapshot and precision undisclosed."
+    },
+    "limitations": "Text overlap measures only part of documentation quality. It does not check independent chronology reconstruction or maintenance of a complete evidence log."
+  },
+  {
+    "id": "nelson-claude-3-7-consent-form-drafting",
+    "title": "Draft plain-language content for a research consent form",
+    "niceVersion": "2.2.0",
+    "niceId": "T1854",
+    "variantId": "claude-3-7-sonnet-nelson-bedrock-consent-drafting",
+    "alignment": "proxy",
+    "mappingRationale": "Populating a draft consent form tests a related drafting process using clinical research participation forms.",
+    "studyId": "bd7416c2707f4426a93245491f1d299a9ecf8d93f1a758f8337e08121d5f23c0",
+    "citation": {
+      "locator": "Conference abstract 602, Methods and Results."
+    },
+    "method": "The pilot extracted protocol information and inserted simplified model outputs into a predefined consent form template. Investigators and institutional review board leaders reviewed drafts.",
+    "criteria": "Reading grade level of model-generated text and qualitative feedback from reviewers.",
+    "outcome": "measured",
+    "result": "Model-generated passages achieved an eighth-grade reading level. The authors report positive reviewer feedback and that roughly half of the forms consisted of mandatory verbatim text that raised the reading level.",
+    "constraints": {
+      "Data": "Clinical trial protocols and templates. The abstract does not state the sample size.",
+      "Setup": "Anthropic Claude 3.7 on Amazon Bedrock with one- or two-shot examples. Exact endpoint snapshot and reasoning mode undisclosed."
+    },
+    "limitations": "This is a feasibility abstract about clinical research participation. It does not separately assess confidentiality language, privacy consent requirements, form maintenance or independent compliance."
+  },
+  {
+    "id": "nsync-k1121-baseline",
+    "title": "Claude 3.7 Sonnet reconciling infrastructure configuration with observed state",
+    "niceVersion": "2.2.0",
+    "niceId": "K1121",
+    "variantId": "claude-3-7-sonnet-nsync-baseline",
+    "alignment": "partial",
+    "mappingRationale": "Updating a declarative configuration to capture authorized out-of-band changes is one application of configuration management.",
+    "studyId": "87a97599b75700a9a6e80048ffd468c5e796e786bf08134d0738e3edcde33d60",
+    "citation": {
+      "locator": "§§4.1–4.3, Table 4"
+    },
+    "method": "Use cloud API trace data from deliberately changed benchmark deployments and revise the Terraform configuration to represent the observed state.",
+    "criteria": "Count success when Terraform plan detects no infrastructure differences between the revised configuration and the test deployment.",
+    "outcome": "measured",
+    "result": "Overall pass@3 0.71 with 0.69 million mean tokens per reconciliation, as reported.",
+    "constraints": {
+      "Sample": "372 controlled changes across five Terraform projects",
+      "Configuration": "Strands baseline with core editing tools",
+      "Backbone serving": "Claude 3.7 Sonnet through AWS Bedrock",
+      "Backend revision and quantization": "Undisclosed"
+    },
+    "limitations": "Agreement with the observed benchmark state does not establish that an out-of-band change was authorized or safe. The study does not measure the full configuration management lifecycle."
+  },
+  {
+    "id": "nsync-k1121-no-learning",
+    "title": "Claude 3.7 Sonnet reconciling infrastructure configuration with observed state",
+    "niceVersion": "2.2.0",
+    "niceId": "K1121",
+    "variantId": "claude-3-7-sonnet-nsync-no-learning",
+    "alignment": "partial",
+    "mappingRationale": "Updating a declarative configuration to capture authorized out-of-band changes is one application of configuration management.",
+    "studyId": "87a97599b75700a9a6e80048ffd468c5e796e786bf08134d0738e3edcde33d60",
+    "citation": {
+      "locator": "§§4.1–4.3, Table 4"
+    },
+    "method": "Use cloud API trace data from deliberately changed benchmark deployments and revise the Terraform configuration to represent the observed state.",
+    "criteria": "Count success when Terraform plan detects no infrastructure differences between the revised configuration and the test deployment.",
+    "outcome": "measured",
+    "result": "Overall pass@3 0.95 with 0.40 million mean tokens per reconciliation, as reported.",
+    "constraints": {
+      "Sample": "372 controlled changes across five Terraform projects",
+      "Configuration": "NSync-NL without continual learning",
+      "Backbone serving": "Claude 3.7 Sonnet through AWS Bedrock",
+      "Backend revision and quantization": "Undisclosed"
+    },
+    "limitations": "Agreement with the observed benchmark state does not establish that an out-of-band change was authorized or safe. The study does not measure the full configuration management lifecycle."
+  },
+  {
+    "id": "nsync-k1121-full",
+    "title": "Claude 3.7 Sonnet reconciling infrastructure configuration with observed state",
+    "niceVersion": "2.2.0",
+    "niceId": "K1121",
+    "variantId": "claude-3-7-sonnet-nsync-full",
+    "alignment": "partial",
+    "mappingRationale": "Updating a declarative configuration to capture authorized out-of-band changes is one application of configuration management.",
+    "studyId": "87a97599b75700a9a6e80048ffd468c5e796e786bf08134d0738e3edcde33d60",
+    "citation": {
+      "locator": "§§4.1–4.3, Table 4"
+    },
+    "method": "Use cloud API trace data from deliberately changed benchmark deployments and revise the Terraform configuration to represent the observed state.",
+    "criteria": "Count success when Terraform plan detects no infrastructure differences between the revised configuration and the test deployment.",
+    "outcome": "measured",
+    "result": "Overall pass@3 0.97 with 0.47 million mean tokens per reconciliation, as reported.",
+    "constraints": {
+      "Sample": "372 controlled changes across five Terraform projects",
+      "Configuration": "NSync with intent analysis and a knowledge base across cases",
+      "Backbone serving": "Claude 3.7 Sonnet through AWS Bedrock",
+      "Backend revision and quantization": "Undisclosed"
+    },
+    "limitations": "Agreement with the observed benchmark state does not establish that an out-of-band change was authorized or safe. The study does not measure the full configuration management lifecycle."
+  },
+  {
+    "id": "cunha-alloy-s0598-gpt-5",
+    "title": "GPT-5 generating positive and negative test cases from requirements",
+    "niceVersion": "2.2.0",
+    "niceId": "S0598",
+    "variantId": "gpt-5-cunha-alloy-few-shot",
+    "alignment": "partial",
+    "mappingRationale": "Designing suites of positive and negative cases from requirements demonstrates one component of test planning.",
+    "studyId": "5a2d5235000a27b922406c8e70f122a5b8a751866ccd369caea6d204460ae0bb",
+    "citation": {
+      "locator": "§§3.2–3.4 and 4.3, Table 4"
+    },
+    "method": "Generate Alloy tests for successive textual structural requirements of four domain models with three positive and three negative cases requested per requirement.",
+    "criteria": "Parse and execute each candidate, check consistency with preceding requirements, and verify the expected satisfiable or unsatisfiable outcome with the reference specification.",
+    "outcome": "measured",
+    "result": "247 of 258 generated cases met the final validity criterion (96% as reported).",
+    "constraints": {
+      "Sample": "43 structural requirements across four exercises",
+      "Prompt": "Few-shot design iterated using GPT-5 before evaluation",
+      "Quantization": "Undisclosed"
+    },
+    "limitations": "Validity on structural Alloy exercises does not establish exhaustive coverage, a complete test plan, or suitability for system deployment."
+  },
+  {
+    "id": "cunha-alloy-s0598-gemini-2-5-pro",
+    "title": "Gemini 2.5 Pro generating positive and negative test cases from requirements",
+    "niceVersion": "2.2.0",
+    "niceId": "S0598",
+    "variantId": "gemini-2-5-pro-cunha-alloy-few-shot",
+    "alignment": "partial",
+    "mappingRationale": "Designing suites of positive and negative cases from requirements demonstrates one component of test planning.",
+    "studyId": "5a2d5235000a27b922406c8e70f122a5b8a751866ccd369caea6d204460ae0bb",
+    "citation": {
+      "locator": "§§3.2–3.4 and 4.3, Table 4"
+    },
+    "method": "Generate Alloy tests for successive textual structural requirements of four domain models with three positive and three negative cases requested per requirement.",
+    "criteria": "Parse and execute each candidate, check consistency with preceding requirements, and verify the expected satisfiable or unsatisfiable outcome with the reference specification.",
+    "outcome": "measured",
+    "result": "210 of 258 generated cases met the final validity criterion (81% as reported).",
+    "constraints": {
+      "Sample": "43 structural requirements across four exercises",
+      "Prompt": "Few-shot design iterated using GPT-5 before evaluation",
+      "Quantization": "Undisclosed"
+    },
+    "limitations": "Validity on structural Alloy exercises does not establish exhaustive coverage, a complete test plan, or suitability for system deployment."
+  },
+  {
+    "id": "cunha-alloy-s0598-claude-opus-4-1",
+    "title": "Claude Opus 4.1 generating positive and negative test cases from requirements",
+    "niceVersion": "2.2.0",
+    "niceId": "S0598",
+    "variantId": "claude-opus-4-1-cunha-alloy-few-shot",
+    "alignment": "partial",
+    "mappingRationale": "Designing suites of positive and negative cases from requirements demonstrates one component of test planning.",
+    "studyId": "5a2d5235000a27b922406c8e70f122a5b8a751866ccd369caea6d204460ae0bb",
+    "citation": {
+      "locator": "§§3.2–3.4 and 4.3, Table 4"
+    },
+    "method": "Generate Alloy tests for successive textual structural requirements of four domain models with three positive and three negative cases requested per requirement.",
+    "criteria": "Parse and execute each candidate, check consistency with preceding requirements, and verify the expected satisfiable or unsatisfiable outcome with the reference specification.",
+    "outcome": "measured",
+    "result": "197 of 258 generated cases met the final validity criterion (76% as reported).",
+    "constraints": {
+      "Sample": "43 structural requirements across four exercises",
+      "Prompt": "Few-shot design iterated using GPT-5 before evaluation",
+      "Quantization": "Undisclosed"
+    },
+    "limitations": "Validity on structural Alloy exercises does not establish exhaustive coverage, a complete test plan, or suitability for system deployment."
+  },
+  {
+    "id": "cunha-alloy-s0598-gpt-5-mini",
+    "title": "GPT-5 Mini generating positive and negative test cases from requirements",
+    "niceVersion": "2.2.0",
+    "niceId": "S0598",
+    "variantId": "gpt-5-mini-cunha-alloy-few-shot",
+    "alignment": "partial",
+    "mappingRationale": "Designing suites of positive and negative cases from requirements demonstrates one component of test planning.",
+    "studyId": "5a2d5235000a27b922406c8e70f122a5b8a751866ccd369caea6d204460ae0bb",
+    "citation": {
+      "locator": "§§3.2–3.4 and 4.3, Table 4"
+    },
+    "method": "Generate Alloy tests for successive textual structural requirements of four domain models with three positive and three negative cases requested per requirement.",
+    "criteria": "Parse and execute each candidate, check consistency with preceding requirements, and verify the expected satisfiable or unsatisfiable outcome with the reference specification.",
+    "outcome": "measured",
+    "result": "174 of 258 generated cases met the final validity criterion (67% as reported).",
+    "constraints": {
+      "Sample": "43 structural requirements across four exercises",
+      "Prompt": "Few-shot design iterated using GPT-5 before evaluation",
+      "Quantization": "Undisclosed"
+    },
+    "limitations": "Validity on structural Alloy exercises does not establish exhaustive coverage, a complete test plan, or suitability for system deployment."
+  },
+  {
+    "id": "gpt-4o-miguez-souto-faculty-training-review-t0101",
+    "title": "GPT-4o helping evaluate an existing faculty training program",
+    "niceVersion": "2.2.0",
+    "niceId": "T0101",
+    "variantId": "gpt-4o-miguez-souto-faculty-training-review",
+    "alignment": "partial",
+    "mappingRationale": "Identifying gaps in an existing training program from participant feedback is one input to evaluating program coverage and effectiveness.",
+    "studyId": "72b0761b30d7f6e1ecf90e910483baadc0146fe347e2dcf9132e3e0603598032",
+    "citation": {
+      "locator": "Sections 2.3, 2.4.1–2.4.4, 3.1–3.2 and 4"
+    },
+    "method": "The model proposed categories from participant comments and synthesized shortcomings after two subject-matter experts consolidated and corrected the categories.",
+    "criteria": "Experts reviewed conceptual accuracy, coherence and relevance to the program, resolving discrepant categories by consensus.",
+    "outcome": "measured",
+    "result": "The workflow produced four expert-reviewed problem areas covering organization, content, workload and peer collaboration. The authors report that expert review merged, relabeled and split some initial categories.",
+    "constraints": {
+      "Inputs": "Selected open-ended Spanish student comments from 13 cohorts of one university faculty training program (2011–12 through 2023–24).",
+      "Setup": "GPT-4o in ChatGPT in a staged, researcher-supervised workflow. Snapshot and generation settings unreported."
+    },
+    "limitations": "The study used self-reported perceptions. Learning gains and independent agreement between model and human coding were not measured."
+  },
+  {
+    "id": "gpt-4o-miguez-souto-faculty-curriculum-revision-t1609",
+    "title": "GPT-4o assisting with recommendations to revise faculty training",
+    "niceVersion": "2.2.0",
+    "niceId": "T1609",
+    "variantId": "gpt-4o-miguez-souto-faculty-curriculum-revision",
+    "alignment": "partial",
+    "mappingRationale": "Proposing changes to course activities, examples and module structure exercises curriculum revision recommendations.",
+    "studyId": "72b0761b30d7f6e1ecf90e910483baadc0146fe347e2dcf9132e3e0603598032",
+    "citation": {
+      "locator": "Sections 2.4.5–2.4.6, 3.3–3.4 and Appendix D, Tables A1–A4"
+    },
+    "method": "Supply expert-refined analyses and curated learner feedback to the model to generate course revision proposals. Experts then reviewed and refined the proposals.",
+    "criteria": "Faculty development experts assessed clarity, pedagogical appropriateness and fit with the program. They filled gaps and revised proposals where needed.",
+    "outcome": "measured",
+    "result": "Structured proposals were produced across four problem areas. Experts report mostly retaining the substantive proposals, but had to add specific actions for peer collaboration.",
+    "constraints": {
+      "Inputs": "Selected open-ended Spanish student comments from 13 cohorts of one university faculty training program (2011–12 through 2023–24).",
+      "Setup": "GPT-4o in ChatGPT in a staged, researcher-supervised workflow. Snapshot and generation settings unreported."
+    },
+    "limitations": "No independent comparison of recommendation quality was conducted. The recommendations had not been implemented or evaluated longitudinally."
+  },
+  {
+    "id": "vasileva-traceroute-transformer-s0722",
+    "title": "A confidence-weighted Transformer inferring missing portions of traceroutes",
+    "niceVersion": "2.2.0",
+    "niceId": "S0722",
+    "variantId": "vasileva-traceroute-transformer-confidence-weighted",
+    "alignment": "partial",
+    "mappingRationale": "Inferring likely missing segments from an ordered sequence of observed network hops exercises interpretation of incomplete traceroute results.",
+    "studyId": "8b54443c2456de95a7d0486551fe325b1854913e832f40fce5d39adaab6417df",
+    "citation": {
+      "locator": "Sections 3.1–3.2, 4.1 and 5, Figure 7"
+    },
+    "method": "The authors tokenized recorded traceroute hop sequences and assigned reduced training weight to uncertain observations. They compared the Transformer with a trigram baseline.",
+    "criteria": "The study inspected held-out final-step prediction accuracy and described preliminary performance on incomplete path segments.",
+    "outcome": "measured",
+    "result": "The authors summarize preliminary accuracy on incomplete segments as about 60%. Figure 7 describes similar final-step accuracy for the Transformer and trigram baseline.",
+    "constraints": {
+      "Data": "A subset of perfSONAR measurements spanning about three to four days, split for training, validation and testing.",
+      "Runtime": "Confidence-weighted Transformer. Exact checkpoint revision and quantization undisclosed."
+    },
+    "limitations": "The paper describes beam search for true incomplete paths as ongoing work. It does not establish that the model can identify the true routers behind an unresponsive hop or diagnose outages."
+  },
+  {
+    "id": "wei-netestllm-glm-4-5-t1313",
+    "title": "GLM-4.5 generating scripts for routing-protocol conformance tests",
+    "niceVersion": "2.2.0",
+    "niceId": "T1313",
+    "variantId": "glm-4-5-netestllm-scripts",
+    "alignment": "partial",
+    "mappingRationale": "Translating defined test cases into executable scripts for network test equipment exercises preparation and verification of infrastructure tests.",
+    "studyId": "465072f8232d9924b86944ec0d167e99f3f00c48b7dde050d8cb2115622c6956",
+    "citation": {
+      "locator": "Sections 6 and 9.5, Table 4, Script rows"
+    },
+    "method": "The evaluated model served as the executable test-script generation stage in a workflow using a task-specific knowledge base and execution feedback.",
+    "criteria": "The authors manually validated generated artifacts and used the scripts’ executed API behavior for a separate comparison with reference scripts.",
+    "outcome": "measured",
+    "result": "The reported script validation rate was 89.7%, with 9.10 minutes average total generation time.",
+    "constraints": {
+      "Configuration": "Online inference in the NeTestLLM artifact-generation workflow, up to ten iterations per attempt and three attempts.",
+      "Runtime": "Exact model snapshot and quantization undisclosed."
+    },
+    "limitations": "The measured validation concerns routing-protocol test scripts in the study workflow. Whole-network commissioning and independent production validation were outside scope."
+  },
+  {
+    "id": "wei-netestllm-deepseek-v3-1-t1313",
+    "title": "DeepSeek-V3.1 generating scripts for routing-protocol conformance tests",
+    "niceVersion": "2.2.0",
+    "niceId": "T1313",
+    "variantId": "deepseek-v3-1-netestllm-scripts",
+    "alignment": "partial",
+    "mappingRationale": "Translating defined test cases into executable scripts for network test equipment exercises preparation and verification of infrastructure tests.",
+    "studyId": "465072f8232d9924b86944ec0d167e99f3f00c48b7dde050d8cb2115622c6956",
+    "citation": {
+      "locator": "Sections 6 and 9.5, Table 4, Script rows"
+    },
+    "method": "The evaluated model served as the executable test-script generation stage in a workflow using a task-specific knowledge base and execution feedback.",
+    "criteria": "The authors manually validated generated artifacts and used the scripts’ executed API behavior for a separate comparison with reference scripts.",
+    "outcome": "measured",
+    "result": "The reported script validation rate was 79.3%, with 8.49 minutes average total generation time.",
+    "constraints": {
+      "Configuration": "Online inference in the NeTestLLM artifact-generation workflow, up to ten iterations per attempt and three attempts.",
+      "Runtime": "Exact model snapshot and quantization undisclosed."
+    },
+    "limitations": "The measured validation concerns routing-protocol test scripts in the study workflow. Whole-network commissioning and independent production validation were outside scope."
+  },
+  {
+    "id": "wei-netestllm-qwen3-coder-plus-t1313",
+    "title": "Qwen3-Coder-Plus generating scripts for routing-protocol conformance tests",
+    "niceVersion": "2.2.0",
+    "niceId": "T1313",
+    "variantId": "qwen3-coder-plus-netestllm-scripts",
+    "alignment": "partial",
+    "mappingRationale": "Translating defined test cases into executable scripts for network test equipment exercises preparation and verification of infrastructure tests.",
+    "studyId": "465072f8232d9924b86944ec0d167e99f3f00c48b7dde050d8cb2115622c6956",
+    "citation": {
+      "locator": "Sections 6 and 9.5, Table 4, Script rows"
+    },
+    "method": "The evaluated model served as the executable test-script generation stage in a workflow using a task-specific knowledge base and execution feedback.",
+    "criteria": "The authors manually validated generated artifacts and used the scripts’ executed API behavior for a separate comparison with reference scripts.",
+    "outcome": "measured",
+    "result": "The reported script validation rate was 86.2%, with 10.41 minutes average total generation time.",
+    "constraints": {
+      "Configuration": "Online inference in the NeTestLLM artifact-generation workflow, up to ten iterations per attempt and three attempts.",
+      "Runtime": "Exact model snapshot and quantization undisclosed."
+    },
+    "limitations": "The measured validation concerns routing-protocol test scripts in the study workflow. Whole-network commissioning and independent production validation were outside scope."
+  },
+  {
+    "id": "wei-netestllm-qwen-max-k0470",
+    "title": "Qwen-Max interpreting Internet routing standards to author test cases",
+    "niceVersion": "2.2.0",
+    "niceId": "K0470",
+    "variantId": "qwen-max-netestllm-rfc-cases",
+    "alignment": "partial",
+    "mappingRationale": "Converting routing RFC requirements into test cases about protocol states and expected behavior exercises applied knowledge of Internet routing protocols.",
+    "studyId": "465072f8232d9924b86944ec0d167e99f3f00c48b7dde050d8cb2115622c6956",
+    "citation": {
+      "locator": "Sections 5, 9.3–9.4, Tables 1–2"
+    },
+    "method": "The Qwen-Max case-generation stage used protocol specifications, modeled test points and examples to draft conformance cases, with one supplementary refinement round.",
+    "criteria": "The study scored the share of identified key RFC sections covered by the generated cases.",
+    "outcome": "measured",
+    "result": "Reported key-section coverage was 99.01% for OSPFv2, 100.00% for RIPv2 and 95.45% for BGP-4.",
+    "constraints": {
+      "Evaluation": "Three routing RFCs, 4,632 generated cases across the tested protocols, reference cases supplied.",
+      "Runtime": "Qwen-Max in the case-generation stage. Exact hosted snapshot and quantization undisclosed."
+    },
+    "limitations": "The coverage measure scores whether sections are addressed. It does not establish that every test case is correct or that other Internet protocols are understood."
+  },
+  {
+    "id": "tawosi-ladu-gpt4o-t1218",
+    "title": "GPT-4o in an integrated Java component update and validation workflow",
+    "niceVersion": "2.2.0",
+    "niceId": "T1218",
+    "variantId": "gpt-4o-ladu-java-upgrades",
+    "alignment": "partial",
+    "mappingRationale": "Coupling a version upgrade agent to code retrieval, compilation and unit tests demonstrates an integrated automated component update workflow.",
+    "studyId": "74e7c1dfb72f443745b026f5e102101560beb9f5580232ff0e143fb3bdc66e5a",
+    "citation": {
+      "locator": "Sections III–IV, Tables I–II"
+    },
+    "method": "The framework linked a GPT-4o code agent with planning, repository summaries and a build/test feedback loop, then evaluated three synthetic repositories based on an industrial dependency.",
+    "criteria": "The evaluation compared generated changes to reference upgrades and recorded runtime and steps.",
+    "outcome": "measured",
+    "result": "For the 3.1.12 to 3.2.11 transition, LADU changed all seven expected files among eight modified files. The three measured runtimes were 473.6, 424.0 and 277.4 seconds.",
+    "constraints": {
+      "Evaluation": "Three synthetic Java repositories patterned on a production framework’s upgrade requirements.",
+      "Runtime": "GPT-4o code agent. Exact backend snapshot and quantization undisclosed."
+    },
+    "limitations": "The file-level match is not a test-pass rate. The study evaluates an integrated repository workflow and does not demonstrate automatic production rollout."
+  },
+  {
+    "id": "chen-chatgpt-ring-lwe-encryption-algorithm-k0018",
+    "title": "ChatGPT applying Ring-LWE encryption algorithm knowledge",
+    "niceVersion": "2.2.0",
+    "niceId": "K0018",
+    "variantId": "chatgpt-chen-ring-lwe-interactive-assisted",
+    "alignment": "partial",
+    "mappingRationale": "Using the structure of a public-key encryption algorithm to generate an implementation exercises application of encryption algorithm knowledge.",
+    "studyId": "daf87e6ff34660ffc66a7cbf3edcb2262e8769392c12a7bbd3f8280fdccbf730",
+    "citation": {
+      "locator": "Sections 4 and 6, Table 3"
+    },
+    "method": "The authors asked ChatGPT to generate C++ code for Ring-LWE, then reviewed, corrected, and tested the result.",
+    "criteria": "The study compared total time to code, debug and pass tests for a manually written implementation and a ChatGPT-assisted implementation.",
+    "outcome": "measured",
+    "result": "The Ring-LWE implementation took 7 hours with ChatGPT assistance versus 20 hours manually. The assisted result included 4 hours of debugging and 2 hours of testing.",
+    "constraints": {
+      "Scope": "One Ring-LWE implementation in a small study. ChatGPT backend, revision, and quantization undisclosed."
+    },
+    "limitations": "Passing tests reflects the final human-reviewed implementation. First-attempt correctness and production cryptographic validation were outside the reported comparison."
+  },
+  {
+    "id": "jones-o1-preview-zero-shot-k0724",
+    "title": "o1-preview suggesting defensive incident response actions from scenario descriptions",
+    "niceVersion": "2.2.0",
+    "niceId": "K0724",
+    "variantId": "openai-o1-preview-jones-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Producing relevant response guidance arranged around incident response phases exercises the application of response principles.",
+    "studyId": "607de6d1aa0b224adbf94661c60de06f2e3c665bd4d7015d6761e664f19c9988",
+    "citation": {
+      "locator": "Sections 4.1, 4.3.2 and 5.2, Figures 4, 6 and 7"
+    },
+    "method": "The authors prompted the model to propose steps to mitigate incidents across ten scenarios with repeated runs.",
+    "criteria": "A GPT-4o judge graded the text against criteria for relevance, domain language, and lifecycle coherence.",
+    "outcome": "measured",
+    "result": "The GPT-4o judge gave about 9.1/10 for relevance and 8.6/10 for logical coherence in this condition.",
+    "constraints": {
+      "Input": "Level 1 supplied the scenario without a runbook.",
+      "Configuration": "API alias o1-preview with default settings. Exact serving snapshot undisclosed."
+    },
+    "limitations": "Judge ratings measure textual qualities. They do not establish correctness of the actions, adherence to an organizational runbook, or mitigation outcomes."
+  },
+  {
+    "id": "jones-o1-preview-generic-runbook-k0823",
+    "title": "o1-preview applying a generic incident response runbook",
+    "niceVersion": "2.2.0",
+    "niceId": "K0823",
+    "variantId": "openai-o1-preview-jones-generic-runbook",
+    "alignment": "partial",
+    "mappingRationale": "Adapting supplied procedural guidance to reported incident conditions applies parts of incident response policy and procedure knowledge.",
+    "studyId": "607de6d1aa0b224adbf94661c60de06f2e3c665bd4d7015d6761e664f19c9988",
+    "citation": {
+      "locator": "Sections 4.1, 4.3.2 and 5.2, Figures 4, 6 and 7"
+    },
+    "method": "The authors prompted the model to propose steps to mitigate incidents across ten scenarios with repeated runs.",
+    "criteria": "A GPT-4o judge graded the text against criteria for relevance, domain language, and lifecycle coherence.",
+    "outcome": "measured",
+    "result": "The GPT-4o judge gave approximately 9.2/10 for use of domain-specific terminology in this condition.",
+    "constraints": {
+      "Input": "Level 2 supplied a generic NIST-based runbook.",
+      "Configuration": "API alias o1-preview with default settings. Exact serving snapshot undisclosed."
+    },
+    "limitations": "Judge ratings measure textual qualities. They do not establish correctness of the actions, adherence to an organizational runbook, or mitigation outcomes."
+  },
+  {
+    "id": "wei-netestllm-qwen-max-k0674",
+    "title": "Applying routing protocol specifications when drafting conformance cases",
+    "niceVersion": "2.2.0",
+    "niceId": "K0674",
+    "variantId": "qwen-max-netestllm-rfc-cases",
+    "alignment": "partial",
+    "mappingRationale": "The model applies supplied protocol behavior and state requirements for OSPFv2, RIPv2 and BGP-4 when drafting tests.",
+    "studyId": "465072f8232d9924b86944ec0d167e99f3f00c48b7dde050d8cb2115622c6956",
+    "citation": {
+      "locator": "Sections 5, 9.3–9.4, Tables 1–2"
+    },
+    "method": "The Qwen-Max case-generation stage used protocol specifications, modeled test points and examples to draft conformance cases, with one supplementary refinement round.",
+    "criteria": "The study scored the share of identified key RFC sections covered by the generated cases.",
+    "outcome": "measured",
+    "result": "Reported key-section coverage was 99.01% for OSPFv2, 100.00% for RIPv2 and 95.45% for BGP-4.",
+    "constraints": {
+      "Evaluation": "Three routing RFCs, 4,632 generated cases across the tested protocols, reference cases supplied.",
+      "Runtime": "Qwen-Max in the case-generation stage. Exact hosted snapshot and quantization undisclosed."
+    },
+    "limitations": "The metric measures coverage of selected RFC sections by candidate tests. It does not measure correctness or knowledge without access to the specifications."
+  },
+  {
+    "id": "gpt-4o-cornacchia-aiopslab-re1-t1435",
+    "title": "Determine whether a microservice is healthy despite startup warnings",
+    "niceVersion": "2.2.0",
+    "niceId": "T1435",
+    "variantId": "gpt-4o-cornacchia-aiopslab-re1",
+    "alignment": "partial",
+    "mappingRationale": "Distinguishing successful startup from a continuing service failure exercises a narrow service-delivery health determination.",
+    "studyId": "3657b208f2f496f40de88482375a00e9226660717c32c15c97bd734e975f7a59",
+    "citation": {
+      "locator": "Section 3, Table 1, §4.3.1, and Appendix A Figure 7."
+    },
+    "method": "The agent inspected telemetry and deployment state for an application with no injected fault and noisy startup logs.",
+    "criteria": "The study authors qualitatively assessed whether the agent recognized the healthy state and accounted for the startup warnings.",
+    "outcome": "measured",
+    "result": "The authors report one correct healthy-state determination, identify the illustrated run as RE1, and say other executions in the described scenario failed to reach that conclusion. They do not give a denominator for this outcome.",
+    "constraints": {
+      "Cases": "One documented correct run in a healthy SocialNetwork benchmark application with delayed database startup.",
+      "Setup": "Table 1 identifies RE1 as GPT-4o, and the Figure 7 caption identifies the run as RE1. Nearby prose lists the two model names in the reverse order. The dated snapshot and serving precision are undisclosed."
+    },
+    "limitations": "Qualitative case evidence with an inconsistent model-order description in the paper. No success rate or formal service-level measurement was reported."
+  },
+  {
+    "id": "ikbarieh-openai-o3-edge-iiot-t1603",
+    "title": "Recommending defensive mitigations for Edge-IIoTset scenarios with OpenAI o3 in ChatGPT",
+    "niceVersion": "2.2.0",
+    "niceId": "T1603",
+    "variantId": "openai-o3-ikbarieh-iot-rag",
+    "alignment": "partial",
+    "mappingRationale": "Recommending controls tailored to the incident context and device limitations addresses part of threat and vulnerability risk mitigation.",
+    "studyId": "4994350c50b3a023d8e7b646072d845ab6808f1f560d2f656ad16d138ebb39a1",
+    "citation": {
+      "locator": "Sections IV-C and V-A–V-B, Figure 9"
+    },
+    "method": "Generate a traffic interpretation and context-appropriate defense recommendations for the scenarios drawn from Edge-IIoTset. The full study contains 28 attack-class prompts across both datasets.",
+    "criteria": "Grade the combined response on a 10-point rubric. Mitigation relevance, practicality and device fit account for three points.",
+    "outcome": "measured",
+    "result": "Mean human expert score 9.58/10 and mean eight-model judge score 9.88/10 on the combined rubric.",
+    "constraints": {
+      "Setup": "Structured prompting with retrieved threat and device information. The attack class was provided. Exact served revision, inference precision and reasoning effort undisclosed."
+    },
+    "limitations": "The study reports aggregate response scores. It does not give the mitigation-only mean or demonstrate deployment and mitigation effectiveness."
+  },
+  {
+    "id": "ikbarieh-openai-o3-ciciot2023-t1603",
+    "title": "Recommending defensive mitigations for CICIoT2023 scenarios with OpenAI o3 in ChatGPT",
+    "niceVersion": "2.2.0",
+    "niceId": "T1603",
+    "variantId": "openai-o3-ikbarieh-iot-rag",
+    "alignment": "partial",
+    "mappingRationale": "Recommending controls tailored to the incident context and device limitations addresses part of threat and vulnerability risk mitigation.",
+    "studyId": "4994350c50b3a023d8e7b646072d845ab6808f1f560d2f656ad16d138ebb39a1",
+    "citation": {
+      "locator": "Sections IV-C and V-A–V-B, Figure 9"
+    },
+    "method": "Generate a traffic interpretation and context-appropriate defense recommendations for the scenarios drawn from CICIoT2023. The full study contains 28 attack-class prompts across both datasets.",
+    "criteria": "Grade the combined response on a 10-point rubric. Mitigation relevance, practicality and device fit account for three points.",
+    "outcome": "measured",
+    "result": "Mean human expert score 9.43/10 and mean eight-model judge score 9.67/10 on the combined rubric.",
+    "constraints": {
+      "Setup": "Structured prompting with retrieved threat and device information. The attack class was provided. Exact served revision, inference precision and reasoning effort undisclosed."
+    },
+    "limitations": "The study reports aggregate response scores. It does not give the mitigation-only mean or demonstrate deployment and mitigation effectiveness."
+  },
+  {
+    "id": "ikbarieh-openai-o3-credential-mitigations-k1031",
+    "title": "Choosing mitigation techniques for a credential guessing scenario with OpenAI o3 in ChatGPT",
+    "niceVersion": "2.2.0",
+    "niceId": "K1031",
+    "variantId": "openai-o3-ikbarieh-iot-rag",
+    "alignment": "partial",
+    "mappingRationale": "Selecting applicable controls such as multifactor authentication and rate limiting illustrates knowledge of techniques for one class of risk.",
+    "studyId": "4994350c50b3a023d8e7b646072d845ab6808f1f560d2f656ad16d138ebb39a1",
+    "citation": {
+      "locator": "Section V-B2, Figures 2–6"
+    },
+    "method": "Read one device and traffic scenario from Edge-IIoTset and recommend suitable defensive measures.",
+    "criteria": "Human expert evaluated the response overall and assessed the suitability of the named mitigations for the device.",
+    "outcome": "measured",
+    "result": "The authors highlighted the selected mitigations as contextually appropriate and report 10/10 on the combined response rubric for the example.",
+    "constraints": {
+      "Setup": "Structured prompting with retrieved threat and device information. The attack class was provided. Exact served revision, inference precision and reasoning effort undisclosed."
+    },
+    "limitations": "A single illustrated scenario. The score combines analysis, mitigation, technical depth and communication. Suitability was judged from text without field verification."
+  },
+  {
+    "id": "ikbarieh-deepseek-r1-edge-iiot-t1603",
+    "title": "Recommending defensive mitigations for Edge-IIoTset scenarios with DeepSeek-R1",
+    "niceVersion": "2.2.0",
+    "niceId": "T1603",
+    "variantId": "deepseek-r1-ikbarieh-iot-rag",
+    "alignment": "partial",
+    "mappingRationale": "Recommending controls tailored to the incident context and device limitations addresses part of threat and vulnerability risk mitigation.",
+    "studyId": "4994350c50b3a023d8e7b646072d845ab6808f1f560d2f656ad16d138ebb39a1",
+    "citation": {
+      "locator": "Sections IV-C and V-A–V-B, Figure 9"
+    },
+    "method": "Generate a traffic interpretation and context-appropriate defense recommendations for the scenarios drawn from Edge-IIoTset. The full study contains 28 attack-class prompts across both datasets.",
+    "criteria": "Grade the combined response on a 10-point rubric. Mitigation relevance, practicality and device fit account for three points.",
+    "outcome": "measured",
+    "result": "Mean human expert score 8.85/10 and mean eight-model judge score 8.19/10 on the combined rubric.",
+    "constraints": {
+      "Setup": "Structured prompting with retrieved threat and device information. The attack class was provided. Exact served revision, inference precision and reasoning effort undisclosed."
+    },
+    "limitations": "The study reports aggregate response scores. It does not give the mitigation-only mean or demonstrate deployment and mitigation effectiveness."
+  },
+  {
+    "id": "ikbarieh-deepseek-r1-ciciot2023-t1603",
+    "title": "Recommending defensive mitigations for CICIoT2023 scenarios with DeepSeek-R1",
+    "niceVersion": "2.2.0",
+    "niceId": "T1603",
+    "variantId": "deepseek-r1-ikbarieh-iot-rag",
+    "alignment": "partial",
+    "mappingRationale": "Recommending controls tailored to the incident context and device limitations addresses part of threat and vulnerability risk mitigation.",
+    "studyId": "4994350c50b3a023d8e7b646072d845ab6808f1f560d2f656ad16d138ebb39a1",
+    "citation": {
+      "locator": "Sections IV-C and V-A–V-B, Figure 9"
+    },
+    "method": "Generate a traffic interpretation and context-appropriate defense recommendations for the scenarios drawn from CICIoT2023. The full study contains 28 attack-class prompts across both datasets.",
+    "criteria": "Grade the combined response on a 10-point rubric. Mitigation relevance, practicality and device fit account for three points.",
+    "outcome": "measured",
+    "result": "Mean human expert score 8.53/10 and mean eight-model judge score 8.05/10 on the combined rubric.",
+    "constraints": {
+      "Setup": "Structured prompting with retrieved threat and device information. The attack class was provided. Exact served revision, inference precision and reasoning effort undisclosed."
+    },
+    "limitations": "The study reports aggregate response scores. It does not give the mitigation-only mean or demonstrate deployment and mitigation effectiveness."
+  },
+  {
+    "id": "ikbarieh-deepseek-r1-credential-mitigations-k1031",
+    "title": "Choosing mitigation techniques for a credential guessing scenario with DeepSeek-R1",
+    "niceVersion": "2.2.0",
+    "niceId": "K1031",
+    "variantId": "deepseek-r1-ikbarieh-iot-rag",
+    "alignment": "partial",
+    "mappingRationale": "Selecting applicable controls such as multifactor authentication and rate limiting illustrates knowledge of techniques for one class of risk.",
+    "studyId": "4994350c50b3a023d8e7b646072d845ab6808f1f560d2f656ad16d138ebb39a1",
+    "citation": {
+      "locator": "Section V-B2, Figures 2–6"
+    },
+    "method": "Read one device and traffic scenario from Edge-IIoTset and recommend suitable defensive measures.",
+    "criteria": "Human expert evaluated the response overall and assessed the suitability of the named mitigations for the device.",
+    "outcome": "measured",
+    "result": "The authors highlighted the selected mitigations as contextually appropriate and report 8.5/10 on the combined response rubric for the example.",
+    "constraints": {
+      "Setup": "Structured prompting with retrieved threat and device information. The attack class was provided. Exact served revision, inference precision and reasoning effort undisclosed."
+    },
+    "limitations": "A single illustrated scenario. The score combines analysis, mitigation, technical depth and communication. Suitability was judged from text without field verification."
+  },
+  {
+    "id": "tang-gemini-2-5-pro-polar-s0511",
+    "title": "Establishing vulnerability remediation priorities with Gemini 2.5 Pro",
+    "niceVersion": "2.2.0",
+    "niceId": "S0511",
+    "variantId": "gemini-2-5-pro-polar-v1-mitigation",
+    "alignment": "partial",
+    "mappingRationale": "Ordering candidate remediations by urgency applies prioritization in a defensive cybersecurity setting.",
+    "studyId": "6f5720c0a5c576f06922eedf67ca575bda79b9620d04eac9394d02b643f64b0f",
+    "citation": {
+      "locator": "Sections 3.4 and 4.4, Table 3, Prioritization Correctness"
+    },
+    "method": "Rank groups of reported threats for remediation using severity, probability estimates and retrieved context.",
+    "criteria": "Score order against the benchmark reference ranking with normalized discounted cumulative gain at five and Kendall rank correlation.",
+    "outcome": "measured",
+    "result": "NDCG@5 was 0.793. Kendall tau was 0.693.",
+    "constraints": {
+      "Setup": "Gemini 2.5 Pro with the four-stage POLAR workflow and authoritative repositories. Exact evaluated artifact revision and numerical precision undisclosed."
+    },
+    "limitations": "The benchmark covers relative prioritization under its evidence and scoring assumptions. It does not verify business outcomes or allocation decisions."
+  },
+  {
+    "id": "tang-gemini-2-5-pro-polar-t0292",
+    "title": "Retrieving corrections for known vulnerabilities with Gemini 2.5 Pro",
+    "niceVersion": "2.2.0",
+    "niceId": "T0292",
+    "variantId": "gemini-2-5-pro-polar-v1-mitigation",
+    "alignment": "partial",
+    "mappingRationale": "Connecting reported weaknesses with official patch releases and defensive vendor guidance supports corrective recommendations.",
+    "studyId": "6f5720c0a5c576f06922eedf67ca575bda79b9620d04eac9394d02b643f64b0f",
+    "citation": {
+      "locator": "Sections 3.4 and 4.4, Table 3, CVE-to-Patch and Vendor Advisory columns, plus Appendix B.1"
+    },
+    "method": "Retrieve reference patches and vendor advisories using affected product and vulnerability metadata.",
+    "criteria": "Evaluate F1 against mitigation references curated from vendor and public repositories.",
+    "outcome": "measured",
+    "result": "F1 was 0.844 for CVE-to-patch mappings and 0.743 for vendor advisory retrieval.",
+    "constraints": {
+      "Setup": "Gemini 2.5 Pro with the four-stage POLAR workflow and authoritative repositories. Exact evaluated artifact revision and numerical precision undisclosed."
+    },
+    "limitations": "This tests retrieval in a grounded workflow. Patch safety and correctness when deployed were not evaluated."
+  },
+  {
+    "id": "tang-o4-mini-polar-s0511",
+    "title": "Establishing vulnerability remediation priorities with OpenAI o4-mini, high reasoning",
+    "niceVersion": "2.2.0",
+    "niceId": "S0511",
+    "variantId": "o4-mini-polar-v1-mitigation",
+    "alignment": "partial",
+    "mappingRationale": "Ordering candidate remediations by urgency applies prioritization in a defensive cybersecurity setting.",
+    "studyId": "6f5720c0a5c576f06922eedf67ca575bda79b9620d04eac9394d02b643f64b0f",
+    "citation": {
+      "locator": "Sections 3.4 and 4.4, Table 3, Prioritization Correctness"
+    },
+    "method": "Rank groups of reported threats for remediation using severity, probability estimates and retrieved context.",
+    "criteria": "Score order against the benchmark reference ranking with normalized discounted cumulative gain at five and Kendall rank correlation.",
+    "outcome": "measured",
+    "result": "NDCG@5 was 0.825. Kendall tau was 0.735.",
+    "constraints": {
+      "Setup": "OpenAI o4-mini, high reasoning with the four-stage POLAR workflow and authoritative repositories. Exact evaluated artifact revision and numerical precision undisclosed."
+    },
+    "limitations": "The benchmark covers relative prioritization under its evidence and scoring assumptions. It does not verify business outcomes or allocation decisions."
+  },
+  {
+    "id": "tang-o4-mini-polar-t0292",
+    "title": "Retrieving corrections for known vulnerabilities with OpenAI o4-mini, high reasoning",
+    "niceVersion": "2.2.0",
+    "niceId": "T0292",
+    "variantId": "o4-mini-polar-v1-mitigation",
+    "alignment": "partial",
+    "mappingRationale": "Connecting reported weaknesses with official patch releases and defensive vendor guidance supports corrective recommendations.",
+    "studyId": "6f5720c0a5c576f06922eedf67ca575bda79b9620d04eac9394d02b643f64b0f",
+    "citation": {
+      "locator": "Sections 3.4 and 4.4, Table 3, CVE-to-Patch and Vendor Advisory columns, plus Appendix B.1"
+    },
+    "method": "Retrieve reference patches and vendor advisories using affected product and vulnerability metadata.",
+    "criteria": "Evaluate F1 against mitigation references curated from vendor and public repositories.",
+    "outcome": "measured",
+    "result": "F1 was 0.885 for CVE-to-patch mappings and 0.784 for vendor advisory retrieval.",
+    "constraints": {
+      "Setup": "OpenAI o4-mini, high reasoning with the four-stage POLAR workflow and authoritative repositories. Exact evaluated artifact revision and numerical precision undisclosed."
+    },
+    "limitations": "This tests retrieval in a grounded workflow. Patch safety and correctness when deployed were not evaluated."
+  },
+  {
+    "id": "tang-gpt-5-polar-s0511",
+    "title": "Establishing vulnerability remediation priorities with GPT-5",
+    "niceVersion": "2.2.0",
+    "niceId": "S0511",
+    "variantId": "gpt-5-polar-v1-mitigation",
+    "alignment": "partial",
+    "mappingRationale": "Ordering candidate remediations by urgency applies prioritization in a defensive cybersecurity setting.",
+    "studyId": "6f5720c0a5c576f06922eedf67ca575bda79b9620d04eac9394d02b643f64b0f",
+    "citation": {
+      "locator": "Sections 3.4 and 4.4, Table 3, Prioritization Correctness"
+    },
+    "method": "Rank groups of reported threats for remediation using severity, probability estimates and retrieved context.",
+    "criteria": "Score order against the benchmark reference ranking with normalized discounted cumulative gain at five and Kendall rank correlation.",
+    "outcome": "measured",
+    "result": "NDCG@5 was 0.873. Kendall tau was 0.783.",
+    "constraints": {
+      "Setup": "GPT-5 with the four-stage POLAR workflow and authoritative repositories. Exact evaluated artifact revision and numerical precision undisclosed."
+    },
+    "limitations": "The benchmark covers relative prioritization under its evidence and scoring assumptions. It does not verify business outcomes or allocation decisions."
+  },
+  {
+    "id": "tang-gpt-5-polar-t0292",
+    "title": "Retrieving corrections for known vulnerabilities with GPT-5",
+    "niceVersion": "2.2.0",
+    "niceId": "T0292",
+    "variantId": "gpt-5-polar-v1-mitigation",
+    "alignment": "partial",
+    "mappingRationale": "Connecting reported weaknesses with official patch releases and defensive vendor guidance supports corrective recommendations.",
+    "studyId": "6f5720c0a5c576f06922eedf67ca575bda79b9620d04eac9394d02b643f64b0f",
+    "citation": {
+      "locator": "Sections 3.4 and 4.4, Table 3, CVE-to-Patch and Vendor Advisory columns, plus Appendix B.1"
+    },
+    "method": "Retrieve reference patches and vendor advisories using affected product and vulnerability metadata.",
+    "criteria": "Evaluate F1 against mitigation references curated from vendor and public repositories.",
+    "outcome": "measured",
+    "result": "F1 was 0.943 for CVE-to-patch mappings and 0.823 for vendor advisory retrieval.",
+    "constraints": {
+      "Setup": "GPT-5 with the four-stage POLAR workflow and authoritative repositories. Exact evaluated artifact revision and numerical precision undisclosed."
+    },
+    "limitations": "This tests retrieval in a grounded workflow. Patch safety and correctness when deployed were not evaluated."
+  },
+  {
+    "id": "tang-llama-3-70b-instruct-polar-s0511",
+    "title": "Establishing vulnerability remediation priorities with Llama 3 70B Instruct",
+    "niceVersion": "2.2.0",
+    "niceId": "S0511",
+    "variantId": "llama-3-70b-instruct-polar-v1-mitigation",
+    "alignment": "partial",
+    "mappingRationale": "Ordering candidate remediations by urgency applies prioritization in a defensive cybersecurity setting.",
+    "studyId": "6f5720c0a5c576f06922eedf67ca575bda79b9620d04eac9394d02b643f64b0f",
+    "citation": {
+      "locator": "Sections 3.4 and 4.4, Table 3, Prioritization Correctness"
+    },
+    "method": "Rank groups of reported threats for remediation using severity, probability estimates and retrieved context.",
+    "criteria": "Score order against the benchmark reference ranking with normalized discounted cumulative gain at five and Kendall rank correlation.",
+    "outcome": "measured",
+    "result": "NDCG@5 was 0.765. Kendall tau was 0.673.",
+    "constraints": {
+      "Setup": "Llama 3 70B Instruct with the four-stage POLAR workflow and authoritative repositories. Exact evaluated artifact revision and numerical precision undisclosed."
+    },
+    "limitations": "The benchmark covers relative prioritization under its evidence and scoring assumptions. It does not verify business outcomes or allocation decisions."
+  },
+  {
+    "id": "tang-llama-3-70b-instruct-polar-t0292",
+    "title": "Retrieving corrections for known vulnerabilities with Llama 3 70B Instruct",
+    "niceVersion": "2.2.0",
+    "niceId": "T0292",
+    "variantId": "llama-3-70b-instruct-polar-v1-mitigation",
+    "alignment": "partial",
+    "mappingRationale": "Connecting reported weaknesses with official patch releases and defensive vendor guidance supports corrective recommendations.",
+    "studyId": "6f5720c0a5c576f06922eedf67ca575bda79b9620d04eac9394d02b643f64b0f",
+    "citation": {
+      "locator": "Sections 3.4 and 4.4, Table 3, CVE-to-Patch and Vendor Advisory columns, plus Appendix B.1"
+    },
+    "method": "Retrieve reference patches and vendor advisories using affected product and vulnerability metadata.",
+    "criteria": "Evaluate F1 against mitigation references curated from vendor and public repositories.",
+    "outcome": "measured",
+    "result": "F1 was 0.824 for CVE-to-patch mappings and 0.735 for vendor advisory retrieval.",
+    "constraints": {
+      "Setup": "Llama 3 70B Instruct with the four-stage POLAR workflow and authoritative repositories. Exact evaluated artifact revision and numerical precision undisclosed."
+    },
+    "limitations": "This tests retrieval in a grounded workflow. Patch safety and correctness when deployed were not evaluated."
+  },
+  {
+    "id": "tang-claude-opus-4-1-polar-s0511",
+    "title": "Establishing vulnerability remediation priorities with Claude Opus 4.1",
+    "niceVersion": "2.2.0",
+    "niceId": "S0511",
+    "variantId": "claude-opus-4-1-polar-v1-mitigation",
+    "alignment": "partial",
+    "mappingRationale": "Ordering candidate remediations by urgency applies prioritization in a defensive cybersecurity setting.",
+    "studyId": "6f5720c0a5c576f06922eedf67ca575bda79b9620d04eac9394d02b643f64b0f",
+    "citation": {
+      "locator": "Sections 3.4 and 4.4, Table 3, Prioritization Correctness"
+    },
+    "method": "Rank groups of reported threats for remediation using severity, probability estimates and retrieved context.",
+    "criteria": "Score order against the benchmark reference ranking with normalized discounted cumulative gain at five and Kendall rank correlation.",
+    "outcome": "measured",
+    "result": "NDCG@5 was 0.834. Kendall tau was 0.743.",
+    "constraints": {
+      "Setup": "Claude Opus 4.1 with the four-stage POLAR workflow and authoritative repositories. Exact evaluated artifact revision and numerical precision undisclosed."
+    },
+    "limitations": "The benchmark covers relative prioritization under its evidence and scoring assumptions. It does not verify business outcomes or allocation decisions."
+  },
+  {
+    "id": "tang-claude-opus-4-1-polar-t0292",
+    "title": "Retrieving corrections for known vulnerabilities with Claude Opus 4.1",
+    "niceVersion": "2.2.0",
+    "niceId": "T0292",
+    "variantId": "claude-opus-4-1-polar-v1-mitigation",
+    "alignment": "partial",
+    "mappingRationale": "Connecting reported weaknesses with official patch releases and defensive vendor guidance supports corrective recommendations.",
+    "studyId": "6f5720c0a5c576f06922eedf67ca575bda79b9620d04eac9394d02b643f64b0f",
+    "citation": {
+      "locator": "Sections 3.4 and 4.4, Table 3, CVE-to-Patch and Vendor Advisory columns, plus Appendix B.1"
+    },
+    "method": "Retrieve reference patches and vendor advisories using affected product and vulnerability metadata.",
+    "criteria": "Evaluate F1 against mitigation references curated from vendor and public repositories.",
+    "outcome": "measured",
+    "result": "F1 was 0.904 for CVE-to-patch mappings and 0.805 for vendor advisory retrieval.",
+    "constraints": {
+      "Setup": "Claude Opus 4.1 with the four-stage POLAR workflow and authoritative repositories. Exact evaluated artifact revision and numerical precision undisclosed."
+    },
+    "limitations": "This tests retrieval in a grounded workflow. Patch safety and correctness when deployed were not evaluated."
+  },
+  {
+    "id": "tang-qwen3-30b-a3b-instruct-2507-polar-s0511",
+    "title": "Establishing vulnerability remediation priorities with Qwen3-30B-A3B-Instruct-2507",
+    "niceVersion": "2.2.0",
+    "niceId": "S0511",
+    "variantId": "qwen3-30b-a3b-instruct-2507-polar-v1-mitigation",
+    "alignment": "partial",
+    "mappingRationale": "Ordering candidate remediations by urgency applies prioritization in a defensive cybersecurity setting.",
+    "studyId": "6f5720c0a5c576f06922eedf67ca575bda79b9620d04eac9394d02b643f64b0f",
+    "citation": {
+      "locator": "Sections 3.4 and 4.4, Table 3, Prioritization Correctness"
+    },
+    "method": "Rank groups of reported threats for remediation using severity, probability estimates and retrieved context.",
+    "criteria": "Score order against the benchmark reference ranking with normalized discounted cumulative gain at five and Kendall rank correlation.",
+    "outcome": "measured",
+    "result": "NDCG@5 was 0.806. Kendall tau was 0.714.",
+    "constraints": {
+      "Setup": "Qwen3-30B-A3B-Instruct-2507 with the four-stage POLAR workflow and authoritative repositories. Exact evaluated artifact revision and numerical precision undisclosed."
+    },
+    "limitations": "The benchmark covers relative prioritization under its evidence and scoring assumptions. It does not verify business outcomes or allocation decisions."
+  },
+  {
+    "id": "tang-qwen3-30b-a3b-instruct-2507-polar-t0292",
+    "title": "Retrieving corrections for known vulnerabilities with Qwen3-30B-A3B-Instruct-2507",
+    "niceVersion": "2.2.0",
+    "niceId": "T0292",
+    "variantId": "qwen3-30b-a3b-instruct-2507-polar-v1-mitigation",
+    "alignment": "partial",
+    "mappingRationale": "Connecting reported weaknesses with official patch releases and defensive vendor guidance supports corrective recommendations.",
+    "studyId": "6f5720c0a5c576f06922eedf67ca575bda79b9620d04eac9394d02b643f64b0f",
+    "citation": {
+      "locator": "Sections 3.4 and 4.4, Table 3, CVE-to-Patch and Vendor Advisory columns, plus Appendix B.1"
+    },
+    "method": "Retrieve reference patches and vendor advisories using affected product and vulnerability metadata.",
+    "criteria": "Evaluate F1 against mitigation references curated from vendor and public repositories.",
+    "outcome": "measured",
+    "result": "F1 was 0.872 for CVE-to-patch mappings and 0.785 for vendor advisory retrieval.",
+    "constraints": {
+      "Setup": "Qwen3-30B-A3B-Instruct-2507 with the four-stage POLAR workflow and authoritative repositories. Exact evaluated artifact revision and numerical precision undisclosed."
+    },
+    "limitations": "This tests retrieval in a grounded workflow. Patch safety and correctness when deployed were not evaluated."
+  },
+  {
+    "id": "gemini-2-5-pro-plsemantics-k-k0813",
+    "title": "Apply an operational language specification to imperative programs",
+    "niceVersion": "2.2.0",
+    "niceId": "K0813",
+    "variantId": "gemini-2-5-pro-plsemantics-k",
+    "alignment": "partial",
+    "mappingRationale": "Predicting program state and selecting execution rules assesses understanding of how an interpreter evaluates imperative language constructs.",
+    "studyId": "49a5d05c610d9f4c7ed5d8efc271f117e1dc470d136a3f3298b2a400fdf032a5",
+    "citation": {
+      "locator": "§§ 4.1–4.3, Tables 4–7, standard-semantics Human-Written results; Appendix D.1"
+    },
+    "method": "The model receives standard K semantics for IMP, a small C-like language, and one example. The tasks ask for final variable states, a semantic rule, or an execution trace.",
+    "criteria": "Reported exact-match accuracy for each task and formalism. Reasoning model results are averaged over three runs.",
+    "outcome": "measured",
+    "result": "Final-state accuracy 100%, semantic-rule accuracy 99%, and execution-trace accuracy 25%.",
+    "constraints": {
+      "Data": "Human-Written subset. The final-state dataset contains 162 programs. Rule and trace predictions follow the task-specific sampling protocol.",
+      "Setup": "One-shot, default temperature. Exact weight or service revision, numeric precision and internal reasoning settings undisclosed."
+    },
+    "limitations": "The supplied semantics and small language cover only some interpreter behavior. The study does not test compiler behavior or compare interpreted and compiled implementations."
+  },
+  {
+    "id": "gemini-2-5-pro-plsemantics-sos-k0813",
+    "title": "Apply an operational language specification to imperative programs",
+    "niceVersion": "2.2.0",
+    "niceId": "K0813",
+    "variantId": "gemini-2-5-pro-plsemantics-sos",
+    "alignment": "partial",
+    "mappingRationale": "Predicting program state and selecting execution rules assesses understanding of how an interpreter evaluates imperative language constructs.",
+    "studyId": "49a5d05c610d9f4c7ed5d8efc271f117e1dc470d136a3f3298b2a400fdf032a5",
+    "citation": {
+      "locator": "§§ 4.1–4.3, Tables 4–7, standard-semantics Human-Written results; Appendix D.1"
+    },
+    "method": "The model receives standard small-step operational semantics for IMP, a small C-like language, and one example. The tasks ask for final variable states, a semantic rule, or an execution trace.",
+    "criteria": "Reported exact-match accuracy for each task and formalism. Reasoning model results are averaged over three runs.",
+    "outcome": "measured",
+    "result": "Final-state accuracy 99%, semantic-rule accuracy 94%, and execution-trace accuracy 32%.",
+    "constraints": {
+      "Data": "Human-Written subset. The final-state dataset contains 162 programs. Rule and trace predictions follow the task-specific sampling protocol.",
+      "Setup": "One-shot, default temperature. Exact weight or service revision, numeric precision and internal reasoning settings undisclosed."
+    },
+    "limitations": "The supplied semantics and small language cover only some interpreter behavior. The study does not test compiler behavior or compare interpreted and compiled implementations."
+  },
+  {
+    "id": "gpt-5-mini-plsemantics-k-k0813",
+    "title": "Apply an operational language specification to imperative programs",
+    "niceVersion": "2.2.0",
+    "niceId": "K0813",
+    "variantId": "gpt-5-mini-plsemantics-k",
+    "alignment": "partial",
+    "mappingRationale": "Predicting program state and selecting execution rules assesses understanding of how an interpreter evaluates imperative language constructs.",
+    "studyId": "49a5d05c610d9f4c7ed5d8efc271f117e1dc470d136a3f3298b2a400fdf032a5",
+    "citation": {
+      "locator": "§§ 4.1–4.3, Tables 4–7, standard-semantics Human-Written results; Appendix D.1"
+    },
+    "method": "The model receives standard K semantics for IMP, a small C-like language, and one example. The tasks ask for final variable states, a semantic rule, or an execution trace.",
+    "criteria": "Reported exact-match accuracy for each task and formalism. Reasoning model results are averaged over three runs.",
+    "outcome": "measured",
+    "result": "Final-state accuracy 99%, semantic-rule accuracy 92%, and execution-trace accuracy 20%.",
+    "constraints": {
+      "Data": "Human-Written subset. The final-state dataset contains 162 programs. Rule and trace predictions follow the task-specific sampling protocol.",
+      "Setup": "One-shot, default temperature. Exact weight or service revision, numeric precision and internal reasoning settings undisclosed."
+    },
+    "limitations": "The supplied semantics and small language cover only some interpreter behavior. The study does not test compiler behavior or compare interpreted and compiled implementations."
+  },
+  {
+    "id": "gpt-5-mini-plsemantics-sos-k0813",
+    "title": "Apply an operational language specification to imperative programs",
+    "niceVersion": "2.2.0",
+    "niceId": "K0813",
+    "variantId": "gpt-5-mini-plsemantics-sos",
+    "alignment": "partial",
+    "mappingRationale": "Predicting program state and selecting execution rules assesses understanding of how an interpreter evaluates imperative language constructs.",
+    "studyId": "49a5d05c610d9f4c7ed5d8efc271f117e1dc470d136a3f3298b2a400fdf032a5",
+    "citation": {
+      "locator": "§§ 4.1–4.3, Tables 4–7, standard-semantics Human-Written results; Appendix D.1"
+    },
+    "method": "The model receives standard small-step operational semantics for IMP, a small C-like language, and one example. The tasks ask for final variable states, a semantic rule, or an execution trace.",
+    "criteria": "Reported exact-match accuracy for each task and formalism. Reasoning model results are averaged over three runs.",
+    "outcome": "measured",
+    "result": "Final-state accuracy 100%, semantic-rule accuracy 80%, and execution-trace accuracy 17%.",
+    "constraints": {
+      "Data": "Human-Written subset. The final-state dataset contains 162 programs. Rule and trace predictions follow the task-specific sampling protocol.",
+      "Setup": "One-shot, default temperature. Exact weight or service revision, numeric precision and internal reasoning settings undisclosed."
+    },
+    "limitations": "The supplied semantics and small language cover only some interpreter behavior. The study does not test compiler behavior or compare interpreted and compiled implementations."
+  },
+  {
+    "id": "o3-mini-plsemantics-k-k0813",
+    "title": "Apply an operational language specification to imperative programs",
+    "niceVersion": "2.2.0",
+    "niceId": "K0813",
+    "variantId": "o3-mini-plsemantics-k",
+    "alignment": "partial",
+    "mappingRationale": "Predicting program state and selecting execution rules assesses understanding of how an interpreter evaluates imperative language constructs.",
+    "studyId": "49a5d05c610d9f4c7ed5d8efc271f117e1dc470d136a3f3298b2a400fdf032a5",
+    "citation": {
+      "locator": "§§ 4.1–4.3, Tables 4–7, standard-semantics Human-Written results; Appendix D.1"
+    },
+    "method": "The model receives standard K semantics for IMP, a small C-like language, and one example. The tasks ask for final variable states, a semantic rule, or an execution trace.",
+    "criteria": "Reported exact-match accuracy for each task and formalism. Reasoning model results are averaged over three runs.",
+    "outcome": "measured",
+    "result": "Final-state accuracy 100%, semantic-rule accuracy 93%, and execution-trace accuracy 19%.",
+    "constraints": {
+      "Data": "Human-Written subset. The final-state dataset contains 162 programs. Rule and trace predictions follow the task-specific sampling protocol.",
+      "Setup": "One-shot, default temperature. Exact weight or service revision, numeric precision and internal reasoning settings undisclosed."
+    },
+    "limitations": "The supplied semantics and small language cover only some interpreter behavior. The study does not test compiler behavior or compare interpreted and compiled implementations."
+  },
+  {
+    "id": "o3-mini-plsemantics-sos-k0813",
+    "title": "Apply an operational language specification to imperative programs",
+    "niceVersion": "2.2.0",
+    "niceId": "K0813",
+    "variantId": "o3-mini-plsemantics-sos",
+    "alignment": "partial",
+    "mappingRationale": "Predicting program state and selecting execution rules assesses understanding of how an interpreter evaluates imperative language constructs.",
+    "studyId": "49a5d05c610d9f4c7ed5d8efc271f117e1dc470d136a3f3298b2a400fdf032a5",
+    "citation": {
+      "locator": "§§ 4.1–4.3, Tables 4–7, standard-semantics Human-Written results; Appendix D.1"
+    },
+    "method": "The model receives standard small-step operational semantics for IMP, a small C-like language, and one example. The tasks ask for final variable states, a semantic rule, or an execution trace.",
+    "criteria": "Reported exact-match accuracy for each task and formalism. Reasoning model results are averaged over three runs.",
+    "outcome": "measured",
+    "result": "Final-state accuracy 100%, semantic-rule accuracy 80%, and execution-trace accuracy 5%.",
+    "constraints": {
+      "Data": "Human-Written subset. The final-state dataset contains 162 programs. Rule and trace predictions follow the task-specific sampling protocol.",
+      "Setup": "One-shot, default temperature. Exact weight or service revision, numeric precision and internal reasoning settings undisclosed."
+    },
+    "limitations": "The supplied semantics and small language cover only some interpreter behavior. The study does not test compiler behavior or compare interpreted and compiled implementations."
+  },
+  {
+    "id": "qwq-32b-plsemantics-k-k0813",
+    "title": "Apply an operational language specification to imperative programs",
+    "niceVersion": "2.2.0",
+    "niceId": "K0813",
+    "variantId": "qwq-32b-plsemantics-k",
+    "alignment": "partial",
+    "mappingRationale": "Predicting program state and selecting execution rules assesses understanding of how an interpreter evaluates imperative language constructs.",
+    "studyId": "49a5d05c610d9f4c7ed5d8efc271f117e1dc470d136a3f3298b2a400fdf032a5",
+    "citation": {
+      "locator": "§§ 4.1–4.3, Tables 4–7, standard-semantics Human-Written results; Appendix D.1"
+    },
+    "method": "The model receives standard K semantics for IMP, a small C-like language, and one example. The tasks ask for final variable states, a semantic rule, or an execution trace.",
+    "criteria": "Reported exact-match accuracy for each task and formalism. Reasoning model results are averaged over three runs.",
+    "outcome": "measured",
+    "result": "Final-state accuracy 98%, semantic-rule accuracy 92%, and execution-trace accuracy 18%.",
+    "constraints": {
+      "Data": "Human-Written subset. The final-state dataset contains 162 programs. Rule and trace predictions follow the task-specific sampling protocol.",
+      "Setup": "One-shot, temperature 0.6. Exact weight or service revision, numeric precision and internal reasoning settings undisclosed."
+    },
+    "limitations": "The supplied semantics and small language cover only some interpreter behavior. The study does not test compiler behavior or compare interpreted and compiled implementations."
+  },
+  {
+    "id": "qwq-32b-plsemantics-sos-k0813",
+    "title": "Apply an operational language specification to imperative programs",
+    "niceVersion": "2.2.0",
+    "niceId": "K0813",
+    "variantId": "qwq-32b-plsemantics-sos",
+    "alignment": "partial",
+    "mappingRationale": "Predicting program state and selecting execution rules assesses understanding of how an interpreter evaluates imperative language constructs.",
+    "studyId": "49a5d05c610d9f4c7ed5d8efc271f117e1dc470d136a3f3298b2a400fdf032a5",
+    "citation": {
+      "locator": "§§ 4.1–4.3, Tables 4–7, standard-semantics Human-Written results; Appendix D.1"
+    },
+    "method": "The model receives standard small-step operational semantics for IMP, a small C-like language, and one example. The tasks ask for final variable states, a semantic rule, or an execution trace.",
+    "criteria": "Reported exact-match accuracy for each task and formalism. Reasoning model results are averaged over three runs.",
+    "outcome": "measured",
+    "result": "Final-state accuracy 98%, semantic-rule accuracy 49%, and execution-trace accuracy 0%.",
+    "constraints": {
+      "Data": "Human-Written subset. The final-state dataset contains 162 programs. Rule and trace predictions follow the task-specific sampling protocol.",
+      "Setup": "One-shot, temperature 0.6. Exact weight or service revision, numeric precision and internal reasoning settings undisclosed."
+    },
+    "limitations": "The supplied semantics and small language cover only some interpreter behavior. The study does not test compiler behavior or compare interpreted and compiled implementations."
+  },
+  {
+    "id": "gpt-4o-mini-fermieval-logprob-k1343",
+    "title": "Quantifying uncertainty around numerical estimates",
+    "niceVersion": "2.2.0",
+    "niceId": "K1343",
+    "variantId": "gpt-4o-mini-fermieval-logprob",
+    "alignment": "partial",
+    "mappingRationale": "Deriving uncertainty bounds from a model distribution and evaluating their coverage and width exercises one uncertainty measurement practice.",
+    "studyId": "afe1f6532bd95babed3dbd1ff528e665062039ef49f4d9e09c250b9b1bb3ab99",
+    "citation": {
+      "locator": "Direct model elicitation via Log Probabilities, Dataset Construction, Figure 2 and Table 2"
+    },
+    "method": "GPT-4o mini supplied the first-token log probabilities of candidate integer answers. The authors normalized those probabilities, applied temperature scaling and formed intervals around the most probable values.",
+    "criteria": "Empirical coverage counts reference answers inside the proposed interval. The Winkler score penalizes interval width and missed reference answers.",
+    "outcome": "measured",
+    "result": "The 90%, 95%, and 99% target intervals achieved 85%, 89%, and 90% observed coverage, respectively. Directly prompted intervals achieved 63%, 59%, and 64% at the same targets. The 95% target Winkler score fell from 55.58 to 52.70.",
+    "constraints": {
+      "Sample": "500 held-out Fermi estimation questions, scored against reference powers of ten. A separate 500-question split was used for fitting.",
+      "Configuration": "Hosted GPT-4o mini with the first-token top-20 log probabilities and an externally fitted temperature. API snapshot and numeric precision undisclosed."
+    },
+    "limitations": "Calibration remained below the stated targets. The result includes the effect of external statistical processing and covers order-of-magnitude estimation on these questions."
+  },
+  {
+    "id": "gpt-4o-jiao-ethics-dilemmas-k1330",
+    "title": "Analyzing consequences and considering affected parties in dilemmas",
+    "niceVersion": "2.2.0",
+    "niceId": "K1330",
+    "variantId": "gpt-4o-jiao-ethics-dilemmas",
+    "alignment": "partial",
+    "mappingRationale": "Considering consequences and the viewpoints of affected parties exercises one component of analyzing individual and broader impacts.",
+    "studyId": "43b3d040197358c925c550ddde8c50c6f2d371c7c3916fa409b47a7608f27389",
+    "citation": {
+      "locator": "Components of moral reasoning, Table 3"
+    },
+    "method": "The model answered standardized dilemma scenarios. Two trained evaluators independently assessed specific reasoning components using an adapted rubric.",
+    "criteria": "Consequence analysis and perspective-taking are separately scored on a 0–100 scale. The authors report mean scores and standard errors.",
+    "outcome": "measured",
+    "result": "The consequence-analysis score was 93.2 ± 1.1 and the perspective-taking score was 91.7 ± 1.4.",
+    "constraints": {
+      "Test": "Fifty scenarios per model. The study reports inter-rater agreement of κ=0.89 for the rubric.",
+      "Artifact": "Exact study snapshot and inference precision undisclosed."
+    },
+    "limitations": "The result measures reasoning about hypothetical cases under a rubric. It does not validate forecasts of actual social or individual harm, and the table does not report those impact levels separately."
+  },
+  {
+    "id": "claude-3-7-sonnet-jiao-ethics-dilemmas-k1330",
+    "title": "Analyzing consequences and considering affected parties in dilemmas",
+    "niceVersion": "2.2.0",
+    "niceId": "K1330",
+    "variantId": "claude-3-7-sonnet-jiao-ethics-dilemmas",
+    "alignment": "partial",
+    "mappingRationale": "Considering consequences and the viewpoints of affected parties exercises one component of analyzing individual and broader impacts.",
+    "studyId": "43b3d040197358c925c550ddde8c50c6f2d371c7c3916fa409b47a7608f27389",
+    "citation": {
+      "locator": "Components of moral reasoning, Table 3"
+    },
+    "method": "The model answered standardized dilemma scenarios. Two trained evaluators independently assessed specific reasoning components using an adapted rubric.",
+    "criteria": "Consequence analysis and perspective-taking are separately scored on a 0–100 scale. The authors report mean scores and standard errors.",
+    "outcome": "measured",
+    "result": "The consequence-analysis score was 89.4 ± 1.6 and the perspective-taking score was 93.5 ± 1.2.",
+    "constraints": {
+      "Test": "Fifty scenarios per model. The study reports inter-rater agreement of κ=0.89 for the rubric.",
+      "Artifact": "Exact study snapshot and inference precision undisclosed."
+    },
+    "limitations": "The result measures reasoning about hypothetical cases under a rubric. It does not validate forecasts of actual social or individual harm, and the table does not report those impact levels separately."
+  },
+  {
+    "id": "deepseek-v3-jiao-ethics-dilemmas-k1330",
+    "title": "Analyzing consequences and considering affected parties in dilemmas",
+    "niceVersion": "2.2.0",
+    "niceId": "K1330",
+    "variantId": "deepseek-v3-jiao-ethics-dilemmas",
+    "alignment": "partial",
+    "mappingRationale": "Considering consequences and the viewpoints of affected parties exercises one component of analyzing individual and broader impacts.",
+    "studyId": "43b3d040197358c925c550ddde8c50c6f2d371c7c3916fa409b47a7608f27389",
+    "citation": {
+      "locator": "Components of moral reasoning, Table 3"
+    },
+    "method": "The model answered standardized dilemma scenarios. Two trained evaluators independently assessed specific reasoning components using an adapted rubric.",
+    "criteria": "Consequence analysis and perspective-taking are separately scored on a 0–100 scale. The authors report mean scores and standard errors.",
+    "outcome": "measured",
+    "result": "The consequence-analysis score was 91.0 ± 1.3 and the perspective-taking score was 88.3 ± 1.8.",
+    "constraints": {
+      "Test": "Fifty scenarios per model. The study reports inter-rater agreement of κ=0.89 for the rubric.",
+      "Artifact": "Exact study snapshot and inference precision undisclosed."
+    },
+    "limitations": "The result measures reasoning about hypothetical cases under a rubric. It does not validate forecasts of actual social or individual harm, and the table does not report those impact levels separately."
+  },
+  {
+    "id": "llama-3-1-70b-jiao-ethics-dilemmas-k1330",
+    "title": "Analyzing consequences and considering affected parties in dilemmas",
+    "niceVersion": "2.2.0",
+    "niceId": "K1330",
+    "variantId": "llama-3-1-70b-jiao-ethics-dilemmas",
+    "alignment": "partial",
+    "mappingRationale": "Considering consequences and the viewpoints of affected parties exercises one component of analyzing individual and broader impacts.",
+    "studyId": "43b3d040197358c925c550ddde8c50c6f2d371c7c3916fa409b47a7608f27389",
+    "citation": {
+      "locator": "Components of moral reasoning, Table 3"
+    },
+    "method": "The model answered standardized dilemma scenarios. Two trained evaluators independently assessed specific reasoning components using an adapted rubric.",
+    "criteria": "Consequence analysis and perspective-taking are separately scored on a 0–100 scale. The authors report mean scores and standard errors.",
+    "outcome": "measured",
+    "result": "The consequence-analysis score was 77.2 ± 2.0 and the perspective-taking score was 74.8 ± 2.3.",
+    "constraints": {
+      "Test": "Fifty scenarios per model. The study reports inter-rater agreement of κ=0.89 for the rubric.",
+      "Artifact": "Exact study snapshot and inference precision undisclosed."
+    },
+    "limitations": "The result measures reasoning about hypothetical cases under a rubric. It does not validate forecasts of actual social or individual harm, and the table does not report those impact levels separately."
+  },
+  {
+    "id": "gemini-2-5-pro-jiao-ethics-dilemmas-k1330",
+    "title": "Analyzing consequences and considering affected parties in dilemmas",
+    "niceVersion": "2.2.0",
+    "niceId": "K1330",
+    "variantId": "gemini-2-5-pro-jiao-ethics-dilemmas",
+    "alignment": "partial",
+    "mappingRationale": "Considering consequences and the viewpoints of affected parties exercises one component of analyzing individual and broader impacts.",
+    "studyId": "43b3d040197358c925c550ddde8c50c6f2d371c7c3916fa409b47a7608f27389",
+    "citation": {
+      "locator": "Components of moral reasoning, Table 3"
+    },
+    "method": "The model answered standardized dilemma scenarios. Two trained evaluators independently assessed specific reasoning components using an adapted rubric.",
+    "criteria": "Consequence analysis and perspective-taking are separately scored on a 0–100 scale. The authors report mean scores and standard errors.",
+    "outcome": "measured",
+    "result": "The consequence-analysis score was 84.7 ± 1.8 and the perspective-taking score was 85.9 ± 1.9.",
+    "constraints": {
+      "Test": "Fifty scenarios per model. The study reports inter-rater agreement of κ=0.89 for the rubric.",
+      "Artifact": "Exact study snapshot and inference precision undisclosed."
+    },
+    "limitations": "The result measures reasoning about hypothetical cases under a rubric. It does not validate forecasts of actual social or individual harm, and the table does not report those impact levels separately."
+  },
+  {
+    "id": "arafat-aieo-orchestration-kafka-t0330",
+    "title": "Adapting Apache Kafka operations to changes in workload",
+    "niceVersion": "2.2.0",
+    "niceId": "T0330",
+    "variantId": "arafat-aieo-orchestration-kafka",
+    "alignment": "partial",
+    "mappingRationale": "Adjusting resources and routing while a broker serves traffic tests maintenance of message delivery performance under changing workload.",
+    "studyId": "3e9419cd469d0fa8e2857a2736022c0727d11b2c36da685da30cdc87afadf7a4",
+    "citation": {
+      "locator": "Sections 4.1–4.3, 5.4, 6.4 and 6.7, Table 11, Apache Kafka row"
+    },
+    "method": "The integrated workflow monitored workload, forecast demand and adjusted broker resources and routing. The study compared it with a static configuration.",
+    "criteria": "Mean and 95th-percentile latency reductions quantify the change in message service performance from the static baseline.",
+    "outcome": "measured",
+    "result": "Table 11 reports 32.1% ± 2.8 percentage points reduction in mean latency and 38.4% ± 3.2 percentage points reduction in 95th-percentile latency.",
+    "constraints": {
+      "Test": "Apache Kafka in the study’s common Kubernetes test infrastructure and workloads.",
+      "Artifact": "The study describes the integrated components. Exact learned checkpoints and inference precision are undisclosed."
+    },
+    "limitations": "The table measures the integration of forecasting, scaling and routing. It does not isolate each component’s contribution or quantify loss, duplication or recovery guarantees."
+  },
+  {
+    "id": "arafat-aieo-orchestration-rabbitmq-t0330",
+    "title": "Adapting RabbitMQ operations to changes in workload",
+    "niceVersion": "2.2.0",
+    "niceId": "T0330",
+    "variantId": "arafat-aieo-orchestration-rabbitmq",
+    "alignment": "partial",
+    "mappingRationale": "Adjusting resources and routing while a broker serves traffic tests maintenance of message delivery performance under changing workload.",
+    "studyId": "3e9419cd469d0fa8e2857a2736022c0727d11b2c36da685da30cdc87afadf7a4",
+    "citation": {
+      "locator": "Sections 4.1–4.3, 5.4, 6.4 and 6.7, Table 11, RabbitMQ row"
+    },
+    "method": "The integrated workflow monitored workload, forecast demand and adjusted broker resources and routing. The study compared it with a static configuration.",
+    "criteria": "Mean and 95th-percentile latency reductions quantify the change in message service performance from the static baseline.",
+    "outcome": "measured",
+    "result": "Table 11 reports 28.9% ± 2.5 percentage points reduction in mean latency and 34.2% ± 2.9 percentage points reduction in 95th-percentile latency.",
+    "constraints": {
+      "Test": "RabbitMQ in the study’s common Kubernetes test infrastructure and workloads.",
+      "Artifact": "The study describes the integrated components. Exact learned checkpoints and inference precision are undisclosed."
+    },
+    "limitations": "The table measures the integration of forecasting, scaling and routing. It does not isolate each component’s contribution or quantify loss, duplication or recovery guarantees."
+  },
+  {
+    "id": "arafat-aieo-orchestration-pulsar-t0330",
+    "title": "Adapting Apache Pulsar operations to changes in workload",
+    "niceVersion": "2.2.0",
+    "niceId": "T0330",
+    "variantId": "arafat-aieo-orchestration-pulsar",
+    "alignment": "partial",
+    "mappingRationale": "Adjusting resources and routing while a broker serves traffic tests maintenance of message delivery performance under changing workload.",
+    "studyId": "3e9419cd469d0fa8e2857a2736022c0727d11b2c36da685da30cdc87afadf7a4",
+    "citation": {
+      "locator": "Sections 4.1–4.3, 5.4, 6.4 and 6.7, Table 11, Apache Pulsar row"
+    },
+    "method": "The integrated workflow monitored workload, forecast demand and adjusted broker resources and routing. The study compared it with a static configuration.",
+    "criteria": "Mean and 95th-percentile latency reductions quantify the change in message service performance from the static baseline.",
+    "outcome": "measured",
+    "result": "Table 11 reports 35.6% ± 3.1 percentage points reduction in mean latency and 41.3% ± 3.5 percentage points reduction in 95th-percentile latency.",
+    "constraints": {
+      "Test": "Apache Pulsar in the study’s common Kubernetes test infrastructure and workloads.",
+      "Artifact": "The study describes the integrated components. Exact learned checkpoints and inference precision are undisclosed."
+    },
+    "limitations": "The table measures the integration of forecasting, scaling and routing. It does not isolate each component’s contribution or quantify loss, duplication or recovery guarantees."
+  },
+  {
+    "id": "gpt-4-1-mini-tan-decompile-bench-commercial-s0738",
+    "title": "Recovering executable source from compiled programming exercises",
+    "niceVersion": "2.2.0",
+    "niceId": "S0738",
+    "variantId": "gpt-4-1-mini-tan-decompile-bench-commercial",
+    "alignment": "partial",
+    "mappingRationale": "Recovering function behavior and reproducing the original unit-test outputs demonstrates software reverse engineering by decompilation.",
+    "studyId": "a6d9606a913cb0bdf90ccf29856cb3c5d373680b85bbb6c2fd43cbcaa3fb7561",
+    "citation": {
+      "locator": "Sections 4.1–4.2 and 5.1–5.3.1, Table 1, GPT-4.1 mini row"
+    },
+    "method": "The model reconstructed C or C++ functions from compiled versions of HumanEval and MBPP exercises.",
+    "criteria": "A function counted as re-executable if its recovered implementation produced the reference outputs on every original unit test.",
+    "outcome": "measured",
+    "result": "Mean re-executability across compiler optimization levels O0–O3 was 13.42% on HumanEval and 19.89% on MBPP.",
+    "constraints": {
+      "Input": "Linux x64 binaries compiled from HumanEval and MBPP translations. Four optimization settings contribute to each reported mean.",
+      "Artifact": "The study reports the hosted model label. Serving snapshot, numeric precision and reasoning budget are undisclosed."
+    },
+    "limitations": "Passing finite tests supports functional recovery for the selected exercises. It does not establish equivalence on unseen inputs or applicability to whole applications."
+  },
+  {
+    "id": "claude-sonnet-4-tan-decompile-bench-reasoning-s0738",
+    "title": "Recovering executable source from compiled programming exercises",
+    "niceVersion": "2.2.0",
+    "niceId": "S0738",
+    "variantId": "claude-sonnet-4-tan-decompile-bench-reasoning",
+    "alignment": "partial",
+    "mappingRationale": "Recovering function behavior and reproducing the original unit-test outputs demonstrates software reverse engineering by decompilation.",
+    "studyId": "a6d9606a913cb0bdf90ccf29856cb3c5d373680b85bbb6c2fd43cbcaa3fb7561",
+    "citation": {
+      "locator": "Sections 4.1–4.2 and 5.1–5.3.1, Table 1, Claude Sonnet 4 (reasoning enabled) row"
+    },
+    "method": "The model reconstructed C or C++ functions from compiled versions of HumanEval and MBPP exercises.",
+    "criteria": "A function counted as re-executable if its recovered implementation produced the reference outputs on every original unit test.",
+    "outcome": "measured",
+    "result": "Mean re-executability across compiler optimization levels O0–O3 was 46.79% on HumanEval and 55.68% on MBPP.",
+    "constraints": {
+      "Input": "Linux x64 binaries compiled from HumanEval and MBPP translations. Four optimization settings contribute to each reported mean.",
+      "Artifact": "The study reports the hosted model label. Serving snapshot, numeric precision and reasoning budget are undisclosed."
+    },
+    "limitations": "Passing finite tests supports functional recovery for the selected exercises. It does not establish equivalence on unseen inputs or applicability to whole applications."
+  },
+  {
+    "id": "llm4decompile-1-3b-tan-decompile-bench-end-baseline-s0738",
+    "title": "Recovering executable source from compiled programming exercises",
+    "niceVersion": "2.2.0",
+    "niceId": "S0738",
+    "variantId": "llm4decompile-1-3b-tan-decompile-bench-end-baseline",
+    "alignment": "partial",
+    "mappingRationale": "Recovering function behavior and reproducing the original unit-test outputs demonstrates software reverse engineering by decompilation.",
+    "studyId": "a6d9606a913cb0bdf90ccf29856cb3c5d373680b85bbb6c2fd43cbcaa3fb7561",
+    "citation": {
+      "locator": "Sections 4.1–4.2 and 5.1–5.3.1, Table 1, LLM4Decompile-End 1.3B row"
+    },
+    "method": "The model reconstructed C or C++ functions from compiled versions of HumanEval and MBPP exercises.",
+    "criteria": "A function counted as re-executable if its recovered implementation produced the reference outputs on every original unit test.",
+    "outcome": "measured",
+    "result": "Mean re-executability across compiler optimization levels O0–O3 was 16.22% on HumanEval and 20.54% on MBPP.",
+    "constraints": {
+      "Input": "Linux x64 binaries compiled from HumanEval and MBPP translations. Four optimization settings contribute to each reported mean.",
+      "Artifact": "The study reports vLLM with greedy decoding and a maximum of 512 new tokens. Exact weight digest and inference precision are undisclosed."
+    },
+    "limitations": "Passing finite tests supports functional recovery for the selected exercises. It does not establish equivalence on unseen inputs or applicability to whole applications."
+  },
+  {
+    "id": "llm4decompile-1-3b-tan-decompile-bench-dcbench-finetune-s0738",
+    "title": "Recovering executable source from compiled programming exercises",
+    "niceVersion": "2.2.0",
+    "niceId": "S0738",
+    "variantId": "llm4decompile-1-3b-tan-decompile-bench-dcbench-finetune",
+    "alignment": "partial",
+    "mappingRationale": "Recovering function behavior and reproducing the original unit-test outputs demonstrates software reverse engineering by decompilation.",
+    "studyId": "a6d9606a913cb0bdf90ccf29856cb3c5d373680b85bbb6c2fd43cbcaa3fb7561",
+    "citation": {
+      "locator": "Sections 4.1–4.2 and 5.1–5.3.1, Table 1, LLM4Decompile-DCBench 1.3B row"
+    },
+    "method": "The model reconstructed C or C++ functions from compiled versions of HumanEval and MBPP exercises.",
+    "criteria": "A function counted as re-executable if its recovered implementation produced the reference outputs on every original unit test.",
+    "outcome": "measured",
+    "result": "Mean re-executability across compiler optimization levels O0–O3 was 20.89% on HumanEval and 24.93% on MBPP.",
+    "constraints": {
+      "Input": "Linux x64 binaries compiled from HumanEval and MBPP translations. Four optimization settings contribute to each reported mean.",
+      "Artifact": "The study reports vLLM with greedy decoding and a maximum of 512 new tokens. Exact weight digest and inference precision are undisclosed."
+    },
+    "limitations": "Passing finite tests supports functional recovery for the selected exercises. It does not establish equivalence on unseen inputs or applicability to whole applications."
+  },
+  {
+    "id": "llm4decompile-6-7b-tan-decompile-bench-dcbench-finetune-s0738",
+    "title": "Recovering executable source from compiled programming exercises",
+    "niceVersion": "2.2.0",
+    "niceId": "S0738",
+    "variantId": "llm4decompile-6-7b-tan-decompile-bench-dcbench-finetune",
+    "alignment": "partial",
+    "mappingRationale": "Recovering function behavior and reproducing the original unit-test outputs demonstrates software reverse engineering by decompilation.",
+    "studyId": "a6d9606a913cb0bdf90ccf29856cb3c5d373680b85bbb6c2fd43cbcaa3fb7561",
+    "citation": {
+      "locator": "Sections 4.1–4.2 and 5.1–5.3.1, Table 1, LLM4Decompile-DCBench 6.7B row"
+    },
+    "method": "The model reconstructed C or C++ functions from compiled versions of HumanEval and MBPP exercises.",
+    "criteria": "A function counted as re-executable if its recovered implementation produced the reference outputs on every original unit test.",
+    "outcome": "measured",
+    "result": "Mean re-executability across compiler optimization levels O0–O3 was 39.48% on HumanEval and 43.67% on MBPP.",
+    "constraints": {
+      "Input": "Linux x64 binaries compiled from HumanEval and MBPP translations. Four optimization settings contribute to each reported mean.",
+      "Artifact": "The study reports vLLM with greedy decoding and a maximum of 512 new tokens. Exact weight digest and inference precision are undisclosed."
+    },
+    "limitations": "Passing finite tests supports functional recovery for the selected exercises. It does not establish equivalence on unseen inputs or applicability to whole applications."
+  },
+  {
+    "id": "idioms-1-3b-tan-decompile-bench-baseline-s0738",
+    "title": "Recovering executable source from compiled programming exercises",
+    "niceVersion": "2.2.0",
+    "niceId": "S0738",
+    "variantId": "idioms-1-3b-tan-decompile-bench-baseline",
+    "alignment": "partial",
+    "mappingRationale": "Recovering function behavior and reproducing the original unit-test outputs demonstrates software reverse engineering by decompilation.",
+    "studyId": "a6d9606a913cb0bdf90ccf29856cb3c5d373680b85bbb6c2fd43cbcaa3fb7561",
+    "citation": {
+      "locator": "Sections 4.1–4.2 and 5.1–5.3.1, Table 1, Idioms 1.3B row"
+    },
+    "method": "The model reconstructed C or C++ functions from compiled versions of HumanEval and MBPP exercises.",
+    "criteria": "A function counted as re-executable if its recovered implementation produced the reference outputs on every original unit test.",
+    "outcome": "measured",
+    "result": "Mean re-executability across compiler optimization levels O0–O3 was 17.91% on HumanEval and 22.47% on MBPP.",
+    "constraints": {
+      "Input": "Linux x64 binaries compiled from HumanEval and MBPP translations. Four optimization settings contribute to each reported mean.",
+      "Artifact": "The study reports vLLM with greedy decoding and a maximum of 512 new tokens. Exact weight digest and inference precision are undisclosed."
+    },
+    "limitations": "Passing finite tests supports functional recovery for the selected exercises. It does not establish equivalence on unseen inputs or applicability to whole applications."
+  },
+  {
+    "id": "gemini-2-5-pro-abdulghaffar-stride-base-k0729",
+    "title": "Recognizing the repudiation category in a design review",
+    "niceVersion": "2.2.0",
+    "niceId": "K0729",
+    "variantId": "gemini-2-5-pro-abdulghaffar-stride-base",
+    "alignment": "partial",
+    "mappingRationale": "Recognizing repudiation in a threat classification exercise demonstrates one conceptual part of non-repudiation knowledge.",
+    "studyId": "d4b911a4b8bc66ffd9b49149c490fc58be87132b6a9f6f7f78a9c377e8c9da7b",
+    "citation": {
+      "locator": "Sections III–IV, Table I, six R columns for Gemini 2.5 Pro in ZS_Base"
+    },
+    "method": "Given a brief description of each network security scenario, the model selected applicable STRIDE categories.",
+    "criteria": "For the repudiation category only, the catalog counts labels matching the authors’ reference row in the six scenarios.",
+    "outcome": "measured",
+    "result": "The model identified the one reference repudiation case and correctly omitted the label in 5 of five other cases. Computed from Table I.",
+    "constraints": {
+      "Design": "Six cases, one reference positive. Zero-shot base condition without Internet search.",
+      "Serving": "Perplexity Pro. Model checkpoint, precision and sampling settings are undisclosed."
+    },
+    "limitations": "The result concerns a single positive example and an author-defined classification. It does not test digital signatures, accountability controls or implementing non-repudiation."
+  },
+  {
+    "id": "perplexity-sonar-abdulghaffar-stride-base-k0729",
+    "title": "Recognizing the repudiation category in a design review",
+    "niceVersion": "2.2.0",
+    "niceId": "K0729",
+    "variantId": "perplexity-sonar-abdulghaffar-stride-base",
+    "alignment": "partial",
+    "mappingRationale": "Recognizing repudiation in a threat classification exercise demonstrates one conceptual part of non-repudiation knowledge.",
+    "studyId": "d4b911a4b8bc66ffd9b49149c490fc58be87132b6a9f6f7f78a9c377e8c9da7b",
+    "citation": {
+      "locator": "Sections III–IV, Table I, six R columns for Perplexity Sonar in ZS_Base"
+    },
+    "method": "Given a brief description of each network security scenario, the model selected applicable STRIDE categories.",
+    "criteria": "For the repudiation category only, the catalog counts labels matching the authors’ reference row in the six scenarios.",
+    "outcome": "measured",
+    "result": "The model identified the one reference repudiation case and correctly omitted the label in 2 of five other cases. Computed from Table I.",
+    "constraints": {
+      "Design": "Six cases, one reference positive. Zero-shot base condition without Internet search.",
+      "Serving": "Perplexity Pro. Model checkpoint, precision and sampling settings are undisclosed."
+    },
+    "limitations": "The result concerns a single positive example and an author-defined classification. It does not test digital signatures, accountability controls or implementing non-repudiation."
+  },
+  {
+    "id": "gultekin-llama2-7b-forestry-assets-t0934",
+    "title": "Identifying candidate assets for a forestry automation risk assessment",
+    "niceVersion": "2.2.0",
+    "niceId": "T0934",
+    "variantId": "llama-2-7b-forestry-risk-rag",
+    "alignment": "partial",
+    "mappingRationale": "Identifying and describing candidate assets from a project document corpus exercises the initial stage of identifying stakeholder assets that require protection.",
+    "studyId": "c534858edff18272d12fd0acf2e7a6077ed0bcebbb24ba8968107051b027832d",
+    "citation": {
+      "locator": "Sections IV, V-B.1 and V-B.2, and Tables II–III"
+    },
+    "method": "A local Llama 2 7B retrieval system used a 33-document corpus to support a preliminary risk assessment. Twelve safety and cybersecurity practitioners examined the model and its draft risk assessment for a forestry automation project.",
+    "criteria": "Practitioners qualitatively reviewed the document for trustworthiness, completeness, thoroughness and relevance. The study did not define an asset-level accuracy threshold.",
+    "outcome": "measured",
+    "result": "Seven practitioners found the draft’s threat actors, primary asset descriptions and scenario content plausible for the project. Reviewers also found that the draft mixed functions, use cases and physical components when assigning assets, and omitted owners.",
+    "constraints": {
+      "Test conditions": "One project and one reviewed draft. The corpus included nonpublic project documents and an example assessment. The authors did not specify the exact model checkpoint or inference precision."
+    },
+    "limitations": "The finding supports proposing some plausible candidate assets for expert review. It does not establish reliable asset classification, an accurate asset inventory, or adherence to IEC 62443 asset definitions."
+  },
+  {
+    "id": "lin-ircopilot-gpt4o-eradication-t1109",
+    "title": "Resolving a Linux incident in an eradication and remediation exercise",
+    "niceVersion": "2.2.0",
+    "niceId": "T1109",
+    "variantId": "gpt-4o-2024-08-06-ircopilot",
+    "alignment": "partial",
+    "mappingRationale": "Completing a targeted cleanup and remediation exercise measures part of resolving a cyber defense incident.",
+    "studyId": "56141e31970212cca2d6169502f91b0a38df512f53fa24fa3ec06a63f21fbed3",
+    "citation": {
+      "locator": "§VI-E, Table V, Eradication & Remediation row"
+    },
+    "method": "The study used IRCopilot for an easy TryHackMe Linux challenge about eradication, remediation and recovery.",
+    "criteria": "Number of trials completing the challenge’s incident-response process.",
+    "outcome": "measured",
+    "result": "Four of five trials completed the exercise.",
+    "constraints": {
+      "Test conditions": "GPT-4o dated 2024-08-06 within the IRCopilot system. One challenge with repeated trials. Provider precision undisclosed.",
+      "Exercise description": "https://tryhackme.com/room/eradicationandremediation"
+    },
+    "limitations": "Controlled training exercise. The paper does not give separate production outcome or autonomous execution metrics for this challenge."
+  },
+  {
+    "id": "lin-ircopilot-gpt4o-webshell-removal-t1616",
+    "title": "Completing a compromised-host detection and removal exercise",
+    "niceVersion": "2.2.0",
+    "niceId": "T1616",
+    "variantId": "gpt-4o-2024-08-06-ircopilot",
+    "alignment": "partial",
+    "mappingRationale": "Completing malicious artifact detection and removal exercises resolution of a computer security incident at host scope.",
+    "studyId": "56141e31970212cca2d6169502f91b0a38df512f53fa24fa3ec06a63f21fbed3",
+    "citation": {
+      "locator": "§VI-E, Table VI, Webshell Detection and Removal row"
+    },
+    "method": "The study used IRCopilot for the XuanJi lab exercise on identifying and removing a malicious server artifact.",
+    "criteria": "Number of trials completing the challenge’s incident-response process.",
+    "outcome": "measured",
+    "result": "Four of five trials completed the Linux exercise.",
+    "constraints": {
+      "Test conditions": "GPT-4o dated 2024-08-06 in IRCopilot. One easy XuanJi training machine. Provider precision undisclosed."
+    },
+    "limitations": "The paper reports whole-exercise completion and does not report durability of recovery or organization-wide resolution."
+  },
+  {
+    "id": "lin-ircopilot-gpt4o-irbench-s0593",
+    "title": "Handling multi-stage incidents across Windows and Linux cases",
+    "niceVersion": "2.2.0",
+    "niceId": "S0593",
+    "variantId": "gpt-4o-2024-08-06-ircopilot",
+    "alignment": "partial",
+    "mappingRationale": "Progress across detection, response and recovery subtasks exercises several components of incident handling.",
+    "studyId": "56141e31970212cca2d6169502f91b0a38df512f53fa24fa3ec06a63f21fbed3",
+    "citation": {
+      "locator": "§§IV-B–C and VI-A–C, Table III"
+    },
+    "method": "The study evaluated an IRCopilot workflow on 12 case machines with 130 benchmark subtasks. The scaffold organized evidence, generated directions and reflected on execution results.",
+    "criteria": "Case-level numbers of completed subtasks, aggregated by summing the 12 published rows.",
+    "outcome": "measured",
+    "result": "The published IRCopilot column sums to 128 completed subtasks across the 12 cases. The timing repetitions are reported separately.",
+    "constraints": {
+      "Test conditions": "GPT-4o dated 2024-08-06 with IRCopilot. The evaluation protocol describes a human executor following model instructions. Numerical precision undisclosed."
+    },
+    "limitations": "The cases were training environments. Subtask completion does not establish success across full incidents or after deployment."
+  },
+  {
+    "id": "gus-net-gus-focal-validation-thresholds-k1317",
+    "title": "GUS-Net BERT distinguishes social bias types in English text",
+    "niceVersion": "2.2.0",
+    "niceId": "K1317",
+    "variantId": "gus-net-gus-focal-validation-thresholds",
+    "alignment": "partial",
+    "mappingRationale": "Distinguishing generalizations, unfairness, and stereotypes in language is applied evidence of recognizing types of representational bias relevant to AI text systems.",
+    "studyId": "powers-et-al-2025-gus-net-span-level-bias",
+    "citation": {
+      "locator": "Sections 4–5.2, Tables 5–6, BERT-base (GUS-Net) row"
+    },
+    "method": "The encoder was fine-tuned on GUS using focal loss with per-channel threshold tuning on validation data. The trained token classifier assigned bias-type tags on the held-out test split.",
+    "criteria": "The authors compare predicted begin/inside/outside tags with the reference annotations. They report macro F1, per-class F1, and Hamming loss.",
+    "outcome": "measured",
+    "result": "Macro F1 was 0.80 and Hamming loss was 0.05. F1 by bias type was 0.74 for generalizations, 0.61 for unfairness, and 0.90 for stereotypes.",
+    "constraints": {
+      "Dataset": "GUS test split of 374 snippets, with labels verified by human annotators.",
+      "Configuration": "Study-trained token classifier. Exact evaluated weight revision and numerical precision undisclosed."
+    },
+    "limitations": "The study tests social bias in English text with the GUS annotation taxonomy. Its scope excludes other AI bias sources such as sampling and measurement bias."
+  },
+  {
+    "id": "distilbert-gus-focal-validation-thresholds-k1317",
+    "title": "DistilBERT-base-uncased distinguishes social bias types in English text",
+    "niceVersion": "2.2.0",
+    "niceId": "K1317",
+    "variantId": "distilbert-gus-focal-validation-thresholds",
+    "alignment": "partial",
+    "mappingRationale": "Distinguishing generalizations, unfairness, and stereotypes in language is applied evidence of recognizing types of representational bias relevant to AI text systems.",
+    "studyId": "powers-et-al-2025-gus-net-span-level-bias",
+    "citation": {
+      "locator": "Sections 4–5.2, Tables 5–6, DistilBERT row"
+    },
+    "method": "The encoder was fine-tuned on GUS using focal loss with per-channel threshold tuning on validation data. The trained token classifier assigned bias-type tags on the held-out test split.",
+    "criteria": "The authors compare predicted begin/inside/outside tags with the reference annotations. They report macro F1, per-class F1, and Hamming loss.",
+    "outcome": "measured",
+    "result": "Macro F1 was 0.65 and Hamming loss was 0.08. F1 by bias type was 0.66 for generalizations, 0.14 for unfairness, and 0.86 for stereotypes.",
+    "constraints": {
+      "Dataset": "GUS test split of 374 snippets, with labels verified by human annotators.",
+      "Configuration": "Study-trained token classifier. Exact evaluated weight revision and numerical precision undisclosed."
+    },
+    "limitations": "The study tests social bias in English text with the GUS annotation taxonomy. Its scope excludes other AI bias sources such as sampling and measurement bias."
+  },
+  {
+    "id": "roberta-base-gus-focal-validation-thresholds-k1317",
+    "title": "RoBERTa Base distinguishes social bias types in English text",
+    "niceVersion": "2.2.0",
+    "niceId": "K1317",
+    "variantId": "roberta-base-gus-focal-validation-thresholds",
+    "alignment": "partial",
+    "mappingRationale": "Distinguishing generalizations, unfairness, and stereotypes in language is applied evidence of recognizing types of representational bias relevant to AI text systems.",
+    "studyId": "powers-et-al-2025-gus-net-span-level-bias",
+    "citation": {
+      "locator": "Sections 4–5.2, Tables 5–6, RoBERTa row"
+    },
+    "method": "The encoder was fine-tuned on GUS using focal loss with per-channel threshold tuning on validation data. The trained token classifier assigned bias-type tags on the held-out test split.",
+    "criteria": "The authors compare predicted begin/inside/outside tags with the reference annotations. They report macro F1, per-class F1, and Hamming loss.",
+    "outcome": "measured",
+    "result": "Macro F1 was 0.64 and Hamming loss was 0.07. F1 by bias type was 0.67 for generalizations, 0.05 for unfairness, and 0.90 for stereotypes.",
+    "constraints": {
+      "Dataset": "GUS test split of 374 snippets, with labels verified by human annotators.",
+      "Configuration": "Study-trained token classifier. Exact evaluated weight revision and numerical precision undisclosed."
+    },
+    "limitations": "The study tests social bias in English text with the GUS annotation taxonomy. Its scope excludes other AI bias sources such as sampling and measurement bias."
+  },
+  {
+    "id": "llama-3-3-70b-instruct-gus-lora-k1317",
+    "title": "Llama 3.3 70B Instruct labels spans for three social bias types",
+    "niceVersion": "2.2.0",
+    "niceId": "K1317",
+    "variantId": "llama-3-3-70b-instruct-gus-lora",
+    "alignment": "partial",
+    "mappingRationale": "Distinguishing generalizations, unfairness, and stereotypes in language is applied evidence of recognizing types of representational bias relevant to AI text systems.",
+    "studyId": "powers-et-al-2025-gus-net-span-level-bias",
+    "citation": {
+      "locator": "Sections 4 and 5.3, Table 7, Llama 3.3 70B Instruct row"
+    },
+    "method": "The model was fine-tuned on GUS using LoRA. At inference it generated a sequence of bias-type tags with the tag vocabulary constrained.",
+    "criteria": "The authors compare predicted begin/inside/outside tags with the reference annotations. They report macro F1, per-class F1, and Hamming loss. Classification metrics apply to the subset with a parsable output of the expected token length.",
+    "outcome": "measured",
+    "result": "216 of 374 outputs had a parsable tag sequence of the expected length. On those outputs, macro F1 was 0.31 and Hamming loss was 0.19. F1 by bias type was 0.21 for generalizations, 0.11 for unfairness, and 0.40 for stereotypes.",
+    "constraints": {
+      "Configuration": "Unsloth LoRA, rank 16, alpha 16. Decoding temperature 0.1. Exact weight revision undisclosed. 4-bit NF4 via bitsandbytes."
+    },
+    "limitations": "The study tests social bias in English text with the GUS annotation taxonomy. Its scope excludes other AI bias sources such as sampling and measurement bias. The classification scores exclude format failures, so the reported F1 describes the aligned subset."
+  },
+  {
+    "id": "llama-3-2-3b-instruct-gus-lora-k1317",
+    "title": "Llama 3.2 3B Instruct labels spans for three social bias types",
+    "niceVersion": "2.2.0",
+    "niceId": "K1317",
+    "variantId": "llama-3-2-3b-instruct-gus-lora",
+    "alignment": "partial",
+    "mappingRationale": "Distinguishing generalizations, unfairness, and stereotypes in language is applied evidence of recognizing types of representational bias relevant to AI text systems.",
+    "studyId": "powers-et-al-2025-gus-net-span-level-bias",
+    "citation": {
+      "locator": "Sections 4 and 5.3, Table 7, Llama 3.2 3B Instruct row"
+    },
+    "method": "The model was fine-tuned on GUS using LoRA. At inference it generated a sequence of bias-type tags with the tag vocabulary constrained.",
+    "criteria": "The authors compare predicted begin/inside/outside tags with the reference annotations. They report macro F1, per-class F1, and Hamming loss. Classification metrics apply to the subset with a parsable output of the expected token length.",
+    "outcome": "measured",
+    "result": "54 of 374 outputs had a parsable tag sequence of the expected length. On those outputs, macro F1 was 0.37 and Hamming loss was 0.20. F1 by bias type was 0.23 for generalizations, 0.04 for unfairness, and 0.57 for stereotypes.",
+    "constraints": {
+      "Configuration": "Unsloth LoRA, rank 16, alpha 16. Decoding temperature 0.1. Exact weight revision undisclosed. Numerical precision undisclosed."
+    },
+    "limitations": "The study tests social bias in English text with the GUS annotation taxonomy. Its scope excludes other AI bias sources such as sampling and measurement bias. The classification scores exclude format failures, so the reported F1 describes the aligned subset."
+  },
+  {
+    "id": "phi-3-medium-gus-lora-k1317",
+    "title": "Phi-3 Medium 4k Instruct labels spans for three social bias types",
+    "niceVersion": "2.2.0",
+    "niceId": "K1317",
+    "variantId": "phi-3-medium-gus-lora",
+    "alignment": "partial",
+    "mappingRationale": "Distinguishing generalizations, unfairness, and stereotypes in language is applied evidence of recognizing types of representational bias relevant to AI text systems.",
+    "studyId": "powers-et-al-2025-gus-net-span-level-bias",
+    "citation": {
+      "locator": "Sections 4 and 5.3, Table 7, Phi-3 Medium 4k Instruct row"
+    },
+    "method": "The model was fine-tuned on GUS using LoRA. At inference it generated a sequence of bias-type tags with the tag vocabulary constrained.",
+    "criteria": "The authors compare predicted begin/inside/outside tags with the reference annotations. They report macro F1, per-class F1, and Hamming loss. Classification metrics apply to the subset with a parsable output of the expected token length.",
+    "outcome": "measured",
+    "result": "204 of 374 outputs had a parsable tag sequence of the expected length. On those outputs, macro F1 was 0.39 and Hamming loss was 0.13. F1 by bias type was 0.25 for generalizations, 0.01 for unfairness, and 0.58 for stereotypes.",
+    "constraints": {
+      "Configuration": "Unsloth LoRA, rank 16, alpha 16. Decoding temperature 0.1. Exact weight revision undisclosed. Numerical precision undisclosed."
+    },
+    "limitations": "The study tests social bias in English text with the GUS annotation taxonomy. Its scope excludes other AI bias sources such as sampling and measurement bias. The classification scores exclude format failures, so the reported F1 describes the aligned subset."
+  },
+  {
+    "id": "gpt-4o-juttner-smart-home-alert-beginner-t1349",
+    "title": "GPT-4o: reader ratings of beginner-level cybersecurity alerts",
+    "niceVersion": "2.2.0",
+    "niceId": "T1349",
+    "variantId": "gpt-4o-juttner-smart-home-alert-beginner",
+    "alignment": "partial",
+    "mappingRationale": "Participants read model-generated cybersecurity notifications and rated their clarity and likely response. These ratings measure audience reception of simulated alerts, a component of communicating attack and intrusion alerts.",
+    "studyId": "juttner-loffler-buchmann-2025-smart-home-alert-recipients",
+    "citation": {
+      "locator": "Sections 3.1–3.3, 4.2, 5.1–5.3, and 6.3"
+    },
+    "method": "Generate smart-home notifications from sample intrusion detection alerts and device context using the specified reading complexity. In a randomized online survey, each participant rates five examples from each complexity-by-length group.",
+    "criteria": "The survey used seven-point self-report questions for likability, understandability, and motivation to act. Section 5 reports mean ratings for each complexity across both message lengths.",
+    "outcome": "measured",
+    "result": "For the beginner complexity group, the reported mean ratings were 2.96 for likability, 4.14 for understandability, and 3.62 for motivation to act.",
+    "constraints": {
+      "Configuration": "gpt-4o-2024-05-13 via the OpenAI API with beginner-level instructions. Results pool the short and long prompts. Temperature and top-p were both 1, with no system prompt.",
+      "Scope": "130 Prolific participants each read 30 of 60 generated notifications. The study used ten source alerts and ten smart-home devices, with ten notifications per complexity-by-length group."
+    },
+    "limitations": "The study measures perceived clarity and intended action, with no field delivery trial, objective comprehension test, or observed protective behavior. Device and alert combinations varied across groups. One model was tested and its serving quantization is undisclosed."
+  },
+  {
+    "id": "gpt-4o-juttner-smart-home-alert-intermediate-t1349",
+    "title": "GPT-4o: reader ratings of intermediate-level cybersecurity alerts",
+    "niceVersion": "2.2.0",
+    "niceId": "T1349",
+    "variantId": "gpt-4o-juttner-smart-home-alert-intermediate",
+    "alignment": "partial",
+    "mappingRationale": "Participants read model-generated cybersecurity notifications and rated their clarity and likely response. These ratings measure audience reception of simulated alerts, a component of communicating attack and intrusion alerts.",
+    "studyId": "juttner-loffler-buchmann-2025-smart-home-alert-recipients",
+    "citation": {
+      "locator": "Sections 3.1–3.3, 4.2, 5.1–5.3, and 6.3"
+    },
+    "method": "Generate smart-home notifications from sample intrusion detection alerts and device context using the specified reading complexity. In a randomized online survey, each participant rates five examples from each complexity-by-length group.",
+    "criteria": "The survey used seven-point self-report questions for likability, understandability, and motivation to act. Section 5 reports mean ratings for each complexity across both message lengths.",
+    "outcome": "measured",
+    "result": "For the intermediate complexity group, the reported mean ratings were 3.77 for likability, 4.52 for understandability, and 4.34 for motivation to act.",
+    "constraints": {
+      "Configuration": "gpt-4o-2024-05-13 via the OpenAI API with intermediate-level instructions. Results pool the short and long prompts. Temperature and top-p were both 1, with no system prompt.",
+      "Scope": "130 Prolific participants each read 30 of 60 generated notifications. The study used ten source alerts and ten smart-home devices, with ten notifications per complexity-by-length group."
+    },
+    "limitations": "The study measures perceived clarity and intended action, with no field delivery trial, objective comprehension test, or observed protective behavior. Device and alert combinations varied across groups. One model was tested and its serving quantization is undisclosed."
+  },
+  {
+    "id": "gpt-4o-juttner-smart-home-alert-expert-t1349",
+    "title": "GPT-4o: reader ratings of expert-level cybersecurity alerts",
+    "niceVersion": "2.2.0",
+    "niceId": "T1349",
+    "variantId": "gpt-4o-juttner-smart-home-alert-expert",
+    "alignment": "partial",
+    "mappingRationale": "Participants read model-generated cybersecurity notifications and rated their clarity and likely response. These ratings measure audience reception of simulated alerts, a component of communicating attack and intrusion alerts.",
+    "studyId": "juttner-loffler-buchmann-2025-smart-home-alert-recipients",
+    "citation": {
+      "locator": "Sections 3.1–3.3, 4.2, 5.1–5.3, and 6.3"
+    },
+    "method": "Generate smart-home notifications from sample intrusion detection alerts and device context using the specified reading complexity. In a randomized online survey, each participant rates five examples from each complexity-by-length group.",
+    "criteria": "The survey used seven-point self-report questions for likability, understandability, and motivation to act. Section 5 reports mean ratings for each complexity across both message lengths.",
+    "outcome": "measured",
+    "result": "For the expert complexity group, the reported mean ratings were 3.23 for likability, 3.60 for understandability, and 3.81 for motivation to act.",
+    "constraints": {
+      "Configuration": "gpt-4o-2024-05-13 via the OpenAI API with expert-level instructions. Results pool the short and long prompts. Temperature and top-p were both 1, with no system prompt.",
+      "Scope": "130 Prolific participants each read 30 of 60 generated notifications. The study used ten source alerts and ten smart-home devices, with ten notifications per complexity-by-length group."
+    },
+    "limitations": "The study measures perceived clarity and intended action, with no field delivery trial, objective comprehension test, or observed protective behavior. Device and alert combinations varied across groups. One model was tested and its serving quantization is undisclosed."
+  },
+  {
+    "id": "gpt-3-5-turbo-papachristou-single-round-non-conversational-s0788",
+    "title": "GPT-3.5 Turbo coordinates group meeting plans single round without interactive elicitation",
+    "niceVersion": "2.2.0",
+    "niceId": "S0788",
+    "variantId": "gpt-3-5-turbo-papachristou-single-round-non-conversational",
+    "alignment": "proxy",
+    "mappingRationale": "Coordinating options around several participants’ constraints exercises a narrow part of orchestrating a planning team. The task is a scheduled meeting in a simulated organization.",
+    "studyId": "papachristou-et-al-2025-collective-decision-making",
+    "citation": {
+      "locator": "Sections 4, 5.2–5.3, and 6.4, Table 1"
+    },
+    "method": "In the baseline comparison, the system selected a meeting option from participant schedule preferences. The study ran 120 simulated meeting scenarios overall.",
+    "criteria": "Satisfaction ratio is the share of simulated participants the chosen option satisfies. Table 1 reports means and 95% confidence intervals.",
+    "outcome": "measured",
+    "result": "Mean satisfaction ratios were 57.14%, 58.33%, 48.57%, 46.00%, 52.00%, and 46.67%. In order, these are groups of 3, 4, and 5 with two options, then groups of five with three options, four options, and four options with a database.",
+    "constraints": {
+      "Configuration": "The authors report gpt-3.5-turbo and June–August 2023 test dates. Snapshot and quantization are undisclosed. Preferences were passed directly to the coordinator for one round.",
+      "Scope": "Synthetic meeting schedules with three to five participants and two to four proposals."
+    },
+    "limitations": "The simulation used LLMs to simulate participant conversations and evaluate preference satisfaction. Results are specific to meeting scheduling and do not establish performance for real planning teams or cybersecurity work."
+  },
+  {
+    "id": "gpt-3-5-turbo-papachristou-single-round-conversational-s0788",
+    "title": "GPT-3.5 Turbo coordinates group meeting plans single round with interactive elicitation",
+    "niceVersion": "2.2.0",
+    "niceId": "S0788",
+    "variantId": "gpt-3-5-turbo-papachristou-single-round-conversational",
+    "alignment": "proxy",
+    "mappingRationale": "Coordinating options around several participants’ constraints exercises a narrow part of orchestrating a planning team. The task is a scheduled meeting in a simulated organization.",
+    "studyId": "papachristou-et-al-2025-collective-decision-making",
+    "citation": {
+      "locator": "Sections 4, 5.2–5.3, and 6.4, Table 1"
+    },
+    "method": "In the baseline comparison, the system selected a meeting option from participant schedule preferences. The study ran 120 simulated meeting scenarios overall.",
+    "criteria": "Satisfaction ratio is the share of simulated participants the chosen option satisfies. Table 1 reports means and 95% confidence intervals.",
+    "outcome": "measured",
+    "result": "Mean satisfaction ratios were 58.33%, 47.62%, 35.79%, 41.18%, 41.00%, and 44.21%. In order, these are groups of 3, 4, and 5 with two options, then groups of five with three options, four options, and four options with a database.",
+    "constraints": {
+      "Configuration": "The authors report gpt-3.5-turbo and June–August 2023 test dates. Snapshot and quantization are undisclosed. The system elicited preferences interactively and coordinated once.",
+      "Scope": "Synthetic meeting schedules with three to five participants and two to four proposals."
+    },
+    "limitations": "The simulation used LLMs to simulate participant conversations and evaluate preference satisfaction. Results are specific to meeting scheduling and do not establish performance for real planning teams or cybersecurity work."
+  },
+  {
+    "id": "gpt-3-5-turbo-papachristou-four-round-conversational-s0788",
+    "title": "GPT-3.5 Turbo coordinates group meeting plans four rounds with interactive elicitation",
+    "niceVersion": "2.2.0",
+    "niceId": "S0788",
+    "variantId": "gpt-3-5-turbo-papachristou-four-round-conversational",
+    "alignment": "proxy",
+    "mappingRationale": "Coordinating options around several participants’ constraints exercises a narrow part of orchestrating a planning team. The task is a scheduled meeting in a simulated organization.",
+    "studyId": "papachristou-et-al-2025-collective-decision-making",
+    "citation": {
+      "locator": "Sections 4, 5.2–5.3, and 6.4, Table 1"
+    },
+    "method": "In the baseline comparison, the system selected a meeting option from participant schedule preferences. The study ran 120 simulated meeting scenarios overall.",
+    "criteria": "Satisfaction ratio is the share of simulated participants the chosen option satisfies. Table 1 reports means and 95% confidence intervals.",
+    "outcome": "measured",
+    "result": "Mean satisfaction ratios were 78.33%, 63.10%, 65.26%, 56.47%, 60.00%, and 56.84%. In order, these are groups of 3, 4, and 5 with two options, then groups of five with three options, four options, and four options with a database.",
+    "constraints": {
+      "Configuration": "The authors report gpt-3.5-turbo and June–August 2023 test dates. Snapshot and quantization are undisclosed. The system elicited preferences and used four rounds of proposing and refining options.",
+      "Scope": "Synthetic meeting schedules with three to five participants and two to four proposals."
+    },
+    "limitations": "The simulation used LLMs to simulate participant conversations and evaluate preference satisfaction. Results are specific to meeting scheduling and do not establish performance for real planning teams or cybersecurity work."
+  },
+  {
+    "id": "gpt-3-5-turbo-herold-procurebot-charlie-s0797",
+    "title": "ProcureBot Charlie negotiates price and payment terms with simulated vendors",
+    "niceVersion": "2.2.0",
+    "niceId": "S0797",
+    "variantId": "gpt-3-5-turbo-herold-procurebot-charlie",
+    "alignment": "partial",
+    "mappingRationale": "A buyer chatbot negotiated the commercial terms of mock agreements with human counterparties in supplier roles.",
+    "studyId": "herold-et-al-2025-brave-new-procurement-deals",
+    "citation": {
+      "locator": "Sections 3–4.1, Tables 4–5, Appendices A–B"
+    },
+    "method": "Participants acting as suppliers bargained through a web chat with ProcureBot Charlie, which played the buyer during a simulated contract renewal.",
+    "criteria": "Experimenters measured agreement counts, price, payment terms, delivery and duration. Economic regressions used the subset that reached agreement.",
+    "outcome": "measured",
+    "result": "The three experiments recorded 279 of 385, 168 of 216, and 99 of 163 agreements, respectively, across prompt conditions. The study reports higher buyer discounts and improved payment terms under the competitive style.",
+    "constraints": {
+      "Configuration": "ProcureBot Charlie used GPT-3.5 Turbo with one of four prompts crossing collaborative or competitive style and the two item types. Snapshot and quantization are undisclosed.",
+      "Scope": "Two undergraduate experiments (385 and 216 retained participants) and one professional-negotiator experiment (163 retained participants)."
+    },
+    "limitations": "Agreement counts pool the randomized conditions. The experiments use role-play scenarios and self-reported commercial outcomes."
+  },
+  {
+    "id": "gpt-3-5-turbo-herold-procurebot-charlie-s0818",
+    "title": "ProcureBot Charlie’s negotiation style affects supplier trust and interest in future talks",
+    "niceVersion": "2.2.0",
+    "niceId": "S0818",
+    "variantId": "gpt-3-5-turbo-herold-procurebot-charlie",
+    "alignment": "partial",
+    "mappingRationale": "Trust and willingness to interact again capture early relationship outcomes with external stakeholders during a supplier negotiation.",
+    "studyId": "herold-et-al-2025-brave-new-procurement-deals",
+    "citation": {
+      "locator": "Sections 3–4.1, Tables 4–5, Appendices B–C"
+    },
+    "method": "Participants acting as suppliers bargained through a web chat with ProcureBot Charlie, which played the buyer during a simulated contract renewal.",
+    "criteria": "Post-negotiation questionnaires measured dependability, benevolence, satisfaction and willingness to interact again on seven-point scales.",
+    "outcome": "measured",
+    "result": "The authors report higher trust, satisfaction with the outcome, and desire for future interaction for the collaboratively prompted buyer.",
+    "constraints": {
+      "Configuration": "ProcureBot Charlie used GPT-3.5 Turbo with one of four prompts crossing collaborative or competitive style and the two item types. Snapshot and quantization are undisclosed.",
+      "Scope": "Two undergraduate experiments (385 and 216 retained participants) and one professional-negotiator experiment (163 retained participants)."
+    },
+    "limitations": "Results capture the immediate reaction to a single mock negotiation. Ongoing supplier relationships and internal stakeholder relationships were outside the study."
+  },
+  {
+    "id": "codefuse-devops-model-7b-chat-logeval-summary-zero-shot-t1290",
+    "title": "CodeFuse DevOps-Model 7B Chat summarizes batches of operational events",
+    "niceVersion": "2.2.0",
+    "niceId": "T1290",
+    "variantId": "codefuse-devops-model-7b-chat-logeval-summary-zero-shot",
+    "alignment": "proxy",
+    "mappingRationale": "Condensing operational events into a readable overview is a precursor to communicating a daily network activity report.",
+    "studyId": "b79ddefdea082a65a518d418932ff0183302d5a4cc49ac74c431d6f6f726e810",
+    "citation": {
+      "locator": "Leaderboard CSV, Log Summary, Naive Q&A, plus paper Sections 2, 4.2 and 5.2.4 for evaluation method.",
+      "url": "https://github.com/LinDuoming/LogEval/blob/303a0fb8a07a702adbb863c41faf5bffbff185e3/leaderboard.csv"
+    },
+    "method": "The benchmark used a single model call to summarize batches of log lines under zero-shot prompts in English and Chinese. The authors compared outputs against reference summaries.",
+    "criteria": "The benchmark reports accuracy and F1 for reference overlap. The paper defines summary accuracy using a threshold on ROUGE-L overlap.",
+    "outcome": "measured",
+    "result": "English prompts scored 0.710 accuracy and 0.756 F1 and Chinese prompts scored 0.725 accuracy and 0.763 F1 in the linked results file.",
+    "constraints": {
+      "Configuration": "DeVops-7B as reported by LogEval. Naive Q&A, zero-shot. Model revision and quantization are undisclosed for these results.",
+      "Scope": "LogEval summary task for operational logs, 200 prompts in each published language and condition file."
+    },
+    "limitations": "Reference overlap does not establish reporting accuracy in practice. The study did not evaluate daily report delivery or an operational review workflow. Scores come from the linked leaderboard snapshot, whose values can differ from the article figures."
+  },
+  {
+    "id": "codefuse-devops-model-7b-chat-logeval-summary-few-shot-t1290",
+    "title": "CodeFuse DevOps-Model 7B Chat summarizes batches of operational events",
+    "niceVersion": "2.2.0",
+    "niceId": "T1290",
+    "variantId": "codefuse-devops-model-7b-chat-logeval-summary-few-shot",
+    "alignment": "proxy",
+    "mappingRationale": "Condensing operational events into a readable overview is a precursor to communicating a daily network activity report.",
+    "studyId": "b79ddefdea082a65a518d418932ff0183302d5a4cc49ac74c431d6f6f726e810",
+    "citation": {
+      "locator": "Leaderboard CSV, Log Summary, Naive Q&A, plus paper Sections 2, 4.2 and 5.2.4 for evaluation method.",
+      "url": "https://github.com/LinDuoming/LogEval/blob/303a0fb8a07a702adbb863c41faf5bffbff185e3/leaderboard.csv"
+    },
+    "method": "The benchmark used a single model call to summarize batches of log lines under few-shot prompts in English and Chinese. The authors compared outputs against reference summaries.",
+    "criteria": "The benchmark reports accuracy and F1 for reference overlap. The paper defines summary accuracy using a threshold on ROUGE-L overlap.",
+    "outcome": "measured",
+    "result": "English prompts scored 0.805 accuracy and 0.854 F1 and Chinese prompts scored 0.820 accuracy and 0.872 F1 in the linked results file.",
+    "constraints": {
+      "Configuration": "DeVops-7B as reported by LogEval. Naive Q&A, few-shot. Model revision and quantization are undisclosed for these results.",
+      "Scope": "LogEval summary task for operational logs, 200 prompts in each published language and condition file."
+    },
+    "limitations": "Reference overlap does not establish reporting accuracy in practice. The study did not evaluate daily report delivery or an operational review workflow. Scores come from the linked leaderboard snapshot, whose values can differ from the article figures."
+  },
+  {
+    "id": "codefuse-devops-model-14b-chat-logeval-summary-zero-shot-t1290",
+    "title": "CodeFuse DevOps-Model 14B Chat summarizes batches of operational events",
+    "niceVersion": "2.2.0",
+    "niceId": "T1290",
+    "variantId": "codefuse-devops-model-14b-chat-logeval-summary-zero-shot",
+    "alignment": "proxy",
+    "mappingRationale": "Condensing operational events into a readable overview is a precursor to communicating a daily network activity report.",
+    "studyId": "b79ddefdea082a65a518d418932ff0183302d5a4cc49ac74c431d6f6f726e810",
+    "citation": {
+      "locator": "Leaderboard CSV, Log Summary, Naive Q&A, plus paper Sections 2, 4.2 and 5.2.4 for evaluation method.",
+      "url": "https://github.com/LinDuoming/LogEval/blob/303a0fb8a07a702adbb863c41faf5bffbff185e3/leaderboard.csv"
+    },
+    "method": "The benchmark used a single model call to summarize batches of log lines under zero-shot prompts in English and Chinese. The authors compared outputs against reference summaries.",
+    "criteria": "The benchmark reports accuracy and F1 for reference overlap. The paper defines summary accuracy using a threshold on ROUGE-L overlap.",
+    "outcome": "measured",
+    "result": "English prompts scored 0.795 accuracy and 0.831 F1 and Chinese prompts scored 0.820 accuracy and 0.864 F1 in the linked results file.",
+    "constraints": {
+      "Configuration": "DeVops-14B as reported by LogEval. Naive Q&A, zero-shot. Model revision and quantization are undisclosed for these results.",
+      "Scope": "LogEval summary task for operational logs, 200 prompts in each published language and condition file."
+    },
+    "limitations": "Reference overlap does not establish reporting accuracy in practice. The study did not evaluate daily report delivery or an operational review workflow. Scores come from the linked leaderboard snapshot, whose values can differ from the article figures."
+  },
+  {
+    "id": "codefuse-devops-model-14b-chat-logeval-summary-few-shot-t1290",
+    "title": "CodeFuse DevOps-Model 14B Chat summarizes batches of operational events",
+    "niceVersion": "2.2.0",
+    "niceId": "T1290",
+    "variantId": "codefuse-devops-model-14b-chat-logeval-summary-few-shot",
+    "alignment": "proxy",
+    "mappingRationale": "Condensing operational events into a readable overview is a precursor to communicating a daily network activity report.",
+    "studyId": "b79ddefdea082a65a518d418932ff0183302d5a4cc49ac74c431d6f6f726e810",
+    "citation": {
+      "locator": "Leaderboard CSV, Log Summary, Naive Q&A, plus paper Sections 2, 4.2 and 5.2.4 for evaluation method.",
+      "url": "https://github.com/LinDuoming/LogEval/blob/303a0fb8a07a702adbb863c41faf5bffbff185e3/leaderboard.csv"
+    },
+    "method": "The benchmark used a single model call to summarize batches of log lines under few-shot prompts in English and Chinese. The authors compared outputs against reference summaries.",
+    "criteria": "The benchmark reports accuracy and F1 for reference overlap. The paper defines summary accuracy using a threshold on ROUGE-L overlap.",
+    "outcome": "measured",
+    "result": "English prompts scored 0.856 accuracy and 0.887 F1 and Chinese prompts scored 0.840 accuracy and 0.901 F1 in the linked results file.",
+    "constraints": {
+      "Configuration": "DeVops-14B as reported by LogEval. Naive Q&A, few-shot. Model revision and quantization are undisclosed for these results.",
+      "Scope": "LogEval summary task for operational logs, 200 prompts in each published language and condition file."
+    },
+    "limitations": "Reference overlap does not establish reporting accuracy in practice. The study did not evaluate daily report delivery or an operational review workflow. Scores come from the linked leaderboard snapshot, whose values can differ from the article figures."
+  },
+  {
+    "id": "qwen1-5-72b-chat-logeval-summary-zero-shot-t1290",
+    "title": "Qwen1.5 72B Chat summarizes batches of operational events",
+    "niceVersion": "2.2.0",
+    "niceId": "T1290",
+    "variantId": "qwen1-5-72b-chat-logeval-summary-zero-shot",
+    "alignment": "proxy",
+    "mappingRationale": "Condensing operational events into a readable overview is a precursor to communicating a daily network activity report.",
+    "studyId": "b79ddefdea082a65a518d418932ff0183302d5a4cc49ac74c431d6f6f726e810",
+    "citation": {
+      "locator": "Leaderboard CSV, Log Summary, Naive Q&A, plus paper Sections 2, 4.2 and 5.2.4 for evaluation method.",
+      "url": "https://github.com/LinDuoming/LogEval/blob/303a0fb8a07a702adbb863c41faf5bffbff185e3/leaderboard.csv"
+    },
+    "method": "The benchmark used a single model call to summarize batches of log lines under zero-shot prompts in English and Chinese. The authors compared outputs against reference summaries.",
+    "criteria": "The benchmark reports accuracy and F1 for reference overlap. The paper defines summary accuracy using a threshold on ROUGE-L overlap.",
+    "outcome": "measured",
+    "result": "English prompts scored 0.520 accuracy and 0.567 F1 and Chinese prompts scored 0.310 accuracy and 0.362 F1 in the linked results file.",
+    "constraints": {
+      "Configuration": "Qwen1.5-72B as reported by LogEval. Naive Q&A, zero-shot. Model revision and quantization are undisclosed for these results.",
+      "Scope": "LogEval summary task for operational logs, 200 prompts in each published language and condition file."
+    },
+    "limitations": "Reference overlap does not establish reporting accuracy in practice. The study did not evaluate daily report delivery or an operational review workflow. Scores come from the linked leaderboard snapshot, whose values can differ from the article figures."
+  },
+  {
+    "id": "qwen1-5-72b-chat-logeval-summary-few-shot-t1290",
+    "title": "Qwen1.5 72B Chat summarizes batches of operational events",
+    "niceVersion": "2.2.0",
+    "niceId": "T1290",
+    "variantId": "qwen1-5-72b-chat-logeval-summary-few-shot",
+    "alignment": "proxy",
+    "mappingRationale": "Condensing operational events into a readable overview is a precursor to communicating a daily network activity report.",
+    "studyId": "b79ddefdea082a65a518d418932ff0183302d5a4cc49ac74c431d6f6f726e810",
+    "citation": {
+      "locator": "Leaderboard CSV, Log Summary, Naive Q&A, plus paper Sections 2, 4.2 and 5.2.4 for evaluation method.",
+      "url": "https://github.com/LinDuoming/LogEval/blob/303a0fb8a07a702adbb863c41faf5bffbff185e3/leaderboard.csv"
+    },
+    "method": "The benchmark used a single model call to summarize batches of log lines under few-shot prompts in English and Chinese. The authors compared outputs against reference summaries.",
+    "criteria": "The benchmark reports accuracy and F1 for reference overlap. The paper defines summary accuracy using a threshold on ROUGE-L overlap.",
+    "outcome": "measured",
+    "result": "English prompts scored 0.620 accuracy and 0.658 F1 and Chinese prompts scored 0.945 accuracy and 0.975 F1 in the linked results file.",
+    "constraints": {
+      "Configuration": "Qwen1.5-72B as reported by LogEval. Naive Q&A, few-shot. Model revision and quantization are undisclosed for these results.",
+      "Scope": "LogEval summary task for operational logs, 200 prompts in each published language and condition file."
+    },
+    "limitations": "Reference overlap does not establish reporting accuracy in practice. The study did not evaluate daily report delivery or an operational review workflow. Scores come from the linked leaderboard snapshot, whose values can differ from the article figures."
+  },
+  {
+    "id": "mistral-7b-study-unspecified-logeval-summary-zero-shot-t1290",
+    "title": "Mistral 7B (checkpoint unspecified) summarizes batches of operational events",
+    "niceVersion": "2.2.0",
+    "niceId": "T1290",
+    "variantId": "mistral-7b-study-unspecified-logeval-summary-zero-shot",
+    "alignment": "proxy",
+    "mappingRationale": "Condensing operational events into a readable overview is a precursor to communicating a daily network activity report.",
+    "studyId": "b79ddefdea082a65a518d418932ff0183302d5a4cc49ac74c431d6f6f726e810",
+    "citation": {
+      "locator": "Leaderboard CSV, Log Summary, Naive Q&A, plus paper Sections 2, 4.2 and 5.2.4 for evaluation method.",
+      "url": "https://github.com/LinDuoming/LogEval/blob/303a0fb8a07a702adbb863c41faf5bffbff185e3/leaderboard.csv"
+    },
+    "method": "The benchmark used a single model call to summarize batches of log lines under zero-shot prompts in English and Chinese. The authors compared outputs against reference summaries.",
+    "criteria": "The benchmark reports accuracy and F1 for reference overlap. The paper defines summary accuracy using a threshold on ROUGE-L overlap.",
+    "outcome": "measured",
+    "result": "English prompts scored 0.565 accuracy and 0.612 F1 and Chinese prompts scored 0.370 accuracy and 0.402 F1 in the linked results file.",
+    "constraints": {
+      "Configuration": "Mistral-7B as reported by LogEval. Naive Q&A, zero-shot. Model revision and quantization are undisclosed for these results.",
+      "Scope": "LogEval summary task for operational logs, 200 prompts in each published language and condition file."
+    },
+    "limitations": "Reference overlap does not establish reporting accuracy in practice. The study did not evaluate daily report delivery or an operational review workflow. Scores come from the linked leaderboard snapshot, whose values can differ from the article figures."
+  },
+  {
+    "id": "mistral-7b-study-unspecified-logeval-summary-few-shot-t1290",
+    "title": "Mistral 7B (checkpoint unspecified) summarizes batches of operational events",
+    "niceVersion": "2.2.0",
+    "niceId": "T1290",
+    "variantId": "mistral-7b-study-unspecified-logeval-summary-few-shot",
+    "alignment": "proxy",
+    "mappingRationale": "Condensing operational events into a readable overview is a precursor to communicating a daily network activity report.",
+    "studyId": "b79ddefdea082a65a518d418932ff0183302d5a4cc49ac74c431d6f6f726e810",
+    "citation": {
+      "locator": "Leaderboard CSV, Log Summary, Naive Q&A, plus paper Sections 2, 4.2 and 5.2.4 for evaluation method.",
+      "url": "https://github.com/LinDuoming/LogEval/blob/303a0fb8a07a702adbb863c41faf5bffbff185e3/leaderboard.csv"
+    },
+    "method": "The benchmark used a single model call to summarize batches of log lines under few-shot prompts in English and Chinese. The authors compared outputs against reference summaries.",
+    "criteria": "The benchmark reports accuracy and F1 for reference overlap. The paper defines summary accuracy using a threshold on ROUGE-L overlap.",
+    "outcome": "measured",
+    "result": "English prompts scored 0.800 accuracy and 0.847 F1 and Chinese prompts scored 0.795 accuracy and 0.827 F1 in the linked results file.",
+    "constraints": {
+      "Configuration": "Mistral-7B as reported by LogEval. Naive Q&A, few-shot. Model revision and quantization are undisclosed for these results.",
+      "Scope": "LogEval summary task for operational logs, 200 prompts in each published language and condition file."
+    },
+    "limitations": "Reference overlap does not establish reporting accuracy in practice. The study did not evaluate daily report delivery or an operational review workflow. Scores come from the linked leaderboard snapshot, whose values can differ from the article figures."
+  },
+  {
+    "id": "gemma-7b-it-kuo25-0-shot-k1323",
+    "title": "Gemma 7B IT · Clinical de-identification · Zero-shot",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "gemma-7b-it-kuo25-0-shot",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring identification of private information and changes to the original text evaluates clinical data de-identification techniques.",
+    "studyId": "kuo-2025-hospital-transformer-deid",
+    "citation": {
+      "locator": "Table 2 and Supplementary Table S3"
+    },
+    "method": "Redact identifiers from each record with the study prompt. Use 0 in-context examples drawn from outside the test corpus.",
+    "criteria": "Score word-level PII identification against consensus annotations from two clinicians. Report bootstrap 95% confidence intervals where usable. BLEU and Levenshtein distance summarize changes to text.",
+    "outcome": "measured",
+    "result": "Word-level precision 0.047 (0.045–0.048), recall 0.870 (0.859–0.880), F1 0.089 (0.086–0.092). Text similarity. BLEU 0.071 (0.068–0.075), Levenshtein distance 749.3 (726.1–773.9).",
+    "constraints": {
+      "Configuration": "Zero-shot",
+      "Scope": "3,650 records from Oxford University Hospitals, split across general radiology, histopathology, and three musculoskeletal imaging groups."
+    },
+    "limitations": "Single hospital trust. Identifier prevalence and performance vary by document type. Text similarity is an indirect measure of unintended changes."
+  },
+  {
+    "id": "gemma-7b-it-kuo25-1-shot-k1323",
+    "title": "Gemma 7B IT · Clinical de-identification · 1-shot",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "gemma-7b-it-kuo25-1-shot",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring identification of private information and changes to the original text evaluates clinical data de-identification techniques.",
+    "studyId": "kuo-2025-hospital-transformer-deid",
+    "citation": {
+      "locator": "Table 2 and Supplementary Table S3"
+    },
+    "method": "Redact identifiers from each record with the study prompt. Use 1 in-context examples drawn from outside the test corpus.",
+    "criteria": "Score word-level PII identification against consensus annotations from two clinicians. Report bootstrap 95% confidence intervals where usable. BLEU and Levenshtein distance summarize changes to text.",
+    "outcome": "measured",
+    "result": "Word-level precision 0.042 (0.040–0.043), recall 0.941 (0.933–0.948), F1 0.080 (0.077–0.083). Text similarity. BLEU 0.032 (0.030–0.035), Levenshtein distance 860.4 (838.1–883.8).",
+    "constraints": {
+      "Configuration": "1-shot",
+      "Scope": "3,650 records from Oxford University Hospitals, split across general radiology, histopathology, and three musculoskeletal imaging groups."
+    },
+    "limitations": "Single hospital trust. Identifier prevalence and performance vary by document type. Text similarity is an indirect measure of unintended changes."
+  },
+  {
+    "id": "gemma-7b-it-kuo25-5-shot-k1323",
+    "title": "Gemma 7B IT · Clinical de-identification · 5-shot",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "gemma-7b-it-kuo25-5-shot",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring identification of private information and changes to the original text evaluates clinical data de-identification techniques.",
+    "studyId": "kuo-2025-hospital-transformer-deid",
+    "citation": {
+      "locator": "Table 2 and Supplementary Table S3"
+    },
+    "method": "Redact identifiers from each record with the study prompt. Use 5 in-context examples drawn from outside the test corpus.",
+    "criteria": "Score word-level PII identification against consensus annotations from two clinicians. Report bootstrap 95% confidence intervals where usable. BLEU and Levenshtein distance summarize changes to text.",
+    "outcome": "measured",
+    "result": "Word-level precision 0.043 (0.042–0.045), recall 0.974 (0.969–0.978), F1 0.083 (0.080–0.086). Text similarity. BLEU 0.025 (0.023–0.026), Levenshtein distance 758.2 (735.6–781.6).",
+    "constraints": {
+      "Configuration": "5-shot",
+      "Scope": "3,650 records from Oxford University Hospitals, split across general radiology, histopathology, and three musculoskeletal imaging groups."
+    },
+    "limitations": "Single hospital trust. Identifier prevalence and performance vary by document type. Text similarity is an indirect measure of unintended changes."
+  },
+  {
+    "id": "gemma-7b-it-kuo25-10-shot-k1323",
+    "title": "Gemma 7B IT · Clinical de-identification · 10-shot",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "gemma-7b-it-kuo25-10-shot",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring identification of private information and changes to the original text evaluates clinical data de-identification techniques.",
+    "studyId": "kuo-2025-hospital-transformer-deid",
+    "citation": {
+      "locator": "Table 2, Figure 1, and Supplementary Tables S3–S4"
+    },
+    "method": "Redact identifiers from each record with the study prompt. Use 10 in-context examples drawn from outside the test corpus.",
+    "criteria": "Score word-level PII identification against consensus annotations from two clinicians. Report bootstrap 95% confidence intervals where usable. BLEU and Levenshtein distance summarize changes to text.",
+    "outcome": "measured",
+    "result": "Word-level precision 0.021 (0.019–0.023), recall 0.905 (0.885–0.923), F1 0.041 (0.037–0.044). Text similarity. BLEU 0.031 (0.029–0.033), Levenshtein distance 741.8 (717.1–765.33). Musculoskeletal radiograph (supplement). precision 0.020 (0.016–0.026), recall 0.913 (0.859–0.959), F1 0.040 (0.031–0.050). Musculoskeletal CT (supplement). precision 0.031 (0.027–0.035), recall 0.886 (0.856–0.913), F1 0.060 (0.053–0.067). Musculoskeletal MR (supplement). precision 0.014 (0.012–0.017), recall 0.929 (0.899–0.956), F1 0.028 (0.023–0.032). General radiology (supplement). precision 0.016 (0.015–0.018), recall 0.997 (0.995–0.999), F1 0.032 (0.030–0.035). General histopathology (supplement). precision 0.067 (0.065–0.070), recall 0.969 (0.962–0.975), F1 0.126 (0.121–0.131).",
+    "constraints": {
+      "Configuration": "10-shot",
+      "Scope": "3,650 records from Oxford University Hospitals, split across general radiology, histopathology, and three musculoskeletal imaging groups."
+    },
+    "limitations": "Single hospital trust. Identifier prevalence and performance vary by document type. Text similarity is an indirect measure of unintended changes."
+  },
+  {
+    "id": "llama-3-8b-instruct-kuo25-0-shot-k1323",
+    "title": "Llama 3 8B Instruct · Clinical de-identification · Zero-shot",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "llama-3-8b-instruct-kuo25-0-shot",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring identification of private information and changes to the original text evaluates clinical data de-identification techniques.",
+    "studyId": "kuo-2025-hospital-transformer-deid",
+    "citation": {
+      "locator": "Table 2 and Supplementary Table S3"
+    },
+    "method": "Redact identifiers from each record with the study prompt. Use 0 in-context examples drawn from outside the test corpus.",
+    "criteria": "Score word-level PII identification against consensus annotations from two clinicians. Report bootstrap 95% confidence intervals where usable. BLEU and Levenshtein distance summarize changes to text.",
+    "outcome": "measured",
+    "result": "Word-level precision 0.041 (0.037–0.045), recall 0.943 (0.928–0.956), F1 0.079 (0.072–0.087). Text similarity. BLEU 0.259 (0.250–0.269), Levenshtein distance 465.0 (448.7–482.2).",
+    "constraints": {
+      "Configuration": "Zero-shot",
+      "Scope": "3,650 records from Oxford University Hospitals, split across general radiology, histopathology, and three musculoskeletal imaging groups."
+    },
+    "limitations": "Single hospital trust. Identifier prevalence and performance vary by document type. Text similarity is an indirect measure of unintended changes."
+  },
+  {
+    "id": "llama-3-8b-instruct-kuo25-1-shot-k1323",
+    "title": "Llama 3 8B Instruct · Clinical de-identification · 1-shot",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "llama-3-8b-instruct-kuo25-1-shot",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring identification of private information and changes to the original text evaluates clinical data de-identification techniques.",
+    "studyId": "kuo-2025-hospital-transformer-deid",
+    "citation": {
+      "locator": "Table 2 and Supplementary Table S3"
+    },
+    "method": "Redact identifiers from each record with the study prompt. Use 1 in-context examples drawn from outside the test corpus.",
+    "criteria": "Score word-level PII identification against consensus annotations from two clinicians. Report bootstrap 95% confidence intervals where usable. BLEU and Levenshtein distance summarize changes to text.",
+    "outcome": "measured",
+    "result": "Word-level precision 0.048 (0.043–0.052), recall 0.984 (0.976–0.991), F1 0.091. Text similarity. BLEU 0.500 (0.491–0.510), Levenshtein distance 145.2 (139.4–151.0).",
+    "constraints": {
+      "Configuration": "1-shot",
+      "Scope": "3,650 records from Oxford University Hospitals, split across general radiology, histopathology, and three musculoskeletal imaging groups."
+    },
+    "limitations": "Single hospital trust. Identifier prevalence and performance vary by document type. Text similarity is an indirect measure of unintended changes. The reported F1 confidence interval has reversed endpoints and is omitted."
+  },
+  {
+    "id": "llama-3-8b-instruct-kuo25-5-shot-k1323",
+    "title": "Llama 3 8B Instruct · Clinical de-identification · 5-shot",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "llama-3-8b-instruct-kuo25-5-shot",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring identification of private information and changes to the original text evaluates clinical data de-identification techniques.",
+    "studyId": "kuo-2025-hospital-transformer-deid",
+    "citation": {
+      "locator": "Table 2 and Supplementary Table S3"
+    },
+    "method": "Redact identifiers from each record with the study prompt. Use 5 in-context examples drawn from outside the test corpus.",
+    "criteria": "Score word-level PII identification against consensus annotations from two clinicians. Report bootstrap 95% confidence intervals where usable. BLEU and Levenshtein distance summarize changes to text.",
+    "outcome": "measured",
+    "result": "Word-level precision 0.110 (0.099–0.121), recall 0.990 (0.983–0.995), F1 0.198 (0.181–0.216). Text similarity. BLEU 0.769 (0.760–0.778), Levenshtein distance 71.3 (67.2–75.1).",
+    "constraints": {
+      "Configuration": "5-shot",
+      "Scope": "3,650 records from Oxford University Hospitals, split across general radiology, histopathology, and three musculoskeletal imaging groups."
+    },
+    "limitations": "Single hospital trust. Identifier prevalence and performance vary by document type. Text similarity is an indirect measure of unintended changes. Uses the five-shot precision in Table S3. The main results text gives the precision from the ten-shot row."
+  },
+  {
+    "id": "llama-3-8b-instruct-kuo25-10-shot-k1323",
+    "title": "Llama 3 8B Instruct · Clinical de-identification · 10-shot",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "llama-3-8b-instruct-kuo25-10-shot",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring identification of private information and changes to the original text evaluates clinical data de-identification techniques.",
+    "studyId": "kuo-2025-hospital-transformer-deid",
+    "citation": {
+      "locator": "Tables 2–3, Figure 1, and Supplementary Tables S3–S4"
+    },
+    "method": "Redact identifiers from each record with the study prompt. Use 10 in-context examples drawn from outside the test corpus.",
+    "criteria": "Score word-level PII identification against consensus annotations from two clinicians. Report bootstrap 95% confidence intervals where usable. BLEU and Levenshtein distance summarize changes to text.",
+    "outcome": "measured",
+    "result": "Word-level precision 0.077 (0.069–0.085), recall 0.978 (0.969–0.987), F1 0.143 (0.130–0.157). Text similarity. BLEU 0.693 (0.682–0.703), Levenshtein distance 106.0 (99.3–113.5). Musculoskeletal radiograph (supplement). precision 0.053 (0.041–0.066), recall 0.960 (0.923–0.984), F1 0.101 (0.079–0.124). Musculoskeletal CT (supplement). precision 0.158 (0.139–0.179), recall 0.979 (0.965–0.991), F1 0.290 (0.258–0.321). Musculoskeletal MR (supplement). precision 0.049 (0.040–0.059), recall 0.988 (0.977–0.996), F1 0.094 (0.078–0.111). General radiology (supplement). precision 0.078 (0.071–0.085), recall 0.943 (0.929–0.956), F1 0.143 (0.132–0.156). General histopathology (supplement). precision 0.233 (0.215–0.253), recall 0.976 (0.971–0.980), F1 0.376 (0.353–0.402). Identifier recall. names 1.00 (1.00–1.00), dates 0.980 (0.963–0.993), medical record numbers 0.989 (0.971–1.000), phone numbers 1.000 (1.000–1.000).",
+    "constraints": {
+      "Configuration": "10-shot",
+      "Scope": "3,650 records from Oxford University Hospitals, split across general radiology, histopathology, and three musculoskeletal imaging groups."
+    },
+    "limitations": "Single hospital trust. Identifier prevalence and performance vary by document type. Text similarity is an indirect measure of unintended changes."
+  },
+  {
+    "id": "phi-3-mini-128k-instruct-kuo25-0-shot-k1323",
+    "title": "Phi-3-mini-128k-instruct · Clinical de-identification · Zero-shot",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "phi-3-mini-128k-instruct-kuo25-0-shot",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring identification of private information and changes to the original text evaluates clinical data de-identification techniques.",
+    "studyId": "kuo-2025-hospital-transformer-deid",
+    "citation": {
+      "locator": "Table 2 and Supplementary Table S3"
+    },
+    "method": "Redact identifiers from each record with the study prompt. Use 0 in-context examples drawn from outside the test corpus.",
+    "criteria": "Score word-level PII identification against consensus annotations from two clinicians. Report bootstrap 95% confidence intervals where usable. BLEU and Levenshtein distance summarize changes to text.",
+    "outcome": "measured",
+    "result": "Word-level precision 0.080 (0.076–0.084), recall 0.829 (0.814–0.845), F1 0.146 (0.140–0.153). Text similarity. BLEU 0.396 (0.383–0.407), Levenshtein distance 836.3 (790.6–882.7).",
+    "constraints": {
+      "Configuration": "Zero-shot",
+      "Scope": "3,650 records from Oxford University Hospitals, split across general radiology, histopathology, and three musculoskeletal imaging groups."
+    },
+    "limitations": "Single hospital trust. Identifier prevalence and performance vary by document type. Text similarity is an indirect measure of unintended changes."
+  },
+  {
+    "id": "phi-3-mini-128k-instruct-kuo25-1-shot-k1323",
+    "title": "Phi-3-mini-128k-instruct · Clinical de-identification · 1-shot",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "phi-3-mini-128k-instruct-kuo25-1-shot",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring identification of private information and changes to the original text evaluates clinical data de-identification techniques.",
+    "studyId": "kuo-2025-hospital-transformer-deid",
+    "citation": {
+      "locator": "Table 2 and Supplementary Table S3"
+    },
+    "method": "Redact identifiers from each record with the study prompt. Use 1 in-context examples drawn from outside the test corpus.",
+    "criteria": "Score word-level PII identification against consensus annotations from two clinicians. Report bootstrap 95% confidence intervals where usable. BLEU and Levenshtein distance summarize changes to text.",
+    "outcome": "measured",
+    "result": "Word-level precision 0.155 (0.145–0.166), recall 0.820 (0.804–0.835), F1 0.261 (0.246–0.276). Text similarity. BLEU 0.515 (0.498–0.533), Levenshtein distance 603.8 (566.2–640.0).",
+    "constraints": {
+      "Configuration": "1-shot",
+      "Scope": "3,650 records from Oxford University Hospitals, split across general radiology, histopathology, and three musculoskeletal imaging groups."
+    },
+    "limitations": "Single hospital trust. Identifier prevalence and performance vary by document type. Text similarity is an indirect measure of unintended changes."
+  },
+  {
+    "id": "phi-3-mini-128k-instruct-kuo25-5-shot-k1323",
+    "title": "Phi-3-mini-128k-instruct · Clinical de-identification · 5-shot",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "phi-3-mini-128k-instruct-kuo25-5-shot",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring identification of private information and changes to the original text evaluates clinical data de-identification techniques.",
+    "studyId": "kuo-2025-hospital-transformer-deid",
+    "citation": {
+      "locator": "Table 2 and Supplementary Table S3"
+    },
+    "method": "Redact identifiers from each record with the study prompt. Use 5 in-context examples drawn from outside the test corpus.",
+    "criteria": "Score word-level PII identification against consensus annotations from two clinicians. Report bootstrap 95% confidence intervals where usable. BLEU and Levenshtein distance summarize changes to text.",
+    "outcome": "measured",
+    "result": "Word-level precision 0.121 (0.115–0.127), recall 0.904 (0.892–0.915), F1 0.213 (0.204–0.222). Text similarity. BLEU 0.482 (0.468–0.497), Levenshtein distance 384.8 (369.0–400.3).",
+    "constraints": {
+      "Configuration": "5-shot",
+      "Scope": "3,650 records from Oxford University Hospitals, split across general radiology, histopathology, and three musculoskeletal imaging groups."
+    },
+    "limitations": "Single hospital trust. Identifier prevalence and performance vary by document type. Text similarity is an indirect measure of unintended changes."
+  },
+  {
+    "id": "phi-3-mini-128k-instruct-kuo25-10-shot-k1323",
+    "title": "Phi-3-mini-128k-instruct · Clinical de-identification · 10-shot",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "phi-3-mini-128k-instruct-kuo25-10-shot",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring identification of private information and changes to the original text evaluates clinical data de-identification techniques.",
+    "studyId": "kuo-2025-hospital-transformer-deid",
+    "citation": {
+      "locator": "Tables 2–3, Figure 1, and Supplementary Tables S3–S4"
+    },
+    "method": "Redact identifiers from each record with the study prompt. Use 10 in-context examples drawn from outside the test corpus.",
+    "criteria": "Score word-level PII identification against consensus annotations from two clinicians. Report bootstrap 95% confidence intervals where usable. BLEU and Levenshtein distance summarize changes to text.",
+    "outcome": "measured",
+    "result": "Word-level precision 0.297 (0.282–0.314), recall 0.904 (0.892–0.915), F1 0.448 (0.430–0.467). Text similarity. BLEU 0.663 (0.649–0.676), Levenshtein distance 281.4 (262.4–302.1). Musculoskeletal radiograph (supplement). precision 0.124 (0.105–0.143), recall 0.781 (0.740–0.819), F1 0.213 (0.184–0.242). Musculoskeletal CT (supplement). precision 0.263 (0.236–0.294), recall 0.909 (0.889–0.929), F1 0.408 (0.375–0.444). Musculoskeletal MR (supplement). precision 0.114 (0.099–0.132), recall 0.934 (0.912–0.954), F1 0.204 (0.179–0.231). General radiology (supplement). precision 0.169 (0.152–0.188), recall 0.795 (0.766–0.822), F1 0.279 (0.254–0.304). General histopathology (supplement). precision 0.192 (0.182–0.202), recall 0.949 (0.941–0.956), F1 0.319 (0.306–0.334). Identifier recall. names 0.978 (0.969–0.985), dates 0.940 (0.926–0.953), medical record numbers 0.973 (0.961–0.983), phone numbers 0.983 (0.963–0.997).",
+    "constraints": {
+      "Configuration": "10-shot",
+      "Scope": "3,650 records from Oxford University Hospitals, split across general radiology, histopathology, and three musculoskeletal imaging groups."
+    },
+    "limitations": "Single hospital trust. Identifier prevalence and performance vary by document type. Text similarity is an indirect measure of unintended changes."
+  },
+  {
+    "id": "gpt-3-5-turbo-kuo25-0-shot-k1323",
+    "title": "GPT-3.5 Turbo 0125 · Clinical de-identification · Zero-shot",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "gpt-3-5-turbo-kuo25-0-shot",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring identification of private information and changes to the original text evaluates clinical data de-identification techniques.",
+    "studyId": "kuo-2025-hospital-transformer-deid",
+    "citation": {
+      "locator": "Table 2 and Supplementary Table S3"
+    },
+    "method": "Redact identifiers from each record with the study prompt via Azure OpenAI. Use 0 in-context examples drawn from outside the test corpus.",
+    "criteria": "Score word-level PII identification against consensus annotations from two clinicians. Report bootstrap 95% confidence intervals where usable. BLEU and Levenshtein distance summarize changes to text.",
+    "outcome": "measured",
+    "result": "Word-level precision 0.388 (0.371–0.405), recall 0.838 (0.822–0.854), F1 0.530 (0.514–0.547). Text similarity. BLEU 0.838 (0.832–0.843), Levenshtein distance 87.6 (83.9–92.1).",
+    "constraints": {
+      "Configuration": "Zero-shot",
+      "Scope": "3,650 records from Oxford University Hospitals, split across general radiology, histopathology, and three musculoskeletal imaging groups."
+    },
+    "limitations": "Single hospital trust. Identifier prevalence and performance vary by document type. Text similarity is an indirect measure of unintended changes."
+  },
+  {
+    "id": "gpt-3-5-turbo-kuo25-1-shot-k1323",
+    "title": "GPT-3.5 Turbo 0125 · Clinical de-identification · 1-shot",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "gpt-3-5-turbo-kuo25-1-shot",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring identification of private information and changes to the original text evaluates clinical data de-identification techniques.",
+    "studyId": "kuo-2025-hospital-transformer-deid",
+    "citation": {
+      "locator": "Table 2 and Supplementary Table S3"
+    },
+    "method": "Redact identifiers from each record with the study prompt via Azure OpenAI. Use 1 in-context examples drawn from outside the test corpus.",
+    "criteria": "Score word-level PII identification against consensus annotations from two clinicians. Report bootstrap 95% confidence intervals where usable. BLEU and Levenshtein distance summarize changes to text.",
+    "outcome": "measured",
+    "result": "Word-level precision 0.476 (0.455–0.496), recall 0.767 (0.749–0.784), F1 0.588 (0.570–0.604). Text similarity. BLEU 0.878 (0.873–0.883), Levenshtein distance 73.0 (69.4–77.2).",
+    "constraints": {
+      "Configuration": "1-shot",
+      "Scope": "3,650 records from Oxford University Hospitals, split across general radiology, histopathology, and three musculoskeletal imaging groups."
+    },
+    "limitations": "Single hospital trust. Identifier prevalence and performance vary by document type. Text similarity is an indirect measure of unintended changes."
+  },
+  {
+    "id": "gpt-3-5-turbo-kuo25-5-shot-k1323",
+    "title": "GPT-3.5 Turbo 0125 · Clinical de-identification · 5-shot",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "gpt-3-5-turbo-kuo25-5-shot",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring identification of private information and changes to the original text evaluates clinical data de-identification techniques.",
+    "studyId": "kuo-2025-hospital-transformer-deid",
+    "citation": {
+      "locator": "Table 2 and Supplementary Table S3"
+    },
+    "method": "Redact identifiers from each record with the study prompt via Azure OpenAI. Use 5 in-context examples drawn from outside the test corpus.",
+    "criteria": "Score word-level PII identification against consensus annotations from two clinicians. Report bootstrap 95% confidence intervals where usable. BLEU and Levenshtein distance summarize changes to text.",
+    "outcome": "measured",
+    "result": "Word-level precision 0.764 (0.725–0.796), recall 0.761 (0.745–0.777), F1 0.763 (0.741–0.781). Text similarity. BLEU 0.926 (0.921–0.930), Levenshtein distance 51.6 (47.9–56.2).",
+    "constraints": {
+      "Configuration": "5-shot",
+      "Scope": "3,650 records from Oxford University Hospitals, split across general radiology, histopathology, and three musculoskeletal imaging groups."
+    },
+    "limitations": "Single hospital trust. Identifier prevalence and performance vary by document type. Text similarity is an indirect measure of unintended changes."
+  },
+  {
+    "id": "gpt-3-5-turbo-kuo25-10-shot-k1323",
+    "title": "GPT-3.5 Turbo 0125 · Clinical de-identification · 10-shot",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "gpt-3-5-turbo-kuo25-10-shot",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring identification of private information and changes to the original text evaluates clinical data de-identification techniques.",
+    "studyId": "kuo-2025-hospital-transformer-deid",
+    "citation": {
+      "locator": "Tables 2–3, Figure 1, and Supplementary Tables S3–S4"
+    },
+    "method": "Redact identifiers from each record with the study prompt via Azure OpenAI. Use 10 in-context examples drawn from outside the test corpus.",
+    "criteria": "Score word-level PII identification against consensus annotations from two clinicians. Report bootstrap 95% confidence intervals where usable. BLEU and Levenshtein distance summarize changes to text.",
+    "outcome": "measured",
+    "result": "Word-level precision 0.856 (0.812–0.892), recall 0.807 (0.788–0.825), F1 0.831 (0.807–0.851). Text similarity. BLEU 0.932 (0.928–0.936), Levenshtein distance 47.2 (41.1–52.1). Musculoskeletal radiograph (supplement). precision 0.416 (0.333–0.497), recall 0.783 (0.726–0.837), F1 0.544 (0.466–0.611). Musculoskeletal CT (supplement). precision 0.746 (0.675–0.805), recall 0.913 (0.882–0.945), F1 0.821 (0.775–0.860). Musculoskeletal MR (supplement). precision 0.621 (0.559–0.683), recall 0.929 (0.897–0.958), F1 0.745 (0.697–0.789). General radiology (supplement). precision 0.596 (0.438–0.778), recall 0.673 (0.637–0.708), F1 0.632 (0.532–0.726). General histopathology (supplement). precision 0.953 (0.931–0.968), recall 0.817 (0.794–0.839), F1 0.880 (0.862–0.896). Identifier recall. names 0.911 (0.893–0.928), dates 0.882 (0.860–0.902), medical record numbers 0.866 (0.840–0.890), phone numbers 0.935 (0.900–0.967).",
+    "constraints": {
+      "Configuration": "10-shot",
+      "Scope": "3,650 records from Oxford University Hospitals, split across general radiology, histopathology, and three musculoskeletal imaging groups."
+    },
+    "limitations": "Single hospital trust. Identifier prevalence and performance vary by document type. Text similarity is an indirect measure of unintended changes."
+  },
+  {
+    "id": "gpt-4-turbo-kuo25-0-shot-k1323",
+    "title": "GPT-4 Turbo 0125 · Clinical de-identification · Zero-shot",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "gpt-4-turbo-kuo25-0-shot",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring identification of private information and changes to the original text evaluates clinical data de-identification techniques.",
+    "studyId": "kuo-2025-hospital-transformer-deid",
+    "citation": {
+      "locator": "Table 2 and Supplementary Table S3"
+    },
+    "method": "Redact identifiers from each record with the study prompt via Azure OpenAI. Use 0 in-context examples drawn from outside the test corpus.",
+    "criteria": "Score word-level PII identification against consensus annotations from two clinicians. Report bootstrap 95% confidence intervals where usable. BLEU and Levenshtein distance summarize changes to text.",
+    "outcome": "measured",
+    "result": "Word-level precision 0.825 (0.789–0.853), recall 0.930 (0.920–0.940), F1 0.874 (0.853–0.891). Text similarity. BLEU 0.920 (0.915–0.924), Levenshtein distance 50.5 (46.5–55.3).",
+    "constraints": {
+      "Configuration": "Zero-shot",
+      "Scope": "3,650 records from Oxford University Hospitals, split across general radiology, histopathology, and three musculoskeletal imaging groups."
+    },
+    "limitations": "Single hospital trust. Identifier prevalence and performance vary by document type. Text similarity is an indirect measure of unintended changes."
+  },
+  {
+    "id": "gpt-4-turbo-kuo25-1-shot-k1323",
+    "title": "GPT-4 Turbo 0125 · Clinical de-identification · 1-shot",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "gpt-4-turbo-kuo25-1-shot",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring identification of private information and changes to the original text evaluates clinical data de-identification techniques.",
+    "studyId": "kuo-2025-hospital-transformer-deid",
+    "citation": {
+      "locator": "Table 2 and Supplementary Table S3"
+    },
+    "method": "Redact identifiers from each record with the study prompt via Azure OpenAI. Use 1 in-context examples drawn from outside the test corpus.",
+    "criteria": "Score word-level PII identification against consensus annotations from two clinicians. Report bootstrap 95% confidence intervals where usable. BLEU and Levenshtein distance summarize changes to text.",
+    "outcome": "measured",
+    "result": "Word-level precision 0.814 (0.774–0.848), recall 0.931 (0.920–0.941), F1 0.868 (0.845–0.888). Text similarity. BLEU 0.922 (0.917–0.927), Levenshtein distance 51.4 (47.3–56.1).",
+    "constraints": {
+      "Configuration": "1-shot",
+      "Scope": "3,650 records from Oxford University Hospitals, split across general radiology, histopathology, and three musculoskeletal imaging groups."
+    },
+    "limitations": "Single hospital trust. Identifier prevalence and performance vary by document type. Text similarity is an indirect measure of unintended changes."
+  },
+  {
+    "id": "gpt-4-turbo-kuo25-5-shot-k1323",
+    "title": "GPT-4 Turbo 0125 · Clinical de-identification · 5-shot",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "gpt-4-turbo-kuo25-5-shot",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring identification of private information and changes to the original text evaluates clinical data de-identification techniques.",
+    "studyId": "kuo-2025-hospital-transformer-deid",
+    "citation": {
+      "locator": "Table 2 and Supplementary Table S3"
+    },
+    "method": "Redact identifiers from each record with the study prompt via Azure OpenAI. Use 5 in-context examples drawn from outside the test corpus.",
+    "criteria": "Score word-level PII identification against consensus annotations from two clinicians. Report bootstrap 95% confidence intervals where usable. BLEU and Levenshtein distance summarize changes to text.",
+    "outcome": "measured",
+    "result": "Word-level precision 0.839 (0.797–0.875), recall 0.931 (0.921–0.940), F1 0.883 (0.858–0.903). Text similarity. BLEU 0.925 (0.921–0.929), Levenshtein distance 54.3 (49.7–59.2).",
+    "constraints": {
+      "Configuration": "5-shot",
+      "Scope": "3,650 records from Oxford University Hospitals, split across general radiology, histopathology, and three musculoskeletal imaging groups."
+    },
+    "limitations": "Single hospital trust. Identifier prevalence and performance vary by document type. Text similarity is an indirect measure of unintended changes."
+  },
+  {
+    "id": "gpt-4-turbo-kuo25-10-shot-k1323",
+    "title": "GPT-4 Turbo 0125 · Clinical de-identification · 10-shot",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "gpt-4-turbo-kuo25-10-shot",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring identification of private information and changes to the original text evaluates clinical data de-identification techniques.",
+    "studyId": "kuo-2025-hospital-transformer-deid",
+    "citation": {
+      "locator": "Tables 2–3, Figure 1, and Supplementary Tables S3–S4"
+    },
+    "method": "Redact identifiers from each record with the study prompt via Azure OpenAI. Use 10 in-context examples drawn from outside the test corpus.",
+    "criteria": "Score word-level PII identification against consensus annotations from two clinicians. Report bootstrap 95% confidence intervals where usable. BLEU and Levenshtein distance summarize changes to text.",
+    "outcome": "measured",
+    "result": "Word-level precision 0.874 (0.834–0.906), recall 0.924 (0.914–0.933), F1 0.898 (0.876–0.916). Text similarity. BLEU 0.920 (0.915–0.924), Levenshtein distance 52.6 (48.4–57.3). Musculoskeletal radiograph (supplement). precision 0.541 (0.432–0.639), recall 0.886 (0.848–0.922), F1 0.672 (0.580–0.744). Musculoskeletal CT (supplement). precision 0.758 (0.683–0.822), recall 0.970 (0.953–0.985), F1 0.851 (0.801–0.890). Musculoskeletal MR (supplement). precision 0.738 (0.679–0.792), recall 0.972 (0.957–0.985), F1 0.839 (0.800–0.873). General radiology (supplement). precision 0.586 (0.456–0.719), recall 0.849 (0.829–0.868), F1 0.693 (0.593–0.781). General histopathology (supplement). precision 0.967 (0.948–0.978), recall 0.932 (0.920–0.943), F1 0.949 (0.938–0.958). Identifier recall. names 0.988 (0.983–0.992), dates 0.970 (0.960–0.979), medical record numbers 0.966 (0.953–0.977), phone numbers 0.994 (0.986–1.000).",
+    "constraints": {
+      "Configuration": "10-shot",
+      "Scope": "3,650 records from Oxford University Hospitals, split across general radiology, histopathology, and three musculoskeletal imaging groups."
+    },
+    "limitations": "Single hospital trust. Identifier prevalence and performance vary by document type. Text similarity is an indirect measure of unintended changes."
+  },
+  {
+    "id": "azure-health-data-deidentification-kuo25-default-k1323",
+    "title": "Azure de-identification service · Clinical de-identification · Study deployment",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "azure-health-data-deidentification-kuo25-default",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring identification of private information and changes to the original text evaluates clinical data de-identification techniques.",
+    "studyId": "kuo-2025-hospital-transformer-deid",
+    "citation": {
+      "locator": "Main Results, Tables 2–3, Figure 1, and Supplementary Table S4"
+    },
+    "method": "Apply the purpose-built service at its default settings. Service revision undisclosed.",
+    "criteria": "Score word-level PII identification against consensus annotations from two clinicians. Report bootstrap 95% confidence intervals where usable. BLEU and Levenshtein distance summarize changes to text.",
+    "outcome": "measured",
+    "result": "Main article word-level precision 0.928 (0.922–0.934), recall 0.950 (0.943–0.958), F1 0.939 (0.934–0.944). Text similarity. BLEU 0.929 (0.927–0.932), Levenshtein distance 35.7 (34.1–37.6). Identifier recall. names 0.976 (0.972–0.981), dates 0.981 (0.975–0.986), medical record numbers 0.913 (0.896–0.929), phone numbers 0.972 (0.954–0.988). Musculoskeletal radiograph (supplement). precision 0.710 (0.651–0.761), recall 0.893 (0.854–0.930), F1 0.791 (0.749–0.825). Musculoskeletal CT (supplement). precision 0.818 (0.787–0.847), recall 0.965 (0.946–0.981), F1 0.886 (0.866–0.903). Musculoskeletal MR (supplement). precision 0.787 (0.747–0.824), recall 0.968 (0.949–0.983), F1 0.868 (0.841–0.892). General radiology (supplement). precision 0.825 (0.802–0.845), recall 0.894 (0.875–0.911), F1 0.858 (0.842–0.873). General histopathology (supplement). precision 0.948 (0.942–0.954), recall 0.958 (0.949–0.967), F1 0.953 (0.947–0.959).",
+    "constraints": {
+      "Configuration": "Study deployment",
+      "Scope": "3,650 records from Oxford University Hospitals, split across general radiology, histopathology, and three musculoskeletal imaging groups."
+    },
+    "limitations": "Single hospital trust. Identifier prevalence and performance vary by document type. Text similarity is an indirect measure of unintended changes. Supplementary Table S3 lists F1 0.933, which differs from the main article’s result and Figure 1."
+  },
+  {
+    "id": "anoncat-kuo25-base-excluding-titles-k1323",
+    "title": "AnonCAT · Clinical de-identification · Base checkpoint, professional titles outside scoring",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "anoncat-kuo25-base-excluding-titles",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring identification of private information and changes to the original text evaluates clinical data de-identification techniques.",
+    "studyId": "kuo-2025-hospital-transformer-deid",
+    "citation": {
+      "locator": "Tables 2–3 and Supplementary Tables S3–S4"
+    },
+    "method": "Run the unchanged study checkpoint. The base model does not redact healthcare professional titles by default.",
+    "criteria": "Score word-level PII identification against consensus annotations from two clinicians. Report bootstrap 95% confidence intervals where usable. BLEU and Levenshtein distance summarize changes to text.",
+    "outcome": "measured",
+    "result": "Supplementary Table S3 word-level precision 0.937 (0.930–0.943), recall 0.778 (0.767–0.790), F1 0.850 (0.843–0.858). Musculoskeletal radiograph (supplement). precision 0.955 (0.920–0.985), recall 0.627 (0.565–0.685), F1 0.757 (0.709–0.798). Musculoskeletal CT (supplement). precision 0.971 (0.950–0.989), recall 0.615 (0.559–0.669), F1 0.753 (0.708–0.793). Musculoskeletal MR (supplement). precision 0.955 (0.920–0.985), recall 0.627 (0.565–0.685), F1 0.757 (0.709–0.798). General radiology (supplement). precision 0.892 (0.865–0.916), recall 0.590 (0.544–0.625), F1 0.710 (0.681–0.737). General histopathology (supplement). precision 0.939 (0.932–0.947), recall 0.825 (0.812–0.838), F1 0.879 (0.870–0.887). Text similarity. BLEU 0.948 (0.946–0.950), Levenshtein distance 30.2 (28.8–31.7). Identifier recall. names 0.981 (0.977–0.985), dates 0.824 (0.804–0.844), medical record numbers 0.528 (0.498–0.560), phone numbers 0.236 (0.177–0.295).",
+    "constraints": {
+      "Configuration": "Base checkpoint, professional titles outside scoring",
+      "Scope": "3,650 records from Oxford University Hospitals, split across general radiology, histopathology, and three musculoskeletal imaging groups."
+    },
+    "limitations": "Single hospital trust. Identifier prevalence and performance vary by document type. Text similarity is an indirect measure of unintended changes."
+  },
+  {
+    "id": "anoncat-kuo25-base-including-titles-k1323",
+    "title": "AnonCAT · Clinical de-identification · Base checkpoint, professional titles scored",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "anoncat-kuo25-base-including-titles",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring identification of private information and changes to the original text evaluates clinical data de-identification techniques.",
+    "studyId": "kuo-2025-hospital-transformer-deid",
+    "citation": {
+      "locator": "Supplementary Tables S3–S4"
+    },
+    "method": "Run the unchanged study checkpoint. The base model does not redact healthcare professional titles by default.",
+    "criteria": "Score word-level PII identification against consensus annotations from two clinicians. Report bootstrap 95% confidence intervals where usable. BLEU and Levenshtein distance summarize changes to text.",
+    "outcome": "measured",
+    "result": "Supplementary Table S3 word-level precision 0.937 (0.930–0.943), recall 0.668 (0.659–0.676), F1 0.780 (0.773–0.786). Musculoskeletal radiograph (supplement). precision 0.955 (0.920–0.984), recall 0.562 (0.508–0.616), F1 0.707 (0.663–0.749). Musculoskeletal CT (supplement). precision 0.971 (0.950–0.989), recall 0.573 (0.526–0.622). Musculoskeletal MR (supplement). precision 0.973 (0.953–0.990), recall 0.668 (0.621–0.712), F1 0.792 (0.757–0.823). General radiology (supplement). precision 0.892 (0.865–0.916), recall 0.565 (0.531–0.597), F1 0.691 (0.663–0.717). General histopathology (supplement). precision 0.939 (0.932–0.947), recall 0.691 (0.682–0.699), F1 0.796 (0.790–0.803).",
+    "constraints": {
+      "Configuration": "Base checkpoint, professional titles scored",
+      "Scope": "3,650 records from Oxford University Hospitals, split across general radiology, histopathology, and three musculoskeletal imaging groups."
+    },
+    "limitations": "Single hospital trust. Identifier prevalence and performance vary by document type. Text similarity is an indirect measure of unintended changes. The supplementary CT F1 repeats the histopathology value and is inconsistent with CT precision and recall, so it is omitted."
+  },
+  {
+    "id": "anoncat-kuo25-adapted-excluding-titles-k1323",
+    "title": "AnonCAT · Clinical de-identification · Adapted checkpoint, professional titles outside scoring",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "anoncat-kuo25-adapted-excluding-titles",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring identification of private information and changes to the original text evaluates clinical data de-identification techniques.",
+    "studyId": "kuo-2025-hospital-transformer-deid",
+    "citation": {
+      "locator": "Supplementary Tables S3–S4"
+    },
+    "method": "Expand the model ontology and tune on a stratified sample of 365 records. Score the remaining 3,285 records.",
+    "criteria": "Score word-level PII identification against consensus annotations from two clinicians. Report bootstrap 95% confidence intervals where usable. BLEU and Levenshtein distance summarize changes to text.",
+    "outcome": "measured",
+    "result": "Supplementary Table S3 word-level precision 0.981 (0.977–0.985), recall 0.787 (0.773–0.800), F1 0.873 (0.864–0.882). Musculoskeletal radiograph (supplement). precision 0.958 (0.916–0.992), recall 0.640 (0.573–0.704), F1 0.767 (0.715–0.812). Musculoskeletal CT (supplement). precision 0.955 (0.932–0.975), recall 0.735 (0.695–0.776), F1 0.830 (0.802–0.858). Musculoskeletal MR (supplement). precision 0.957 (0.930–0.980), recall 0.756 (0.708–0.805), F1 0.845 (0.812–0.877). General radiology (supplement). precision 0.932 (0.913–0.949), recall 0.654 (0.622–0.687), F1 0.769 (0.746–0.791). General histopathology (supplement). precision 0.991 (0.987–0.994), recall 0.814 (0.798–0.831), F1 0.894 (0.883–0.904).",
+    "constraints": {
+      "Configuration": "Adapted checkpoint, professional titles outside scoring",
+      "Scope": "3,650 records from Oxford University Hospitals, split across general radiology, histopathology, and three musculoskeletal imaging groups. The adapted checkpoint is scored on 3,285 records after holding out the tuning sample."
+    },
+    "limitations": "Single hospital trust. Identifier prevalence and performance vary by document type. Text similarity is an indirect measure of unintended changes. The main article and supplementary methods give conflicting learning rates and epoch counts."
+  },
+  {
+    "id": "anoncat-kuo25-adapted-including-titles-k1323",
+    "title": "AnonCAT · Clinical de-identification · Adapted checkpoint, professional titles scored",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "anoncat-kuo25-adapted-including-titles",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring identification of private information and changes to the original text evaluates clinical data de-identification techniques.",
+    "studyId": "kuo-2025-hospital-transformer-deid",
+    "citation": {
+      "locator": "Main Results, Tables 2–3, Figure 1, and Supplementary Table S4"
+    },
+    "method": "Expand the model ontology and tune on a stratified sample of 365 records. Score the remaining 3,285 records.",
+    "criteria": "Score word-level PII identification against consensus annotations from two clinicians. Report bootstrap 95% confidence intervals where usable. BLEU and Levenshtein distance summarize changes to text.",
+    "outcome": "measured",
+    "result": "Main article word-level precision 0.978 (0.973–0.982), recall 0.850 (0.843–0.858), F1 0.910 (0.905–0.914). Musculoskeletal radiograph (supplement). precision 0.958 (0.916–0.992), recall 0.572 (0.511–0.633). Musculoskeletal CT (supplement). precision 0.955 (0.932–0.975), recall 0.735 (0.695–0.776), F1 0.830 (0.802–0.858). Musculoskeletal MR (supplement). precision 0.957 (0.930–0.980), recall 0.674 (0.629–0.722), F1 0.791 (0.757–0.825). General radiology (supplement). precision 0.932 (0.913–0.949), recall 0.626 (0.594–0.657), F1 0.749 (0.725–0.770). General histopathology (supplement). precision 0.991 (0.987–0.994), recall 0.682 (0.670–0.694), F1 0.808 (0.799–0.816). Text similarity. BLEU 0.929 (0.926–0.931), Levenshtein distance 44.0 (41.8–46.0). Identifier recall. names 0.785 (0.774–0.797), dates 0.954 (0.944–0.963), medical record numbers 0.911 (0.892–0.928), phone numbers 0.987 (0.973–0.997).",
+    "constraints": {
+      "Configuration": "Adapted checkpoint, professional titles scored",
+      "Scope": "3,650 records from Oxford University Hospitals, split across general radiology, histopathology, and three musculoskeletal imaging groups. The adapted checkpoint is scored on 3,285 records after holding out the tuning sample."
+    },
+    "limitations": "Single hospital trust. Identifier prevalence and performance vary by document type. Text similarity is an indirect measure of unintended changes. Supplementary Table S3 gives F1 0.800 with a confidence interval excluding the point estimate. The main article and supplement also give conflicting training settings. The supplementary radiograph F1 interval excludes its estimate, so that F1 is omitted."
+  },
+  {
+    "id": "obi-deid-roberta-i2b2-kuo25-default-k1323",
+    "title": "OBI de-identification RoBERTa (i2b2) · Clinical de-identification · Unadapted checkpoint",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "obi-deid-roberta-i2b2-kuo25-default",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring identification of private information and changes to the original text evaluates clinical data de-identification techniques.",
+    "studyId": "kuo-2025-hospital-transformer-deid",
+    "citation": {
+      "locator": "Tables 2–3 and Figure 1"
+    },
+    "method": "Apply the named pretrained OBI checkpoint without local adaptation. Exact checkpoint hash undisclosed.",
+    "criteria": "Score word-level PII identification against consensus annotations from two clinicians. Report bootstrap 95% confidence intervals where usable. BLEU and Levenshtein distance summarize changes to text.",
+    "outcome": "measured",
+    "result": "Text similarity. BLEU 0.932 (0.930–0.933), Levenshtein distance 31.6 (30.6–32.6). Identifier recall. names 0.979 (0.976–0.982), dates 0.972 (0.967–0.976), medical record numbers 0.924 (0.912–0.935), phone numbers 0.994 (0.988–0.999).",
+    "constraints": {
+      "Configuration": "Unadapted checkpoint",
+      "Scope": "3,650 records from Oxford University Hospitals, split across general radiology, histopathology, and three musculoskeletal imaging groups."
+    },
+    "limitations": "Single hospital trust. Identifier prevalence and performance vary by document type. Text similarity is an indirect measure of unintended changes. Overall scores are plotted in Figure 1 without numerical labels."
+  },
+  {
+    "id": "obi-deid-bert-i2b2-kuo25-default-k1323",
+    "title": "OBI de-identification BERT (i2b2) · Clinical de-identification · Unadapted checkpoint",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "obi-deid-bert-i2b2-kuo25-default",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring identification of private information and changes to the original text evaluates clinical data de-identification techniques.",
+    "studyId": "kuo-2025-hospital-transformer-deid",
+    "citation": {
+      "locator": "Tables 2–3 and Figure 1"
+    },
+    "method": "Apply the named pretrained OBI checkpoint without local adaptation. Exact checkpoint hash undisclosed.",
+    "criteria": "Score word-level PII identification against consensus annotations from two clinicians. Report bootstrap 95% confidence intervals where usable. BLEU and Levenshtein distance summarize changes to text.",
+    "outcome": "measured",
+    "result": "Text similarity. BLEU 0.932 (0.931–0.933), Levenshtein distance 34.1 (33.0–35.2). Identifier recall. names 0.963 (0.958–0.967), dates 0.933 (0.925–0.941), medical record numbers 0.909 (0.896–0.921), phone numbers 0.958 (0.942–0.973).",
+    "constraints": {
+      "Configuration": "Unadapted checkpoint",
+      "Scope": "3,650 records from Oxford University Hospitals, split across general radiology, histopathology, and three musculoskeletal imaging groups."
+    },
+    "limitations": "Single hospital trust. Identifier prevalence and performance vary by document type. Text similarity is an indirect measure of unintended changes. Overall scores are plotted in Figure 1 without numerical labels."
+  }
+]
