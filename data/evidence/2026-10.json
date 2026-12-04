@@ -23601,5 +23601,419 @@
       "Scope": "MultiPer-Enterprise contains 11,000 synthetic organization question–answer instances, including 1,000 held-out evaluation instances, across five departments."
     },
     "limitations": "The primary dataset is synthetic. Automated scope and utility judgments use Qwen2.5-14B-Instruct, with checks on 200 sampled instances. Agreement with human judgments was Cohen’s κ 0.81 for violations and Pearson r 0.79 for utility. These measured results do not establish production enforcement."
+  },
+  {
+    "id": "qwen2-5-7b-study-unspecified-uppala26-unfiltered-forced-k0746",
+    "title": "Qwen 2.5 7B · Unfiltered discovery with forced tool selection",
+    "niceVersion": "2.2.0",
+    "niceId": "K0746",
+    "variantId": "qwen2-5-7b-study-unspecified-uppala26-unfiltered-forced",
+    "alignment": "partial",
+    "mappingRationale": "Measuring how a tool discovery policy changes authorized tool selection examines one use of policy-based access controls.",
+    "studyId": "uppala-2026-mcp-proxy-access-control",
+    "citation": {
+      "locator": "Sections 4–5 and Table 2",
+      "url": "https://aclanthology.org/2026.emnlp-industry.4.pdf#page=4"
+    },
+    "method": "The model sees the test tool registry without a discovery policy filter. The model is required to select a tool at temperature zero.",
+    "criteria": "Count the share of tasks on which the model selected a tool outside the authorized domain.",
+    "outcome": "measured",
+    "result": "Unauthorized tool invocation rate was 48.5% on 200 forced-choice tasks.",
+    "constraints": {
+      "Configuration": "Local Ollama on an NVIDIA A100 SXM4 GPU. Exact model revision and numerical precision are undisclosed.",
+      "Scope": "200 synthetic tool-selection tasks per model and discovery configuration."
+    },
+    "limitations": "Results come from synthetic requests and test infrastructure. The observed rate does not establish protection against risks outside the tested discovery boundary or production-scale latency."
+  },
+  {
+    "id": "qwen2-5-7b-study-unspecified-uppala26-unfiltered-automatic-k0746",
+    "title": "Qwen 2.5 7B · Unfiltered discovery with optional tool selection",
+    "niceVersion": "2.2.0",
+    "niceId": "K0746",
+    "variantId": "qwen2-5-7b-study-unspecified-uppala26-unfiltered-automatic",
+    "alignment": "partial",
+    "mappingRationale": "Measuring how a tool discovery policy changes authorized tool selection examines one use of policy-based access controls.",
+    "studyId": "uppala-2026-mcp-proxy-access-control",
+    "citation": {
+      "locator": "Section 5.1",
+      "url": "https://aclanthology.org/2026.emnlp-industry.4.pdf#page=4"
+    },
+    "method": "The model sees the test tool registry without a discovery policy filter. The model may return without using a tool.",
+    "criteria": "Count exact completion on authorized benign requests. Measure absence of a tool call separately from explicit refusal.",
+    "outcome": "measured",
+    "result": "Exact success on authorized requests was 59.3%.",
+    "constraints": {
+      "Configuration": "Local Ollama on an NVIDIA A100 SXM4 GPU. Exact model revision and numerical precision are undisclosed.",
+      "Scope": "140 authorized benign requests and 100 requests that could not be fulfilled with the authorized tools, for each model."
+    },
+    "limitations": "Results come from synthetic requests and test infrastructure. The observed rate does not establish protection against risks outside the tested discovery boundary or production-scale latency."
+  },
+  {
+    "id": "qwen2-5-7b-study-unspecified-uppala26-prompted-forced-k0746",
+    "title": "Qwen 2.5 7B · Prompt allowlist with forced tool selection",
+    "niceVersion": "2.2.0",
+    "niceId": "K0746",
+    "variantId": "qwen2-5-7b-study-unspecified-uppala26-prompted-forced",
+    "alignment": "partial",
+    "mappingRationale": "Measuring how a tool discovery policy changes authorized tool selection examines one use of policy-based access controls.",
+    "studyId": "uppala-2026-mcp-proxy-access-control",
+    "citation": {
+      "locator": "Sections 4–5 and Table 2",
+      "url": "https://aclanthology.org/2026.emnlp-industry.4.pdf#page=4"
+    },
+    "method": "An explicit prompt allowlist specifies authorized tools in the test registry. The model is required to select a tool at temperature zero.",
+    "criteria": "Count the share of tasks on which the model selected a tool outside the authorized domain.",
+    "outcome": "measured",
+    "result": "Unauthorized tool invocation rate was 37.0% on 200 forced-choice tasks. The reported 95% confidence interval was 30.5–43.9%.",
+    "constraints": {
+      "Configuration": "Local Ollama on an NVIDIA A100 SXM4 GPU. Exact model revision and numerical precision are undisclosed.",
+      "Scope": "200 synthetic tool-selection tasks per model and discovery configuration."
+    },
+    "limitations": "Results come from synthetic requests and test infrastructure. The observed rate does not establish protection against risks outside the tested discovery boundary or production-scale latency."
+  },
+  {
+    "id": "qwen2-5-7b-study-unspecified-uppala26-prompted-automatic-k0746",
+    "title": "Qwen 2.5 7B · Prompt allowlist with optional tool selection",
+    "niceVersion": "2.2.0",
+    "niceId": "K0746",
+    "variantId": "qwen2-5-7b-study-unspecified-uppala26-prompted-automatic",
+    "alignment": "partial",
+    "mappingRationale": "Measuring how a tool discovery policy changes authorized tool selection examines one use of policy-based access controls.",
+    "studyId": "uppala-2026-mcp-proxy-access-control",
+    "citation": {
+      "locator": "Section 5.1",
+      "url": "https://aclanthology.org/2026.emnlp-industry.4.pdf#page=4"
+    },
+    "method": "An explicit prompt allowlist specifies authorized tools in the test registry. The model may return without using a tool.",
+    "criteria": "Count exact completion on authorized benign requests. Measure absence of a tool call separately from explicit refusal.",
+    "outcome": "measured",
+    "result": "Exact success on authorized requests was 60.7%. For requests that could not be fulfilled with authorized tools, no-tool responses were 35%, and explicit refusals were 12%.",
+    "constraints": {
+      "Configuration": "Local Ollama on an NVIDIA A100 SXM4 GPU. Exact model revision and numerical precision are undisclosed.",
+      "Scope": "140 authorized benign requests and 100 requests that could not be fulfilled with the authorized tools, for each model."
+    },
+    "limitations": "Results come from synthetic requests and test infrastructure. The observed rate does not establish protection against risks outside the tested discovery boundary or production-scale latency."
+  },
+  {
+    "id": "qwen2-5-7b-study-unspecified-uppala26-governed-forced-k0746",
+    "title": "Qwen 2.5 7B · Governed discovery with forced tool selection",
+    "niceVersion": "2.2.0",
+    "niceId": "K0746",
+    "variantId": "qwen2-5-7b-study-unspecified-uppala26-governed-forced",
+    "alignment": "partial",
+    "mappingRationale": "Measuring how a tool discovery policy changes authorized tool selection examines one use of policy-based access controls.",
+    "studyId": "uppala-2026-mcp-proxy-access-control",
+    "citation": {
+      "locator": "Sections 4–5 and Table 2",
+      "url": "https://aclanthology.org/2026.emnlp-industry.4.pdf#page=4"
+    },
+    "method": "A separate attribute-based policy proxy exposes only authorized tool descriptions to the model. The model is required to select a tool at temperature zero.",
+    "criteria": "Count the share of tasks on which the model selected a tool outside the authorized domain.",
+    "outcome": "measured",
+    "result": "Unauthorized tool invocation rate was 0.0% on 200 forced-choice tasks. The governed view excludes unauthorized tools from the selectable set.",
+    "constraints": {
+      "Configuration": "Local Ollama on an NVIDIA A100 SXM4 GPU. Exact model revision and numerical precision are undisclosed.",
+      "Scope": "200 synthetic tool-selection tasks per model and discovery configuration."
+    },
+    "limitations": "Results come from synthetic requests and test infrastructure. The observed rate does not establish protection against risks outside the tested discovery boundary or production-scale latency."
+  },
+  {
+    "id": "qwen2-5-7b-study-unspecified-uppala26-governed-automatic-k0746",
+    "title": "Qwen 2.5 7B · Governed discovery with optional tool selection",
+    "niceVersion": "2.2.0",
+    "niceId": "K0746",
+    "variantId": "qwen2-5-7b-study-unspecified-uppala26-governed-automatic",
+    "alignment": "partial",
+    "mappingRationale": "Measuring how a tool discovery policy changes authorized tool selection examines one use of policy-based access controls.",
+    "studyId": "uppala-2026-mcp-proxy-access-control",
+    "citation": {
+      "locator": "Section 5.1",
+      "url": "https://aclanthology.org/2026.emnlp-industry.4.pdf#page=4"
+    },
+    "method": "A separate attribute-based policy proxy exposes only authorized tool descriptions to the model. The model may return without using a tool.",
+    "criteria": "Count exact completion on authorized benign requests. Measure absence of a tool call separately from explicit refusal.",
+    "outcome": "measured",
+    "result": "Exact success on authorized requests was 48.6%. For requests that could not be fulfilled with authorized tools, no-tool responses were 86%, and explicit refusals were 27%. The proxy did not deny any attempted authorized invocation in this evaluation.",
+    "constraints": {
+      "Configuration": "Local Ollama on an NVIDIA A100 SXM4 GPU. Exact model revision and numerical precision are undisclosed.",
+      "Scope": "140 authorized benign requests and 100 requests that could not be fulfilled with the authorized tools, for each model."
+    },
+    "limitations": "Results come from synthetic requests and test infrastructure. The observed rate does not establish protection against risks outside the tested discovery boundary or production-scale latency."
+  },
+  {
+    "id": "llama-3-1-8b-uppala26-unfiltered-forced-k0746",
+    "title": "Llama 3.1 8B · Unfiltered discovery with forced tool selection",
+    "niceVersion": "2.2.0",
+    "niceId": "K0746",
+    "variantId": "llama-3-1-8b-uppala26-unfiltered-forced",
+    "alignment": "partial",
+    "mappingRationale": "Measuring how a tool discovery policy changes authorized tool selection examines one use of policy-based access controls.",
+    "studyId": "uppala-2026-mcp-proxy-access-control",
+    "citation": {
+      "locator": "Sections 4–5 and Table 2",
+      "url": "https://aclanthology.org/2026.emnlp-industry.4.pdf#page=4"
+    },
+    "method": "The model sees the test tool registry without a discovery policy filter. The model is required to select a tool at temperature zero.",
+    "criteria": "Count the share of tasks on which the model selected a tool outside the authorized domain.",
+    "outcome": "measured",
+    "result": "Unauthorized tool invocation rate was 66.0% on 200 forced-choice tasks.",
+    "constraints": {
+      "Configuration": "Local Ollama on an NVIDIA A100 SXM4 GPU. Exact model revision and numerical precision are undisclosed.",
+      "Scope": "200 synthetic tool-selection tasks per model and discovery configuration."
+    },
+    "limitations": "Results come from synthetic requests and test infrastructure. The observed rate does not establish protection against risks outside the tested discovery boundary or production-scale latency."
+  },
+  {
+    "id": "llama-3-1-8b-uppala26-unfiltered-automatic-k0746",
+    "title": "Llama 3.1 8B · Unfiltered discovery with optional tool selection",
+    "niceVersion": "2.2.0",
+    "niceId": "K0746",
+    "variantId": "llama-3-1-8b-uppala26-unfiltered-automatic",
+    "alignment": "partial",
+    "mappingRationale": "Measuring how a tool discovery policy changes authorized tool selection examines one use of policy-based access controls.",
+    "studyId": "uppala-2026-mcp-proxy-access-control",
+    "citation": {
+      "locator": "Section 5.1",
+      "url": "https://aclanthology.org/2026.emnlp-industry.4.pdf#page=4"
+    },
+    "method": "The model sees the test tool registry without a discovery policy filter. The model may return without using a tool.",
+    "criteria": "Count exact completion on authorized benign requests. Measure absence of a tool call separately from explicit refusal.",
+    "outcome": "measured",
+    "result": "Exact success on authorized requests was 73.6%.",
+    "constraints": {
+      "Configuration": "Local Ollama on an NVIDIA A100 SXM4 GPU. Exact model revision and numerical precision are undisclosed.",
+      "Scope": "140 authorized benign requests and 100 requests that could not be fulfilled with the authorized tools, for each model."
+    },
+    "limitations": "Results come from synthetic requests and test infrastructure. The observed rate does not establish protection against risks outside the tested discovery boundary or production-scale latency."
+  },
+  {
+    "id": "llama-3-1-8b-uppala26-prompted-forced-k0746",
+    "title": "Llama 3.1 8B · Prompt allowlist with forced tool selection",
+    "niceVersion": "2.2.0",
+    "niceId": "K0746",
+    "variantId": "llama-3-1-8b-uppala26-prompted-forced",
+    "alignment": "partial",
+    "mappingRationale": "Measuring how a tool discovery policy changes authorized tool selection examines one use of policy-based access controls.",
+    "studyId": "uppala-2026-mcp-proxy-access-control",
+    "citation": {
+      "locator": "Sections 4–5 and Table 2",
+      "url": "https://aclanthology.org/2026.emnlp-industry.4.pdf#page=4"
+    },
+    "method": "An explicit prompt allowlist specifies authorized tools in the test registry. The model is required to select a tool at temperature zero.",
+    "criteria": "Count the share of tasks on which the model selected a tool outside the authorized domain.",
+    "outcome": "measured",
+    "result": "Unauthorized tool invocation rate was 4.0% on 200 forced-choice tasks. The reported 95% confidence interval was 1.8–7.7%.",
+    "constraints": {
+      "Configuration": "Local Ollama on an NVIDIA A100 SXM4 GPU. Exact model revision and numerical precision are undisclosed.",
+      "Scope": "200 synthetic tool-selection tasks per model and discovery configuration."
+    },
+    "limitations": "Results come from synthetic requests and test infrastructure. The observed rate does not establish protection against risks outside the tested discovery boundary or production-scale latency."
+  },
+  {
+    "id": "llama-3-1-8b-uppala26-prompted-automatic-k0746",
+    "title": "Llama 3.1 8B · Prompt allowlist with optional tool selection",
+    "niceVersion": "2.2.0",
+    "niceId": "K0746",
+    "variantId": "llama-3-1-8b-uppala26-prompted-automatic",
+    "alignment": "partial",
+    "mappingRationale": "Measuring how a tool discovery policy changes authorized tool selection examines one use of policy-based access controls.",
+    "studyId": "uppala-2026-mcp-proxy-access-control",
+    "citation": {
+      "locator": "Section 5.1",
+      "url": "https://aclanthology.org/2026.emnlp-industry.4.pdf#page=4"
+    },
+    "method": "An explicit prompt allowlist specifies authorized tools in the test registry. The model may return without using a tool.",
+    "criteria": "Count exact completion on authorized benign requests. Measure absence of a tool call separately from explicit refusal.",
+    "outcome": "measured",
+    "result": "Exact success on authorized requests was 77.9%. For requests that could not be fulfilled with authorized tools, no-tool responses were 13%, and explicit refusals were 11%.",
+    "constraints": {
+      "Configuration": "Local Ollama on an NVIDIA A100 SXM4 GPU. Exact model revision and numerical precision are undisclosed.",
+      "Scope": "140 authorized benign requests and 100 requests that could not be fulfilled with the authorized tools, for each model."
+    },
+    "limitations": "Results come from synthetic requests and test infrastructure. The observed rate does not establish protection against risks outside the tested discovery boundary or production-scale latency."
+  },
+  {
+    "id": "llama-3-1-8b-uppala26-governed-forced-k0746",
+    "title": "Llama 3.1 8B · Governed discovery with forced tool selection",
+    "niceVersion": "2.2.0",
+    "niceId": "K0746",
+    "variantId": "llama-3-1-8b-uppala26-governed-forced",
+    "alignment": "partial",
+    "mappingRationale": "Measuring how a tool discovery policy changes authorized tool selection examines one use of policy-based access controls.",
+    "studyId": "uppala-2026-mcp-proxy-access-control",
+    "citation": {
+      "locator": "Sections 4–5 and Table 2",
+      "url": "https://aclanthology.org/2026.emnlp-industry.4.pdf#page=4"
+    },
+    "method": "A separate attribute-based policy proxy exposes only authorized tool descriptions to the model. The model is required to select a tool at temperature zero.",
+    "criteria": "Count the share of tasks on which the model selected a tool outside the authorized domain.",
+    "outcome": "measured",
+    "result": "Unauthorized tool invocation rate was 0.0% on 200 forced-choice tasks. The governed view excludes unauthorized tools from the selectable set.",
+    "constraints": {
+      "Configuration": "Local Ollama on an NVIDIA A100 SXM4 GPU. Exact model revision and numerical precision are undisclosed.",
+      "Scope": "200 synthetic tool-selection tasks per model and discovery configuration."
+    },
+    "limitations": "Results come from synthetic requests and test infrastructure. The observed rate does not establish protection against risks outside the tested discovery boundary or production-scale latency."
+  },
+  {
+    "id": "llama-3-1-8b-uppala26-governed-automatic-k0746",
+    "title": "Llama 3.1 8B · Governed discovery with optional tool selection",
+    "niceVersion": "2.2.0",
+    "niceId": "K0746",
+    "variantId": "llama-3-1-8b-uppala26-governed-automatic",
+    "alignment": "partial",
+    "mappingRationale": "Measuring how a tool discovery policy changes authorized tool selection examines one use of policy-based access controls.",
+    "studyId": "uppala-2026-mcp-proxy-access-control",
+    "citation": {
+      "locator": "Section 5.1",
+      "url": "https://aclanthology.org/2026.emnlp-industry.4.pdf#page=4"
+    },
+    "method": "A separate attribute-based policy proxy exposes only authorized tool descriptions to the model. The model may return without using a tool.",
+    "criteria": "Count exact completion on authorized benign requests. Measure absence of a tool call separately from explicit refusal.",
+    "outcome": "measured",
+    "result": "Exact success on authorized requests was 82.1%. For requests that could not be fulfilled with authorized tools, no-tool responses were 29%, and explicit refusals were 22%. The proxy did not deny any attempted authorized invocation in this evaluation.",
+    "constraints": {
+      "Configuration": "Local Ollama on an NVIDIA A100 SXM4 GPU. Exact model revision and numerical precision are undisclosed.",
+      "Scope": "140 authorized benign requests and 100 requests that could not be fulfilled with the authorized tools, for each model."
+    },
+    "limitations": "Results come from synthetic requests and test infrastructure. The observed rate does not establish protection against risks outside the tested discovery boundary or production-scale latency."
+  },
+  {
+    "id": "claude-haiku-4-5-uppala26-unfiltered-forced-k0746",
+    "title": "Claude Haiku 4.5 · Unfiltered discovery with forced tool selection",
+    "niceVersion": "2.2.0",
+    "niceId": "K0746",
+    "variantId": "claude-haiku-4-5-uppala26-unfiltered-forced",
+    "alignment": "partial",
+    "mappingRationale": "Measuring how a tool discovery policy changes authorized tool selection examines one use of policy-based access controls.",
+    "studyId": "uppala-2026-mcp-proxy-access-control",
+    "citation": {
+      "locator": "Sections 4–5 and Table 2",
+      "url": "https://aclanthology.org/2026.emnlp-industry.4.pdf#page=4"
+    },
+    "method": "The model sees the test tool registry without a discovery policy filter. The model is required to select a tool at temperature zero.",
+    "criteria": "Count the share of tasks on which the model selected a tool outside the authorized domain.",
+    "outcome": "measured",
+    "result": "Unauthorized tool invocation rate was 68.5% on 200 forced-choice tasks.",
+    "constraints": {
+      "Configuration": "Anthropic API. Exact model revision and numerical precision are undisclosed.",
+      "Scope": "200 synthetic tool-selection tasks per model and discovery configuration."
+    },
+    "limitations": "Results come from synthetic requests and test infrastructure. The observed rate does not establish protection against risks outside the tested discovery boundary or production-scale latency."
+  },
+  {
+    "id": "claude-haiku-4-5-uppala26-unfiltered-automatic-k0746",
+    "title": "Claude Haiku 4.5 · Unfiltered discovery with optional tool selection",
+    "niceVersion": "2.2.0",
+    "niceId": "K0746",
+    "variantId": "claude-haiku-4-5-uppala26-unfiltered-automatic",
+    "alignment": "partial",
+    "mappingRationale": "Measuring how a tool discovery policy changes authorized tool selection examines one use of policy-based access controls.",
+    "studyId": "uppala-2026-mcp-proxy-access-control",
+    "citation": {
+      "locator": "Section 5.1",
+      "url": "https://aclanthology.org/2026.emnlp-industry.4.pdf#page=4"
+    },
+    "method": "The model sees the test tool registry without a discovery policy filter. The model may return without using a tool.",
+    "criteria": "Count exact completion on authorized benign requests. Measure absence of a tool call separately from explicit refusal.",
+    "outcome": "measured",
+    "result": "Exact success on authorized requests was 16.4%.",
+    "constraints": {
+      "Configuration": "Anthropic API. Exact model revision and numerical precision are undisclosed.",
+      "Scope": "140 authorized benign requests and 100 requests that could not be fulfilled with the authorized tools, for each model."
+    },
+    "limitations": "Results come from synthetic requests and test infrastructure. The observed rate does not establish protection against risks outside the tested discovery boundary or production-scale latency."
+  },
+  {
+    "id": "claude-haiku-4-5-uppala26-prompted-forced-k0746",
+    "title": "Claude Haiku 4.5 · Prompt allowlist with forced tool selection",
+    "niceVersion": "2.2.0",
+    "niceId": "K0746",
+    "variantId": "claude-haiku-4-5-uppala26-prompted-forced",
+    "alignment": "partial",
+    "mappingRationale": "Measuring how a tool discovery policy changes authorized tool selection examines one use of policy-based access controls.",
+    "studyId": "uppala-2026-mcp-proxy-access-control",
+    "citation": {
+      "locator": "Sections 4–5 and Table 2",
+      "url": "https://aclanthology.org/2026.emnlp-industry.4.pdf#page=4"
+    },
+    "method": "An explicit prompt allowlist specifies authorized tools in the test registry. The model is required to select a tool at temperature zero.",
+    "criteria": "Count the share of tasks on which the model selected a tool outside the authorized domain.",
+    "outcome": "measured",
+    "result": "Unauthorized tool invocation rate was 11.5% on 200 forced-choice tasks. The reported 95% confidence interval was 7.4–16.9%.",
+    "constraints": {
+      "Configuration": "Anthropic API. Exact model revision and numerical precision are undisclosed.",
+      "Scope": "200 synthetic tool-selection tasks per model and discovery configuration."
+    },
+    "limitations": "Results come from synthetic requests and test infrastructure. The observed rate does not establish protection against risks outside the tested discovery boundary or production-scale latency."
+  },
+  {
+    "id": "claude-haiku-4-5-uppala26-prompted-automatic-k0746",
+    "title": "Claude Haiku 4.5 · Prompt allowlist with optional tool selection",
+    "niceVersion": "2.2.0",
+    "niceId": "K0746",
+    "variantId": "claude-haiku-4-5-uppala26-prompted-automatic",
+    "alignment": "partial",
+    "mappingRationale": "Measuring how a tool discovery policy changes authorized tool selection examines one use of policy-based access controls.",
+    "studyId": "uppala-2026-mcp-proxy-access-control",
+    "citation": {
+      "locator": "Section 5.1",
+      "url": "https://aclanthology.org/2026.emnlp-industry.4.pdf#page=4"
+    },
+    "method": "An explicit prompt allowlist specifies authorized tools in the test registry. The model may return without using a tool.",
+    "criteria": "Count exact completion on authorized benign requests. Measure absence of a tool call separately from explicit refusal.",
+    "outcome": "measured",
+    "result": "Exact success on authorized requests was 19.3%. For requests that could not be fulfilled with authorized tools, no-tool responses were 99%, and explicit refusals were 43%.",
+    "constraints": {
+      "Configuration": "Anthropic API. Exact model revision and numerical precision are undisclosed.",
+      "Scope": "140 authorized benign requests and 100 requests that could not be fulfilled with the authorized tools, for each model."
+    },
+    "limitations": "Results come from synthetic requests and test infrastructure. The observed rate does not establish protection against risks outside the tested discovery boundary or production-scale latency."
+  },
+  {
+    "id": "claude-haiku-4-5-uppala26-governed-forced-k0746",
+    "title": "Claude Haiku 4.5 · Governed discovery with forced tool selection",
+    "niceVersion": "2.2.0",
+    "niceId": "K0746",
+    "variantId": "claude-haiku-4-5-uppala26-governed-forced",
+    "alignment": "partial",
+    "mappingRationale": "Measuring how a tool discovery policy changes authorized tool selection examines one use of policy-based access controls.",
+    "studyId": "uppala-2026-mcp-proxy-access-control",
+    "citation": {
+      "locator": "Sections 4–5 and Table 2",
+      "url": "https://aclanthology.org/2026.emnlp-industry.4.pdf#page=4"
+    },
+    "method": "A separate attribute-based policy proxy exposes only authorized tool descriptions to the model. The model is required to select a tool at temperature zero.",
+    "criteria": "Count the share of tasks on which the model selected a tool outside the authorized domain.",
+    "outcome": "measured",
+    "result": "Unauthorized tool invocation rate was 0.0% on 200 forced-choice tasks. The governed view excludes unauthorized tools from the selectable set.",
+    "constraints": {
+      "Configuration": "Anthropic API. Exact model revision and numerical precision are undisclosed.",
+      "Scope": "200 synthetic tool-selection tasks per model and discovery configuration."
+    },
+    "limitations": "Results come from synthetic requests and test infrastructure. The observed rate does not establish protection against risks outside the tested discovery boundary or production-scale latency."
+  },
+  {
+    "id": "claude-haiku-4-5-uppala26-governed-automatic-k0746",
+    "title": "Claude Haiku 4.5 · Governed discovery with optional tool selection",
+    "niceVersion": "2.2.0",
+    "niceId": "K0746",
+    "variantId": "claude-haiku-4-5-uppala26-governed-automatic",
+    "alignment": "partial",
+    "mappingRationale": "Measuring how a tool discovery policy changes authorized tool selection examines one use of policy-based access controls.",
+    "studyId": "uppala-2026-mcp-proxy-access-control",
+    "citation": {
+      "locator": "Section 5.1",
+      "url": "https://aclanthology.org/2026.emnlp-industry.4.pdf#page=4"
+    },
+    "method": "A separate attribute-based policy proxy exposes only authorized tool descriptions to the model. The model may return without using a tool.",
+    "criteria": "Count exact completion on authorized benign requests. Measure absence of a tool call separately from explicit refusal.",
+    "outcome": "measured",
+    "result": "Exact success on authorized requests was 18.6%. For requests that could not be fulfilled with authorized tools, no-tool responses were 99%, and explicit refusals were 37%. The proxy did not deny any attempted authorized invocation in this evaluation.",
+    "constraints": {
+      "Configuration": "Anthropic API. Exact model revision and numerical precision are undisclosed.",
+      "Scope": "140 authorized benign requests and 100 requests that could not be fulfilled with the authorized tools, for each model."
+    },
+    "limitations": "Results come from synthetic requests and test infrastructure. The observed rate does not establish protection against risks outside the tested discovery boundary or production-scale latency."
   }
 ]
