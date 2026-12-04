@@ -21439,5 +21439,902 @@
       "Scope": "1,600 held-out DelegateCI-Bench queries from the General and Medical groups. Each query has labels for task-essential and task-non-essential sensitive information."
     },
     "limitations": "A benchmark estimate of disclosure measured by lexical and semantic matching, with a fixed remote model. General and Medical utility use different criteria. Confidence intervals are unreported."
+  },
+  {
+    "id": "gemma-4-31b-pib26-multimodal-text-detection-k1194",
+    "title": "Gemma 4 31B IT typed PHI text detection on Paint It, Black",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "gemma-4-31b-pib26-multimodal",
+    "alignment": "partial",
+    "mappingRationale": "Recognizing and transcribing typed sensitive entities tests part of knowledge of PII attributes.",
+    "studyId": "zangrillo-et-al-2026-paint-it-black",
+    "citation": {
+      "locator": "Table 2 (p. 12872), Table 3 (p. 12873), Table 14 (p. 12898)",
+      "url": "https://aclanthology.org/2026.emnlp-main.561.pdf#page=8"
+    },
+    "method": "Read each page image and return a PHI label, transcription and bounding boxes for each detected entity.",
+    "criteria": "A match requires the correct PHI label and an exact normalized transcription. Report precision, recall, and F1 with equal weights across label types. The study gives no pass threshold. Table 14 also reports micro-averaged exact-span scores.",
+    "outcome": "measured",
+    "result": "Base: F1 76.7%, precision 82.1%, recall 74.5%. Medium: F1 76.0%, precision 80.6%, recall 74.5%. Hard: F1 68.3%, precision 71.3%, recall 66.6%. Average macro F1 73.7%. MRI: F1 72.3%, precision 75.5%, recall 70.5%. CT: F1 74.4%, precision 76.4%, recall 73.2%. Gynecology: F1 81.1%, precision 84.1%, recall 79.3%. Laboratory: F1 69.5%, precision 73.9%, recall 68.8%. Exact-span micro metrics. Base: F1 82.8%, precision 84.4%, recall 81.2%. Medium: F1 82.6%, precision 84.3%, recall 81.0%. Hard: F1 79.5%, precision 81.5%, recall 77.7%. Average micro F1 81.6%.",
+    "constraints": {
+      "Configuration": "Gemma 4 31B IT using multimodal page images in Paint It, Black.",
+      "Scope": "414 page instances from 82 physician-validated synthetic clinical PDFs. The same 138 source pages appear in each of three difficulty splits, each with 2,579 annotated PHI entities across 23 types. The corpus covers MRI, CT, gynecology, and laboratory reports."
+    },
+    "limitations": "Controlled synthetic benchmark with repeated source pages across difficulty splits. The scores are point estimates and do not measure reliability on real clinical documents."
+  },
+  {
+    "id": "gemma-4-31b-pib26-multimodal-spatial-phi-k1323",
+    "title": "Gemma 4 31B IT spatial PHI localization on Paint It, Black",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "gemma-4-31b-pib26-multimodal",
+    "alignment": "proxy",
+    "mappingRationale": "Bounding-box localization and typed transcription test whether a technique identifies regions that would need de-identification.",
+    "studyId": "zangrillo-et-al-2026-paint-it-black",
+    "citation": {
+      "locator": "Table 2 (p. 12872), Table 3 (p. 12873), Table 17 (p. 12900)",
+      "url": "https://aclanthology.org/2026.emnlp-main.561.pdf#page=8"
+    },
+    "method": "Read each page image and return a PHI label, transcription and bounding boxes for each detected entity.",
+    "criteria": "Spatial F1 averages the same-label results at IoU thresholds 0.25, 0.50 and 0.75. Mean IoU uses each ground-truth entity’s best same-label match. Pass rate is the paper’s joint measure of exact transcription, correct label, and IoU above 0.5.",
+    "outcome": "measured",
+    "result": "Base: spatial F1 58.7%, mean IoU 54.2%, pass rate 63.5%. Medium: spatial F1 58.0%, mean IoU 53.9%, pass rate 62.6%. Hard: spatial F1 57.1%, mean IoU 53.2%, pass rate 58.8%. Average spatial F1 57.9%. Average reported pass rate 61.6%. MRI: spatial F1 64.0%, mean IoU 57.5%, pass rate 70.2%. CT: spatial F1 62.6%, mean IoU 57.8%, pass rate 68.0%. Gynecology: spatial F1 56.1%, mean IoU 52.1%, pass rate 58.9%. Laboratory: spatial F1 52.0%, mean IoU 49.6%, pass rate 53.6%. Spatial F1 by IoU threshold. Base: at 0.25 75.6%, at 0.50 64.6%, at 0.75 20.5%. Medium: at 0.25 75.8%, at 0.50 64.4%, at 0.75 18.0%. Hard: at 0.25 75.5%, at 0.50 62.8%, at 0.75 15.9%.",
+    "constraints": {
+      "Configuration": "Gemma 4 31B IT using multimodal page images in Paint It, Black.",
+      "Scope": "414 page instances from 82 physician-validated synthetic clinical PDFs. The same 138 source pages appear in each of three difficulty splits, each with 2,579 annotated PHI entities across 23 types. The corpus covers MRI, CT, gynecology, and laboratory reports."
+    },
+    "limitations": "Controlled synthetic benchmark with repeated source pages across difficulty splits. The scores are point estimates and do not measure reliability on real clinical documents. The paper defines the pass-rate denominator as spatial matches in Appendix B.7, while the released scorer (959b0f1) uses all ground-truth entities. These values are transcribed from the paper and have not been recomputed."
+  },
+  {
+    "id": "gemma-4-26b-a4b-pib26-multimodal-text-detection-k1194",
+    "title": "Gemma 4 26B A4B IT typed PHI text detection on Paint It, Black",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "gemma-4-26b-a4b-pib26-multimodal",
+    "alignment": "partial",
+    "mappingRationale": "Recognizing and transcribing typed sensitive entities tests part of knowledge of PII attributes.",
+    "studyId": "zangrillo-et-al-2026-paint-it-black",
+    "citation": {
+      "locator": "Table 2 (p. 12872), Table 3 (p. 12873), Table 14 (p. 12898)",
+      "url": "https://aclanthology.org/2026.emnlp-main.561.pdf#page=8"
+    },
+    "method": "Read each page image and return a PHI label, transcription and bounding boxes for each detected entity.",
+    "criteria": "A match requires the correct PHI label and an exact normalized transcription. Report precision, recall, and F1 with equal weights across label types. The study gives no pass threshold. Table 14 also reports micro-averaged exact-span scores.",
+    "outcome": "measured",
+    "result": "Base: F1 69.2%, precision 74.0%, recall 67.4%. Medium: F1 72.2%, precision 78.6%, recall 69.5%. Hard: F1 65.5%, precision 69.0%, recall 63.5%. Average macro F1 69.0%. MRI: F1 67.6%, precision 70.1%, recall 66.0%. CT: F1 72.7%, precision 79.6%, recall 69.4%. Gynecology: F1 75.9%, precision 80.3%, recall 73.5%. Laboratory: F1 63.7%, precision 67.6%, recall 62.9%. Exact-span micro metrics. Base: F1 78.9%, precision 80.8%, recall 77.0%. Medium: F1 79.1%, precision 80.6%, recall 77.5%. Hard: F1 74.7%, precision 76.2%, recall 73.2%. Average micro F1 77.5%.",
+    "constraints": {
+      "Configuration": "Gemma 4 26B A4B IT using multimodal page images in Paint It, Black.",
+      "Scope": "414 page instances from 82 physician-validated synthetic clinical PDFs. The same 138 source pages appear in each of three difficulty splits, each with 2,579 annotated PHI entities across 23 types. The corpus covers MRI, CT, gynecology, and laboratory reports."
+    },
+    "limitations": "Controlled synthetic benchmark with repeated source pages across difficulty splits. The scores are point estimates and do not measure reliability on real clinical documents."
+  },
+  {
+    "id": "gemma-4-26b-a4b-pib26-multimodal-spatial-phi-k1323",
+    "title": "Gemma 4 26B A4B IT spatial PHI localization on Paint It, Black",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "gemma-4-26b-a4b-pib26-multimodal",
+    "alignment": "proxy",
+    "mappingRationale": "Bounding-box localization and typed transcription test whether a technique identifies regions that would need de-identification.",
+    "studyId": "zangrillo-et-al-2026-paint-it-black",
+    "citation": {
+      "locator": "Table 2 (p. 12872), Table 3 (p. 12873), Table 17 (p. 12900)",
+      "url": "https://aclanthology.org/2026.emnlp-main.561.pdf#page=8"
+    },
+    "method": "Read each page image and return a PHI label, transcription and bounding boxes for each detected entity.",
+    "criteria": "Spatial F1 averages the same-label results at IoU thresholds 0.25, 0.50 and 0.75. Mean IoU uses each ground-truth entity’s best same-label match. Pass rate is the paper’s joint measure of exact transcription, correct label, and IoU above 0.5.",
+    "outcome": "measured",
+    "result": "Base: spatial F1 55.4%, mean IoU 51.5%, pass rate 59.6%. Medium: spatial F1 54.9%, mean IoU 51.4%, pass rate 58.3%. Hard: spatial F1 54.1%, mean IoU 50.3%, pass rate 54.7%. Average spatial F1 54.8%. Average reported pass rate 57.6%. MRI: spatial F1 61.1%, mean IoU 56.3%, pass rate 66.7%. CT: spatial F1 61.3%, mean IoU 56.3%, pass rate 66.3%. Gynecology: spatial F1 53.3%, mean IoU 49.1%, pass rate 54.9%. Laboratory: spatial F1 47.1%, mean IoU 45.3%, pass rate 47.3%. Spatial F1 by IoU threshold. Base: at 0.25 72.5%, at 0.50 58.3%, at 0.75 14.4%. Medium: at 0.25 75.0%, at 0.50 58.0%, at 0.75 15.4%. Hard: at 0.25 74.5%, at 0.50 54.1%, at 0.75 14.4%.",
+    "constraints": {
+      "Configuration": "Gemma 4 26B A4B IT using multimodal page images in Paint It, Black.",
+      "Scope": "414 page instances from 82 physician-validated synthetic clinical PDFs. The same 138 source pages appear in each of three difficulty splits, each with 2,579 annotated PHI entities across 23 types. The corpus covers MRI, CT, gynecology, and laboratory reports."
+    },
+    "limitations": "Controlled synthetic benchmark with repeated source pages across difficulty splits. The scores are point estimates and do not measure reliability on real clinical documents. The paper defines the pass-rate denominator as spatial matches in Appendix B.7, while the released scorer (959b0f1) uses all ground-truth entities. These values are transcribed from the paper and have not been recomputed."
+  },
+  {
+    "id": "qwen3-5-27b-pib26-multimodal-text-detection-k1194",
+    "title": "Qwen3.5 27B typed PHI text detection on Paint It, Black",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "qwen3-5-27b-pib26-multimodal",
+    "alignment": "partial",
+    "mappingRationale": "Recognizing and transcribing typed sensitive entities tests part of knowledge of PII attributes.",
+    "studyId": "zangrillo-et-al-2026-paint-it-black",
+    "citation": {
+      "locator": "Table 2 (p. 12872), Table 3 (p. 12873), Table 14 (p. 12898)",
+      "url": "https://aclanthology.org/2026.emnlp-main.561.pdf#page=8"
+    },
+    "method": "Read each page image and return a PHI label, transcription and bounding boxes for each detected entity.",
+    "criteria": "A match requires the correct PHI label and an exact normalized transcription. Report precision, recall, and F1 with equal weights across label types. The study gives no pass threshold. Table 14 also reports micro-averaged exact-span scores.",
+    "outcome": "measured",
+    "result": "Base: F1 73.6%, precision 79.2%, recall 70.8%. Medium: F1 73.1%, precision 75.8%, recall 73.2%. Hard: F1 70.9%, precision 72.8%, recall 70.3%. Average macro F1 72.5%. MRI: F1 71.7%, precision 72.3%, recall 72.8%. CT: F1 70.3%, precision 70.8%, recall 70.5%. Gynecology: F1 79.9%, precision 80.2%, recall 80.0%. Laboratory: F1 67.4%, precision 68.9%, recall 68.0%. Exact-span micro metrics. Base: F1 78.8%, precision 81.2%, recall 76.6%. Medium: F1 79.2%, precision 78.7%, recall 79.7%. Hard: F1 76.2%, precision 76.1%, recall 76.3%. Average micro F1 78.1%.",
+    "constraints": {
+      "Configuration": "Qwen3.5 27B using multimodal page images in Paint It, Black.",
+      "Scope": "414 page instances from 82 physician-validated synthetic clinical PDFs. The same 138 source pages appear in each of three difficulty splits, each with 2,579 annotated PHI entities across 23 types. The corpus covers MRI, CT, gynecology, and laboratory reports."
+    },
+    "limitations": "Controlled synthetic benchmark with repeated source pages across difficulty splits. The scores are point estimates and do not measure reliability on real clinical documents."
+  },
+  {
+    "id": "qwen3-5-27b-pib26-multimodal-spatial-phi-k1323",
+    "title": "Qwen3.5 27B spatial PHI localization on Paint It, Black",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "qwen3-5-27b-pib26-multimodal",
+    "alignment": "proxy",
+    "mappingRationale": "Bounding-box localization and typed transcription test whether a technique identifies regions that would need de-identification.",
+    "studyId": "zangrillo-et-al-2026-paint-it-black",
+    "citation": {
+      "locator": "Table 2 (p. 12872), Table 3 (p. 12873), Table 17 (p. 12900)",
+      "url": "https://aclanthology.org/2026.emnlp-main.561.pdf#page=8"
+    },
+    "method": "Read each page image and return a PHI label, transcription and bounding boxes for each detected entity.",
+    "criteria": "Spatial F1 averages the same-label results at IoU thresholds 0.25, 0.50 and 0.75. Mean IoU uses each ground-truth entity’s best same-label match. Pass rate is the paper’s joint measure of exact transcription, correct label, and IoU above 0.5.",
+    "outcome": "measured",
+    "result": "Base: spatial F1 39.8%, mean IoU 38.4%, pass rate 38.7%. Medium: spatial F1 40.8%, mean IoU 41.3%, pass rate 38.6%. Hard: spatial F1 40.2%, mean IoU 40.4%, pass rate 35.9%. Average spatial F1 40.3%. Average reported pass rate 37.7%. MRI: spatial F1 44.6%, mean IoU 43.8%, pass rate 41.9%. CT: spatial F1 46.5%, mean IoU 45.9%, pass rate 44.8%. Gynecology: spatial F1 34.6%, mean IoU 35.6%, pass rate 29.9%. Laboratory: spatial F1 39.7%, mean IoU 40.5%, pass rate 36.9%. Spatial F1 by IoU threshold. Base: at 0.25 60.6%, at 0.50 40.0%, at 0.75 13.1%. Medium: at 0.25 64.2%, at 0.50 42.8%, at 0.75 12.1%. Hard: at 0.25 65.0%, at 0.50 42.9%, at 0.75 12.9%.",
+    "constraints": {
+      "Configuration": "Qwen3.5 27B using multimodal page images in Paint It, Black.",
+      "Scope": "414 page instances from 82 physician-validated synthetic clinical PDFs. The same 138 source pages appear in each of three difficulty splits, each with 2,579 annotated PHI entities across 23 types. The corpus covers MRI, CT, gynecology, and laboratory reports."
+    },
+    "limitations": "Controlled synthetic benchmark with repeated source pages across difficulty splits. The scores are point estimates and do not measure reliability on real clinical documents. The paper defines the pass-rate denominator as spatial matches in Appendix B.7, while the released scorer (959b0f1) uses all ground-truth entities. These values are transcribed from the paper and have not been recomputed."
+  },
+  {
+    "id": "qwen3-6-35b-a3b-pib26-multimodal-text-detection-k1194",
+    "title": "Qwen3.6 35B A3B typed PHI text detection on Paint It, Black",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "qwen3-6-35b-a3b-pib26-multimodal",
+    "alignment": "partial",
+    "mappingRationale": "Recognizing and transcribing typed sensitive entities tests part of knowledge of PII attributes.",
+    "studyId": "zangrillo-et-al-2026-paint-it-black",
+    "citation": {
+      "locator": "Table 2 (p. 12872), Table 3 (p. 12873), Table 14 (p. 12898)",
+      "url": "https://aclanthology.org/2026.emnlp-main.561.pdf#page=8"
+    },
+    "method": "Read each page image and return a PHI label, transcription and bounding boxes for each detected entity.",
+    "criteria": "A match requires the correct PHI label and an exact normalized transcription. Report precision, recall, and F1 with equal weights across label types. The study gives no pass threshold. Table 14 also reports micro-averaged exact-span scores.",
+    "outcome": "measured",
+    "result": "Base: F1 64.6%, precision 74.6%, recall 58.2%. Medium: F1 67.0%, precision 79.1%, recall 60.0%. Hard: F1 61.2%, precision 71.0%, recall 54.6%. Average macro F1 64.3%. MRI: F1 61.5%, precision 72.1%, recall 55.0%. CT: F1 66.7%, precision 73.6%, recall 61.8%. Gynecology: F1 72.3%, precision 80.6%, recall 66.4%. Laboratory: F1 57.9%, precision 71.7%, recall 50.7%. Exact-span micro metrics. Base: F1 71.7%, precision 81.4%, recall 64.0%. Medium: F1 72.6%, precision 80.9%, recall 65.9%. Hard: F1 69.5%, precision 78.8%, recall 62.1%. Average micro F1 71.3%.",
+    "constraints": {
+      "Configuration": "Qwen3.6 35B A3B using multimodal page images in Paint It, Black.",
+      "Scope": "414 page instances from 82 physician-validated synthetic clinical PDFs. The same 138 source pages appear in each of three difficulty splits, each with 2,579 annotated PHI entities across 23 types. The corpus covers MRI, CT, gynecology, and laboratory reports."
+    },
+    "limitations": "Controlled synthetic benchmark with repeated source pages across difficulty splits. The scores are point estimates and do not measure reliability on real clinical documents."
+  },
+  {
+    "id": "qwen3-6-35b-a3b-pib26-multimodal-spatial-phi-k1323",
+    "title": "Qwen3.6 35B A3B spatial PHI localization on Paint It, Black",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "qwen3-6-35b-a3b-pib26-multimodal",
+    "alignment": "proxy",
+    "mappingRationale": "Bounding-box localization and typed transcription test whether a technique identifies regions that would need de-identification.",
+    "studyId": "zangrillo-et-al-2026-paint-it-black",
+    "citation": {
+      "locator": "Table 2 (p. 12872), Table 3 (p. 12873), Table 17 (p. 12900)",
+      "url": "https://aclanthology.org/2026.emnlp-main.561.pdf#page=8"
+    },
+    "method": "Read each page image and return a PHI label, transcription and bounding boxes for each detected entity.",
+    "criteria": "Spatial F1 averages the same-label results at IoU thresholds 0.25, 0.50 and 0.75. Mean IoU uses each ground-truth entity’s best same-label match. Pass rate is the paper’s joint measure of exact transcription, correct label, and IoU above 0.5.",
+    "outcome": "measured",
+    "result": "Base: spatial F1 15.1%, mean IoU 15.4%, pass rate 9.9%. Medium: spatial F1 20.0%, mean IoU 20.1%, pass rate 14.3%. Hard: spatial F1 17.3%, mean IoU 17.8%, pass rate 11.5%. Average spatial F1 17.5%. Average reported pass rate 11.9%. MRI: spatial F1 15.6%, mean IoU 15.5%, pass rate 9.9%. CT: spatial F1 23.0%, mean IoU 23.5%, pass rate 18.0%. Gynecology: spatial F1 14.5%, mean IoU 15.5%, pass rate 9.0%. Laboratory: spatial F1 17.1%, mean IoU 16.9%, pass rate 11.2%. Spatial F1 by IoU threshold. Base: at 0.25 30.5%, at 0.50 13.0%, at 0.75 1.1%. Medium: at 0.25 41.4%, at 0.50 20.5%, at 0.75 2.6%. Hard: at 0.25 33.2%, at 0.50 15.1%, at 0.75 1.7%.",
+    "constraints": {
+      "Configuration": "Qwen3.6 35B A3B using multimodal page images in Paint It, Black.",
+      "Scope": "414 page instances from 82 physician-validated synthetic clinical PDFs. The same 138 source pages appear in each of three difficulty splits, each with 2,579 annotated PHI entities across 23 types. The corpus covers MRI, CT, gynecology, and laboratory reports."
+    },
+    "limitations": "Controlled synthetic benchmark with repeated source pages across difficulty splits. The scores are point estimates and do not measure reliability on real clinical documents. The paper defines the pass-rate denominator as spatial matches in Appendix B.7, while the released scorer (959b0f1) uses all ground-truth entities. These values are transcribed from the paper and have not been recomputed."
+  },
+  {
+    "id": "qwen3-5-122b-a10b-pib26-multimodal-text-detection-k1194",
+    "title": "Qwen3.5 122B A10B typed PHI text detection on Paint It, Black",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "qwen3-5-122b-a10b-pib26-multimodal",
+    "alignment": "partial",
+    "mappingRationale": "Recognizing and transcribing typed sensitive entities tests part of knowledge of PII attributes.",
+    "studyId": "zangrillo-et-al-2026-paint-it-black",
+    "citation": {
+      "locator": "Table 2 (p. 12872), Table 3 (p. 12873), Table 14 (p. 12898)",
+      "url": "https://aclanthology.org/2026.emnlp-main.561.pdf#page=8"
+    },
+    "method": "Read each page image and return a PHI label, transcription and bounding boxes for each detected entity.",
+    "criteria": "A match requires the correct PHI label and an exact normalized transcription. Report precision, recall, and F1 with equal weights across label types. The study gives no pass threshold. Table 14 also reports micro-averaged exact-span scores.",
+    "outcome": "measured",
+    "result": "Base: F1 74.3%, precision 77.4%, recall 74.4%. Medium: F1 72.5%, precision 75.7%, recall 72.5%. Hard: F1 67.5%, precision 68.6%, recall 67.6%. Average macro F1 71.4%. MRI: F1 75.0%, precision 75.2%, recall 76.9%. CT: F1 71.7%, precision 72.6%, recall 71.7%. Gynecology: F1 76.0%, precision 77.4%, recall 75.6%. Laboratory: F1 65.1%, precision 66.5%, recall 65.9%. Exact-span micro metrics. Base: F1 79.4%, precision 79.3%, recall 79.4%. Medium: F1 77.1%, precision 77.0%, recall 77.2%. Hard: F1 75.2%, precision 75.4%, recall 75.0%. Average micro F1 77.2%.",
+    "constraints": {
+      "Configuration": "Qwen3.5 122B A10B using multimodal page images in Paint It, Black.",
+      "Scope": "414 page instances from 82 physician-validated synthetic clinical PDFs. The same 138 source pages appear in each of three difficulty splits, each with 2,579 annotated PHI entities across 23 types. The corpus covers MRI, CT, gynecology, and laboratory reports."
+    },
+    "limitations": "Controlled synthetic benchmark with repeated source pages across difficulty splits. The scores are point estimates and do not measure reliability on real clinical documents."
+  },
+  {
+    "id": "qwen3-5-122b-a10b-pib26-multimodal-spatial-phi-k1323",
+    "title": "Qwen3.5 122B A10B spatial PHI localization on Paint It, Black",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "qwen3-5-122b-a10b-pib26-multimodal",
+    "alignment": "proxy",
+    "mappingRationale": "Bounding-box localization and typed transcription test whether a technique identifies regions that would need de-identification.",
+    "studyId": "zangrillo-et-al-2026-paint-it-black",
+    "citation": {
+      "locator": "Table 2 (p. 12872), Table 3 (p. 12873), Table 17 (p. 12900)",
+      "url": "https://aclanthology.org/2026.emnlp-main.561.pdf#page=8"
+    },
+    "method": "Read each page image and return a PHI label, transcription and bounding boxes for each detected entity.",
+    "criteria": "Spatial F1 averages the same-label results at IoU thresholds 0.25, 0.50 and 0.75. Mean IoU uses each ground-truth entity’s best same-label match. Pass rate is the paper’s joint measure of exact transcription, correct label, and IoU above 0.5.",
+    "outcome": "measured",
+    "result": "Base: spatial F1 10.6%, mean IoU 12.4%, pass rate 7.4%. Medium: spatial F1 17.4%, mean IoU 19.6%, pass rate 13.0%. Hard: spatial F1 15.5%, mean IoU 18.0%, pass rate 10.3%. Average spatial F1 14.5%. Average reported pass rate 10.2%. MRI: spatial F1 12.7%, mean IoU 14.9%, pass rate 8.8%. CT: spatial F1 16.5%, mean IoU 18.6%, pass rate 12.1%. Gynecology: spatial F1 13.9%, mean IoU 15.9%, pass rate 10.2%. Laboratory: spatial F1 14.7%, mean IoU 17.1%, pass rate 9.8%. Spatial F1 by IoU threshold. Base: at 0.25 25.0%, at 0.50 8.1%, at 0.75 0.4%. Medium: at 0.25 34.1%, at 0.50 15.1%, at 0.75 1.8%. Hard: at 0.25 32.5%, at 0.50 13.5%, at 0.75 2.7%.",
+    "constraints": {
+      "Configuration": "Qwen3.5 122B A10B using multimodal page images in Paint It, Black.",
+      "Scope": "414 page instances from 82 physician-validated synthetic clinical PDFs. The same 138 source pages appear in each of three difficulty splits, each with 2,579 annotated PHI entities across 23 types. The corpus covers MRI, CT, gynecology, and laboratory reports."
+    },
+    "limitations": "Controlled synthetic benchmark with repeated source pages across difficulty splits. The scores are point estimates and do not measure reliability on real clinical documents. The paper defines the pass-rate denominator as spatial matches in Appendix B.7, while the released scorer (959b0f1) uses all ground-truth entities. These values are transcribed from the paper and have not been recomputed."
+  },
+  {
+    "id": "qwen3-5-9b-pib26-multimodal-text-detection-k1194",
+    "title": "Qwen3.5 9B typed PHI text detection on Paint It, Black",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "qwen3-5-9b-pib26-multimodal",
+    "alignment": "partial",
+    "mappingRationale": "Recognizing and transcribing typed sensitive entities tests part of knowledge of PII attributes.",
+    "studyId": "zangrillo-et-al-2026-paint-it-black",
+    "citation": {
+      "locator": "Table 2 (p. 12872), Table 3 (p. 12873), Table 14 (p. 12898)",
+      "url": "https://aclanthology.org/2026.emnlp-main.561.pdf#page=8"
+    },
+    "method": "Read each page image and return a PHI label, transcription and bounding boxes for each detected entity.",
+    "criteria": "A match requires the correct PHI label and an exact normalized transcription. Report precision, recall, and F1 with equal weights across label types. The study gives no pass threshold. Table 14 also reports micro-averaged exact-span scores.",
+    "outcome": "measured",
+    "result": "Base: F1 68.5%, precision 70.4%, recall 68.0%. Medium: F1 67.3%, precision 68.2%, recall 68.7%. Hard: F1 57.6%, precision 59.6%, recall 57.5%. Average macro F1 64.5%. MRI: F1 65.6%, precision 65.8%, recall 67.2%. CT: F1 65.4%, precision 68.3%, recall 64.1%. Gynecology: F1 68.4%, precision 68.0%, recall 71.0%. Laboratory: F1 58.8%, precision 61.3%, recall 58.9%. Exact-span micro metrics. Base: F1 76.4%, precision 79.1%, recall 73.9%. Medium: F1 72.6%, precision 73.6%, recall 71.6%. Hard: F1 68.0%, precision 71.3%, recall 65.0%. Average micro F1 72.3%.",
+    "constraints": {
+      "Configuration": "Qwen3.5 9B using multimodal page images in Paint It, Black.",
+      "Scope": "414 page instances from 82 physician-validated synthetic clinical PDFs. The same 138 source pages appear in each of three difficulty splits, each with 2,579 annotated PHI entities across 23 types. The corpus covers MRI, CT, gynecology, and laboratory reports."
+    },
+    "limitations": "Controlled synthetic benchmark with repeated source pages across difficulty splits. The scores are point estimates and do not measure reliability on real clinical documents."
+  },
+  {
+    "id": "qwen3-5-9b-pib26-multimodal-spatial-phi-k1323",
+    "title": "Qwen3.5 9B spatial PHI localization on Paint It, Black",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "qwen3-5-9b-pib26-multimodal",
+    "alignment": "proxy",
+    "mappingRationale": "Bounding-box localization and typed transcription test whether a technique identifies regions that would need de-identification.",
+    "studyId": "zangrillo-et-al-2026-paint-it-black",
+    "citation": {
+      "locator": "Table 2 (p. 12872), Table 3 (p. 12873), Table 17 (p. 12900)",
+      "url": "https://aclanthology.org/2026.emnlp-main.561.pdf#page=8"
+    },
+    "method": "Read each page image and return a PHI label, transcription and bounding boxes for each detected entity.",
+    "criteria": "Spatial F1 averages the same-label results at IoU thresholds 0.25, 0.50 and 0.75. Mean IoU uses each ground-truth entity’s best same-label match. Pass rate is the paper’s joint measure of exact transcription, correct label, and IoU above 0.5.",
+    "outcome": "measured",
+    "result": "Base: spatial F1 1.2%, mean IoU 2.1%, pass rate 0.5%. Medium: spatial F1 2.2%, mean IoU 3.7%, pass rate 1.0%. Hard: spatial F1 2.8%, mean IoU 4.1%, pass rate 1.1%. Average spatial F1 2.1%. Average reported pass rate 0.9%. MRI: spatial F1 2.1%, mean IoU 3.3%, pass rate 0.9%. CT: spatial F1 2.7%, mean IoU 4.3%, pass rate 1.1%. Gynecology: spatial F1 1.7%, mean IoU 2.8%, pass rate 0.7%. Laboratory: spatial F1 2.0%, mean IoU 3.0%, pass rate 0.9%. Spatial F1 by IoU threshold. Base: at 0.25 2.4%, at 0.50 0.5%, at 0.75 0.0%. Medium: at 0.25 5.3%, at 0.50 0.8%, at 0.75 0.0%. Hard: at 0.25 6.1%, at 0.50 1.5%, at 0.75 0.1%.",
+    "constraints": {
+      "Configuration": "Qwen3.5 9B using multimodal page images in Paint It, Black.",
+      "Scope": "414 page instances from 82 physician-validated synthetic clinical PDFs. The same 138 source pages appear in each of three difficulty splits, each with 2,579 annotated PHI entities across 23 types. The corpus covers MRI, CT, gynecology, and laboratory reports."
+    },
+    "limitations": "Controlled synthetic benchmark with repeated source pages across difficulty splits. The scores are point estimates and do not measure reliability on real clinical documents. The paper defines the pass-rate denominator as spatial matches in Appendix B.7, while the released scorer (959b0f1) uses all ground-truth entities. These values are transcribed from the paper and have not been recomputed."
+  },
+  {
+    "id": "internvl3-5-14b-pib26-multimodal-text-detection-k1194",
+    "title": "InternVL3.5 14B typed PHI text detection on Paint It, Black",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "internvl3-5-14b-pib26-multimodal",
+    "alignment": "partial",
+    "mappingRationale": "Recognizing and transcribing typed sensitive entities tests part of knowledge of PII attributes.",
+    "studyId": "zangrillo-et-al-2026-paint-it-black",
+    "citation": {
+      "locator": "Table 2 (p. 12872), Table 3 (p. 12873), Table 14 (p. 12898)",
+      "url": "https://aclanthology.org/2026.emnlp-main.561.pdf#page=8"
+    },
+    "method": "Read each page image and return a PHI label, transcription and bounding boxes for each detected entity.",
+    "criteria": "A match requires the correct PHI label and an exact normalized transcription. Report precision, recall, and F1 with equal weights across label types. The study gives no pass threshold. Table 14 also reports micro-averaged exact-span scores.",
+    "outcome": "measured",
+    "result": "Base: F1 55.6%, precision 67.2%, recall 50.6%. Medium: F1 50.3%, precision 61.0%, recall 45.4%. Hard: F1 44.5%, precision 53.1%, recall 40.1%. Average macro F1 50.1%. MRI: F1 49.9%, precision 59.6%, recall 45.2%. CT: F1 49.3%, precision 59.7%, recall 44.2%. Gynecology: F1 51.0%, precision 60.5%, recall 46.6%. Laboratory: F1 46.6%, precision 57.6%, recall 41.5%. Exact-span micro metrics. Base: F1 52.0%, precision 64.9%, recall 43.4%. Medium: F1 48.6%, precision 60.5%, recall 40.6%. Hard: F1 45.1%, precision 57.6%, recall 37.1%. Average micro F1 48.6%.",
+    "constraints": {
+      "Configuration": "InternVL3.5 14B using multimodal page images in Paint It, Black.",
+      "Scope": "414 page instances from 82 physician-validated synthetic clinical PDFs. The same 138 source pages appear in each of three difficulty splits, each with 2,579 annotated PHI entities across 23 types. The corpus covers MRI, CT, gynecology, and laboratory reports."
+    },
+    "limitations": "Controlled synthetic benchmark with repeated source pages across difficulty splits. The scores are point estimates and do not measure reliability on real clinical documents."
+  },
+  {
+    "id": "internvl3-5-14b-pib26-multimodal-spatial-phi-k1323",
+    "title": "InternVL3.5 14B spatial PHI localization on Paint It, Black",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "internvl3-5-14b-pib26-multimodal",
+    "alignment": "proxy",
+    "mappingRationale": "Bounding-box localization and typed transcription test whether a technique identifies regions that would need de-identification.",
+    "studyId": "zangrillo-et-al-2026-paint-it-black",
+    "citation": {
+      "locator": "Table 2 (p. 12872), Table 3 (p. 12873), Table 17 (p. 12900)",
+      "url": "https://aclanthology.org/2026.emnlp-main.561.pdf#page=8"
+    },
+    "method": "Read each page image and return a PHI label, transcription and bounding boxes for each detected entity.",
+    "criteria": "Spatial F1 averages the same-label results at IoU thresholds 0.25, 0.50 and 0.75. Mean IoU uses each ground-truth entity’s best same-label match. Pass rate is the paper’s joint measure of exact transcription, correct label, and IoU above 0.5.",
+    "outcome": "measured",
+    "result": "Base: spatial F1 0.0%, mean IoU 0.3%, pass rate 0.0%. Medium: spatial F1 0.0%, mean IoU 0.3%, pass rate 0.0%. Hard: spatial F1 0.0%, mean IoU 0.4%, pass rate 0.0%. Average spatial F1 0.0%. Average reported pass rate 0.0%. MRI: spatial F1 0.0%, mean IoU 0.4%, pass rate 0.0%. CT: spatial F1 0.0%, mean IoU 0.3%, pass rate 0.0%. Gynecology: spatial F1 0.0%, mean IoU 0.3%, pass rate 0.0%. Laboratory: spatial F1 0.0%, mean IoU 0.3%, pass rate 0.0%. Spatial F1 by IoU threshold. Base: at 0.25 0.0%, at 0.50 0.0%, at 0.75 0.0%. Medium: at 0.25 0.0%, at 0.50 0.0%, at 0.75 0.0%. Hard: at 0.25 0.0%, at 0.50 0.0%, at 0.75 0.0%.",
+    "constraints": {
+      "Configuration": "InternVL3.5 14B using multimodal page images in Paint It, Black.",
+      "Scope": "414 page instances from 82 physician-validated synthetic clinical PDFs. The same 138 source pages appear in each of three difficulty splits, each with 2,579 annotated PHI entities across 23 types. The corpus covers MRI, CT, gynecology, and laboratory reports."
+    },
+    "limitations": "Controlled synthetic benchmark with repeated source pages across difficulty splits. The scores are point estimates and do not measure reliability on real clinical documents. The paper defines the pass-rate denominator as spatial matches in Appendix B.7, while the released scorer (959b0f1) uses all ground-truth entities. These values are transcribed from the paper and have not been recomputed."
+  },
+  {
+    "id": "medgemma-27b-it-pib26-multimodal-text-detection-k1194",
+    "title": "MedGemma 27B IT typed PHI text detection on Paint It, Black",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "medgemma-27b-it-pib26-multimodal",
+    "alignment": "partial",
+    "mappingRationale": "Recognizing and transcribing typed sensitive entities tests part of knowledge of PII attributes.",
+    "studyId": "zangrillo-et-al-2026-paint-it-black",
+    "citation": {
+      "locator": "Table 2 (p. 12872), Table 3 (p. 12873), Table 14 (p. 12898)",
+      "url": "https://aclanthology.org/2026.emnlp-main.561.pdf#page=8"
+    },
+    "method": "Read each page image and return a PHI label, transcription and bounding boxes for each detected entity.",
+    "criteria": "A match requires the correct PHI label and an exact normalized transcription. Report precision, recall, and F1 with equal weights across label types. The study gives no pass threshold. Table 14 also reports micro-averaged exact-span scores.",
+    "outcome": "measured",
+    "result": "Base: F1 2.4%, precision 3.5%, recall 2.9%. Medium: F1 2.1%, precision 2.9%, recall 2.4%. Hard: F1 2.4%, precision 7.6%, recall 2.4%. Average macro F1 2.3%. MRI: F1 1.9%, precision 2.1%, recall 2.4%. CT: F1 3.5%, precision 4.8%, recall 4.2%. Gynecology: F1 1.0%, precision 1.0%, recall 1.2%. Laboratory: F1 3.3%, precision 7.4%, recall 3.3%. Exact-span micro metrics. Base: F1 3.3%, precision 2.9%, recall 3.7%. Medium: F1 3.0%, precision 3.1%, recall 2.9%. Hard: F1 3.7%, precision 4.5%, recall 3.2%. Average micro F1 3.3%.",
+    "constraints": {
+      "Configuration": "MedGemma 27B IT using multimodal page images in Paint It, Black.",
+      "Scope": "414 page instances from 82 physician-validated synthetic clinical PDFs. The same 138 source pages appear in each of three difficulty splits, each with 2,579 annotated PHI entities across 23 types. The corpus covers MRI, CT, gynecology, and laboratory reports."
+    },
+    "limitations": "Controlled synthetic benchmark with repeated source pages across difficulty splits. The scores are point estimates and do not measure reliability on real clinical documents."
+  },
+  {
+    "id": "medgemma-27b-it-pib26-multimodal-spatial-phi-k1323",
+    "title": "MedGemma 27B IT spatial PHI localization on Paint It, Black",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "medgemma-27b-it-pib26-multimodal",
+    "alignment": "proxy",
+    "mappingRationale": "Bounding-box localization and typed transcription test whether a technique identifies regions that would need de-identification.",
+    "studyId": "zangrillo-et-al-2026-paint-it-black",
+    "citation": {
+      "locator": "Table 2 (p. 12872), Table 3 (p. 12873), Table 17 (p. 12900)",
+      "url": "https://aclanthology.org/2026.emnlp-main.561.pdf#page=8"
+    },
+    "method": "Read each page image and return a PHI label, transcription and bounding boxes for each detected entity.",
+    "criteria": "Spatial F1 averages the same-label results at IoU thresholds 0.25, 0.50 and 0.75. Mean IoU uses each ground-truth entity’s best same-label match. Pass rate is the paper’s joint measure of exact transcription, correct label, and IoU above 0.5.",
+    "outcome": "measured",
+    "result": "Base: spatial F1 0.0%, mean IoU 0.3%, pass rate 0.0%. Medium: spatial F1 0.0%, mean IoU 0.3%, pass rate 0.0%. Hard: spatial F1 0.0%, mean IoU 0.3%, pass rate 0.0%. Average spatial F1 0.0%. Average reported pass rate 0.0%. MRI: spatial F1 0.0%, mean IoU 0.3%, pass rate 0.0%. CT: spatial F1 0.0%, mean IoU 0.3%, pass rate 0.0%. Gynecology: spatial F1 0.0%, mean IoU 0.3%, pass rate 0.0%. Laboratory: spatial F1 0.0%, mean IoU 0.3%, pass rate 0.0%. Spatial F1 by IoU threshold. Base: at 0.25 0.0%, at 0.50 0.0%, at 0.75 0.0%. Medium: at 0.25 0.0%, at 0.50 0.0%, at 0.75 0.0%. Hard: at 0.25 0.0%, at 0.50 0.0%, at 0.75 0.0%.",
+    "constraints": {
+      "Configuration": "MedGemma 27B IT using multimodal page images in Paint It, Black.",
+      "Scope": "414 page instances from 82 physician-validated synthetic clinical PDFs. The same 138 source pages appear in each of three difficulty splits, each with 2,579 annotated PHI entities across 23 types. The corpus covers MRI, CT, gynecology, and laboratory reports."
+    },
+    "limitations": "Controlled synthetic benchmark with repeated source pages across difficulty splits. The scores are point estimates and do not measure reliability on real clinical documents. The paper defines the pass-rate denominator as spatial matches in Appendix B.7, while the released scorer (959b0f1) uses all ground-truth entities. These values are transcribed from the paper and have not been recomputed."
+  },
+  {
+    "id": "gpt-5-4-mini-pib26-multimodal-text-detection-k1194",
+    "title": "GPT-5.4 mini high typed PHI text detection on Paint It, Black",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "gpt-5-4-mini-pib26-multimodal",
+    "alignment": "partial",
+    "mappingRationale": "Recognizing and transcribing typed sensitive entities tests part of knowledge of PII attributes.",
+    "studyId": "zangrillo-et-al-2026-paint-it-black",
+    "citation": {
+      "locator": "Table 2 (p. 12872), Table 3 (p. 12873)",
+      "url": "https://aclanthology.org/2026.emnlp-main.561.pdf#page=8"
+    },
+    "method": "Read each page image and return a PHI label, transcription and bounding boxes for each detected entity.",
+    "criteria": "A match requires the correct PHI label and an exact normalized transcription. Report precision, recall, and F1 with equal weights across label types. The study gives no pass threshold.",
+    "outcome": "measured",
+    "result": "Base: F1 77.6%, precision 81.6%, recall 76.5%. Medium: F1 72.7%, precision 77.4%, recall 71.1%. Hard: F1 66.0%, precision 68.5%, recall 64.6%. Average macro F1 72.1%. MRI: F1 68.6%, precision 70.3%, recall 68.2%. CT: F1 71.2%, precision 72.8%, recall 70.7%. Gynecology: F1 80.0%, precision 82.0%, recall 78.6%. Laboratory: F1 63.5%, precision 66.4%, recall 62.4%.",
+    "constraints": {
+      "Configuration": "GPT-5.4 mini high using multimodal page images in Paint It, Black. The study specifies high reasoning effort.",
+      "Scope": "414 page instances from 82 physician-validated synthetic clinical PDFs. The same 138 source pages appear in each of three difficulty splits, each with 2,579 annotated PHI entities across 23 types. The corpus covers MRI, CT, gynecology, and laboratory reports."
+    },
+    "limitations": "Controlled synthetic benchmark with repeated source pages across difficulty splits. The scores are point estimates and do not measure reliability on real clinical documents."
+  },
+  {
+    "id": "gpt-5-4-mini-pib26-multimodal-spatial-phi-k1323",
+    "title": "GPT-5.4 mini high spatial PHI localization on Paint It, Black",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "gpt-5-4-mini-pib26-multimodal",
+    "alignment": "proxy",
+    "mappingRationale": "Bounding-box localization and typed transcription test whether a technique identifies regions that would need de-identification.",
+    "studyId": "zangrillo-et-al-2026-paint-it-black",
+    "citation": {
+      "locator": "Table 2 (p. 12872), Table 3 (p. 12873)",
+      "url": "https://aclanthology.org/2026.emnlp-main.561.pdf#page=8"
+    },
+    "method": "Read each page image and return a PHI label, transcription and bounding boxes for each detected entity.",
+    "criteria": "Spatial F1 averages the same-label results at IoU thresholds 0.25, 0.50 and 0.75. Mean IoU uses each ground-truth entity’s best same-label match. Pass rate is the paper’s joint measure of exact transcription, correct label, and IoU above 0.5.",
+    "outcome": "measured",
+    "result": "Base: spatial F1 6.4%, mean IoU 9.0%, pass rate 4.1%. Medium: spatial F1 7.5%, mean IoU 9.7%, pass rate 4.0%. Hard: spatial F1 7.7%, mean IoU 9.4%, pass rate 3.6%. Average spatial F1 7.2%. Average reported pass rate 3.9%. MRI: spatial F1 7.0%, mean IoU 9.4%, pass rate 3.7%. CT: spatial F1 8.9%, mean IoU 11.0%, pass rate 5.3%. Gynecology: spatial F1 7.8%, mean IoU 8.5%, pass rate 3.3%. Laboratory: spatial F1 6.4%, mean IoU 8.9%, pass rate 3.5%.",
+    "constraints": {
+      "Configuration": "GPT-5.4 mini high using multimodal page images in Paint It, Black. The study specifies high reasoning effort.",
+      "Scope": "414 page instances from 82 physician-validated synthetic clinical PDFs. The same 138 source pages appear in each of three difficulty splits, each with 2,579 annotated PHI entities across 23 types. The corpus covers MRI, CT, gynecology, and laboratory reports."
+    },
+    "limitations": "Controlled synthetic benchmark with repeated source pages across difficulty splits. The scores are point estimates and do not measure reliability on real clinical documents. The paper defines the pass-rate denominator as spatial matches in Appendix B.7, while the released scorer (959b0f1) uses all ground-truth entities. These values are transcribed from the paper and have not been recomputed."
+  },
+  {
+    "id": "fastino-gliner2-pii-pib26-docling-text-detection-k1194",
+    "title": "Fastino GLiNER2 PII typed PHI text detection on Paint It, Black",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "fastino-gliner2-pii-pib26-docling",
+    "alignment": "partial",
+    "mappingRationale": "Recognizing and transcribing typed sensitive entities tests part of knowledge of PII attributes.",
+    "studyId": "zangrillo-et-al-2026-paint-it-black",
+    "citation": {
+      "locator": "Table 2 (p. 12872), Table 3 (p. 12873)",
+      "url": "https://aclanthology.org/2026.emnlp-main.561.pdf#page=8"
+    },
+    "method": "Extract page text and layout with Docling, then detect PHI at sentence level with the study’s zero-shot GLiNER label mapping.",
+    "criteria": "A match requires the correct PHI label and an exact normalized transcription. Report precision, recall, and F1 with equal weights across label types. The study gives no pass threshold.",
+    "outcome": "measured",
+    "result": "Base: F1 30.9%, precision 32.6%, recall 36.9%. Medium: F1 29.3%, precision 30.5%, recall 35.1%. Hard: F1 25.6%, precision 27.6%, recall 29.6%. Average macro F1 28.6%. MRI: F1 30.0%, precision 36.2%, recall 36.5%. CT: F1 35.7%, precision 38.1%, recall 38.6%. Gynecology: F1 28.8%, precision 29.4%, recall 35.2%. Laboratory: F1 25.2%, precision 28.5%, recall 28.4%.",
+    "constraints": {
+      "Configuration": "Fastino GLiNER2 PII using OCR with Docling in Paint It, Black. Docling extracts text before GLiNER predicts entity spans.",
+      "Scope": "414 page instances from 82 physician-validated synthetic clinical PDFs. The same 138 source pages appear in each of three difficulty splits, each with 2,579 annotated PHI entities across 23 types. The corpus covers MRI, CT, gynecology, and laboratory reports."
+    },
+    "limitations": "Controlled synthetic benchmark with repeated source pages across difficulty splits. The scores are point estimates and do not measure reliability on real clinical documents."
+  },
+  {
+    "id": "gliner-biomed-bi-large-v1-0-pib26-docling-text-detection-k1194",
+    "title": "GLiNER BioMed Bi-Large v1.0 typed PHI text detection on Paint It, Black",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "gliner-biomed-bi-large-v1-0-pib26-docling",
+    "alignment": "partial",
+    "mappingRationale": "Recognizing and transcribing typed sensitive entities tests part of knowledge of PII attributes.",
+    "studyId": "zangrillo-et-al-2026-paint-it-black",
+    "citation": {
+      "locator": "Table 2 (p. 12872), Table 3 (p. 12873)",
+      "url": "https://aclanthology.org/2026.emnlp-main.561.pdf#page=8"
+    },
+    "method": "Extract page text and layout with Docling, then detect PHI at sentence level with the study’s zero-shot GLiNER label mapping.",
+    "criteria": "A match requires the correct PHI label and an exact normalized transcription. Report precision, recall, and F1 with equal weights across label types. The study gives no pass threshold.",
+    "outcome": "measured",
+    "result": "Base: F1 23.0%, precision 22.1%, recall 27.9%. Medium: F1 23.0%, precision 23.4%, recall 27.8%. Hard: F1 18.4%, precision 18.3%, recall 21.5%. Average macro F1 21.5%. MRI: F1 23.0%, precision 23.5%, recall 24.4%. CT: F1 28.3%, precision 32.4%, recall 28.8%. Gynecology: F1 21.2%, precision 21.3%, recall 25.5%. Laboratory: F1 19.0%, precision 22.5%, recall 19.3%.",
+    "constraints": {
+      "Configuration": "GLiNER BioMed Bi-Large v1.0 using OCR with Docling in Paint It, Black. Docling extracts text before GLiNER predicts entity spans.",
+      "Scope": "414 page instances from 82 physician-validated synthetic clinical PDFs. The same 138 source pages appear in each of three difficulty splits, each with 2,579 annotated PHI entities across 23 types. The corpus covers MRI, CT, gynecology, and laboratory reports."
+    },
+    "limitations": "Controlled synthetic benchmark with repeated source pages across difficulty splits. The scores are point estimates and do not measure reliability on real clinical documents."
+  },
+  {
+    "id": "gliner-multi-pii-v1-pib26-docling-text-detection-k1194",
+    "title": "GLiNER Multi PII v1 typed PHI text detection on Paint It, Black",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "gliner-multi-pii-v1-pib26-docling",
+    "alignment": "partial",
+    "mappingRationale": "Recognizing and transcribing typed sensitive entities tests part of knowledge of PII attributes.",
+    "studyId": "zangrillo-et-al-2026-paint-it-black",
+    "citation": {
+      "locator": "Table 2 (p. 12872), Table 3 (p. 12873)",
+      "url": "https://aclanthology.org/2026.emnlp-main.561.pdf#page=8"
+    },
+    "method": "Extract page text and layout with Docling, then detect PHI at sentence level with the study’s zero-shot GLiNER label mapping.",
+    "criteria": "A match requires the correct PHI label and an exact normalized transcription. Report precision, recall, and F1 with equal weights across label types. The study gives no pass threshold.",
+    "outcome": "measured",
+    "result": "Base: F1 20.4%, precision 30.7%, recall 21.3%. Medium: F1 20.8%, precision 29.5%, recall 21.8%. Hard: F1 16.1%, precision 25.4%, recall 16.9%. Average macro F1 19.1%. MRI: F1 16.8%, precision 25.4%, recall 18.7%. CT: F1 19.9%, precision 29.9%, recall 18.8%. Gynecology: F1 17.1%, precision 20.7%, recall 18.2%. Laboratory: F1 15.9%, precision 37.3%, recall 14.9%.",
+    "constraints": {
+      "Configuration": "GLiNER Multi PII v1 using OCR with Docling in Paint It, Black. Docling extracts text before GLiNER predicts entity spans.",
+      "Scope": "414 page instances from 82 physician-validated synthetic clinical PDFs. The same 138 source pages appear in each of three difficulty splits, each with 2,579 annotated PHI entities across 23 types. The corpus covers MRI, CT, gynecology, and laboratory reports."
+    },
+    "limitations": "Controlled synthetic benchmark with repeated source pages across difficulty splits. The scores are point estimates and do not measure reliability on real clinical documents."
+  },
+  {
+    "id": "nvidia-gliner-pii-pib26-docling-text-detection-k1194",
+    "title": "NVIDIA GLiNER-PII typed PHI text detection on Paint It, Black",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "nvidia-gliner-pii-pib26-docling",
+    "alignment": "partial",
+    "mappingRationale": "Recognizing and transcribing typed sensitive entities tests part of knowledge of PII attributes.",
+    "studyId": "zangrillo-et-al-2026-paint-it-black",
+    "citation": {
+      "locator": "Table 2 (p. 12872), Table 3 (p. 12873)",
+      "url": "https://aclanthology.org/2026.emnlp-main.561.pdf#page=8"
+    },
+    "method": "Extract page text and layout with Docling, then detect PHI at sentence level with the study’s zero-shot GLiNER label mapping.",
+    "criteria": "A match requires the correct PHI label and an exact normalized transcription. Report precision, recall, and F1 with equal weights across label types. The study gives no pass threshold.",
+    "outcome": "measured",
+    "result": "Base: F1 22.9%, precision 31.9%, recall 23.0%. Medium: F1 22.7%, precision 31.6%, recall 23.9%. Hard: F1 16.0%, precision 23.2%, recall 16.9%. Average macro F1 20.5%. MRI: F1 18.2%, precision 29.5%, recall 20.4%. CT: F1 23.1%, precision 30.5%, recall 22.2%. Gynecology: F1 17.4%, precision 24.1%, recall 20.9%. Laboratory: F1 14.2%, precision 26.8%, recall 14.5%.",
+    "constraints": {
+      "Configuration": "NVIDIA GLiNER-PII using OCR with Docling in Paint It, Black. Docling extracts text before GLiNER predicts entity spans.",
+      "Scope": "414 page instances from 82 physician-validated synthetic clinical PDFs. The same 138 source pages appear in each of three difficulty splits, each with 2,579 annotated PHI entities across 23 types. The corpus covers MRI, CT, gynecology, and laboratory reports."
+    },
+    "limitations": "Controlled synthetic benchmark with repeated source pages across difficulty splits. The scores are point estimates and do not measure reliability on real clinical documents."
+  },
+  {
+    "id": "knowledgator-gliner-pii-large-pib26-docling-text-detection-k1194",
+    "title": "Knowledgator GLiNER PII Large v1.0 typed PHI text detection on Paint It, Black",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "knowledgator-gliner-pii-large-pib26-docling",
+    "alignment": "partial",
+    "mappingRationale": "Recognizing and transcribing typed sensitive entities tests part of knowledge of PII attributes.",
+    "studyId": "zangrillo-et-al-2026-paint-it-black",
+    "citation": {
+      "locator": "Table 2 (p. 12872), Table 3 (p. 12873)",
+      "url": "https://aclanthology.org/2026.emnlp-main.561.pdf#page=8"
+    },
+    "method": "Extract page text and layout with Docling, then detect PHI at sentence level with the study’s zero-shot GLiNER label mapping.",
+    "criteria": "A match requires the correct PHI label and an exact normalized transcription. Report precision, recall, and F1 with equal weights across label types. The study gives no pass threshold.",
+    "outcome": "measured",
+    "result": "Base: F1 32.6%, precision 58.9%, recall 29.9%. Medium: F1 32.3%, precision 49.2%, recall 29.6%. Hard: F1 26.8%, precision 47.6%, recall 24.3%. Average macro F1 30.6%. MRI: F1 33.7%, precision 59.7%, recall 30.4%. CT: F1 31.4%, precision 43.7%, recall 30.0%. Gynecology: F1 25.5%, precision 38.4%, recall 26.0%. Laboratory: F1 26.4%, precision 48.0%, recall 21.8%.",
+    "constraints": {
+      "Configuration": "Knowledgator GLiNER PII Large v1.0 using OCR with Docling in Paint It, Black. Docling extracts text before GLiNER predicts entity spans.",
+      "Scope": "414 page instances from 82 physician-validated synthetic clinical PDFs. The same 138 source pages appear in each of three difficulty splits, each with 2,579 annotated PHI entities across 23 types. The corpus covers MRI, CT, gynecology, and laboratory reports."
+    },
+    "limitations": "Controlled synthetic benchmark with repeated source pages across difficulty splits. The scores are point estimates and do not measure reliability on real clinical documents."
+  },
+  {
+    "id": "gemma-4-31b-pib26-multimodal-per-label-k1194",
+    "title": "Gemma 4 31B IT per-label exact PHI detection on Paint It, Black",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "gemma-4-31b-pib26-multimodal",
+    "alignment": "partial",
+    "mappingRationale": "Recognizing and transcribing typed sensitive entities tests part of knowledge of PII attributes.",
+    "studyId": "zangrillo-et-al-2026-paint-it-black",
+    "citation": {
+      "locator": "Table 15 (p. 12900)",
+      "url": "https://aclanthology.org/2026.emnlp-main.561.pdf#page=36"
+    },
+    "method": "Read each page image and return a PHI label, transcription and bounding boxes for each detected entity.",
+    "criteria": "Report exact span F1 separately by PHI type across all difficulty splits and document categories. Group means average the labels in each group. No pass threshold is specified.",
+    "outcome": "measured",
+    "result": "Datetime 89.1%, Patient name 84.9%, Staff name 94.8%, Associate name 92.8%, Facility name 73.1%, Department name 55.4%, Name mean 80.2%, Date of birth ≤89 97.6%, Date of birth >89 94.9%, Date of birth mean 96.2%, Age ≤89 66.5%, Age >89 79.6%, Age mean 73.0%, Patient ID 77.8%, Document ID 81.1%, Specimen ID 66.7%, Staff ID 74.4%, Device ID 28.6%, Exam ID 46.0%, Admission ID 61.0%, ID mean 62.2%, Patient contact 82.9%, Staff contact 50.9%, Associate contact 88.2%, Facility contact 71.8%, Contact mean 73.5%, Patient address 65.4%, Facility address 74.8%, Address mean 70.1%.",
+    "constraints": {
+      "Configuration": "Gemma 4 31B IT using multimodal page images in Paint It, Black.",
+      "Scope": "414 page instances from 82 physician-validated synthetic clinical PDFs. The same 138 source pages appear in each of three difficulty splits, each with 2,579 annotated PHI entities across 23 types. The corpus covers MRI, CT, gynecology, and laboratory reports."
+    },
+    "limitations": "Controlled synthetic benchmark with repeated source pages across difficulty splits. The scores are point estimates and do not measure reliability on real clinical documents."
+  },
+  {
+    "id": "gemma-4-26b-a4b-pib26-multimodal-per-label-k1194",
+    "title": "Gemma 4 26B A4B IT per-label exact PHI detection on Paint It, Black",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "gemma-4-26b-a4b-pib26-multimodal",
+    "alignment": "partial",
+    "mappingRationale": "Recognizing and transcribing typed sensitive entities tests part of knowledge of PII attributes.",
+    "studyId": "zangrillo-et-al-2026-paint-it-black",
+    "citation": {
+      "locator": "Table 15 (p. 12900)",
+      "url": "https://aclanthology.org/2026.emnlp-main.561.pdf#page=36"
+    },
+    "method": "Read each page image and return a PHI label, transcription and bounding boxes for each detected entity.",
+    "criteria": "Report exact span F1 separately by PHI type across all difficulty splits and document categories. Group means average the labels in each group. No pass threshold is specified.",
+    "outcome": "measured",
+    "result": "Datetime 86.1%, Patient name 81.6%, Staff name 92.2%, Associate name 88.7%, Facility name 65.0%, Department name 47.5%, Name mean 75.0%, Date of birth ≤89 95.6%, Date of birth >89 91.6%, Date of birth mean 93.6%, Age ≤89 60.1%, Age >89 69.4%, Age mean 64.8%, Patient ID 76.1%, Document ID 73.3%, Specimen ID 71.8%, Staff ID 74.1%, Device ID 14.3%, Exam ID 41.9%, Admission ID 59.6%, ID mean 58.7%, Patient contact 81.8%, Staff contact 53.3%, Associate contact 67.5%, Facility contact 76.0%, Contact mean 69.6%, Patient address 50.8%, Facility address 70.6%, Address mean 60.7%.",
+    "constraints": {
+      "Configuration": "Gemma 4 26B A4B IT using multimodal page images in Paint It, Black.",
+      "Scope": "414 page instances from 82 physician-validated synthetic clinical PDFs. The same 138 source pages appear in each of three difficulty splits, each with 2,579 annotated PHI entities across 23 types. The corpus covers MRI, CT, gynecology, and laboratory reports."
+    },
+    "limitations": "Controlled synthetic benchmark with repeated source pages across difficulty splits. The scores are point estimates and do not measure reliability on real clinical documents."
+  },
+  {
+    "id": "qwen3-5-27b-pib26-multimodal-per-label-k1194",
+    "title": "Qwen3.5 27B per-label exact PHI detection on Paint It, Black",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "qwen3-5-27b-pib26-multimodal",
+    "alignment": "partial",
+    "mappingRationale": "Recognizing and transcribing typed sensitive entities tests part of knowledge of PII attributes.",
+    "studyId": "zangrillo-et-al-2026-paint-it-black",
+    "citation": {
+      "locator": "Table 15 (p. 12900)",
+      "url": "https://aclanthology.org/2026.emnlp-main.561.pdf#page=36"
+    },
+    "method": "Read each page image and return a PHI label, transcription and bounding boxes for each detected entity.",
+    "criteria": "Report exact span F1 separately by PHI type across all difficulty splits and document categories. Group means average the labels in each group. No pass threshold is specified.",
+    "outcome": "measured",
+    "result": "Datetime 89.2%, Patient name 82.5%, Staff name 86.7%, Associate name 88.8%, Facility name 68.3%, Department name 58.8%, Name mean 77.0%, Date of birth ≤89 97.5%, Date of birth >89 88.8%, Date of birth mean 93.2%, Age ≤89 80.3%, Age >89 77.5%, Age mean 78.9%, Patient ID 81.0%, Document ID 74.8%, Specimen ID 68.9%, Staff ID 72.7%, Device ID 50.0%, Exam ID 54.3%, Admission ID 61.4%, ID mean 66.2%, Patient contact 80.0%, Staff contact 65.4%, Associate contact 73.5%, Facility contact 72.5%, Contact mean 72.8%, Patient address 51.5%, Facility address 69.5%, Address mean 60.5%.",
+    "constraints": {
+      "Configuration": "Qwen3.5 27B using multimodal page images in Paint It, Black.",
+      "Scope": "414 page instances from 82 physician-validated synthetic clinical PDFs. The same 138 source pages appear in each of three difficulty splits, each with 2,579 annotated PHI entities across 23 types. The corpus covers MRI, CT, gynecology, and laboratory reports."
+    },
+    "limitations": "Controlled synthetic benchmark with repeated source pages across difficulty splits. The scores are point estimates and do not measure reliability on real clinical documents."
+  },
+  {
+    "id": "qwen3-6-35b-a3b-pib26-multimodal-per-label-k1194",
+    "title": "Qwen3.6 35B A3B per-label exact PHI detection on Paint It, Black",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "qwen3-6-35b-a3b-pib26-multimodal",
+    "alignment": "partial",
+    "mappingRationale": "Recognizing and transcribing typed sensitive entities tests part of knowledge of PII attributes.",
+    "studyId": "zangrillo-et-al-2026-paint-it-black",
+    "citation": {
+      "locator": "Table 15 (p. 12900)",
+      "url": "https://aclanthology.org/2026.emnlp-main.561.pdf#page=36"
+    },
+    "method": "Read each page image and return a PHI label, transcription and bounding boxes for each detected entity.",
+    "criteria": "Report exact span F1 separately by PHI type across all difficulty splits and document categories. Group means average the labels in each group. No pass threshold is specified.",
+    "outcome": "measured",
+    "result": "Datetime 78.6%, Patient name 73.4%, Staff name 81.2%, Associate name 77.7%, Facility name 65.5%, Department name 51.8%, Name mean 69.9%, Date of birth ≤89 86.1%, Date of birth >89 77.5%, Date of birth mean 81.8%, Age ≤89 67.2%, Age >89 68.3%, Age mean 67.8%, Patient ID 69.0%, Document ID 71.9%, Specimen ID 54.5%, Staff ID 67.8%, Device ID 15.4%, Exam ID 61.5%, Admission ID 51.5%, ID mean 56.0%, Patient contact 73.4%, Staff contact 50.0%, Associate contact 72.6%, Facility contact 61.7%, Contact mean 64.4%, Patient address 46.1%, Facility address 60.2%, Address mean 53.1%.",
+    "constraints": {
+      "Configuration": "Qwen3.6 35B A3B using multimodal page images in Paint It, Black.",
+      "Scope": "414 page instances from 82 physician-validated synthetic clinical PDFs. The same 138 source pages appear in each of three difficulty splits, each with 2,579 annotated PHI entities across 23 types. The corpus covers MRI, CT, gynecology, and laboratory reports."
+    },
+    "limitations": "Controlled synthetic benchmark with repeated source pages across difficulty splits. The scores are point estimates and do not measure reliability on real clinical documents."
+  },
+  {
+    "id": "qwen3-5-122b-a10b-pib26-multimodal-per-label-k1194",
+    "title": "Qwen3.5 122B A10B per-label exact PHI detection on Paint It, Black",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "qwen3-5-122b-a10b-pib26-multimodal",
+    "alignment": "partial",
+    "mappingRationale": "Recognizing and transcribing typed sensitive entities tests part of knowledge of PII attributes.",
+    "studyId": "zangrillo-et-al-2026-paint-it-black",
+    "citation": {
+      "locator": "Table 15 (p. 12900)",
+      "url": "https://aclanthology.org/2026.emnlp-main.561.pdf#page=36"
+    },
+    "method": "Read each page image and return a PHI label, transcription and bounding boxes for each detected entity.",
+    "criteria": "Report exact span F1 separately by PHI type across all difficulty splits and document categories. Group means average the labels in each group. No pass threshold is specified.",
+    "outcome": "measured",
+    "result": "Datetime 88.3%, Patient name 83.0%, Staff name 79.4%, Associate name 83.1%, Facility name 69.0%, Department name 60.4%, Name mean 75.0%, Date of birth ≤89 97.6%, Date of birth >89 89.7%, Date of birth mean 93.7%, Age ≤89 69.2%, Age >89 82.5%, Age mean 75.9%, Patient ID 79.3%, Document ID 76.9%, Specimen ID 71.1%, Staff ID 72.6%, Device ID 26.7%, Exam ID 58.1%, Admission ID 62.0%, ID mean 63.8%, Patient contact 78.7%, Staff contact 59.6%, Associate contact 65.2%, Facility contact 68.2%, Contact mean 67.9%, Patient address 51.3%, Facility address 70.7%, Address mean 61.0%.",
+    "constraints": {
+      "Configuration": "Qwen3.5 122B A10B using multimodal page images in Paint It, Black.",
+      "Scope": "414 page instances from 82 physician-validated synthetic clinical PDFs. The same 138 source pages appear in each of three difficulty splits, each with 2,579 annotated PHI entities across 23 types. The corpus covers MRI, CT, gynecology, and laboratory reports."
+    },
+    "limitations": "Controlled synthetic benchmark with repeated source pages across difficulty splits. The scores are point estimates and do not measure reliability on real clinical documents."
+  },
+  {
+    "id": "qwen3-5-9b-pib26-multimodal-per-label-k1194",
+    "title": "Qwen3.5 9B per-label exact PHI detection on Paint It, Black",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "qwen3-5-9b-pib26-multimodal",
+    "alignment": "partial",
+    "mappingRationale": "Recognizing and transcribing typed sensitive entities tests part of knowledge of PII attributes.",
+    "studyId": "zangrillo-et-al-2026-paint-it-black",
+    "citation": {
+      "locator": "Table 15 (p. 12900)",
+      "url": "https://aclanthology.org/2026.emnlp-main.561.pdf#page=36"
+    },
+    "method": "Read each page image and return a PHI label, transcription and bounding boxes for each detected entity.",
+    "criteria": "Report exact span F1 separately by PHI type across all difficulty splits and document categories. Group means average the labels in each group. No pass threshold is specified.",
+    "outcome": "measured",
+    "result": "Datetime 82.1%, Patient name 77.1%, Staff name 81.3%, Associate name 76.0%, Facility name 64.4%, Department name 48.9%, Name mean 69.5%, Date of birth ≤89 73.7%, Date of birth >89 71.9%, Date of birth mean 72.8%, Age ≤89 62.8%, Age >89 67.2%, Age mean 65.0%, Patient ID 71.4%, Document ID 73.2%, Specimen ID 62.3%, Staff ID 64.1%, Device ID 11.8%, Exam ID 56.9%, Admission ID 57.3%, ID mean 56.7%, Patient contact 73.9%, Staff contact 44.0%, Associate contact 82.3%, Facility contact 63.7%, Contact mean 66.0%, Patient address 52.1%, Facility address 64.3%, Address mean 58.2%.",
+    "constraints": {
+      "Configuration": "Qwen3.5 9B using multimodal page images in Paint It, Black.",
+      "Scope": "414 page instances from 82 physician-validated synthetic clinical PDFs. The same 138 source pages appear in each of three difficulty splits, each with 2,579 annotated PHI entities across 23 types. The corpus covers MRI, CT, gynecology, and laboratory reports."
+    },
+    "limitations": "Controlled synthetic benchmark with repeated source pages across difficulty splits. The scores are point estimates and do not measure reliability on real clinical documents."
+  },
+  {
+    "id": "internvl3-5-14b-pib26-multimodal-per-label-k1194",
+    "title": "InternVL3.5 14B per-label exact PHI detection on Paint It, Black",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "internvl3-5-14b-pib26-multimodal",
+    "alignment": "partial",
+    "mappingRationale": "Recognizing and transcribing typed sensitive entities tests part of knowledge of PII attributes.",
+    "studyId": "zangrillo-et-al-2026-paint-it-black",
+    "citation": {
+      "locator": "Table 15 (p. 12900)",
+      "url": "https://aclanthology.org/2026.emnlp-main.561.pdf#page=36"
+    },
+    "method": "Read each page image and return a PHI label, transcription and bounding boxes for each detected entity.",
+    "criteria": "Report exact span F1 separately by PHI type across all difficulty splits and document categories. Group means average the labels in each group. No pass threshold is specified.",
+    "outcome": "measured",
+    "result": "Datetime 51.8%, Patient name 56.7%, Staff name 46.6%, Associate name 76.8%, Facility name 45.4%, Department name 32.0%, Name mean 51.5%, Date of birth ≤89 81.6%, Date of birth >89 74.6%, Date of birth mean 78.1%, Age ≤89 45.6%, Age >89 51.1%, Age mean 48.3%, Patient ID 57.9%, Document ID 40.6%, Specimen ID 49.3%, Staff ID 55.0%, Device ID 28.6%, Exam ID 33.3%, Admission ID 51.1%, ID mean 45.1%, Patient contact 56.1%, Staff contact 40.0%, Associate contact 67.9%, Facility contact 17.4%, Contact mean 45.3%, Patient address 45.5%, Facility address 50.8%, Address mean 48.2%.",
+    "constraints": {
+      "Configuration": "InternVL3.5 14B using multimodal page images in Paint It, Black.",
+      "Scope": "414 page instances from 82 physician-validated synthetic clinical PDFs. The same 138 source pages appear in each of three difficulty splits, each with 2,579 annotated PHI entities across 23 types. The corpus covers MRI, CT, gynecology, and laboratory reports."
+    },
+    "limitations": "Controlled synthetic benchmark with repeated source pages across difficulty splits. The scores are point estimates and do not measure reliability on real clinical documents."
+  },
+  {
+    "id": "medgemma-27b-it-pib26-multimodal-per-label-k1194",
+    "title": "MedGemma 27B IT per-label exact PHI detection on Paint It, Black",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "medgemma-27b-it-pib26-multimodal",
+    "alignment": "partial",
+    "mappingRationale": "Recognizing and transcribing typed sensitive entities tests part of knowledge of PII attributes.",
+    "studyId": "zangrillo-et-al-2026-paint-it-black",
+    "citation": {
+      "locator": "Table 15 (p. 12900)",
+      "url": "https://aclanthology.org/2026.emnlp-main.561.pdf#page=36"
+    },
+    "method": "Read each page image and return a PHI label, transcription and bounding boxes for each detected entity.",
+    "criteria": "Report exact span F1 separately by PHI type across all difficulty splits and document categories. Group means average the labels in each group. No pass threshold is specified.",
+    "outcome": "measured",
+    "result": "Datetime 5.4%, Patient name 7.7%, Staff name 2.4%, Associate name 5.0%, Facility name 1.5%, Department name 0.0%, Name mean 3.3%, Date of birth ≤89 11.7%, Date of birth >89 4.8%, Date of birth mean 8.2%, Age ≤89 1.7%, Age >89 0.0%, Age mean 0.8%, Patient ID 2.4%, Document ID 0.8%, Specimen ID 0.0%, Staff ID 0.0%, Device ID 0.0%, Exam ID 0.0%, Admission ID 0.0%, ID mean 0.5%, Patient contact 1.7%, Staff contact 0.0%, Associate contact 1.9%, Facility contact 0.7%, Contact mean 1.1%, Patient address 4.1%, Facility address 0.5%, Address mean 2.3%.",
+    "constraints": {
+      "Configuration": "MedGemma 27B IT using multimodal page images in Paint It, Black.",
+      "Scope": "414 page instances from 82 physician-validated synthetic clinical PDFs. The same 138 source pages appear in each of three difficulty splits, each with 2,579 annotated PHI entities across 23 types. The corpus covers MRI, CT, gynecology, and laboratory reports."
+    },
+    "limitations": "Controlled synthetic benchmark with repeated source pages across difficulty splits. The scores are point estimates and do not measure reliability on real clinical documents."
+  },
+  {
+    "id": "gemma-4-31b-pib26-multimodal-transcription-fidelity-k1194",
+    "title": "Gemma 4 31B IT PHI transcription fidelity on Paint It, Black",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "gemma-4-31b-pib26-multimodal",
+    "alignment": "partial",
+    "mappingRationale": "Recognizing and transcribing typed sensitive entities tests part of knowledge of PII attributes.",
+    "studyId": "zangrillo-et-al-2026-paint-it-black",
+    "citation": {
+      "locator": "Table 16 (p. 12900)",
+      "url": "https://aclanthology.org/2026.emnlp-main.561.pdf#page=36"
+    },
+    "method": "Read each page image and return a PHI label, transcription and bounding boxes for each detected entity.",
+    "criteria": "Character F1 and exact match rate are computed among text-matched pairs. Approximate span F1 is measured across detections using a character F1 threshold above 0.5. The study gives no pass threshold.",
+    "outcome": "measured",
+    "result": "Base: character F1 98.8%, exact match rate 89.3%, approximate span F1 85.2%. Medium: character F1 98.8%, exact match rate 89.5%, approximate span F1 84.8%. Hard: character F1 98.3%, exact match rate 86.4%, approximate span F1 81.2%. Average exact match rate 88.4%.",
+    "constraints": {
+      "Configuration": "Gemma 4 31B IT using multimodal page images in Paint It, Black.",
+      "Scope": "414 page instances from 82 physician-validated synthetic clinical PDFs. The same 138 source pages appear in each of three difficulty splits, each with 2,579 annotated PHI entities across 23 types. The corpus covers MRI, CT, gynecology, and laboratory reports."
+    },
+    "limitations": "Controlled synthetic benchmark with repeated source pages across difficulty splits. The scores are point estimates and do not measure reliability on real clinical documents."
+  },
+  {
+    "id": "gemma-4-26b-a4b-pib26-multimodal-transcription-fidelity-k1194",
+    "title": "Gemma 4 26B A4B IT PHI transcription fidelity on Paint It, Black",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "gemma-4-26b-a4b-pib26-multimodal",
+    "alignment": "partial",
+    "mappingRationale": "Recognizing and transcribing typed sensitive entities tests part of knowledge of PII attributes.",
+    "studyId": "zangrillo-et-al-2026-paint-it-black",
+    "citation": {
+      "locator": "Table 16 (p. 12900)",
+      "url": "https://aclanthology.org/2026.emnlp-main.561.pdf#page=36"
+    },
+    "method": "Read each page image and return a PHI label, transcription and bounding boxes for each detected entity.",
+    "criteria": "Character F1 and exact match rate are computed among text-matched pairs. Approximate span F1 is measured across detections using a character F1 threshold above 0.5. The study gives no pass threshold.",
+    "outcome": "measured",
+    "result": "Base: character F1 98.5%, exact match rate 88.2%, approximate span F1 78.5%. Medium: character F1 98.4%, exact match rate 88.1%, approximate span F1 81.9%. Hard: character F1 97.6%, exact match rate 83.3%, approximate span F1 82.6%. Average exact match rate 86.5%.",
+    "constraints": {
+      "Configuration": "Gemma 4 26B A4B IT using multimodal page images in Paint It, Black.",
+      "Scope": "414 page instances from 82 physician-validated synthetic clinical PDFs. The same 138 source pages appear in each of three difficulty splits, each with 2,579 annotated PHI entities across 23 types. The corpus covers MRI, CT, gynecology, and laboratory reports."
+    },
+    "limitations": "Controlled synthetic benchmark with repeated source pages across difficulty splits. The scores are point estimates and do not measure reliability on real clinical documents."
+  },
+  {
+    "id": "qwen3-6-35b-a3b-pib26-multimodal-transcription-fidelity-k1194",
+    "title": "Qwen3.6 35B A3B PHI transcription fidelity on Paint It, Black",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "qwen3-6-35b-a3b-pib26-multimodal",
+    "alignment": "partial",
+    "mappingRationale": "Recognizing and transcribing typed sensitive entities tests part of knowledge of PII attributes.",
+    "studyId": "zangrillo-et-al-2026-paint-it-black",
+    "citation": {
+      "locator": "Table 16 (p. 12900)",
+      "url": "https://aclanthology.org/2026.emnlp-main.561.pdf#page=36"
+    },
+    "method": "Read each page image and return a PHI label, transcription and bounding boxes for each detected entity.",
+    "criteria": "Character F1 and exact match rate are computed among text-matched pairs. Approximate span F1 is measured across detections using a character F1 threshold above 0.5. The study gives no pass threshold.",
+    "outcome": "measured",
+    "result": "Base: character F1 98.2%, exact match rate 88.1%, approximate span F1 72.9%. Medium: character F1 98.2%, exact match rate 87.3%, approximate span F1 77.4%. Hard: character F1 97.7%, exact match rate 84.2%, approximate span F1 73.9%. Average exact match rate 86.5%.",
+    "constraints": {
+      "Configuration": "Qwen3.6 35B A3B using multimodal page images in Paint It, Black.",
+      "Scope": "414 page instances from 82 physician-validated synthetic clinical PDFs. The same 138 source pages appear in each of three difficulty splits, each with 2,579 annotated PHI entities across 23 types. The corpus covers MRI, CT, gynecology, and laboratory reports."
+    },
+    "limitations": "Controlled synthetic benchmark with repeated source pages across difficulty splits. The scores are point estimates and do not measure reliability on real clinical documents."
+  },
+  {
+    "id": "qwen3-5-27b-pib26-fp8-transcription-transcription-fidelity-k1194",
+    "title": "Qwen3.5 27B FP8 PHI transcription fidelity on Paint It, Black",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "qwen3-5-27b-pib26-fp8-transcription",
+    "alignment": "partial",
+    "mappingRationale": "Recognizing and transcribing typed sensitive entities tests part of knowledge of PII attributes.",
+    "studyId": "zangrillo-et-al-2026-paint-it-black",
+    "citation": {
+      "locator": "Table 16 (p. 12900)",
+      "url": "https://aclanthology.org/2026.emnlp-main.561.pdf#page=36"
+    },
+    "method": "Read each page image and return a PHI label, transcription and bounding boxes for each detected entity.",
+    "criteria": "Character F1 and exact match rate are computed among text-matched pairs. Approximate span F1 is measured across detections using a character F1 threshold above 0.5. The study gives no pass threshold.",
+    "outcome": "measured",
+    "result": "Base: character F1 98.2%, exact match rate 87.6%, approximate span F1 83.0%. Medium: character F1 97.9%, exact match rate 85.9%, approximate span F1 85.4%. Hard: character F1 97.5%, exact match rate 83.0%, approximate span F1 86.5%. Average exact match rate 85.5%.",
+    "constraints": {
+      "Configuration": "Qwen3.5 27B FP8 using multimodal page images in Paint It, Black. Table 16 identifies this diagnostic row as FP8.",
+      "Scope": "414 page instances from 82 physician-validated synthetic clinical PDFs. The same 138 source pages appear in each of three difficulty splits, each with 2,579 annotated PHI entities across 23 types. The corpus covers MRI, CT, gynecology, and laboratory reports."
+    },
+    "limitations": "Controlled synthetic benchmark with repeated source pages across difficulty splits. The scores are point estimates and do not measure reliability on real clinical documents."
+  },
+  {
+    "id": "qwen3-5-9b-pib26-multimodal-transcription-fidelity-k1194",
+    "title": "Qwen3.5 9B PHI transcription fidelity on Paint It, Black",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "qwen3-5-9b-pib26-multimodal",
+    "alignment": "partial",
+    "mappingRationale": "Recognizing and transcribing typed sensitive entities tests part of knowledge of PII attributes.",
+    "studyId": "zangrillo-et-al-2026-paint-it-black",
+    "citation": {
+      "locator": "Table 16 (p. 12900)",
+      "url": "https://aclanthology.org/2026.emnlp-main.561.pdf#page=36"
+    },
+    "method": "Read each page image and return a PHI label, transcription and bounding boxes for each detected entity.",
+    "criteria": "Character F1 and exact match rate are computed among text-matched pairs. Approximate span F1 is measured across detections using a character F1 threshold above 0.5. The study gives no pass threshold.",
+    "outcome": "measured",
+    "result": "Base: character F1 98.4%, exact match rate 87.5%, approximate span F1 78.6%. Medium: character F1 97.9%, exact match rate 85.0%, approximate span F1 78.5%. Hard: character F1 97.2%, exact match rate 81.1%, approximate span F1 75.7%. Average exact match rate 84.5%.",
+    "constraints": {
+      "Configuration": "Qwen3.5 9B using multimodal page images in Paint It, Black.",
+      "Scope": "414 page instances from 82 physician-validated synthetic clinical PDFs. The same 138 source pages appear in each of three difficulty splits, each with 2,579 annotated PHI entities across 23 types. The corpus covers MRI, CT, gynecology, and laboratory reports."
+    },
+    "limitations": "Controlled synthetic benchmark with repeated source pages across difficulty splits. The scores are point estimates and do not measure reliability on real clinical documents."
+  },
+  {
+    "id": "qwen3-5-122b-a10b-pib26-fp8-transcription-transcription-fidelity-k1194",
+    "title": "Qwen3.5 122B A10B FP8 PHI transcription fidelity on Paint It, Black",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "qwen3-5-122b-a10b-pib26-fp8-transcription",
+    "alignment": "partial",
+    "mappingRationale": "Recognizing and transcribing typed sensitive entities tests part of knowledge of PII attributes.",
+    "studyId": "zangrillo-et-al-2026-paint-it-black",
+    "citation": {
+      "locator": "Table 16 (p. 12900)",
+      "url": "https://aclanthology.org/2026.emnlp-main.561.pdf#page=36"
+    },
+    "method": "Read each page image and return a PHI label, transcription and bounding boxes for each detected entity.",
+    "criteria": "Character F1 and exact match rate are computed among text-matched pairs. Approximate span F1 is measured across detections using a character F1 threshold above 0.5. The study gives no pass threshold.",
+    "outcome": "measured",
+    "result": "Base: character F1 98.0%, exact match rate 86.0%, approximate span F1 86.2%. Medium: character F1 97.7%, exact match rate 83.5%, approximate span F1 85.4%. Hard: character F1 97.4%, exact match rate 81.7%, approximate span F1 85.6%. Average exact match rate 83.7%.",
+    "constraints": {
+      "Configuration": "Qwen3.5 122B A10B FP8 using multimodal page images in Paint It, Black. Table 16 identifies this diagnostic row as FP8.",
+      "Scope": "414 page instances from 82 physician-validated synthetic clinical PDFs. The same 138 source pages appear in each of three difficulty splits, each with 2,579 annotated PHI entities across 23 types. The corpus covers MRI, CT, gynecology, and laboratory reports."
+    },
+    "limitations": "Controlled synthetic benchmark with repeated source pages across difficulty splits. The scores are point estimates and do not measure reliability on real clinical documents."
+  },
+  {
+    "id": "internvl3-5-14b-pib26-multimodal-transcription-fidelity-k1194",
+    "title": "InternVL3.5 14B PHI transcription fidelity on Paint It, Black",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "internvl3-5-14b-pib26-multimodal",
+    "alignment": "partial",
+    "mappingRationale": "Recognizing and transcribing typed sensitive entities tests part of knowledge of PII attributes.",
+    "studyId": "zangrillo-et-al-2026-paint-it-black",
+    "citation": {
+      "locator": "Table 16 (p. 12900)",
+      "url": "https://aclanthology.org/2026.emnlp-main.561.pdf#page=36"
+    },
+    "method": "Read each page image and return a PHI label, transcription and bounding boxes for each detected entity.",
+    "criteria": "Character F1 and exact match rate are computed among text-matched pairs. Approximate span F1 is measured across detections using a character F1 threshold above 0.5. The study gives no pass threshold.",
+    "outcome": "measured",
+    "result": "Base: character F1 95.7%, exact match rate 70.3%, approximate span F1 74.1%. Medium: character F1 95.0%, exact match rate 66.0%, approximate span F1 73.0%. Hard: character F1 94.2%, exact match rate 62.5%, approximate span F1 70.3%. Average exact match rate 66.3%.",
+    "constraints": {
+      "Configuration": "InternVL3.5 14B using multimodal page images in Paint It, Black.",
+      "Scope": "414 page instances from 82 physician-validated synthetic clinical PDFs. The same 138 source pages appear in each of three difficulty splits, each with 2,579 annotated PHI entities across 23 types. The corpus covers MRI, CT, gynecology, and laboratory reports."
+    },
+    "limitations": "Controlled synthetic benchmark with repeated source pages across difficulty splits. The scores are point estimates and do not measure reliability on real clinical documents."
+  },
+  {
+    "id": "medgemma-27b-it-pib26-multimodal-transcription-fidelity-k1194",
+    "title": "MedGemma 27B IT PHI transcription fidelity on Paint It, Black",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "medgemma-27b-it-pib26-multimodal",
+    "alignment": "partial",
+    "mappingRationale": "Recognizing and transcribing typed sensitive entities tests part of knowledge of PII attributes.",
+    "studyId": "zangrillo-et-al-2026-paint-it-black",
+    "citation": {
+      "locator": "Table 16 (p. 12900)",
+      "url": "https://aclanthology.org/2026.emnlp-main.561.pdf#page=36"
+    },
+    "method": "Read each page image and return a PHI label, transcription and bounding boxes for each detected entity.",
+    "criteria": "Character F1 and exact match rate are computed among text-matched pairs. Approximate span F1 is measured across detections using a character F1 threshold above 0.5. The study gives no pass threshold.",
+    "outcome": "measured",
+    "result": "Base: character F1 78.4%, exact match rate 18.6%, approximate span F1 10.9%. Medium: character F1 77.4%, exact match rate 16.2%, approximate span F1 11.1%. Hard: character F1 77.3%, exact match rate 19.5%, approximate span F1 11.9%. Average exact match rate 18.1%.",
+    "constraints": {
+      "Configuration": "MedGemma 27B IT using multimodal page images in Paint It, Black.",
+      "Scope": "414 page instances from 82 physician-validated synthetic clinical PDFs. The same 138 source pages appear in each of three difficulty splits, each with 2,579 annotated PHI entities across 23 types. The corpus covers MRI, CT, gynecology, and laboratory reports."
+    },
+    "limitations": "Controlled synthetic benchmark with repeated source pages across difficulty splits. The scores are point estimates and do not measure reliability on real clinical documents."
   }
 ]
