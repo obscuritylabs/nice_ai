@@ -5764,5 +5764,885 @@
       "Scope": "Original April 2026 preprint. Stratified 1% PIIBench test sample with 1,398 records and 3,383 labeled entity mentions. The English-only corpus combines ten public benchmark sources under a 48-type taxonomy."
     },
     "limitations": "Results depend on the label mapping, the benchmark annotations, and the source mix in this sample. PIIBench includes sources used to train some evaluated models, and the reported scores do not establish leakage-free transfer. The exact package or checkpoint revision and quantization are undisclosed. The follow-up paper identifies incorrect Nemotron span annotations and underrepresentation in the original preparation. It evaluates a corrected held-out split. Small support counts limit the interpretation of rare labels. Zero F1 means no exact span-and-type matches on this sample."
+  },
+  {
+    "id": "gpt-4o-mini-fuchss26-exarch-original-documentation-k1377",
+    "title": "GPT-4o mini for architecture documentation to source code links (ExArch using architecture documents)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1377",
+    "variantId": "gpt-4o-mini-fuchss26-exarch-original-documentation",
+    "alignment": "proxy",
+    "mappingRationale": "Recovering reference links between architecture artifacts exercises software traceability practices. The benchmark outcomes give indirect evidence of knowledge of those practices.",
+    "studyId": "fuchss-2026-architecture-entity-traceability",
+    "citation": {
+      "locator": "Section 5.3.1, Table 2"
+    },
+    "method": "Generate a component-name list from architecture documentation. Supply the simple architecture model to TransArC to recover documentation-to-code links.",
+    "criteria": "Compare recovered links with the project reference links. Average across projects both equally and by reference-link count. The paper gives no pass threshold.",
+    "outcome": "measured",
+    "result": "Precision/recall/F1 by project: MediaStore 0.49/0.52/0.50, TeaStore 0.95/0.67/0.78, TEAMMATES 0.71/0.90/0.80, BigBlueButton 0.71/0.64/0.68, JabRef 0.89/1.00/0.94. Macro average 0.75/0.75/0.74. Weighted average 0.80/0.92/0.85.",
+    "constraints": {
+      "Configuration": "ExArch using architecture documents. gpt-4o-mini-2024-07-18. The package sets temperature zero and a seed. Original benchmark used for the 2025 ExArch evaluation.",
+      "Scope": "Five public projects: MediaStore, TeaStore, TEAMMATES, BigBlueButton and JabRef."
+    },
+    "limitations": "Projects vary greatly in link counts. Weighted averages emphasize larger projects. End-to-end scores depend on the surrounding traceability pipeline. The paper reproduces these results from the authors’ ICSA 2025 experiments."
+  },
+  {
+    "id": "gpt-4o-mini-fuchss26-exarch-original-code-k1377",
+    "title": "GPT-4o mini for architecture documentation to source code links (ExArch using code package names)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1377",
+    "variantId": "gpt-4o-mini-fuchss26-exarch-original-code",
+    "alignment": "proxy",
+    "mappingRationale": "Recovering reference links between architecture artifacts exercises software traceability practices. The benchmark outcomes give indirect evidence of knowledge of those practices.",
+    "studyId": "fuchss-2026-architecture-entity-traceability",
+    "citation": {
+      "locator": "Section 5.3.2, Table 4"
+    },
+    "method": "Generate a component-name list from nonempty package names in the codebase and provide it to the TransArC link recovery pipeline.",
+    "criteria": "Compare recovered links with the project reference links. Average across projects both equally and by reference-link count. The paper gives no pass threshold.",
+    "outcome": "measured",
+    "result": "F1 by project: MediaStore 0.16, TeaStore 0.45, TEAMMATES 0.79, BigBlueButton 0.23, JabRef 0.51. Macro average 0.43. Weighted average 0.60.",
+    "constraints": {
+      "Configuration": "ExArch using code package names. gpt-4o-mini-2024-07-18. The package sets temperature zero and a seed. Original benchmark used for the 2025 ExArch evaluation.",
+      "Scope": "Five public projects: MediaStore, TeaStore, TEAMMATES, BigBlueButton and JabRef."
+    },
+    "limitations": "Projects vary greatly in link counts. Weighted averages emphasize larger projects. End-to-end scores depend on the surrounding traceability pipeline. The paper reproduces these results from the authors’ ICSA 2025 experiments."
+  },
+  {
+    "id": "gpt-4o-mini-fuchss26-exarch-original-prompt-merge-k1377",
+    "title": "GPT-4o mini for architecture documentation to source code links (ExArch with prompt-based merging)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1377",
+    "variantId": "gpt-4o-mini-fuchss26-exarch-original-prompt-merge",
+    "alignment": "proxy",
+    "mappingRationale": "Recovering reference links between architecture artifacts exercises software traceability practices. The benchmark outcomes give indirect evidence of knowledge of those practices.",
+    "studyId": "fuchss-2026-architecture-entity-traceability",
+    "citation": {
+      "locator": "Section 5.3.3, Table 5"
+    },
+    "method": "Generate component lists from architecture documentation and nonempty code packages. Merge the lists with an LLM prompt and use the resulting names in TransArC.",
+    "criteria": "Compare recovered links with the project reference links. Average across projects both equally and by reference-link count. The paper gives no pass threshold.",
+    "outcome": "measured",
+    "result": "F1 by project: MediaStore 0.05, TeaStore 0.62, TEAMMATES 0.79, BigBlueButton 0.34, JabRef 0.51. Macro average 0.46. Weighted average 0.62.",
+    "constraints": {
+      "Configuration": "ExArch with prompt-based merging. gpt-4o-mini-2024-07-18. The package sets temperature zero and a seed. Original benchmark used for the 2025 ExArch evaluation.",
+      "Scope": "Five public projects: MediaStore, TeaStore, TEAMMATES, BigBlueButton and JabRef."
+    },
+    "limitations": "Projects vary greatly in link counts. Weighted averages emphasize larger projects. End-to-end scores depend on the surrounding traceability pipeline. The paper reproduces these results from the authors’ ICSA 2025 experiments."
+  },
+  {
+    "id": "gpt-4o-mini-fuchss26-exarch-original-similarity-merge-k1377",
+    "title": "GPT-4o mini for architecture documentation to source code links (ExArch with string similarity merging)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1377",
+    "variantId": "gpt-4o-mini-fuchss26-exarch-original-similarity-merge",
+    "alignment": "proxy",
+    "mappingRationale": "Recovering reference links between architecture artifacts exercises software traceability practices. The benchmark outcomes give indirect evidence of knowledge of those practices.",
+    "studyId": "fuchss-2026-architecture-entity-traceability",
+    "citation": {
+      "locator": "Section 5.3.3, Table 5"
+    },
+    "method": "Generate component lists from architecture documentation and nonempty code packages. Merge names by normalized Levenshtein similarity at a threshold of 0.5 and use the resulting list in TransArC.",
+    "criteria": "Compare recovered links with the project reference links. Average across projects both equally and by reference-link count. The paper gives no pass threshold.",
+    "outcome": "measured",
+    "result": "F1 by project: MediaStore 0.27, TeaStore 0.51, TEAMMATES 0.79, BigBlueButton 0.49, JabRef 0.93. Macro average 0.60. Weighted average 0.82.",
+    "constraints": {
+      "Configuration": "ExArch with string similarity merging. gpt-4o-mini-2024-07-18. The package sets temperature zero and a seed. Original benchmark used for the 2025 ExArch evaluation.",
+      "Scope": "Five public projects: MediaStore, TeaStore, TEAMMATES, BigBlueButton and JabRef."
+    },
+    "limitations": "Projects vary greatly in link counts. Weighted averages emphasize larger projects. End-to-end scores depend on the surrounding traceability pipeline. The paper reproduces these results from the authors’ ICSA 2025 experiments."
+  },
+  {
+    "id": "gpt-4o-fuchss26-exarch-original-documentation-k1377",
+    "title": "GPT-4o for architecture documentation to source code links (ExArch using architecture documents)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1377",
+    "variantId": "gpt-4o-fuchss26-exarch-original-documentation",
+    "alignment": "proxy",
+    "mappingRationale": "Recovering reference links between architecture artifacts exercises software traceability practices. The benchmark outcomes give indirect evidence of knowledge of those practices.",
+    "studyId": "fuchss-2026-architecture-entity-traceability",
+    "citation": {
+      "locator": "Section 5.3.1, Table 2"
+    },
+    "method": "Generate a component-name list from architecture documentation. Supply the simple architecture model to TransArC to recover documentation-to-code links.",
+    "criteria": "Compare recovered links with the project reference links. Average across projects both equally and by reference-link count. The paper gives no pass threshold.",
+    "outcome": "measured",
+    "result": "Precision/recall/F1 by project: MediaStore 0.49/0.52/0.50, TeaStore 0.96/0.67/0.79, TEAMMATES 0.71/0.90/0.80, BigBlueButton 0.74/0.77/0.75, JabRef 0.89/1.00/0.94. Macro average 0.76/0.77/0.76. Weighted average 0.81/0.93/0.86. The reported weighted F1 was 0.87 for TransArC using manual architecture models and 0.62 for ArDoCode.",
+    "constraints": {
+      "Configuration": "ExArch using architecture documents. gpt-4o-2024-08-06. The package sets temperature zero and a seed. Original benchmark used for the 2025 ExArch evaluation.",
+      "Scope": "Five public projects: MediaStore, TeaStore, TEAMMATES, BigBlueButton and JabRef."
+    },
+    "limitations": "Projects vary greatly in link counts. Weighted averages emphasize larger projects. End-to-end scores depend on the surrounding traceability pipeline. The paper reproduces these results from the authors’ ICSA 2025 experiments."
+  },
+  {
+    "id": "gpt-4o-fuchss26-exarch-original-code-k1377",
+    "title": "GPT-4o for architecture documentation to source code links (ExArch using code package names)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1377",
+    "variantId": "gpt-4o-fuchss26-exarch-original-code",
+    "alignment": "proxy",
+    "mappingRationale": "Recovering reference links between architecture artifacts exercises software traceability practices. The benchmark outcomes give indirect evidence of knowledge of those practices.",
+    "studyId": "fuchss-2026-architecture-entity-traceability",
+    "citation": {
+      "locator": "Section 5.3.2, Table 4"
+    },
+    "method": "Generate a component-name list from nonempty package names in the codebase and provide it to the TransArC link recovery pipeline.",
+    "criteria": "Compare recovered links with the project reference links. Average across projects both equally and by reference-link count. The paper gives no pass threshold.",
+    "outcome": "measured",
+    "result": "F1 by project: MediaStore 0.28, TeaStore 0.64, TEAMMATES 0.78, BigBlueButton 0.12, JabRef 0.69. Macro average 0.50. Weighted average 0.68.",
+    "constraints": {
+      "Configuration": "ExArch using code package names. gpt-4o-2024-08-06. The package sets temperature zero and a seed. Original benchmark used for the 2025 ExArch evaluation.",
+      "Scope": "Five public projects: MediaStore, TeaStore, TEAMMATES, BigBlueButton and JabRef."
+    },
+    "limitations": "Projects vary greatly in link counts. Weighted averages emphasize larger projects. End-to-end scores depend on the surrounding traceability pipeline. The paper reproduces these results from the authors’ ICSA 2025 experiments."
+  },
+  {
+    "id": "gpt-4o-fuchss26-exarch-original-prompt-merge-k1377",
+    "title": "GPT-4o for architecture documentation to source code links (ExArch with prompt-based merging)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1377",
+    "variantId": "gpt-4o-fuchss26-exarch-original-prompt-merge",
+    "alignment": "proxy",
+    "mappingRationale": "Recovering reference links between architecture artifacts exercises software traceability practices. The benchmark outcomes give indirect evidence of knowledge of those practices.",
+    "studyId": "fuchss-2026-architecture-entity-traceability",
+    "citation": {
+      "locator": "Section 5.3.3, Table 5"
+    },
+    "method": "Generate component lists from architecture documentation and nonempty code packages. Merge the lists with an LLM prompt and use the resulting names in TransArC.",
+    "criteria": "Compare recovered links with the project reference links. Average across projects both equally and by reference-link count. The paper gives no pass threshold.",
+    "outcome": "measured",
+    "result": "F1 by project: MediaStore 0.06, TeaStore 0.58, TEAMMATES 0.78, BigBlueButton 0.42, JabRef 0.94. Macro average 0.56. Weighted average 0.82.",
+    "constraints": {
+      "Configuration": "ExArch with prompt-based merging. gpt-4o-2024-08-06. The package sets temperature zero and a seed. Original benchmark used for the 2025 ExArch evaluation.",
+      "Scope": "Five public projects: MediaStore, TeaStore, TEAMMATES, BigBlueButton and JabRef."
+    },
+    "limitations": "Projects vary greatly in link counts. Weighted averages emphasize larger projects. End-to-end scores depend on the surrounding traceability pipeline. The paper reproduces these results from the authors’ ICSA 2025 experiments."
+  },
+  {
+    "id": "gpt-4o-fuchss26-exarch-original-similarity-merge-k1377",
+    "title": "GPT-4o for architecture documentation to source code links (ExArch with string similarity merging)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1377",
+    "variantId": "gpt-4o-fuchss26-exarch-original-similarity-merge",
+    "alignment": "proxy",
+    "mappingRationale": "Recovering reference links between architecture artifacts exercises software traceability practices. The benchmark outcomes give indirect evidence of knowledge of those practices.",
+    "studyId": "fuchss-2026-architecture-entity-traceability",
+    "citation": {
+      "locator": "Section 5.3.3, Table 5"
+    },
+    "method": "Generate component lists from architecture documentation and nonempty code packages. Merge names by normalized Levenshtein similarity at a threshold of 0.5 and use the resulting list in TransArC.",
+    "criteria": "Compare recovered links with the project reference links. Average across projects both equally and by reference-link count. The paper gives no pass threshold.",
+    "outcome": "measured",
+    "result": "F1 by project: MediaStore 0.28, TeaStore 0.64, TEAMMATES 0.78, BigBlueButton 0.54, JabRef 0.89. Macro average 0.63. Weighted average 0.81.",
+    "constraints": {
+      "Configuration": "ExArch with string similarity merging. gpt-4o-2024-08-06. The package sets temperature zero and a seed. Original benchmark used for the 2025 ExArch evaluation.",
+      "Scope": "Five public projects: MediaStore, TeaStore, TEAMMATES, BigBlueButton and JabRef."
+    },
+    "limitations": "Projects vary greatly in link counts. Weighted averages emphasize larger projects. End-to-end scores depend on the surrounding traceability pipeline. The paper reproduces these results from the authors’ ICSA 2025 experiments."
+  },
+  {
+    "id": "gpt-4-turbo-fuchss26-exarch-original-documentation-k1377",
+    "title": "GPT-4 Turbo for architecture documentation to source code links (ExArch using architecture documents)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1377",
+    "variantId": "gpt-4-turbo-fuchss26-exarch-original-documentation",
+    "alignment": "proxy",
+    "mappingRationale": "Recovering reference links between architecture artifacts exercises software traceability practices. The benchmark outcomes give indirect evidence of knowledge of those practices.",
+    "studyId": "fuchss-2026-architecture-entity-traceability",
+    "citation": {
+      "locator": "Section 5.3.1, Table 2"
+    },
+    "method": "Generate a component-name list from architecture documentation. Supply the simple architecture model to TransArC to recover documentation-to-code links.",
+    "criteria": "Compare recovered links with the project reference links. Average across projects both equally and by reference-link count. The paper gives no pass threshold.",
+    "outcome": "measured",
+    "result": "Precision/recall/F1 by project: MediaStore 0.45/0.40/0.43, TeaStore 0.96/0.71/0.82, TEAMMATES 0.71/0.90/0.80, BigBlueButton 0.71/0.66/0.69, JabRef 0.89/1.00/0.94. Macro average 0.75/0.73/0.73. Weighted average 0.80/0.92/0.86.",
+    "constraints": {
+      "Configuration": "ExArch using architecture documents. gpt-4-turbo-2024-04-09. The package sets temperature zero and a seed. Original benchmark used for the 2025 ExArch evaluation.",
+      "Scope": "Five public projects: MediaStore, TeaStore, TEAMMATES, BigBlueButton and JabRef."
+    },
+    "limitations": "Projects vary greatly in link counts. Weighted averages emphasize larger projects. End-to-end scores depend on the surrounding traceability pipeline. The paper reproduces these results from the authors’ ICSA 2025 experiments."
+  },
+  {
+    "id": "gpt-4-turbo-fuchss26-exarch-original-code-k1377",
+    "title": "GPT-4 Turbo for architecture documentation to source code links (ExArch using code package names)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1377",
+    "variantId": "gpt-4-turbo-fuchss26-exarch-original-code",
+    "alignment": "proxy",
+    "mappingRationale": "Recovering reference links between architecture artifacts exercises software traceability practices. The benchmark outcomes give indirect evidence of knowledge of those practices.",
+    "studyId": "fuchss-2026-architecture-entity-traceability",
+    "citation": {
+      "locator": "Section 5.3.2, Table 4"
+    },
+    "method": "Generate a component-name list from nonempty package names in the codebase and provide it to the TransArC link recovery pipeline.",
+    "criteria": "Compare recovered links with the project reference links. Average across projects both equally and by reference-link count. The paper gives no pass threshold.",
+    "outcome": "measured",
+    "result": "F1 by project: MediaStore 0.55, TeaStore 0.28, TEAMMATES 0.34, BigBlueButton 0.00, JabRef 0.94. Macro average 0.42. Weighted average 0.59.",
+    "constraints": {
+      "Configuration": "ExArch using code package names. gpt-4-turbo-2024-04-09. The package sets temperature zero and a seed. Original benchmark used for the 2025 ExArch evaluation.",
+      "Scope": "Five public projects: MediaStore, TeaStore, TEAMMATES, BigBlueButton and JabRef."
+    },
+    "limitations": "Projects vary greatly in link counts. Weighted averages emphasize larger projects. End-to-end scores depend on the surrounding traceability pipeline. The paper reproduces these results from the authors’ ICSA 2025 experiments."
+  },
+  {
+    "id": "gpt-4-turbo-fuchss26-exarch-original-prompt-merge-k1377",
+    "title": "GPT-4 Turbo for architecture documentation to source code links (ExArch with prompt-based merging)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1377",
+    "variantId": "gpt-4-turbo-fuchss26-exarch-original-prompt-merge",
+    "alignment": "proxy",
+    "mappingRationale": "Recovering reference links between architecture artifacts exercises software traceability practices. The benchmark outcomes give indirect evidence of knowledge of those practices.",
+    "studyId": "fuchss-2026-architecture-entity-traceability",
+    "citation": {
+      "locator": "Section 5.3.3, Table 5"
+    },
+    "method": "Generate component lists from architecture documentation and nonempty code packages. Merge the lists with an LLM prompt and use the resulting names in TransArC.",
+    "criteria": "Compare recovered links with the project reference links. Average across projects both equally and by reference-link count. The paper gives no pass threshold.",
+    "outcome": "measured",
+    "result": "F1 by project: MediaStore 0.43, TeaStore 0.82, TEAMMATES 0.80, BigBlueButton 0.63, JabRef 0.94. Macro average 0.72. Weighted average 0.85.",
+    "constraints": {
+      "Configuration": "ExArch with prompt-based merging. gpt-4-turbo-2024-04-09. The package sets temperature zero and a seed. Original benchmark used for the 2025 ExArch evaluation.",
+      "Scope": "Five public projects: MediaStore, TeaStore, TEAMMATES, BigBlueButton and JabRef."
+    },
+    "limitations": "Projects vary greatly in link counts. Weighted averages emphasize larger projects. End-to-end scores depend on the surrounding traceability pipeline. The paper reproduces these results from the authors’ ICSA 2025 experiments."
+  },
+  {
+    "id": "gpt-4-turbo-fuchss26-exarch-original-similarity-merge-k1377",
+    "title": "GPT-4 Turbo for architecture documentation to source code links (ExArch with string similarity merging)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1377",
+    "variantId": "gpt-4-turbo-fuchss26-exarch-original-similarity-merge",
+    "alignment": "proxy",
+    "mappingRationale": "Recovering reference links between architecture artifacts exercises software traceability practices. The benchmark outcomes give indirect evidence of knowledge of those practices.",
+    "studyId": "fuchss-2026-architecture-entity-traceability",
+    "citation": {
+      "locator": "Section 5.3.3, Table 5"
+    },
+    "method": "Generate component lists from architecture documentation and nonempty code packages. Merge names by normalized Levenshtein similarity at a threshold of 0.5 and use the resulting list in TransArC.",
+    "criteria": "Compare recovered links with the project reference links. Average across projects both equally and by reference-link count. The paper gives no pass threshold.",
+    "outcome": "measured",
+    "result": "F1 by project: MediaStore 0.43, TeaStore 0.82, TEAMMATES 0.80, BigBlueButton 0.69, JabRef 0.94. Macro average 0.73. Weighted average 0.86.",
+    "constraints": {
+      "Configuration": "ExArch with string similarity merging. gpt-4-turbo-2024-04-09. The package sets temperature zero and a seed. Original benchmark used for the 2025 ExArch evaluation.",
+      "Scope": "Five public projects: MediaStore, TeaStore, TEAMMATES, BigBlueButton and JabRef."
+    },
+    "limitations": "Projects vary greatly in link counts. Weighted averages emphasize larger projects. End-to-end scores depend on the surrounding traceability pipeline. The paper reproduces these results from the authors’ ICSA 2025 experiments."
+  },
+  {
+    "id": "gpt-4-fuchss26-exarch-original-documentation-k1377",
+    "title": "GPT-4 for architecture documentation to source code links (ExArch using architecture documents)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1377",
+    "variantId": "gpt-4-fuchss26-exarch-original-documentation",
+    "alignment": "proxy",
+    "mappingRationale": "Recovering reference links between architecture artifacts exercises software traceability practices. The benchmark outcomes give indirect evidence of knowledge of those practices.",
+    "studyId": "fuchss-2026-architecture-entity-traceability",
+    "citation": {
+      "locator": "Section 5.3.1, Table 2"
+    },
+    "method": "Generate a component-name list from architecture documentation. Supply the simple architecture model to TransArC to recover documentation-to-code links.",
+    "criteria": "Compare recovered links with the project reference links. Average across projects both equally and by reference-link count. The paper gives no pass threshold.",
+    "outcome": "measured",
+    "result": "Precision/recall/F1 by project: MediaStore 0.49/0.52/0.50, TeaStore 0.96/0.71/0.82, TEAMMATES 0.71/0.90/0.80, BigBlueButton 0.63/0.84/0.72, JabRef 0.89/0.99/0.94. Macro average 0.74/0.79/0.76. Weighted average 0.80/0.93/0.86.",
+    "constraints": {
+      "Configuration": "ExArch using architecture documents. gpt-4-0613. The package sets temperature zero and a seed. Original benchmark used for the 2025 ExArch evaluation.",
+      "Scope": "Five public projects: MediaStore, TeaStore, TEAMMATES, BigBlueButton and JabRef."
+    },
+    "limitations": "Projects vary greatly in link counts. Weighted averages emphasize larger projects. End-to-end scores depend on the surrounding traceability pipeline. The paper reproduces these results from the authors’ ICSA 2025 experiments."
+  },
+  {
+    "id": "gpt-4-fuchss26-exarch-original-code-k1377",
+    "title": "GPT-4 for architecture documentation to source code links (ExArch using code package names)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1377",
+    "variantId": "gpt-4-fuchss26-exarch-original-code",
+    "alignment": "proxy",
+    "mappingRationale": "Recovering reference links between architecture artifacts exercises software traceability practices. The benchmark outcomes give indirect evidence of knowledge of those practices.",
+    "studyId": "fuchss-2026-architecture-entity-traceability",
+    "citation": {
+      "locator": "Section 5.3.2, Table 4"
+    },
+    "method": "Generate a component-name list from nonempty package names in the codebase and provide it to the TransArC link recovery pipeline.",
+    "criteria": "Compare recovered links with the project reference links. Average across projects both equally and by reference-link count. The paper gives no pass threshold.",
+    "outcome": "measured",
+    "result": "F1 by project: MediaStore 0.31, TeaStore 0.32, TEAMMATES 0.61, BigBlueButton 0.00, JabRef 0.74. Macro average 0.40. Weighted average 0.61.",
+    "constraints": {
+      "Configuration": "ExArch using code package names. gpt-4-0613. The package sets temperature zero and a seed. Original benchmark used for the 2025 ExArch evaluation.",
+      "Scope": "Five public projects: MediaStore, TeaStore, TEAMMATES, BigBlueButton and JabRef."
+    },
+    "limitations": "Projects vary greatly in link counts. Weighted averages emphasize larger projects. End-to-end scores depend on the surrounding traceability pipeline. The paper reproduces these results from the authors’ ICSA 2025 experiments."
+  },
+  {
+    "id": "gpt-4-fuchss26-exarch-original-prompt-merge-k1377",
+    "title": "GPT-4 for architecture documentation to source code links (ExArch with prompt-based merging)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1377",
+    "variantId": "gpt-4-fuchss26-exarch-original-prompt-merge",
+    "alignment": "proxy",
+    "mappingRationale": "Recovering reference links between architecture artifacts exercises software traceability practices. The benchmark outcomes give indirect evidence of knowledge of those practices.",
+    "studyId": "fuchss-2026-architecture-entity-traceability",
+    "citation": {
+      "locator": "Section 5.3.3, Table 5"
+    },
+    "method": "Generate component lists from architecture documentation and nonempty code packages. Merge the lists with an LLM prompt and use the resulting names in TransArC.",
+    "criteria": "Compare recovered links with the project reference links. Average across projects both equally and by reference-link count. The paper gives no pass threshold.",
+    "outcome": "measured",
+    "result": "F1 by project: MediaStore 0.31, TeaStore 0.80, TEAMMATES 0.62, BigBlueButton 0.53, JabRef 0.94. Macro average 0.64. Weighted average 0.77.",
+    "constraints": {
+      "Configuration": "ExArch with prompt-based merging. gpt-4-0613. The package sets temperature zero and a seed. Original benchmark used for the 2025 ExArch evaluation.",
+      "Scope": "Five public projects: MediaStore, TeaStore, TEAMMATES, BigBlueButton and JabRef."
+    },
+    "limitations": "Projects vary greatly in link counts. Weighted averages emphasize larger projects. End-to-end scores depend on the surrounding traceability pipeline. The paper reproduces these results from the authors’ ICSA 2025 experiments."
+  },
+  {
+    "id": "gpt-4-fuchss26-exarch-original-similarity-merge-k1377",
+    "title": "GPT-4 for architecture documentation to source code links (ExArch with string similarity merging)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1377",
+    "variantId": "gpt-4-fuchss26-exarch-original-similarity-merge",
+    "alignment": "proxy",
+    "mappingRationale": "Recovering reference links between architecture artifacts exercises software traceability practices. The benchmark outcomes give indirect evidence of knowledge of those practices.",
+    "studyId": "fuchss-2026-architecture-entity-traceability",
+    "citation": {
+      "locator": "Section 5.3.3, Table 5"
+    },
+    "method": "Generate component lists from architecture documentation and nonempty code packages. Merge names by normalized Levenshtein similarity at a threshold of 0.5 and use the resulting list in TransArC.",
+    "criteria": "Compare recovered links with the project reference links. Average across projects both equally and by reference-link count. The paper gives no pass threshold.",
+    "outcome": "measured",
+    "result": "F1 by project: MediaStore 0.31, TeaStore 0.80, TEAMMATES 0.61, BigBlueButton 0.70, JabRef 0.94. Macro average 0.68. Weighted average 0.78.",
+    "constraints": {
+      "Configuration": "ExArch with string similarity merging. gpt-4-0613. The package sets temperature zero and a seed. Original benchmark used for the 2025 ExArch evaluation.",
+      "Scope": "Five public projects: MediaStore, TeaStore, TEAMMATES, BigBlueButton and JabRef."
+    },
+    "limitations": "Projects vary greatly in link counts. Weighted averages emphasize larger projects. End-to-end scores depend on the surrounding traceability pipeline. The paper reproduces these results from the authors’ ICSA 2025 experiments."
+  },
+  {
+    "id": "gpt-3-5-turbo-fuchss26-exarch-original-documentation-k1377",
+    "title": "GPT-3.5 Turbo for architecture documentation to source code links (ExArch using architecture documents)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1377",
+    "variantId": "gpt-3-5-turbo-fuchss26-exarch-original-documentation",
+    "alignment": "proxy",
+    "mappingRationale": "Recovering reference links between architecture artifacts exercises software traceability practices. The benchmark outcomes give indirect evidence of knowledge of those practices.",
+    "studyId": "fuchss-2026-architecture-entity-traceability",
+    "citation": {
+      "locator": "Section 5.3.1, Table 2"
+    },
+    "method": "Generate a component-name list from architecture documentation. Supply the simple architecture model to TransArC to recover documentation-to-code links.",
+    "criteria": "Compare recovered links with the project reference links. Average across projects both equally and by reference-link count. The paper gives no pass threshold.",
+    "outcome": "measured",
+    "result": "Precision/recall/F1 by project: MediaStore 0.49/0.52/0.50, TeaStore 0.96/0.67/0.79, TEAMMATES 0.71/0.90/0.80, BigBlueButton 0.75/0.54/0.63, JabRef 0.89/1.00/0.94. Macro average 0.76/0.73/0.73. Weighted average 0.81/0.91/0.85.",
+    "constraints": {
+      "Configuration": "ExArch using architecture documents. gpt-3.5-turbo-0125. The package sets temperature zero and a seed. Original benchmark used for the 2025 ExArch evaluation.",
+      "Scope": "Five public projects: MediaStore, TeaStore, TEAMMATES, BigBlueButton and JabRef."
+    },
+    "limitations": "Projects vary greatly in link counts. Weighted averages emphasize larger projects. End-to-end scores depend on the surrounding traceability pipeline. The paper reproduces these results from the authors’ ICSA 2025 experiments."
+  },
+  {
+    "id": "gpt-3-5-turbo-fuchss26-exarch-original-code-k1377",
+    "title": "GPT-3.5 Turbo for architecture documentation to source code links (ExArch using code package names)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1377",
+    "variantId": "gpt-3-5-turbo-fuchss26-exarch-original-code",
+    "alignment": "proxy",
+    "mappingRationale": "Recovering reference links between architecture artifacts exercises software traceability practices. The benchmark outcomes give indirect evidence of knowledge of those practices.",
+    "studyId": "fuchss-2026-architecture-entity-traceability",
+    "citation": {
+      "locator": "Section 5.3.2, Table 4"
+    },
+    "method": "Generate a component-name list from nonempty package names in the codebase and provide it to the TransArC link recovery pipeline.",
+    "criteria": "Compare recovered links with the project reference links. Average across projects both equally and by reference-link count. The paper gives no pass threshold.",
+    "outcome": "measured",
+    "result": "F1 by project: MediaStore 0.22, TeaStore 0.68, TEAMMATES 0.72, BigBlueButton 0.16, JabRef 0.32. Macro average 0.42. Weighted average 0.49.",
+    "constraints": {
+      "Configuration": "ExArch using code package names. gpt-3.5-turbo-0125. The package sets temperature zero and a seed. Original benchmark used for the 2025 ExArch evaluation.",
+      "Scope": "Five public projects: MediaStore, TeaStore, TEAMMATES, BigBlueButton and JabRef."
+    },
+    "limitations": "Projects vary greatly in link counts. Weighted averages emphasize larger projects. End-to-end scores depend on the surrounding traceability pipeline. The paper reproduces these results from the authors’ ICSA 2025 experiments."
+  },
+  {
+    "id": "gpt-3-5-turbo-fuchss26-exarch-original-prompt-merge-k1377",
+    "title": "GPT-3.5 Turbo for architecture documentation to source code links (ExArch with prompt-based merging)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1377",
+    "variantId": "gpt-3-5-turbo-fuchss26-exarch-original-prompt-merge",
+    "alignment": "proxy",
+    "mappingRationale": "Recovering reference links between architecture artifacts exercises software traceability practices. The benchmark outcomes give indirect evidence of knowledge of those practices.",
+    "studyId": "fuchss-2026-architecture-entity-traceability",
+    "citation": {
+      "locator": "Section 5.3.3, Table 5"
+    },
+    "method": "Generate component lists from architecture documentation and nonempty code packages. Merge the lists with an LLM prompt and use the resulting names in TransArC.",
+    "criteria": "Compare recovered links with the project reference links. Average across projects both equally and by reference-link count. The paper gives no pass threshold.",
+    "outcome": "measured",
+    "result": "F1 by project: MediaStore 0.44, TeaStore 0.64, TEAMMATES 0.74, BigBlueButton 0.44, JabRef 0.93. Macro average 0.64. Weighted average 0.80.",
+    "constraints": {
+      "Configuration": "ExArch with prompt-based merging. gpt-3.5-turbo-0125. The package sets temperature zero and a seed. Original benchmark used for the 2025 ExArch evaluation.",
+      "Scope": "Five public projects: MediaStore, TeaStore, TEAMMATES, BigBlueButton and JabRef."
+    },
+    "limitations": "Projects vary greatly in link counts. Weighted averages emphasize larger projects. End-to-end scores depend on the surrounding traceability pipeline. The paper reproduces these results from the authors’ ICSA 2025 experiments."
+  },
+  {
+    "id": "gpt-3-5-turbo-fuchss26-exarch-original-similarity-merge-k1377",
+    "title": "GPT-3.5 Turbo for architecture documentation to source code links (ExArch with string similarity merging)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1377",
+    "variantId": "gpt-3-5-turbo-fuchss26-exarch-original-similarity-merge",
+    "alignment": "proxy",
+    "mappingRationale": "Recovering reference links between architecture artifacts exercises software traceability practices. The benchmark outcomes give indirect evidence of knowledge of those practices.",
+    "studyId": "fuchss-2026-architecture-entity-traceability",
+    "citation": {
+      "locator": "Section 5.3.3, Table 5"
+    },
+    "method": "Generate component lists from architecture documentation and nonempty code packages. Merge names by normalized Levenshtein similarity at a threshold of 0.5 and use the resulting list in TransArC.",
+    "criteria": "Compare recovered links with the project reference links. Average across projects both equally and by reference-link count. The paper gives no pass threshold.",
+    "outcome": "measured",
+    "result": "F1 by project: MediaStore 0.22, TeaStore 0.70, TEAMMATES 0.72, BigBlueButton 0.44, JabRef 0.93. Macro average 0.60. Weighted average 0.80.",
+    "constraints": {
+      "Configuration": "ExArch with string similarity merging. gpt-3.5-turbo-0125. The package sets temperature zero and a seed. Original benchmark used for the 2025 ExArch evaluation.",
+      "Scope": "Five public projects: MediaStore, TeaStore, TEAMMATES, BigBlueButton and JabRef."
+    },
+    "limitations": "Projects vary greatly in link counts. Weighted averages emphasize larger projects. End-to-end scores depend on the surrounding traceability pipeline. The paper reproduces these results from the authors’ ICSA 2025 experiments."
+  },
+  {
+    "id": "codellama-13b-fuchss26-exarch-original-documentation-k1377",
+    "title": "Code Llama 13B for architecture documentation to source code links (ExArch using architecture documents)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1377",
+    "variantId": "codellama-13b-fuchss26-exarch-original-documentation",
+    "alignment": "proxy",
+    "mappingRationale": "Recovering reference links between architecture artifacts exercises software traceability practices. The benchmark outcomes give indirect evidence of knowledge of those practices.",
+    "studyId": "fuchss-2026-architecture-entity-traceability",
+    "citation": {
+      "locator": "Section 5.3.1, Table 2"
+    },
+    "method": "Generate a component-name list from architecture documentation. Supply the simple architecture model to TransArC to recover documentation-to-code links.",
+    "criteria": "Compare recovered links with the project reference links. Average across projects both equally and by reference-link count. The paper gives no pass threshold.",
+    "outcome": "measured",
+    "result": "Precision/recall/F1 by project: MediaStore 0.81/0.52/0.63, TeaStore 0.96/0.67/0.79, TEAMMATES 0.66/0.49/0.56, BigBlueButton 0.05/0.32/0.08, JabRef 0.89/0.99/0.94. Macro average 0.67/0.60/0.60. Weighted average 0.73/0.72/0.71.",
+    "constraints": {
+      "Configuration": "ExArch using architecture documents. codellama:13b. The package sets temperature zero and a seed. The Ollama tag is reported. Its digest and numeric precision are undisclosed. Original benchmark used for the 2025 ExArch evaluation.",
+      "Scope": "Five public projects: MediaStore, TeaStore, TEAMMATES, BigBlueButton and JabRef."
+    },
+    "limitations": "Projects vary greatly in link counts. Weighted averages emphasize larger projects. End-to-end scores depend on the surrounding traceability pipeline. The paper reproduces these results from the authors’ ICSA 2025 experiments."
+  },
+  {
+    "id": "codellama-13b-fuchss26-exarch-original-code-k1377",
+    "title": "Code Llama 13B for architecture documentation to source code links (ExArch using code package names)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1377",
+    "variantId": "codellama-13b-fuchss26-exarch-original-code",
+    "alignment": "proxy",
+    "mappingRationale": "Recovering reference links between architecture artifacts exercises software traceability practices. The benchmark outcomes give indirect evidence of knowledge of those practices.",
+    "studyId": "fuchss-2026-architecture-entity-traceability",
+    "citation": {
+      "locator": "Section 5.3.2, Table 4"
+    },
+    "method": "Generate a component-name list from nonempty package names in the codebase and provide it to the TransArC link recovery pipeline.",
+    "criteria": "Compare recovered links with the project reference links. Average across projects both equally and by reference-link count. The paper gives no pass threshold.",
+    "outcome": "measured",
+    "result": "F1 by project: MediaStore 0.49, TeaStore 0.00, TEAMMATES 0.03, BigBlueButton 0.10, JabRef 0.94. Macro average 0.31. Weighted average 0.46.",
+    "constraints": {
+      "Configuration": "ExArch using code package names. codellama:13b. The package sets temperature zero and a seed. The Ollama tag is reported. Its digest and numeric precision are undisclosed. Original benchmark used for the 2025 ExArch evaluation.",
+      "Scope": "Five public projects: MediaStore, TeaStore, TEAMMATES, BigBlueButton and JabRef."
+    },
+    "limitations": "Projects vary greatly in link counts. Weighted averages emphasize larger projects. End-to-end scores depend on the surrounding traceability pipeline. The paper reproduces these results from the authors’ ICSA 2025 experiments."
+  },
+  {
+    "id": "codellama-13b-fuchss26-exarch-original-prompt-merge-k1377",
+    "title": "Code Llama 13B for architecture documentation to source code links (ExArch with prompt-based merging)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1377",
+    "variantId": "codellama-13b-fuchss26-exarch-original-prompt-merge",
+    "alignment": "proxy",
+    "mappingRationale": "Recovering reference links between architecture artifacts exercises software traceability practices. The benchmark outcomes give indirect evidence of knowledge of those practices.",
+    "studyId": "fuchss-2026-architecture-entity-traceability",
+    "citation": {
+      "locator": "Section 5.3.3, Table 5"
+    },
+    "method": "Generate component lists from architecture documentation and nonempty code packages. Merge the lists with an LLM prompt and use the resulting names in TransArC.",
+    "criteria": "Compare recovered links with the project reference links. Average across projects both equally and by reference-link count. The paper gives no pass threshold.",
+    "outcome": "measured",
+    "result": "F1 by project: MediaStore 0.44, TeaStore 0.56, TEAMMATES 0.42, BigBlueButton 0.13, JabRef 0.94. Macro average 0.50. Weighted average 0.65.",
+    "constraints": {
+      "Configuration": "ExArch with prompt-based merging. codellama:13b. The package sets temperature zero and a seed. The Ollama tag is reported. Its digest and numeric precision are undisclosed. Original benchmark used for the 2025 ExArch evaluation.",
+      "Scope": "Five public projects: MediaStore, TeaStore, TEAMMATES, BigBlueButton and JabRef."
+    },
+    "limitations": "Projects vary greatly in link counts. Weighted averages emphasize larger projects. End-to-end scores depend on the surrounding traceability pipeline. The paper reproduces these results from the authors’ ICSA 2025 experiments."
+  },
+  {
+    "id": "codellama-13b-fuchss26-exarch-original-similarity-merge-k1377",
+    "title": "Code Llama 13B for architecture documentation to source code links (ExArch with string similarity merging)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1377",
+    "variantId": "codellama-13b-fuchss26-exarch-original-similarity-merge",
+    "alignment": "proxy",
+    "mappingRationale": "Recovering reference links between architecture artifacts exercises software traceability practices. The benchmark outcomes give indirect evidence of knowledge of those practices.",
+    "studyId": "fuchss-2026-architecture-entity-traceability",
+    "citation": {
+      "locator": "Section 5.3.3, Table 5"
+    },
+    "method": "Generate component lists from architecture documentation and nonempty code packages. Merge names by normalized Levenshtein similarity at a threshold of 0.5 and use the resulting list in TransArC.",
+    "criteria": "Compare recovered links with the project reference links. Average across projects both equally and by reference-link count. The paper gives no pass threshold.",
+    "outcome": "measured",
+    "result": "F1 by project: MediaStore 0.63, TeaStore 0.56, TEAMMATES 0.56, BigBlueButton 0.10, JabRef 0.94. Macro average 0.56. Weighted average 0.70.",
+    "constraints": {
+      "Configuration": "ExArch with string similarity merging. codellama:13b. The package sets temperature zero and a seed. The Ollama tag is reported. Its digest and numeric precision are undisclosed. Original benchmark used for the 2025 ExArch evaluation.",
+      "Scope": "Five public projects: MediaStore, TeaStore, TEAMMATES, BigBlueButton and JabRef."
+    },
+    "limitations": "Projects vary greatly in link counts. Weighted averages emphasize larger projects. End-to-end scores depend on the surrounding traceability pipeline. The paper reproduces these results from the authors’ ICSA 2025 experiments."
+  },
+  {
+    "id": "llama-3-1-8b-instruct-fuchss26-exarch-original-documentation-k1377",
+    "title": "Llama 3.1 8B Instruct for architecture documentation to source code links (ExArch using architecture documents)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1377",
+    "variantId": "llama-3-1-8b-instruct-fuchss26-exarch-original-documentation",
+    "alignment": "proxy",
+    "mappingRationale": "Recovering reference links between architecture artifacts exercises software traceability practices. The benchmark outcomes give indirect evidence of knowledge of those practices.",
+    "studyId": "fuchss-2026-architecture-entity-traceability",
+    "citation": {
+      "locator": "Section 5.3.1, Table 2"
+    },
+    "method": "Generate a component-name list from architecture documentation. Supply the simple architecture model to TransArC to recover documentation-to-code links.",
+    "criteria": "Compare recovered links with the project reference links. Average across projects both equally and by reference-link count. The paper gives no pass threshold.",
+    "outcome": "measured",
+    "result": "Precision/recall/F1 by project: MediaStore 0.49/0.52/0.50, TeaStore 0.21/0.71/0.33, TEAMMATES 0.66/0.34/0.45, BigBlueButton 0.73/0.47/0.57, JabRef 0.89/1.00/0.94. Macro average 0.60/0.61/0.56. Weighted average 0.75/0.67/0.68.",
+    "constraints": {
+      "Configuration": "ExArch using architecture documents. llama3.1:8b-instruct-fp16. The package sets temperature zero and a seed. Original benchmark used for the 2025 ExArch evaluation.",
+      "Scope": "Five public projects: MediaStore, TeaStore, TEAMMATES, BigBlueButton and JabRef."
+    },
+    "limitations": "Projects vary greatly in link counts. Weighted averages emphasize larger projects. End-to-end scores depend on the surrounding traceability pipeline. The paper reproduces these results from the authors’ ICSA 2025 experiments."
+  },
+  {
+    "id": "llama-3-1-8b-instruct-fuchss26-exarch-original-code-k1377",
+    "title": "Llama 3.1 8B Instruct for architecture documentation to source code links (ExArch using code package names)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1377",
+    "variantId": "llama-3-1-8b-instruct-fuchss26-exarch-original-code",
+    "alignment": "proxy",
+    "mappingRationale": "Recovering reference links between architecture artifacts exercises software traceability practices. The benchmark outcomes give indirect evidence of knowledge of those practices.",
+    "studyId": "fuchss-2026-architecture-entity-traceability",
+    "citation": {
+      "locator": "Section 5.3.2, Table 4"
+    },
+    "method": "Generate a component-name list from nonempty package names in the codebase and provide it to the TransArC link recovery pipeline.",
+    "criteria": "Compare recovered links with the project reference links. Average across projects both equally and by reference-link count. The paper gives no pass threshold.",
+    "outcome": "measured",
+    "result": "F1 by project: MediaStore 0.39, TeaStore 0.45, TEAMMATES 0.04, BigBlueButton 0.00, JabRef 0.94. Macro average 0.37. Weighted average 0.47.",
+    "constraints": {
+      "Configuration": "ExArch using code package names. llama3.1:8b-instruct-fp16. The package sets temperature zero and a seed. Original benchmark used for the 2025 ExArch evaluation.",
+      "Scope": "Five public projects: MediaStore, TeaStore, TEAMMATES, BigBlueButton and JabRef."
+    },
+    "limitations": "Projects vary greatly in link counts. Weighted averages emphasize larger projects. End-to-end scores depend on the surrounding traceability pipeline. The paper reproduces these results from the authors’ ICSA 2025 experiments."
+  },
+  {
+    "id": "llama-3-1-8b-instruct-fuchss26-exarch-original-prompt-merge-k1377",
+    "title": "Llama 3.1 8B Instruct for architecture documentation to source code links (ExArch with prompt-based merging)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1377",
+    "variantId": "llama-3-1-8b-instruct-fuchss26-exarch-original-prompt-merge",
+    "alignment": "proxy",
+    "mappingRationale": "Recovering reference links between architecture artifacts exercises software traceability practices. The benchmark outcomes give indirect evidence of knowledge of those practices.",
+    "studyId": "fuchss-2026-architecture-entity-traceability",
+    "citation": {
+      "locator": "Section 5.3.3, Table 5"
+    },
+    "method": "Generate component lists from architecture documentation and nonempty code packages. Merge the lists with an LLM prompt and use the resulting names in TransArC.",
+    "criteria": "Compare recovered links with the project reference links. Average across projects both equally and by reference-link count. The paper gives no pass threshold.",
+    "outcome": "measured",
+    "result": "F1 by project: MediaStore 0.43, TeaStore 0.00, TEAMMATES 0.00, BigBlueButton 0.00, JabRef 0.94. Macro average 0.27. Weighted average 0.44.",
+    "constraints": {
+      "Configuration": "ExArch with prompt-based merging. llama3.1:8b-instruct-fp16. The package sets temperature zero and a seed. Original benchmark used for the 2025 ExArch evaluation.",
+      "Scope": "Five public projects: MediaStore, TeaStore, TEAMMATES, BigBlueButton and JabRef."
+    },
+    "limitations": "Projects vary greatly in link counts. Weighted averages emphasize larger projects. End-to-end scores depend on the surrounding traceability pipeline. The paper reproduces these results from the authors’ ICSA 2025 experiments."
+  },
+  {
+    "id": "llama-3-1-8b-instruct-fuchss26-exarch-original-similarity-merge-k1377",
+    "title": "Llama 3.1 8B Instruct for architecture documentation to source code links (ExArch with string similarity merging)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1377",
+    "variantId": "llama-3-1-8b-instruct-fuchss26-exarch-original-similarity-merge",
+    "alignment": "proxy",
+    "mappingRationale": "Recovering reference links between architecture artifacts exercises software traceability practices. The benchmark outcomes give indirect evidence of knowledge of those practices.",
+    "studyId": "fuchss-2026-architecture-entity-traceability",
+    "citation": {
+      "locator": "Section 5.3.3, Table 5"
+    },
+    "method": "Generate component lists from architecture documentation and nonempty code packages. Merge names by normalized Levenshtein similarity at a threshold of 0.5 and use the resulting list in TransArC.",
+    "criteria": "Compare recovered links with the project reference links. Average across projects both equally and by reference-link count. The paper gives no pass threshold.",
+    "outcome": "measured",
+    "result": "F1 by project: MediaStore 0.63, TeaStore 0.34, TEAMMATES 0.46, BigBlueButton 0.44, JabRef 0.94. Macro average 0.56. Weighted average 0.68.",
+    "constraints": {
+      "Configuration": "ExArch with string similarity merging. llama3.1:8b-instruct-fp16. The package sets temperature zero and a seed. Original benchmark used for the 2025 ExArch evaluation.",
+      "Scope": "Five public projects: MediaStore, TeaStore, TEAMMATES, BigBlueButton and JabRef."
+    },
+    "limitations": "Projects vary greatly in link counts. Weighted averages emphasize larger projects. End-to-end scores depend on the surrounding traceability pipeline. The paper reproduces these results from the authors’ ICSA 2025 experiments."
+  },
+  {
+    "id": "llama-3-1-70b-fuchss26-exarch-original-documentation-k1377",
+    "title": "Llama 3.1 70B for architecture documentation to source code links (ExArch using architecture documents)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1377",
+    "variantId": "llama-3-1-70b-fuchss26-exarch-original-documentation",
+    "alignment": "proxy",
+    "mappingRationale": "Recovering reference links between architecture artifacts exercises software traceability practices. The benchmark outcomes give indirect evidence of knowledge of those practices.",
+    "studyId": "fuchss-2026-architecture-entity-traceability",
+    "citation": {
+      "locator": "Section 5.3.1, Table 2"
+    },
+    "method": "Generate a component-name list from architecture documentation. Supply the simple architecture model to TransArC to recover documentation-to-code links.",
+    "criteria": "Compare recovered links with the project reference links. Average across projects both equally and by reference-link count. The paper gives no pass threshold.",
+    "outcome": "measured",
+    "result": "Precision/recall/F1 by project: MediaStore 0.48/0.50/0.49, TeaStore 0.62/0.80/0.70, TEAMMATES 0.62/0.31/0.41, BigBlueButton 0.62/0.43/0.51, JabRef 0.89/1.00/0.94. Macro average 0.65/0.61/0.61. Weighted average 0.74/0.66/0.68.",
+    "constraints": {
+      "Configuration": "ExArch using architecture documents. llama3.1:70b. The package sets temperature zero and a seed. The Ollama tag is reported. Its digest and numeric precision are undisclosed. Original benchmark used for the 2025 ExArch evaluation.",
+      "Scope": "Five public projects: MediaStore, TeaStore, TEAMMATES, BigBlueButton and JabRef."
+    },
+    "limitations": "Projects vary greatly in link counts. Weighted averages emphasize larger projects. End-to-end scores depend on the surrounding traceability pipeline. The paper reproduces these results from the authors’ ICSA 2025 experiments."
+  },
+  {
+    "id": "llama-3-1-70b-fuchss26-exarch-original-code-k1377",
+    "title": "Llama 3.1 70B for architecture documentation to source code links (ExArch using code package names)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1377",
+    "variantId": "llama-3-1-70b-fuchss26-exarch-original-code",
+    "alignment": "proxy",
+    "mappingRationale": "Recovering reference links between architecture artifacts exercises software traceability practices. The benchmark outcomes give indirect evidence of knowledge of those practices.",
+    "studyId": "fuchss-2026-architecture-entity-traceability",
+    "citation": {
+      "locator": "Section 5.3.2, Table 4"
+    },
+    "method": "Generate a component-name list from nonempty package names in the codebase and provide it to the TransArC link recovery pipeline.",
+    "criteria": "Compare recovered links with the project reference links. Average across projects both equally and by reference-link count. The paper gives no pass threshold.",
+    "outcome": "measured",
+    "result": "F1 by project: MediaStore 0.11, TeaStore 0.64, TEAMMATES 0.75, BigBlueButton 0.46, JabRef 0.94. Macro average 0.58. Weighted average 0.81.",
+    "constraints": {
+      "Configuration": "ExArch using code package names. llama3.1:70b. The package sets temperature zero and a seed. The Ollama tag is reported. Its digest and numeric precision are undisclosed. Original benchmark used for the 2025 ExArch evaluation.",
+      "Scope": "Five public projects: MediaStore, TeaStore, TEAMMATES, BigBlueButton and JabRef."
+    },
+    "limitations": "Projects vary greatly in link counts. Weighted averages emphasize larger projects. End-to-end scores depend on the surrounding traceability pipeline. The paper reproduces these results from the authors’ ICSA 2025 experiments."
+  },
+  {
+    "id": "llama-3-1-70b-fuchss26-exarch-original-prompt-merge-k1377",
+    "title": "Llama 3.1 70B for architecture documentation to source code links (ExArch with prompt-based merging)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1377",
+    "variantId": "llama-3-1-70b-fuchss26-exarch-original-prompt-merge",
+    "alignment": "proxy",
+    "mappingRationale": "Recovering reference links between architecture artifacts exercises software traceability practices. The benchmark outcomes give indirect evidence of knowledge of those practices.",
+    "studyId": "fuchss-2026-architecture-entity-traceability",
+    "citation": {
+      "locator": "Section 5.3.3, Table 5"
+    },
+    "method": "Generate component lists from architecture documentation and nonempty code packages. Merge the lists with an LLM prompt and use the resulting names in TransArC.",
+    "criteria": "Compare recovered links with the project reference links. Average across projects both equally and by reference-link count. The paper gives no pass threshold.",
+    "outcome": "measured",
+    "result": "F1 by project: MediaStore 0.11, TeaStore 0.64, TEAMMATES 0.71, BigBlueButton 0.22, JabRef 0.94. Macro average 0.52. Weighted average 0.78.",
+    "constraints": {
+      "Configuration": "ExArch with prompt-based merging. llama3.1:70b. The package sets temperature zero and a seed. The Ollama tag is reported. Its digest and numeric precision are undisclosed. Original benchmark used for the 2025 ExArch evaluation.",
+      "Scope": "Five public projects: MediaStore, TeaStore, TEAMMATES, BigBlueButton and JabRef."
+    },
+    "limitations": "Projects vary greatly in link counts. Weighted averages emphasize larger projects. End-to-end scores depend on the surrounding traceability pipeline. The paper reproduces these results from the authors’ ICSA 2025 experiments."
+  },
+  {
+    "id": "llama-3-1-70b-fuchss26-exarch-original-similarity-merge-k1377",
+    "title": "Llama 3.1 70B for architecture documentation to source code links (ExArch with string similarity merging)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1377",
+    "variantId": "llama-3-1-70b-fuchss26-exarch-original-similarity-merge",
+    "alignment": "proxy",
+    "mappingRationale": "Recovering reference links between architecture artifacts exercises software traceability practices. The benchmark outcomes give indirect evidence of knowledge of those practices.",
+    "studyId": "fuchss-2026-architecture-entity-traceability",
+    "citation": {
+      "locator": "Section 5.3.3, Table 5"
+    },
+    "method": "Generate component lists from architecture documentation and nonempty code packages. Merge names by normalized Levenshtein similarity at a threshold of 0.5 and use the resulting list in TransArC.",
+    "criteria": "Compare recovered links with the project reference links. Average across projects both equally and by reference-link count. The paper gives no pass threshold.",
+    "outcome": "measured",
+    "result": "F1 by project: MediaStore 0.13, TeaStore 0.64, TEAMMATES 0.78, BigBlueButton 0.45, JabRef 0.94. Macro average 0.59. Weighted average 0.82.",
+    "constraints": {
+      "Configuration": "ExArch with string similarity merging. llama3.1:70b. The package sets temperature zero and a seed. The Ollama tag is reported. Its digest and numeric precision are undisclosed. Original benchmark used for the 2025 ExArch evaluation.",
+      "Scope": "Five public projects: MediaStore, TeaStore, TEAMMATES, BigBlueButton and JabRef."
+    },
+    "limitations": "Projects vary greatly in link counts. Weighted averages emphasize larger projects. End-to-end scores depend on the surrounding traceability pipeline. The paper reproduces these results from the authors’ ICSA 2025 experiments."
+  },
+  {
+    "id": "gpt-4o-fuchss26-exarch-revised-documentation-k1377",
+    "title": "GPT-4o for architecture documentation to source code links (ExArch using architecture documents on the revised benchmark)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1377",
+    "variantId": "gpt-4o-fuchss26-exarch-revised-documentation",
+    "alignment": "proxy",
+    "mappingRationale": "Recovering reference links between architecture artifacts exercises software traceability practices. The benchmark outcomes give indirect evidence of knowledge of those practices.",
+    "studyId": "fuchss-2026-architecture-entity-traceability",
+    "citation": {
+      "locator": "Section 5.4.1, Table 7"
+    },
+    "method": "Generate an architecture component-name list from documentation. Recover camel-cased names in post-processing and use the list as a simple model in TransArC.",
+    "criteria": "Compare recovered links with the project reference links. Average across projects both equally and by reference-link count. The paper gives no pass threshold.",
+    "outcome": "measured",
+    "result": "Precision/recall/F1 by project: MediaStore 0.51/0.46/0.48, TeaStore 0.96/0.67/0.79, TEAMMATES 0.75/0.90/0.82, BigBlueButton 0.80/0.73/0.77, JabRef 0.89/1.00/0.94. Macro average 0.78/0.75/0.76. Weighted average 0.83/0.92/0.87.",
+    "constraints": {
+      "Configuration": "ExArch using architecture documents on the revised benchmark. gpt-4o-2024-08-06. The package sets temperature zero and a seed. Revised benchmark with corrected reference links and documentation boundaries.",
+      "Scope": "Five public projects: MediaStore, TeaStore, TEAMMATES, BigBlueButton and JabRef."
+    },
+    "limitations": "Projects vary greatly in link counts. Weighted averages emphasize larger projects. End-to-end scores depend on the surrounding traceability pipeline. Scores include the effect of changes to the benchmark and ExArch post-processing."
+  },
+  {
+    "id": "gpt-4o-fuchss26-artemis-documentation-to-model-k1377",
+    "title": "GPT-4o for architecture documentation to model links (ArTEMiS using existing architecture models)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1377",
+    "variantId": "gpt-4o-fuchss26-artemis-documentation-to-model",
+    "alignment": "proxy",
+    "mappingRationale": "Recovering reference links between architecture artifacts exercises software traceability practices. The benchmark outcomes give indirect evidence of knowledge of those practices.",
+    "studyId": "fuchss-2026-architecture-entity-traceability",
+    "citation": {
+      "locator": "Sections 4 and 5.4.2, Table 8"
+    },
+    "method": "Identify architecturally relevant entities in documentation with two prompts. Match mentions to existing model components using names, aliases and embedding similarity.",
+    "criteria": "Compare recovered links with the project reference links. Average across projects both equally and by reference-link count. The paper gives no pass threshold.",
+    "outcome": "measured",
+    "result": "Precision/recall/F1 by project: MediaStore 1.00 ± 0.00/0.85 ± 0.03/0.92 ± 0.02, TeaStore 0.65 ± 0.02/0.86 ± 0.04/0.74 ± 0.01, TEAMMATES 0.89 ± 0.05/0.55 ± 0.04/0.68 ± 0.04, BigBlueButton 0.84 ± 0.05/0.37 ± 0.08/0.51 ± 0.09, JabRef 0.93 ± 0.02/0.90 ± 0.05/0.91 ± 0.03. Macro average 0.86/0.71/0.75. Weighted average 0.86/0.62/0.69.",
+    "constraints": {
+      "Configuration": "ArTEMiS using existing architecture models. gpt-4o-2024-08-06. The package sets temperature zero and a seed. Revised benchmark with corrected reference links and documentation boundaries.",
+      "Scope": "Five public projects: MediaStore, TeaStore, TEAMMATES, BigBlueButton and JabRef."
+    },
+    "limitations": "Projects vary greatly in link counts. Weighted averages emphasize larger projects. End-to-end scores depend on the surrounding traceability pipeline. Results cover five executions per configuration. Embeddings use text-embedding-3-large."
+  },
+  {
+    "id": "gpt-4-1-fuchss26-exarch-revised-documentation-k1377",
+    "title": "GPT-4.1 for architecture documentation to source code links (ExArch using architecture documents on the revised benchmark)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1377",
+    "variantId": "gpt-4-1-fuchss26-exarch-revised-documentation",
+    "alignment": "proxy",
+    "mappingRationale": "Recovering reference links between architecture artifacts exercises software traceability practices. The benchmark outcomes give indirect evidence of knowledge of those practices.",
+    "studyId": "fuchss-2026-architecture-entity-traceability",
+    "citation": {
+      "locator": "Section 5.4.1, Table 7"
+    },
+    "method": "Generate an architecture component-name list from documentation. Recover camel-cased names in post-processing and use the list as a simple model in TransArC.",
+    "criteria": "Compare recovered links with the project reference links. Average across projects both equally and by reference-link count. The paper gives no pass threshold.",
+    "outcome": "measured",
+    "result": "Precision/recall/F1 by project: MediaStore 0.51/0.46/0.48, TeaStore 0.59/0.69/0.64, TEAMMATES 0.72/0.90/0.80, BigBlueButton 0.67/0.74/0.70, JabRef 0.89/1.00/0.94. Macro average 0.68/0.76/0.71. Weighted average 0.79/0.92/0.85.",
+    "constraints": {
+      "Configuration": "ExArch using architecture documents on the revised benchmark. gpt-4.1-2025-04-14. The package sets temperature zero and a seed. Revised benchmark with corrected reference links and documentation boundaries.",
+      "Scope": "Five public projects: MediaStore, TeaStore, TEAMMATES, BigBlueButton and JabRef."
+    },
+    "limitations": "Projects vary greatly in link counts. Weighted averages emphasize larger projects. End-to-end scores depend on the surrounding traceability pipeline. Scores include the effect of changes to the benchmark and ExArch post-processing."
+  },
+  {
+    "id": "gpt-4-1-fuchss26-artemis-documentation-to-model-k1377",
+    "title": "GPT-4.1 for architecture documentation to model links (ArTEMiS using existing architecture models)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1377",
+    "variantId": "gpt-4-1-fuchss26-artemis-documentation-to-model",
+    "alignment": "proxy",
+    "mappingRationale": "Recovering reference links between architecture artifacts exercises software traceability practices. The benchmark outcomes give indirect evidence of knowledge of those practices.",
+    "studyId": "fuchss-2026-architecture-entity-traceability",
+    "citation": {
+      "locator": "Sections 4 and 5.4.2, Table 8"
+    },
+    "method": "Identify architecturally relevant entities in documentation with two prompts. Match mentions to existing model components using names, aliases and embedding similarity.",
+    "criteria": "Compare recovered links with the project reference links. Average across projects both equally and by reference-link count. The paper gives no pass threshold.",
+    "outcome": "measured",
+    "result": "Precision/recall/F1 by project: MediaStore 0.99 ± 0.01/0.92 ± 0.02/0.96 ± 0.01, TeaStore 0.63 ± 0.02/0.96 ± 0.00/0.76 ± 0.01, TEAMMATES 0.58 ± 0.07/0.68 ± 0.04/0.62 ± 0.04, BigBlueButton 0.83 ± 0.04/0.63 ± 0.06/0.71 ± 0.03, JabRef 0.87 ± 0.02/1.00 ± 0.00/0.93 ± 0.01. Macro average 0.78/0.84/0.80. Weighted average 0.76/0.77/0.75.",
+    "constraints": {
+      "Configuration": "ArTEMiS using existing architecture models. gpt-4.1-2025-04-14. The package sets temperature zero and a seed. Revised benchmark with corrected reference links and documentation boundaries.",
+      "Scope": "Five public projects: MediaStore, TeaStore, TEAMMATES, BigBlueButton and JabRef."
+    },
+    "limitations": "Projects vary greatly in link counts. Weighted averages emphasize larger projects. End-to-end scores depend on the surrounding traceability pipeline. Results cover five executions per configuration. Embeddings use text-embedding-3-large."
+  },
+  {
+    "id": "gpt-5-fuchss26-exarch-revised-documentation-k1377",
+    "title": "GPT-5 for architecture documentation to source code links (ExArch using architecture documents on the revised benchmark)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1377",
+    "variantId": "gpt-5-fuchss26-exarch-revised-documentation",
+    "alignment": "proxy",
+    "mappingRationale": "Recovering reference links between architecture artifacts exercises software traceability practices. The benchmark outcomes give indirect evidence of knowledge of those practices.",
+    "studyId": "fuchss-2026-architecture-entity-traceability",
+    "citation": {
+      "locator": "Section 5.4.1, Table 7"
+    },
+    "method": "Generate an architecture component-name list from documentation. Recover camel-cased names in post-processing and use the list as a simple model in TransArC.",
+    "criteria": "Compare recovered links with the project reference links. Average across projects both equally and by reference-link count. The paper gives no pass threshold.",
+    "outcome": "measured",
+    "result": "Precision/recall/F1 by project: MediaStore 0.51/0.46/0.48, TeaStore 0.62/0.80/0.70, TEAMMATES 0.75/0.90/0.82, BigBlueButton 0.70/0.84/0.76, JabRef 0.89/1.00/0.94. Macro average 0.69/0.80/0.74. Weighted average 0.80/0.93/0.86.",
+    "constraints": {
+      "Configuration": "ExArch using architecture documents on the revised benchmark. gpt-5-2025-08-07. GPT-5 uses its default sampling temperature. Revised benchmark with corrected reference links and documentation boundaries.",
+      "Scope": "Five public projects: MediaStore, TeaStore, TEAMMATES, BigBlueButton and JabRef."
+    },
+    "limitations": "Projects vary greatly in link counts. Weighted averages emphasize larger projects. End-to-end scores depend on the surrounding traceability pipeline. Scores include the effect of changes to the benchmark and ExArch post-processing."
+  },
+  {
+    "id": "gpt-5-fuchss26-artemis-documentation-to-model-k1377",
+    "title": "GPT-5 for architecture documentation to model links (ArTEMiS using existing architecture models)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1377",
+    "variantId": "gpt-5-fuchss26-artemis-documentation-to-model",
+    "alignment": "proxy",
+    "mappingRationale": "Recovering reference links between architecture artifacts exercises software traceability practices. The benchmark outcomes give indirect evidence of knowledge of those practices.",
+    "studyId": "fuchss-2026-architecture-entity-traceability",
+    "citation": {
+      "locator": "Sections 4 and 5.4.2, Table 8"
+    },
+    "method": "Identify architecturally relevant entities in documentation with two prompts. Match mentions to existing model components using names, aliases and embedding similarity.",
+    "criteria": "Compare recovered links with the project reference links. Average across projects both equally and by reference-link count. The paper gives no pass threshold.",
+    "outcome": "measured",
+    "result": "Precision/recall/F1 by project: MediaStore 0.87 ± 0.01/0.97 ± 0.02/0.92 ± 0.01, TeaStore 0.59 ± 0.01/0.99 ± 0.02/0.74 ± 0.01, TEAMMATES 0.78 ± 0.10/0.65 ± 0.07/0.70 ± 0.03, BigBlueButton 0.86 ± 0.03/0.62 ± 0.03/0.72 ± 0.02, JabRef 0.97 ± 0.04/1.00 ± 0.00/0.98 ± 0.02. Macro average 0.81/0.85/0.81. Weighted average 0.81/0.77/0.77. SWATTR mean recall and F1 were 0.77 and 0.80. Its weighted F1 was 0.77.",
+    "constraints": {
+      "Configuration": "ArTEMiS using existing architecture models. gpt-5-2025-08-07. GPT-5 uses its default sampling temperature. Revised benchmark with corrected reference links and documentation boundaries.",
+      "Scope": "Five public projects: MediaStore, TeaStore, TEAMMATES, BigBlueButton and JabRef."
+    },
+    "limitations": "Projects vary greatly in link counts. Weighted averages emphasize larger projects. End-to-end scores depend on the surrounding traceability pipeline. Results cover five executions per configuration. Embeddings use text-embedding-3-large."
+  },
+  {
+    "id": "gpt-5-fuchss26-artemis-transarc-existing-model-k1377",
+    "title": "GPT-5 for architecture documentation to source code links (ArTEMiS and TransArC using existing architecture models)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1377",
+    "variantId": "gpt-5-fuchss26-artemis-transarc-existing-model",
+    "alignment": "proxy",
+    "mappingRationale": "Recovering reference links between architecture artifacts exercises software traceability practices. The benchmark outcomes give indirect evidence of knowledge of those practices.",
+    "studyId": "fuchss-2026-architecture-entity-traceability",
+    "citation": {
+      "locator": "Section 5.4.3, Table 9"
+    },
+    "method": "Use ArTEMiS to link documentation to an existing architecture model. Compose links to code using the remaining TransArC steps.",
+    "criteria": "Compare recovered links with the project reference links. Average across projects both equally and by reference-link count. The paper gives no pass threshold.",
+    "outcome": "measured",
+    "result": "Precision/recall/F1 by project: MediaStore 0.86 ± 0.05/0.96 ± 0.03/0.91 ± 0.02, TeaStore 0.59 ± 0.00/0.99 ± 0.01/0.74 ± 0.00, TEAMMATES 0.96 ± 0.06/0.67 ± 0.05/0.79 ± 0.03, BigBlueButton 0.87 ± 0.04/0.74 ± 0.03/0.80 ± 0.02, JabRef 0.98 ± 0.04/0.99 ± 0.01/0.99 ± 0.02. Macro average 0.85/0.87/0.85. Weighted average 0.95/0.83/0.88. Original TransArC macro recall and F1 were 0.77 and 0.80, and weighted recall and F1 were 0.93 and 0.87.",
+    "constraints": {
+      "Configuration": "ArTEMiS and TransArC using existing architecture models. gpt-5-2025-08-07. GPT-5 uses its default sampling temperature. Revised benchmark with corrected reference links and documentation boundaries.",
+      "Scope": "Five public projects: MediaStore, TeaStore, TEAMMATES, BigBlueButton and JabRef."
+    },
+    "limitations": "Projects vary greatly in link counts. Weighted averages emphasize larger projects. End-to-end scores depend on the surrounding traceability pipeline. The configuration still depends on manually created architecture models. Results cover five executions."
+  },
+  {
+    "id": "exarch-artemis-gpt-4o-gpt-5-fuchss26-transarc-revised-k1377",
+    "title": "GPT-4o + GPT-5 for architecture documentation to source code links (ExArch, ArTEMiS and TransArC using extracted component names)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1377",
+    "variantId": "exarch-artemis-gpt-4o-gpt-5-fuchss26-transarc-revised",
+    "alignment": "proxy",
+    "mappingRationale": "Recovering reference links between architecture artifacts exercises software traceability practices. The benchmark outcomes give indirect evidence of knowledge of those practices.",
+    "studyId": "fuchss-2026-architecture-entity-traceability",
+    "citation": {
+      "locator": "Section 5.4.3, Table 9"
+    },
+    "method": "Use GPT-4o to extract component names from documentation in ExArch. Use GPT-5 to link documentation to those components in ArTEMiS, then compose links to code using TransArC.",
+    "criteria": "Compare recovered links with the project reference links. Average across projects both equally and by reference-link count. The paper gives no pass threshold.",
+    "outcome": "measured",
+    "result": "Precision/recall/F1 by project: MediaStore 0.53 ± 0.00/0.51 ± 0.00/0.52 ± 0.00, TeaStore 0.54 ± 0.00/1.00 ± 0.00/0.70 ± 0.00, TEAMMATES 0.94 ± 0.07/0.68 ± 0.05/0.79 ± 0.02, BigBlueButton 0.78 ± 0.01/0.64 ± 0.01/0.70 ± 0.00, JabRef 0.98 ± 0.04/1.00 ± 0.00/0.99 ± 0.02. Macro average 0.75/0.77/0.74. Weighted average 0.93/0.83/0.87. On the same benchmark, ExArch with TransArC had weighted F1 0.86 and ArDoCode had weighted F1 0.62.",
+    "constraints": {
+      "Configuration": "ExArch, ArTEMiS and TransArC using extracted component names. gpt-4o-2024-08-06 / gpt-5-2025-08-07. GPT-4o is used for component extraction and GPT-5 for entity matching. Revised benchmark with corrected reference links and documentation boundaries.",
+      "Scope": "Five public projects: MediaStore, TeaStore, TEAMMATES, BigBlueButton and JabRef."
+    },
+    "limitations": "Projects vary greatly in link counts. Weighted averages emphasize larger projects. End-to-end scores depend on the surrounding traceability pipeline. Metrics describe the joint pipeline. Results cover five executions."
   }
 ]
