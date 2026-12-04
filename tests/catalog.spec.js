@@ -161,7 +161,18 @@ test("hosted and offline timelines advance together at the UTC month boundary", 
       const readouts = timelines.map(timeline => timeline.locator(".timeline-readout"));
       await expect(sliders[1]).toHaveAttribute("aria-valuetext", await sliders[0].getAttribute("aria-valuetext"));
       await expect(readouts[1]).toHaveText(await readouts[0].innerText(), { useInnerText: true });
-      for (const timeline of timelines) await expect(timeline.locator(".timeline-tick")).toHaveCount(36);
+      for (const timeline of timelines) {
+        await expect(timeline.locator(".timeline-tick")).toHaveCount(36);
+        const strokes = await timeline.locator(".timeline-plot path").evaluateAll(
+          paths => paths.map(path => getComputedStyle(path).stroke),
+        );
+        const legendColors = await timeline.locator(".timeline-line-legend i").evaluateAll(
+          swatches => swatches.map(swatch => getComputedStyle(swatch).borderTopColor),
+        );
+        expect(strokes).toHaveLength(3);
+        expect(strokes).not.toContain("none");
+        expect(strokes).toEqual(legendColors);
+      }
       for (const [key, label] of [["Home", first], ["End", last]]) {
         for (const slider of sliders) {
           await slider.press(key);

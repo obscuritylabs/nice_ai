@@ -137,7 +137,7 @@ export function renderOutcomeTimeline(container, observations, coverage) {
     const path = months.map(({ milestones: counts }, i) =>
       i ? `H${x(i)} V${y(counts[dimension])}` : `M0 ${y(counts[dimension])}`
     ).join(" ");
-    return `<path class="${dimension}" d="${path} H100"/>`;
+    return `<path class="timeline-${dimension}" d="${path} H100"/>`;
   }).join("");
   const ticks = months.map(({ date }, index) => {
     const first = index === 0;
