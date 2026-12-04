@@ -13183,5 +13183,49 @@
       "Scope": "4,973 reference workflows yield 44,757 synthetic variants for the three change types at three severity levels."
     },
     "limitations": "Static reference comparisons use synthetic changes. The scores characterize sensitivity to the tested changes without measuring downstream execution, cross-judge agreement, or standalone deployment decision accuracy."
+  },
+  {
+    "id": "qwen2-5-7b-instruct-compliancegpt-citation-contract-k1138",
+    "title": "Qwen2.5-7B-Instruct: grounded answers about NIST controls (citation contract)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1138",
+    "variantId": "qwen2-5-7b-instruct-compliancegpt-citation-contract",
+    "alignment": "partial",
+    "mappingRationale": "Answering operational questions about NIST SP 800-53 using the governing control and clauses exercises application of a cybersecurity standard. Evidence was supplied, so the comparison does not measure unaided recall.",
+    "studyId": "wang-et-al-2026-compliancegpt",
+    "citation": {
+      "locator": "Sections 4.1–4.4 and 5.2–5.3, Tables 4–5 and 8–12"
+    },
+    "method": "Use the same loaded Qwen2.5-7B-Instruct checkpoint and frozen ordered evidence windows for both answer methods. Select source IDs and let the pipeline resolve and validate canonical clauses, fill only approved parameters, and assemble the citation contract.",
+    "criteria": "The offline strict scorer checks expected control and clause coverage, citation spans, answer status, and organization-defined parameter policy. The no-profile subset measures whether the output flags exactly the unresolved parameters.",
+    "outcome": "measured",
+    "result": "Strict pass counts were 65/100 on Rev. 5 and 29/36 on Rev. 4. On questions with unfilled parameters and no profile, exact parameter-set agreement was 87.30% for Rev. 5 and 63.16% for Rev. 4.",
+    "constraints": {
+      "Configuration": "Qwen/Qwen2.5-7B-Instruct at a09a35458c702b33eeacc393d103063234e8bc28, loaded in 4-bit with bitsandbytes, greedy decoding, one beam, 1.05 repetition penalty, 512 new-token cap, and no live retrieval.",
+      "Scope": "136 revision-specific cases with manually authored reference labels. The no-profile parameter subsets comprise 63 Rev. 5 and 19 Rev. 4 questions."
+    },
+    "limitations": "The fixed reference labels were not independently adjudicated. Strict pass measures the specified predicates rather than full semantic correctness. The comparison changes the whole answer-construction workflow, including output constraints, rather than isolating model ability."
+  },
+  {
+    "id": "qwen2-5-7b-instruct-compliancegpt-generative-baseline-k1138",
+    "title": "Qwen2.5-7B-Instruct: grounded answers about NIST controls (generative baseline)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1138",
+    "variantId": "qwen2-5-7b-instruct-compliancegpt-generative-baseline",
+    "alignment": "partial",
+    "mappingRationale": "Answering operational questions about NIST SP 800-53 using the governing control and clauses exercises application of a cybersecurity standard. Evidence was supplied, so the comparison does not measure unaided recall.",
+    "studyId": "wang-et-al-2026-compliancegpt",
+    "citation": {
+      "locator": "Sections 4.1–4.4 and 5.2–5.3, Tables 4–5 and 8–12"
+    },
+    "method": "Use the same loaded Qwen2.5-7B-Instruct checkpoint and frozen ordered evidence windows for both answer methods. Write the answer prose, select citations, and emit the status and unresolved parameter list directly.",
+    "criteria": "The offline strict scorer checks expected control and clause coverage, citation spans, answer status, and organization-defined parameter policy. The no-profile subset measures whether the output flags exactly the unresolved parameters.",
+    "outcome": "measured",
+    "result": "Strict pass counts were 25/100 on Rev. 5 and 8/36 on Rev. 4. On questions with unfilled parameters and no profile, exact parameter-set agreement was 0% for Rev. 5 and 0% for Rev. 4.",
+    "constraints": {
+      "Configuration": "Qwen/Qwen2.5-7B-Instruct at a09a35458c702b33eeacc393d103063234e8bc28, loaded in 4-bit with bitsandbytes, greedy decoding, one beam, 1.05 repetition penalty, 640 new-token cap, and no live retrieval.",
+      "Scope": "136 revision-specific cases with manually authored reference labels. The no-profile parameter subsets comprise 63 Rev. 5 and 19 Rev. 4 questions."
+    },
+    "limitations": "The fixed reference labels were not independently adjudicated. Strict pass measures the specified predicates rather than full semantic correctness. The comparison changes the whole answer-construction workflow, including output constraints, rather than isolating model ability."
   }
 ]
