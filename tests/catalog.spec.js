@@ -12,7 +12,8 @@ const evidence = usesMonolith ? readJSON(monolith) : readdirSync(shards)
   .flatMap(name => readJSON(new URL(name, shards)));
 const evidenceOrder = usesMonolith ? evidence.map(record => record.id) : readJSON(new URL("order.json", shards));
 const finding = evidence.find(record => record.id === "talos-log-review-medium");
-const hasAssessments = existsSync(new URL("../data/evaluations.json", import.meta.url));
+const evaluations = new URL("../data/evaluations.json", import.meta.url);
+const hasAssessments = existsSync(evaluations);
 
 async function expectFinding(page) {
   const panel = page.getByRole("complementary", { name: finding.title, exact: true });
@@ -216,6 +217,40 @@ test("both browse paths and a standalone link open the same finding", async ({ p
   expect(unexpected).toEqual([]);
 });
 
+test("Evidence combines rubric ratings and shows the three judge summaries", async ({ page }) => {
+  test.skip(!hasAssessments, "The evidence filters use the catalog assessments.");
+  const assessment = readJSON(evaluations).evaluations.find(record => record.scope.findingId === "autocedar-policy-gpt-5-5");
+  const rated = evidence.find(record => record.id === assessment.scope.findingId);
+  await page.setViewportSize({ width: 320, height: 750 });
+  await page.goto("./#/evidence?fit=Full");
+  await expect(page.getByRole("columnheader", { name: "Catalog assessment" })).toBeVisible();
+  await expect(page.getByRole("combobox", { name: "Fit", exact: true })).toHaveValue("Full");
+  await page.getByRole("combobox", { name: "Performance", exact: true }).selectOption("Satisfactory");
+  const ratedLink = page.getByRole("link", { name: rated.title, exact: true });
+  await expect(ratedLink).toBeVisible();
+  await expect(ratedLink.locator("xpath=ancestor::tr")).toContainText("Draft");
+  await page.getByRole("combobox", { name: "Proficiency", exact: true }).selectOption("Developing");
+  await expect(page.getByText("No evidence matches this view.")).toBeVisible();
+  await page.getByRole("combobox", { name: "Proficiency", exact: true }).selectOption("Unrated");
+  await ratedLink.click();
+  const panel = page.getByRole("complementary", { name: rated.title, exact: true });
+  await expect(panel.getByRole("heading", { name: "LLM-as-a-Judge summaries" })).toBeVisible();
+  await expect(panel.getByText(`Draft · Rubric ${assessment.rubricVersion}`, { exact: true })).toBeVisible();
+  for (const dimension of ["fit", "performance", "proficiency"]) {
+    await expect(panel.getByText(assessment[dimension].judgeSummary, { exact: true })).toBeVisible();
+  }
+  await expect(panel.getByRole("heading", { name: "Source classification" })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+
+  const legacy = new URLSearchParams({ alignment: finding.alignment, outcome: finding.outcome, q: finding.id });
+  await page.goto(`./#/evidence?${legacy}`);
+  await expect(page.getByRole("combobox", { name: "Source alignment" })).toHaveValue(finding.alignment);
+  await expect(page.getByRole("combobox", { name: "Study outcome" })).toHaveValue(finding.outcome);
+  await expect(page.getByRole("link", { name: finding.title, exact: true })).toBeVisible();
+  await page.getByRole("combobox", { name: "Study outcome" }).selectOption("");
+  await expect(page.getByRole("combobox", { name: "Study outcome" })).toHaveCount(0);
+});
+
 test("static lookups discover and cite the same finding from both indexes", async ({ page, request, baseURL }) => {
   async function getJson(url) {
     const response = await request.get(url.href);
@@ -276,6 +311,17 @@ test("standalone offline catalog passes its embedded checks", async ({ context, 
   const report = page.locator("#test-report");
   await expect(report).toBeVisible();
   await expect(report, await report.innerText()).toHaveAttribute("data-result", "pass");
+  if (hasAssessments) {
+    await page.getByRole("link", { name: "Evidence", exact: true }).click();
+    await page.getByRole("combobox", { name: "Fit", exact: true }).selectOption("Full");
+    await page.getByRole("combobox", { name: "Performance", exact: true }).selectOption("Satisfactory");
+    await page.getByRole("combobox", { name: "Proficiency", exact: true }).selectOption("Unrated");
+    const result = page.locator('#results a[href="#evidence/autocedar-policy-gpt-5-5"]');
+    await expect(result).toContainText("Fit Full · Performance Satisfactory · Proficiency Unrated · Draft");
+    await result.click();
+    await expect(page.getByRole("heading", { name: "LLM-as-a-Judge summaries" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Source classification" })).toBeVisible();
+  }
 });
 
 for (const [view, type] of [["nice", "task"], ["models", "variant"]]) {

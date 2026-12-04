@@ -10,6 +10,7 @@ import { EvidenceGrid } from "./components/evidence-grid";
 import { evidenceRoute, FindingDetails, ModelDetails, modelRoute, NiceDetails, niceRoute } from "./components/details";
 import { pageSize, Pagination } from "./components/pagination";
 import { Overview } from "./components/overview";
+import { assessmentDimensions, assessmentLabels, assessmentRatings, matchesAssessment } from "./outcome-timeline";
 import "./style.css";
 
 const tabs = [
@@ -82,6 +83,9 @@ function Workspace({ catalog }: { catalog: Catalog }) {
   const kind = view === "nice" && isMetadataKind(type) ? "" : type;
   const alignment = params.get("alignment") ?? "";
   const outcome = params.get("outcome") ?? "";
+  const fit = params.get("fit") ?? "";
+  const performance = params.get("performance") ?? "";
+  const proficiency = params.get("proficiency") ?? "";
   const covered = params.get("covered") === "1";
   const nestedFinding = params.get("finding") ?? "";
   const findingId = view === "evidence" ? id : nestedFinding;
@@ -135,10 +139,11 @@ function Workspace({ catalog }: { catalog: Catalog }) {
       (!kind || kind === catalog.nodes.get(record.niceId)?.kind) &&
       (!alignment || alignment === record.alignment) &&
       (!outcome || outcome === record.outcome) &&
+      matchesAssessment(catalog.assessmentsByFinding.get(record.id), { fit, performance, proficiency }) &&
       matches(catalog.evidenceTerms.get(record.id)!, query),
     );
     return { records, studyCount: new Set(records.map(record => record.study)).size };
-  }, [catalog, scope, kind, alignment, outcome, query]);
+  }, [catalog, scope, kind, alignment, outcome, fit, performance, proficiency, query]);
 
   const entities = useMemo(() => {
     if (showingEvidence) return [];
@@ -230,10 +235,14 @@ function Workspace({ catalog }: { catalog: Catalog }) {
             {showingEvidence ? <>
               <Select label="Statement type" value={kind} options={{ "": "All statements", task: "Task", knowledge: "Knowledge", skill: "Skill" }}
                 onChange={value => changeFilter("type", value)} />
-              <Select label="Alignment" value={alignment} options={{ "": "All alignments", ...alignmentLabels }}
-                onChange={value => changeFilter("alignment", value)} />
-              <Select label="Outcome" value={outcome} options={{ "": "All outcomes", ...outcomeLabels }}
-                onChange={value => changeFilter("outcome", value)} />
+              {assessmentDimensions.map(dimension => <Select key={dimension}
+                label={assessmentLabels[dimension]} value={params.get(dimension) ?? ""}
+                options={{ "": "Any rating", ...Object.fromEntries(assessmentRatings[dimension].map(rating => [rating, rating])) }}
+                onChange={value => changeFilter(dimension, value)} />)}
+              {alignment && <Select label="Source alignment" value={alignment} options={{ "": "All alignments", ...alignmentLabels }}
+                onChange={value => changeFilter("alignment", value)} />}
+              {outcome && <Select label="Study outcome" value={outcome} options={{ "": "All outcomes", ...outcomeLabels }}
+                onChange={value => changeFilter("outcome", value)} />}
             </> : <>
               <Select label={view === "nice" ? "Component type" : "Entry type"} value={kind}
                 options={view === "nice" ? { "": "All components", ...kinds } : { "": "All entries", model: "Model families", variant: "Variants" }}
@@ -299,7 +308,7 @@ function CatalogPage({ catalog }: { catalog: Catalog }) {
       {pathname === "/" ? <Overview catalog={catalog} /> : <Workspace catalog={catalog} />}
       <footer>
         {number.format([...catalog.nodes.values()].filter(entry => statementKinds.has(entry.kind)).length)} task, knowledge, and skill statements in NICE {catalog.version}.
-        Evaluation outcomes describe the conditions reported in each finding.
+        Assessments apply the catalog rubric to the findings cited.
         <div className="mt-2">
           <ReleaseVersion name="App" release={__RELEASES__.app} />
           <ReleaseVersion name="Data" release={__RELEASES__.data} />

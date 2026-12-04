@@ -69,12 +69,19 @@ h1 { font-size: clamp(2rem, 3.5vw, 3.2rem); line-height: 1.08; font-weight: 760;
 .record-title:hover, .record-title[aria-current] { text-decoration: underline; }
 .record-secondary { display: block; color: var(--muted); font-size: .875rem; margin-top: .15rem; overflow-wrap: anywhere; }
 .identifier { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: .9em; }
-.tags { display: inline-flex; flex-wrap: wrap; gap: .3rem; }
-.tag { border-radius: .3rem; padding: .16rem .46rem; background: #eaf0f6; color: #354a64; font-size: .82rem; font-weight: 670; white-space: nowrap; }
-.tag.direct, .tag.met { background: #dff3eb; color: #155747; }
-.tag.partial { background: #e6eefb; color: #284e85; }
-.tag.proxy, .tag.mixed { background: #f7efdc; color: #6b4b13; }
-.tag.not-met { background: #fae8e6; color: #8c3129; }
+.assessment-summary dl { display: grid; gap: .22rem; font-size: .82rem; }
+.assessment-summary dl div { display: grid; grid-template-columns: 5.15rem max-content; align-items: baseline; gap: .3rem; }
+.assessment-summary dt { color: var(--muted); }
+.assessment-summary + .assessment-summary, .assessment-detail + .assessment-detail { margin-top: .6rem; padding-top: .6rem; border-top: 1px solid var(--border); }
+.assessment-tag { display: inline-block; border-radius: .3rem; padding: .05rem .4rem; background: #eaf0f6; color: #354a64; font-weight: 670; }
+.assessment-tag:is([data-rating="Full"], [data-rating="Satisfactory"], [data-rating="Advanced"]) { background: #dff3eb; color: #155747; }
+.assessment-tag:is([data-rating="Partial"], [data-rating="Proficient"]) { background: #e6eefb; color: #284e85; }
+.assessment-tag:is([data-rating="Proxy"], [data-rating="Inconclusive"], [data-rating="Developing"]) { background: #f7efdc; color: #6b4b13; }
+.assessment-tag[data-rating="Unsatisfactory"] { background: #fae8e6; color: #8c3129; }
+.assessment-detail h4, .assessment-detail dl div { margin-top: .6rem; }
+.assessment-detail dt { font-weight: 650; }
+.assessment-detail dd { margin-top: .14rem; }
+.assessment-source { display: block; margin-top: .25rem; }
 .pagination { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .7rem 1.25rem; border-top: 1px solid var(--border); color: var(--muted); font-size: .875rem; }
 .entity-list li + li { border-top: 1px solid var(--border); }
 .entity-list a { display: flex; justify-content: space-between; gap: 1rem; padding: .7rem 1.25rem; }

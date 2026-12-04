@@ -96,7 +96,10 @@ select {
   background-size: .35rem .35rem;
   background-repeat: no-repeat;
 }
-#nice-filters, .checkbox, #result-count { margin-top: .8rem; }
+#nice-filters, .checkbox, #result-count, #assessment-filters { margin-top: .8rem; }
+#assessment-filters:not([hidden]) { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: .6rem; }
+#assessment-filters label { margin-bottom: 0; }
+#assessment-filters select { margin-top: .25rem; }
 #result-count { margin-bottom: 0; font-size: .9rem; }
 .results, .links { list-style: none; padding: 0; margin: 0; }
 .results { max-height: 32rem; overflow-y: auto; }
@@ -164,6 +167,7 @@ dd { margin: 0; }
               <input type="checkbox" id="with-evidence"> Has linked evidence
             </label>
           </div>
+          <div id="assessment-filters" hidden></div>
           <p id="result-count" class="muted" role="status"></p>
         </div>
         <ul id="results" class="results"></ul>
@@ -328,6 +332,7 @@ const workspace = document.querySelector("#workspace");
 const overview = document.querySelector("#overview");
 const status = document.querySelector("#status");
 const search = document.querySelector("#search");
+const assessmentFilters = document.querySelector("#assessment-filters");
 const type = document.querySelector("#type");
 const withEvidence = document.querySelector("#with-evidence");
 const results = document.querySelector("#results");
@@ -402,9 +407,17 @@ function evidenceLinks(records) {
   return records.map(record => ({
     label: record.title,
     href: path("evidence", record.id),
-    meta: `${modelLabel(data.variants.get(record.variantId))} · ` +
-      `${record.alignment} alignment · ${record.outcome}`,
+    meta: `${modelLabel(data.variants.get(record.variantId))} · ${assessmentLabel(record.id)}`,
   }));
+}
+
+function assessmentLabel(findingId) {
+  const assessments = data.assessmentsByFinding.get(findingId);
+  if (!assessments?.length) return "No catalog assessment";
+  return assessments.map(assessment => [
+    ...assessmentDimensions.map(dimension => `${assessmentLabels[dimension]} ${assessment[dimension]}`),
+    assessment.draft ? "Draft" : "Reviewed",
+  ].join(" · ")).join(" / ");
 }
 
 function descendantEvidence(node) {
@@ -540,6 +553,29 @@ function renderEvidence(record) {
     },
     { label: modelLabel(variant), href: path("models", variant.id) },
   ]);
+  detail.append(element("h3", "Catalog assessment"));
+  if (!record.assessments?.length) detail.append(element("p", "No catalog assessment"));
+  for (const assessment of record.assessments ?? []) {
+    const status = assessment.draft ? "Draft" : "Reviewed";
+    detail.append(
+      element("p", `${status} · Rubric ${assessment.rubricVersion}`),
+      element("h4", "LLM-as-a-Judge summaries"),
+    );
+    for (const dimension of assessmentDimensions) {
+      const rating = assessment.ratings[dimension];
+      detail.append(element("h5", `${assessmentLabels[dimension]} · ${rating.value}`), element("p", rating.judgeSummary));
+      const sources = rating.findingIds.filter(id => id !== record.id).map(id => ({
+        label: data.records.get(id)?.title ?? id,
+        href: path("evidence", id),
+      }));
+      if (sources.length) appendList(detail, sources);
+    }
+  }
+  const titleCase = value => value[0].toUpperCase() + value.slice(1);
+  detail.append(element("h3", "Source classification"), properties({
+    Alignment: titleCase(record.alignment),
+    "Study outcome": titleCase(record.outcome),
+  }));
   section(detail, "Observed result", record.result);
   section(detail, "Success criteria", record.criteria);
   section(detail, "Evaluation method", record.method);
@@ -572,7 +608,6 @@ function renderDetail() {
     title = model?.name ?? modelLabel(variant);
   } else if (record) {
     title = record.title;
-    meta = `${record.alignment} alignment · Outcome: ${record.outcome}`;
   } else if (selection) {
     title = "Record unavailable";
   }
@@ -620,10 +655,14 @@ function listEntries() {
       })),
     ]);
   }
-  return [...data.records.values()].map(record => ({
+  const ratings = Object.fromEntries([...assessmentFilters.querySelectorAll("select")]
+    .map(select => [select.name, select.value]));
+  return [...data.records.values()].filter(record =>
+    matchesAssessment(data.assessmentsByFinding.get(record.id), ratings),
+  ).map(record => ({
     id: record.id,
     label: record.title,
-    meta: `${record.niceId} · ${record.alignment} alignment · ${record.outcome}`,
+    meta: `${record.niceId} · ${modelLabel(data.variants.get(record.variantId))} · ${assessmentLabel(record.id)}`,
     keywords: [
       niceLabel(data.nodes.get(record.niceId)),
       record.citation.title,
@@ -673,6 +712,7 @@ function renderRoute(refreshResults = true) {
   }
   search.value = filters[view];
   document.querySelector("#nice-filters").hidden = view !== "nice";
+  assessmentFilters.hidden = view !== "evidence";
   if (refreshResults) renderResults();
   renderDetail();
 }
@@ -686,6 +726,7 @@ function readCatalogData() {
 function load([nice, models, evidence, workbook, assessments]) {
   data = catalog(nice, models, evidence, workbook);
   data.assessments = assessments;
+  data.assessmentsByFinding = indexBy(assessments, assessment => assessment.findingId);
   data.coverageByKind = Object.fromEntries(statementTypes.map(kind => [kind, { total: 0, covered: 0 }]));
   let uncovered = 0;
   let proxyOnly = 0;
@@ -714,6 +755,17 @@ function load([nice, models, evidence, workbook, assessments]) {
   for (const [value, label] of Object.entries(typeOptions)) {
     type.append(element("option", label, { value }));
   }
+  for (const dimension of assessmentDimensions) {
+    const label = element("label", assessmentLabels[dimension]);
+    const select = element("select", null, { name: dimension });
+    select.append(element("option", "Any rating", { value: "" }));
+    for (const rating of assessmentRatings[dimension]) {
+      select.append(element("option", rating, { value: rating }));
+    }
+    label.append(select);
+    assessmentFilters.append(label);
+  }
+  assessmentFilters.addEventListener("change", renderResults);
   search.addEventListener("input", () => {
     filters[view] = search.value;
     if (view === "nice" && search.value.trim() && type.value === "overview") type.value = "all";
