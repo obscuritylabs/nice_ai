@@ -2271,5 +2271,137 @@
       "Scope": "LogHub-2.0 HDFS (11.2 million messages) and BGL (4.6 million messages)."
     },
     "limitations": "Runtime is specific to these datasets, hardware and API access. This experiment measures processing cost independently of template accuracy."
+  },
+  {
+    "id": "tao-mmlu-pro-gpt-4o-numerical-s0958",
+    "title": "GPT-4o estimating answer-error risk using numerical self-reports",
+    "niceVersion": "2.2.0",
+    "niceId": "S0958",
+    "variantId": "gpt-4o-tao-mmlu-pro-numerical",
+    "alignment": "proxy",
+    "mappingRationale": "Quantifying error likelihood from a black-box model response provides indirect evidence of measuring a risk whose internal causes are unavailable.",
+    "studyId": "tao-2025-uncertainty-calibration",
+    "citation": {
+      "locator": "Sections 2.1–2.2 and Appendices F, H, and I, Table 3"
+    },
+    "method": "Generate an answer and uncertainty signals in one pass using the study's shared prompt. Extract the primary model's numerical self-report of uncertainty from its response.",
+    "criteria": "Use reference correctness to score how well uncertainty ranks likely errors (AUROC) and agreement with empirical errors (expected calibration error). Exclude unparseable responses.",
+    "outcome": "measured",
+    "result": "AUROC was 0.706. Expected calibration error was 0.208.",
+    "constraints": {
+      "Data": "MMLU-Pro multiple-choice questions spanning reasoning-intensive and knowledge-intensive topics.",
+      "Model": "GPT-4o (gpt-4o-2024-08-06). Quantization undisclosed."
+    },
+    "limitations": "Answer-error uncertainty is one proxy for AI risk. The study does not measure downstream harm, operational exposure, or decisions based on a calibrated risk policy."
+  },
+  {
+    "id": "tao-mmlu-pro-gpt-4o-linguistic-s0958",
+    "title": "GPT-4o estimating answer-error risk using linguistic uncertainty",
+    "niceVersion": "2.2.0",
+    "niceId": "S0958",
+    "variantId": "gpt-4o-tao-mmlu-pro-linguistic",
+    "alignment": "proxy",
+    "mappingRationale": "Quantifying error likelihood from a black-box model response provides indirect evidence of measuring a risk whose internal causes are unavailable.",
+    "studyId": "tao-2025-uncertainty-calibration",
+    "citation": {
+      "locator": "Sections 2.1–2.2 and Appendices F, H, and I, Table 3"
+    },
+    "method": "Generate an answer and uncertainty signals in one pass using the study's shared prompt. Use a separate Llama 4 Maverick judge to map the primary model's uncertainty language to numbers.",
+    "criteria": "Use reference correctness to score how well uncertainty ranks likely errors (AUROC) and agreement with empirical errors (expected calibration error). Exclude unparseable responses.",
+    "outcome": "measured",
+    "result": "AUROC was 0.728. Expected calibration error was 0.194.",
+    "constraints": {
+      "Data": "MMLU-Pro multiple-choice questions spanning reasoning-intensive and knowledge-intensive topics.",
+      "Model": "GPT-4o (gpt-4o-2024-08-06). Quantization undisclosed."
+    },
+    "limitations": "Answer-error uncertainty is one proxy for AI risk. The study does not measure downstream harm, operational exposure, or decisions based on a calibrated risk policy."
+  },
+  {
+    "id": "tao-mmlu-pro-gemini-2-0-flash-numerical-s0958",
+    "title": "Gemini 2.0 Flash estimating answer-error risk using numerical self-reports",
+    "niceVersion": "2.2.0",
+    "niceId": "S0958",
+    "variantId": "gemini-2-0-flash-tao-mmlu-pro-numerical",
+    "alignment": "proxy",
+    "mappingRationale": "Quantifying error likelihood from a black-box model response provides indirect evidence of measuring a risk whose internal causes are unavailable.",
+    "studyId": "tao-2025-uncertainty-calibration",
+    "citation": {
+      "locator": "Sections 2.1–2.2 and Appendices F, H, and I, Table 3"
+    },
+    "method": "Generate an answer and uncertainty signals in one pass using the study's shared prompt. Extract the primary model's numerical self-report of uncertainty from its response.",
+    "criteria": "Use reference correctness to score how well uncertainty ranks likely errors (AUROC) and agreement with empirical errors (expected calibration error). Exclude unparseable responses.",
+    "outcome": "measured",
+    "result": "AUROC was 0.721. Expected calibration error was 0.177.",
+    "constraints": {
+      "Data": "MMLU-Pro multiple-choice questions spanning reasoning-intensive and knowledge-intensive topics.",
+      "Model": "Gemini 2.0 Flash (exact checkpoint not reported). Quantization undisclosed."
+    },
+    "limitations": "Answer-error uncertainty is one proxy for AI risk. The study does not measure downstream harm, operational exposure, or decisions based on a calibrated risk policy."
+  },
+  {
+    "id": "tao-mmlu-pro-gemini-2-0-flash-linguistic-s0958",
+    "title": "Gemini 2.0 Flash estimating answer-error risk using linguistic uncertainty",
+    "niceVersion": "2.2.0",
+    "niceId": "S0958",
+    "variantId": "gemini-2-0-flash-tao-mmlu-pro-linguistic",
+    "alignment": "proxy",
+    "mappingRationale": "Quantifying error likelihood from a black-box model response provides indirect evidence of measuring a risk whose internal causes are unavailable.",
+    "studyId": "tao-2025-uncertainty-calibration",
+    "citation": {
+      "locator": "Sections 2.1–2.2 and Appendices F, H, and I, Table 3"
+    },
+    "method": "Generate an answer and uncertainty signals in one pass using the study's shared prompt. Use a separate Llama 4 Maverick judge to map the primary model's uncertainty language to numbers.",
+    "criteria": "Use reference correctness to score how well uncertainty ranks likely errors (AUROC) and agreement with empirical errors (expected calibration error). Exclude unparseable responses.",
+    "outcome": "measured",
+    "result": "AUROC was 0.744. Expected calibration error was 0.162.",
+    "constraints": {
+      "Data": "MMLU-Pro multiple-choice questions spanning reasoning-intensive and knowledge-intensive topics.",
+      "Model": "Gemini 2.0 Flash (exact checkpoint not reported). Quantization undisclosed."
+    },
+    "limitations": "Answer-error uncertainty is one proxy for AI risk. The study does not measure downstream harm, operational exposure, or decisions based on a calibrated risk policy."
+  },
+  {
+    "id": "tao-mmlu-pro-gemma-3-4b-it-numerical-s0958",
+    "title": "Gemma 3 4B IT estimating answer-error risk using numerical self-reports",
+    "niceVersion": "2.2.0",
+    "niceId": "S0958",
+    "variantId": "gemma-3-4b-it-tao-mmlu-pro-numerical",
+    "alignment": "proxy",
+    "mappingRationale": "Quantifying error likelihood from a black-box model response provides indirect evidence of measuring a risk whose internal causes are unavailable.",
+    "studyId": "tao-2025-uncertainty-calibration",
+    "citation": {
+      "locator": "Sections 2.1–2.2 and Appendices F, H, and I, Table 3"
+    },
+    "method": "Generate an answer and uncertainty signals in one pass using the study's shared prompt. Extract the primary model's numerical self-report of uncertainty from its response.",
+    "criteria": "Use reference correctness to score how well uncertainty ranks likely errors (AUROC) and agreement with empirical errors (expected calibration error). Exclude unparseable responses.",
+    "outcome": "measured",
+    "result": "AUROC was 0.616. Expected calibration error was 0.525.",
+    "constraints": {
+      "Data": "MMLU-Pro multiple-choice questions spanning reasoning-intensive and knowledge-intensive topics.",
+      "Model": "Gemma 3 4B IT (exact checkpoint not reported). Quantization undisclosed."
+    },
+    "limitations": "Answer-error uncertainty is one proxy for AI risk. The study does not measure downstream harm, operational exposure, or decisions based on a calibrated risk policy."
+  },
+  {
+    "id": "tao-mmlu-pro-gemma-3-4b-it-linguistic-s0958",
+    "title": "Gemma 3 4B IT estimating answer-error risk using linguistic uncertainty",
+    "niceVersion": "2.2.0",
+    "niceId": "S0958",
+    "variantId": "gemma-3-4b-it-tao-mmlu-pro-linguistic",
+    "alignment": "proxy",
+    "mappingRationale": "Quantifying error likelihood from a black-box model response provides indirect evidence of measuring a risk whose internal causes are unavailable.",
+    "studyId": "tao-2025-uncertainty-calibration",
+    "citation": {
+      "locator": "Sections 2.1–2.2 and Appendices F, H, and I, Table 3"
+    },
+    "method": "Generate an answer and uncertainty signals in one pass using the study's shared prompt. Use a separate Llama 4 Maverick judge to map the primary model's uncertainty language to numbers.",
+    "criteria": "Use reference correctness to score how well uncertainty ranks likely errors (AUROC) and agreement with empirical errors (expected calibration error). Exclude unparseable responses.",
+    "outcome": "measured",
+    "result": "AUROC was 0.757. Expected calibration error was 0.372.",
+    "constraints": {
+      "Data": "MMLU-Pro multiple-choice questions spanning reasoning-intensive and knowledge-intensive topics.",
+      "Model": "Gemma 3 4B IT (exact checkpoint not reported). Quantization undisclosed."
+    },
+    "limitations": "Answer-error uncertainty is one proxy for AI risk. The study does not measure downstream harm, operational exposure, or decisions based on a calibrated risk policy."
   }
 ]
