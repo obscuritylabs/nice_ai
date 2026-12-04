@@ -2,227 +2,241 @@
 
 export const statementTypes = /** @type {const} */ (["task", "knowledge", "skill"]);
 export const statementLabels = { task: "Tasks", knowledge: "Knowledge", skill: "Skills" };
-const outcomes = /** @type {const} */ (["measured", "not met", "mixed", "met"]);
-const outcomeLabels = { measured: "Measured", "not met": "Not met", mixed: "Mixed", met: "Met" };
-const outcomeClass = { measured: "measured", "not met": "not-met", mixed: "mixed", met: "met" };
-const outcomeRank = { measured: 0, "not met": 1, mixed: 2, met: 3 };
-const windowMonths = 36;
-
+const ratings = {
+  fit: ["Proxy", "Partial", "Full"],
+  performance: ["Insufficient", "Inconclusive", "Unsatisfactory", "Satisfactory"],
+  proficiency: ["Unrated", "Developing", "Proficient", "Advanced"],
+};
+const dimensions = /** @type {const} */ (["fit", "performance", "proficiency"]);
+const dimensionsLabels = { fit: "Fit", performance: "Performance", proficiency: "Proficiency" };
+const milestones = {
+  fit: "Full fit",
+  performance: "Full fit + Satisfactory",
+  proficiency: "Has a proficiency grade",
+};
+const colors = {
+  fit: ["proxy", "partial", "full"],
+  performance: ["insufficient", "inconclusive", "unsatisfactory", "satisfactory"],
+  proficiency: ["unrated", "developing", "proficient", "advanced"],
+};
 const number = new Intl.NumberFormat();
 const shortMonth = new Intl.DateTimeFormat(undefined, { month: "short", year: "numeric", timeZone: "UTC" });
 const fullMonth = new Intl.DateTimeFormat(undefined, { month: "long", year: "numeric", timeZone: "UTC" });
 
 /** @typedef {typeof statementTypes[number]} StatementType */
-/** @typedef {typeof outcomes[number]} Outcome */
-/** @typedef {{ id: string, kind: StatementType, outcome: Outcome, publicationDate?: string | null, revision?: string | null }} Observation */
+/** @typedef {typeof dimensions[number]} Dimension */
+/** @typedef {{ id: string, kind: StatementType, date: string | null, dateSource: "publication" | "snapshot" | "undated" | "after-cutoff", draft: boolean, fit: string, performance: string, proficiency: string }} AssessmentObservation */
+/** @typedef {Record<StatementType, { covered: number, total: number }>} StatementCoverage */
 
-/** @param {string | null | undefined} value */
-function dateMonth(value) {
-  const match = value?.match(/^(\d{4})-(0[1-9]|1[0-2])(?:-(0[1-9]|[12]\d|3[01]))?$/);
-  if (!match) return undefined;
-  const [, year, month, day] = match;
-  if (day && new Date(`${value}T00:00:00Z`).getUTCDate() !== Number(day)) return undefined;
-  return Number(year) * 12 + Number(month) - 1;
+function emptyCounts() {
+  return { task: [0, 0, 0, 0], knowledge: [0, 0, 0, 0], skill: [0, 0, 0, 0] };
 }
 
-/** @param {Iterable<Observation>} observations */
+/** @param {Iterable<AssessmentObservation>} observations */
 function coverageTimeline(observations, asOf = new Date()) {
   const cutoff = asOf.toISOString().slice(0, 10);
-  const endMonth = asOf.getUTCFullYear() * 12 + asOf.getUTCMonth();
-  const firstMonth = endMonth - windowMonths + 1;
-  /** @type {Map<number, Map<string, Observation>>} */
-  const events = new Map();
-  let latestObservation = firstMonth;
-  let snapshotDates = 0;
+  const end = asOf.getUTCFullYear() * 12 + asOf.getUTCMonth();
+  const first = end - 35;
+  let latest = first;
   let missingDates = 0;
-
+  let afterCutoff = 0;
+  let snapshotDates = 0;
+  let hasDrafts = false;
+  /** @type {Map<number, AssessmentObservation[]>} */
+  const events = new Map();
   for (const observation of observations) {
-    const { id, outcome, publicationDate, revision } = observation;
-    const publicationMonth = dateMonth(publicationDate);
-    const snapshotDate = revision?.match(/(?:^|-)(\d{4}-\d{2}-\d{2})$/)?.[1];
-    const date = publicationMonth === undefined ? snapshotDate : publicationDate;
-    const month = publicationMonth ?? dateMonth(snapshotDate);
-    if (!date || month === undefined) {
+    if (observation.dateSource === "after-cutoff" || (observation.date && observation.date > cutoff)) {
+      afterCutoff++;
+      continue;
+    }
+    if (!observation.date) {
       missingDates++;
       continue;
     }
-    if (date > cutoff) continue;
-    if (publicationMonth === undefined) snapshotDates++;
-
-    const bucket = Math.max(firstMonth, month);
-    latestObservation = Math.max(latestObservation, bucket);
-    /** @type {Map<string, Observation>} */
-    const findings = events.get(bucket) ?? new Map();
-    const existing = findings.get(id);
-    if (!existing || outcomeRank[outcome] > outcomeRank[existing.outcome]) {
-      findings.set(id, observation);
-    }
-    events.set(bucket, findings);
+    if (observation.dateSource === "snapshot") snapshotDates++;
+    if (observation.draft) hasDrafts = true;
+    const [year, month] = observation.date.split("-").map(Number);
+    const bucket = Math.max(first, year * 12 + month - 1);
+    latest = Math.max(latest, bucket);
+    const entries = events.get(bucket) ?? [];
+    entries.push(observation);
+    events.set(bucket, entries);
   }
 
-  /** @type {Map<string, Outcome>} */
-  const best = new Map();
-  const emptyCounts = () => ({ measured: 0, "not met": 0, mixed: 0, met: 0 });
-  const cumulative = { task: emptyCounts(), knowledge: emptyCounts(), skill: emptyCounts() };
+  const best = { fit: new Map(), performance: new Map(), proficiency: new Map() };
+  const cumulative = { fit: emptyCounts(), performance: emptyCounts(), proficiency: emptyCounts() };
+  const reached = { fit: new Set(), performance: new Set(), proficiency: new Set() };
   const months = [];
-  for (let month = firstMonth; month <= endMonth && events.size > 0; month++) {
-    const changes = { task: 0, knowledge: 0, skill: 0 };
-    let newlyMet = 0;
-    for (const [id, { kind, outcome }] of events.get(month) ?? []) {
-      const previous = best.get(id);
-      if (previous !== undefined) {
-        if (outcomeRank[previous] >= outcomeRank[outcome]) continue;
-        cumulative[kind][previous]--;
-        changes[kind]++;
+  for (let month = first; month <= end && events.size; month++) {
+    for (const observation of events.get(month) ?? []) {
+      const { id, kind, fit, performance, proficiency } = observation;
+      if (fit === "Full") {
+        reached.fit.add(id);
+        if (performance === "Satisfactory") reached.performance.add(id);
       }
-      cumulative[kind][outcome]++;
-      if (outcome === "met") newlyMet++;
-      best.set(id, outcome);
+      if (proficiency !== "Unrated") reached.proficiency.add(id);
+      for (const dimension of dimensions) {
+        const rank = ratings[dimension].indexOf(observation[dimension]);
+        const previous = best[dimension].get(id) ?? -1;
+        if (rank <= previous) continue;
+        if (previous >= 0) cumulative[dimension][kind][previous]--;
+        cumulative[dimension][kind][rank]++;
+        best[dimension].set(id, rank);
+      }
     }
     months.push({
-      date: new Date(Date.UTC(Math.floor(month / 12), month % 12)),
-      counts: { task: { ...cumulative.task }, knowledge: { ...cumulative.knowledge }, skill: { ...cumulative.skill } },
-      changes,
-      newlyMet,
-      met: cumulative.task.met + cumulative.knowledge.met + cumulative.skill.met,
+      date: new Date(Date.UTC(Math.floor(month / 12), month % 12, 1)),
+      counts: structuredClone(cumulative),
+      milestones: { fit: reached.fit.size, performance: reached.performance.size, proficiency: reached.proficiency.size },
     });
   }
-
-  return { months, initialIndex: latestObservation - firstMonth, snapshotDates, missingDates };
+  return { months, initialIndex: latest - first, missingDates, afterCutoff, snapshotDates, hasDrafts };
 }
 
-/** @param {number[]} ticks */
-function gridlines(ticks, unit = "") {
-  return ticks.map((tick, index) => `<div class="timeline-gridline" style="top: ${100 * index / (ticks.length - 1)}%">
-    <span>${number.format(tick)}${unit}</span>
-  </div>`).join("");
+/** @param {StatementCoverage} coverage */
+function breakdown(coverage) {
+  return `<details class="timeline-breakdown">
+    <summary>Breakdown by statement type</summary>
+    <table aria-label="Statement coverage and ratings by type">
+      <thead><tr><th scope="col">Rating</th>${statementTypes.map(kind => `<th scope="col">${statementLabels[kind]}</th>`).join("")}</tr></thead>
+      <tbody><tr><th scope="row">With published evidence</th>${statementTypes.map(kind =>
+        `<td>${number.format(coverage[kind].covered)} / ${number.format(coverage[kind].total)}</td>`).join("")}</tr></tbody>
+    </table>
+  </details>`;
 }
 
 /**
  * @param {HTMLElement} container
- * @param {Iterable<Observation>} observations
- * @param {Record<StatementType, number>} totals
+ * @param {Iterable<AssessmentObservation>} observations
+ * @param {StatementCoverage} coverage
  */
-export function renderOutcomeTimeline(container, observations, totals) {
-  const { months, initialIndex, snapshotDates, missingDates } = coverageTimeline(observations);
-  const title = '<h2 id="timeline-title">NICE evaluation outcomes over time</h2>';
+export function renderOutcomeTimeline(container, observations, coverage) {
+  const { months, initialIndex, missingDates, afterCutoff, snapshotDates, hasDrafts } = coverageTimeline(observations);
+  const heading = '<h2 id="timeline-title">NICE evaluation outcomes over time</h2>';
   container.setAttribute("aria-labelledby", "timeline-title");
-  container.className = months.length ? "outcome-timeline" : "timeline-empty";
+  container.className = "outcome-timeline";
+  const omissions = [
+    snapshotDates ? `${number.format(snapshotDates)} ${snapshotDates === 1 ? "assessment uses" : "assessments use"} a dated model snapshot.` : "",
+    missingDates ? `${number.format(missingDates)} ${missingDates === 1 ? "assessment has" : "assessments have"} no usable evidence month.` : "",
+    afterCutoff ? `${number.format(afterCutoff)} ${afterCutoff === 1 ? "assessment falls" : "assessments fall"} after an evidence cutoff or the current date.` : "",
+  ].filter(Boolean).join(" ");
   if (!months.length) {
-    container.innerHTML = `${title}<p class="muted">No findings have a usable publication month or a dated model snapshot.</p>`;
+    container.innerHTML = `${heading}<p class="timeline-note">No assessments have a usable evidence month.</p>
+      ${omissions ? `<p class="timeline-note">${omissions}</p>` : ""}${breakdown(coverage)}`;
     return;
   }
 
   const last = months.length - 1;
-  const total = statementTypes.reduce((sum, kind) => sum + totals[kind], 0);
+  const total = statementTypes.reduce((sum, kind) => sum + coverage[kind].total, 0);
+  const max = Math.max(2, 2 * Math.ceil(Math.max(...Object.values(months[last].milestones)) / 2));
   /** @param {number} index */
   const x = index => 100 * (index + .5) / months.length;
-  const maxMet = Math.max(2, 2 * Math.ceil(months[last].met / 2));
-  /** @param {number} met */
-  const y = met => 100 * (1 - met / maxMet);
-  const metPath = months.map(({ met }, index) => index
-    ? `H${x(index)} V${y(met)}`
-    : `M0 ${y(met)}`).join(" ") + " H100";
-  const middle = months[Math.floor(last / 2)].date;
-  const mobileYear = middle.getUTCFullYear() + Number(middle.getUTCMonth() >= 6);
+  /** @param {number} value */
+  const y = value => 100 * (1 - value / max);
+  const paths = dimensions.map(dimension => {
+    const path = months.map(({ milestones: counts }, i) =>
+      i ? `H${x(i)} V${y(counts[dimension])}` : `M0 ${y(counts[dimension])}`
+    ).join(" ");
+    return `<path class="${dimension}" d="${path} H100"/>`;
+  }).join("");
   const ticks = months.map(({ date }, index) => {
-    const year = date.getUTCFullYear();
     const first = index === 0;
     const end = index === last;
-    const major = first || end || date.getUTCMonth() === 0;
-    const label = first ? `≤ ${shortMonth.format(date)}` : end ? shortMonth.format(date) : year;
-    const labelClass = first ? "first" : end ? "last" : year === mobileYear ? "year mobile-year" : "year";
-    return `<span class="timeline-tick${major ? " major" : ""}" style="left: ${x(index)}%">
-      ${major ? `<span class="timeline-tick-label ${labelClass}">${label}</span>` : ""}
-    </span>`;
+    const major = first || end || (date.getUTCMonth() === 0 && index > 3 && index < last - 3);
+    return `<i class="timeline-tick${first ? " first" : ""}${end ? " last" : ""}" style="left:${x(index)}%">${major
+      ? `<span>${first ? "≤ " + shortMonth.format(date) : end ? shortMonth.format(date) : date.getUTCFullYear()}</span>` : ""}</i>`;
   }).join("");
-  const legend = outcomes.map(outcome => `<li><i class="timeline-swatch ${outcomeClass[outcome]}" aria-hidden="true"></i>
-    ${outcomeLabels[outcome]}</li>`).join("");
-  const stacks = statementTypes.map(kind => `<div>
-    <h3>${statementLabels[kind]}</h3>
-    <div class="timeline-plot" aria-hidden="true">
-      ${gridlines([100, 50, 0], "%")}
-      <div class="timeline-stacks">${months.map(({ counts }) => `<div class="timeline-stack">
-        ${outcomes.filter(outcome => counts[kind][outcome] > 0).map(outcome =>
-          `<i class="${outcomeClass[outcome]}" style="height: ${100 * counts[kind][outcome] / totals[kind]}%"></i>`).join("")}
-      </div>`).join("")}</div>
-      <i class="timeline-guide"></i>
-    </div>
-  </div>`).join("");
 
-  container.innerHTML = `${title}
-    <div class="timeline-frame">
-      <div class="timeline-plots">
-        <div class="timeline-heading">
-          <h3>Statements with a Met result</h3>
-          <span class="muted"></span>
-        </div>
-        <div class="timeline-plot timeline-met-plot" aria-hidden="true">
-          ${gridlines([maxMet, maxMet / 2, 0])}
-          <svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="${metPath}"/></svg>
-          <i class="timeline-guide"></i>
-          <i class="timeline-marker"></i>
-        </div>
-        <div class="timeline-heading">
-          <h3>Strongest outcome by statement type</h3>
-          <span class="muted">Share of all statements</span>
-        </div>
-        <ul class="timeline-legend">${legend}</ul>
-        ${stacks}
-        <input class="timeline-slider" type="range" min="0" max="${last}" aria-label="Select publication month">
+  container.innerHTML = `<div class="timeline-heading">
+      <div>${heading}<p class="timeline-note">${hasDrafts ? "Includes draft assessments · " : ""}Cumulative statements</p></div>
+      <div class="timeline-month">
+        <label for="timeline-month-slider">Evidence month</label>
+        <output for="timeline-month-slider"></output>
+        <input id="timeline-month-slider" type="range" min="0" max="${last}" step="1" aria-label="Select evidence month">
       </div>
-      <div class="timeline-axis" aria-hidden="true">${ticks}</div>
     </div>
+    <ul class="timeline-line-legend" aria-label="Cumulative milestones">${dimensions.map(dimension =>
+      `<li><i class="timeline-${dimension}" aria-hidden="true"></i>${milestones[dimension]} <strong></strong></li>`).join("")}</ul>
+    <div class="timeline-plot" role="img">
+      <div aria-hidden="true">${[max, max / 2, 0].map(value =>
+        `<div class="timeline-gridline" style="top:${y(value)}%"><span>${number.format(value)}</span></div>`).join("")}</div>
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${paths}</svg>
+      <i class="timeline-guide" aria-hidden="true"></i>
+      <div aria-hidden="true">${dimensions.map(dimension => `<i class="timeline-marker timeline-${dimension}"></i>`).join("")}</div>
+    </div>
+    <div class="timeline-axis" aria-hidden="true">${ticks}</div>
     <div class="timeline-readout">
-      <h3></h3>
-      <table aria-label="Strongest outcomes and monthly changes">
-        <thead><tr>
-          <th scope="col">Type</th>
-          ${outcomes.map(outcome => `<th scope="col">${outcomeLabels[outcome]}</th>`).join("")}
-          <th scope="col" aria-label="Moved to a stronger outcome">Moved</th>
-        </tr></thead>
-        <tbody></tbody>
-      </table>
+      <div class="timeline-heading"><h3>Ratings at the selected month</h3><span>One rating per statement per row</span></div>
+      <div class="timeline-scale" aria-hidden="true"><span>0%</span><span>50%</span><span>100%</span></div>
+      <div class="timeline-ratings"></div>
+      <p class="timeline-note timeline-undated"><i aria-hidden="true"></i> <span></span></p>
     </div>
-    <p class="timeline-note muted">Met means a mapped evaluation met its criteria under the reported conditions.
-      The last column counts previously covered statements that moved to a stronger outcome that month.</p>
-    ${snapshotDates || missingDates ? `<p class="timeline-note muted">
-      ${snapshotDates ? `${number.format(snapshotDates)} ${snapshotDates === 1 ? "finding uses" : "findings use"} a dated model snapshot. ` : ""}
-      ${missingDates ? `${number.format(missingDates)} ${missingDates === 1
-        ? "finding without a usable month is" : "findings without a usable month are"} omitted from the timeline.` : ""}
-    </p>` : ""}`;
+    ${breakdown(coverage)}
+    <p class="timeline-note">Milestones can overlap. Insufficient includes assessments awaiting rubric calibration.</p>
+    <p class="timeline-note">Full fit + Satisfactory requires both ratings on the same evaluation.</p>
+    ${omissions ? `<p class="timeline-note">${omissions}</p>` : ""}`;
 
-  const plots = /** @type {HTMLElement} */ (container.querySelector(".timeline-plots"));
-  const metCount = /** @type {HTMLElement} */ (plots.querySelector(".timeline-heading .muted"));
-  const marker = /** @type {HTMLElement} */ (plots.querySelector(".timeline-marker"));
-  const slider = /** @type {HTMLInputElement} */ (plots.querySelector(".timeline-slider"));
-  const readout = /** @type {HTMLElement} */ (container.querySelector(".timeline-readout h3"));
-  const rows = /** @type {HTMLTableSectionElement} */ (container.querySelector(".timeline-readout tbody"));
+  const plot = /** @type {HTMLElement} */ (container.querySelector(".timeline-plot"));
+  const slider = /** @type {HTMLInputElement} */ (container.querySelector(".timeline-month input"));
+  const output = /** @type {HTMLOutputElement} */ (container.querySelector(".timeline-month output"));
+  const legendCounts = container.querySelectorAll(".timeline-line-legend strong");
+  const markers = /** @type {NodeListOf<HTMLElement>} */ (plot.querySelectorAll(".timeline-marker"));
+  const ratingRows = /** @type {HTMLElement} */ (container.querySelector(".timeline-ratings"));
+  const undated = /** @type {HTMLElement} */ (container.querySelector(".timeline-undated span"));
+  const table = /** @type {HTMLTableElement} */ (container.querySelector(".timeline-breakdown table"));
+  const parts = table.createTBody();
+  let selected = -1;
 
   /** @param {number} index */
   function selectMonth(index) {
-    const { date, met, counts, changes, newlyMet } = months[index];
-    const label = `${index === 0 ? "Through " : ""}${fullMonth.format(date)}`;
+    if (index === selected) return;
+    selected = index;
+    const month = months[index];
+    const label = `${index === 0 ? "Through " : ""}${fullMonth.format(month.date)}`;
     slider.valueAsNumber = index;
     slider.setAttribute("aria-valuetext", label);
-    plots.style.setProperty("--timeline-month", `${x(index)}%`);
-    marker.style.top = `${y(met)}%`;
-    metCount.textContent = `${number.format(met)} of ${number.format(total)}`;
-    readout.textContent = `${label} · ${number.format(newlyMet)} newly Met`;
-    rows.innerHTML = statementTypes.map(kind => `<tr><th scope="row">${statementLabels[kind]}</th>
-      ${outcomes.map(outcome => `<td${outcome === "met" ? ' class="timeline-met-count"' : ""}>${number.format(counts[kind][outcome])}</td>`).join("")}
-      <td>${index === 0 ? "—" : number.format(changes[kind])}</td></tr>`).join("");
+    output.value = label;
+    plot.style.setProperty("--timeline-month", `${x(index)}%`);
+    dimensions.forEach((dimension, position) => {
+      const count = month.milestones[dimension];
+      legendCounts[position].textContent = number.format(count);
+      markers[position].style.top = `${y(count)}%`;
+    });
+    plot.setAttribute("aria-label", `Cumulative milestones for ${label}. ${dimensions
+      .map(dimension => `${milestones[dimension]}: ${number.format(month.milestones[dimension])}`).join(". ")}.`);
+
+    const evaluated = statementTypes.reduce((sum, kind) => sum + month.counts.fit[kind].reduce((a, b) => a + b, 0), 0);
+    undated.textContent = `${number.format(total - evaluated)} of ${number.format(total)} statements had no dated rating by this month.`;
+    ratingRows.innerHTML = dimensions.map(dimension => {
+      const categories = ratings[dimension].map((rating, i) => ({
+        rating,
+        color: colors[dimension][i],
+        count: statementTypes.reduce((sum, kind) => sum + month.counts[dimension][kind][i], 0),
+      })).reverse();
+      const summary = categories.map(({ rating, count }) => `${rating}: ${number.format(count)}`).join(". ");
+      return `<div class="timeline-rating">
+        <h4>${dimensionsLabels[dimension]}</h4>
+        <div class="timeline-bar" role="img" aria-label="${dimensionsLabels[dimension]}. ${summary}. Without dated rating: ${number.format(total - evaluated)}.">
+          ${categories.map(({ color, count }) => `<i class="${color}" style="width:${100 * count / (total || 1)}%" aria-hidden="true"></i>`).join("")}
+        </div>
+        <ul class="timeline-counts" aria-label="${dimensionsLabels[dimension]} counts">${categories.map(({ rating, color, count }) =>
+          `<li><i class="${color}" aria-hidden="true"></i>${rating} <strong>${number.format(count)}</strong></li>`).join("")}</ul>
+      </div>`;
+    }).join("");
+    parts.innerHTML = dimensions.map(dimension => `<tr class="timeline-dimension"><th colspan="4">${dimensionsLabels[dimension]}</th></tr>
+      ${ratings[dimension].map((rating, i) => ({ rating, i })).reverse().map(({ rating, i }) => `<tr>
+        <th scope="row">${rating}</th>${statementTypes.map(kind => `<td>${number.format(month.counts[dimension][kind][i])}</td>`).join("")}</tr>`).join("")}`).join("");
   }
 
   /** @param {PointerEvent} event */
   function selectAtPointer(event) {
-    const { left, width } = plots.getBoundingClientRect();
+    const { left, width } = plot.getBoundingClientRect();
     const index = Math.floor((event.clientX - left) * months.length / width);
     selectMonth(Math.max(0, Math.min(last, index)));
   }
 
   slider.addEventListener("input", () => selectMonth(slider.valueAsNumber));
-  plots.addEventListener("pointerdown", selectAtPointer);
-  plots.addEventListener("pointermove", event => { if (event.pointerType === "mouse") selectAtPointer(event); });
+  plot.addEventListener("pointerdown", selectAtPointer);
+  plot.addEventListener("pointermove", event => { if (event.pointerType === "mouse") selectAtPointer(event); });
   selectMonth(initialIndex);
 }

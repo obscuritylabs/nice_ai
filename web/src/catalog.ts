@@ -1,3 +1,5 @@
+import type { AssessmentObservation } from "./outcome-timeline";
+
 export const kinds = {
   category: "Category",
   work_role: "Work role",
@@ -80,6 +82,7 @@ type CatalogIndex = {
   studies: (Study & { id: string })[];
   alignments: Alignment[];
   evidence: Evidence[];
+  assessments?: AssessmentObservation[];
   chunks: string[];
 };
 
@@ -210,6 +213,7 @@ export async function loadCatalog() {
 
   return {
     version: raw.version, niceSource: raw.niceSource, workbookSource: raw.workbookSource, studies: raw.studies,
+    assessments: raw.assessments ?? [],
     nodes, legacyNiceLinks, models, variants, records, byStatement, byVariant, byTaskAlignment, byStatementAlignment,
     relatedEvidence, coverageByKind, uncovered, proxyOnly, nodeCounts, modelCounts, variantCounts, evidenceTerms, loadFinding, loadCard,
   };

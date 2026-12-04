@@ -668,18 +668,7 @@ function renderRoute(refreshResults = true) {
   overview.hidden = view !== "overview";
   workspace.hidden = view === "overview";
   if (view === "overview") {
-    const totals = { task: 0, knowledge: 0, skill: 0 };
-    for (const node of data.nodes.values()) {
-      if (evidenceTypes.has(node.element_type)) totals[node.element_type]++;
-    }
-    const observations = Array.from(data.records.values(), record => ({
-      id: record.niceId,
-      kind: data.nodes.get(record.niceId).element_type,
-      outcome: record.outcome,
-      publicationDate: record.citation.date,
-      revision: data.variants.get(record.variantId).revision,
-    }));
-    renderOutcomeTimeline(overview, observations, totals);
+    renderOutcomeTimeline(overview, data.assessments, data.coverageByKind);
     return;
   }
   search.value = filters[view];
@@ -689,20 +678,27 @@ function renderRoute(refreshResults = true) {
 }
 
 function readCatalogData() {
-  return ["nice-data", "model-data", "evidence-data", "alignment-data"].map(id => {
+  return ["nice-data", "model-data", "evidence-data", "alignment-data", "assessment-data"].map(id => {
     return JSON.parse(document.getElementById(id).textContent);
   });
 }
 
-function load(raw) {
-  data = catalog(...raw);
+function load([nice, models, evidence, workbook, assessments]) {
+  data = catalog(nice, models, evidence, workbook);
+  data.assessments = assessments;
+  data.coverageByKind = Object.fromEntries(statementTypes.map(kind => [kind, { total: 0, covered: 0 }]));
   let uncovered = 0;
   let proxyOnly = 0;
   for (const node of data.nodes.values()) {
     if (!evidenceTypes.has(node.element_type)) continue;
+    const coverage = data.coverageByKind[node.element_type];
+    coverage.total++;
     const records = data.byStatement.get(node.element_identifier) ?? [];
     if (!records.length) uncovered++;
-    else if (records.every(record => record.alignment === "proxy")) proxyOnly++;
+    else {
+      coverage.covered++;
+      if (records.every(record => record.alignment === "proxy")) proxyOnly++;
+    }
   }
   document.querySelector("#coverage").textContent =
     `Across all NICE tasks, knowledge, and skills, ${uncovered} have no findings and ${proxyOnly} have only proxy mappings. ` +
@@ -828,6 +824,9 @@ try {
 
 <script id="alignment-data" type="application/json">
 {{alignments}}
+</script>
+<script id="assessment-data" type="application/json">
+{{assessments}}
 </script>
 </body>
 </html>

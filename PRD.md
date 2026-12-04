@@ -42,33 +42,40 @@ and cite published evidence.
 - The hosted landing page shows counts of findings, distinct studies cited by
   those findings, and distinct evaluated variants. It links to Evidence, NICE
   framework, and Models.
-- For each of Task, Knowledge, and Skill, the overview reports the number of
-  statements with at least one finding and the total in the pinned NICE release.
-  A statement contributes once, regardless of how many findings it has.
+- The overview's statement-type breakdown reports the number of Tasks,
+  Knowledge statements, and Skills with a finding and their respective totals
+  in the pinned NICE release. A statement contributes once, regardless of how
+  many findings it has.
 
 ### FR-002 — Monthly evaluation outcomes
 
 **Status:** Implemented
 
-- The overview offers a selectable monthly history. It shows the cumulative
-  count of statements with a Met result and the strongest outcome by statement
-  type as a share of all statements of that type. The selected month shows the
-  outcome counts, how many statements first reached Met, and how many
-  previously covered statements moved to a stronger outcome.
-- Count each statement at most once per month. Across all findings up to that
-  month, the priority is Met, Mixed, Not met, then Measured. Later weaker
-  observations leave the cumulative outcome unchanged.
+- The hosted and offline overviews show two charts with a shared evidence-month
+  control. One chart overlays three cumulative NICE statement counts for
+  Full fit, Full fit and Satisfactory on the same evaluation, and any
+  Proficiency grade. The other shows one stacked bar for each of Fit,
+  Performance, and Proficiency at the selected month. Each bar uses all
+  statements as its denominator and identifies those without a dated rating.
+- Count a statement once per dimension up to the selected month, regardless of
+  how many findings or configurations it has. The strongest available ratings
+  follow these orders, from first to last:
+  Full, Partial, Proxy for Fit. Satisfactory, Unsatisfactory, Inconclusive,
+  Insufficient for Performance. Advanced, Proficient, Developing, Unrated for
+  Proficiency. The chart legend and expandable statement-type table show exact
+  counts, including ratings with no visible segment.
 - Given at least one usable observation, the hosted and offline overviews show
   36 consecutive calendar months ending in the current UTC month when opened.
   The first bucket includes all usable observations through its month, and the
   latest month with a usable observation is selected initially. If every
   observation predates the window, the first visible month is selected.
-- Use the study's publication month when available. Use a dated model snapshot
-  only as a fallback. Disclose use of that fallback and omissions for findings
-  with neither usable date. Exclude future observations. Show an empty state
-  when there are no usable observations. Findings remain available in the catalog
-  regardless of their inclusion in the timeline.
-- Explain that Met refers to the reported evaluation criteria and conditions.
+- Date milestones to the qualifying evidence. Use a study's publication month
+  when available and a dated model snapshot as a fallback. Disclose fallback
+  use and omissions for unavailable dates or the evidence cutoff. Exclude future
+  observations and show an empty state if no usable assessments exist.
+- Label any draft assessments included and explain the combined Fit and
+  Performance milestone. Studies' reported outcomes remain available in
+  finding details.
 
 ### FR-003 — Browse the NICE Framework
 
