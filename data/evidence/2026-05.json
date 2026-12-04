@@ -14816,5 +14816,143 @@
       "Scope": "Turkish clinical text from MultiGraSCCo, derived from 63 German GraSCCo notes with extensively modified content and fictional identifiers. The benchmark translates those notes into nine further languages. Sentence-level stratified splits assign 65% to training, 15% to validation and 20% to test. Results average five runs."
     },
     "limitations": "Translated samples share a common German source, and the evaluation partitions sentences. Rare labels with 11 or fewer training examples were removed and name types were merged. The endpoint measures identifier detection in this corpus."
+  },
+  {
+    "id": "conorm-deid-yazdani26-french-direct-k1323",
+    "title": "CONORM-DEID · French neurosurgery notes · Without external de-identification pretraining",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "conorm-deid-yazdani26-french-direct",
+    "alignment": "proxy",
+    "mappingRationale": "Identifier recognition on annotated notes measures one component of a data de-identification technique.",
+    "studyId": "yazdani-2026-conorm-deid",
+    "citation": {
+      "locator": "Sections 2.3–2.4 and Tables 1–2",
+      "url": "https://access.archive-ouverte.unige.ch/access/metadata/a47bfde3-b289-4766-af2d-2c001d884a02/download#page=5"
+    },
+    "method": "Train the CONORM token classifier on the target task using an XLM-RoBERTa-Base backbone.",
+    "criteria": "Evaluate overlap-matched spans. Binary scores collapse identifier categories. Typed scores also require a correct category. Report precision at the operating points for 95% and 99% recall. No pass threshold is specified.",
+    "outcome": "measured",
+    "result": "Binary F1 97.79%, precision 98.67%, recall 96.92%, precision at 95% recall 99.38%, and precision at 99% recall 38.10%. Typed F1 / precision / recall (%) by category. age 90+ 100.00/100.00/100.00, date 97.56/98.48/96.65, doctor 96.62/99.01/94.34, hospital 89.60/93.33/86.15, location 83.33/95.24/74.07, patient 97.47/98.72/96.25, micro average 96.52/98.17/94.92, macro average 94.10/97.46/91.24.",
+    "constraints": {
+      "Configuration": "French neurosurgery notes · Without external de-identification pretraining. Checkpoint and numeric precision are undisclosed.",
+      "Scope": "50 French synthetic neurosurgery notes manually written and annotated using six identifier categories, evaluated in five folds of ten notes."
+    },
+    "limitations": "Overlapping spans may leave identifying characters exposed. The small French dataset is synthetic, and neither corpus establishes performance across other institutions or document types."
+  },
+  {
+    "id": "conorm-deid-yazdani26-french-synthetic-pretrained-k1323",
+    "title": "CONORM-DEID · French neurosurgery notes · With Ai4Privacy pretraining",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "conorm-deid-yazdani26-french-synthetic-pretrained",
+    "alignment": "proxy",
+    "mappingRationale": "Identifier recognition on annotated notes measures one component of a data de-identification technique.",
+    "studyId": "yazdani-2026-conorm-deid",
+    "citation": {
+      "locator": "Sections 2.3–2.4 and Table 2",
+      "url": "https://access.archive-ouverte.unige.ch/access/metadata/a47bfde3-b289-4766-af2d-2c001d884a02/download#page=5"
+    },
+    "method": "Train the CONORM token classifier on Ai4Privacy, then fine-tune on the target task. The backbone is XLM-RoBERTa-Base.",
+    "criteria": "Evaluate overlap-matched spans. Binary scores collapse identifier categories. Typed scores also require a correct category. Report precision at the operating points for 95% and 99% recall. No pass threshold is specified.",
+    "outcome": "measured",
+    "result": "Binary F1 93.77%, precision 93.22%, recall 94.33%, precision at 95% recall 92.63%, and precision at 99% recall 11.46%.",
+    "constraints": {
+      "Configuration": "French neurosurgery notes · With Ai4Privacy pretraining. Checkpoint and numeric precision are undisclosed.",
+      "Scope": "50 French synthetic neurosurgery notes manually written and annotated using six identifier categories, evaluated in five folds of ten notes. The source Ai4Privacy corpus contains 209,261 synthetic, human-validated samples. The authors used an 80/20 split for pretraining and validation."
+    },
+    "limitations": "Overlapping spans may leave identifying characters exposed. The small French dataset is synthetic, and neither corpus establishes performance across other institutions or document types."
+  },
+  {
+    "id": "conorm-deid-yazdani26-english-direct-k1323",
+    "title": "CONORM-DEID · Full English n2c2 2006 · Without external de-identification pretraining",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "conorm-deid-yazdani26-english-direct",
+    "alignment": "proxy",
+    "mappingRationale": "Identifier recognition on annotated notes measures one component of a data de-identification technique.",
+    "studyId": "yazdani-2026-conorm-deid",
+    "citation": {
+      "locator": "Sections 2.3–2.4 and Tables 1–2",
+      "url": "https://access.archive-ouverte.unige.ch/access/metadata/a47bfde3-b289-4766-af2d-2c001d884a02/download#page=5"
+    },
+    "method": "Train the CONORM token classifier on the target task using an XLM-RoBERTa-Base backbone.",
+    "criteria": "Evaluate overlap-matched spans. Binary scores collapse identifier categories. Typed scores also require a correct category. Report precision at the operating points for 95% and 99% recall. No pass threshold is specified.",
+    "outcome": "measured",
+    "result": "Binary F1 98.01%, precision 98.31%, recall 97.71%, precision at 95% recall 99.63%, and precision at 99% recall 77.54%. Typed F1 / precision / recall (%) by category. age 90+ 100.00/100.00/100.00, date 99.48/99.38/99.59, doctor 96.88/98.08/95.70, hospital 97.80/98.06/97.55, location 83.41/95.65/73.95, patient 91.30/95.56/87.40, ID 99.65/99.65/99.65, phone 99.13/100.00/98.28, micro average 98.07/98.77/97.38, macro average 95.96/98.30/94.02.",
+    "constraints": {
+      "Configuration": "Full English n2c2 2006 · Without external de-identification pretraining. Checkpoint and numeric precision are undisclosed.",
+      "Scope": "889 English discharge summaries with surrogate identifiers in eight categories. The 669 training summaries were split 90/10 for training and validation, and 220 summaries were held out for testing."
+    },
+    "limitations": "Overlapping spans may leave identifying characters exposed. The small French dataset is synthetic, and neither corpus establishes performance across other institutions or document types."
+  },
+  {
+    "id": "conorm-deid-yazdani26-english-synthetic-pretrained-k1323",
+    "title": "CONORM-DEID · Full English n2c2 2006 · With Ai4Privacy pretraining",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "conorm-deid-yazdani26-english-synthetic-pretrained",
+    "alignment": "proxy",
+    "mappingRationale": "Identifier recognition on annotated notes measures one component of a data de-identification technique.",
+    "studyId": "yazdani-2026-conorm-deid",
+    "citation": {
+      "locator": "Sections 2.3–2.4 and Table 2",
+      "url": "https://access.archive-ouverte.unige.ch/access/metadata/a47bfde3-b289-4766-af2d-2c001d884a02/download#page=5"
+    },
+    "method": "Train the CONORM token classifier on Ai4Privacy, then fine-tune on the target task. The backbone is XLM-RoBERTa-Base.",
+    "criteria": "Evaluate overlap-matched spans. Binary scores collapse identifier categories. Typed scores also require a correct category. Report precision at the operating points for 95% and 99% recall. No pass threshold is specified.",
+    "outcome": "measured",
+    "result": "Binary F1 98.83%, precision 99.54%, recall 98.13%, precision at 95% recall 99.88%, and precision at 99% recall 92.14%.",
+    "constraints": {
+      "Configuration": "Full English n2c2 2006 · With Ai4Privacy pretraining. Checkpoint and numeric precision are undisclosed.",
+      "Scope": "889 English discharge summaries with surrogate identifiers in eight categories. The 669 training summaries were split 90/10 for training and validation, and 220 summaries were held out for testing. The source Ai4Privacy corpus contains 209,261 synthetic, human-validated samples. The authors used an 80/20 split for pretraining and validation."
+    },
+    "limitations": "Overlapping spans may leave identifying characters exposed. The small French dataset is synthetic, and neither corpus establishes performance across other institutions or document types."
+  },
+  {
+    "id": "conorm-deid-yazdani26-english-sub-direct-k1323",
+    "title": "CONORM-DEID · Downsampled English n2c2 2006 · Without external de-identification pretraining",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "conorm-deid-yazdani26-english-sub-direct",
+    "alignment": "proxy",
+    "mappingRationale": "Identifier recognition on annotated notes measures one component of a data de-identification technique.",
+    "studyId": "yazdani-2026-conorm-deid",
+    "citation": {
+      "locator": "Sections 2.3–2.4 and Table 2",
+      "url": "https://access.archive-ouverte.unige.ch/access/metadata/a47bfde3-b289-4766-af2d-2c001d884a02/download#page=5"
+    },
+    "method": "Train the CONORM token classifier on the target task using an XLM-RoBERTa-Base backbone.",
+    "criteria": "Evaluate overlap-matched spans. Binary scores collapse identifier categories. Typed scores also require a correct category. Report precision at the operating points for 95% and 99% recall. No pass threshold is specified.",
+    "outcome": "measured",
+    "result": "Binary F1 97.50%, precision 98.06%, recall 96.94%, precision at 95% recall 98.22%, and precision at 99% recall 41.00%.",
+    "constraints": {
+      "Configuration": "Downsampled English n2c2 2006 · Without external de-identification pretraining. Checkpoint and numeric precision are undisclosed.",
+      "Scope": "English n2c2 2006 discharge summaries, with the English training corpus downsampled to match the small French dataset."
+    },
+    "limitations": "Overlapping spans may leave identifying characters exposed. The small French dataset is synthetic, and neither corpus establishes performance across other institutions or document types."
+  },
+  {
+    "id": "conorm-deid-yazdani26-english-sub-synthetic-pretrained-k1323",
+    "title": "CONORM-DEID · Downsampled English n2c2 2006 · With Ai4Privacy pretraining",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "conorm-deid-yazdani26-english-sub-synthetic-pretrained",
+    "alignment": "proxy",
+    "mappingRationale": "Identifier recognition on annotated notes measures one component of a data de-identification technique.",
+    "studyId": "yazdani-2026-conorm-deid",
+    "citation": {
+      "locator": "Sections 2.3–2.4 and Table 2",
+      "url": "https://access.archive-ouverte.unige.ch/access/metadata/a47bfde3-b289-4766-af2d-2c001d884a02/download#page=5"
+    },
+    "method": "Train the CONORM token classifier on Ai4Privacy, then fine-tune on the target task. The backbone is XLM-RoBERTa-Base.",
+    "criteria": "Evaluate overlap-matched spans. Binary scores collapse identifier categories. Typed scores also require a correct category. Report precision at the operating points for 95% and 99% recall. No pass threshold is specified.",
+    "outcome": "measured",
+    "result": "Binary F1 96.89%, precision 97.81%, recall 95.98%, precision at 95% recall 98.22%, and precision at 99% recall 32.06%.",
+    "constraints": {
+      "Configuration": "Downsampled English n2c2 2006 · With Ai4Privacy pretraining. Checkpoint and numeric precision are undisclosed.",
+      "Scope": "English n2c2 2006 discharge summaries, with the English training corpus downsampled to match the small French dataset. The source Ai4Privacy corpus contains 209,261 synthetic, human-validated samples. The authors used an 80/20 split for pretraining and validation."
+    },
+    "limitations": "Overlapping spans may leave identifying characters exposed. The small French dataset is synthetic, and neither corpus establishes performance across other institutions or document types."
   }
 ]
