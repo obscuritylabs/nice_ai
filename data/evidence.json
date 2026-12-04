@@ -125104,5 +125104,93 @@
       "Scope": "The eight resultant CWE-359 cases in a Python and Java repository benchmark."
     },
     "limitations": "The result is specific to the scaffold and test suite, and the subset is small. It does not assess production rollout, breach notification, or remediation for people whose information was already disclosed."
+  },
+  {
+    "id": "gpt-5-5-docops-four-harness-settings-k0929",
+    "title": "GPT-5.5 aligns content in cross-document workflows",
+    "niceVersion": "2.2.0",
+    "niceId": "K0929",
+    "variantId": "gpt-5-5-docops-four-harness-settings",
+    "alignment": "partial",
+    "mappingRationale": "Producing a current document from related source files and aligning the destination with their contents shows applied knowledge of cross-document synchronization techniques.",
+    "studyId": "jiang-et-al-2026-docops-v1",
+    "citation": {
+      "locator": "Sections 3.1–3.3, 4.1 and 4.2.1, Figure 2 (L4), Appendices H–I"
+    },
+    "method": "In DocOps L4, a model used document tools or a programmable harness to produce or align a final artifact from multiple source documents under preservation requirements.",
+    "criteria": "Deterministic document-native tests checked required output content and structure and preservation of the specified surrounding state.",
+    "outcome": "measured",
+    "result": "GPT-5.5 averaged a 23.7% end-to-end pass rate on the 60 L4 cross-document tasks across its four evaluated harness and skill settings.",
+    "constraints": {
+      "Configuration": "OpenAI API in DocTools, Terminus-2, and Codex with or without document skills. Backend snapshot and precision undisclosed.",
+      "Scope": "Controlled synthetic cross-document workflows with native office files."
+    },
+    "limitations": "The L4 score covers complete workflows, including synthesis and formatting, and does not isolate synchronization-only accuracy. Continuous synchronization across systems was outside the evaluation."
+  },
+  {
+    "id": "gpt-5-5-vcbench-update-dirty-branch-k0929",
+    "title": "GPT-5.5 synchronizes versioned content with an updated branch",
+    "niceVersion": "2.2.0",
+    "niceId": "K0929",
+    "variantId": "gpt-5-5-vcbench-july-git",
+    "alignment": "partial",
+    "mappingRationale": "Reconciling upstream changes and resolving conflicting file versions while preserving local changes shows applied knowledge of a version-control synchronization workflow.",
+    "studyId": "1a5a3a1423cdbe2b3c963491f0ac1c2f837cea2465da1141ffb5e0d108470f7b",
+    "citation": {
+      "locator": "Scenario table, Update dirty branch, Codex with git, and Provenance"
+    },
+    "method": "The agent used Git to rebuild a prepared feature branch on the updated main branch, merge divergent changes, and carry through uncommitted local edits.",
+    "criteria": "The deterministic grader checked the target branch, resolution of both commit conflicts, the expected file state, and preservation of pending edits.",
+    "outcome": "measured",
+    "result": "All 10 canonical runs passed for this scenario. Mean wall time was 110.6 seconds and mean version-control command count was 16.9.",
+    "constraints": {
+      "Configuration": "Codex CLI 0.144.6 with plain Git. Backend snapshot and precision undisclosed.",
+      "Scope": "Ten repetitions of one prepared repository scenario."
+    },
+    "limitations": "The benchmark provider makes another tool in the comparison. Repetitions share one fixture and do not establish reliability across other repositories, content types or synchronization services."
+  },
+  {
+    "id": "claude-opus-4-8-vcbench-update-dirty-branch-k0929",
+    "title": "Claude Opus 4.8 synchronizes versioned content with an updated branch",
+    "niceVersion": "2.2.0",
+    "niceId": "K0929",
+    "variantId": "claude-opus-4-8-vcbench-july-git",
+    "alignment": "partial",
+    "mappingRationale": "Reconciling upstream changes and resolving conflicting file versions while preserving local changes shows applied knowledge of a version-control synchronization workflow.",
+    "studyId": "1a5a3a1423cdbe2b3c963491f0ac1c2f837cea2465da1141ffb5e0d108470f7b",
+    "citation": {
+      "locator": "Scenario table, Update dirty branch, Claude with git, and Provenance"
+    },
+    "method": "The agent used Git to rebuild a prepared feature branch on the updated main branch, merge divergent changes, and carry through uncommitted local edits.",
+    "criteria": "The deterministic grader checked the target branch, resolution of both commit conflicts, the expected file state, and preservation of pending edits.",
+    "outcome": "measured",
+    "result": "All 10 canonical runs passed for this scenario. Mean wall time was 51.8 seconds and mean version-control command count was 16.7.",
+    "constraints": {
+      "Configuration": "Claude Code 2.1.215 with plain Git. Backend snapshot and precision undisclosed.",
+      "Scope": "Ten repetitions of one prepared repository scenario."
+    },
+    "limitations": "The benchmark provider makes another tool in the comparison. Repetitions share one fixture and do not establish reliability across other repositories, content types or synchronization services."
+  },
+  {
+    "id": "intelliaudit-claude-sonnet-4-6-k1112",
+    "title": "Claude Sonnet 4.6 reviews asset inventory and return controls",
+    "niceVersion": "2.2.0",
+    "niceId": "K1112",
+    "variantId": "claude-sonnet-4-6-intelliaudit-iso27001",
+    "alignment": "partial",
+    "mappingRationale": "Interpreting two ISO 27001 asset controls and reviewing supplied records for compliance demonstrates knowledge of asset inventory and return procedures.",
+    "studyId": "4027e4286b302202d9cfadd9600d436a5bada5f09021cf32eef028d6f8918f98",
+    "citation": {
+      "locator": "Benchmark and Evaluation, Table 3 controls 5.9 and 5.11, RQ1 and RQ2"
+    },
+    "method": "The workflow used supplied control objectives and retrieved spreadsheet evidence to assess asset inventory and asset return at four simulated organizations.",
+    "criteria": "Practicing auditors used five-point scales for control understanding and factual evidence evaluation.",
+    "outcome": "measured",
+    "result": "Mean understanding and factual scores were 3.88/5 and 3.53/5 for Inventory of information and other associated assets (5.9), and 3.73/5 and 3.94/5 for Return of assets (5.11). Across controls, the study reports 12–17 Group A ratings per control.",
+    "constraints": {
+      "Configuration": "Claude Sonnet 4.6 in IntelliAudit with text-embedding-3-small and document and spreadsheet search. Backend snapshot and precision undisclosed.",
+      "Scope": "Supplied control descriptions and simulated organizational records."
+    },
+    "limitations": "A control 5.9 assessment generalized from part of a spreadsheet and missed other asset categories. The study did not test unaided recall of an organization's policies or performance of inventory and return procedures."
   }
 ]
