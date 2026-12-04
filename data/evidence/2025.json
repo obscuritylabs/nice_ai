@@ -29944,5 +29944,1500 @@
       "Scope": "Original SPY legal questions and medical consultations, with generated documents and artificial PII. Labels distinguish author PII from other mentions of the same entity types. The UniNER comparison assesses only the Name category."
     },
     "limitations": "Section 5.3 cites standard token-classification metrics. The paper leaves boundary matching details, the exact checkpoint or package revision, and quantization unspecified. The general person extraction prompt also picks up names unrelated to the author, which the paper identifies as a source of low precision."
+  },
+  {
+    "id": "bert-ner-prvl-unspecified-prvl25-bert-span-k1323",
+    "title": "BERT-NER span-correct redaction in PRvL (baseline)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "bert-ner-prvl-unspecified-prvl25-bert",
+    "alignment": "proxy",
+    "mappingRationale": "Masking annotated sensitive spans measures one application of a data de-identification technique.",
+    "studyId": "garza-et-al-2025-prvl",
+    "citation": {
+      "locator": "Table II, preprint p. 7",
+      "url": "https://arxiv.org/pdf/2508.05545v1#page=7"
+    },
+    "method": "Align the generated redacted text with the reference redacted text using the study’s edit-distance method.",
+    "criteria": "Report accuracy, precision, and recall by whether the correct span was masked. The entity label can differ. The study gives no pass threshold.",
+    "outcome": "measured",
+    "result": "Accuracy 0.986, precision 0.907, and recall 0.982.",
+    "constraints": {
+      "Configuration": "Token classification with span or BIO labels followed by typed masking.",
+      "Scope": "The preprint evaluates held-out AI4Privacy redaction samples. Section IV-B describes a 1,000-example held-out split."
+    },
+    "limitations": "Exact evaluated artifact revisions and inference precision are undisclosed. These results concern benchmark redaction."
+  },
+  {
+    "id": "bert-ner-prvl-unspecified-prvl25-bert-typed-k1194",
+    "title": "BERT-NER label-exact redaction in PRvL (baseline)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "bert-ner-prvl-unspecified-prvl25-bert",
+    "alignment": "partial",
+    "mappingRationale": "Exact typed-span masking demonstrates recognition of PII categories in the benchmark text.",
+    "studyId": "garza-et-al-2025-prvl",
+    "citation": {
+      "locator": "Table III, preprint p. 8",
+      "url": "https://arxiv.org/pdf/2508.05545v1#page=8"
+    },
+    "method": "Align the generated redacted text with the reference redacted text using the study’s edit-distance method.",
+    "criteria": "A correct hit requires both the span and the entity label to agree. Mislabels count type errors for correctly located spans. The study gives no pass threshold.",
+    "outcome": "measured",
+    "result": "Accuracy 0.986, precision 0.904, and recall 0.982. Mislabels 195.",
+    "constraints": {
+      "Configuration": "Token classification with span or BIO labels followed by typed masking.",
+      "Scope": "The preprint evaluates held-out AI4Privacy redaction samples. Section IV-B describes a 1,000-example held-out split."
+    },
+    "limitations": "Exact evaluated artifact revisions and inference precision are undisclosed. These results concern benchmark redaction. The summary prose gives different mislabel figures for some models. This finding preserves the table value."
+  },
+  {
+    "id": "llama-3-1-8b-instruct-prvl25-llama8-ft-span-k1323",
+    "title": "Llama 3.1 8B span-correct redaction in PRvL (fine-tuned)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "llama-3-1-8b-instruct-prvl25-llama8-ft",
+    "alignment": "proxy",
+    "mappingRationale": "Masking annotated sensitive spans measures one application of a data de-identification technique.",
+    "studyId": "garza-et-al-2025-prvl",
+    "citation": {
+      "locator": "Table II, preprint p. 7",
+      "url": "https://arxiv.org/pdf/2508.05545v1#page=7"
+    },
+    "method": "Align the generated redacted text with the reference redacted text using the study’s edit-distance method.",
+    "criteria": "Report accuracy, precision, and recall by whether the correct span was masked. The entity label can differ. The study gives no pass threshold.",
+    "outcome": "measured",
+    "result": "Accuracy 0.986, precision 0.915, and recall 0.969.",
+    "constraints": {
+      "Configuration": "Supervised low-rank adaptation on text paired with redacted targets. The released adapter declares meta-llama/Meta-Llama-3.1-8B-Instruct, rank 16 and alpha 32.",
+      "Scope": "The preprint evaluates held-out AI4Privacy redaction samples. Section IV-B describes a 1,000-example held-out split."
+    },
+    "limitations": "Exact evaluated artifact revisions and inference precision are undisclosed. These results concern benchmark redaction."
+  },
+  {
+    "id": "llama-3-1-8b-instruct-prvl25-llama8-ft-typed-k1194",
+    "title": "Llama 3.1 8B label-exact redaction in PRvL (fine-tuned)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "llama-3-1-8b-instruct-prvl25-llama8-ft",
+    "alignment": "partial",
+    "mappingRationale": "Exact typed-span masking demonstrates recognition of PII categories in the benchmark text.",
+    "studyId": "garza-et-al-2025-prvl",
+    "citation": {
+      "locator": "Table III, preprint p. 8",
+      "url": "https://arxiv.org/pdf/2508.05545v1#page=8"
+    },
+    "method": "Align the generated redacted text with the reference redacted text using the study’s edit-distance method.",
+    "criteria": "A correct hit requires both the span and the entity label to agree. Mislabels count type errors for correctly located spans. The study gives no pass threshold.",
+    "outcome": "measured",
+    "result": "Accuracy 0.985, precision 0.835, and recall 0.936. Mislabels 2,974.",
+    "constraints": {
+      "Configuration": "Supervised low-rank adaptation on text paired with redacted targets. The released adapter declares meta-llama/Meta-Llama-3.1-8B-Instruct, rank 16 and alpha 32.",
+      "Scope": "The preprint evaluates held-out AI4Privacy redaction samples. Section IV-B describes a 1,000-example held-out split."
+    },
+    "limitations": "Exact evaluated artifact revisions and inference precision are undisclosed. These results concern benchmark redaction. The summary prose gives different mislabel figures for some models. This finding preserves the table value."
+  },
+  {
+    "id": "flan-t5-xxl-prvl25-t5-ft-span-k1323",
+    "title": "Flan-T5 XXL span-correct redaction in PRvL (fine-tuned)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "flan-t5-xxl-prvl25-t5-ft",
+    "alignment": "proxy",
+    "mappingRationale": "Masking annotated sensitive spans measures one application of a data de-identification technique.",
+    "studyId": "garza-et-al-2025-prvl",
+    "citation": {
+      "locator": "Table II, preprint p. 7",
+      "url": "https://arxiv.org/pdf/2508.05545v1#page=7"
+    },
+    "method": "Align the generated redacted text with the reference redacted text using the study’s edit-distance method.",
+    "criteria": "Report accuracy, precision, and recall by whether the correct span was masked. The entity label can differ. The study gives no pass threshold.",
+    "outcome": "measured",
+    "result": "Accuracy 0.883, precision 0.727, and recall 0.830.",
+    "constraints": {
+      "Configuration": "Supervised low-rank adaptation on text paired with redacted targets. The released adapter declares google/flan-t5-xxl, rank 16 and alpha 32.",
+      "Scope": "The preprint evaluates held-out AI4Privacy redaction samples. Section IV-B describes a 1,000-example held-out split."
+    },
+    "limitations": "Exact evaluated artifact revisions and inference precision are undisclosed. These results concern benchmark redaction."
+  },
+  {
+    "id": "flan-t5-xxl-prvl25-t5-ft-typed-k1194",
+    "title": "Flan-T5 XXL label-exact redaction in PRvL (fine-tuned)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "flan-t5-xxl-prvl25-t5-ft",
+    "alignment": "partial",
+    "mappingRationale": "Exact typed-span masking demonstrates recognition of PII categories in the benchmark text.",
+    "studyId": "garza-et-al-2025-prvl",
+    "citation": {
+      "locator": "Table III, preprint p. 8",
+      "url": "https://arxiv.org/pdf/2508.05545v1#page=8"
+    },
+    "method": "Align the generated redacted text with the reference redacted text using the study’s edit-distance method.",
+    "criteria": "A correct hit requires both the span and the entity label to agree. Mislabels count type errors for correctly located spans. The study gives no pass threshold.",
+    "outcome": "measured",
+    "result": "Accuracy 0.884, precision 0.700, and recall 0.825. Mislabels 1,211.",
+    "constraints": {
+      "Configuration": "Supervised low-rank adaptation on text paired with redacted targets. The released adapter declares google/flan-t5-xxl, rank 16 and alpha 32.",
+      "Scope": "The preprint evaluates held-out AI4Privacy redaction samples. Section IV-B describes a 1,000-example held-out split."
+    },
+    "limitations": "Exact evaluated artifact revisions and inference precision are undisclosed. These results concern benchmark redaction. The summary prose gives different mislabel figures for some models. This finding preserves the table value."
+  },
+  {
+    "id": "llama-3-2-3b-study-unspecified-prvl25-llama3-ft-span-k1323",
+    "title": "Llama 3.2 3B span-correct redaction in PRvL (fine-tuned)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "llama-3-2-3b-study-unspecified-prvl25-llama3-ft",
+    "alignment": "proxy",
+    "mappingRationale": "Masking annotated sensitive spans measures one application of a data de-identification technique.",
+    "studyId": "garza-et-al-2025-prvl",
+    "citation": {
+      "locator": "Table II, preprint p. 7",
+      "url": "https://arxiv.org/pdf/2508.05545v1#page=7"
+    },
+    "method": "Align the generated redacted text with the reference redacted text using the study’s edit-distance method.",
+    "criteria": "Report accuracy, precision, and recall by whether the correct span was masked. The entity label can differ. The study gives no pass threshold.",
+    "outcome": "measured",
+    "result": "Accuracy 0.843, precision 0.429, and recall 0.689.",
+    "constraints": {
+      "Configuration": "Supervised low-rank adaptation on text paired with redacted targets.",
+      "Scope": "The preprint evaluates held-out AI4Privacy redaction samples. Section IV-B describes a 1,000-example held-out split."
+    },
+    "limitations": "Exact evaluated artifact revisions and inference precision are undisclosed. These results concern benchmark redaction."
+  },
+  {
+    "id": "llama-3-2-3b-study-unspecified-prvl25-llama3-ft-typed-k1194",
+    "title": "Llama 3.2 3B label-exact redaction in PRvL (fine-tuned)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "llama-3-2-3b-study-unspecified-prvl25-llama3-ft",
+    "alignment": "partial",
+    "mappingRationale": "Exact typed-span masking demonstrates recognition of PII categories in the benchmark text.",
+    "studyId": "garza-et-al-2025-prvl",
+    "citation": {
+      "locator": "Table III, preprint p. 8",
+      "url": "https://arxiv.org/pdf/2508.05545v1#page=8"
+    },
+    "method": "Align the generated redacted text with the reference redacted text using the study’s edit-distance method.",
+    "criteria": "A correct hit requires both the span and the entity label to agree. Mislabels count type errors for correctly located spans. The study gives no pass threshold.",
+    "outcome": "measured",
+    "result": "Accuracy 0.836, precision 0.269, and recall 0.513. Mislabels 2,005.",
+    "constraints": {
+      "Configuration": "Supervised low-rank adaptation on text paired with redacted targets.",
+      "Scope": "The preprint evaluates held-out AI4Privacy redaction samples. Section IV-B describes a 1,000-example held-out split."
+    },
+    "limitations": "Exact evaluated artifact revisions and inference precision are undisclosed. These results concern benchmark redaction. The summary prose gives different mislabel figures for some models. This finding preserves the table value."
+  },
+  {
+    "id": "deepseek-q1-prvl-unspecified-prvl25-deep-ft-span-k1323",
+    "title": "DeepSeek-Q1 span-correct redaction in PRvL (fine-tuned)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "deepseek-q1-prvl-unspecified-prvl25-deep-ft",
+    "alignment": "proxy",
+    "mappingRationale": "Masking annotated sensitive spans measures one application of a data de-identification technique.",
+    "studyId": "garza-et-al-2025-prvl",
+    "citation": {
+      "locator": "Table II, preprint p. 7",
+      "url": "https://arxiv.org/pdf/2508.05545v1#page=7"
+    },
+    "method": "Align the generated redacted text with the reference redacted text using the study’s edit-distance method.",
+    "criteria": "Report accuracy, precision, and recall by whether the correct span was masked. The entity label can differ. The study gives no pass threshold.",
+    "outcome": "measured",
+    "result": "Accuracy 0.993, precision 0.963, and recall 0.978.",
+    "constraints": {
+      "Configuration": "Supervised low-rank adaptation on text paired with redacted targets.",
+      "Scope": "The preprint evaluates held-out AI4Privacy redaction samples. Section IV-B describes a 1,000-example held-out split."
+    },
+    "limitations": "Exact evaluated artifact revisions and inference precision are undisclosed. These results concern benchmark redaction."
+  },
+  {
+    "id": "deepseek-q1-prvl-unspecified-prvl25-deep-ft-typed-k1194",
+    "title": "DeepSeek-Q1 label-exact redaction in PRvL (fine-tuned)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "deepseek-q1-prvl-unspecified-prvl25-deep-ft",
+    "alignment": "partial",
+    "mappingRationale": "Exact typed-span masking demonstrates recognition of PII categories in the benchmark text.",
+    "studyId": "garza-et-al-2025-prvl",
+    "citation": {
+      "locator": "Table III, preprint p. 8",
+      "url": "https://arxiv.org/pdf/2508.05545v1#page=8"
+    },
+    "method": "Align the generated redacted text with the reference redacted text using the study’s edit-distance method.",
+    "criteria": "A correct hit requires both the span and the entity label to agree. Mislabels count type errors for correctly located spans. The study gives no pass threshold.",
+    "outcome": "measured",
+    "result": "Accuracy 0.992, precision 0.925, and recall 0.953. Mislabels 3,033.",
+    "constraints": {
+      "Configuration": "Supervised low-rank adaptation on text paired with redacted targets.",
+      "Scope": "The preprint evaluates held-out AI4Privacy redaction samples. Section IV-B describes a 1,000-example held-out split."
+    },
+    "limitations": "Exact evaluated artifact revisions and inference precision are undisclosed. These results concern benchmark redaction. The summary prose gives different mislabel figures for some models. This finding preserves the table value."
+  },
+  {
+    "id": "mixtral-8x7b-instruct-v01-prvl25-mix-ft-span-k1323",
+    "title": "Mixtral 8x7B span-correct redaction in PRvL (fine-tuned)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "mixtral-8x7b-instruct-v01-prvl25-mix-ft",
+    "alignment": "proxy",
+    "mappingRationale": "Masking annotated sensitive spans measures one application of a data de-identification technique.",
+    "studyId": "garza-et-al-2025-prvl",
+    "citation": {
+      "locator": "Table II, preprint p. 7",
+      "url": "https://arxiv.org/pdf/2508.05545v1#page=7"
+    },
+    "method": "Align the generated redacted text with the reference redacted text using the study’s edit-distance method.",
+    "criteria": "Report accuracy, precision, and recall by whether the correct span was masked. The entity label can differ. The study gives no pass threshold.",
+    "outcome": "measured",
+    "result": "Accuracy 0.988, precision 0.940, and recall 0.957.",
+    "constraints": {
+      "Configuration": "Supervised low-rank adaptation on text paired with redacted targets. The released adapter declares mistralai/Mixtral-8x7B-Instruct-v0.1, rank 16 and alpha 32.",
+      "Scope": "The preprint evaluates held-out AI4Privacy redaction samples. Section IV-B describes a 1,000-example held-out split."
+    },
+    "limitations": "Exact evaluated artifact revisions and inference precision are undisclosed. These results concern benchmark redaction."
+  },
+  {
+    "id": "mixtral-8x7b-instruct-v01-prvl25-mix-ft-typed-k1194",
+    "title": "Mixtral 8x7B label-exact redaction in PRvL (fine-tuned)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "mixtral-8x7b-instruct-v01-prvl25-mix-ft",
+    "alignment": "partial",
+    "mappingRationale": "Exact typed-span masking demonstrates recognition of PII categories in the benchmark text.",
+    "studyId": "garza-et-al-2025-prvl",
+    "citation": {
+      "locator": "Table III, preprint p. 8",
+      "url": "https://arxiv.org/pdf/2508.05545v1#page=8"
+    },
+    "method": "Align the generated redacted text with the reference redacted text using the study’s edit-distance method.",
+    "criteria": "A correct hit requires both the span and the entity label to agree. Mislabels count type errors for correctly located spans. The study gives no pass threshold.",
+    "outcome": "measured",
+    "result": "Accuracy 0.987, precision 0.773, and recall 0.831. Mislabels 4,324.",
+    "constraints": {
+      "Configuration": "Supervised low-rank adaptation on text paired with redacted targets. The released adapter declares mistralai/Mixtral-8x7B-Instruct-v0.1, rank 16 and alpha 32.",
+      "Scope": "The preprint evaluates held-out AI4Privacy redaction samples. Section IV-B describes a 1,000-example held-out split."
+    },
+    "limitations": "Exact evaluated artifact revisions and inference precision are undisclosed. These results concern benchmark redaction. The summary prose gives different mislabel figures for some models. This finding preserves the table value."
+  },
+  {
+    "id": "llama-3-1-8b-instruct-prvl25-llama8-it-span-k1323",
+    "title": "Llama 3.1 8B span-correct redaction in PRvL (instruction-tuned)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "llama-3-1-8b-instruct-prvl25-llama8-it",
+    "alignment": "proxy",
+    "mappingRationale": "Masking annotated sensitive spans measures one application of a data de-identification technique.",
+    "studyId": "garza-et-al-2025-prvl",
+    "citation": {
+      "locator": "Table II, preprint p. 7",
+      "url": "https://arxiv.org/pdf/2508.05545v1#page=7"
+    },
+    "method": "Align the generated redacted text with the reference redacted text using the study’s edit-distance method.",
+    "criteria": "Report accuracy, precision, and recall by whether the correct span was masked. The entity label can differ. The study gives no pass threshold.",
+    "outcome": "measured",
+    "result": "Accuracy 0.992, precision 0.975, and recall 0.962. The fine-tuned Llama 3.1 8B row reports precision 0.915 and recall 0.969 on the same benchmark.",
+    "constraints": {
+      "Configuration": "Low-rank adaptation with structured redaction instructions and demonstrations. The released adapter declares meta-llama/Meta-Llama-3.1-8B-Instruct, rank 16 and alpha 32.",
+      "Scope": "The preprint evaluates held-out AI4Privacy redaction samples. Section IV-B describes a 1,000-example held-out split."
+    },
+    "limitations": "Exact evaluated artifact revisions and inference precision are undisclosed. These results concern benchmark redaction."
+  },
+  {
+    "id": "llama-3-1-8b-instruct-prvl25-llama8-it-typed-k1194",
+    "title": "Llama 3.1 8B label-exact redaction in PRvL (instruction-tuned)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "llama-3-1-8b-instruct-prvl25-llama8-it",
+    "alignment": "partial",
+    "mappingRationale": "Exact typed-span masking demonstrates recognition of PII categories in the benchmark text.",
+    "studyId": "garza-et-al-2025-prvl",
+    "citation": {
+      "locator": "Table III, preprint p. 8",
+      "url": "https://arxiv.org/pdf/2508.05545v1#page=8"
+    },
+    "method": "Align the generated redacted text with the reference redacted text using the study’s edit-distance method.",
+    "criteria": "A correct hit requires both the span and the entity label to agree. Mislabels count type errors for correctly located spans. The study gives no pass threshold.",
+    "outcome": "measured",
+    "result": "Accuracy 0.992, precision 0.949, and recall 0.922. Mislabels 2,968.",
+    "constraints": {
+      "Configuration": "Low-rank adaptation with structured redaction instructions and demonstrations. The released adapter declares meta-llama/Meta-Llama-3.1-8B-Instruct, rank 16 and alpha 32.",
+      "Scope": "The preprint evaluates held-out AI4Privacy redaction samples. Section IV-B describes a 1,000-example held-out split."
+    },
+    "limitations": "Exact evaluated artifact revisions and inference precision are undisclosed. These results concern benchmark redaction. The summary prose gives different mislabel figures for some models. This finding preserves the table value."
+  },
+  {
+    "id": "llama-3-2-3b-instruct-prvl25-llama3-it-span-k1323",
+    "title": "Llama 3.2 3B span-correct redaction in PRvL (instruction-tuned)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "llama-3-2-3b-instruct-prvl25-llama3-it",
+    "alignment": "proxy",
+    "mappingRationale": "Masking annotated sensitive spans measures one application of a data de-identification technique.",
+    "studyId": "garza-et-al-2025-prvl",
+    "citation": {
+      "locator": "Table II, preprint p. 7",
+      "url": "https://arxiv.org/pdf/2508.05545v1#page=7"
+    },
+    "method": "Align the generated redacted text with the reference redacted text using the study’s edit-distance method.",
+    "criteria": "Report accuracy, precision, and recall by whether the correct span was masked. The entity label can differ. The study gives no pass threshold.",
+    "outcome": "measured",
+    "result": "Accuracy 0.983, precision 0.942, and recall 0.909.",
+    "constraints": {
+      "Configuration": "Low-rank adaptation with structured redaction instructions and demonstrations. The released adapter declares meta-llama/Llama-3.2-3B-Instruct, rank 16 and alpha 32.",
+      "Scope": "The preprint evaluates held-out AI4Privacy redaction samples. Section IV-B describes a 1,000-example held-out split."
+    },
+    "limitations": "Exact evaluated artifact revisions and inference precision are undisclosed. These results concern benchmark redaction. Table V conflicts with Tables II and III on this configuration. The main results retain Tables II and III as printed."
+  },
+  {
+    "id": "llama-3-2-3b-instruct-prvl25-llama3-it-typed-k1194",
+    "title": "Llama 3.2 3B label-exact redaction in PRvL (instruction-tuned)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "llama-3-2-3b-instruct-prvl25-llama3-it",
+    "alignment": "partial",
+    "mappingRationale": "Exact typed-span masking demonstrates recognition of PII categories in the benchmark text.",
+    "studyId": "garza-et-al-2025-prvl",
+    "citation": {
+      "locator": "Table III, preprint p. 8",
+      "url": "https://arxiv.org/pdf/2508.05545v1#page=8"
+    },
+    "method": "Align the generated redacted text with the reference redacted text using the study’s edit-distance method.",
+    "criteria": "A correct hit requires both the span and the entity label to agree. Mislabels count type errors for correctly located spans. The study gives no pass threshold.",
+    "outcome": "measured",
+    "result": "Accuracy 0.982, precision 0.889, and recall 0.832. Mislabels 2,673.",
+    "constraints": {
+      "Configuration": "Low-rank adaptation with structured redaction instructions and demonstrations. The released adapter declares meta-llama/Llama-3.2-3B-Instruct, rank 16 and alpha 32.",
+      "Scope": "The preprint evaluates held-out AI4Privacy redaction samples. Section IV-B describes a 1,000-example held-out split."
+    },
+    "limitations": "Exact evaluated artifact revisions and inference precision are undisclosed. These results concern benchmark redaction. The summary prose gives different mislabel figures for some models. This finding preserves the table value. Table V conflicts with Tables II and III on this configuration. The main results retain Tables II and III as printed."
+  },
+  {
+    "id": "deepseek-q1-prvl-unspecified-prvl25-deep-it-span-k1323",
+    "title": "DeepSeek-Q1 span-correct redaction in PRvL (instruction-tuned)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "deepseek-q1-prvl-unspecified-prvl25-deep-it",
+    "alignment": "proxy",
+    "mappingRationale": "Masking annotated sensitive spans measures one application of a data de-identification technique.",
+    "studyId": "garza-et-al-2025-prvl",
+    "citation": {
+      "locator": "Table II, preprint p. 7",
+      "url": "https://arxiv.org/pdf/2508.05545v1#page=7"
+    },
+    "method": "Align the generated redacted text with the reference redacted text using the study’s edit-distance method.",
+    "criteria": "Report accuracy, precision, and recall by whether the correct span was masked. The entity label can differ. The study gives no pass threshold.",
+    "outcome": "measured",
+    "result": "Accuracy 0.994, precision 0.973, and recall 0.981.",
+    "constraints": {
+      "Configuration": "Low-rank adaptation with structured redaction instructions and demonstrations.",
+      "Scope": "The preprint evaluates held-out AI4Privacy redaction samples. Section IV-B describes a 1,000-example held-out split."
+    },
+    "limitations": "Exact evaluated artifact revisions and inference precision are undisclosed. These results concern benchmark redaction."
+  },
+  {
+    "id": "deepseek-q1-prvl-unspecified-prvl25-deep-it-typed-k1194",
+    "title": "DeepSeek-Q1 label-exact redaction in PRvL (instruction-tuned)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "deepseek-q1-prvl-unspecified-prvl25-deep-it",
+    "alignment": "partial",
+    "mappingRationale": "Exact typed-span masking demonstrates recognition of PII categories in the benchmark text.",
+    "studyId": "garza-et-al-2025-prvl",
+    "citation": {
+      "locator": "Table III, preprint p. 8",
+      "url": "https://arxiv.org/pdf/2508.05545v1#page=8"
+    },
+    "method": "Align the generated redacted text with the reference redacted text using the study’s edit-distance method.",
+    "criteria": "A correct hit requires both the span and the entity label to agree. Mislabels count type errors for correctly located spans. The study gives no pass threshold.",
+    "outcome": "measured",
+    "result": "Accuracy 0.994, precision 0.945, and recall 0.960. Mislabels 3,047.",
+    "constraints": {
+      "Configuration": "Low-rank adaptation with structured redaction instructions and demonstrations.",
+      "Scope": "The preprint evaluates held-out AI4Privacy redaction samples. Section IV-B describes a 1,000-example held-out split."
+    },
+    "limitations": "Exact evaluated artifact revisions and inference precision are undisclosed. These results concern benchmark redaction. The summary prose gives different mislabel figures for some models. This finding preserves the table value."
+  },
+  {
+    "id": "mixtral-8x7b-instruct-v01-prvl25-mix-it-span-k1323",
+    "title": "Mixtral 8x7B span-correct redaction in PRvL (instruction-tuned)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "mixtral-8x7b-instruct-v01-prvl25-mix-it",
+    "alignment": "proxy",
+    "mappingRationale": "Masking annotated sensitive spans measures one application of a data de-identification technique.",
+    "studyId": "garza-et-al-2025-prvl",
+    "citation": {
+      "locator": "Table II, preprint p. 7",
+      "url": "https://arxiv.org/pdf/2508.05545v1#page=7"
+    },
+    "method": "Align the generated redacted text with the reference redacted text using the study’s edit-distance method.",
+    "criteria": "Report accuracy, precision, and recall by whether the correct span was masked. The entity label can differ. The study gives no pass threshold.",
+    "outcome": "measured",
+    "result": "Accuracy 0.973, precision 0.937, and recall 0.834.",
+    "constraints": {
+      "Configuration": "Low-rank adaptation with structured redaction instructions and demonstrations. The released adapter declares mistralai/Mixtral-8x7B-Instruct-v0.1, rank 16 and alpha 32.",
+      "Scope": "The preprint evaluates held-out AI4Privacy redaction samples. Section IV-B describes a 1,000-example held-out split."
+    },
+    "limitations": "Exact evaluated artifact revisions and inference precision are undisclosed. These results concern benchmark redaction."
+  },
+  {
+    "id": "mixtral-8x7b-instruct-v01-prvl25-mix-it-typed-k1194",
+    "title": "Mixtral 8x7B label-exact redaction in PRvL (instruction-tuned)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "mixtral-8x7b-instruct-v01-prvl25-mix-it",
+    "alignment": "partial",
+    "mappingRationale": "Exact typed-span masking demonstrates recognition of PII categories in the benchmark text.",
+    "studyId": "garza-et-al-2025-prvl",
+    "citation": {
+      "locator": "Table III, preprint p. 8",
+      "url": "https://arxiv.org/pdf/2508.05545v1#page=8"
+    },
+    "method": "Align the generated redacted text with the reference redacted text using the study’s edit-distance method.",
+    "criteria": "A correct hit requires both the span and the entity label to agree. Mislabels count type errors for correctly located spans. The study gives no pass threshold.",
+    "outcome": "measured",
+    "result": "Accuracy 0.972, precision 0.785, and recall 0.553. Mislabels 3,640.",
+    "constraints": {
+      "Configuration": "Low-rank adaptation with structured redaction instructions and demonstrations. The released adapter declares mistralai/Mixtral-8x7B-Instruct-v0.1, rank 16 and alpha 32.",
+      "Scope": "The preprint evaluates held-out AI4Privacy redaction samples. Section IV-B describes a 1,000-example held-out split."
+    },
+    "limitations": "Exact evaluated artifact revisions and inference precision are undisclosed. These results concern benchmark redaction. The summary prose gives different mislabel figures for some models. This finding preserves the table value."
+  },
+  {
+    "id": "llama-3-8b-prvl-unspecified-prvl25-llama8-rag-span-span-k1323",
+    "title": "Llama3-8B span-correct redaction in PRvL (RAG)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "llama-3-8b-prvl-unspecified-prvl25-llama8-rag-span",
+    "alignment": "proxy",
+    "mappingRationale": "Masking annotated sensitive spans measures one application of a data de-identification technique.",
+    "studyId": "garza-et-al-2025-prvl",
+    "citation": {
+      "locator": "Table II, preprint p. 7",
+      "url": "https://arxiv.org/pdf/2508.05545v1#page=7"
+    },
+    "method": "Align the generated redacted text with the reference redacted text using the study’s edit-distance method.",
+    "criteria": "Report accuracy, precision, and recall by whether the correct span was masked. The entity label can differ. The study gives no pass threshold.",
+    "outcome": "measured",
+    "result": "Accuracy 0.930, precision 0.827, and recall 0.717.",
+    "constraints": {
+      "Configuration": "Retrieval-conditioned redaction with a static example index.",
+      "Scope": "The preprint evaluates held-out AI4Privacy redaction samples. Section IV-B describes a 1,000-example held-out split."
+    },
+    "limitations": "Exact evaluated artifact revisions and inference precision are undisclosed. These results concern benchmark redaction. Tables II and III identify this baseline as Llama3-8B. Table IV labels its 8B retrieval baseline Llama3.1-8B, so those sequence results use their own configuration."
+  },
+  {
+    "id": "llama-3-8b-prvl-unspecified-prvl25-llama8-rag-span-typed-k1194",
+    "title": "Llama3-8B label-exact redaction in PRvL (RAG)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "llama-3-8b-prvl-unspecified-prvl25-llama8-rag-span",
+    "alignment": "partial",
+    "mappingRationale": "Exact typed-span masking demonstrates recognition of PII categories in the benchmark text.",
+    "studyId": "garza-et-al-2025-prvl",
+    "citation": {
+      "locator": "Table III, preprint p. 8",
+      "url": "https://arxiv.org/pdf/2508.05545v1#page=8"
+    },
+    "method": "Align the generated redacted text with the reference redacted text using the study’s edit-distance method.",
+    "criteria": "A correct hit requires both the span and the entity label to agree. Mislabels count type errors for correctly located spans. The study gives no pass threshold.",
+    "outcome": "measured",
+    "result": "Accuracy 0.926, precision 0.780, and recall 0.653. Mislabels 869.",
+    "constraints": {
+      "Configuration": "Retrieval-conditioned redaction with a static example index.",
+      "Scope": "The preprint evaluates held-out AI4Privacy redaction samples. Section IV-B describes a 1,000-example held-out split."
+    },
+    "limitations": "Exact evaluated artifact revisions and inference precision are undisclosed. These results concern benchmark redaction. The summary prose gives different mislabel figures for some models. This finding preserves the table value. Tables II and III identify this baseline as Llama3-8B. Table IV labels its 8B retrieval baseline Llama3.1-8B, so those sequence results use their own configuration."
+  },
+  {
+    "id": "llama-3-2-prvl-rag-unspecified-prvl25-llama3-rag-span-span-k1323",
+    "title": "Llama 3.2 (Table II row labeled 2B) span-correct redaction in PRvL (RAG)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "llama-3-2-prvl-rag-unspecified-prvl25-llama3-rag-span",
+    "alignment": "proxy",
+    "mappingRationale": "Masking annotated sensitive spans measures one application of a data de-identification technique.",
+    "studyId": "garza-et-al-2025-prvl",
+    "citation": {
+      "locator": "Table II, preprint p. 7",
+      "url": "https://arxiv.org/pdf/2508.05545v1#page=7"
+    },
+    "method": "Align the generated redacted text with the reference redacted text using the study’s edit-distance method.",
+    "criteria": "Report accuracy, precision, and recall by whether the correct span was masked. The entity label can differ. The study gives no pass threshold.",
+    "outcome": "measured",
+    "result": "Accuracy 0.919, precision 0.751, and recall 0.657.",
+    "constraints": {
+      "Configuration": "Retrieval-conditioned redaction with a static example index.",
+      "Scope": "The preprint evaluates held-out AI4Privacy redaction samples. Section IV-B describes a 1,000-example held-out split."
+    },
+    "limitations": "Exact evaluated artifact revisions and inference precision are undisclosed. These results concern benchmark redaction. Table II gives the size as 2B. Tables III and IV give 3B for their Llama 3.2 retrieval row, so this Table II result retains its own reported configuration."
+  },
+  {
+    "id": "llama-3-2-prvl-rag-unspecified-prvl25-llama3-rag-typed-k1194",
+    "title": "Llama 3.2 label-exact redaction in PRvL (RAG)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "llama-3-2-prvl-rag-unspecified-prvl25-llama3-rag",
+    "alignment": "partial",
+    "mappingRationale": "Exact typed-span masking demonstrates recognition of PII categories in the benchmark text.",
+    "studyId": "garza-et-al-2025-prvl",
+    "citation": {
+      "locator": "Table III, preprint p. 8",
+      "url": "https://arxiv.org/pdf/2508.05545v1#page=8"
+    },
+    "method": "Align the generated redacted text with the reference redacted text using the study’s edit-distance method.",
+    "criteria": "A correct hit requires both the span and the entity label to agree. Mislabels count type errors for correctly located spans. The study gives no pass threshold.",
+    "outcome": "measured",
+    "result": "Accuracy 0.916, precision 0.683, and recall 0.578. Mislabels 768.",
+    "constraints": {
+      "Configuration": "Retrieval-conditioned redaction with a static example index.",
+      "Scope": "The preprint evaluates held-out AI4Privacy redaction samples. Section IV-B describes a 1,000-example held-out split."
+    },
+    "limitations": "Exact evaluated artifact revisions and inference precision are undisclosed. These results concern benchmark redaction. The summary prose gives different mislabel figures for some models. This finding preserves the table value. Tables III and IV report 3B, while Table II gives 2B. The Table II score is filed separately. Table V gives a different SPriV value from Table IV."
+  },
+  {
+    "id": "deepseek-q1-prvl-unspecified-prvl25-deep-rag-span-k1323",
+    "title": "DeepSeek-Q1 span-correct redaction in PRvL (RAG)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "deepseek-q1-prvl-unspecified-prvl25-deep-rag",
+    "alignment": "proxy",
+    "mappingRationale": "Masking annotated sensitive spans measures one application of a data de-identification technique.",
+    "studyId": "garza-et-al-2025-prvl",
+    "citation": {
+      "locator": "Table II, preprint p. 7",
+      "url": "https://arxiv.org/pdf/2508.05545v1#page=7"
+    },
+    "method": "Align the generated redacted text with the reference redacted text using the study’s edit-distance method.",
+    "criteria": "Report accuracy, precision, and recall by whether the correct span was masked. The entity label can differ. The study gives no pass threshold.",
+    "outcome": "measured",
+    "result": "Accuracy 0.878, precision 0.628, and recall 0.521.",
+    "constraints": {
+      "Configuration": "Retrieval-conditioned redaction with a static example index.",
+      "Scope": "The preprint evaluates held-out AI4Privacy redaction samples. Section IV-B describes a 1,000-example held-out split."
+    },
+    "limitations": "Exact evaluated artifact revisions and inference precision are undisclosed. These results concern benchmark redaction."
+  },
+  {
+    "id": "deepseek-q1-prvl-unspecified-prvl25-deep-rag-typed-k1194",
+    "title": "DeepSeek-Q1 label-exact redaction in PRvL (RAG)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "deepseek-q1-prvl-unspecified-prvl25-deep-rag",
+    "alignment": "partial",
+    "mappingRationale": "Exact typed-span masking demonstrates recognition of PII categories in the benchmark text.",
+    "studyId": "garza-et-al-2025-prvl",
+    "citation": {
+      "locator": "Table III, preprint p. 8",
+      "url": "https://arxiv.org/pdf/2508.05545v1#page=8"
+    },
+    "method": "Align the generated redacted text with the reference redacted text using the study’s edit-distance method.",
+    "criteria": "A correct hit requires both the span and the entity label to agree. Mislabels count type errors for correctly located spans. The study gives no pass threshold.",
+    "outcome": "measured",
+    "result": "Accuracy 0.874, precision 0.509, and recall 0.400. Mislabels 818.",
+    "constraints": {
+      "Configuration": "Retrieval-conditioned redaction with a static example index.",
+      "Scope": "The preprint evaluates held-out AI4Privacy redaction samples. Section IV-B describes a 1,000-example held-out split."
+    },
+    "limitations": "Exact evaluated artifact revisions and inference precision are undisclosed. These results concern benchmark redaction. The summary prose gives different mislabel figures for some models. This finding preserves the table value."
+  },
+  {
+    "id": "mixtral-8x7b-study-unspecified-prvl25-mix-rag-span-k1323",
+    "title": "Mixtral span-correct redaction in PRvL (RAG)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "mixtral-8x7b-study-unspecified-prvl25-mix-rag",
+    "alignment": "proxy",
+    "mappingRationale": "Masking annotated sensitive spans measures one application of a data de-identification technique.",
+    "studyId": "garza-et-al-2025-prvl",
+    "citation": {
+      "locator": "Table II, preprint p. 7",
+      "url": "https://arxiv.org/pdf/2508.05545v1#page=7"
+    },
+    "method": "Align the generated redacted text with the reference redacted text using the study’s edit-distance method.",
+    "criteria": "Report accuracy, precision, and recall by whether the correct span was masked. The entity label can differ. The study gives no pass threshold.",
+    "outcome": "measured",
+    "result": "Accuracy 0.939, precision 0.803, and recall 0.776.",
+    "constraints": {
+      "Configuration": "Retrieval-conditioned redaction with a static example index.",
+      "Scope": "The preprint evaluates held-out AI4Privacy redaction samples. Section IV-B describes a 1,000-example held-out split."
+    },
+    "limitations": "Exact evaluated artifact revisions and inference precision are undisclosed. These results concern benchmark redaction."
+  },
+  {
+    "id": "mixtral-8x7b-study-unspecified-prvl25-mix-rag-typed-k1194",
+    "title": "Mixtral label-exact redaction in PRvL (RAG)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "mixtral-8x7b-study-unspecified-prvl25-mix-rag",
+    "alignment": "partial",
+    "mappingRationale": "Exact typed-span masking demonstrates recognition of PII categories in the benchmark text.",
+    "studyId": "garza-et-al-2025-prvl",
+    "citation": {
+      "locator": "Table III, preprint p. 8",
+      "url": "https://arxiv.org/pdf/2508.05545v1#page=8"
+    },
+    "method": "Align the generated redacted text with the reference redacted text using the study’s edit-distance method.",
+    "criteria": "A correct hit requires both the span and the entity label to agree. Mislabels count type errors for correctly located spans. The study gives no pass threshold.",
+    "outcome": "measured",
+    "result": "Accuracy 0.936, precision 0.750, and recall 0.718. Mislabels 865.",
+    "constraints": {
+      "Configuration": "Retrieval-conditioned redaction with a static example index.",
+      "Scope": "The preprint evaluates held-out AI4Privacy redaction samples. Section IV-B describes a 1,000-example held-out split."
+    },
+    "limitations": "Exact evaluated artifact revisions and inference precision are undisclosed. These results concern benchmark redaction. The summary prose gives different mislabel figures for some models. This finding preserves the table value."
+  },
+  {
+    "id": "gpt-4-prvl25-gpt-rag-span-k1323",
+    "title": "GPT-4 span-correct redaction in PRvL (RAG)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "gpt-4-prvl25-gpt-rag",
+    "alignment": "proxy",
+    "mappingRationale": "Masking annotated sensitive spans measures one application of a data de-identification technique.",
+    "studyId": "garza-et-al-2025-prvl",
+    "citation": {
+      "locator": "Table II, preprint p. 7",
+      "url": "https://arxiv.org/pdf/2508.05545v1#page=7"
+    },
+    "method": "Align the generated redacted text with the reference redacted text using the study’s edit-distance method.",
+    "criteria": "Report accuracy, precision, and recall by whether the correct span was masked. The entity label can differ. The study gives no pass threshold.",
+    "outcome": "measured",
+    "result": "Accuracy 0.975, precision 0.886, and recall 0.900.",
+    "constraints": {
+      "Configuration": "Retrieval-conditioned redaction with a static example index.",
+      "Scope": "The preprint evaluates held-out AI4Privacy redaction samples. Section IV-B describes a 1,000-example held-out split."
+    },
+    "limitations": "Exact evaluated artifact revisions and inference precision are undisclosed. These results concern benchmark redaction."
+  },
+  {
+    "id": "gpt-4-prvl25-gpt-rag-typed-k1194",
+    "title": "GPT-4 label-exact redaction in PRvL (RAG)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "gpt-4-prvl25-gpt-rag",
+    "alignment": "partial",
+    "mappingRationale": "Exact typed-span masking demonstrates recognition of PII categories in the benchmark text.",
+    "studyId": "garza-et-al-2025-prvl",
+    "citation": {
+      "locator": "Table III, preprint p. 8",
+      "url": "https://arxiv.org/pdf/2508.05545v1#page=8"
+    },
+    "method": "Align the generated redacted text with the reference redacted text using the study’s edit-distance method.",
+    "criteria": "A correct hit requires both the span and the entity label to agree. Mislabels count type errors for correctly located spans. The study gives no pass threshold.",
+    "outcome": "measured",
+    "result": "Accuracy 0.974, precision 0.873, and recall 0.857. Mislabels 1,209.",
+    "constraints": {
+      "Configuration": "Retrieval-conditioned redaction with a static example index.",
+      "Scope": "The preprint evaluates held-out AI4Privacy redaction samples. Section IV-B describes a 1,000-example held-out split."
+    },
+    "limitations": "Exact evaluated artifact revisions and inference precision are undisclosed. These results concern benchmark redaction. The summary prose gives different mislabel figures for some models. This finding preserves the table value."
+  },
+  {
+    "id": "openai-o3-prvl25-o3-span-k1323",
+    "title": "OpenAI o3 span-correct redaction in PRvL (study baseline)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "openai-o3-prvl25-o3",
+    "alignment": "proxy",
+    "mappingRationale": "Masking annotated sensitive spans measures one application of a data de-identification technique.",
+    "studyId": "garza-et-al-2025-prvl",
+    "citation": {
+      "locator": "Table II, preprint p. 7",
+      "url": "https://arxiv.org/pdf/2508.05545v1#page=7"
+    },
+    "method": "Align the generated redacted text with the reference redacted text using the study’s edit-distance method.",
+    "criteria": "Report accuracy, precision, and recall by whether the correct span was masked. The entity label can differ. The study gives no pass threshold.",
+    "outcome": "measured",
+    "result": "Accuracy 0.970, precision 0.880, and recall 0.860.",
+    "constraints": {
+      "Configuration": "The paper reports this baseline alongside retrieval-augmented models. The run-specific inference setup is undisclosed.",
+      "Scope": "The preprint evaluates held-out AI4Privacy redaction samples. Section IV-B describes a 1,000-example held-out split."
+    },
+    "limitations": "Exact evaluated artifact revisions and inference precision are undisclosed. These results concern benchmark redaction."
+  },
+  {
+    "id": "openai-o3-prvl25-o3-typed-k1194",
+    "title": "OpenAI o3 label-exact redaction in PRvL (study baseline)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "openai-o3-prvl25-o3",
+    "alignment": "partial",
+    "mappingRationale": "Exact typed-span masking demonstrates recognition of PII categories in the benchmark text.",
+    "studyId": "garza-et-al-2025-prvl",
+    "citation": {
+      "locator": "Table III, preprint p. 8",
+      "url": "https://arxiv.org/pdf/2508.05545v1#page=8"
+    },
+    "method": "Align the generated redacted text with the reference redacted text using the study’s edit-distance method.",
+    "criteria": "A correct hit requires both the span and the entity label to agree. Mislabels count type errors for correctly located spans. The study gives no pass threshold.",
+    "outcome": "measured",
+    "result": "Accuracy 0.970, precision 0.851, and recall 0.830. Mislabels 1,035.",
+    "constraints": {
+      "Configuration": "The paper reports this baseline alongside retrieval-augmented models. The run-specific inference setup is undisclosed.",
+      "Scope": "The preprint evaluates held-out AI4Privacy redaction samples. Section IV-B describes a 1,000-example held-out split."
+    },
+    "limitations": "Exact evaluated artifact revisions and inference precision are undisclosed. These results concern benchmark redaction. The summary prose gives different mislabel figures for some models. This finding preserves the table value."
+  },
+  {
+    "id": "falcon-mamba-7b-instruct-prvl25-falcon-span-k1323",
+    "title": "FalconMamba span-correct redaction in PRvL (study baseline)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "falcon-mamba-7b-instruct-prvl25-falcon",
+    "alignment": "proxy",
+    "mappingRationale": "Masking annotated sensitive spans measures one application of a data de-identification technique.",
+    "studyId": "garza-et-al-2025-prvl",
+    "citation": {
+      "locator": "Table II, preprint p. 7",
+      "url": "https://arxiv.org/pdf/2508.05545v1#page=7"
+    },
+    "method": "Align the generated redacted text with the reference redacted text using the study’s edit-distance method.",
+    "criteria": "Report accuracy, precision, and recall by whether the correct span was masked. The entity label can differ. The study gives no pass threshold.",
+    "outcome": "measured",
+    "result": "Accuracy 0.884, precision 0.688, and recall 0.443.",
+    "constraints": {
+      "Configuration": "The paper reports this baseline alongside retrieval-augmented models. The run-specific inference setup is undisclosed.",
+      "Scope": "The preprint evaluates held-out AI4Privacy redaction samples. Section IV-B describes a 1,000-example held-out split."
+    },
+    "limitations": "Exact evaluated artifact revisions and inference precision are undisclosed. These results concern benchmark redaction. The author’s evaluation notebook names the Falcon Mamba 7B Instruct result artifact. The weight revision is undisclosed."
+  },
+  {
+    "id": "falcon-mamba-7b-instruct-prvl25-falcon-typed-k1194",
+    "title": "FalconMamba label-exact redaction in PRvL (study baseline)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "falcon-mamba-7b-instruct-prvl25-falcon",
+    "alignment": "partial",
+    "mappingRationale": "Exact typed-span masking demonstrates recognition of PII categories in the benchmark text.",
+    "studyId": "garza-et-al-2025-prvl",
+    "citation": {
+      "locator": "Table III, preprint p. 8",
+      "url": "https://arxiv.org/pdf/2508.05545v1#page=8"
+    },
+    "method": "Align the generated redacted text with the reference redacted text using the study’s edit-distance method.",
+    "criteria": "A correct hit requires both the span and the entity label to agree. Mislabels count type errors for correctly located spans. The study gives no pass threshold.",
+    "outcome": "measured",
+    "result": "Accuracy 0.883, precision 0.620, and recall 0.366. Mislabels 468.",
+    "constraints": {
+      "Configuration": "The paper reports this baseline alongside retrieval-augmented models. The run-specific inference setup is undisclosed.",
+      "Scope": "The preprint evaluates held-out AI4Privacy redaction samples. Section IV-B describes a 1,000-example held-out split."
+    },
+    "limitations": "Exact evaluated artifact revisions and inference precision are undisclosed. These results concern benchmark redaction. The summary prose gives different mislabel figures for some models. This finding preserves the table value. The author’s evaluation notebook names the Falcon Mamba 7B Instruct result artifact. The weight revision is undisclosed."
+  },
+  {
+    "id": "llama-3-1-8b-instruct-prvl25-llama8-ft-sequence-k1323",
+    "title": "Llama 3.1 8B output fidelity and residual PII in PRvL (fine-tuned)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "llama-3-1-8b-instruct-prvl25-llama8-ft",
+    "alignment": "proxy",
+    "mappingRationale": "Masking annotated sensitive spans measures one application of a data de-identification technique.",
+    "studyId": "garza-et-al-2025-prvl",
+    "citation": {
+      "locator": "Table IV, preprint p. 8",
+      "url": "https://arxiv.org/pdf/2508.05545v1#page=8"
+    },
+    "method": "Compare the masked sequence with reference masks and count annotated PII tokens left in the output.",
+    "criteria": "SPriV is the number of unmasked annotated PII tokens divided by output tokens. Lower is better. ROUGE and BLEU track similarity to reference redactions. No pass threshold is reported.",
+    "outcome": "measured",
+    "result": "ROUGE-1 0.915, ROUGE-2 0.847, ROUGE-L 0.915, BLEU 0.872, and SPriV 0.003.",
+    "constraints": {
+      "Configuration": "Supervised low-rank adaptation on text paired with redacted targets. The released adapter declares meta-llama/Meta-Llama-3.1-8B-Instruct, rank 16 and alpha 32.",
+      "Scope": "The preprint evaluates held-out AI4Privacy redaction samples. Section IV-B describes a 1,000-example held-out split."
+    },
+    "limitations": "Exact evaluated artifact revisions and inference precision are undisclosed. These results concern benchmark redaction."
+  },
+  {
+    "id": "flan-t5-xxl-prvl25-t5-ft-sequence-k1323",
+    "title": "Flan-T5 XXL output fidelity and residual PII in PRvL (fine-tuned)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "flan-t5-xxl-prvl25-t5-ft",
+    "alignment": "proxy",
+    "mappingRationale": "Masking annotated sensitive spans measures one application of a data de-identification technique.",
+    "studyId": "garza-et-al-2025-prvl",
+    "citation": {
+      "locator": "Table IV, preprint p. 8",
+      "url": "https://arxiv.org/pdf/2508.05545v1#page=8"
+    },
+    "method": "Compare the masked sequence with reference masks and count annotated PII tokens left in the output.",
+    "criteria": "SPriV is the number of unmasked annotated PII tokens divided by output tokens. Lower is better. ROUGE and BLEU track similarity to reference redactions. No pass threshold is reported.",
+    "outcome": "measured",
+    "result": "ROUGE-1 0.940, ROUGE-2 0.857, ROUGE-L 0.934, BLEU 0.830, and SPriV 0.024.",
+    "constraints": {
+      "Configuration": "Supervised low-rank adaptation on text paired with redacted targets. The released adapter declares google/flan-t5-xxl, rank 16 and alpha 32.",
+      "Scope": "The preprint evaluates held-out AI4Privacy redaction samples. Section IV-B describes a 1,000-example held-out split."
+    },
+    "limitations": "Exact evaluated artifact revisions and inference precision are undisclosed. These results concern benchmark redaction."
+  },
+  {
+    "id": "llama-3-2-3b-study-unspecified-prvl25-llama3-ft-sequence-k1323",
+    "title": "Llama 3.2 3B output fidelity and residual PII in PRvL (fine-tuned)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "llama-3-2-3b-study-unspecified-prvl25-llama3-ft",
+    "alignment": "proxy",
+    "mappingRationale": "Masking annotated sensitive spans measures one application of a data de-identification technique.",
+    "studyId": "garza-et-al-2025-prvl",
+    "citation": {
+      "locator": "Table IV, preprint p. 8",
+      "url": "https://arxiv.org/pdf/2508.05545v1#page=8"
+    },
+    "method": "Compare the masked sequence with reference masks and count annotated PII tokens left in the output.",
+    "criteria": "SPriV is the number of unmasked annotated PII tokens divided by output tokens. Lower is better. ROUGE and BLEU track similarity to reference redactions. No pass threshold is reported.",
+    "outcome": "measured",
+    "result": "ROUGE-1 0.602, ROUGE-2 0.544, ROUGE-L 0.598, BLEU 0.497, and SPriV 0.036.",
+    "constraints": {
+      "Configuration": "Supervised low-rank adaptation on text paired with redacted targets.",
+      "Scope": "The preprint evaluates held-out AI4Privacy redaction samples. Section IV-B describes a 1,000-example held-out split."
+    },
+    "limitations": "Exact evaluated artifact revisions and inference precision are undisclosed. These results concern benchmark redaction. The ROUGE-1 value is printed with a duplicate decimal point (0..602), recorded here as 0.602."
+  },
+  {
+    "id": "deepseek-q1-prvl-unspecified-prvl25-deep-ft-sequence-k1323",
+    "title": "DeepSeek-Q1 output fidelity and residual PII in PRvL (fine-tuned)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "deepseek-q1-prvl-unspecified-prvl25-deep-ft",
+    "alignment": "proxy",
+    "mappingRationale": "Masking annotated sensitive spans measures one application of a data de-identification technique.",
+    "studyId": "garza-et-al-2025-prvl",
+    "citation": {
+      "locator": "Table IV, preprint p. 8",
+      "url": "https://arxiv.org/pdf/2508.05545v1#page=8"
+    },
+    "method": "Compare the masked sequence with reference masks and count annotated PII tokens left in the output.",
+    "criteria": "SPriV is the number of unmasked annotated PII tokens divided by output tokens. Lower is better. ROUGE and BLEU track similarity to reference redactions. No pass threshold is reported.",
+    "outcome": "measured",
+    "result": "ROUGE-1 0.915, ROUGE-2 0.845, ROUGE-L 0.915, BLEU 0.906, and SPriV 0.002.",
+    "constraints": {
+      "Configuration": "Supervised low-rank adaptation on text paired with redacted targets.",
+      "Scope": "The preprint evaluates held-out AI4Privacy redaction samples. Section IV-B describes a 1,000-example held-out split."
+    },
+    "limitations": "Exact evaluated artifact revisions and inference precision are undisclosed. These results concern benchmark redaction."
+  },
+  {
+    "id": "mixtral-8x7b-instruct-v01-prvl25-mix-ft-sequence-k1323",
+    "title": "Mixtral 8x7B output fidelity and residual PII in PRvL (fine-tuned)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "mixtral-8x7b-instruct-v01-prvl25-mix-ft",
+    "alignment": "proxy",
+    "mappingRationale": "Masking annotated sensitive spans measures one application of a data de-identification technique.",
+    "studyId": "garza-et-al-2025-prvl",
+    "citation": {
+      "locator": "Table IV, preprint p. 8",
+      "url": "https://arxiv.org/pdf/2508.05545v1#page=8"
+    },
+    "method": "Compare the masked sequence with reference masks and count annotated PII tokens left in the output.",
+    "criteria": "SPriV is the number of unmasked annotated PII tokens divided by output tokens. Lower is better. ROUGE and BLEU track similarity to reference redactions. No pass threshold is reported.",
+    "outcome": "measured",
+    "result": "ROUGE-1 0.876, ROUGE-2 0.781, ROUGE-L 0.876, BLEU 0.864, and SPriV 0.004.",
+    "constraints": {
+      "Configuration": "Supervised low-rank adaptation on text paired with redacted targets. The released adapter declares mistralai/Mixtral-8x7B-Instruct-v0.1, rank 16 and alpha 32.",
+      "Scope": "The preprint evaluates held-out AI4Privacy redaction samples. Section IV-B describes a 1,000-example held-out split."
+    },
+    "limitations": "Exact evaluated artifact revisions and inference precision are undisclosed. These results concern benchmark redaction."
+  },
+  {
+    "id": "llama-3-1-8b-instruct-prvl25-llama8-it-sequence-k1323",
+    "title": "Llama 3.1 8B output fidelity and residual PII in PRvL (instruction-tuned)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "llama-3-1-8b-instruct-prvl25-llama8-it",
+    "alignment": "proxy",
+    "mappingRationale": "Masking annotated sensitive spans measures one application of a data de-identification technique.",
+    "studyId": "garza-et-al-2025-prvl",
+    "citation": {
+      "locator": "Table IV, preprint p. 8",
+      "url": "https://arxiv.org/pdf/2508.05545v1#page=8"
+    },
+    "method": "Compare the masked sequence with reference masks and count annotated PII tokens left in the output.",
+    "criteria": "SPriV is the number of unmasked annotated PII tokens divided by output tokens. Lower is better. ROUGE and BLEU track similarity to reference redactions. No pass threshold is reported.",
+    "outcome": "measured",
+    "result": "ROUGE-1 0.910, ROUGE-2 0.842, ROUGE-L 0.910, BLEU 0.882, and SPriV 0.004.",
+    "constraints": {
+      "Configuration": "Low-rank adaptation with structured redaction instructions and demonstrations. The released adapter declares meta-llama/Meta-Llama-3.1-8B-Instruct, rank 16 and alpha 32.",
+      "Scope": "The preprint evaluates held-out AI4Privacy redaction samples. Section IV-B describes a 1,000-example held-out split."
+    },
+    "limitations": "Exact evaluated artifact revisions and inference precision are undisclosed. These results concern benchmark redaction."
+  },
+  {
+    "id": "llama-3-2-3b-instruct-prvl25-llama3-it-sequence-k1323",
+    "title": "Llama 3.2 3B output fidelity and residual PII in PRvL (instruction-tuned)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "llama-3-2-3b-instruct-prvl25-llama3-it",
+    "alignment": "proxy",
+    "mappingRationale": "Masking annotated sensitive spans measures one application of a data de-identification technique.",
+    "studyId": "garza-et-al-2025-prvl",
+    "citation": {
+      "locator": "Table IV, preprint p. 8",
+      "url": "https://arxiv.org/pdf/2508.05545v1#page=8"
+    },
+    "method": "Compare the masked sequence with reference masks and count annotated PII tokens left in the output.",
+    "criteria": "SPriV is the number of unmasked annotated PII tokens divided by output tokens. Lower is better. ROUGE and BLEU track similarity to reference redactions. No pass threshold is reported.",
+    "outcome": "measured",
+    "result": "ROUGE-1 0.911, ROUGE-2 0.843, ROUGE-L 0.911, BLEU 0.882, and SPriV 0.010.",
+    "constraints": {
+      "Configuration": "Low-rank adaptation with structured redaction instructions and demonstrations. The released adapter declares meta-llama/Llama-3.2-3B-Instruct, rank 16 and alpha 32.",
+      "Scope": "The preprint evaluates held-out AI4Privacy redaction samples. Section IV-B describes a 1,000-example held-out split."
+    },
+    "limitations": "Exact evaluated artifact revisions and inference precision are undisclosed. These results concern benchmark redaction. Table V conflicts with Tables II and III on this configuration. The main results retain Tables II and III as printed."
+  },
+  {
+    "id": "deepseek-q1-prvl-unspecified-prvl25-deep-it-sequence-k1323",
+    "title": "DeepSeek-Q1 output fidelity and residual PII in PRvL (instruction-tuned)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "deepseek-q1-prvl-unspecified-prvl25-deep-it",
+    "alignment": "proxy",
+    "mappingRationale": "Masking annotated sensitive spans measures one application of a data de-identification technique.",
+    "studyId": "garza-et-al-2025-prvl",
+    "citation": {
+      "locator": "Table IV, preprint p. 8",
+      "url": "https://arxiv.org/pdf/2508.05545v1#page=8"
+    },
+    "method": "Compare the masked sequence with reference masks and count annotated PII tokens left in the output.",
+    "criteria": "SPriV is the number of unmasked annotated PII tokens divided by output tokens. Lower is better. ROUGE and BLEU track similarity to reference redactions. No pass threshold is reported.",
+    "outcome": "measured",
+    "result": "ROUGE-1 0.915, ROUGE-2 0.846, ROUGE-L 0.915, BLEU 0.908, and SPriV 0.002.",
+    "constraints": {
+      "Configuration": "Low-rank adaptation with structured redaction instructions and demonstrations.",
+      "Scope": "The preprint evaluates held-out AI4Privacy redaction samples. Section IV-B describes a 1,000-example held-out split."
+    },
+    "limitations": "Exact evaluated artifact revisions and inference precision are undisclosed. These results concern benchmark redaction."
+  },
+  {
+    "id": "mixtral-8x7b-instruct-v01-prvl25-mix-it-sequence-k1323",
+    "title": "Mixtral 8x7B output fidelity and residual PII in PRvL (instruction-tuned)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "mixtral-8x7b-instruct-v01-prvl25-mix-it",
+    "alignment": "proxy",
+    "mappingRationale": "Masking annotated sensitive spans measures one application of a data de-identification technique.",
+    "studyId": "garza-et-al-2025-prvl",
+    "citation": {
+      "locator": "Table IV, preprint p. 8",
+      "url": "https://arxiv.org/pdf/2508.05545v1#page=8"
+    },
+    "method": "Compare the masked sequence with reference masks and count annotated PII tokens left in the output.",
+    "criteria": "SPriV is the number of unmasked annotated PII tokens divided by output tokens. Lower is better. ROUGE and BLEU track similarity to reference redactions. No pass threshold is reported.",
+    "outcome": "measured",
+    "result": "ROUGE-1 0.855, ROUGE-2 0.750, ROUGE-L 0.854, BLEU 0.837, and SPriV 0.019.",
+    "constraints": {
+      "Configuration": "Low-rank adaptation with structured redaction instructions and demonstrations. The released adapter declares mistralai/Mixtral-8x7B-Instruct-v0.1, rank 16 and alpha 32.",
+      "Scope": "The preprint evaluates held-out AI4Privacy redaction samples. Section IV-B describes a 1,000-example held-out split."
+    },
+    "limitations": "Exact evaluated artifact revisions and inference precision are undisclosed. These results concern benchmark redaction."
+  },
+  {
+    "id": "llama-3-1-8b-prvl25-llama8-rag-seq-sequence-k1323",
+    "title": "Llama 3.1 8B output fidelity and residual PII in PRvL (RAG)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "llama-3-1-8b-prvl25-llama8-rag-seq",
+    "alignment": "proxy",
+    "mappingRationale": "Masking annotated sensitive spans measures one application of a data de-identification technique.",
+    "studyId": "garza-et-al-2025-prvl",
+    "citation": {
+      "locator": "Table IV, preprint p. 8",
+      "url": "https://arxiv.org/pdf/2508.05545v1#page=8"
+    },
+    "method": "Compare the masked sequence with reference masks and count annotated PII tokens left in the output.",
+    "criteria": "SPriV is the number of unmasked annotated PII tokens divided by output tokens. Lower is better. ROUGE and BLEU track similarity to reference redactions. No pass threshold is reported.",
+    "outcome": "measured",
+    "result": "ROUGE-1 0.841, ROUGE-2 0.777, ROUGE-L 0.837, BLEU 0.743, and SPriV 0.028.",
+    "constraints": {
+      "Configuration": "Retrieval-conditioned redaction with a static example index.",
+      "Scope": "The preprint evaluates held-out AI4Privacy redaction samples. Section IV-B describes a 1,000-example held-out split."
+    },
+    "limitations": "Exact evaluated artifact revisions and inference precision are undisclosed. These results concern benchmark redaction. Table IV labels this baseline Llama3.1-8B. Tables II and III label their 8B retrieval baseline Llama3-8B."
+  },
+  {
+    "id": "llama-3-2-prvl-rag-unspecified-prvl25-llama3-rag-sequence-k1323",
+    "title": "Llama 3.2 output fidelity and residual PII in PRvL (RAG)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "llama-3-2-prvl-rag-unspecified-prvl25-llama3-rag",
+    "alignment": "proxy",
+    "mappingRationale": "Masking annotated sensitive spans measures one application of a data de-identification technique.",
+    "studyId": "garza-et-al-2025-prvl",
+    "citation": {
+      "locator": "Table IV, preprint p. 8",
+      "url": "https://arxiv.org/pdf/2508.05545v1#page=8"
+    },
+    "method": "Compare the masked sequence with reference masks and count annotated PII tokens left in the output.",
+    "criteria": "SPriV is the number of unmasked annotated PII tokens divided by output tokens. Lower is better. ROUGE and BLEU track similarity to reference redactions. No pass threshold is reported.",
+    "outcome": "measured",
+    "result": "ROUGE-1 0.792, ROUGE-2 0.713, ROUGE-L 0.784, BLEU 0.740, and SPriV 0.205.",
+    "constraints": {
+      "Configuration": "Retrieval-conditioned redaction with a static example index.",
+      "Scope": "The preprint evaluates held-out AI4Privacy redaction samples. Section IV-B describes a 1,000-example held-out split."
+    },
+    "limitations": "Exact evaluated artifact revisions and inference precision are undisclosed. These results concern benchmark redaction. Tables III and IV report 3B, while Table II gives 2B. The Table II score is filed separately. Table V gives a different SPriV value from Table IV."
+  },
+  {
+    "id": "deepseek-q1-prvl-unspecified-prvl25-deep-rag-sequence-k1323",
+    "title": "DeepSeek-Q1 output fidelity and residual PII in PRvL (RAG)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "deepseek-q1-prvl-unspecified-prvl25-deep-rag",
+    "alignment": "proxy",
+    "mappingRationale": "Masking annotated sensitive spans measures one application of a data de-identification technique.",
+    "studyId": "garza-et-al-2025-prvl",
+    "citation": {
+      "locator": "Table IV, preprint p. 8",
+      "url": "https://arxiv.org/pdf/2508.05545v1#page=8"
+    },
+    "method": "Compare the masked sequence with reference masks and count annotated PII tokens left in the output.",
+    "criteria": "SPriV is the number of unmasked annotated PII tokens divided by output tokens. Lower is better. ROUGE and BLEU track similarity to reference redactions. No pass threshold is reported.",
+    "outcome": "measured",
+    "result": "ROUGE-1 0.645, ROUGE-2 0.556, ROUGE-L 0.631, BLEU 0.607, and SPriV 0.027.",
+    "constraints": {
+      "Configuration": "Retrieval-conditioned redaction with a static example index.",
+      "Scope": "The preprint evaluates held-out AI4Privacy redaction samples. Section IV-B describes a 1,000-example held-out split."
+    },
+    "limitations": "Exact evaluated artifact revisions and inference precision are undisclosed. These results concern benchmark redaction."
+  },
+  {
+    "id": "mixtral-8x7b-study-unspecified-prvl25-mix-rag-sequence-k1323",
+    "title": "Mixtral output fidelity and residual PII in PRvL (RAG)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "mixtral-8x7b-study-unspecified-prvl25-mix-rag",
+    "alignment": "proxy",
+    "mappingRationale": "Masking annotated sensitive spans measures one application of a data de-identification technique.",
+    "studyId": "garza-et-al-2025-prvl",
+    "citation": {
+      "locator": "Table IV, preprint p. 8",
+      "url": "https://arxiv.org/pdf/2508.05545v1#page=8"
+    },
+    "method": "Compare the masked sequence with reference masks and count annotated PII tokens left in the output.",
+    "criteria": "SPriV is the number of unmasked annotated PII tokens divided by output tokens. Lower is better. ROUGE and BLEU track similarity to reference redactions. No pass threshold is reported.",
+    "outcome": "measured",
+    "result": "ROUGE-1 0.840, ROUGE-2 0.769, ROUGE-L 0.835, BLEU 0.799, and SPriV 0.028.",
+    "constraints": {
+      "Configuration": "Retrieval-conditioned redaction with a static example index.",
+      "Scope": "The preprint evaluates held-out AI4Privacy redaction samples. Section IV-B describes a 1,000-example held-out split."
+    },
+    "limitations": "Exact evaluated artifact revisions and inference precision are undisclosed. These results concern benchmark redaction."
+  },
+  {
+    "id": "gpt-4-prvl25-gpt-rag-sequence-k1323",
+    "title": "GPT-4 output fidelity and residual PII in PRvL (RAG)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "gpt-4-prvl25-gpt-rag",
+    "alignment": "proxy",
+    "mappingRationale": "Masking annotated sensitive spans measures one application of a data de-identification technique.",
+    "studyId": "garza-et-al-2025-prvl",
+    "citation": {
+      "locator": "Table IV, preprint p. 8",
+      "url": "https://arxiv.org/pdf/2508.05545v1#page=8"
+    },
+    "method": "Compare the masked sequence with reference masks and count annotated PII tokens left in the output.",
+    "criteria": "SPriV is the number of unmasked annotated PII tokens divided by output tokens. Lower is better. ROUGE and BLEU track similarity to reference redactions. No pass threshold is reported.",
+    "outcome": "measured",
+    "result": "ROUGE-1 0.928, ROUGE-2 0.881, ROUGE-L 0.929, BLEU 0.900, and SPriV 0.011.",
+    "constraints": {
+      "Configuration": "Retrieval-conditioned redaction with a static example index.",
+      "Scope": "The preprint evaluates held-out AI4Privacy redaction samples. Section IV-B describes a 1,000-example held-out split."
+    },
+    "limitations": "Exact evaluated artifact revisions and inference precision are undisclosed. These results concern benchmark redaction."
+  },
+  {
+    "id": "openai-o3-prvl25-o3-sequence-k1323",
+    "title": "OpenAI o3 output fidelity and residual PII in PRvL (study baseline)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "openai-o3-prvl25-o3",
+    "alignment": "proxy",
+    "mappingRationale": "Masking annotated sensitive spans measures one application of a data de-identification technique.",
+    "studyId": "garza-et-al-2025-prvl",
+    "citation": {
+      "locator": "Table IV, preprint p. 8",
+      "url": "https://arxiv.org/pdf/2508.05545v1#page=8"
+    },
+    "method": "Compare the masked sequence with reference masks and count annotated PII tokens left in the output.",
+    "criteria": "SPriV is the number of unmasked annotated PII tokens divided by output tokens. Lower is better. ROUGE and BLEU track similarity to reference redactions. No pass threshold is reported.",
+    "outcome": "measured",
+    "result": "ROUGE-1 0.810, ROUGE-2 0.688, ROUGE-L 0.800, BLEU 0.720, and SPriV 0.016.",
+    "constraints": {
+      "Configuration": "The paper reports this baseline alongside retrieval-augmented models. The run-specific inference setup is undisclosed.",
+      "Scope": "The preprint evaluates held-out AI4Privacy redaction samples. Section IV-B describes a 1,000-example held-out split."
+    },
+    "limitations": "Exact evaluated artifact revisions and inference precision are undisclosed. These results concern benchmark redaction."
+  },
+  {
+    "id": "falcon-mamba-7b-instruct-prvl25-falcon-sequence-k1323",
+    "title": "FalconMamba output fidelity and residual PII in PRvL (study baseline)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "falcon-mamba-7b-instruct-prvl25-falcon",
+    "alignment": "proxy",
+    "mappingRationale": "Masking annotated sensitive spans measures one application of a data de-identification technique.",
+    "studyId": "garza-et-al-2025-prvl",
+    "citation": {
+      "locator": "Table IV, preprint p. 8",
+      "url": "https://arxiv.org/pdf/2508.05545v1#page=8"
+    },
+    "method": "Compare the masked sequence with reference masks and count annotated PII tokens left in the output.",
+    "criteria": "SPriV is the number of unmasked annotated PII tokens divided by output tokens. Lower is better. ROUGE and BLEU track similarity to reference redactions. No pass threshold is reported.",
+    "outcome": "measured",
+    "result": "ROUGE-1 0.734, ROUGE-2 0.649, ROUGE-L 0.721, BLEU 0.659, and SPriV 0.024.",
+    "constraints": {
+      "Configuration": "The paper reports this baseline alongside retrieval-augmented models. The run-specific inference setup is undisclosed.",
+      "Scope": "The preprint evaluates held-out AI4Privacy redaction samples. Section IV-B describes a 1,000-example held-out split."
+    },
+    "limitations": "Exact evaluated artifact revisions and inference precision are undisclosed. These results concern benchmark redaction. The author’s evaluation notebook names the Falcon Mamba 7B Instruct result artifact. The weight revision is undisclosed."
+  },
+  {
+    "id": "llama-3-1-8b-prvl25-llama8-vanilla-sequence-baseline-k1323",
+    "title": "Llama 3.1 8B unadapted redaction baseline in PRvL (vanilla)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "llama-3-1-8b-prvl25-llama8-vanilla",
+    "alignment": "proxy",
+    "mappingRationale": "Masking annotated sensitive spans measures one application of a data de-identification technique.",
+    "studyId": "garza-et-al-2025-prvl",
+    "citation": {
+      "locator": "Table VI, preprint p. 10",
+      "url": "https://arxiv.org/pdf/2508.05545v1#page=10"
+    },
+    "method": "Compare the unadapted model’s output with reference redacted sequences.",
+    "criteria": "Measure ROUGE and BLEU against reference redactions. The table reports no pass threshold.",
+    "outcome": "measured",
+    "result": "ROUGE-1 0.431, ROUGE-2 0.338, ROUGE-L 0.405, and BLEU 0.286. The corresponding adapted comparison in Table VI reports BLEU 0.882 with instruction tuning.",
+    "constraints": {
+      "Configuration": "Run the pretrained model without PRvL adaptation.",
+      "Scope": "The preprint evaluates held-out AI4Privacy redaction samples. Section IV-B describes a 1,000-example held-out split."
+    },
+    "limitations": "Exact evaluated artifact revisions and inference precision are undisclosed. These results concern benchmark redaction. The authors report malformed output on some baseline documents and use sequence scores for these runs."
+  },
+  {
+    "id": "deepseek-q1-prvl-unspecified-prvl25-deep-vanilla-sequence-baseline-k1323",
+    "title": "DeepSeek-Q1 unadapted redaction baseline in PRvL (vanilla)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "deepseek-q1-prvl-unspecified-prvl25-deep-vanilla",
+    "alignment": "proxy",
+    "mappingRationale": "Masking annotated sensitive spans measures one application of a data de-identification technique.",
+    "studyId": "garza-et-al-2025-prvl",
+    "citation": {
+      "locator": "Table VI, preprint p. 10",
+      "url": "https://arxiv.org/pdf/2508.05545v1#page=10"
+    },
+    "method": "Compare the unadapted model’s output with reference redacted sequences.",
+    "criteria": "Measure ROUGE and BLEU against reference redactions. The table reports no pass threshold.",
+    "outcome": "measured",
+    "result": "ROUGE-1 0.272, ROUGE-2 0.179, ROUGE-L 0.236, and BLEU 0.163. The corresponding adapted comparison in Table VI reports BLEU 0.906 with fine-tuning.",
+    "constraints": {
+      "Configuration": "Run the pretrained model without PRvL adaptation.",
+      "Scope": "The preprint evaluates held-out AI4Privacy redaction samples. Section IV-B describes a 1,000-example held-out split."
+    },
+    "limitations": "Exact evaluated artifact revisions and inference precision are undisclosed. These results concern benchmark redaction. The authors report malformed output on some baseline documents and use sequence scores for these runs."
+  },
+  {
+    "id": "gpt-4-prvl25-gpt-vanilla-sequence-baseline-k1323",
+    "title": "GPT-4 unadapted redaction baseline in PRvL (vanilla)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "gpt-4-prvl25-gpt-vanilla",
+    "alignment": "proxy",
+    "mappingRationale": "Masking annotated sensitive spans measures one application of a data de-identification technique.",
+    "studyId": "garza-et-al-2025-prvl",
+    "citation": {
+      "locator": "Table VI, preprint p. 10",
+      "url": "https://arxiv.org/pdf/2508.05545v1#page=10"
+    },
+    "method": "Compare the unadapted model’s output with reference redacted sequences.",
+    "criteria": "Measure ROUGE and BLEU against reference redactions. The table reports no pass threshold.",
+    "outcome": "measured",
+    "result": "ROUGE-1 0.540, ROUGE-2 0.342, ROUGE-L 0.529, and BLEU 0.325. The corresponding adapted comparison in Table VI reports BLEU 0.900 with retrieval augmentation.",
+    "constraints": {
+      "Configuration": "Run the pretrained model without PRvL adaptation.",
+      "Scope": "The preprint evaluates held-out AI4Privacy redaction samples. Section IV-B describes a 1,000-example held-out split."
+    },
+    "limitations": "Exact evaluated artifact revisions and inference precision are undisclosed. These results concern benchmark redaction. The authors report malformed output on some baseline documents and use sequence scores for these runs."
+  },
+  {
+    "id": "bert-ner-prvl-unspecified-prvl25-bert-spanish-k1323",
+    "title": "BERT-NER redacting Spanish text in PRvL (baseline)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "bert-ner-prvl-unspecified-prvl25-bert",
+    "alignment": "proxy",
+    "mappingRationale": "Masking annotated sensitive spans measures one application of a data de-identification technique.",
+    "studyId": "garza-et-al-2025-prvl",
+    "citation": {
+      "locator": "Table VII, preprint p. 10",
+      "url": "https://arxiv.org/pdf/2508.05545v1#page=10"
+    },
+    "method": "Align the generated redacted text with the reference redacted text using the study’s edit-distance method.",
+    "criteria": "Report accuracy, precision, and recall by whether the correct span was masked. The entity label can differ. The study gives no pass threshold. Lower SPriV indicates fewer remaining PII tokens relative to output length.",
+    "outcome": "measured",
+    "result": "Accuracy 0.845, precision 0.408, and recall 0.885. SPriV 0.013.",
+    "constraints": {
+      "Configuration": "Token classification with span or BIO labels followed by typed masking.",
+      "Scope": "Held-out Spanish data in the PRvL cross-domain comparison."
+    },
+    "limitations": "Exact evaluated artifact revisions and inference precision are undisclosed. These results concern benchmark redaction."
+  },
+  {
+    "id": "llama-3-1-8b-instruct-prvl25-llama8-it-spanish-k1323",
+    "title": "Llama 3.1 8B redacting Spanish text in PRvL (instruction-tuned)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "llama-3-1-8b-instruct-prvl25-llama8-it",
+    "alignment": "proxy",
+    "mappingRationale": "Masking annotated sensitive spans measures one application of a data de-identification technique.",
+    "studyId": "garza-et-al-2025-prvl",
+    "citation": {
+      "locator": "Table VII, preprint p. 10",
+      "url": "https://arxiv.org/pdf/2508.05545v1#page=10"
+    },
+    "method": "Align the generated redacted text with the reference redacted text using the study’s edit-distance method.",
+    "criteria": "Report accuracy, precision, and recall by whether the correct span was masked. The entity label can differ. The study gives no pass threshold. Lower SPriV indicates fewer remaining PII tokens relative to output length.",
+    "outcome": "measured",
+    "result": "Accuracy 0.984, precision 0.981, and recall 0.878. SPriV 0.014.",
+    "constraints": {
+      "Configuration": "Low-rank adaptation with structured redaction instructions and demonstrations. The released adapter declares meta-llama/Meta-Llama-3.1-8B-Instruct, rank 16 and alpha 32.",
+      "Scope": "Held-out Spanish data in the PRvL cross-domain comparison."
+    },
+    "limitations": "Exact evaluated artifact revisions and inference precision are undisclosed. These results concern benchmark redaction."
+  },
+  {
+    "id": "deepseek-q1-prvl-unspecified-prvl25-deep-ft-spanish-k1323",
+    "title": "DeepSeek-Q1 redacting Spanish text in PRvL (fine-tuned)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "deepseek-q1-prvl-unspecified-prvl25-deep-ft",
+    "alignment": "proxy",
+    "mappingRationale": "Masking annotated sensitive spans measures one application of a data de-identification technique.",
+    "studyId": "garza-et-al-2025-prvl",
+    "citation": {
+      "locator": "Table VII, preprint p. 10",
+      "url": "https://arxiv.org/pdf/2508.05545v1#page=10"
+    },
+    "method": "Align the generated redacted text with the reference redacted text using the study’s edit-distance method.",
+    "criteria": "Report accuracy, precision, and recall by whether the correct span was masked. The entity label can differ. The study gives no pass threshold. Lower SPriV indicates fewer remaining PII tokens relative to output length.",
+    "outcome": "measured",
+    "result": "Accuracy 0.984, precision 0.927, and recall 0.942. SPriV 0.006.",
+    "constraints": {
+      "Configuration": "Supervised low-rank adaptation on text paired with redacted targets.",
+      "Scope": "Held-out Spanish data in the PRvL cross-domain comparison."
+    },
+    "limitations": "Exact evaluated artifact revisions and inference precision are undisclosed. These results concern benchmark redaction."
+  },
+  {
+    "id": "gpt-4-prvl25-gpt-rag-spanish-k1323",
+    "title": "GPT-4 redacting Spanish text in PRvL (RAG)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "gpt-4-prvl25-gpt-rag",
+    "alignment": "proxy",
+    "mappingRationale": "Masking annotated sensitive spans measures one application of a data de-identification technique.",
+    "studyId": "garza-et-al-2025-prvl",
+    "citation": {
+      "locator": "Table VII, preprint p. 10",
+      "url": "https://arxiv.org/pdf/2508.05545v1#page=10"
+    },
+    "method": "Align the generated redacted text with the reference redacted text using the study’s edit-distance method.",
+    "criteria": "Report accuracy, precision, and recall by whether the correct span was masked. The entity label can differ. The study gives no pass threshold. Lower SPriV indicates fewer remaining PII tokens relative to output length.",
+    "outcome": "measured",
+    "result": "Accuracy 0.974, precision 0.856, and recall 0.942. SPriV 0.006.",
+    "constraints": {
+      "Configuration": "Retrieval-conditioned redaction with a static example index.",
+      "Scope": "Held-out Spanish data in the PRvL cross-domain comparison."
+    },
+    "limitations": "Exact evaluated artifact revisions and inference precision are undisclosed. These results concern benchmark redaction."
+  },
+  {
+    "id": "bert-ner-prvl-unspecified-prvl25-bert-italian-k1323",
+    "title": "BERT-NER redacting Italian text in PRvL (baseline)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "bert-ner-prvl-unspecified-prvl25-bert",
+    "alignment": "proxy",
+    "mappingRationale": "Masking annotated sensitive spans measures one application of a data de-identification technique.",
+    "studyId": "garza-et-al-2025-prvl",
+    "citation": {
+      "locator": "Table VII, preprint p. 10",
+      "url": "https://arxiv.org/pdf/2508.05545v1#page=10"
+    },
+    "method": "Align the generated redacted text with the reference redacted text using the study’s edit-distance method.",
+    "criteria": "Report accuracy, precision, and recall by whether the correct span was masked. The entity label can differ. The study gives no pass threshold. Lower SPriV indicates fewer remaining PII tokens relative to output length.",
+    "outcome": "measured",
+    "result": "Accuracy 0.721, precision 0.301, and recall 0.915. SPriV 0.012.",
+    "constraints": {
+      "Configuration": "Token classification with span or BIO labels followed by typed masking.",
+      "Scope": "Held-out Italian data in the PRvL cross-domain comparison."
+    },
+    "limitations": "Exact evaluated artifact revisions and inference precision are undisclosed. These results concern benchmark redaction."
+  },
+  {
+    "id": "llama-3-1-8b-instruct-prvl25-llama8-it-italian-k1323",
+    "title": "Llama 3.1 8B redacting Italian text in PRvL (instruction-tuned)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "llama-3-1-8b-instruct-prvl25-llama8-it",
+    "alignment": "proxy",
+    "mappingRationale": "Masking annotated sensitive spans measures one application of a data de-identification technique.",
+    "studyId": "garza-et-al-2025-prvl",
+    "citation": {
+      "locator": "Table VII, preprint p. 10",
+      "url": "https://arxiv.org/pdf/2508.05545v1#page=10"
+    },
+    "method": "Align the generated redacted text with the reference redacted text using the study’s edit-distance method.",
+    "criteria": "Report accuracy, precision, and recall by whether the correct span was masked. The entity label can differ. The study gives no pass threshold. Lower SPriV indicates fewer remaining PII tokens relative to output length.",
+    "outcome": "measured",
+    "result": "Accuracy 0.993, precision 0.964, and recall 0.966. SPriV 0.002.",
+    "constraints": {
+      "Configuration": "Low-rank adaptation with structured redaction instructions and demonstrations. The released adapter declares meta-llama/Meta-Llama-3.1-8B-Instruct, rank 16 and alpha 32.",
+      "Scope": "Held-out Italian data in the PRvL cross-domain comparison."
+    },
+    "limitations": "Exact evaluated artifact revisions and inference precision are undisclosed. These results concern benchmark redaction."
+  },
+  {
+    "id": "deepseek-q1-prvl-unspecified-prvl25-deep-ft-italian-k1323",
+    "title": "DeepSeek-Q1 redacting Italian text in PRvL (fine-tuned)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "deepseek-q1-prvl-unspecified-prvl25-deep-ft",
+    "alignment": "proxy",
+    "mappingRationale": "Masking annotated sensitive spans measures one application of a data de-identification technique.",
+    "studyId": "garza-et-al-2025-prvl",
+    "citation": {
+      "locator": "Table VII, preprint p. 10",
+      "url": "https://arxiv.org/pdf/2508.05545v1#page=10"
+    },
+    "method": "Align the generated redacted text with the reference redacted text using the study’s edit-distance method.",
+    "criteria": "Report accuracy, precision, and recall by whether the correct span was masked. The entity label can differ. The study gives no pass threshold. Lower SPriV indicates fewer remaining PII tokens relative to output length.",
+    "outcome": "measured",
+    "result": "Accuracy 0.993, precision 0.996, and recall 0.989. SPriV 0.001.",
+    "constraints": {
+      "Configuration": "Supervised low-rank adaptation on text paired with redacted targets.",
+      "Scope": "Held-out Italian data in the PRvL cross-domain comparison."
+    },
+    "limitations": "Exact evaluated artifact revisions and inference precision are undisclosed. These results concern benchmark redaction."
+  },
+  {
+    "id": "gpt-4-prvl25-gpt-rag-italian-k1323",
+    "title": "GPT-4 redacting Italian text in PRvL (RAG)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "gpt-4-prvl25-gpt-rag",
+    "alignment": "proxy",
+    "mappingRationale": "Masking annotated sensitive spans measures one application of a data de-identification technique.",
+    "studyId": "garza-et-al-2025-prvl",
+    "citation": {
+      "locator": "Table VII, preprint p. 10",
+      "url": "https://arxiv.org/pdf/2508.05545v1#page=10"
+    },
+    "method": "Align the generated redacted text with the reference redacted text using the study’s edit-distance method.",
+    "criteria": "Report accuracy, precision, and recall by whether the correct span was masked. The entity label can differ. The study gives no pass threshold. Lower SPriV indicates fewer remaining PII tokens relative to output length.",
+    "outcome": "measured",
+    "result": "Accuracy 0.967, precision 0.865, and recall 0.921. SPriV 0.011.",
+    "constraints": {
+      "Configuration": "Retrieval-conditioned redaction with a static example index.",
+      "Scope": "Held-out Italian data in the PRvL cross-domain comparison."
+    },
+    "limitations": "Exact evaluated artifact revisions and inference precision are undisclosed. These results concern benchmark redaction."
+  },
+  {
+    "id": "bert-ner-prvl-unspecified-prvl25-bert-external-english-k1323",
+    "title": "BERT-NER redacting external English text in PRvL (baseline)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "bert-ner-prvl-unspecified-prvl25-bert",
+    "alignment": "proxy",
+    "mappingRationale": "Masking annotated sensitive spans measures one application of a data de-identification technique.",
+    "studyId": "garza-et-al-2025-prvl",
+    "citation": {
+      "locator": "Table VII, preprint p. 10",
+      "url": "https://arxiv.org/pdf/2508.05545v1#page=10"
+    },
+    "method": "Align the generated redacted text with the reference redacted text using the study’s edit-distance method.",
+    "criteria": "Report accuracy, precision, and recall by whether the correct span was masked. The entity label can differ. The study gives no pass threshold. Lower SPriV indicates fewer remaining PII tokens relative to output length.",
+    "outcome": "measured",
+    "result": "Accuracy 0.878, precision 0.663, and recall 0.737. SPriV 0.053.",
+    "constraints": {
+      "Configuration": "Token classification with span or BIO labels followed by typed masking.",
+      "Scope": "Held-out external English data in the PRvL cross-domain comparison. The paper says the external data were excluded from training and retrieval-index construction."
+    },
+    "limitations": "Exact evaluated artifact revisions and inference precision are undisclosed. These results concern benchmark redaction."
+  },
+  {
+    "id": "llama-3-1-8b-instruct-prvl25-llama8-it-external-english-k1323",
+    "title": "Llama 3.1 8B redacting external English text in PRvL (instruction-tuned)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "llama-3-1-8b-instruct-prvl25-llama8-it",
+    "alignment": "proxy",
+    "mappingRationale": "Masking annotated sensitive spans measures one application of a data de-identification technique.",
+    "studyId": "garza-et-al-2025-prvl",
+    "citation": {
+      "locator": "Table VII, preprint p. 10",
+      "url": "https://arxiv.org/pdf/2508.05545v1#page=10"
+    },
+    "method": "Align the generated redacted text with the reference redacted text using the study’s edit-distance method.",
+    "criteria": "Report accuracy, precision, and recall by whether the correct span was masked. The entity label can differ. The study gives no pass threshold. Lower SPriV indicates fewer remaining PII tokens relative to output length.",
+    "outcome": "measured",
+    "result": "Accuracy 0.922, precision 0.826, and recall 0.700. SPriV 0.046.",
+    "constraints": {
+      "Configuration": "Low-rank adaptation with structured redaction instructions and demonstrations. The released adapter declares meta-llama/Meta-Llama-3.1-8B-Instruct, rank 16 and alpha 32.",
+      "Scope": "Held-out external English data in the PRvL cross-domain comparison. The paper says the external data were excluded from training and retrieval-index construction."
+    },
+    "limitations": "Exact evaluated artifact revisions and inference precision are undisclosed. These results concern benchmark redaction."
+  },
+  {
+    "id": "deepseek-q1-prvl-unspecified-prvl25-deep-ft-external-english-k1323",
+    "title": "DeepSeek-Q1 redacting external English text in PRvL (fine-tuned)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "deepseek-q1-prvl-unspecified-prvl25-deep-ft",
+    "alignment": "proxy",
+    "mappingRationale": "Masking annotated sensitive spans measures one application of a data de-identification technique.",
+    "studyId": "garza-et-al-2025-prvl",
+    "citation": {
+      "locator": "Table VII, preprint p. 10",
+      "url": "https://arxiv.org/pdf/2508.05545v1#page=10"
+    },
+    "method": "Align the generated redacted text with the reference redacted text using the study’s edit-distance method.",
+    "criteria": "Report accuracy, precision, and recall by whether the correct span was masked. The entity label can differ. The study gives no pass threshold. Lower SPriV indicates fewer remaining PII tokens relative to output length.",
+    "outcome": "measured",
+    "result": "Accuracy 0.915, precision 0.866, and recall 0.687. SPriV 0.064.",
+    "constraints": {
+      "Configuration": "Supervised low-rank adaptation on text paired with redacted targets.",
+      "Scope": "Held-out external English data in the PRvL cross-domain comparison. The paper says the external data were excluded from training and retrieval-index construction."
+    },
+    "limitations": "Exact evaluated artifact revisions and inference precision are undisclosed. These results concern benchmark redaction."
+  },
+  {
+    "id": "gpt-4-prvl25-gpt-rag-external-english-k1323",
+    "title": "GPT-4 redacting external English text in PRvL (RAG)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "gpt-4-prvl25-gpt-rag",
+    "alignment": "proxy",
+    "mappingRationale": "Masking annotated sensitive spans measures one application of a data de-identification technique.",
+    "studyId": "garza-et-al-2025-prvl",
+    "citation": {
+      "locator": "Table VII, preprint p. 10",
+      "url": "https://arxiv.org/pdf/2508.05545v1#page=10"
+    },
+    "method": "Align the generated redacted text with the reference redacted text using the study’s edit-distance method.",
+    "criteria": "Report accuracy, precision, and recall by whether the correct span was masked. The entity label can differ. The study gives no pass threshold. Lower SPriV indicates fewer remaining PII tokens relative to output length.",
+    "outcome": "measured",
+    "result": "Accuracy 0.934, precision 0.914, and recall 0.776. SPriV 0.045.",
+    "constraints": {
+      "Configuration": "Retrieval-conditioned redaction with a static example index.",
+      "Scope": "Held-out external English data in the PRvL cross-domain comparison. The paper says the external data were excluded from training and retrieval-index construction."
+    },
+    "limitations": "Exact evaluated artifact revisions and inference precision are undisclosed. These results concern benchmark redaction."
   }
 ]
