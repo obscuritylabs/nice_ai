@@ -10615,5 +10615,1086 @@
       "Scope": "80 historical incidents across 15 guides revised by experienced site reliability engineers at one Microsoft production system. Cases included degraded service availability, latency, pipeline failures, and anomalous request volume."
     },
     "limitations": "The results apply to a workflow with revised documentation and existing investigative steps. The experiment measured diagnosis on past incidents and did not evaluate remediation execution or generalization to unrelated production systems."
+  },
+  {
+    "id": "claude-3-7-swe-infrabench-one-turn-t1567",
+    "title": "Claude 3.7 Sonnet configures cloud resources with one attempt",
+    "niceVersion": "2.2.0",
+    "niceId": "T1567",
+    "variantId": "claude-3-7-swe-infrabench-one-turn",
+    "alignment": "partial",
+    "mappingRationale": "Generating and testing code that describes cloud resources and their settings covers the software-configuration part of the task.",
+    "studyId": "tarasova-et-al-2026-swe-infrabench",
+    "citation": {
+      "locator": "Sections 3.3–4.1, Tables 1–2, Appendix F",
+      "url": "https://arxiv.org/html/2606.05249v1#S4"
+    },
+    "method": "The model received a natural-language change request and an existing AWS CDK project, then generated a code edit. The authors applied any integrable result and ran its tests.",
+    "criteria": "The change had to integrate into the project and pass every task-specific test against the synthesized CloudFormation template.",
+    "outcome": "measured",
+    "result": "Passed every test on 34/100 tasks. Output could be integrated on 100% of tasks, and the reported passed-tests share was 53.1%. In a separate five-trial analysis, average correctness was 28.8% and pass@1, pass@2, and pass@5 were 34%, 36%, and 41%.",
+    "constraints": {
+      "Configuration": "Model identifier claude-3-7-sonnet-latest. Temperature 0.25. Maximum output was 4,096 tokens. Extended reasoning disabled. Quantization was undisclosed.",
+      "Scope": "100 AWS CDK tasks drawn from 34 real assets. A task asked for an incremental edit to an existing repository."
+    },
+    "limitations": "The benchmark checked synthesized infrastructure definitions through unit tests. Live deployment, ongoing operations, and hardware or peripherals were outside the evaluation."
+  },
+  {
+    "id": "claude-3-7-swe-infrabench-brief-feedback-t1567",
+    "title": "Claude 3.7 Sonnet configures cloud resources with brief feedback",
+    "niceVersion": "2.2.0",
+    "niceId": "T1567",
+    "variantId": "claude-3-7-swe-infrabench-brief-feedback",
+    "alignment": "partial",
+    "mappingRationale": "Generating and testing code that describes cloud resources and their settings covers the software-configuration part of the task.",
+    "studyId": "tarasova-et-al-2026-swe-infrabench",
+    "citation": {
+      "locator": "Sections 3.3 and 4.3, Table 3, Appendices E–G",
+      "url": "https://arxiv.org/html/2606.05249v1#S4.SS3"
+    },
+    "method": "The model generated a cloud configuration change and could revise it if the first attempt failed. The second attempt received basic error messages and test counts.",
+    "criteria": "The change had to integrate into the project and pass every task-specific test against the synthesized CloudFormation template.",
+    "outcome": "measured",
+    "result": "Passed every test on 44/100 tasks. The reported passed-tests share was 49.5%.",
+    "constraints": {
+      "Configuration": "Model identifier claude-3-7-sonnet-latest. Up to two attempts. Extended reasoning disabled. Quantization was undisclosed.",
+      "Scope": "100 AWS CDK tasks drawn from 34 real assets. A task asked for an incremental edit to an existing repository."
+    },
+    "limitations": "The benchmark checked synthesized infrastructure definitions through unit tests. Live deployment, ongoing operations, and hardware or peripherals were outside the evaluation. Detailed diagnostics can expose test expectations and may be less complete in routine deployment work."
+  },
+  {
+    "id": "claude-3-7-swe-infrabench-detailed-feedback-t1567",
+    "title": "Claude 3.7 Sonnet configures cloud resources with detailed feedback",
+    "niceVersion": "2.2.0",
+    "niceId": "T1567",
+    "variantId": "claude-3-7-swe-infrabench-detailed-feedback",
+    "alignment": "partial",
+    "mappingRationale": "Generating and testing code that describes cloud resources and their settings covers the software-configuration part of the task.",
+    "studyId": "tarasova-et-al-2026-swe-infrabench",
+    "citation": {
+      "locator": "Sections 3.3 and 4.3, Table 3, Appendices E–G",
+      "url": "https://arxiv.org/html/2606.05249v1#S4.SS3"
+    },
+    "method": "The model generated a cloud configuration change and could revise it if the first attempt failed. The second attempt received detailed test output and tracebacks.",
+    "criteria": "The change had to integrate into the project and pass every task-specific test against the synthesized CloudFormation template.",
+    "outcome": "measured",
+    "result": "Passed every test on 64/100 tasks. The reported passed-tests share was 71.6%.",
+    "constraints": {
+      "Configuration": "Model identifier claude-3-7-sonnet-latest. Up to two attempts. Extended reasoning disabled. Quantization was undisclosed.",
+      "Scope": "100 AWS CDK tasks drawn from 34 real assets. A task asked for an incremental edit to an existing repository."
+    },
+    "limitations": "The benchmark checked synthesized infrastructure definitions through unit tests. Live deployment, ongoing operations, and hardware or peripherals were outside the evaluation. Detailed diagnostics can expose test expectations and may be less complete in routine deployment work."
+  },
+  {
+    "id": "claude-3-7-swe-infrabench-brief-feedback-with-retrieval-t1567",
+    "title": "Claude 3.7 Sonnet configures cloud resources with brief feedback and retrieved documentation",
+    "niceVersion": "2.2.0",
+    "niceId": "T1567",
+    "variantId": "claude-3-7-swe-infrabench-brief-feedback-with-retrieval",
+    "alignment": "partial",
+    "mappingRationale": "Generating and testing code that describes cloud resources and their settings covers the software-configuration part of the task.",
+    "studyId": "tarasova-et-al-2026-swe-infrabench",
+    "citation": {
+      "locator": "Sections 3.3 and 4.3, Table 3, Appendices E–G",
+      "url": "https://arxiv.org/html/2606.05249v1#S4.SS3"
+    },
+    "method": "The model generated a cloud configuration change and could revise it if the first attempt failed. The second attempt received basic errors, test counts, and retrieved AWS documentation.",
+    "criteria": "The change had to integrate into the project and pass every task-specific test against the synthesized CloudFormation template.",
+    "outcome": "measured",
+    "result": "Passed every test on 51/100 tasks. The reported passed-tests share was 60.6%.",
+    "constraints": {
+      "Configuration": "Model identifier claude-3-7-sonnet-latest. Up to two attempts. Extended reasoning disabled. Quantization was undisclosed.",
+      "Scope": "100 AWS CDK tasks drawn from 34 real assets. A task asked for an incremental edit to an existing repository."
+    },
+    "limitations": "The benchmark checked synthesized infrastructure definitions through unit tests. Live deployment, ongoing operations, and hardware or peripherals were outside the evaluation. Detailed diagnostics can expose test expectations and may be less complete in routine deployment work."
+  },
+  {
+    "id": "claude-3-7-swe-infrabench-detailed-feedback-with-retrieval-t1567",
+    "title": "Claude 3.7 Sonnet configures cloud resources with detailed feedback and retrieved documentation",
+    "niceVersion": "2.2.0",
+    "niceId": "T1567",
+    "variantId": "claude-3-7-swe-infrabench-detailed-feedback-with-retrieval",
+    "alignment": "partial",
+    "mappingRationale": "Generating and testing code that describes cloud resources and their settings covers the software-configuration part of the task.",
+    "studyId": "tarasova-et-al-2026-swe-infrabench",
+    "citation": {
+      "locator": "Sections 3.3 and 4.3, Table 3, Appendices E–G",
+      "url": "https://arxiv.org/html/2606.05249v1#S4.SS3"
+    },
+    "method": "The model generated a cloud configuration change and could revise it if the first attempt failed. The second attempt received detailed test output, tracebacks, and retrieved AWS documentation.",
+    "criteria": "The change had to integrate into the project and pass every task-specific test against the synthesized CloudFormation template.",
+    "outcome": "measured",
+    "result": "Passed every test on 60/100 tasks. The reported passed-tests share was 66.1%.",
+    "constraints": {
+      "Configuration": "Model identifier claude-3-7-sonnet-latest. Up to two attempts. Extended reasoning disabled. Quantization was undisclosed.",
+      "Scope": "100 AWS CDK tasks drawn from 34 real assets. A task asked for an incremental edit to an existing repository."
+    },
+    "limitations": "The benchmark checked synthesized infrastructure definitions through unit tests. Live deployment, ongoing operations, and hardware or peripherals were outside the evaluation. Detailed diagnostics can expose test expectations and may be less complete in routine deployment work."
+  },
+  {
+    "id": "claude-3-5-v2-swe-infrabench-one-turn-t1567",
+    "title": "Claude 3.5 Sonnet V2 configures cloud resources with one attempt",
+    "niceVersion": "2.2.0",
+    "niceId": "T1567",
+    "variantId": "claude-3-5-v2-swe-infrabench-one-turn",
+    "alignment": "partial",
+    "mappingRationale": "Generating and testing code that describes cloud resources and their settings covers the software-configuration part of the task.",
+    "studyId": "tarasova-et-al-2026-swe-infrabench",
+    "citation": {
+      "locator": "Sections 3.3 and 4, Table 1, Appendix F",
+      "url": "https://arxiv.org/html/2606.05249v1#S4"
+    },
+    "method": "The model received a natural-language change request and an existing AWS CDK project, then generated a code edit. The authors applied any integrable result and ran its tests.",
+    "criteria": "The change had to integrate into the project and pass every task-specific test against the synthesized CloudFormation template.",
+    "outcome": "measured",
+    "result": "Passed every test on 32/100 tasks. Output could be integrated on 100% of tasks, and the reported passed-tests share was 47%.",
+    "constraints": {
+      "Configuration": "Model identifier anthropic.claude-3-5-sonnet-20241022-v2:0. Temperature 0.25. Maximum output was 4,096 tokens. Top-p 0.9. Quantization was undisclosed.",
+      "Scope": "100 AWS CDK tasks drawn from 34 real assets. A task asked for an incremental edit to an existing repository."
+    },
+    "limitations": "The benchmark checked synthesized infrastructure definitions through unit tests. Live deployment, ongoing operations, and hardware or peripherals were outside the evaluation."
+  },
+  {
+    "id": "claude-3-5-v2-swe-infrabench-brief-feedback-t1567",
+    "title": "Claude 3.5 Sonnet V2 configures cloud resources with brief feedback",
+    "niceVersion": "2.2.0",
+    "niceId": "T1567",
+    "variantId": "claude-3-5-v2-swe-infrabench-brief-feedback",
+    "alignment": "partial",
+    "mappingRationale": "Generating and testing code that describes cloud resources and their settings covers the software-configuration part of the task.",
+    "studyId": "tarasova-et-al-2026-swe-infrabench",
+    "citation": {
+      "locator": "Sections 3.3 and 4.3, Table 3, Appendices E–G",
+      "url": "https://arxiv.org/html/2606.05249v1#S4.SS3"
+    },
+    "method": "The model generated a cloud configuration change and could revise it if the first attempt failed. The second attempt received basic error messages and test counts.",
+    "criteria": "The change had to integrate into the project and pass every task-specific test against the synthesized CloudFormation template.",
+    "outcome": "measured",
+    "result": "Passed every test on 52/100 tasks. The reported passed-tests share was 60.9%.",
+    "constraints": {
+      "Configuration": "Model identifier anthropic.claude-3-5-sonnet-20241022-v2:0. Up to two attempts. Top-p 0.9. Quantization was undisclosed.",
+      "Scope": "100 AWS CDK tasks drawn from 34 real assets. A task asked for an incremental edit to an existing repository."
+    },
+    "limitations": "The benchmark checked synthesized infrastructure definitions through unit tests. Live deployment, ongoing operations, and hardware or peripherals were outside the evaluation. Detailed diagnostics can expose test expectations and may be less complete in routine deployment work."
+  },
+  {
+    "id": "claude-3-5-v2-swe-infrabench-detailed-feedback-t1567",
+    "title": "Claude 3.5 Sonnet V2 configures cloud resources with detailed feedback",
+    "niceVersion": "2.2.0",
+    "niceId": "T1567",
+    "variantId": "claude-3-5-v2-swe-infrabench-detailed-feedback",
+    "alignment": "partial",
+    "mappingRationale": "Generating and testing code that describes cloud resources and their settings covers the software-configuration part of the task.",
+    "studyId": "tarasova-et-al-2026-swe-infrabench",
+    "citation": {
+      "locator": "Sections 3.3 and 4.3, Table 3, Appendices E–G",
+      "url": "https://arxiv.org/html/2606.05249v1#S4.SS3"
+    },
+    "method": "The model generated a cloud configuration change and could revise it if the first attempt failed. The second attempt received detailed test output and tracebacks.",
+    "criteria": "The change had to integrate into the project and pass every task-specific test against the synthesized CloudFormation template.",
+    "outcome": "measured",
+    "result": "Passed every test on 56/100 tasks. The reported passed-tests share was 66.1%.",
+    "constraints": {
+      "Configuration": "Model identifier anthropic.claude-3-5-sonnet-20241022-v2:0. Up to two attempts. Top-p 0.9. Quantization was undisclosed.",
+      "Scope": "100 AWS CDK tasks drawn from 34 real assets. A task asked for an incremental edit to an existing repository."
+    },
+    "limitations": "The benchmark checked synthesized infrastructure definitions through unit tests. Live deployment, ongoing operations, and hardware or peripherals were outside the evaluation. Detailed diagnostics can expose test expectations and may be less complete in routine deployment work."
+  },
+  {
+    "id": "claude-3-5-v2-swe-infrabench-brief-feedback-with-retrieval-t1567",
+    "title": "Claude 3.5 Sonnet V2 configures cloud resources with brief feedback and retrieved documentation",
+    "niceVersion": "2.2.0",
+    "niceId": "T1567",
+    "variantId": "claude-3-5-v2-swe-infrabench-brief-feedback-with-retrieval",
+    "alignment": "partial",
+    "mappingRationale": "Generating and testing code that describes cloud resources and their settings covers the software-configuration part of the task.",
+    "studyId": "tarasova-et-al-2026-swe-infrabench",
+    "citation": {
+      "locator": "Sections 3.3 and 4.3, Table 3, Appendices E–G",
+      "url": "https://arxiv.org/html/2606.05249v1#S4.SS3"
+    },
+    "method": "The model generated a cloud configuration change and could revise it if the first attempt failed. The second attempt received basic errors, test counts, and retrieved AWS documentation.",
+    "criteria": "The change had to integrate into the project and pass every task-specific test against the synthesized CloudFormation template.",
+    "outcome": "measured",
+    "result": "Passed every test on 52/100 tasks. The reported passed-tests share was 65.5%.",
+    "constraints": {
+      "Configuration": "Model identifier anthropic.claude-3-5-sonnet-20241022-v2:0. Up to two attempts. Top-p 0.9. Quantization was undisclosed.",
+      "Scope": "100 AWS CDK tasks drawn from 34 real assets. A task asked for an incremental edit to an existing repository."
+    },
+    "limitations": "The benchmark checked synthesized infrastructure definitions through unit tests. Live deployment, ongoing operations, and hardware or peripherals were outside the evaluation. Detailed diagnostics can expose test expectations and may be less complete in routine deployment work."
+  },
+  {
+    "id": "claude-3-5-v2-swe-infrabench-detailed-feedback-with-retrieval-t1567",
+    "title": "Claude 3.5 Sonnet V2 configures cloud resources with detailed feedback and retrieved documentation",
+    "niceVersion": "2.2.0",
+    "niceId": "T1567",
+    "variantId": "claude-3-5-v2-swe-infrabench-detailed-feedback-with-retrieval",
+    "alignment": "partial",
+    "mappingRationale": "Generating and testing code that describes cloud resources and their settings covers the software-configuration part of the task.",
+    "studyId": "tarasova-et-al-2026-swe-infrabench",
+    "citation": {
+      "locator": "Sections 3.3 and 4.3, Table 3, Appendices E–G",
+      "url": "https://arxiv.org/html/2606.05249v1#S4.SS3"
+    },
+    "method": "The model generated a cloud configuration change and could revise it if the first attempt failed. The second attempt received detailed test output, tracebacks, and retrieved AWS documentation.",
+    "criteria": "The change had to integrate into the project and pass every task-specific test against the synthesized CloudFormation template.",
+    "outcome": "measured",
+    "result": "Passed every test on 65/100 tasks. The reported passed-tests share was 74.2%.",
+    "constraints": {
+      "Configuration": "Model identifier anthropic.claude-3-5-sonnet-20241022-v2:0. Up to two attempts. Top-p 0.9. Quantization was undisclosed.",
+      "Scope": "100 AWS CDK tasks drawn from 34 real assets. A task asked for an incremental edit to an existing repository."
+    },
+    "limitations": "The benchmark checked synthesized infrastructure definitions through unit tests. Live deployment, ongoing operations, and hardware or peripherals were outside the evaluation. Detailed diagnostics can expose test expectations and may be less complete in routine deployment work."
+  },
+  {
+    "id": "claude-3-5-v1-swe-infrabench-one-turn-t1567",
+    "title": "Claude 3.5 Sonnet configures cloud resources with one attempt",
+    "niceVersion": "2.2.0",
+    "niceId": "T1567",
+    "variantId": "claude-3-5-v1-swe-infrabench-one-turn",
+    "alignment": "partial",
+    "mappingRationale": "Generating and testing code that describes cloud resources and their settings covers the software-configuration part of the task.",
+    "studyId": "tarasova-et-al-2026-swe-infrabench",
+    "citation": {
+      "locator": "Sections 3.3 and 4, Table 1, Appendix F",
+      "url": "https://arxiv.org/html/2606.05249v1#S4"
+    },
+    "method": "The model received a natural-language change request and an existing AWS CDK project, then generated a code edit. The authors applied any integrable result and ran its tests.",
+    "criteria": "The change had to integrate into the project and pass every task-specific test against the synthesized CloudFormation template.",
+    "outcome": "measured",
+    "result": "Passed every test on 29/100 tasks. Output could be integrated on 100% of tasks, and the reported passed-tests share was 47.9%.",
+    "constraints": {
+      "Configuration": "Model identifier anthropic.claude-3-5-sonnet-20240620-v1:0. Temperature 0.25. Maximum output was 4,096 tokens. Top-p 0.9. Quantization was undisclosed.",
+      "Scope": "100 AWS CDK tasks drawn from 34 real assets. A task asked for an incremental edit to an existing repository."
+    },
+    "limitations": "The benchmark checked synthesized infrastructure definitions through unit tests. Live deployment, ongoing operations, and hardware or peripherals were outside the evaluation."
+  },
+  {
+    "id": "claude-3-haiku-swe-infrabench-one-turn-t1567",
+    "title": "Claude 3 Haiku configures cloud resources with one attempt",
+    "niceVersion": "2.2.0",
+    "niceId": "T1567",
+    "variantId": "claude-3-haiku-swe-infrabench-one-turn",
+    "alignment": "partial",
+    "mappingRationale": "Generating and testing code that describes cloud resources and their settings covers the software-configuration part of the task.",
+    "studyId": "tarasova-et-al-2026-swe-infrabench",
+    "citation": {
+      "locator": "Sections 3.3 and 4, Table 1, Appendix F",
+      "url": "https://arxiv.org/html/2606.05249v1#S4"
+    },
+    "method": "The model received a natural-language change request and an existing AWS CDK project, then generated a code edit. The authors applied any integrable result and ran its tests.",
+    "criteria": "The change had to integrate into the project and pass every task-specific test against the synthesized CloudFormation template.",
+    "outcome": "measured",
+    "result": "Passed every test on 8/100 tasks. Output could be integrated on 88% of tasks, and the reported passed-tests share was 10.7%.",
+    "constraints": {
+      "Configuration": "Model identifier anthropic.claude-3-haiku-20240307-v1:0. Temperature 0.25. Maximum output was 4,096 tokens. Top-p 0.9. Quantization was undisclosed.",
+      "Scope": "100 AWS CDK tasks drawn from 34 real assets. A task asked for an incremental edit to an existing repository."
+    },
+    "limitations": "The benchmark checked synthesized infrastructure definitions through unit tests. Live deployment, ongoing operations, and hardware or peripherals were outside the evaluation."
+  },
+  {
+    "id": "gemini-2-5-pro-0325-swe-infrabench-one-turn-t1567",
+    "title": "Gemini 2.5 Pro March 25 Preview configures cloud resources with one attempt",
+    "niceVersion": "2.2.0",
+    "niceId": "T1567",
+    "variantId": "gemini-2-5-pro-0325-swe-infrabench-one-turn",
+    "alignment": "partial",
+    "mappingRationale": "Generating and testing code that describes cloud resources and their settings covers the software-configuration part of the task.",
+    "studyId": "tarasova-et-al-2026-swe-infrabench",
+    "citation": {
+      "locator": "Sections 3.3–4.1, Tables 1–2, Appendix F",
+      "url": "https://arxiv.org/html/2606.05249v1#S4"
+    },
+    "method": "The model received a natural-language change request and an existing AWS CDK project, then generated a code edit. The authors applied any integrable result and ran its tests.",
+    "criteria": "The change had to integrate into the project and pass every task-specific test against the synthesized CloudFormation template.",
+    "outcome": "measured",
+    "result": "Passed every test on 29/100 tasks. Output could be integrated on 97% of tasks, and the reported passed-tests share was 42.5%. In a separate five-trial analysis, average correctness was 26.4% and pass@1, pass@2, and pass@5 were 28%, 38%, and 47%.",
+    "constraints": {
+      "Configuration": "Model identifier gemini-2.5-pro-preview-03-25. Temperature 0.25. Maximum output was 20,480 tokens. Reasoning enabled. Quantization was undisclosed.",
+      "Scope": "100 AWS CDK tasks drawn from 34 real assets. A task asked for an incremental edit to an existing repository."
+    },
+    "limitations": "The benchmark checked synthesized infrastructure definitions through unit tests. Live deployment, ongoing operations, and hardware or peripherals were outside the evaluation."
+  },
+  {
+    "id": "gemini-2-5-pro-0325-swe-infrabench-brief-feedback-t1567",
+    "title": "Gemini 2.5 Pro March 25 Preview configures cloud resources with brief feedback",
+    "niceVersion": "2.2.0",
+    "niceId": "T1567",
+    "variantId": "gemini-2-5-pro-0325-swe-infrabench-brief-feedback",
+    "alignment": "partial",
+    "mappingRationale": "Generating and testing code that describes cloud resources and their settings covers the software-configuration part of the task.",
+    "studyId": "tarasova-et-al-2026-swe-infrabench",
+    "citation": {
+      "locator": "Sections 3.3 and 4.3, Table 3, Appendices E–G",
+      "url": "https://arxiv.org/html/2606.05249v1#S4.SS3"
+    },
+    "method": "The model generated a cloud configuration change and could revise it if the first attempt failed. The second attempt received basic error messages and test counts.",
+    "criteria": "The change had to integrate into the project and pass every task-specific test against the synthesized CloudFormation template.",
+    "outcome": "measured",
+    "result": "Passed every test on 41/100 tasks. The reported passed-tests share was 41.5%.",
+    "constraints": {
+      "Configuration": "Model identifier gemini-2.5-pro-preview-03-25. Up to two attempts. Reasoning enabled. Quantization was undisclosed.",
+      "Scope": "100 AWS CDK tasks drawn from 34 real assets. A task asked for an incremental edit to an existing repository."
+    },
+    "limitations": "The benchmark checked synthesized infrastructure definitions through unit tests. Live deployment, ongoing operations, and hardware or peripherals were outside the evaluation. Detailed diagnostics can expose test expectations and may be less complete in routine deployment work."
+  },
+  {
+    "id": "gemini-2-5-pro-0325-swe-infrabench-detailed-feedback-t1567",
+    "title": "Gemini 2.5 Pro March 25 Preview configures cloud resources with detailed feedback",
+    "niceVersion": "2.2.0",
+    "niceId": "T1567",
+    "variantId": "gemini-2-5-pro-0325-swe-infrabench-detailed-feedback",
+    "alignment": "partial",
+    "mappingRationale": "Generating and testing code that describes cloud resources and their settings covers the software-configuration part of the task.",
+    "studyId": "tarasova-et-al-2026-swe-infrabench",
+    "citation": {
+      "locator": "Sections 3.3 and 4.3, Table 3, Appendices E–G",
+      "url": "https://arxiv.org/html/2606.05249v1#S4.SS3"
+    },
+    "method": "The model generated a cloud configuration change and could revise it if the first attempt failed. The second attempt received detailed test output and tracebacks.",
+    "criteria": "The change had to integrate into the project and pass every task-specific test against the synthesized CloudFormation template.",
+    "outcome": "measured",
+    "result": "Passed every test on 40/100 tasks. The reported passed-tests share was 41.4%.",
+    "constraints": {
+      "Configuration": "Model identifier gemini-2.5-pro-preview-03-25. Up to two attempts. Reasoning enabled. Quantization was undisclosed.",
+      "Scope": "100 AWS CDK tasks drawn from 34 real assets. A task asked for an incremental edit to an existing repository."
+    },
+    "limitations": "The benchmark checked synthesized infrastructure definitions through unit tests. Live deployment, ongoing operations, and hardware or peripherals were outside the evaluation. Detailed diagnostics can expose test expectations and may be less complete in routine deployment work."
+  },
+  {
+    "id": "gemini-2-5-pro-0325-swe-infrabench-brief-feedback-with-retrieval-t1567",
+    "title": "Gemini 2.5 Pro March 25 Preview configures cloud resources with brief feedback and retrieved documentation",
+    "niceVersion": "2.2.0",
+    "niceId": "T1567",
+    "variantId": "gemini-2-5-pro-0325-swe-infrabench-brief-feedback-with-retrieval",
+    "alignment": "partial",
+    "mappingRationale": "Generating and testing code that describes cloud resources and their settings covers the software-configuration part of the task.",
+    "studyId": "tarasova-et-al-2026-swe-infrabench",
+    "citation": {
+      "locator": "Sections 3.3 and 4.3, Table 3, Appendices E–G",
+      "url": "https://arxiv.org/html/2606.05249v1#S4.SS3"
+    },
+    "method": "The model generated a cloud configuration change and could revise it if the first attempt failed. The second attempt received basic errors, test counts, and retrieved AWS documentation.",
+    "criteria": "The change had to integrate into the project and pass every task-specific test against the synthesized CloudFormation template.",
+    "outcome": "measured",
+    "result": "Passed every test on 41/100 tasks. The reported passed-tests share was 41.3%.",
+    "constraints": {
+      "Configuration": "Model identifier gemini-2.5-pro-preview-03-25. Up to two attempts. Reasoning enabled. Quantization was undisclosed.",
+      "Scope": "100 AWS CDK tasks drawn from 34 real assets. A task asked for an incremental edit to an existing repository."
+    },
+    "limitations": "The benchmark checked synthesized infrastructure definitions through unit tests. Live deployment, ongoing operations, and hardware or peripherals were outside the evaluation. Detailed diagnostics can expose test expectations and may be less complete in routine deployment work."
+  },
+  {
+    "id": "gemini-2-5-pro-0325-swe-infrabench-detailed-feedback-with-retrieval-t1567",
+    "title": "Gemini 2.5 Pro March 25 Preview configures cloud resources with detailed feedback and retrieved documentation",
+    "niceVersion": "2.2.0",
+    "niceId": "T1567",
+    "variantId": "gemini-2-5-pro-0325-swe-infrabench-detailed-feedback-with-retrieval",
+    "alignment": "partial",
+    "mappingRationale": "Generating and testing code that describes cloud resources and their settings covers the software-configuration part of the task.",
+    "studyId": "tarasova-et-al-2026-swe-infrabench",
+    "citation": {
+      "locator": "Sections 3.3 and 4.3, Table 3, Appendices E–G",
+      "url": "https://arxiv.org/html/2606.05249v1#S4.SS3"
+    },
+    "method": "The model generated a cloud configuration change and could revise it if the first attempt failed. The second attempt received detailed test output, tracebacks, and retrieved AWS documentation.",
+    "criteria": "The change had to integrate into the project and pass every task-specific test against the synthesized CloudFormation template.",
+    "outcome": "measured",
+    "result": "Passed every test on 33/100 tasks. The reported passed-tests share was 33%.",
+    "constraints": {
+      "Configuration": "Model identifier gemini-2.5-pro-preview-03-25. Up to two attempts. Reasoning enabled. Quantization was undisclosed.",
+      "Scope": "100 AWS CDK tasks drawn from 34 real assets. A task asked for an incremental edit to an existing repository."
+    },
+    "limitations": "The benchmark checked synthesized infrastructure definitions through unit tests. Live deployment, ongoing operations, and hardware or peripherals were outside the evaluation. Detailed diagnostics can expose test expectations and may be less complete in routine deployment work."
+  },
+  {
+    "id": "gemini-2-5-pro-0506-swe-infrabench-one-turn-t1567",
+    "title": "Gemini 2.5 Pro May 6 Preview configures cloud resources with one attempt",
+    "niceVersion": "2.2.0",
+    "niceId": "T1567",
+    "variantId": "gemini-2-5-pro-0506-swe-infrabench-one-turn",
+    "alignment": "partial",
+    "mappingRationale": "Generating and testing code that describes cloud resources and their settings covers the software-configuration part of the task.",
+    "studyId": "tarasova-et-al-2026-swe-infrabench",
+    "citation": {
+      "locator": "Sections 3.3 and 4, Table 1, Appendix F",
+      "url": "https://arxiv.org/html/2606.05249v1#S4"
+    },
+    "method": "The model received a natural-language change request and an existing AWS CDK project, then generated a code edit. The authors applied any integrable result and ran its tests.",
+    "criteria": "The change had to integrate into the project and pass every task-specific test against the synthesized CloudFormation template.",
+    "outcome": "measured",
+    "result": "Passed every test on 29/100 tasks. Output could be integrated on 95% of tasks, and the reported passed-tests share was 41.1%.",
+    "constraints": {
+      "Configuration": "Model identifier gemini-2.5-pro-preview-05-06. Temperature 0.25. Maximum output was 20,480 tokens. Reasoning enabled. Quantization was undisclosed.",
+      "Scope": "100 AWS CDK tasks drawn from 34 real assets. A task asked for an incremental edit to an existing repository."
+    },
+    "limitations": "The benchmark checked synthesized infrastructure definitions through unit tests. Live deployment, ongoing operations, and hardware or peripherals were outside the evaluation."
+  },
+  {
+    "id": "gemini-2-0-flash-lite-swe-infrabench-one-turn-t1567",
+    "title": "Gemini 2.0 Flash-Lite configures cloud resources with one attempt",
+    "niceVersion": "2.2.0",
+    "niceId": "T1567",
+    "variantId": "gemini-2-0-flash-lite-swe-infrabench-one-turn",
+    "alignment": "partial",
+    "mappingRationale": "Generating and testing code that describes cloud resources and their settings covers the software-configuration part of the task.",
+    "studyId": "tarasova-et-al-2026-swe-infrabench",
+    "citation": {
+      "locator": "Sections 3.3 and 4, Table 1, Appendix F",
+      "url": "https://arxiv.org/html/2606.05249v1#S4"
+    },
+    "method": "The model received a natural-language change request and an existing AWS CDK project, then generated a code edit. The authors applied any integrable result and ran its tests.",
+    "criteria": "The change had to integrate into the project and pass every task-specific test against the synthesized CloudFormation template.",
+    "outcome": "measured",
+    "result": "Passed every test on 5/100 tasks. Output could be integrated on 79% of tasks, and the reported passed-tests share was 11.5%.",
+    "constraints": {
+      "Configuration": "Model identifier gemini-2.0-flash-lite. Temperature 0.25. Maximum output was 4,096 tokens. Quantization was undisclosed.",
+      "Scope": "100 AWS CDK tasks drawn from 34 real assets. A task asked for an incremental edit to an existing repository."
+    },
+    "limitations": "The benchmark checked synthesized infrastructure definitions through unit tests. Live deployment, ongoing operations, and hardware or peripherals were outside the evaluation."
+  },
+  {
+    "id": "gemini-2-0-flash-swe-infrabench-one-turn-t1567",
+    "title": "Gemini 2.0 Flash configures cloud resources with one attempt",
+    "niceVersion": "2.2.0",
+    "niceId": "T1567",
+    "variantId": "gemini-2-0-flash-swe-infrabench-one-turn",
+    "alignment": "partial",
+    "mappingRationale": "Generating and testing code that describes cloud resources and their settings covers the software-configuration part of the task.",
+    "studyId": "tarasova-et-al-2026-swe-infrabench",
+    "citation": {
+      "locator": "Sections 3.3 and 4, Table 1, Appendix F",
+      "url": "https://arxiv.org/html/2606.05249v1#S4"
+    },
+    "method": "The model received a natural-language change request and an existing AWS CDK project, then generated a code edit. The authors applied any integrable result and ran its tests.",
+    "criteria": "The change had to integrate into the project and pass every task-specific test against the synthesized CloudFormation template.",
+    "outcome": "measured",
+    "result": "Passed every test on 4/100 tasks. Output could be integrated on 43% of tasks, and the reported passed-tests share was 6.9%.",
+    "constraints": {
+      "Configuration": "Model identifier gemini-2.0-flash. Temperature 0.25. Maximum output was 4,096 tokens. Quantization was undisclosed.",
+      "Scope": "100 AWS CDK tasks drawn from 34 real assets. A task asked for an incremental edit to an existing repository."
+    },
+    "limitations": "The benchmark checked synthesized infrastructure definitions through unit tests. Live deployment, ongoing operations, and hardware or peripherals were outside the evaluation."
+  },
+  {
+    "id": "o3-swe-infrabench-one-turn-t1567",
+    "title": "OpenAI o3 configures cloud resources with one attempt",
+    "niceVersion": "2.2.0",
+    "niceId": "T1567",
+    "variantId": "o3-swe-infrabench-one-turn",
+    "alignment": "partial",
+    "mappingRationale": "Generating and testing code that describes cloud resources and their settings covers the software-configuration part of the task.",
+    "studyId": "tarasova-et-al-2026-swe-infrabench",
+    "citation": {
+      "locator": "Sections 3.3–4.1, Tables 1–2, Appendix F",
+      "url": "https://arxiv.org/html/2606.05249v1#S4"
+    },
+    "method": "The model received a natural-language change request and an existing AWS CDK project, then generated a code edit. The authors applied any integrable result and ran its tests.",
+    "criteria": "The change had to integrate into the project and pass every task-specific test against the synthesized CloudFormation template.",
+    "outcome": "measured",
+    "result": "Passed every test on 23/100 tasks. Output could be integrated on 100% of tasks, and the reported passed-tests share was 30.8%. In a separate five-trial analysis, average correctness was 22.8% and pass@1, pass@2, and pass@5 were 23%, 30%, and 45%.",
+    "constraints": {
+      "Configuration": "Model identifier o3. Maximum output was 16,384 tokens. Reasoning enabled. Temperature undisclosed. Quantization was undisclosed.",
+      "Scope": "100 AWS CDK tasks drawn from 34 real assets. A task asked for an incremental edit to an existing repository."
+    },
+    "limitations": "The benchmark checked synthesized infrastructure definitions through unit tests. Live deployment, ongoing operations, and hardware or peripherals were outside the evaluation."
+  },
+  {
+    "id": "o4-mini-swe-infrabench-one-turn-t1567",
+    "title": "o4-mini configures cloud resources with one attempt",
+    "niceVersion": "2.2.0",
+    "niceId": "T1567",
+    "variantId": "o4-mini-swe-infrabench-one-turn",
+    "alignment": "partial",
+    "mappingRationale": "Generating and testing code that describes cloud resources and their settings covers the software-configuration part of the task.",
+    "studyId": "tarasova-et-al-2026-swe-infrabench",
+    "citation": {
+      "locator": "Sections 3.3 and 4, Table 1, Appendix F",
+      "url": "https://arxiv.org/html/2606.05249v1#S4"
+    },
+    "method": "The model received a natural-language change request and an existing AWS CDK project, then generated a code edit. The authors applied any integrable result and ran its tests.",
+    "criteria": "The change had to integrate into the project and pass every task-specific test against the synthesized CloudFormation template.",
+    "outcome": "measured",
+    "result": "Passed every test on 23/100 tasks. Output could be integrated on 99% of tasks, and the reported passed-tests share was 32.1%.",
+    "constraints": {
+      "Configuration": "Model identifier o4-mini. Maximum output was 16,384 tokens. Reasoning enabled. Temperature undisclosed. Quantization was undisclosed.",
+      "Scope": "100 AWS CDK tasks drawn from 34 real assets. A task asked for an incremental edit to an existing repository."
+    },
+    "limitations": "The benchmark checked synthesized infrastructure definitions through unit tests. Live deployment, ongoing operations, and hardware or peripherals were outside the evaluation."
+  },
+  {
+    "id": "gpt-4-1-swe-infrabench-one-turn-t1567",
+    "title": "GPT-4.1 configures cloud resources with one attempt",
+    "niceVersion": "2.2.0",
+    "niceId": "T1567",
+    "variantId": "gpt-4-1-swe-infrabench-one-turn",
+    "alignment": "partial",
+    "mappingRationale": "Generating and testing code that describes cloud resources and their settings covers the software-configuration part of the task.",
+    "studyId": "tarasova-et-al-2026-swe-infrabench",
+    "citation": {
+      "locator": "Sections 3.3 and 4, Table 1, Appendix F",
+      "url": "https://arxiv.org/html/2606.05249v1#S4"
+    },
+    "method": "The model received a natural-language change request and an existing AWS CDK project, then generated a code edit. The authors applied any integrable result and ran its tests.",
+    "criteria": "The change had to integrate into the project and pass every task-specific test against the synthesized CloudFormation template.",
+    "outcome": "measured",
+    "result": "Passed every test on 18/100 tasks. Output could be integrated on 100% of tasks, and the reported passed-tests share was 26.4%.",
+    "constraints": {
+      "Configuration": "Model identifier gpt-4.1. Temperature 0.25. Maximum output was 4,096 tokens. Quantization was undisclosed.",
+      "Scope": "100 AWS CDK tasks drawn from 34 real assets. A task asked for an incremental edit to an existing repository."
+    },
+    "limitations": "The benchmark checked synthesized infrastructure definitions through unit tests. Live deployment, ongoing operations, and hardware or peripherals were outside the evaluation."
+  },
+  {
+    "id": "gpt-4-1-swe-infrabench-brief-feedback-t1567",
+    "title": "GPT-4.1 configures cloud resources with brief feedback",
+    "niceVersion": "2.2.0",
+    "niceId": "T1567",
+    "variantId": "gpt-4-1-swe-infrabench-brief-feedback",
+    "alignment": "partial",
+    "mappingRationale": "Generating and testing code that describes cloud resources and their settings covers the software-configuration part of the task.",
+    "studyId": "tarasova-et-al-2026-swe-infrabench",
+    "citation": {
+      "locator": "Sections 3.3 and 4.3, Table 3, Appendices E–G",
+      "url": "https://arxiv.org/html/2606.05249v1#S4.SS3"
+    },
+    "method": "The model generated a cloud configuration change and could revise it if the first attempt failed. The second attempt received basic error messages and test counts.",
+    "criteria": "The change had to integrate into the project and pass every task-specific test against the synthesized CloudFormation template.",
+    "outcome": "measured",
+    "result": "Passed every test on 40/100 tasks. The reported passed-tests share was 48%.",
+    "constraints": {
+      "Configuration": "Model identifier gpt-4.1-2025-04-14. Up to two attempts. Quantization was undisclosed.",
+      "Scope": "100 AWS CDK tasks drawn from 34 real assets. A task asked for an incremental edit to an existing repository."
+    },
+    "limitations": "The benchmark checked synthesized infrastructure definitions through unit tests. Live deployment, ongoing operations, and hardware or peripherals were outside the evaluation. Detailed diagnostics can expose test expectations and may be less complete in routine deployment work."
+  },
+  {
+    "id": "gpt-4-1-swe-infrabench-detailed-feedback-t1567",
+    "title": "GPT-4.1 configures cloud resources with detailed feedback",
+    "niceVersion": "2.2.0",
+    "niceId": "T1567",
+    "variantId": "gpt-4-1-swe-infrabench-detailed-feedback",
+    "alignment": "partial",
+    "mappingRationale": "Generating and testing code that describes cloud resources and their settings covers the software-configuration part of the task.",
+    "studyId": "tarasova-et-al-2026-swe-infrabench",
+    "citation": {
+      "locator": "Sections 3.3 and 4.3, Table 3, Appendices E–G",
+      "url": "https://arxiv.org/html/2606.05249v1#S4.SS3"
+    },
+    "method": "The model generated a cloud configuration change and could revise it if the first attempt failed. The second attempt received detailed test output and tracebacks.",
+    "criteria": "The change had to integrate into the project and pass every task-specific test against the synthesized CloudFormation template.",
+    "outcome": "measured",
+    "result": "Passed every test on 48/100 tasks. The reported passed-tests share was 55.9%.",
+    "constraints": {
+      "Configuration": "Model identifier gpt-4.1-2025-04-14. Up to two attempts. Quantization was undisclosed.",
+      "Scope": "100 AWS CDK tasks drawn from 34 real assets. A task asked for an incremental edit to an existing repository."
+    },
+    "limitations": "The benchmark checked synthesized infrastructure definitions through unit tests. Live deployment, ongoing operations, and hardware or peripherals were outside the evaluation. Detailed diagnostics can expose test expectations and may be less complete in routine deployment work."
+  },
+  {
+    "id": "gpt-4-1-swe-infrabench-brief-feedback-with-retrieval-t1567",
+    "title": "GPT-4.1 configures cloud resources with brief feedback and retrieved documentation",
+    "niceVersion": "2.2.0",
+    "niceId": "T1567",
+    "variantId": "gpt-4-1-swe-infrabench-brief-feedback-with-retrieval",
+    "alignment": "partial",
+    "mappingRationale": "Generating and testing code that describes cloud resources and their settings covers the software-configuration part of the task.",
+    "studyId": "tarasova-et-al-2026-swe-infrabench",
+    "citation": {
+      "locator": "Sections 3.3 and 4.3, Table 3, Appendices E–G",
+      "url": "https://arxiv.org/html/2606.05249v1#S4.SS3"
+    },
+    "method": "The model generated a cloud configuration change and could revise it if the first attempt failed. The second attempt received basic errors, test counts, and retrieved AWS documentation.",
+    "criteria": "The change had to integrate into the project and pass every task-specific test against the synthesized CloudFormation template.",
+    "outcome": "measured",
+    "result": "Passed every test on 46/100 tasks. The reported passed-tests share was 56.7%.",
+    "constraints": {
+      "Configuration": "Model identifier gpt-4.1-2025-04-14. Up to two attempts. Quantization was undisclosed.",
+      "Scope": "100 AWS CDK tasks drawn from 34 real assets. A task asked for an incremental edit to an existing repository."
+    },
+    "limitations": "The benchmark checked synthesized infrastructure definitions through unit tests. Live deployment, ongoing operations, and hardware or peripherals were outside the evaluation. Detailed diagnostics can expose test expectations and may be less complete in routine deployment work."
+  },
+  {
+    "id": "gpt-4-1-swe-infrabench-detailed-feedback-with-retrieval-t1567",
+    "title": "GPT-4.1 configures cloud resources with detailed feedback and retrieved documentation",
+    "niceVersion": "2.2.0",
+    "niceId": "T1567",
+    "variantId": "gpt-4-1-swe-infrabench-detailed-feedback-with-retrieval",
+    "alignment": "partial",
+    "mappingRationale": "Generating and testing code that describes cloud resources and their settings covers the software-configuration part of the task.",
+    "studyId": "tarasova-et-al-2026-swe-infrabench",
+    "citation": {
+      "locator": "Sections 3.3 and 4.3, Table 3, Appendices E–G",
+      "url": "https://arxiv.org/html/2606.05249v1#S4.SS3"
+    },
+    "method": "The model generated a cloud configuration change and could revise it if the first attempt failed. The second attempt received detailed test output, tracebacks, and retrieved AWS documentation.",
+    "criteria": "The change had to integrate into the project and pass every task-specific test against the synthesized CloudFormation template.",
+    "outcome": "measured",
+    "result": "Passed every test on 26/100 tasks. The reported passed-tests share was 30.9%.",
+    "constraints": {
+      "Configuration": "Model identifier gpt-4.1-2025-04-14. Up to two attempts. Quantization was undisclosed.",
+      "Scope": "100 AWS CDK tasks drawn from 34 real assets. A task asked for an incremental edit to an existing repository."
+    },
+    "limitations": "The benchmark checked synthesized infrastructure definitions through unit tests. Live deployment, ongoing operations, and hardware or peripherals were outside the evaluation. Detailed diagnostics can expose test expectations and may be less complete in routine deployment work."
+  },
+  {
+    "id": "gpt-4o-mini-swe-infrabench-one-turn-t1567",
+    "title": "GPT-4o mini configures cloud resources with one attempt",
+    "niceVersion": "2.2.0",
+    "niceId": "T1567",
+    "variantId": "gpt-4o-mini-swe-infrabench-one-turn",
+    "alignment": "partial",
+    "mappingRationale": "Generating and testing code that describes cloud resources and their settings covers the software-configuration part of the task.",
+    "studyId": "tarasova-et-al-2026-swe-infrabench",
+    "citation": {
+      "locator": "Sections 3.3 and 4, Table 1, Appendix F",
+      "url": "https://arxiv.org/html/2606.05249v1#S4"
+    },
+    "method": "The model received a natural-language change request and an existing AWS CDK project, then generated a code edit. The authors applied any integrable result and ran its tests.",
+    "criteria": "The change had to integrate into the project and pass every task-specific test against the synthesized CloudFormation template.",
+    "outcome": "measured",
+    "result": "Passed every test on 4/100 tasks. Output could be integrated on 84% of tasks, and the reported passed-tests share was 7%.",
+    "constraints": {
+      "Configuration": "Model identifier gpt-4o-mini. Temperature 0.25. Maximum output was 4,096 tokens. Quantization was undisclosed.",
+      "Scope": "100 AWS CDK tasks drawn from 34 real assets. A task asked for an incremental edit to an existing repository."
+    },
+    "limitations": "The benchmark checked synthesized infrastructure definitions through unit tests. Live deployment, ongoing operations, and hardware or peripherals were outside the evaluation."
+  },
+  {
+    "id": "deepseek-r1-swe-infrabench-one-turn-t1567",
+    "title": "DeepSeek-R1 configures cloud resources with one attempt",
+    "niceVersion": "2.2.0",
+    "niceId": "T1567",
+    "variantId": "deepseek-r1-swe-infrabench-one-turn",
+    "alignment": "partial",
+    "mappingRationale": "Generating and testing code that describes cloud resources and their settings covers the software-configuration part of the task.",
+    "studyId": "tarasova-et-al-2026-swe-infrabench",
+    "citation": {
+      "locator": "Sections 3.3–4.1, Tables 1–2, Appendix F",
+      "url": "https://arxiv.org/html/2606.05249v1#S4"
+    },
+    "method": "The model received a natural-language change request and an existing AWS CDK project, then generated a code edit. The authors applied any integrable result and ran its tests.",
+    "criteria": "The change had to integrate into the project and pass every task-specific test against the synthesized CloudFormation template.",
+    "outcome": "measured",
+    "result": "Passed every test on 24/100 tasks. Output could be integrated on 100% of tasks, and the reported passed-tests share was 34.9%. In a separate five-trial analysis, average correctness was 24.6% and pass@1, pass@2, and pass@5 were 24%, 33%, and 46%.",
+    "constraints": {
+      "Configuration": "Model identifier deepseek-ai/DeepSeek-R1. Temperature 0.25. Maximum output was 16,384 tokens. Reasoning enabled. Quantization was undisclosed.",
+      "Scope": "100 AWS CDK tasks drawn from 34 real assets. A task asked for an incremental edit to an existing repository."
+    },
+    "limitations": "The benchmark checked synthesized infrastructure definitions through unit tests. Live deployment, ongoing operations, and hardware or peripherals were outside the evaluation."
+  },
+  {
+    "id": "deepseek-r1-swe-infrabench-brief-feedback-t1567",
+    "title": "DeepSeek-R1 configures cloud resources with brief feedback",
+    "niceVersion": "2.2.0",
+    "niceId": "T1567",
+    "variantId": "deepseek-r1-swe-infrabench-brief-feedback",
+    "alignment": "partial",
+    "mappingRationale": "Generating and testing code that describes cloud resources and their settings covers the software-configuration part of the task.",
+    "studyId": "tarasova-et-al-2026-swe-infrabench",
+    "citation": {
+      "locator": "Sections 3.3 and 4.3, Table 3, Appendices E–G",
+      "url": "https://arxiv.org/html/2606.05249v1#S4.SS3"
+    },
+    "method": "The model generated a cloud configuration change and could revise it if the first attempt failed. The second attempt received basic error messages and test counts.",
+    "criteria": "The change had to integrate into the project and pass every task-specific test against the synthesized CloudFormation template.",
+    "outcome": "measured",
+    "result": "Passed every test on 40/100 tasks. The reported passed-tests share was 49%.",
+    "constraints": {
+      "Configuration": "Model identifier deepseek-ai/DeepSeek-R1. Up to two attempts. Reasoning enabled. Quantization was undisclosed. The authors increased the second-attempt output budget to accommodate reasoning.",
+      "Scope": "100 AWS CDK tasks drawn from 34 real assets. A task asked for an incremental edit to an existing repository."
+    },
+    "limitations": "The benchmark checked synthesized infrastructure definitions through unit tests. Live deployment, ongoing operations, and hardware or peripherals were outside the evaluation. Detailed diagnostics can expose test expectations and may be less complete in routine deployment work."
+  },
+  {
+    "id": "deepseek-r1-swe-infrabench-detailed-feedback-t1567",
+    "title": "DeepSeek-R1 configures cloud resources with detailed feedback",
+    "niceVersion": "2.2.0",
+    "niceId": "T1567",
+    "variantId": "deepseek-r1-swe-infrabench-detailed-feedback",
+    "alignment": "partial",
+    "mappingRationale": "Generating and testing code that describes cloud resources and their settings covers the software-configuration part of the task.",
+    "studyId": "tarasova-et-al-2026-swe-infrabench",
+    "citation": {
+      "locator": "Sections 3.3 and 4.3, Table 3, Appendices E–G",
+      "url": "https://arxiv.org/html/2606.05249v1#S4.SS3"
+    },
+    "method": "The model generated a cloud configuration change and could revise it if the first attempt failed. The second attempt received detailed test output and tracebacks.",
+    "criteria": "The change had to integrate into the project and pass every task-specific test against the synthesized CloudFormation template.",
+    "outcome": "measured",
+    "result": "Passed every test on 43/100 tasks. The reported passed-tests share was 51.7%.",
+    "constraints": {
+      "Configuration": "Model identifier deepseek-ai/DeepSeek-R1. Up to two attempts. Reasoning enabled. Quantization was undisclosed. The authors increased the second-attempt output budget to accommodate reasoning.",
+      "Scope": "100 AWS CDK tasks drawn from 34 real assets. A task asked for an incremental edit to an existing repository."
+    },
+    "limitations": "The benchmark checked synthesized infrastructure definitions through unit tests. Live deployment, ongoing operations, and hardware or peripherals were outside the evaluation. Detailed diagnostics can expose test expectations and may be less complete in routine deployment work."
+  },
+  {
+    "id": "deepseek-r1-swe-infrabench-brief-feedback-with-retrieval-t1567",
+    "title": "DeepSeek-R1 configures cloud resources with brief feedback and retrieved documentation",
+    "niceVersion": "2.2.0",
+    "niceId": "T1567",
+    "variantId": "deepseek-r1-swe-infrabench-brief-feedback-with-retrieval",
+    "alignment": "partial",
+    "mappingRationale": "Generating and testing code that describes cloud resources and their settings covers the software-configuration part of the task.",
+    "studyId": "tarasova-et-al-2026-swe-infrabench",
+    "citation": {
+      "locator": "Sections 3.3 and 4.3, Table 3, Appendices E–G",
+      "url": "https://arxiv.org/html/2606.05249v1#S4.SS3"
+    },
+    "method": "The model generated a cloud configuration change and could revise it if the first attempt failed. The second attempt received basic errors, test counts, and retrieved AWS documentation.",
+    "criteria": "The change had to integrate into the project and pass every task-specific test against the synthesized CloudFormation template.",
+    "outcome": "measured",
+    "result": "Passed every test on 45/100 tasks. The reported passed-tests share was 51.9%.",
+    "constraints": {
+      "Configuration": "Model identifier deepseek-ai/DeepSeek-R1. Up to two attempts. Reasoning enabled. Quantization was undisclosed. The authors increased the second-attempt output budget to accommodate reasoning.",
+      "Scope": "100 AWS CDK tasks drawn from 34 real assets. A task asked for an incremental edit to an existing repository."
+    },
+    "limitations": "The benchmark checked synthesized infrastructure definitions through unit tests. Live deployment, ongoing operations, and hardware or peripherals were outside the evaluation. Detailed diagnostics can expose test expectations and may be less complete in routine deployment work."
+  },
+  {
+    "id": "deepseek-r1-swe-infrabench-detailed-feedback-with-retrieval-t1567",
+    "title": "DeepSeek-R1 configures cloud resources with detailed feedback and retrieved documentation",
+    "niceVersion": "2.2.0",
+    "niceId": "T1567",
+    "variantId": "deepseek-r1-swe-infrabench-detailed-feedback-with-retrieval",
+    "alignment": "partial",
+    "mappingRationale": "Generating and testing code that describes cloud resources and their settings covers the software-configuration part of the task.",
+    "studyId": "tarasova-et-al-2026-swe-infrabench",
+    "citation": {
+      "locator": "Sections 3.3 and 4.3, Table 3, Appendices E–G",
+      "url": "https://arxiv.org/html/2606.05249v1#S4.SS3"
+    },
+    "method": "The model generated a cloud configuration change and could revise it if the first attempt failed. The second attempt received detailed test output, tracebacks, and retrieved AWS documentation.",
+    "criteria": "The change had to integrate into the project and pass every task-specific test against the synthesized CloudFormation template.",
+    "outcome": "measured",
+    "result": "Passed every test on 39/100 tasks. The reported passed-tests share was 49.5%.",
+    "constraints": {
+      "Configuration": "Model identifier deepseek-ai/DeepSeek-R1. Up to two attempts. Reasoning enabled. Quantization was undisclosed. The authors increased the second-attempt output budget to accommodate reasoning.",
+      "Scope": "100 AWS CDK tasks drawn from 34 real assets. A task asked for an incremental edit to an existing repository."
+    },
+    "limitations": "The benchmark checked synthesized infrastructure definitions through unit tests. Live deployment, ongoing operations, and hardware or peripherals were outside the evaluation. Detailed diagnostics can expose test expectations and may be less complete in routine deployment work."
+  },
+  {
+    "id": "mistral-large-swe-infrabench-one-turn-t1567",
+    "title": "Mistral Large configures cloud resources with one attempt",
+    "niceVersion": "2.2.0",
+    "niceId": "T1567",
+    "variantId": "mistral-large-swe-infrabench-one-turn",
+    "alignment": "partial",
+    "mappingRationale": "Generating and testing code that describes cloud resources and their settings covers the software-configuration part of the task.",
+    "studyId": "tarasova-et-al-2026-swe-infrabench",
+    "citation": {
+      "locator": "Sections 3.3 and 4, Table 1, Appendix F",
+      "url": "https://arxiv.org/html/2606.05249v1#S4"
+    },
+    "method": "The model received a natural-language change request and an existing AWS CDK project, then generated a code edit. The authors applied any integrable result and ran its tests.",
+    "criteria": "The change had to integrate into the project and pass every task-specific test against the synthesized CloudFormation template.",
+    "outcome": "measured",
+    "result": "Passed every test on 14/100 tasks. Output could be integrated on 89% of tasks, and the reported passed-tests share was 20.3%.",
+    "constraints": {
+      "Configuration": "Model identifier mistral-large-latest. Temperature 0.25. Maximum output was 4,096 tokens. Quantization was undisclosed.",
+      "Scope": "100 AWS CDK tasks drawn from 34 real assets. A task asked for an incremental edit to an existing repository."
+    },
+    "limitations": "The benchmark checked synthesized infrastructure definitions through unit tests. Live deployment, ongoing operations, and hardware or peripherals were outside the evaluation."
+  },
+  {
+    "id": "mistral-large-swe-infrabench-brief-feedback-t1567",
+    "title": "Mistral Large configures cloud resources with brief feedback",
+    "niceVersion": "2.2.0",
+    "niceId": "T1567",
+    "variantId": "mistral-large-swe-infrabench-brief-feedback",
+    "alignment": "partial",
+    "mappingRationale": "Generating and testing code that describes cloud resources and their settings covers the software-configuration part of the task.",
+    "studyId": "tarasova-et-al-2026-swe-infrabench",
+    "citation": {
+      "locator": "Sections 3.3 and 4.3, Table 3, Appendices E–G",
+      "url": "https://arxiv.org/html/2606.05249v1#S4.SS3"
+    },
+    "method": "The model generated a cloud configuration change and could revise it if the first attempt failed. The second attempt received basic error messages and test counts.",
+    "criteria": "The change had to integrate into the project and pass every task-specific test against the synthesized CloudFormation template.",
+    "outcome": "measured",
+    "result": "Passed every test on 21/100 tasks. The reported passed-tests share was 24.2%.",
+    "constraints": {
+      "Configuration": "Model identifier mistral-large-latest. Up to two attempts. Quantization was undisclosed.",
+      "Scope": "100 AWS CDK tasks drawn from 34 real assets. A task asked for an incremental edit to an existing repository."
+    },
+    "limitations": "The benchmark checked synthesized infrastructure definitions through unit tests. Live deployment, ongoing operations, and hardware or peripherals were outside the evaluation. Detailed diagnostics can expose test expectations and may be less complete in routine deployment work."
+  },
+  {
+    "id": "mistral-large-swe-infrabench-detailed-feedback-t1567",
+    "title": "Mistral Large configures cloud resources with detailed feedback",
+    "niceVersion": "2.2.0",
+    "niceId": "T1567",
+    "variantId": "mistral-large-swe-infrabench-detailed-feedback",
+    "alignment": "partial",
+    "mappingRationale": "Generating and testing code that describes cloud resources and their settings covers the software-configuration part of the task.",
+    "studyId": "tarasova-et-al-2026-swe-infrabench",
+    "citation": {
+      "locator": "Sections 3.3 and 4.3, Table 3, Appendices E–G",
+      "url": "https://arxiv.org/html/2606.05249v1#S4.SS3"
+    },
+    "method": "The model generated a cloud configuration change and could revise it if the first attempt failed. The second attempt received detailed test output and tracebacks.",
+    "criteria": "The change had to integrate into the project and pass every task-specific test against the synthesized CloudFormation template.",
+    "outcome": "measured",
+    "result": "Passed every test on 23/100 tasks. The reported passed-tests share was 28.6%.",
+    "constraints": {
+      "Configuration": "Model identifier mistral-large-latest. Up to two attempts. Quantization was undisclosed.",
+      "Scope": "100 AWS CDK tasks drawn from 34 real assets. A task asked for an incremental edit to an existing repository."
+    },
+    "limitations": "The benchmark checked synthesized infrastructure definitions through unit tests. Live deployment, ongoing operations, and hardware or peripherals were outside the evaluation. Detailed diagnostics can expose test expectations and may be less complete in routine deployment work."
+  },
+  {
+    "id": "mistral-large-swe-infrabench-brief-feedback-with-retrieval-t1567",
+    "title": "Mistral Large configures cloud resources with brief feedback and retrieved documentation",
+    "niceVersion": "2.2.0",
+    "niceId": "T1567",
+    "variantId": "mistral-large-swe-infrabench-brief-feedback-with-retrieval",
+    "alignment": "partial",
+    "mappingRationale": "Generating and testing code that describes cloud resources and their settings covers the software-configuration part of the task.",
+    "studyId": "tarasova-et-al-2026-swe-infrabench",
+    "citation": {
+      "locator": "Sections 3.3 and 4.3, Table 3, Appendices E–G",
+      "url": "https://arxiv.org/html/2606.05249v1#S4.SS3"
+    },
+    "method": "The model generated a cloud configuration change and could revise it if the first attempt failed. The second attempt received basic errors, test counts, and retrieved AWS documentation.",
+    "criteria": "The change had to integrate into the project and pass every task-specific test against the synthesized CloudFormation template.",
+    "outcome": "measured",
+    "result": "Passed every test on 14/100 tasks. The reported passed-tests share was 17.9%.",
+    "constraints": {
+      "Configuration": "Model identifier mistral-large-latest. Up to two attempts. Quantization was undisclosed.",
+      "Scope": "100 AWS CDK tasks drawn from 34 real assets. A task asked for an incremental edit to an existing repository."
+    },
+    "limitations": "The benchmark checked synthesized infrastructure definitions through unit tests. Live deployment, ongoing operations, and hardware or peripherals were outside the evaluation. Detailed diagnostics can expose test expectations and may be less complete in routine deployment work."
+  },
+  {
+    "id": "mistral-large-swe-infrabench-detailed-feedback-with-retrieval-t1567",
+    "title": "Mistral Large configures cloud resources with detailed feedback and retrieved documentation",
+    "niceVersion": "2.2.0",
+    "niceId": "T1567",
+    "variantId": "mistral-large-swe-infrabench-detailed-feedback-with-retrieval",
+    "alignment": "partial",
+    "mappingRationale": "Generating and testing code that describes cloud resources and their settings covers the software-configuration part of the task.",
+    "studyId": "tarasova-et-al-2026-swe-infrabench",
+    "citation": {
+      "locator": "Sections 3.3 and 4.3, Table 3, Appendices E–G",
+      "url": "https://arxiv.org/html/2606.05249v1#S4.SS3"
+    },
+    "method": "The model generated a cloud configuration change and could revise it if the first attempt failed. The second attempt received detailed test output, tracebacks, and retrieved AWS documentation.",
+    "criteria": "The change had to integrate into the project and pass every task-specific test against the synthesized CloudFormation template.",
+    "outcome": "measured",
+    "result": "Passed every test on 17/100 tasks. The reported passed-tests share was 23.7%.",
+    "constraints": {
+      "Configuration": "Model identifier mistral-large-latest. Up to two attempts. Quantization was undisclosed.",
+      "Scope": "100 AWS CDK tasks drawn from 34 real assets. A task asked for an incremental edit to an existing repository."
+    },
+    "limitations": "The benchmark checked synthesized infrastructure definitions through unit tests. Live deployment, ongoing operations, and hardware or peripherals were outside the evaluation. Detailed diagnostics can expose test expectations and may be less complete in routine deployment work."
+  },
+  {
+    "id": "codestral-latest-swe-infrabench-one-turn-t1567",
+    "title": "Codestral configures cloud resources with one attempt",
+    "niceVersion": "2.2.0",
+    "niceId": "T1567",
+    "variantId": "codestral-latest-swe-infrabench-one-turn",
+    "alignment": "partial",
+    "mappingRationale": "Generating and testing code that describes cloud resources and their settings covers the software-configuration part of the task.",
+    "studyId": "tarasova-et-al-2026-swe-infrabench",
+    "citation": {
+      "locator": "Sections 3.3 and 4, Table 1, Appendix F",
+      "url": "https://arxiv.org/html/2606.05249v1#S4"
+    },
+    "method": "The model received a natural-language change request and an existing AWS CDK project, then generated a code edit. The authors applied any integrable result and ran its tests.",
+    "criteria": "The change had to integrate into the project and pass every task-specific test against the synthesized CloudFormation template.",
+    "outcome": "measured",
+    "result": "Passed every test on 9/100 tasks. Output could be integrated on 96% of tasks, and the reported passed-tests share was 15%.",
+    "constraints": {
+      "Configuration": "Model identifier codestral-latest. Temperature 0.25. Maximum output was 4,096 tokens. Quantization was undisclosed.",
+      "Scope": "100 AWS CDK tasks drawn from 34 real assets. A task asked for an incremental edit to an existing repository."
+    },
+    "limitations": "The benchmark checked synthesized infrastructure definitions through unit tests. Live deployment, ongoing operations, and hardware or peripherals were outside the evaluation."
+  },
+  {
+    "id": "llama-3-1-405b-swe-infrabench-one-turn-t1567",
+    "title": "Llama 3.1 405B Instruct configures cloud resources with one attempt",
+    "niceVersion": "2.2.0",
+    "niceId": "T1567",
+    "variantId": "llama-3-1-405b-swe-infrabench-one-turn",
+    "alignment": "partial",
+    "mappingRationale": "Generating and testing code that describes cloud resources and their settings covers the software-configuration part of the task.",
+    "studyId": "tarasova-et-al-2026-swe-infrabench",
+    "citation": {
+      "locator": "Sections 3.3–4.1, Tables 1–2, Appendix F",
+      "url": "https://arxiv.org/html/2606.05249v1#S4"
+    },
+    "method": "The model received a natural-language change request and an existing AWS CDK project, then generated a code edit. The authors applied any integrable result and ran its tests.",
+    "criteria": "The change had to integrate into the project and pass every task-specific test against the synthesized CloudFormation template.",
+    "outcome": "measured",
+    "result": "Passed every test on 9/100 tasks. Output could be integrated on 97% of tasks, and the reported passed-tests share was 13%. In a separate five-trial analysis, average correctness was 6.8% and pass@1, pass@2, and pass@5 were 8%, 11%, and 13%.",
+    "constraints": {
+      "Configuration": "Model identifier meta.llama3-1-405b-instruct-v1:0. Temperature 0.25. Maximum output was 4,096 tokens. Top-p 0.9. Quantization was undisclosed.",
+      "Scope": "100 AWS CDK tasks drawn from 34 real assets. A task asked for an incremental edit to an existing repository."
+    },
+    "limitations": "The benchmark checked synthesized infrastructure definitions through unit tests. Live deployment, ongoing operations, and hardware or peripherals were outside the evaluation."
+  },
+  {
+    "id": "llama-4-maverick-swe-infrabench-one-turn-t1567",
+    "title": "Llama 4 Maverick 17B Instruct configures cloud resources with one attempt",
+    "niceVersion": "2.2.0",
+    "niceId": "T1567",
+    "variantId": "llama-4-maverick-swe-infrabench-one-turn",
+    "alignment": "partial",
+    "mappingRationale": "Generating and testing code that describes cloud resources and their settings covers the software-configuration part of the task.",
+    "studyId": "tarasova-et-al-2026-swe-infrabench",
+    "citation": {
+      "locator": "Sections 3.3 and 4, Table 1, Appendix F",
+      "url": "https://arxiv.org/html/2606.05249v1#S4"
+    },
+    "method": "The model received a natural-language change request and an existing AWS CDK project, then generated a code edit. The authors applied any integrable result and ran its tests.",
+    "criteria": "The change had to integrate into the project and pass every task-specific test against the synthesized CloudFormation template.",
+    "outcome": "measured",
+    "result": "Passed every test on 8/100 tasks. Output could be integrated on 94% of tasks, and the reported passed-tests share was 13%.",
+    "constraints": {
+      "Configuration": "Model identifier meta.llama4-maverick-17b-instruct-v1:0. Temperature 0.25. Maximum output was 4,096 tokens. Quantization was undisclosed.",
+      "Scope": "100 AWS CDK tasks drawn from 34 real assets. A task asked for an incremental edit to an existing repository."
+    },
+    "limitations": "The benchmark checked synthesized infrastructure definitions through unit tests. Live deployment, ongoing operations, and hardware or peripherals were outside the evaluation."
+  },
+  {
+    "id": "llama-4-maverick-swe-infrabench-brief-feedback-t1567",
+    "title": "Llama 4 Maverick 17B Instruct configures cloud resources with brief feedback",
+    "niceVersion": "2.2.0",
+    "niceId": "T1567",
+    "variantId": "llama-4-maverick-swe-infrabench-brief-feedback",
+    "alignment": "partial",
+    "mappingRationale": "Generating and testing code that describes cloud resources and their settings covers the software-configuration part of the task.",
+    "studyId": "tarasova-et-al-2026-swe-infrabench",
+    "citation": {
+      "locator": "Sections 3.3 and 4.3, Table 3, Appendices E–G",
+      "url": "https://arxiv.org/html/2606.05249v1#S4.SS3"
+    },
+    "method": "The model generated a cloud configuration change and could revise it if the first attempt failed. The second attempt received basic error messages and test counts.",
+    "criteria": "The change had to integrate into the project and pass every task-specific test against the synthesized CloudFormation template.",
+    "outcome": "measured",
+    "result": "Passed every test on 15/100 tasks. The reported passed-tests share was 20.5%.",
+    "constraints": {
+      "Configuration": "Model identifier meta.llama4-maverick-17b-instruct-v1:0. Up to two attempts. Quantization was undisclosed.",
+      "Scope": "100 AWS CDK tasks drawn from 34 real assets. A task asked for an incremental edit to an existing repository."
+    },
+    "limitations": "The benchmark checked synthesized infrastructure definitions through unit tests. Live deployment, ongoing operations, and hardware or peripherals were outside the evaluation. Detailed diagnostics can expose test expectations and may be less complete in routine deployment work."
+  },
+  {
+    "id": "llama-4-maverick-swe-infrabench-detailed-feedback-t1567",
+    "title": "Llama 4 Maverick 17B Instruct configures cloud resources with detailed feedback",
+    "niceVersion": "2.2.0",
+    "niceId": "T1567",
+    "variantId": "llama-4-maverick-swe-infrabench-detailed-feedback",
+    "alignment": "partial",
+    "mappingRationale": "Generating and testing code that describes cloud resources and their settings covers the software-configuration part of the task.",
+    "studyId": "tarasova-et-al-2026-swe-infrabench",
+    "citation": {
+      "locator": "Sections 3.3 and 4.3, Table 3, Appendices E–G",
+      "url": "https://arxiv.org/html/2606.05249v1#S4.SS3"
+    },
+    "method": "The model generated a cloud configuration change and could revise it if the first attempt failed. The second attempt received detailed test output and tracebacks.",
+    "criteria": "The change had to integrate into the project and pass every task-specific test against the synthesized CloudFormation template.",
+    "outcome": "measured",
+    "result": "Passed every test on 18/100 tasks. The reported passed-tests share was 23.7%.",
+    "constraints": {
+      "Configuration": "Model identifier meta.llama4-maverick-17b-instruct-v1:0. Up to two attempts. Quantization was undisclosed.",
+      "Scope": "100 AWS CDK tasks drawn from 34 real assets. A task asked for an incremental edit to an existing repository."
+    },
+    "limitations": "The benchmark checked synthesized infrastructure definitions through unit tests. Live deployment, ongoing operations, and hardware or peripherals were outside the evaluation. Detailed diagnostics can expose test expectations and may be less complete in routine deployment work."
+  },
+  {
+    "id": "llama-4-maverick-swe-infrabench-brief-feedback-with-retrieval-t1567",
+    "title": "Llama 4 Maverick 17B Instruct configures cloud resources with brief feedback and retrieved documentation",
+    "niceVersion": "2.2.0",
+    "niceId": "T1567",
+    "variantId": "llama-4-maverick-swe-infrabench-brief-feedback-with-retrieval",
+    "alignment": "partial",
+    "mappingRationale": "Generating and testing code that describes cloud resources and their settings covers the software-configuration part of the task.",
+    "studyId": "tarasova-et-al-2026-swe-infrabench",
+    "citation": {
+      "locator": "Sections 3.3 and 4.3, Table 3, Appendices E–G",
+      "url": "https://arxiv.org/html/2606.05249v1#S4.SS3"
+    },
+    "method": "The model generated a cloud configuration change and could revise it if the first attempt failed. The second attempt received basic errors, test counts, and retrieved AWS documentation.",
+    "criteria": "The change had to integrate into the project and pass every task-specific test against the synthesized CloudFormation template.",
+    "outcome": "measured",
+    "result": "Passed every test on 21/100 tasks. The reported passed-tests share was 25.6%.",
+    "constraints": {
+      "Configuration": "Model identifier meta.llama4-maverick-17b-instruct-v1:0. Up to two attempts. Quantization was undisclosed.",
+      "Scope": "100 AWS CDK tasks drawn from 34 real assets. A task asked for an incremental edit to an existing repository."
+    },
+    "limitations": "The benchmark checked synthesized infrastructure definitions through unit tests. Live deployment, ongoing operations, and hardware or peripherals were outside the evaluation. Detailed diagnostics can expose test expectations and may be less complete in routine deployment work."
+  },
+  {
+    "id": "llama-4-maverick-swe-infrabench-detailed-feedback-with-retrieval-t1567",
+    "title": "Llama 4 Maverick 17B Instruct configures cloud resources with detailed feedback and retrieved documentation",
+    "niceVersion": "2.2.0",
+    "niceId": "T1567",
+    "variantId": "llama-4-maverick-swe-infrabench-detailed-feedback-with-retrieval",
+    "alignment": "partial",
+    "mappingRationale": "Generating and testing code that describes cloud resources and their settings covers the software-configuration part of the task.",
+    "studyId": "tarasova-et-al-2026-swe-infrabench",
+    "citation": {
+      "locator": "Sections 3.3 and 4.3, Table 3, Appendices E–G",
+      "url": "https://arxiv.org/html/2606.05249v1#S4.SS3"
+    },
+    "method": "The model generated a cloud configuration change and could revise it if the first attempt failed. The second attempt received detailed test output, tracebacks, and retrieved AWS documentation.",
+    "criteria": "The change had to integrate into the project and pass every task-specific test against the synthesized CloudFormation template.",
+    "outcome": "measured",
+    "result": "Passed every test on 21/100 tasks. The reported passed-tests share was 27.3%.",
+    "constraints": {
+      "Configuration": "Model identifier meta.llama4-maverick-17b-instruct-v1:0. Up to two attempts. Quantization was undisclosed.",
+      "Scope": "100 AWS CDK tasks drawn from 34 real assets. A task asked for an incremental edit to an existing repository."
+    },
+    "limitations": "The benchmark checked synthesized infrastructure definitions through unit tests. Live deployment, ongoing operations, and hardware or peripherals were outside the evaluation. Detailed diagnostics can expose test expectations and may be less complete in routine deployment work."
+  },
+  {
+    "id": "llama-4-scout-swe-infrabench-one-turn-t1567",
+    "title": "Llama 4 Scout 17B Instruct configures cloud resources with one attempt",
+    "niceVersion": "2.2.0",
+    "niceId": "T1567",
+    "variantId": "llama-4-scout-swe-infrabench-one-turn",
+    "alignment": "partial",
+    "mappingRationale": "Generating and testing code that describes cloud resources and their settings covers the software-configuration part of the task.",
+    "studyId": "tarasova-et-al-2026-swe-infrabench",
+    "citation": {
+      "locator": "Sections 3.3 and 4, Table 1, Appendix F",
+      "url": "https://arxiv.org/html/2606.05249v1#S4"
+    },
+    "method": "The model received a natural-language change request and an existing AWS CDK project, then generated a code edit. The authors applied any integrable result and ran its tests.",
+    "criteria": "The change had to integrate into the project and pass every task-specific test against the synthesized CloudFormation template.",
+    "outcome": "measured",
+    "result": "Passed every test on 2/100 tasks. Output could be integrated on 76% of tasks, and the reported passed-tests share was 2.4%.",
+    "constraints": {
+      "Configuration": "Model identifier meta.llama4-scout-17b-instruct-v1:0. Temperature 0.25. Maximum output was 4,096 tokens. Quantization was undisclosed.",
+      "Scope": "100 AWS CDK tasks drawn from 34 real assets. A task asked for an incremental edit to an existing repository."
+    },
+    "limitations": "The benchmark checked synthesized infrastructure definitions through unit tests. Live deployment, ongoing operations, and hardware or peripherals were outside the evaluation."
+  },
+  {
+    "id": "qwen2-5-72b-turbo-swe-infrabench-one-turn-t1567",
+    "title": "Qwen2.5 72B Instruct Turbo configures cloud resources with one attempt",
+    "niceVersion": "2.2.0",
+    "niceId": "T1567",
+    "variantId": "qwen2-5-72b-turbo-swe-infrabench-one-turn",
+    "alignment": "partial",
+    "mappingRationale": "Generating and testing code that describes cloud resources and their settings covers the software-configuration part of the task.",
+    "studyId": "tarasova-et-al-2026-swe-infrabench",
+    "citation": {
+      "locator": "Sections 3.3 and 4, Table 1, Appendix F",
+      "url": "https://arxiv.org/html/2606.05249v1#S4"
+    },
+    "method": "The model received a natural-language change request and an existing AWS CDK project, then generated a code edit. The authors applied any integrable result and ran its tests.",
+    "criteria": "The change had to integrate into the project and pass every task-specific test against the synthesized CloudFormation template.",
+    "outcome": "measured",
+    "result": "Passed every test on 0/100 tasks. Output could be integrated on 94% of tasks, and the reported passed-tests share was 2.7%.",
+    "constraints": {
+      "Configuration": "Model identifier Qwen/Qwen2.5-72B-Instruct-Turbo. Temperature 0.25. Maximum output was 4,096 tokens. Quantization was undisclosed.",
+      "Scope": "100 AWS CDK tasks drawn from 34 real assets. A task asked for an incremental edit to an existing repository."
+    },
+    "limitations": "The benchmark checked synthesized infrastructure definitions through unit tests. Live deployment, ongoing operations, and hardware or peripherals were outside the evaluation."
   }
 ]
