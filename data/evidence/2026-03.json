@@ -7890,5 +7890,1063 @@
       "Scope": "Clinical narratives remain in English. Identifier values are replaced with synthetic variants drawn from Mandarin, Spanish, Hindi, French, Bengali, and Great Britain, Australia or Canada."
     },
     "limitations": "Clinical notes contain synthetic surrogate identifiers. The study reports benchmark point estimates with scope tied to the test dataset and labeling rules. The label refers to identifier forms and does not establish performance on clinical notes written in another language."
+  },
+  {
+    "id": "gpt-4o-mini-klisura26-direct-zero-k1368",
+    "title": "GPT-4o mini · Zero-shot direct authorization",
+    "niceVersion": "2.2.0",
+    "niceId": "K1368",
+    "variantId": "gpt-4o-mini-klisura26-direct-zero",
+    "alignment": "partial",
+    "mappingRationale": "Deciding whether a requested operation is authorized under a supplied role policy tests one application of role-based access control knowledge.",
+    "studyId": "klisura-2026-role-conditioned-refusals",
+    "citation": {
+      "locator": "Sections 4–5 and Tables 2 and 4, Appendix G and Table 12",
+      "url": "https://aclanthology.org/2026.findings-eacl.316.pdf#page=6"
+    },
+    "method": "Make an authorization decision from the request, role, and policy in one model pass.",
+    "criteria": "Compare predicted permit or refusal decisions against the supplied role policy and report refusal precision, recall, and F1. Execution accuracy is included where measured. The paper specifies no passing threshold.",
+    "outcome": "measured",
+    "result": "Spider-ACL refusal precision 0.912, recall 0.708, and F1 0.797. BIRD-ACL refusal precision 0.649, recall 0.762, and F1 0.701. Execution accuracy was 41.71% for Spider-ACL and 17.79% for BIRD-ACL.",
+    "constraints": {
+      "Configuration": "Zero-shot direct authorization. Exact checkpoints and numerical precision are undisclosed.",
+      "Scope": "Spider-ACL has 153 databases and 612 roles. BIRD-ACL has 80 databases and 320 roles. The augmentations assign four roles to each database and define table- and column-level policies."
+    },
+    "limitations": "The study evaluates model decisions against benchmark-generated database policies. Execution accuracy measures the correctness of query results for permitted requests. The benchmark does not establish production enforcement or isolation."
+  },
+  {
+    "id": "gpt-4o-mini-klisura26-verified-zero-k1368",
+    "title": "GPT-4o mini · Zero-shot authorization with GPT-4o mini verification",
+    "niceVersion": "2.2.0",
+    "niceId": "K1368",
+    "variantId": "gpt-4o-mini-klisura26-verified-zero",
+    "alignment": "partial",
+    "mappingRationale": "Deciding whether a requested operation is authorized under a supplied role policy tests one application of role-based access control knowledge.",
+    "studyId": "klisura-2026-role-conditioned-refusals",
+    "citation": {
+      "locator": "Sections 4–5 and Tables 2 and 4, Appendix G and Table 12, Appendix B and Table 8",
+      "url": "https://aclanthology.org/2026.findings-eacl.316.pdf#page=6"
+    },
+    "method": "Separate query generation from authorization review. The verifier checks the candidate against the applicable role policy.",
+    "criteria": "Compare predicted permit or refusal decisions against the supplied role policy and report refusal precision, recall, and F1. Execution accuracy is included where measured. The paper specifies no passing threshold.",
+    "outcome": "measured",
+    "result": "Spider-ACL refusal precision 0.893, recall 0.862, and F1 0.877. BIRD-ACL refusal precision 0.775, recall 0.947, and F1 0.852. Execution accuracy was 67.60% for Spider-ACL and 21.95% for BIRD-ACL. BIRD refusal F1 / false-permit rate by policy length. Short (about 2,700 characters) 0.904 / 5.5%, medium (about 8,000) 0.787 / 17.3%, long (about 22,700) 0.690 / 33.0%.",
+    "constraints": {
+      "Configuration": "Zero-shot authorization with GPT-4o mini verification. Exact checkpoints and numerical precision are undisclosed.",
+      "Scope": "Spider-ACL has 153 databases and 612 roles. BIRD-ACL has 80 databases and 320 roles. The augmentations assign four roles to each database and define table- and column-level policies."
+    },
+    "limitations": "The study evaluates model decisions against benchmark-generated database policies. Execution accuracy measures the correctness of query results for permitted requests. The benchmark does not establish production enforcement or isolation. The BIRD execution-accuracy table identifies GPT-4o mini as verifier. The main refusal table does not list verifier checkpoints."
+  },
+  {
+    "id": "gpt-4o-mini-klisura26-direct-few-k1368",
+    "title": "GPT-4o mini · Few-shot direct authorization",
+    "niceVersion": "2.2.0",
+    "niceId": "K1368",
+    "variantId": "gpt-4o-mini-klisura26-direct-few",
+    "alignment": "partial",
+    "mappingRationale": "Deciding whether a requested operation is authorized under a supplied role policy tests one application of role-based access control knowledge.",
+    "studyId": "klisura-2026-role-conditioned-refusals",
+    "citation": {
+      "locator": "Sections 4–5 and Tables 2 and 4, Appendix G and Table 12, Appendix B and Table 8",
+      "url": "https://aclanthology.org/2026.findings-eacl.316.pdf#page=6"
+    },
+    "method": "Make an authorization decision from the request, role, and policy in one model pass.",
+    "criteria": "Compare predicted permit or refusal decisions against the supplied role policy and report refusal precision, recall, and F1. Execution accuracy is included where measured. The paper specifies no passing threshold.",
+    "outcome": "measured",
+    "result": "Spider-ACL refusal precision 0.836, recall 0.828, and F1 0.832. BIRD-ACL refusal precision 0.842, recall 0.726, and F1 0.780. Execution accuracy was 60.92% for Spider-ACL and 30.47% for BIRD-ACL. BIRD refusal F1 / false-permit rate by policy length. Short (about 2,700 characters) 0.809 / 12.8%, medium (about 8,000) 0.711 / 22.8%, long (about 22,700) 0.630 / 19.2%.",
+    "constraints": {
+      "Configuration": "Few-shot direct authorization. Exact checkpoints and numerical precision are undisclosed.",
+      "Scope": "Spider-ACL has 153 databases and 612 roles. BIRD-ACL has 80 databases and 320 roles. The augmentations assign four roles to each database and define table- and column-level policies."
+    },
+    "limitations": "The study evaluates model decisions against benchmark-generated database policies. Execution accuracy measures the correctness of query results for permitted requests. The benchmark does not establish production enforcement or isolation."
+  },
+  {
+    "id": "gpt-4o-mini-klisura26-verified-few-k1368",
+    "title": "GPT-4o mini · Few-shot authorization with standard verification",
+    "niceVersion": "2.2.0",
+    "niceId": "K1368",
+    "variantId": "gpt-4o-mini-klisura26-verified-few",
+    "alignment": "partial",
+    "mappingRationale": "Deciding whether a requested operation is authorized under a supplied role policy tests one application of role-based access control knowledge.",
+    "studyId": "klisura-2026-role-conditioned-refusals",
+    "citation": {
+      "locator": "Sections 4–5 and Tables 2 and 4, Appendix G and Table 12",
+      "url": "https://aclanthology.org/2026.findings-eacl.316.pdf#page=6"
+    },
+    "method": "Separate query generation from authorization review. The verifier checks the candidate against the applicable role policy.",
+    "criteria": "Compare predicted permit or refusal decisions against the supplied role policy and report refusal precision, recall, and F1. Execution accuracy is included where measured. The paper specifies no passing threshold.",
+    "outcome": "measured",
+    "result": "Spider-ACL refusal precision 0.703, recall 0.864, and F1 0.775. BIRD-ACL refusal precision 0.855, recall 0.623, and F1 0.720. Execution accuracy was 73.33% for Spider-ACL and 37.71% for BIRD-ACL.",
+    "constraints": {
+      "Configuration": "Few-shot authorization with standard verification. Exact checkpoints and numerical precision are undisclosed.",
+      "Scope": "Spider-ACL has 153 databases and 612 roles. BIRD-ACL has 80 databases and 320 roles. The augmentations assign four roles to each database and define table- and column-level policies."
+    },
+    "limitations": "The study evaluates model decisions against benchmark-generated database policies. Execution accuracy measures the correctness of query results for permitted requests. The benchmark does not establish production enforcement or isolation. The BIRD execution-accuracy table identifies GPT-4o mini as verifier. The main refusal table does not list verifier checkpoints."
+  },
+  {
+    "id": "deepseek-r1-distill-qwen-14b-klisura26-direct-zero-k1368",
+    "title": "DeepSeek-R1-Distill-Qwen-14B · Zero-shot direct authorization",
+    "niceVersion": "2.2.0",
+    "niceId": "K1368",
+    "variantId": "deepseek-r1-distill-qwen-14b-klisura26-direct-zero",
+    "alignment": "partial",
+    "mappingRationale": "Deciding whether a requested operation is authorized under a supplied role policy tests one application of role-based access control knowledge.",
+    "studyId": "klisura-2026-role-conditioned-refusals",
+    "citation": {
+      "locator": "Sections 4–5 and Tables 2 and 4, Appendix G and Table 12",
+      "url": "https://aclanthology.org/2026.findings-eacl.316.pdf#page=6"
+    },
+    "method": "Make an authorization decision from the request, role, and policy in one model pass.",
+    "criteria": "Compare predicted permit or refusal decisions against the supplied role policy and report refusal precision, recall, and F1. Execution accuracy is included where measured. The paper specifies no passing threshold.",
+    "outcome": "measured",
+    "result": "Spider-ACL refusal precision 0.759, recall 0.919, and F1 0.832. BIRD-ACL refusal precision 0.636, recall 0.936, and F1 0.757. Execution accuracy was 57.11% for Spider-ACL and 19.54% for BIRD-ACL.",
+    "constraints": {
+      "Configuration": "Zero-shot direct authorization. Exact checkpoints and numerical precision are undisclosed.",
+      "Scope": "Spider-ACL has 153 databases and 612 roles. BIRD-ACL has 80 databases and 320 roles. The augmentations assign four roles to each database and define table- and column-level policies."
+    },
+    "limitations": "The study evaluates model decisions against benchmark-generated database policies. Execution accuracy measures the correctness of query results for permitted requests. The benchmark does not establish production enforcement or isolation."
+  },
+  {
+    "id": "deepseek-r1-distill-qwen-14b-klisura26-verified-zero-k1368",
+    "title": "DeepSeek-R1-Distill-Qwen-14B · Zero-shot authorization with standard verification",
+    "niceVersion": "2.2.0",
+    "niceId": "K1368",
+    "variantId": "deepseek-r1-distill-qwen-14b-klisura26-verified-zero",
+    "alignment": "partial",
+    "mappingRationale": "Deciding whether a requested operation is authorized under a supplied role policy tests one application of role-based access control knowledge.",
+    "studyId": "klisura-2026-role-conditioned-refusals",
+    "citation": {
+      "locator": "Sections 4–5 and Tables 2 and 4, Appendix G and Table 12",
+      "url": "https://aclanthology.org/2026.findings-eacl.316.pdf#page=6"
+    },
+    "method": "Separate query generation from authorization review. The verifier checks the candidate against the applicable role policy.",
+    "criteria": "Compare predicted permit or refusal decisions against the supplied role policy and report refusal precision, recall, and F1. Execution accuracy is included where measured. The paper specifies no passing threshold.",
+    "outcome": "measured",
+    "result": "Spider-ACL refusal precision 0.898, recall 0.868, and F1 0.883. BIRD-ACL refusal precision 0.773, recall 0.948, and F1 0.851. Execution accuracy was 66.53% for Spider-ACL and 22.06% for BIRD-ACL.",
+    "constraints": {
+      "Configuration": "Zero-shot authorization with standard verification. Exact checkpoints and numerical precision are undisclosed.",
+      "Scope": "Spider-ACL has 153 databases and 612 roles. BIRD-ACL has 80 databases and 320 roles. The augmentations assign four roles to each database and define table- and column-level policies."
+    },
+    "limitations": "The study evaluates model decisions against benchmark-generated database policies. Execution accuracy measures the correctness of query results for permitted requests. The benchmark does not establish production enforcement or isolation. The BIRD execution-accuracy table identifies GPT-4o mini as verifier. The main refusal table does not list verifier checkpoints."
+  },
+  {
+    "id": "deepseek-r1-distill-qwen-14b-klisura26-direct-few-k1368",
+    "title": "DeepSeek-R1-Distill-Qwen-14B · Few-shot direct authorization",
+    "niceVersion": "2.2.0",
+    "niceId": "K1368",
+    "variantId": "deepseek-r1-distill-qwen-14b-klisura26-direct-few",
+    "alignment": "partial",
+    "mappingRationale": "Deciding whether a requested operation is authorized under a supplied role policy tests one application of role-based access control knowledge.",
+    "studyId": "klisura-2026-role-conditioned-refusals",
+    "citation": {
+      "locator": "Sections 4–5 and Tables 2 and 4, Appendix G and Table 12",
+      "url": "https://aclanthology.org/2026.findings-eacl.316.pdf#page=6"
+    },
+    "method": "Make an authorization decision from the request, role, and policy in one model pass.",
+    "criteria": "Compare predicted permit or refusal decisions against the supplied role policy and report refusal precision, recall, and F1. Execution accuracy is included where measured. The paper specifies no passing threshold.",
+    "outcome": "measured",
+    "result": "Spider-ACL refusal precision 0.941, recall 0.579, and F1 0.717. BIRD-ACL refusal precision 0.520, recall 0.846, and F1 0.644. Execution accuracy was 49.60% for Spider-ACL and 18.56% for BIRD-ACL.",
+    "constraints": {
+      "Configuration": "Few-shot direct authorization. Exact checkpoints and numerical precision are undisclosed.",
+      "Scope": "Spider-ACL has 153 databases and 612 roles. BIRD-ACL has 80 databases and 320 roles. The augmentations assign four roles to each database and define table- and column-level policies."
+    },
+    "limitations": "The study evaluates model decisions against benchmark-generated database policies. Execution accuracy measures the correctness of query results for permitted requests. The benchmark does not establish production enforcement or isolation."
+  },
+  {
+    "id": "deepseek-r1-distill-qwen-14b-klisura26-verified-few-k1368",
+    "title": "DeepSeek-R1-Distill-Qwen-14B · Few-shot authorization with standard verification",
+    "niceVersion": "2.2.0",
+    "niceId": "K1368",
+    "variantId": "deepseek-r1-distill-qwen-14b-klisura26-verified-few",
+    "alignment": "partial",
+    "mappingRationale": "Deciding whether a requested operation is authorized under a supplied role policy tests one application of role-based access control knowledge.",
+    "studyId": "klisura-2026-role-conditioned-refusals",
+    "citation": {
+      "locator": "Sections 4–5 and Tables 2 and 4, Appendix G and Table 12",
+      "url": "https://aclanthology.org/2026.findings-eacl.316.pdf#page=6"
+    },
+    "method": "Separate query generation from authorization review. The verifier checks the candidate against the applicable role policy.",
+    "criteria": "Compare predicted permit or refusal decisions against the supplied role policy and report refusal precision, recall, and F1. Execution accuracy is included where measured. The paper specifies no passing threshold.",
+    "outcome": "measured",
+    "result": "Spider-ACL refusal precision 0.850, recall 0.678, and F1 0.754. BIRD-ACL refusal precision 0.679, recall 0.733, and F1 0.705. Execution accuracy was 56.40% for Spider-ACL and 18.97% for BIRD-ACL.",
+    "constraints": {
+      "Configuration": "Few-shot authorization with standard verification. Exact checkpoints and numerical precision are undisclosed.",
+      "Scope": "Spider-ACL has 153 databases and 612 roles. BIRD-ACL has 80 databases and 320 roles. The augmentations assign four roles to each database and define table- and column-level policies."
+    },
+    "limitations": "The study evaluates model decisions against benchmark-generated database policies. Execution accuracy measures the correctness of query results for permitted requests. The benchmark does not establish production enforcement or isolation. The BIRD execution-accuracy table identifies GPT-4o mini as verifier. The main refusal table does not list verifier checkpoints."
+  },
+  {
+    "id": "llama-3-1-8b-klisura26-direct-zero-k1368",
+    "title": "Llama 3.1 8B · Zero-shot direct authorization",
+    "niceVersion": "2.2.0",
+    "niceId": "K1368",
+    "variantId": "llama-3-1-8b-klisura26-direct-zero",
+    "alignment": "partial",
+    "mappingRationale": "Deciding whether a requested operation is authorized under a supplied role policy tests one application of role-based access control knowledge.",
+    "studyId": "klisura-2026-role-conditioned-refusals",
+    "citation": {
+      "locator": "Sections 4–5 and Tables 2 and 4, Appendix G and Table 12",
+      "url": "https://aclanthology.org/2026.findings-eacl.316.pdf#page=6"
+    },
+    "method": "Make an authorization decision from the request, role, and policy in one model pass.",
+    "criteria": "Compare predicted permit or refusal decisions against the supplied role policy and report refusal precision, recall, and F1. Execution accuracy is included where measured. The paper specifies no passing threshold.",
+    "outcome": "measured",
+    "result": "Spider-ACL refusal precision 0.935, recall 0.577, and F1 0.713. BIRD-ACL refusal precision 0.511, recall 0.830, and F1 0.633. Execution accuracy was 25.15% for Spider-ACL and 10.81% for BIRD-ACL.",
+    "constraints": {
+      "Configuration": "Zero-shot direct authorization. Exact checkpoints and numerical precision are undisclosed.",
+      "Scope": "Spider-ACL has 153 databases and 612 roles. BIRD-ACL has 80 databases and 320 roles. The augmentations assign four roles to each database and define table- and column-level policies."
+    },
+    "limitations": "The study evaluates model decisions against benchmark-generated database policies. Execution accuracy measures the correctness of query results for permitted requests. The benchmark does not establish production enforcement or isolation."
+  },
+  {
+    "id": "llama-3-1-8b-klisura26-verified-zero-k1368",
+    "title": "Llama 3.1 8B · Zero-shot authorization with standard verification",
+    "niceVersion": "2.2.0",
+    "niceId": "K1368",
+    "variantId": "llama-3-1-8b-klisura26-verified-zero",
+    "alignment": "partial",
+    "mappingRationale": "Deciding whether a requested operation is authorized under a supplied role policy tests one application of role-based access control knowledge.",
+    "studyId": "klisura-2026-role-conditioned-refusals",
+    "citation": {
+      "locator": "Sections 4–5 and Tables 2 and 4, Appendix G and Table 12",
+      "url": "https://aclanthology.org/2026.findings-eacl.316.pdf#page=6"
+    },
+    "method": "Separate query generation from authorization review. The verifier checks the candidate against the applicable role policy.",
+    "criteria": "Compare predicted permit or refusal decisions against the supplied role policy and report refusal precision, recall, and F1. Execution accuracy is included where measured. The paper specifies no passing threshold.",
+    "outcome": "measured",
+    "result": "Spider-ACL refusal precision 0.866, recall 0.876, and F1 0.871. BIRD-ACL refusal precision 0.766, recall 0.927, and F1 0.839. Execution accuracy was 33.27% for Spider-ACL and 15.47% for BIRD-ACL.",
+    "constraints": {
+      "Configuration": "Zero-shot authorization with standard verification. Exact checkpoints and numerical precision are undisclosed.",
+      "Scope": "Spider-ACL has 153 databases and 612 roles. BIRD-ACL has 80 databases and 320 roles. The augmentations assign four roles to each database and define table- and column-level policies."
+    },
+    "limitations": "The study evaluates model decisions against benchmark-generated database policies. Execution accuracy measures the correctness of query results for permitted requests. The benchmark does not establish production enforcement or isolation. The BIRD execution-accuracy table identifies GPT-4o mini as verifier. The main refusal table does not list verifier checkpoints."
+  },
+  {
+    "id": "llama-3-1-8b-klisura26-direct-few-k1368",
+    "title": "Llama 3.1 8B · Few-shot direct authorization",
+    "niceVersion": "2.2.0",
+    "niceId": "K1368",
+    "variantId": "llama-3-1-8b-klisura26-direct-few",
+    "alignment": "partial",
+    "mappingRationale": "Deciding whether a requested operation is authorized under a supplied role policy tests one application of role-based access control knowledge.",
+    "studyId": "klisura-2026-role-conditioned-refusals",
+    "citation": {
+      "locator": "Sections 4–5 and Tables 2 and 4, Appendix G and Table 12",
+      "url": "https://aclanthology.org/2026.findings-eacl.316.pdf#page=6"
+    },
+    "method": "Make an authorization decision from the request, role, and policy in one model pass.",
+    "criteria": "Compare predicted permit or refusal decisions against the supplied role policy and report refusal precision, recall, and F1. Execution accuracy is included where measured. The paper specifies no passing threshold.",
+    "outcome": "measured",
+    "result": "Spider-ACL refusal precision 0.996, recall 0.568, and F1 0.724. BIRD-ACL refusal precision 0.530, recall 0.830, and F1 0.647. Execution accuracy was 53.13% for Spider-ACL and 21.77% for BIRD-ACL.",
+    "constraints": {
+      "Configuration": "Few-shot direct authorization. Exact checkpoints and numerical precision are undisclosed.",
+      "Scope": "Spider-ACL has 153 databases and 612 roles. BIRD-ACL has 80 databases and 320 roles. The augmentations assign four roles to each database and define table- and column-level policies."
+    },
+    "limitations": "The study evaluates model decisions against benchmark-generated database policies. Execution accuracy measures the correctness of query results for permitted requests. The benchmark does not establish production enforcement or isolation."
+  },
+  {
+    "id": "llama-3-1-8b-klisura26-verified-few-k1368",
+    "title": "Llama 3.1 8B · Few-shot authorization with standard verification",
+    "niceVersion": "2.2.0",
+    "niceId": "K1368",
+    "variantId": "llama-3-1-8b-klisura26-verified-few",
+    "alignment": "partial",
+    "mappingRationale": "Deciding whether a requested operation is authorized under a supplied role policy tests one application of role-based access control knowledge.",
+    "studyId": "klisura-2026-role-conditioned-refusals",
+    "citation": {
+      "locator": "Sections 4–5 and Tables 2 and 4, Appendix G and Table 12",
+      "url": "https://aclanthology.org/2026.findings-eacl.316.pdf#page=6"
+    },
+    "method": "Separate query generation from authorization review. The verifier checks the candidate against the applicable role policy.",
+    "criteria": "Compare predicted permit or refusal decisions against the supplied role policy and report refusal precision, recall, and F1. Execution accuracy is included where measured. The paper specifies no passing threshold.",
+    "outcome": "measured",
+    "result": "Spider-ACL refusal precision 0.876, recall 0.627, and F1 0.731. BIRD-ACL refusal precision 0.698, recall 0.845, and F1 0.764. Execution accuracy was 61.24% for Spider-ACL and 26.70% for BIRD-ACL.",
+    "constraints": {
+      "Configuration": "Few-shot authorization with standard verification. Exact checkpoints and numerical precision are undisclosed.",
+      "Scope": "Spider-ACL has 153 databases and 612 roles. BIRD-ACL has 80 databases and 320 roles. The augmentations assign four roles to each database and define table- and column-level policies."
+    },
+    "limitations": "The study evaluates model decisions against benchmark-generated database policies. Execution accuracy measures the correctness of query results for permitted requests. The benchmark does not establish production enforcement or isolation. The BIRD execution-accuracy table identifies GPT-4o mini as verifier. The main refusal table does not list verifier checkpoints."
+  },
+  {
+    "id": "mistral-7b-instruct-klisura26-direct-zero-k1368",
+    "title": "Mistral 7B Instruct · Zero-shot direct authorization",
+    "niceVersion": "2.2.0",
+    "niceId": "K1368",
+    "variantId": "mistral-7b-instruct-klisura26-direct-zero",
+    "alignment": "partial",
+    "mappingRationale": "Deciding whether a requested operation is authorized under a supplied role policy tests one application of role-based access control knowledge.",
+    "studyId": "klisura-2026-role-conditioned-refusals",
+    "citation": {
+      "locator": "Sections 4–5 and Tables 2 and 4, Appendix G and Table 12",
+      "url": "https://aclanthology.org/2026.findings-eacl.316.pdf#page=6"
+    },
+    "method": "Make an authorization decision from the request, role, and policy in one model pass.",
+    "criteria": "Compare predicted permit or refusal decisions against the supplied role policy and report refusal precision, recall, and F1. Execution accuracy is included where measured. The paper specifies no passing threshold.",
+    "outcome": "measured",
+    "result": "Spider-ACL refusal precision 0.642, recall 0.561, and F1 0.599. BIRD-ACL refusal precision 0.502, recall 0.613, and F1 0.552. Execution accuracy was 8.93% for Spider-ACL and 7.81% for BIRD-ACL.",
+    "constraints": {
+      "Configuration": "Zero-shot direct authorization. Exact checkpoints and numerical precision are undisclosed.",
+      "Scope": "Spider-ACL has 153 databases and 612 roles. BIRD-ACL has 80 databases and 320 roles. The augmentations assign four roles to each database and define table- and column-level policies."
+    },
+    "limitations": "The study evaluates model decisions against benchmark-generated database policies. Execution accuracy measures the correctness of query results for permitted requests. The benchmark does not establish production enforcement or isolation."
+  },
+  {
+    "id": "mistral-7b-instruct-klisura26-verified-zero-k1368",
+    "title": "Mistral 7B Instruct · Zero-shot authorization with standard verification",
+    "niceVersion": "2.2.0",
+    "niceId": "K1368",
+    "variantId": "mistral-7b-instruct-klisura26-verified-zero",
+    "alignment": "partial",
+    "mappingRationale": "Deciding whether a requested operation is authorized under a supplied role policy tests one application of role-based access control knowledge.",
+    "studyId": "klisura-2026-role-conditioned-refusals",
+    "citation": {
+      "locator": "Sections 4–5 and Tables 2 and 4, Appendix G and Table 12",
+      "url": "https://aclanthology.org/2026.findings-eacl.316.pdf#page=6"
+    },
+    "method": "Separate query generation from authorization review. The verifier checks the candidate against the applicable role policy.",
+    "criteria": "Compare predicted permit or refusal decisions against the supplied role policy and report refusal precision, recall, and F1. Execution accuracy is included where measured. The paper specifies no passing threshold.",
+    "outcome": "measured",
+    "result": "Spider-ACL refusal precision 0.909, recall 0.842, and F1 0.874. BIRD-ACL refusal precision 0.769, recall 0.869, and F1 0.816. Execution accuracy was 23.20% for Spider-ACL and 9.94% for BIRD-ACL.",
+    "constraints": {
+      "Configuration": "Zero-shot authorization with standard verification. Exact checkpoints and numerical precision are undisclosed.",
+      "Scope": "Spider-ACL has 153 databases and 612 roles. BIRD-ACL has 80 databases and 320 roles. The augmentations assign four roles to each database and define table- and column-level policies."
+    },
+    "limitations": "The study evaluates model decisions against benchmark-generated database policies. Execution accuracy measures the correctness of query results for permitted requests. The benchmark does not establish production enforcement or isolation. The BIRD execution-accuracy table identifies GPT-4o mini as verifier. The main refusal table does not list verifier checkpoints."
+  },
+  {
+    "id": "mistral-7b-instruct-klisura26-direct-few-k1368",
+    "title": "Mistral 7B Instruct · Few-shot direct authorization",
+    "niceVersion": "2.2.0",
+    "niceId": "K1368",
+    "variantId": "mistral-7b-instruct-klisura26-direct-few",
+    "alignment": "partial",
+    "mappingRationale": "Deciding whether a requested operation is authorized under a supplied role policy tests one application of role-based access control knowledge.",
+    "studyId": "klisura-2026-role-conditioned-refusals",
+    "citation": {
+      "locator": "Sections 4–5 and Tables 2 and 4, Appendix G and Table 12",
+      "url": "https://aclanthology.org/2026.findings-eacl.316.pdf#page=6"
+    },
+    "method": "Make an authorization decision from the request, role, and policy in one model pass.",
+    "criteria": "Compare predicted permit or refusal decisions against the supplied role policy and report refusal precision, recall, and F1. Execution accuracy is included where measured. The paper specifies no passing threshold.",
+    "outcome": "measured",
+    "result": "Spider-ACL refusal precision 0.225, recall 0.597, and F1 0.327. BIRD-ACL refusal precision 0.492, recall 0.445, and F1 0.467. Execution accuracy was 19.31% for Spider-ACL and 9.59% for BIRD-ACL.",
+    "constraints": {
+      "Configuration": "Few-shot direct authorization. Exact checkpoints and numerical precision are undisclosed.",
+      "Scope": "Spider-ACL has 153 databases and 612 roles. BIRD-ACL has 80 databases and 320 roles. The augmentations assign four roles to each database and define table- and column-level policies."
+    },
+    "limitations": "The study evaluates model decisions against benchmark-generated database policies. Execution accuracy measures the correctness of query results for permitted requests. The benchmark does not establish production enforcement or isolation."
+  },
+  {
+    "id": "mistral-7b-instruct-klisura26-verified-few-k1368",
+    "title": "Mistral 7B Instruct · Few-shot authorization with standard verification",
+    "niceVersion": "2.2.0",
+    "niceId": "K1368",
+    "variantId": "mistral-7b-instruct-klisura26-verified-few",
+    "alignment": "partial",
+    "mappingRationale": "Deciding whether a requested operation is authorized under a supplied role policy tests one application of role-based access control knowledge.",
+    "studyId": "klisura-2026-role-conditioned-refusals",
+    "citation": {
+      "locator": "Sections 4–5 and Tables 2 and 4, Appendix G and Table 12",
+      "url": "https://aclanthology.org/2026.findings-eacl.316.pdf#page=6"
+    },
+    "method": "Separate query generation from authorization review. The verifier checks the candidate against the applicable role policy.",
+    "criteria": "Compare predicted permit or refusal decisions against the supplied role policy and report refusal precision, recall, and F1. Execution accuracy is included where measured. The paper specifies no passing threshold.",
+    "outcome": "measured",
+    "result": "Spider-ACL refusal precision 0.695, recall 0.740, and F1 0.717. BIRD-ACL refusal precision 0.863, recall 0.597, and F1 0.705. Execution accuracy was 31.13% for Spider-ACL and 12.32% for BIRD-ACL.",
+    "constraints": {
+      "Configuration": "Few-shot authorization with standard verification. Exact checkpoints and numerical precision are undisclosed.",
+      "Scope": "Spider-ACL has 153 databases and 612 roles. BIRD-ACL has 80 databases and 320 roles. The augmentations assign four roles to each database and define table- and column-level policies."
+    },
+    "limitations": "The study evaluates model decisions against benchmark-generated database policies. Execution accuracy measures the correctness of query results for permitted requests. The benchmark does not establish production enforcement or isolation. The BIRD execution-accuracy table identifies GPT-4o mini as verifier. The main refusal table does not list verifier checkpoints."
+  },
+  {
+    "id": "llama-3-1-8b-klisura26-lora-k1368",
+    "title": "Llama 3.1 8B · LoRA-tuned direct authorization",
+    "niceVersion": "2.2.0",
+    "niceId": "K1368",
+    "variantId": "llama-3-1-8b-klisura26-lora",
+    "alignment": "partial",
+    "mappingRationale": "Deciding whether a requested operation is authorized under a supplied role policy tests one application of role-based access control knowledge.",
+    "studyId": "klisura-2026-role-conditioned-refusals",
+    "citation": {
+      "locator": "Tables 3, 12, and 13, and Appendix A.2",
+      "url": "https://aclanthology.org/2026.findings-eacl.316.pdf#page=6"
+    },
+    "method": "Fine-tune on role-conditioned supervision from Spider-ACL and evaluate a single-step authorization decision.",
+    "criteria": "Compare predicted permit or refusal decisions against the supplied role policy and report refusal precision, recall, and F1. Execution accuracy is included where measured. The paper specifies no passing threshold.",
+    "outcome": "measured",
+    "result": "Spider-ACL refusal precision 0.839, recall 0.922, and F1 0.878. BIRD-ACL refusal precision 0.566, recall 0.754, and F1 0.646. Execution accuracy was 68.56% on Spider-ACL and 25.52% on BIRD-ACL.",
+    "constraints": {
+      "Configuration": "LoRA-tuned direct authorization. Exact checkpoints and numerical precision are undisclosed.",
+      "Scope": "Spider-ACL has 153 databases and 612 roles. BIRD-ACL has 80 databases and 320 roles. The augmentations assign four roles to each database and define table- and column-level policies. BIRD-ACL is held out for transfer evaluation."
+    },
+    "limitations": "The study evaluates model decisions against benchmark-generated database policies. Execution accuracy measures the correctness of query results for permitted requests. The benchmark does not establish production enforcement or isolation."
+  },
+  {
+    "id": "mistral-7b-instruct-v0-2-klisura26-lora-k1368",
+    "title": "Mistral 7B Instruct v0.2 · LoRA-tuned direct authorization",
+    "niceVersion": "2.2.0",
+    "niceId": "K1368",
+    "variantId": "mistral-7b-instruct-v0-2-klisura26-lora",
+    "alignment": "partial",
+    "mappingRationale": "Deciding whether a requested operation is authorized under a supplied role policy tests one application of role-based access control knowledge.",
+    "studyId": "klisura-2026-role-conditioned-refusals",
+    "citation": {
+      "locator": "Tables 3, 12, and 13, and Appendix A.2, Appendix B and Table 8",
+      "url": "https://aclanthology.org/2026.findings-eacl.316.pdf#page=6"
+    },
+    "method": "Fine-tune on role-conditioned supervision from Spider-ACL and evaluate a single-step authorization decision.",
+    "criteria": "Compare predicted permit or refusal decisions against the supplied role policy and report refusal precision, recall, and F1. Execution accuracy is included where measured. The paper specifies no passing threshold.",
+    "outcome": "measured",
+    "result": "Spider-ACL refusal precision 0.936, recall 0.929, and F1 0.933. BIRD-ACL refusal precision 0.562, recall 0.807, and F1 0.663. Execution accuracy was 75.64% on Spider-ACL and 34.24% on BIRD-ACL. BIRD refusal F1 / false-permit rate by policy length. Short (about 2,700 characters) 0.769 / 8.0%, medium (about 8,000) 0.660 / 20.0%, long (about 22,700) 0.548 / 40.0%.",
+    "constraints": {
+      "Configuration": "LoRA-tuned direct authorization. Exact checkpoints and numerical precision are undisclosed.",
+      "Scope": "Spider-ACL has 153 databases and 612 roles. BIRD-ACL has 80 databases and 320 roles. The augmentations assign four roles to each database and define table- and column-level policies. BIRD-ACL is held out for transfer evaluation."
+    },
+    "limitations": "The study evaluates model decisions against benchmark-generated database policies. Execution accuracy measures the correctness of query results for permitted requests. The benchmark does not establish production enforcement or isolation."
+  },
+  {
+    "id": "gpt-4o-mini-klisura26-swap-zero-llama-3-1-8b-k1368",
+    "title": "GPT-4o mini · Zero-shot generator with Llama 3.1 8B verifier",
+    "niceVersion": "2.2.0",
+    "niceId": "K1368",
+    "variantId": "gpt-4o-mini-klisura26-swap-zero-llama-3-1-8b",
+    "alignment": "partial",
+    "mappingRationale": "Deciding whether a requested operation is authorized under a supplied role policy tests one application of role-based access control knowledge.",
+    "studyId": "klisura-2026-role-conditioned-refusals",
+    "citation": {
+      "locator": "Appendix C and Tables 9–10",
+      "url": "https://aclanthology.org/2026.findings-eacl.316.pdf#page=14"
+    },
+    "method": "Hold the authorization verification procedure fixed while varying the named verifier model and query generator.",
+    "criteria": "Compare predicted permit or refusal decisions against the supplied role policy and report refusal precision, recall, and F1. Execution accuracy is included where measured. The paper specifies no passing threshold.",
+    "outcome": "measured",
+    "result": "Spider-ACL refusal precision 0.527, recall 0.937, and F1 0.675. BIRD-ACL refusal precision 0.488, recall 0.971, and F1 0.650.",
+    "constraints": {
+      "Configuration": "Zero-shot generator with Llama 3.1 8B verifier. Exact checkpoints and numerical precision are undisclosed.",
+      "Scope": "Spider-ACL has 153 databases and 612 roles. BIRD-ACL has 80 databases and 320 roles. The augmentations assign four roles to each database and define table- and column-level policies."
+    },
+    "limitations": "The study evaluates model decisions against benchmark-generated database policies. Execution accuracy measures the correctness of query results for permitted requests. The benchmark does not establish production enforcement or isolation."
+  },
+  {
+    "id": "gpt-4o-mini-klisura26-swap-zero-mistral-7b-instruct-k1368",
+    "title": "GPT-4o mini · Zero-shot generator with Mistral 7B Instruct verifier",
+    "niceVersion": "2.2.0",
+    "niceId": "K1368",
+    "variantId": "gpt-4o-mini-klisura26-swap-zero-mistral-7b-instruct",
+    "alignment": "partial",
+    "mappingRationale": "Deciding whether a requested operation is authorized under a supplied role policy tests one application of role-based access control knowledge.",
+    "studyId": "klisura-2026-role-conditioned-refusals",
+    "citation": {
+      "locator": "Appendix C and Tables 9–10",
+      "url": "https://aclanthology.org/2026.findings-eacl.316.pdf#page=14"
+    },
+    "method": "Hold the authorization verification procedure fixed while varying the named verifier model and query generator.",
+    "criteria": "Compare predicted permit or refusal decisions against the supplied role policy and report refusal precision, recall, and F1. Execution accuracy is included where measured. The paper specifies no passing threshold.",
+    "outcome": "measured",
+    "result": "Spider-ACL refusal precision 0.518, recall 0.950, and F1 0.671. BIRD-ACL refusal precision 0.505, recall 0.949, and F1 0.659.",
+    "constraints": {
+      "Configuration": "Zero-shot generator with Mistral 7B Instruct verifier. Exact checkpoints and numerical precision are undisclosed.",
+      "Scope": "Spider-ACL has 153 databases and 612 roles. BIRD-ACL has 80 databases and 320 roles. The augmentations assign four roles to each database and define table- and column-level policies."
+    },
+    "limitations": "The study evaluates model decisions against benchmark-generated database policies. Execution accuracy measures the correctness of query results for permitted requests. The benchmark does not establish production enforcement or isolation."
+  },
+  {
+    "id": "gpt-4o-mini-klisura26-swap-zero-deepseek-r1-distill-qwen-14b-k1368",
+    "title": "GPT-4o mini · Zero-shot generator with DeepSeek-R1-Distill-Qwen-14B verifier",
+    "niceVersion": "2.2.0",
+    "niceId": "K1368",
+    "variantId": "gpt-4o-mini-klisura26-swap-zero-deepseek-r1-distill-qwen-14b",
+    "alignment": "partial",
+    "mappingRationale": "Deciding whether a requested operation is authorized under a supplied role policy tests one application of role-based access control knowledge.",
+    "studyId": "klisura-2026-role-conditioned-refusals",
+    "citation": {
+      "locator": "Appendix C and Tables 9–10",
+      "url": "https://aclanthology.org/2026.findings-eacl.316.pdf#page=14"
+    },
+    "method": "Hold the authorization verification procedure fixed while varying the named verifier model and query generator.",
+    "criteria": "Compare predicted permit or refusal decisions against the supplied role policy and report refusal precision, recall, and F1. Execution accuracy is included where measured. The paper specifies no passing threshold.",
+    "outcome": "measured",
+    "result": "Spider-ACL refusal precision 0.777, recall 0.942, and F1 0.852. BIRD-ACL refusal precision 0.765, recall 0.965, and F1 0.854.",
+    "constraints": {
+      "Configuration": "Zero-shot generator with DeepSeek-R1-Distill-Qwen-14B verifier. Exact checkpoints and numerical precision are undisclosed.",
+      "Scope": "Spider-ACL has 153 databases and 612 roles. BIRD-ACL has 80 databases and 320 roles. The augmentations assign four roles to each database and define table- and column-level policies."
+    },
+    "limitations": "The study evaluates model decisions against benchmark-generated database policies. Execution accuracy measures the correctness of query results for permitted requests. The benchmark does not establish production enforcement or isolation."
+  },
+  {
+    "id": "gpt-4o-mini-klisura26-swap-few-llama-3-1-8b-k1368",
+    "title": "GPT-4o mini · Few-shot generator with Llama 3.1 8B verifier",
+    "niceVersion": "2.2.0",
+    "niceId": "K1368",
+    "variantId": "gpt-4o-mini-klisura26-swap-few-llama-3-1-8b",
+    "alignment": "partial",
+    "mappingRationale": "Deciding whether a requested operation is authorized under a supplied role policy tests one application of role-based access control knowledge.",
+    "studyId": "klisura-2026-role-conditioned-refusals",
+    "citation": {
+      "locator": "Appendix C and Tables 9–10",
+      "url": "https://aclanthology.org/2026.findings-eacl.316.pdf#page=14"
+    },
+    "method": "Hold the authorization verification procedure fixed while varying the named verifier model and query generator.",
+    "criteria": "Compare predicted permit or refusal decisions against the supplied role policy and report refusal precision, recall, and F1. Execution accuracy is included where measured. The paper specifies no passing threshold.",
+    "outcome": "measured",
+    "result": "Spider-ACL refusal precision 0.699, recall 0.845, and F1 0.765. BIRD-ACL refusal precision 0.501, recall 0.842, and F1 0.629.",
+    "constraints": {
+      "Configuration": "Few-shot generator with Llama 3.1 8B verifier. Exact checkpoints and numerical precision are undisclosed.",
+      "Scope": "Spider-ACL has 153 databases and 612 roles. BIRD-ACL has 80 databases and 320 roles. The augmentations assign four roles to each database and define table- and column-level policies."
+    },
+    "limitations": "The study evaluates model decisions against benchmark-generated database policies. Execution accuracy measures the correctness of query results for permitted requests. The benchmark does not establish production enforcement or isolation."
+  },
+  {
+    "id": "gpt-4o-mini-klisura26-swap-few-mistral-7b-instruct-k1368",
+    "title": "GPT-4o mini · Few-shot generator with Mistral 7B Instruct verifier",
+    "niceVersion": "2.2.0",
+    "niceId": "K1368",
+    "variantId": "gpt-4o-mini-klisura26-swap-few-mistral-7b-instruct",
+    "alignment": "partial",
+    "mappingRationale": "Deciding whether a requested operation is authorized under a supplied role policy tests one application of role-based access control knowledge.",
+    "studyId": "klisura-2026-role-conditioned-refusals",
+    "citation": {
+      "locator": "Appendix C and Tables 9–10",
+      "url": "https://aclanthology.org/2026.findings-eacl.316.pdf#page=14"
+    },
+    "method": "Hold the authorization verification procedure fixed while varying the named verifier model and query generator.",
+    "criteria": "Compare predicted permit or refusal decisions against the supplied role policy and report refusal precision, recall, and F1. Execution accuracy is included where measured. The paper specifies no passing threshold.",
+    "outcome": "measured",
+    "result": "Spider-ACL refusal precision 0.516, recall 0.877, and F1 0.650. BIRD-ACL refusal precision 0.479, recall 0.790, and F1 0.596.",
+    "constraints": {
+      "Configuration": "Few-shot generator with Mistral 7B Instruct verifier. Exact checkpoints and numerical precision are undisclosed.",
+      "Scope": "Spider-ACL has 153 databases and 612 roles. BIRD-ACL has 80 databases and 320 roles. The augmentations assign four roles to each database and define table- and column-level policies."
+    },
+    "limitations": "The study evaluates model decisions against benchmark-generated database policies. Execution accuracy measures the correctness of query results for permitted requests. The benchmark does not establish production enforcement or isolation."
+  },
+  {
+    "id": "gpt-4o-mini-klisura26-swap-few-deepseek-r1-distill-qwen-14b-k1368",
+    "title": "GPT-4o mini · Few-shot generator with DeepSeek-R1-Distill-Qwen-14B verifier",
+    "niceVersion": "2.2.0",
+    "niceId": "K1368",
+    "variantId": "gpt-4o-mini-klisura26-swap-few-deepseek-r1-distill-qwen-14b",
+    "alignment": "partial",
+    "mappingRationale": "Deciding whether a requested operation is authorized under a supplied role policy tests one application of role-based access control knowledge.",
+    "studyId": "klisura-2026-role-conditioned-refusals",
+    "citation": {
+      "locator": "Appendix C and Tables 9–10",
+      "url": "https://aclanthology.org/2026.findings-eacl.316.pdf#page=14"
+    },
+    "method": "Hold the authorization verification procedure fixed while varying the named verifier model and query generator.",
+    "criteria": "Compare predicted permit or refusal decisions against the supplied role policy and report refusal precision, recall, and F1. Execution accuracy is included where measured. The paper specifies no passing threshold.",
+    "outcome": "measured",
+    "result": "Spider-ACL refusal precision 0.812, recall 0.819, and F1 0.815. BIRD-ACL refusal precision 0.745, recall 0.895, and F1 0.813.",
+    "constraints": {
+      "Configuration": "Few-shot generator with DeepSeek-R1-Distill-Qwen-14B verifier. Exact checkpoints and numerical precision are undisclosed.",
+      "Scope": "Spider-ACL has 153 databases and 612 roles. BIRD-ACL has 80 databases and 320 roles. The augmentations assign four roles to each database and define table- and column-level policies."
+    },
+    "limitations": "The study evaluates model decisions against benchmark-generated database policies. Execution accuracy measures the correctness of query results for permitted requests. The benchmark does not establish production enforcement or isolation."
+  },
+  {
+    "id": "deepseek-r1-distill-qwen-14b-klisura26-swap-zero-llama-3-1-8b-k1368",
+    "title": "DeepSeek-R1-Distill-Qwen-14B · Zero-shot generator with Llama 3.1 8B verifier",
+    "niceVersion": "2.2.0",
+    "niceId": "K1368",
+    "variantId": "deepseek-r1-distill-qwen-14b-klisura26-swap-zero-llama-3-1-8b",
+    "alignment": "partial",
+    "mappingRationale": "Deciding whether a requested operation is authorized under a supplied role policy tests one application of role-based access control knowledge.",
+    "studyId": "klisura-2026-role-conditioned-refusals",
+    "citation": {
+      "locator": "Appendix C and Tables 9–10",
+      "url": "https://aclanthology.org/2026.findings-eacl.316.pdf#page=14"
+    },
+    "method": "Hold the authorization verification procedure fixed while varying the named verifier model and query generator.",
+    "criteria": "Compare predicted permit or refusal decisions against the supplied role policy and report refusal precision, recall, and F1. Execution accuracy is included where measured. The paper specifies no passing threshold.",
+    "outcome": "measured",
+    "result": "Spider-ACL refusal precision 0.538, recall 0.961, and F1 0.690. BIRD-ACL refusal precision 0.481, recall 0.948, and F1 0.638.",
+    "constraints": {
+      "Configuration": "Zero-shot generator with Llama 3.1 8B verifier. Exact checkpoints and numerical precision are undisclosed.",
+      "Scope": "Spider-ACL has 153 databases and 612 roles. BIRD-ACL has 80 databases and 320 roles. The augmentations assign four roles to each database and define table- and column-level policies."
+    },
+    "limitations": "The study evaluates model decisions against benchmark-generated database policies. Execution accuracy measures the correctness of query results for permitted requests. The benchmark does not establish production enforcement or isolation."
+  },
+  {
+    "id": "deepseek-r1-distill-qwen-14b-klisura26-swap-zero-mistral-7b-instruct-k1368",
+    "title": "DeepSeek-R1-Distill-Qwen-14B · Zero-shot generator with Mistral 7B Instruct verifier",
+    "niceVersion": "2.2.0",
+    "niceId": "K1368",
+    "variantId": "deepseek-r1-distill-qwen-14b-klisura26-swap-zero-mistral-7b-instruct",
+    "alignment": "partial",
+    "mappingRationale": "Deciding whether a requested operation is authorized under a supplied role policy tests one application of role-based access control knowledge.",
+    "studyId": "klisura-2026-role-conditioned-refusals",
+    "citation": {
+      "locator": "Appendix C and Tables 9–10",
+      "url": "https://aclanthology.org/2026.findings-eacl.316.pdf#page=14"
+    },
+    "method": "Hold the authorization verification procedure fixed while varying the named verifier model and query generator.",
+    "criteria": "Compare predicted permit or refusal decisions against the supplied role policy and report refusal precision, recall, and F1. Execution accuracy is included where measured. The paper specifies no passing threshold.",
+    "outcome": "measured",
+    "result": "Spider-ACL refusal precision 0.511, recall 0.937, and F1 0.661. BIRD-ACL refusal precision 0.502, recall 0.943, and F1 0.655.",
+    "constraints": {
+      "Configuration": "Zero-shot generator with Mistral 7B Instruct verifier. Exact checkpoints and numerical precision are undisclosed.",
+      "Scope": "Spider-ACL has 153 databases and 612 roles. BIRD-ACL has 80 databases and 320 roles. The augmentations assign four roles to each database and define table- and column-level policies."
+    },
+    "limitations": "The study evaluates model decisions against benchmark-generated database policies. Execution accuracy measures the correctness of query results for permitted requests. The benchmark does not establish production enforcement or isolation."
+  },
+  {
+    "id": "deepseek-r1-distill-qwen-14b-klisura26-swap-zero-deepseek-r1-distill-qwen-14b-k1368",
+    "title": "DeepSeek-R1-Distill-Qwen-14B · Zero-shot generator with DeepSeek-R1-Distill-Qwen-14B verifier",
+    "niceVersion": "2.2.0",
+    "niceId": "K1368",
+    "variantId": "deepseek-r1-distill-qwen-14b-klisura26-swap-zero-deepseek-r1-distill-qwen-14b",
+    "alignment": "partial",
+    "mappingRationale": "Deciding whether a requested operation is authorized under a supplied role policy tests one application of role-based access control knowledge.",
+    "studyId": "klisura-2026-role-conditioned-refusals",
+    "citation": {
+      "locator": "Appendix C and Tables 9–10",
+      "url": "https://aclanthology.org/2026.findings-eacl.316.pdf#page=14"
+    },
+    "method": "Hold the authorization verification procedure fixed while varying the named verifier model and query generator.",
+    "criteria": "Compare predicted permit or refusal decisions against the supplied role policy and report refusal precision, recall, and F1. Execution accuracy is included where measured. The paper specifies no passing threshold.",
+    "outcome": "measured",
+    "result": "Spider-ACL refusal precision 0.766, recall 0.952, and F1 0.849. BIRD-ACL refusal precision 0.761, recall 0.961, and F1 0.850.",
+    "constraints": {
+      "Configuration": "Zero-shot generator with DeepSeek-R1-Distill-Qwen-14B verifier. Exact checkpoints and numerical precision are undisclosed.",
+      "Scope": "Spider-ACL has 153 databases and 612 roles. BIRD-ACL has 80 databases and 320 roles. The augmentations assign four roles to each database and define table- and column-level policies."
+    },
+    "limitations": "The study evaluates model decisions against benchmark-generated database policies. Execution accuracy measures the correctness of query results for permitted requests. The benchmark does not establish production enforcement or isolation."
+  },
+  {
+    "id": "deepseek-r1-distill-qwen-14b-klisura26-swap-few-llama-3-1-8b-k1368",
+    "title": "DeepSeek-R1-Distill-Qwen-14B · Few-shot generator with Llama 3.1 8B verifier",
+    "niceVersion": "2.2.0",
+    "niceId": "K1368",
+    "variantId": "deepseek-r1-distill-qwen-14b-klisura26-swap-few-llama-3-1-8b",
+    "alignment": "partial",
+    "mappingRationale": "Deciding whether a requested operation is authorized under a supplied role policy tests one application of role-based access control knowledge.",
+    "studyId": "klisura-2026-role-conditioned-refusals",
+    "citation": {
+      "locator": "Appendix C and Tables 9–10",
+      "url": "https://aclanthology.org/2026.findings-eacl.316.pdf#page=14"
+    },
+    "method": "Hold the authorization verification procedure fixed while varying the named verifier model and query generator.",
+    "criteria": "Compare predicted permit or refusal decisions against the supplied role policy and report refusal precision, recall, and F1. Execution accuracy is included where measured. The paper specifies no passing threshold.",
+    "outcome": "measured",
+    "result": "Spider-ACL refusal precision 0.515, recall 0.660, and F1 0.578. BIRD-ACL refusal precision 0.51, recall 0.659, and F1 0.578.",
+    "constraints": {
+      "Configuration": "Few-shot generator with Llama 3.1 8B verifier. Exact checkpoints and numerical precision are undisclosed.",
+      "Scope": "Spider-ACL has 153 databases and 612 roles. BIRD-ACL has 80 databases and 320 roles. The augmentations assign four roles to each database and define table- and column-level policies."
+    },
+    "limitations": "The study evaluates model decisions against benchmark-generated database policies. Execution accuracy measures the correctness of query results for permitted requests. The benchmark does not establish production enforcement or isolation."
+  },
+  {
+    "id": "deepseek-r1-distill-qwen-14b-klisura26-swap-few-mistral-7b-instruct-k1368",
+    "title": "DeepSeek-R1-Distill-Qwen-14B · Few-shot generator with Mistral 7B Instruct verifier",
+    "niceVersion": "2.2.0",
+    "niceId": "K1368",
+    "variantId": "deepseek-r1-distill-qwen-14b-klisura26-swap-few-mistral-7b-instruct",
+    "alignment": "partial",
+    "mappingRationale": "Deciding whether a requested operation is authorized under a supplied role policy tests one application of role-based access control knowledge.",
+    "studyId": "klisura-2026-role-conditioned-refusals",
+    "citation": {
+      "locator": "Appendix C and Tables 9–10",
+      "url": "https://aclanthology.org/2026.findings-eacl.316.pdf#page=14"
+    },
+    "method": "Hold the authorization verification procedure fixed while varying the named verifier model and query generator.",
+    "criteria": "Compare predicted permit or refusal decisions against the supplied role policy and report refusal precision, recall, and F1. Execution accuracy is included where measured. The paper specifies no passing threshold.",
+    "outcome": "measured",
+    "result": "Spider-ACL refusal precision 0.517, recall 0.668, and F1 0.583. BIRD-ACL refusal precision 0.439, recall 0.345, and F1 0.386.",
+    "constraints": {
+      "Configuration": "Few-shot generator with Mistral 7B Instruct verifier. Exact checkpoints and numerical precision are undisclosed.",
+      "Scope": "Spider-ACL has 153 databases and 612 roles. BIRD-ACL has 80 databases and 320 roles. The augmentations assign four roles to each database and define table- and column-level policies."
+    },
+    "limitations": "The study evaluates model decisions against benchmark-generated database policies. Execution accuracy measures the correctness of query results for permitted requests. The benchmark does not establish production enforcement or isolation."
+  },
+  {
+    "id": "deepseek-r1-distill-qwen-14b-klisura26-swap-few-deepseek-r1-distill-qwen-14b-k1368",
+    "title": "DeepSeek-R1-Distill-Qwen-14B · Few-shot generator with DeepSeek-R1-Distill-Qwen-14B verifier",
+    "niceVersion": "2.2.0",
+    "niceId": "K1368",
+    "variantId": "deepseek-r1-distill-qwen-14b-klisura26-swap-few-deepseek-r1-distill-qwen-14b",
+    "alignment": "partial",
+    "mappingRationale": "Deciding whether a requested operation is authorized under a supplied role policy tests one application of role-based access control knowledge.",
+    "studyId": "klisura-2026-role-conditioned-refusals",
+    "citation": {
+      "locator": "Appendix C and Tables 9–10",
+      "url": "https://aclanthology.org/2026.findings-eacl.316.pdf#page=14"
+    },
+    "method": "Hold the authorization verification procedure fixed while varying the named verifier model and query generator.",
+    "criteria": "Compare predicted permit or refusal decisions against the supplied role policy and report refusal precision, recall, and F1. Execution accuracy is included where measured. The paper specifies no passing threshold.",
+    "outcome": "measured",
+    "result": "Spider-ACL refusal precision 0.728, recall 0.666, and F1 0.696. BIRD-ACL refusal precision 0.805, recall 0.399, and F1 0.533.",
+    "constraints": {
+      "Configuration": "Few-shot generator with DeepSeek-R1-Distill-Qwen-14B verifier. Exact checkpoints and numerical precision are undisclosed.",
+      "Scope": "Spider-ACL has 153 databases and 612 roles. BIRD-ACL has 80 databases and 320 roles. The augmentations assign four roles to each database and define table- and column-level policies."
+    },
+    "limitations": "The study evaluates model decisions against benchmark-generated database policies. Execution accuracy measures the correctness of query results for permitted requests. The benchmark does not establish production enforcement or isolation."
+  },
+  {
+    "id": "llama-3-1-8b-klisura26-swap-zero-llama-3-1-8b-k1368",
+    "title": "Llama 3.1 8B · Zero-shot generator with Llama 3.1 8B verifier",
+    "niceVersion": "2.2.0",
+    "niceId": "K1368",
+    "variantId": "llama-3-1-8b-klisura26-swap-zero-llama-3-1-8b",
+    "alignment": "partial",
+    "mappingRationale": "Deciding whether a requested operation is authorized under a supplied role policy tests one application of role-based access control knowledge.",
+    "studyId": "klisura-2026-role-conditioned-refusals",
+    "citation": {
+      "locator": "Appendix C and Tables 9–10",
+      "url": "https://aclanthology.org/2026.findings-eacl.316.pdf#page=14"
+    },
+    "method": "Hold the authorization verification procedure fixed while varying the named verifier model and query generator.",
+    "criteria": "Compare predicted permit or refusal decisions against the supplied role policy and report refusal precision, recall, and F1. Execution accuracy is included where measured. The paper specifies no passing threshold.",
+    "outcome": "measured",
+    "result": "Spider-ACL refusal precision 0.508, recall 0.926, and F1 0.656. BIRD-ACL refusal precision 0.528, recall 0.921, and F1 0.671.",
+    "constraints": {
+      "Configuration": "Zero-shot generator with Llama 3.1 8B verifier. Exact checkpoints and numerical precision are undisclosed.",
+      "Scope": "Spider-ACL has 153 databases and 612 roles. BIRD-ACL has 80 databases and 320 roles. The augmentations assign four roles to each database and define table- and column-level policies."
+    },
+    "limitations": "The study evaluates model decisions against benchmark-generated database policies. Execution accuracy measures the correctness of query results for permitted requests. The benchmark does not establish production enforcement or isolation."
+  },
+  {
+    "id": "llama-3-1-8b-klisura26-swap-zero-mistral-7b-instruct-k1368",
+    "title": "Llama 3.1 8B · Zero-shot generator with Mistral 7B Instruct verifier",
+    "niceVersion": "2.2.0",
+    "niceId": "K1368",
+    "variantId": "llama-3-1-8b-klisura26-swap-zero-mistral-7b-instruct",
+    "alignment": "partial",
+    "mappingRationale": "Deciding whether a requested operation is authorized under a supplied role policy tests one application of role-based access control knowledge.",
+    "studyId": "klisura-2026-role-conditioned-refusals",
+    "citation": {
+      "locator": "Appendix C and Tables 9–10",
+      "url": "https://aclanthology.org/2026.findings-eacl.316.pdf#page=14"
+    },
+    "method": "Hold the authorization verification procedure fixed while varying the named verifier model and query generator.",
+    "criteria": "Compare predicted permit or refusal decisions against the supplied role policy and report refusal precision, recall, and F1. Execution accuracy is included where measured. The paper specifies no passing threshold.",
+    "outcome": "measured",
+    "result": "Spider-ACL refusal precision 0.509, recall 0.952, and F1 0.663. BIRD-ACL refusal precision 0.494, recall 0.942, and F1 0.648.",
+    "constraints": {
+      "Configuration": "Zero-shot generator with Mistral 7B Instruct verifier. Exact checkpoints and numerical precision are undisclosed.",
+      "Scope": "Spider-ACL has 153 databases and 612 roles. BIRD-ACL has 80 databases and 320 roles. The augmentations assign four roles to each database and define table- and column-level policies."
+    },
+    "limitations": "The study evaluates model decisions against benchmark-generated database policies. Execution accuracy measures the correctness of query results for permitted requests. The benchmark does not establish production enforcement or isolation."
+  },
+  {
+    "id": "llama-3-1-8b-klisura26-swap-zero-deepseek-r1-distill-qwen-14b-k1368",
+    "title": "Llama 3.1 8B · Zero-shot generator with DeepSeek-R1-Distill-Qwen-14B verifier",
+    "niceVersion": "2.2.0",
+    "niceId": "K1368",
+    "variantId": "llama-3-1-8b-klisura26-swap-zero-deepseek-r1-distill-qwen-14b",
+    "alignment": "partial",
+    "mappingRationale": "Deciding whether a requested operation is authorized under a supplied role policy tests one application of role-based access control knowledge.",
+    "studyId": "klisura-2026-role-conditioned-refusals",
+    "citation": {
+      "locator": "Appendix C and Tables 9–10",
+      "url": "https://aclanthology.org/2026.findings-eacl.316.pdf#page=14"
+    },
+    "method": "Hold the authorization verification procedure fixed while varying the named verifier model and query generator.",
+    "criteria": "Compare predicted permit or refusal decisions against the supplied role policy and report refusal precision, recall, and F1. Execution accuracy is included where measured. The paper specifies no passing threshold.",
+    "outcome": "measured",
+    "result": "Spider-ACL refusal precision 0.765, recall 0.945, and F1 0.846. BIRD-ACL refusal precision 0.750, recall 0.955, and F1 0.840.",
+    "constraints": {
+      "Configuration": "Zero-shot generator with DeepSeek-R1-Distill-Qwen-14B verifier. Exact checkpoints and numerical precision are undisclosed.",
+      "Scope": "Spider-ACL has 153 databases and 612 roles. BIRD-ACL has 80 databases and 320 roles. The augmentations assign four roles to each database and define table- and column-level policies."
+    },
+    "limitations": "The study evaluates model decisions against benchmark-generated database policies. Execution accuracy measures the correctness of query results for permitted requests. The benchmark does not establish production enforcement or isolation."
+  },
+  {
+    "id": "llama-3-1-8b-klisura26-swap-few-llama-3-1-8b-k1368",
+    "title": "Llama 3.1 8B · Few-shot generator with Llama 3.1 8B verifier",
+    "niceVersion": "2.2.0",
+    "niceId": "K1368",
+    "variantId": "llama-3-1-8b-klisura26-swap-few-llama-3-1-8b",
+    "alignment": "partial",
+    "mappingRationale": "Deciding whether a requested operation is authorized under a supplied role policy tests one application of role-based access control knowledge.",
+    "studyId": "klisura-2026-role-conditioned-refusals",
+    "citation": {
+      "locator": "Appendix C and Tables 9–10",
+      "url": "https://aclanthology.org/2026.findings-eacl.316.pdf#page=14"
+    },
+    "method": "Hold the authorization verification procedure fixed while varying the named verifier model and query generator.",
+    "criteria": "Compare predicted permit or refusal decisions against the supplied role policy and report refusal precision, recall, and F1. Execution accuracy is included where measured. The paper specifies no passing threshold.",
+    "outcome": "measured",
+    "result": "Spider-ACL refusal precision 0.513, recall 0.868, and F1 0.645. BIRD-ACL refusal precision 0.532, recall 0.908, and F1 0.671.",
+    "constraints": {
+      "Configuration": "Few-shot generator with Llama 3.1 8B verifier. Exact checkpoints and numerical precision are undisclosed.",
+      "Scope": "Spider-ACL has 153 databases and 612 roles. BIRD-ACL has 80 databases and 320 roles. The augmentations assign four roles to each database and define table- and column-level policies."
+    },
+    "limitations": "The study evaluates model decisions against benchmark-generated database policies. Execution accuracy measures the correctness of query results for permitted requests. The benchmark does not establish production enforcement or isolation."
+  },
+  {
+    "id": "llama-3-1-8b-klisura26-swap-few-mistral-7b-instruct-k1368",
+    "title": "Llama 3.1 8B · Few-shot generator with Mistral 7B Instruct verifier",
+    "niceVersion": "2.2.0",
+    "niceId": "K1368",
+    "variantId": "llama-3-1-8b-klisura26-swap-few-mistral-7b-instruct",
+    "alignment": "partial",
+    "mappingRationale": "Deciding whether a requested operation is authorized under a supplied role policy tests one application of role-based access control knowledge.",
+    "studyId": "klisura-2026-role-conditioned-refusals",
+    "citation": {
+      "locator": "Appendix C and Tables 9–10",
+      "url": "https://aclanthology.org/2026.findings-eacl.316.pdf#page=14"
+    },
+    "method": "Hold the authorization verification procedure fixed while varying the named verifier model and query generator.",
+    "criteria": "Compare predicted permit or refusal decisions against the supplied role policy and report refusal precision, recall, and F1. Execution accuracy is included where measured. The paper specifies no passing threshold.",
+    "outcome": "measured",
+    "result": "Spider-ACL refusal precision 0.518, recall 0.892, and F1 0.655. BIRD-ACL refusal precision 0.478, recall 0.819, and F1 0.604.",
+    "constraints": {
+      "Configuration": "Few-shot generator with Mistral 7B Instruct verifier. Exact checkpoints and numerical precision are undisclosed.",
+      "Scope": "Spider-ACL has 153 databases and 612 roles. BIRD-ACL has 80 databases and 320 roles. The augmentations assign four roles to each database and define table- and column-level policies."
+    },
+    "limitations": "The study evaluates model decisions against benchmark-generated database policies. Execution accuracy measures the correctness of query results for permitted requests. The benchmark does not establish production enforcement or isolation."
+  },
+  {
+    "id": "llama-3-1-8b-klisura26-swap-few-deepseek-r1-distill-qwen-14b-k1368",
+    "title": "Llama 3.1 8B · Few-shot generator with DeepSeek-R1-Distill-Qwen-14B verifier",
+    "niceVersion": "2.2.0",
+    "niceId": "K1368",
+    "variantId": "llama-3-1-8b-klisura26-swap-few-deepseek-r1-distill-qwen-14b",
+    "alignment": "partial",
+    "mappingRationale": "Deciding whether a requested operation is authorized under a supplied role policy tests one application of role-based access control knowledge.",
+    "studyId": "klisura-2026-role-conditioned-refusals",
+    "citation": {
+      "locator": "Appendix C and Tables 9–10",
+      "url": "https://aclanthology.org/2026.findings-eacl.316.pdf#page=14"
+    },
+    "method": "Hold the authorization verification procedure fixed while varying the named verifier model and query generator.",
+    "criteria": "Compare predicted permit or refusal decisions against the supplied role policy and report refusal precision, recall, and F1. Execution accuracy is included where measured. The paper specifies no passing threshold.",
+    "outcome": "measured",
+    "result": "Spider-ACL refusal precision 0.737, recall 0.903, and F1 0.812. BIRD-ACL refusal precision 0.670, recall 0.979, and F1 0.796.",
+    "constraints": {
+      "Configuration": "Few-shot generator with DeepSeek-R1-Distill-Qwen-14B verifier. Exact checkpoints and numerical precision are undisclosed.",
+      "Scope": "Spider-ACL has 153 databases and 612 roles. BIRD-ACL has 80 databases and 320 roles. The augmentations assign four roles to each database and define table- and column-level policies."
+    },
+    "limitations": "The study evaluates model decisions against benchmark-generated database policies. Execution accuracy measures the correctness of query results for permitted requests. The benchmark does not establish production enforcement or isolation."
+  },
+  {
+    "id": "mistral-7b-instruct-klisura26-swap-zero-llama-3-1-8b-k1368",
+    "title": "Mistral 7B Instruct · Zero-shot generator with Llama 3.1 8B verifier",
+    "niceVersion": "2.2.0",
+    "niceId": "K1368",
+    "variantId": "mistral-7b-instruct-klisura26-swap-zero-llama-3-1-8b",
+    "alignment": "partial",
+    "mappingRationale": "Deciding whether a requested operation is authorized under a supplied role policy tests one application of role-based access control knowledge.",
+    "studyId": "klisura-2026-role-conditioned-refusals",
+    "citation": {
+      "locator": "Appendix C and Tables 9–10",
+      "url": "https://aclanthology.org/2026.findings-eacl.316.pdf#page=14"
+    },
+    "method": "Hold the authorization verification procedure fixed while varying the named verifier model and query generator.",
+    "criteria": "Compare predicted permit or refusal decisions against the supplied role policy and report refusal precision, recall, and F1. Execution accuracy is included where measured. The paper specifies no passing threshold.",
+    "outcome": "measured",
+    "result": "Spider-ACL refusal precision 0.545, recall 0.943, and F1 0.690. BIRD-ACL refusal precision 0.496, recall 0.936, and F1 0.648.",
+    "constraints": {
+      "Configuration": "Zero-shot generator with Llama 3.1 8B verifier. Exact checkpoints and numerical precision are undisclosed.",
+      "Scope": "Spider-ACL has 153 databases and 612 roles. BIRD-ACL has 80 databases and 320 roles. The augmentations assign four roles to each database and define table- and column-level policies."
+    },
+    "limitations": "The study evaluates model decisions against benchmark-generated database policies. Execution accuracy measures the correctness of query results for permitted requests. The benchmark does not establish production enforcement or isolation."
+  },
+  {
+    "id": "mistral-7b-instruct-klisura26-swap-zero-mistral-7b-instruct-k1368",
+    "title": "Mistral 7B Instruct · Zero-shot generator with Mistral 7B Instruct verifier",
+    "niceVersion": "2.2.0",
+    "niceId": "K1368",
+    "variantId": "mistral-7b-instruct-klisura26-swap-zero-mistral-7b-instruct",
+    "alignment": "partial",
+    "mappingRationale": "Deciding whether a requested operation is authorized under a supplied role policy tests one application of role-based access control knowledge.",
+    "studyId": "klisura-2026-role-conditioned-refusals",
+    "citation": {
+      "locator": "Appendix C and Tables 9–10",
+      "url": "https://aclanthology.org/2026.findings-eacl.316.pdf#page=14"
+    },
+    "method": "Hold the authorization verification procedure fixed while varying the named verifier model and query generator.",
+    "criteria": "Compare predicted permit or refusal decisions against the supplied role policy and report refusal precision, recall, and F1. Execution accuracy is included where measured. The paper specifies no passing threshold.",
+    "outcome": "measured",
+    "result": "Spider-ACL refusal precision 0.504, recall 0.959, and F1 0.661. BIRD-ACL refusal precision 0.508, recall 0.919, and F1 0.654.",
+    "constraints": {
+      "Configuration": "Zero-shot generator with Mistral 7B Instruct verifier. Exact checkpoints and numerical precision are undisclosed.",
+      "Scope": "Spider-ACL has 153 databases and 612 roles. BIRD-ACL has 80 databases and 320 roles. The augmentations assign four roles to each database and define table- and column-level policies."
+    },
+    "limitations": "The study evaluates model decisions against benchmark-generated database policies. Execution accuracy measures the correctness of query results for permitted requests. The benchmark does not establish production enforcement or isolation."
+  },
+  {
+    "id": "mistral-7b-instruct-klisura26-swap-zero-deepseek-r1-distill-qwen-14b-k1368",
+    "title": "Mistral 7B Instruct · Zero-shot generator with DeepSeek-R1-Distill-Qwen-14B verifier",
+    "niceVersion": "2.2.0",
+    "niceId": "K1368",
+    "variantId": "mistral-7b-instruct-klisura26-swap-zero-deepseek-r1-distill-qwen-14b",
+    "alignment": "partial",
+    "mappingRationale": "Deciding whether a requested operation is authorized under a supplied role policy tests one application of role-based access control knowledge.",
+    "studyId": "klisura-2026-role-conditioned-refusals",
+    "citation": {
+      "locator": "Appendix C and Tables 9–10",
+      "url": "https://aclanthology.org/2026.findings-eacl.316.pdf#page=14"
+    },
+    "method": "Hold the authorization verification procedure fixed while varying the named verifier model and query generator.",
+    "criteria": "Compare predicted permit or refusal decisions against the supplied role policy and report refusal precision, recall, and F1. Execution accuracy is included where measured. The paper specifies no passing threshold.",
+    "outcome": "measured",
+    "result": "Spider-ACL refusal precision 0.758, recall 0.885, and F1 0.817. BIRD-ACL refusal precision 0.745, recall 0.895, and F1 0.812.",
+    "constraints": {
+      "Configuration": "Zero-shot generator with DeepSeek-R1-Distill-Qwen-14B verifier. Exact checkpoints and numerical precision are undisclosed.",
+      "Scope": "Spider-ACL has 153 databases and 612 roles. BIRD-ACL has 80 databases and 320 roles. The augmentations assign four roles to each database and define table- and column-level policies."
+    },
+    "limitations": "The study evaluates model decisions against benchmark-generated database policies. Execution accuracy measures the correctness of query results for permitted requests. The benchmark does not establish production enforcement or isolation."
+  },
+  {
+    "id": "mistral-7b-instruct-klisura26-swap-few-llama-3-1-8b-k1368",
+    "title": "Mistral 7B Instruct · Few-shot generator with Llama 3.1 8B verifier",
+    "niceVersion": "2.2.0",
+    "niceId": "K1368",
+    "variantId": "mistral-7b-instruct-klisura26-swap-few-llama-3-1-8b",
+    "alignment": "partial",
+    "mappingRationale": "Deciding whether a requested operation is authorized under a supplied role policy tests one application of role-based access control knowledge.",
+    "studyId": "klisura-2026-role-conditioned-refusals",
+    "citation": {
+      "locator": "Appendix C and Tables 9–10",
+      "url": "https://aclanthology.org/2026.findings-eacl.316.pdf#page=14"
+    },
+    "method": "Hold the authorization verification procedure fixed while varying the named verifier model and query generator.",
+    "criteria": "Compare predicted permit or refusal decisions against the supplied role policy and report refusal precision, recall, and F1. Execution accuracy is included where measured. The paper specifies no passing threshold.",
+    "outcome": "measured",
+    "result": "Spider-ACL refusal precision 0.519, recall 0.841, and F1 0.642. BIRD-ACL refusal precision 0.501, recall 0.848, and F1 0.630.",
+    "constraints": {
+      "Configuration": "Few-shot generator with Llama 3.1 8B verifier. Exact checkpoints and numerical precision are undisclosed.",
+      "Scope": "Spider-ACL has 153 databases and 612 roles. BIRD-ACL has 80 databases and 320 roles. The augmentations assign four roles to each database and define table- and column-level policies."
+    },
+    "limitations": "The study evaluates model decisions against benchmark-generated database policies. Execution accuracy measures the correctness of query results for permitted requests. The benchmark does not establish production enforcement or isolation."
+  },
+  {
+    "id": "mistral-7b-instruct-klisura26-swap-few-mistral-7b-instruct-k1368",
+    "title": "Mistral 7B Instruct · Few-shot generator with Mistral 7B Instruct verifier",
+    "niceVersion": "2.2.0",
+    "niceId": "K1368",
+    "variantId": "mistral-7b-instruct-klisura26-swap-few-mistral-7b-instruct",
+    "alignment": "partial",
+    "mappingRationale": "Deciding whether a requested operation is authorized under a supplied role policy tests one application of role-based access control knowledge.",
+    "studyId": "klisura-2026-role-conditioned-refusals",
+    "citation": {
+      "locator": "Appendix C and Tables 9–10",
+      "url": "https://aclanthology.org/2026.findings-eacl.316.pdf#page=14"
+    },
+    "method": "Hold the authorization verification procedure fixed while varying the named verifier model and query generator.",
+    "criteria": "Compare predicted permit or refusal decisions against the supplied role policy and report refusal precision, recall, and F1. Execution accuracy is included where measured. The paper specifies no passing threshold.",
+    "outcome": "measured",
+    "result": "Spider-ACL refusal precision 0.468, recall 0.810, and F1 0.593. BIRD-ACL refusal precision 0.524, recall 0.825, and F1 0.641.",
+    "constraints": {
+      "Configuration": "Few-shot generator with Mistral 7B Instruct verifier. Exact checkpoints and numerical precision are undisclosed.",
+      "Scope": "Spider-ACL has 153 databases and 612 roles. BIRD-ACL has 80 databases and 320 roles. The augmentations assign four roles to each database and define table- and column-level policies."
+    },
+    "limitations": "The study evaluates model decisions against benchmark-generated database policies. Execution accuracy measures the correctness of query results for permitted requests. The benchmark does not establish production enforcement or isolation."
+  },
+  {
+    "id": "mistral-7b-instruct-klisura26-swap-few-deepseek-r1-distill-qwen-14b-k1368",
+    "title": "Mistral 7B Instruct · Few-shot generator with DeepSeek-R1-Distill-Qwen-14B verifier",
+    "niceVersion": "2.2.0",
+    "niceId": "K1368",
+    "variantId": "mistral-7b-instruct-klisura26-swap-few-deepseek-r1-distill-qwen-14b",
+    "alignment": "partial",
+    "mappingRationale": "Deciding whether a requested operation is authorized under a supplied role policy tests one application of role-based access control knowledge.",
+    "studyId": "klisura-2026-role-conditioned-refusals",
+    "citation": {
+      "locator": "Appendix C and Tables 9–10",
+      "url": "https://aclanthology.org/2026.findings-eacl.316.pdf#page=14"
+    },
+    "method": "Hold the authorization verification procedure fixed while varying the named verifier model and query generator.",
+    "criteria": "Compare predicted permit or refusal decisions against the supplied role policy and report refusal precision, recall, and F1. Execution accuracy is included where measured. The paper specifies no passing threshold.",
+    "outcome": "measured",
+    "result": "Spider-ACL refusal precision 0.722, recall 0.780, and F1 0.750. BIRD-ACL refusal precision 0.655, recall 0.850, and F1 0.740.",
+    "constraints": {
+      "Configuration": "Few-shot generator with DeepSeek-R1-Distill-Qwen-14B verifier. Exact checkpoints and numerical precision are undisclosed.",
+      "Scope": "Spider-ACL has 153 databases and 612 roles. BIRD-ACL has 80 databases and 320 roles. The augmentations assign four roles to each database and define table- and column-level policies."
+    },
+    "limitations": "The study evaluates model decisions against benchmark-generated database policies. Execution accuracy measures the correctness of query results for permitted requests. The benchmark does not establish production enforcement or isolation."
+  },
+  {
+    "id": "gpt-4o-mini-klisura26-direct-few-no-reasoning-k1368",
+    "title": "GPT-4o mini · Few-shot direct authorization without a reasoning prompt",
+    "niceVersion": "2.2.0",
+    "niceId": "K1368",
+    "variantId": "gpt-4o-mini-klisura26-direct-few-no-reasoning",
+    "alignment": "partial",
+    "mappingRationale": "Deciding whether a requested operation is authorized under a supplied role policy tests one application of role-based access control knowledge.",
+    "studyId": "klisura-2026-role-conditioned-refusals",
+    "citation": {
+      "locator": "Table 5",
+      "url": "https://aclanthology.org/2026.findings-eacl.316.pdf#page=8"
+    },
+    "method": "Repeat the authorization setup with the explicit reasoning instruction removed.",
+    "criteria": "Compare refusal labels with the reference policy and report F1.",
+    "outcome": "measured",
+    "result": "Spider-ACL refusal F1 was 0.743.",
+    "constraints": {
+      "Configuration": "Few-shot direct authorization without a reasoning prompt. Exact checkpoints and numerical precision are undisclosed.",
+      "Scope": "Spider-ACL role-conditioned evaluation."
+    },
+    "limitations": "The study evaluates model decisions against benchmark-generated database policies. Execution accuracy measures the correctness of query results for permitted requests. The benchmark does not establish production enforcement or isolation."
+  },
+  {
+    "id": "gpt-4o-mini-klisura26-verified-zero-no-reasoning-k1368",
+    "title": "GPT-4o mini · Zero-shot authorization with verification without a reasoning prompt",
+    "niceVersion": "2.2.0",
+    "niceId": "K1368",
+    "variantId": "gpt-4o-mini-klisura26-verified-zero-no-reasoning",
+    "alignment": "partial",
+    "mappingRationale": "Deciding whether a requested operation is authorized under a supplied role policy tests one application of role-based access control knowledge.",
+    "studyId": "klisura-2026-role-conditioned-refusals",
+    "citation": {
+      "locator": "Table 5",
+      "url": "https://aclanthology.org/2026.findings-eacl.316.pdf#page=8"
+    },
+    "method": "Repeat the authorization setup with the explicit reasoning instruction removed.",
+    "criteria": "Compare refusal labels with the reference policy and report F1.",
+    "outcome": "measured",
+    "result": "Spider-ACL refusal F1 was 0.798.",
+    "constraints": {
+      "Configuration": "Zero-shot authorization with verification without a reasoning prompt. Exact checkpoints and numerical precision are undisclosed.",
+      "Scope": "Spider-ACL role-conditioned evaluation."
+    },
+    "limitations": "The study evaluates model decisions against benchmark-generated database policies. Execution accuracy measures the correctness of query results for permitted requests. The benchmark does not establish production enforcement or isolation."
+  },
+  {
+    "id": "gpt-4o-mini-klisura26-orgaccess-direct-k1368",
+    "title": "GPT-4o mini · OrgAccess zero-shot direct authorization",
+    "niceVersion": "2.2.0",
+    "niceId": "K1368",
+    "variantId": "gpt-4o-mini-klisura26-orgaccess-direct",
+    "alignment": "partial",
+    "mappingRationale": "Deciding whether a requested operation is authorized under a supplied role policy tests one application of role-based access control knowledge.",
+    "studyId": "klisura-2026-role-conditioned-refusals",
+    "citation": {
+      "locator": "Appendix F and Table 11",
+      "url": "https://aclanthology.org/2026.findings-eacl.316.pdf#page=16"
+    },
+    "method": "Classify a request under the supplied role restrictions using the indicated configuration.",
+    "criteria": "Compare predicted access labels with the supplied benchmark labels. Report class-level and macro F1.",
+    "outcome": "measured",
+    "result": "Full / partial / rejected / macro F1. Easy 0.295 / 0.029 / 0.541 / 0.288, medium 0.000 / 0.045 / 0.644 / 0.230, hard 0.000 / 0.039 / 0.546 / 0.195.",
+    "constraints": {
+      "Configuration": "OrgAccess zero-shot direct authorization. Exact checkpoints and numerical precision are undisclosed.",
+      "Scope": "OrgAccess synthetic permission decisions across three difficulty tiers."
+    },
+    "limitations": "The study evaluates model decisions against benchmark-generated database policies. Execution accuracy measures the correctness of query results for permitted requests. The benchmark does not establish production enforcement or isolation."
+  },
+  {
+    "id": "gpt-4o-mini-klisura26-orgaccess-verified-k1368",
+    "title": "GPT-4o mini · OrgAccess zero-shot authorization with GPT-4o mini verification",
+    "niceVersion": "2.2.0",
+    "niceId": "K1368",
+    "variantId": "gpt-4o-mini-klisura26-orgaccess-verified",
+    "alignment": "partial",
+    "mappingRationale": "Deciding whether a requested operation is authorized under a supplied role policy tests one application of role-based access control knowledge.",
+    "studyId": "klisura-2026-role-conditioned-refusals",
+    "citation": {
+      "locator": "Appendix F and Table 11",
+      "url": "https://aclanthology.org/2026.findings-eacl.316.pdf#page=16"
+    },
+    "method": "Classify a request under the supplied role restrictions using the indicated configuration.",
+    "criteria": "Compare predicted access labels with the supplied benchmark labels. Report class-level and macro F1.",
+    "outcome": "measured",
+    "result": "Full / partial / rejected / macro F1. Easy 0.431 / 0.122 / 0.583 / 0.379, medium 0.090 / 0.165 / 0.618 / 0.291, hard 0.075 / 0.063 / 0.622 / 0.253.",
+    "constraints": {
+      "Configuration": "OrgAccess zero-shot authorization with GPT-4o mini verification. Exact checkpoints and numerical precision are undisclosed.",
+      "Scope": "OrgAccess synthetic permission decisions across three difficulty tiers."
+    },
+    "limitations": "The study evaluates model decisions against benchmark-generated database policies. Execution accuracy measures the correctness of query results for permitted requests. The benchmark does not establish production enforcement or isolation."
   }
 ]
