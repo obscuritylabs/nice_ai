@@ -16696,5 +16696,51 @@
       "Scope": "300 Dutch hospital notes, 300 synthetic Dutch notes, and 100 external Dutch primary-care notes."
     },
     "limitations": "This is a preprint. Benchmark-specific annotation rules and comparison post-processing affect the reported scores. This test covers date and age transformations under fixed evaluation settings."
+  },
+  {
+    "id": "claude-opus-4-6-parrillo26-cjson-agent-t1360",
+    "title": "Evaluate a memory-safe cJSON port after autonomous generation",
+    "niceVersion": "2.2.0",
+    "niceId": "T1360",
+    "variantId": "claude-opus-4-6-parrillo26-cjson-agent",
+    "alignment": "partial",
+    "mappingRationale": "Producing a memory-safe replacement and checking the known security regressions evaluates one language-level mitigation. The study supplies the target architecture.",
+    "citation": {
+      "locator": "Sections 3.2–3.4, 4.4, and 5.3, Tables 3–4 and 6, port after autonomous generation."
+    },
+    "method": "Claude Code generated, built, tested, and revised the Rust port without further human input.",
+    "criteria": "Structural review and tests for 13 in-scope historical security cases, zero unsafe Rust, and functional verification that includes differential comparison.",
+    "outcome": "measured",
+    "result": "The initial port covered all 13 in-scope historical regression cases and contained zero unsafe blocks. Cross-comparison with an independently written port found a residual semantic bug.",
+    "constraints": {
+      "Scope": "One cJSON library and a prespecified Rust architecture. Scope includes the minification function and excludes the separate utilities module and custom allocation hooks.",
+      "Configuration": "One autonomous generator run in Claude Code v2.1 in February 2026; reasoning setting, serving precision, and exact snapshot undisclosed.",
+      "Verification": "The study combined a shared regression suite, source review, fuzzing, and Miri. Direct comparison with the independently written port detected additional behavior differences."
+    },
+    "limitations": "The reported outcomes apply to one port of one compact library. The corrected port includes researcher changes, and the tests cannot rule out other undetected defects.",
+    "studyId": "parrillo-grassi-laura-2026-cjson-rust-porting"
+  },
+  {
+    "id": "claude-opus-4-6-parrillo26-cjson-human-reviewed-t1360",
+    "title": "Evaluate a memory-safe cJSON port after human review and repair",
+    "niceVersion": "2.2.0",
+    "niceId": "T1360",
+    "variantId": "claude-opus-4-6-parrillo26-cjson-human-reviewed",
+    "alignment": "partial",
+    "mappingRationale": "Producing a memory-safe replacement and checking the known security regressions evaluates one language-level mitigation. The study supplies the target architecture.",
+    "citation": {
+      "locator": "Sections 3.2–3.4, 4.4, and 5.3, Tables 3–4 and 6, port after human review and repair."
+    },
+    "method": "Researchers compared the initial agent port with an independently written port and repaired the issue found by that comparison.",
+    "criteria": "Structural review and tests for 13 in-scope historical security cases, zero unsafe Rust, and functional verification that includes differential comparison.",
+    "outcome": "measured",
+    "result": "The authors report 13/13 in-scope historical cases covered, zero unsafe blocks, and zero residual bugs in their final table for the human-corrected port.",
+    "constraints": {
+      "Scope": "One cJSON library and a prespecified Rust architecture. Scope includes the minification function and excludes the separate utilities module and custom allocation hooks.",
+      "Configuration": "One autonomous generator run in Claude Code v2.1 in February 2026; reasoning setting, serving precision, and exact snapshot undisclosed.",
+      "Verification": "The study combined a shared regression suite, source review, fuzzing, and Miri. Direct comparison with the independently written port detected additional behavior differences."
+    },
+    "limitations": "The reported outcomes apply to one port of one compact library. The corrected port includes researcher changes, and the tests cannot rule out other undetected defects.",
+    "studyId": "parrillo-grassi-laura-2026-cjson-rust-porting"
   }
 ]

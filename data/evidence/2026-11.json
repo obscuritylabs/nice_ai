@@ -17046,5 +17046,27 @@
     },
     "limitations": "One reference and one generated report per configuration. Text overlap does not independently verify factual accuracy, completeness, or source traceability.",
     "studyId": "nurulhikmah-studiawan-2026-ord2i-forensic-reporting"
+  },
+  {
+    "id": "gpt-4o-mini-hassnain26-coreutils-retest-t1360",
+    "title": "Independently retest released C2SaferRust utility ports",
+    "niceVersion": "2.2.0",
+    "niceId": "T1360",
+    "variantId": "gpt-4o-mini-nitin25-c2saferrust",
+    "alignment": "partial",
+    "mappingRationale": "Checking the functional regressions of released mitigations tests whether they preserve original behavior, a necessary part of a usable memory-risk mitigation.",
+    "citation": {
+      "locator": "Sections III and IV-D, C2SaferRust retest."
+    },
+    "method": "The authors retested the released Rust artifacts against the original C utilities on generated inputs and separately reran the acceptance tests selected by the original workflow. The models were not called again.",
+    "criteria": "Compare original and translated behavior on 8,574 cases (5,942 distinct) for four utilities; also rerun the 27 selected acceptance tests across the seven released utility ports.",
+    "outcome": "measured",
+    "result": "The independent comparison found nine defects across three of the four retested utilities. Two of the 27 selected acceptance tests failed on the released ports.",
+    "constraints": {
+      "Reference": "Original C behavior was used as the differential oracle when defined. The follow-up observes the released artifacts, which were generated in the earlier study.",
+      "Coverage": "New differential cases covered cat, head, tail, and uniq. The rerun of original acceptance tests covered seven utilities."
+    },
+    "limitations": "The follow-up measures behavioral regressions on a limited input set. It does not remeasure the reduction in unsafe constructs or establish model repeatability.",
+    "studyId": "hassnain-2026-c-to-rust-retesting-v1"
   }
 ]
