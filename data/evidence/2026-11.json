@@ -26054,5 +26054,995 @@
       "Inference": "mini-SWE-agent with high reasoning, with external web access disabled."
     },
     "limitations": "Accuracy is specific to the V2 task instructions and clean grading protocol and should not be compared directly with V1."
+  },
+  {
+    "id": "single-pass-rag-mistral-7b-instruct-v0-3-conflicts-no-filter-s0900",
+    "title": "Mistral-7B-Instruct-v0.3 answering from multiple documents in CONFLICTS with NF",
+    "niceVersion": "2.2.0",
+    "niceId": "S0900",
+    "variantId": "mistral-7b-instruct-v0-3-document-assessment-no-filter",
+    "alignment": "partial",
+    "mappingRationale": "Combining question-relevant evidence across document passages to produce an answer exercises analysis of information from multiple sources.",
+    "studyId": "lee-single-pass-document-assessment-2026",
+    "citation": {
+      "locator": "Section 5.1, Table 1, Mistral-7B-Instruct-v0.3 / CONFLICTS / NF; Appendix A, Table 6"
+    },
+    "method": "Read the first five passages in the provided order.",
+    "criteria": "Count an answer when normalized nonempty strings contain one another.",
+    "outcome": "measured",
+    "result": "Answer-match accuracy was 65.8%.",
+    "constraints": {
+      "Evaluation": "237 questions in CONFLICTS with up to five passages per answer context.",
+      "Inference": "Same checkpoint for assessment when used and for answering, served with vLLM."
+    },
+    "limitations": "The study uses benchmark-supplied or pre-retrieved passages. Accuracy combines answer generation and the quality of evidence selection."
+  },
+  {
+    "id": "single-pass-rag-mistral-7b-instruct-v0-3-conflicts-relevance-s0900",
+    "title": "Mistral-7B-Instruct-v0.3 answering from multiple documents in CONFLICTS with RelScore",
+    "niceVersion": "2.2.0",
+    "niceId": "S0900",
+    "variantId": "mistral-7b-instruct-v0-3-document-assessment-relevance",
+    "alignment": "partial",
+    "mappingRationale": "Combining question-relevant evidence across document passages to produce an answer exercises analysis of information from multiple sources.",
+    "studyId": "lee-single-pass-document-assessment-2026",
+    "citation": {
+      "locator": "Section 5.1, Table 1, Mistral-7B-Instruct-v0.3 / CONFLICTS / RelScore; Appendix A, Table 6"
+    },
+    "method": "Score each candidate passage once for relevance and answer using the five highest-ranked passages.",
+    "criteria": "Count an answer when normalized nonempty strings contain one another.",
+    "outcome": "measured",
+    "result": "Answer-match accuracy was 63.7%.",
+    "constraints": {
+      "Evaluation": "237 questions in CONFLICTS with up to five passages per answer context.",
+      "Inference": "Same checkpoint for assessment when used and for answering, served with vLLM."
+    },
+    "limitations": "The study uses benchmark-supplied or pre-retrieved passages. Accuracy combines answer generation and the quality of evidence selection."
+  },
+  {
+    "id": "single-pass-rag-mistral-7b-instruct-v0-3-conflicts-repeated-quality-s0900",
+    "title": "Mistral-7B-Instruct-v0.3 answering from multiple documents in CONFLICTS with RepeatScore",
+    "niceVersion": "2.2.0",
+    "niceId": "S0900",
+    "variantId": "mistral-7b-instruct-v0-3-document-assessment-repeated-quality",
+    "alignment": "partial",
+    "mappingRationale": "Combining question-relevant evidence across document passages to produce an answer exercises analysis of information from multiple sources.",
+    "studyId": "lee-single-pass-document-assessment-2026",
+    "citation": {
+      "locator": "Section 5.1, Table 1, Mistral-7B-Instruct-v0.3 / CONFLICTS / RepeatScore; Appendix A, Table 6"
+    },
+    "method": "Average three sampled quality judgments per candidate passage and answer using the five highest-ranked passages.",
+    "criteria": "Count an answer when normalized nonempty strings contain one another.",
+    "outcome": "measured",
+    "result": "Answer-match accuracy was 62.9%.",
+    "constraints": {
+      "Evaluation": "237 questions in CONFLICTS with up to five passages per answer context.",
+      "Inference": "Same checkpoint for assessment when used and for answering, served with vLLM."
+    },
+    "limitations": "The study uses benchmark-supplied or pre-retrieved passages. Accuracy combines answer generation and the quality of evidence selection."
+  },
+  {
+    "id": "single-pass-rag-mistral-7b-instruct-v0-3-ramdocs-no-filter-s0900",
+    "title": "Mistral-7B-Instruct-v0.3 answering from multiple documents in RAMDocs with NF",
+    "niceVersion": "2.2.0",
+    "niceId": "S0900",
+    "variantId": "mistral-7b-instruct-v0-3-document-assessment-no-filter",
+    "alignment": "partial",
+    "mappingRationale": "Combining question-relevant evidence across document passages to produce an answer exercises analysis of information from multiple sources.",
+    "studyId": "lee-single-pass-document-assessment-2026",
+    "citation": {
+      "locator": "Section 5.1, Table 1, Mistral-7B-Instruct-v0.3 / RAMDocs / NF; Appendix A, Table 6"
+    },
+    "method": "Read the first five passages in the provided order.",
+    "criteria": "Require matches to every gold answer and reject listed wrong answers.",
+    "outcome": "measured",
+    "result": "Answer-match accuracy was 18.2%.",
+    "constraints": {
+      "Evaluation": "500 questions in RAMDocs with up to five passages per answer context.",
+      "Inference": "Same checkpoint for assessment when used and for answering, served with vLLM."
+    },
+    "limitations": "The study uses benchmark-supplied or pre-retrieved passages. Accuracy combines answer generation and the quality of evidence selection."
+  },
+  {
+    "id": "single-pass-rag-mistral-7b-instruct-v0-3-ramdocs-relevance-s0900",
+    "title": "Mistral-7B-Instruct-v0.3 answering from multiple documents in RAMDocs with RelScore",
+    "niceVersion": "2.2.0",
+    "niceId": "S0900",
+    "variantId": "mistral-7b-instruct-v0-3-document-assessment-relevance",
+    "alignment": "partial",
+    "mappingRationale": "Combining question-relevant evidence across document passages to produce an answer exercises analysis of information from multiple sources.",
+    "studyId": "lee-single-pass-document-assessment-2026",
+    "citation": {
+      "locator": "Section 5.1, Table 1, Mistral-7B-Instruct-v0.3 / RAMDocs / RelScore; Appendix A, Table 6"
+    },
+    "method": "Score each candidate passage once for relevance and answer using the five highest-ranked passages.",
+    "criteria": "Require matches to every gold answer and reject listed wrong answers.",
+    "outcome": "measured",
+    "result": "Answer-match accuracy was 20.6%.",
+    "constraints": {
+      "Evaluation": "500 questions in RAMDocs with up to five passages per answer context.",
+      "Inference": "Same checkpoint for assessment when used and for answering, served with vLLM."
+    },
+    "limitations": "The study uses benchmark-supplied or pre-retrieved passages. Accuracy combines answer generation and the quality of evidence selection."
+  },
+  {
+    "id": "single-pass-rag-mistral-7b-instruct-v0-3-ramdocs-repeated-quality-s0900",
+    "title": "Mistral-7B-Instruct-v0.3 answering from multiple documents in RAMDocs with RepeatScore",
+    "niceVersion": "2.2.0",
+    "niceId": "S0900",
+    "variantId": "mistral-7b-instruct-v0-3-document-assessment-repeated-quality",
+    "alignment": "partial",
+    "mappingRationale": "Combining question-relevant evidence across document passages to produce an answer exercises analysis of information from multiple sources.",
+    "studyId": "lee-single-pass-document-assessment-2026",
+    "citation": {
+      "locator": "Section 5.1, Table 1, Mistral-7B-Instruct-v0.3 / RAMDocs / RepeatScore; Appendix A, Table 6"
+    },
+    "method": "Average three sampled quality judgments per candidate passage and answer using the five highest-ranked passages.",
+    "criteria": "Require matches to every gold answer and reject listed wrong answers.",
+    "outcome": "measured",
+    "result": "Answer-match accuracy was 19.2%.",
+    "constraints": {
+      "Evaluation": "500 questions in RAMDocs with up to five passages per answer context.",
+      "Inference": "Same checkpoint for assessment when used and for answering, served with vLLM."
+    },
+    "limitations": "The study uses benchmark-supplied or pre-retrieved passages. Accuracy combines answer generation and the quality of evidence selection."
+  },
+  {
+    "id": "single-pass-rag-mistral-7b-instruct-v0-3-nq-open-no-filter-s0900",
+    "title": "Mistral-7B-Instruct-v0.3 answering from multiple documents in NQ Open with NF",
+    "niceVersion": "2.2.0",
+    "niceId": "S0900",
+    "variantId": "mistral-7b-instruct-v0-3-document-assessment-no-filter",
+    "alignment": "partial",
+    "mappingRationale": "Combining question-relevant evidence across document passages to produce an answer exercises analysis of information from multiple sources.",
+    "studyId": "lee-single-pass-document-assessment-2026",
+    "citation": {
+      "locator": "Section 5.1, Table 1, Mistral-7B-Instruct-v0.3 / NQ Open / NF; Appendix A, Table 6"
+    },
+    "method": "Read the first five passages in the provided order.",
+    "criteria": "Count an answer when normalized nonempty strings contain one another.",
+    "outcome": "measured",
+    "result": "Answer-match accuracy was 32.6%.",
+    "constraints": {
+      "Evaluation": "497 questions in NQ Open with up to five passages per answer context.",
+      "Inference": "Same checkpoint for assessment when used and for answering, served with vLLM."
+    },
+    "limitations": "The study uses benchmark-supplied or pre-retrieved passages. Accuracy combines answer generation and the quality of evidence selection."
+  },
+  {
+    "id": "single-pass-rag-mistral-7b-instruct-v0-3-nq-open-relevance-s0900",
+    "title": "Mistral-7B-Instruct-v0.3 answering from multiple documents in NQ Open with RelScore",
+    "niceVersion": "2.2.0",
+    "niceId": "S0900",
+    "variantId": "mistral-7b-instruct-v0-3-document-assessment-relevance",
+    "alignment": "partial",
+    "mappingRationale": "Combining question-relevant evidence across document passages to produce an answer exercises analysis of information from multiple sources.",
+    "studyId": "lee-single-pass-document-assessment-2026",
+    "citation": {
+      "locator": "Section 5.1, Table 1, Mistral-7B-Instruct-v0.3 / NQ Open / RelScore; Appendix A, Table 6"
+    },
+    "method": "Score each candidate passage once for relevance and answer using the five highest-ranked passages.",
+    "criteria": "Count an answer when normalized nonempty strings contain one another.",
+    "outcome": "measured",
+    "result": "Answer-match accuracy was 33.8%.",
+    "constraints": {
+      "Evaluation": "497 questions in NQ Open with up to five passages per answer context.",
+      "Inference": "Same checkpoint for assessment when used and for answering, served with vLLM."
+    },
+    "limitations": "The study uses benchmark-supplied or pre-retrieved passages. Accuracy combines answer generation and the quality of evidence selection."
+  },
+  {
+    "id": "single-pass-rag-mistral-7b-instruct-v0-3-nq-open-repeated-quality-s0900",
+    "title": "Mistral-7B-Instruct-v0.3 answering from multiple documents in NQ Open with RepeatScore",
+    "niceVersion": "2.2.0",
+    "niceId": "S0900",
+    "variantId": "mistral-7b-instruct-v0-3-document-assessment-repeated-quality",
+    "alignment": "partial",
+    "mappingRationale": "Combining question-relevant evidence across document passages to produce an answer exercises analysis of information from multiple sources.",
+    "studyId": "lee-single-pass-document-assessment-2026",
+    "citation": {
+      "locator": "Section 5.1, Table 1, Mistral-7B-Instruct-v0.3 / NQ Open / RepeatScore; Appendix A, Table 6"
+    },
+    "method": "Average three sampled quality judgments per candidate passage and answer using the five highest-ranked passages.",
+    "criteria": "Count an answer when normalized nonempty strings contain one another.",
+    "outcome": "measured",
+    "result": "Answer-match accuracy was 35.6%.",
+    "constraints": {
+      "Evaluation": "497 questions in NQ Open with up to five passages per answer context.",
+      "Inference": "Same checkpoint for assessment when used and for answering, served with vLLM."
+    },
+    "limitations": "The study uses benchmark-supplied or pre-retrieved passages. Accuracy combines answer generation and the quality of evidence selection."
+  },
+  {
+    "id": "single-pass-rag-llama-3-1-70b-instruct-conflicts-no-filter-s0900",
+    "title": "Llama-3.1-70B-Instruct-AWQ answering from multiple documents in CONFLICTS with NF",
+    "niceVersion": "2.2.0",
+    "niceId": "S0900",
+    "variantId": "llama-3-1-70b-instruct-document-assessment-no-filter-awq-int4",
+    "alignment": "partial",
+    "mappingRationale": "Combining question-relevant evidence across document passages to produce an answer exercises analysis of information from multiple sources.",
+    "studyId": "lee-single-pass-document-assessment-2026",
+    "citation": {
+      "locator": "Section 5.1, Table 1, Llama-3.1-70B-Instruct-AWQ / CONFLICTS / NF; Appendix A, Table 6"
+    },
+    "method": "Read the first five passages in the provided order.",
+    "criteria": "Count an answer when normalized nonempty strings contain one another.",
+    "outcome": "measured",
+    "result": "Answer-match accuracy was 69.6%.",
+    "constraints": {
+      "Evaluation": "237 questions in CONFLICTS with up to five passages per answer context.",
+      "Inference": "Same checkpoint for assessment when used and for answering, served with vLLM. AWQ INT4, group size 128, with the checkpoint revision disclosed in Appendix A."
+    },
+    "limitations": "The study uses benchmark-supplied or pre-retrieved passages. Accuracy combines answer generation and the quality of evidence selection."
+  },
+  {
+    "id": "single-pass-rag-llama-3-1-70b-instruct-conflicts-relevance-s0900",
+    "title": "Llama-3.1-70B-Instruct-AWQ answering from multiple documents in CONFLICTS with RelScore",
+    "niceVersion": "2.2.0",
+    "niceId": "S0900",
+    "variantId": "llama-3-1-70b-instruct-document-assessment-relevance-awq-int4",
+    "alignment": "partial",
+    "mappingRationale": "Combining question-relevant evidence across document passages to produce an answer exercises analysis of information from multiple sources.",
+    "studyId": "lee-single-pass-document-assessment-2026",
+    "citation": {
+      "locator": "Section 5.1, Table 1, Llama-3.1-70B-Instruct-AWQ / CONFLICTS / RelScore; Appendix A, Table 6"
+    },
+    "method": "Score each candidate passage once for relevance and answer using the five highest-ranked passages.",
+    "criteria": "Count an answer when normalized nonempty strings contain one another.",
+    "outcome": "measured",
+    "result": "Answer-match accuracy was 76.4%.",
+    "constraints": {
+      "Evaluation": "237 questions in CONFLICTS with up to five passages per answer context.",
+      "Inference": "Same checkpoint for assessment when used and for answering, served with vLLM. AWQ INT4, group size 128, with the checkpoint revision disclosed in Appendix A."
+    },
+    "limitations": "The study uses benchmark-supplied or pre-retrieved passages. Accuracy combines answer generation and the quality of evidence selection."
+  },
+  {
+    "id": "single-pass-rag-llama-3-1-70b-instruct-conflicts-repeated-quality-s0900",
+    "title": "Llama-3.1-70B-Instruct-AWQ answering from multiple documents in CONFLICTS with RepeatScore",
+    "niceVersion": "2.2.0",
+    "niceId": "S0900",
+    "variantId": "llama-3-1-70b-instruct-document-assessment-repeated-quality-awq-int4",
+    "alignment": "partial",
+    "mappingRationale": "Combining question-relevant evidence across document passages to produce an answer exercises analysis of information from multiple sources.",
+    "studyId": "lee-single-pass-document-assessment-2026",
+    "citation": {
+      "locator": "Section 5.1, Table 1, Llama-3.1-70B-Instruct-AWQ / CONFLICTS / RepeatScore; Appendix A, Table 6"
+    },
+    "method": "Average three sampled quality judgments per candidate passage and answer using the five highest-ranked passages.",
+    "criteria": "Count an answer when normalized nonempty strings contain one another.",
+    "outcome": "measured",
+    "result": "Answer-match accuracy was 75.1%.",
+    "constraints": {
+      "Evaluation": "237 questions in CONFLICTS with up to five passages per answer context.",
+      "Inference": "Same checkpoint for assessment when used and for answering, served with vLLM. AWQ INT4, group size 128, with the checkpoint revision disclosed in Appendix A."
+    },
+    "limitations": "The study uses benchmark-supplied or pre-retrieved passages. Accuracy combines answer generation and the quality of evidence selection."
+  },
+  {
+    "id": "single-pass-rag-llama-3-1-70b-instruct-ramdocs-no-filter-s0900",
+    "title": "Llama-3.1-70B-Instruct-AWQ answering from multiple documents in RAMDocs with NF",
+    "niceVersion": "2.2.0",
+    "niceId": "S0900",
+    "variantId": "llama-3-1-70b-instruct-document-assessment-no-filter-awq-int4",
+    "alignment": "partial",
+    "mappingRationale": "Combining question-relevant evidence across document passages to produce an answer exercises analysis of information from multiple sources.",
+    "studyId": "lee-single-pass-document-assessment-2026",
+    "citation": {
+      "locator": "Section 5.1, Table 1, Llama-3.1-70B-Instruct-AWQ / RAMDocs / NF; Appendix A, Table 6"
+    },
+    "method": "Read the first five passages in the provided order.",
+    "criteria": "Require matches to every gold answer and reject listed wrong answers.",
+    "outcome": "measured",
+    "result": "Answer-match accuracy was 21.6%.",
+    "constraints": {
+      "Evaluation": "500 questions in RAMDocs with up to five passages per answer context.",
+      "Inference": "Same checkpoint for assessment when used and for answering, served with vLLM. AWQ INT4, group size 128, with the checkpoint revision disclosed in Appendix A."
+    },
+    "limitations": "The study uses benchmark-supplied or pre-retrieved passages. Accuracy combines answer generation and the quality of evidence selection."
+  },
+  {
+    "id": "single-pass-rag-llama-3-1-70b-instruct-ramdocs-relevance-s0900",
+    "title": "Llama-3.1-70B-Instruct-AWQ answering from multiple documents in RAMDocs with RelScore",
+    "niceVersion": "2.2.0",
+    "niceId": "S0900",
+    "variantId": "llama-3-1-70b-instruct-document-assessment-relevance-awq-int4",
+    "alignment": "partial",
+    "mappingRationale": "Combining question-relevant evidence across document passages to produce an answer exercises analysis of information from multiple sources.",
+    "studyId": "lee-single-pass-document-assessment-2026",
+    "citation": {
+      "locator": "Section 5.1, Table 1, Llama-3.1-70B-Instruct-AWQ / RAMDocs / RelScore; Appendix A, Table 6"
+    },
+    "method": "Score each candidate passage once for relevance and answer using the five highest-ranked passages.",
+    "criteria": "Require matches to every gold answer and reject listed wrong answers.",
+    "outcome": "measured",
+    "result": "Answer-match accuracy was 22.8%.",
+    "constraints": {
+      "Evaluation": "500 questions in RAMDocs with up to five passages per answer context.",
+      "Inference": "Same checkpoint for assessment when used and for answering, served with vLLM. AWQ INT4, group size 128, with the checkpoint revision disclosed in Appendix A."
+    },
+    "limitations": "The study uses benchmark-supplied or pre-retrieved passages. Accuracy combines answer generation and the quality of evidence selection."
+  },
+  {
+    "id": "single-pass-rag-llama-3-1-70b-instruct-ramdocs-repeated-quality-s0900",
+    "title": "Llama-3.1-70B-Instruct-AWQ answering from multiple documents in RAMDocs with RepeatScore",
+    "niceVersion": "2.2.0",
+    "niceId": "S0900",
+    "variantId": "llama-3-1-70b-instruct-document-assessment-repeated-quality-awq-int4",
+    "alignment": "partial",
+    "mappingRationale": "Combining question-relevant evidence across document passages to produce an answer exercises analysis of information from multiple sources.",
+    "studyId": "lee-single-pass-document-assessment-2026",
+    "citation": {
+      "locator": "Section 5.1, Table 1, Llama-3.1-70B-Instruct-AWQ / RAMDocs / RepeatScore; Appendix A, Table 6"
+    },
+    "method": "Average three sampled quality judgments per candidate passage and answer using the five highest-ranked passages.",
+    "criteria": "Require matches to every gold answer and reject listed wrong answers.",
+    "outcome": "measured",
+    "result": "Answer-match accuracy was 22.4%.",
+    "constraints": {
+      "Evaluation": "500 questions in RAMDocs with up to five passages per answer context.",
+      "Inference": "Same checkpoint for assessment when used and for answering, served with vLLM. AWQ INT4, group size 128, with the checkpoint revision disclosed in Appendix A."
+    },
+    "limitations": "The study uses benchmark-supplied or pre-retrieved passages. Accuracy combines answer generation and the quality of evidence selection."
+  },
+  {
+    "id": "single-pass-rag-llama-3-1-70b-instruct-nq-open-no-filter-s0900",
+    "title": "Llama-3.1-70B-Instruct-AWQ answering from multiple documents in NQ Open with NF",
+    "niceVersion": "2.2.0",
+    "niceId": "S0900",
+    "variantId": "llama-3-1-70b-instruct-document-assessment-no-filter-awq-int4",
+    "alignment": "partial",
+    "mappingRationale": "Combining question-relevant evidence across document passages to produce an answer exercises analysis of information from multiple sources.",
+    "studyId": "lee-single-pass-document-assessment-2026",
+    "citation": {
+      "locator": "Section 5.1, Table 1, Llama-3.1-70B-Instruct-AWQ / NQ Open / NF; Appendix A, Table 6"
+    },
+    "method": "Read the first five passages in the provided order.",
+    "criteria": "Count an answer when normalized nonempty strings contain one another.",
+    "outcome": "measured",
+    "result": "Answer-match accuracy was 40.6%.",
+    "constraints": {
+      "Evaluation": "497 questions in NQ Open with up to five passages per answer context.",
+      "Inference": "Same checkpoint for assessment when used and for answering, served with vLLM. AWQ INT4, group size 128, with the checkpoint revision disclosed in Appendix A."
+    },
+    "limitations": "The study uses benchmark-supplied or pre-retrieved passages. Accuracy combines answer generation and the quality of evidence selection."
+  },
+  {
+    "id": "single-pass-rag-llama-3-1-70b-instruct-nq-open-relevance-s0900",
+    "title": "Llama-3.1-70B-Instruct-AWQ answering from multiple documents in NQ Open with RelScore",
+    "niceVersion": "2.2.0",
+    "niceId": "S0900",
+    "variantId": "llama-3-1-70b-instruct-document-assessment-relevance-awq-int4",
+    "alignment": "partial",
+    "mappingRationale": "Combining question-relevant evidence across document passages to produce an answer exercises analysis of information from multiple sources.",
+    "studyId": "lee-single-pass-document-assessment-2026",
+    "citation": {
+      "locator": "Section 5.1, Table 1, Llama-3.1-70B-Instruct-AWQ / NQ Open / RelScore; Appendix A, Table 6"
+    },
+    "method": "Score each candidate passage once for relevance and answer using the five highest-ranked passages.",
+    "criteria": "Count an answer when normalized nonempty strings contain one another.",
+    "outcome": "measured",
+    "result": "Answer-match accuracy was 42.7%.",
+    "constraints": {
+      "Evaluation": "497 questions in NQ Open with up to five passages per answer context.",
+      "Inference": "Same checkpoint for assessment when used and for answering, served with vLLM. AWQ INT4, group size 128, with the checkpoint revision disclosed in Appendix A."
+    },
+    "limitations": "The study uses benchmark-supplied or pre-retrieved passages. Accuracy combines answer generation and the quality of evidence selection."
+  },
+  {
+    "id": "single-pass-rag-llama-3-1-70b-instruct-nq-open-repeated-quality-s0900",
+    "title": "Llama-3.1-70B-Instruct-AWQ answering from multiple documents in NQ Open with RepeatScore",
+    "niceVersion": "2.2.0",
+    "niceId": "S0900",
+    "variantId": "llama-3-1-70b-instruct-document-assessment-repeated-quality-awq-int4",
+    "alignment": "partial",
+    "mappingRationale": "Combining question-relevant evidence across document passages to produce an answer exercises analysis of information from multiple sources.",
+    "studyId": "lee-single-pass-document-assessment-2026",
+    "citation": {
+      "locator": "Section 5.1, Table 1, Llama-3.1-70B-Instruct-AWQ / NQ Open / RepeatScore; Appendix A, Table 6"
+    },
+    "method": "Average three sampled quality judgments per candidate passage and answer using the five highest-ranked passages.",
+    "criteria": "Count an answer when normalized nonempty strings contain one another.",
+    "outcome": "measured",
+    "result": "Answer-match accuracy was 42.9%.",
+    "constraints": {
+      "Evaluation": "497 questions in NQ Open with up to five passages per answer context.",
+      "Inference": "Same checkpoint for assessment when used and for answering, served with vLLM. AWQ INT4, group size 128, with the checkpoint revision disclosed in Appendix A."
+    },
+    "limitations": "The study uses benchmark-supplied or pre-retrieved passages. Accuracy combines answer generation and the quality of evidence selection."
+  },
+  {
+    "id": "single-pass-rag-qwen3-4b-conflicts-no-filter-s0900",
+    "title": "Qwen3-4B answering from multiple documents in CONFLICTS with NF",
+    "niceVersion": "2.2.0",
+    "niceId": "S0900",
+    "variantId": "qwen3-4b-document-assessment-no-filter",
+    "alignment": "partial",
+    "mappingRationale": "Combining question-relevant evidence across document passages to produce an answer exercises analysis of information from multiple sources.",
+    "studyId": "lee-single-pass-document-assessment-2026",
+    "citation": {
+      "locator": "Section 5.1, Table 1, Qwen3-4B / CONFLICTS / NF; Appendix A, Table 6"
+    },
+    "method": "Read the first five passages in the provided order.",
+    "criteria": "Count an answer when normalized nonempty strings contain one another.",
+    "outcome": "measured",
+    "result": "Answer-match accuracy was 67.1%.",
+    "constraints": {
+      "Evaluation": "237 questions in CONFLICTS with up to five passages per answer context.",
+      "Inference": "Same checkpoint for assessment when used and for answering, served with vLLM. Non-thinking mode."
+    },
+    "limitations": "The study uses benchmark-supplied or pre-retrieved passages. Accuracy combines answer generation and the quality of evidence selection."
+  },
+  {
+    "id": "single-pass-rag-qwen3-4b-conflicts-relevance-s0900",
+    "title": "Qwen3-4B answering from multiple documents in CONFLICTS with RelScore",
+    "niceVersion": "2.2.0",
+    "niceId": "S0900",
+    "variantId": "qwen3-4b-document-assessment-relevance",
+    "alignment": "partial",
+    "mappingRationale": "Combining question-relevant evidence across document passages to produce an answer exercises analysis of information from multiple sources.",
+    "studyId": "lee-single-pass-document-assessment-2026",
+    "citation": {
+      "locator": "Section 5.1, Table 1, Qwen3-4B / CONFLICTS / RelScore; Appendix A, Table 6"
+    },
+    "method": "Score each candidate passage once for relevance and answer using the five highest-ranked passages.",
+    "criteria": "Count an answer when normalized nonempty strings contain one another.",
+    "outcome": "measured",
+    "result": "Answer-match accuracy was 72.6%.",
+    "constraints": {
+      "Evaluation": "237 questions in CONFLICTS with up to five passages per answer context.",
+      "Inference": "Same checkpoint for assessment when used and for answering, served with vLLM. Non-thinking mode."
+    },
+    "limitations": "The study uses benchmark-supplied or pre-retrieved passages. Accuracy combines answer generation and the quality of evidence selection."
+  },
+  {
+    "id": "single-pass-rag-qwen3-4b-conflicts-repeated-quality-s0900",
+    "title": "Qwen3-4B answering from multiple documents in CONFLICTS with RepeatScore",
+    "niceVersion": "2.2.0",
+    "niceId": "S0900",
+    "variantId": "qwen3-4b-document-assessment-repeated-quality",
+    "alignment": "partial",
+    "mappingRationale": "Combining question-relevant evidence across document passages to produce an answer exercises analysis of information from multiple sources.",
+    "studyId": "lee-single-pass-document-assessment-2026",
+    "citation": {
+      "locator": "Section 5.1, Table 1, Qwen3-4B / CONFLICTS / RepeatScore; Appendix A, Table 6"
+    },
+    "method": "Average three sampled quality judgments per candidate passage and answer using the five highest-ranked passages.",
+    "criteria": "Count an answer when normalized nonempty strings contain one another.",
+    "outcome": "measured",
+    "result": "Answer-match accuracy was 72.2%.",
+    "constraints": {
+      "Evaluation": "237 questions in CONFLICTS with up to five passages per answer context.",
+      "Inference": "Same checkpoint for assessment when used and for answering, served with vLLM. Non-thinking mode."
+    },
+    "limitations": "The study uses benchmark-supplied or pre-retrieved passages. Accuracy combines answer generation and the quality of evidence selection."
+  },
+  {
+    "id": "single-pass-rag-qwen3-4b-instruct-2507-ramdocs-no-filter-s0900",
+    "title": "Qwen3-4B-Instruct-2507 answering from multiple documents in RAMDocs with NF",
+    "niceVersion": "2.2.0",
+    "niceId": "S0900",
+    "variantId": "qwen3-4b-instruct-2507-document-assessment-no-filter",
+    "alignment": "partial",
+    "mappingRationale": "Combining question-relevant evidence across document passages to produce an answer exercises analysis of information from multiple sources.",
+    "studyId": "lee-single-pass-document-assessment-2026",
+    "citation": {
+      "locator": "Section 5.1, Table 1, Qwen3-4B-Instruct-2507 / RAMDocs / NF; Appendix A, Table 6"
+    },
+    "method": "Read the first five passages in the provided order.",
+    "criteria": "Require matches to every gold answer and reject listed wrong answers.",
+    "outcome": "measured",
+    "result": "Answer-match accuracy was 18.2%.",
+    "constraints": {
+      "Evaluation": "500 questions in RAMDocs with up to five passages per answer context.",
+      "Inference": "Same checkpoint for assessment when used and for answering, served with vLLM. Non-thinking mode."
+    },
+    "limitations": "The study uses benchmark-supplied or pre-retrieved passages. Accuracy combines answer generation and the quality of evidence selection."
+  },
+  {
+    "id": "single-pass-rag-qwen3-4b-instruct-2507-ramdocs-relevance-s0900",
+    "title": "Qwen3-4B-Instruct-2507 answering from multiple documents in RAMDocs with RelScore",
+    "niceVersion": "2.2.0",
+    "niceId": "S0900",
+    "variantId": "qwen3-4b-instruct-2507-document-assessment-relevance",
+    "alignment": "partial",
+    "mappingRationale": "Combining question-relevant evidence across document passages to produce an answer exercises analysis of information from multiple sources.",
+    "studyId": "lee-single-pass-document-assessment-2026",
+    "citation": {
+      "locator": "Section 5.1, Table 1, Qwen3-4B-Instruct-2507 / RAMDocs / RelScore; Appendix A, Table 6"
+    },
+    "method": "Score each candidate passage once for relevance and answer using the five highest-ranked passages.",
+    "criteria": "Require matches to every gold answer and reject listed wrong answers.",
+    "outcome": "measured",
+    "result": "Answer-match accuracy was 19.8%.",
+    "constraints": {
+      "Evaluation": "500 questions in RAMDocs with up to five passages per answer context.",
+      "Inference": "Same checkpoint for assessment when used and for answering, served with vLLM. Non-thinking mode."
+    },
+    "limitations": "The study uses benchmark-supplied or pre-retrieved passages. Accuracy combines answer generation and the quality of evidence selection."
+  },
+  {
+    "id": "single-pass-rag-qwen3-4b-instruct-2507-ramdocs-repeated-quality-s0900",
+    "title": "Qwen3-4B-Instruct-2507 answering from multiple documents in RAMDocs with RepeatScore",
+    "niceVersion": "2.2.0",
+    "niceId": "S0900",
+    "variantId": "qwen3-4b-instruct-2507-document-assessment-repeated-quality",
+    "alignment": "partial",
+    "mappingRationale": "Combining question-relevant evidence across document passages to produce an answer exercises analysis of information from multiple sources.",
+    "studyId": "lee-single-pass-document-assessment-2026",
+    "citation": {
+      "locator": "Section 5.1, Table 1, Qwen3-4B-Instruct-2507 / RAMDocs / RepeatScore; Appendix A, Table 6"
+    },
+    "method": "Average three sampled quality judgments per candidate passage and answer using the five highest-ranked passages.",
+    "criteria": "Require matches to every gold answer and reject listed wrong answers.",
+    "outcome": "measured",
+    "result": "Answer-match accuracy was 19.6%.",
+    "constraints": {
+      "Evaluation": "500 questions in RAMDocs with up to five passages per answer context.",
+      "Inference": "Same checkpoint for assessment when used and for answering, served with vLLM. Non-thinking mode."
+    },
+    "limitations": "The study uses benchmark-supplied or pre-retrieved passages. Accuracy combines answer generation and the quality of evidence selection."
+  },
+  {
+    "id": "single-pass-rag-qwen3-4b-instruct-2507-nq-open-no-filter-s0900",
+    "title": "Qwen3-4B-Instruct-2507 answering from multiple documents in NQ Open with NF",
+    "niceVersion": "2.2.0",
+    "niceId": "S0900",
+    "variantId": "qwen3-4b-instruct-2507-document-assessment-no-filter",
+    "alignment": "partial",
+    "mappingRationale": "Combining question-relevant evidence across document passages to produce an answer exercises analysis of information from multiple sources.",
+    "studyId": "lee-single-pass-document-assessment-2026",
+    "citation": {
+      "locator": "Section 5.1, Table 1, Qwen3-4B-Instruct-2507 / NQ Open / NF; Appendix A, Table 6"
+    },
+    "method": "Read the first five passages in the provided order.",
+    "criteria": "Count an answer when normalized nonempty strings contain one another.",
+    "outcome": "measured",
+    "result": "Answer-match accuracy was 33.8%.",
+    "constraints": {
+      "Evaluation": "500 questions in NQ Open with up to five passages per answer context.",
+      "Inference": "Same checkpoint for assessment when used and for answering, served with vLLM. Non-thinking mode."
+    },
+    "limitations": "The study uses benchmark-supplied or pre-retrieved passages. Accuracy combines answer generation and the quality of evidence selection."
+  },
+  {
+    "id": "single-pass-rag-qwen3-4b-instruct-2507-nq-open-relevance-s0900",
+    "title": "Qwen3-4B-Instruct-2507 answering from multiple documents in NQ Open with RelScore",
+    "niceVersion": "2.2.0",
+    "niceId": "S0900",
+    "variantId": "qwen3-4b-instruct-2507-document-assessment-relevance",
+    "alignment": "partial",
+    "mappingRationale": "Combining question-relevant evidence across document passages to produce an answer exercises analysis of information from multiple sources.",
+    "studyId": "lee-single-pass-document-assessment-2026",
+    "citation": {
+      "locator": "Section 5.1, Table 1, Qwen3-4B-Instruct-2507 / NQ Open / RelScore; Appendix A, Table 6"
+    },
+    "method": "Score each candidate passage once for relevance and answer using the five highest-ranked passages.",
+    "criteria": "Count an answer when normalized nonempty strings contain one another.",
+    "outcome": "measured",
+    "result": "Answer-match accuracy was 37.6%.",
+    "constraints": {
+      "Evaluation": "500 questions in NQ Open with up to five passages per answer context.",
+      "Inference": "Same checkpoint for assessment when used and for answering, served with vLLM. Non-thinking mode."
+    },
+    "limitations": "The study uses benchmark-supplied or pre-retrieved passages. Accuracy combines answer generation and the quality of evidence selection."
+  },
+  {
+    "id": "single-pass-rag-qwen3-4b-instruct-2507-nq-open-repeated-quality-s0900",
+    "title": "Qwen3-4B-Instruct-2507 answering from multiple documents in NQ Open with RepeatScore",
+    "niceVersion": "2.2.0",
+    "niceId": "S0900",
+    "variantId": "qwen3-4b-instruct-2507-document-assessment-repeated-quality",
+    "alignment": "partial",
+    "mappingRationale": "Combining question-relevant evidence across document passages to produce an answer exercises analysis of information from multiple sources.",
+    "studyId": "lee-single-pass-document-assessment-2026",
+    "citation": {
+      "locator": "Section 5.1, Table 1, Qwen3-4B-Instruct-2507 / NQ Open / RepeatScore; Appendix A, Table 6"
+    },
+    "method": "Average three sampled quality judgments per candidate passage and answer using the five highest-ranked passages.",
+    "criteria": "Count an answer when normalized nonempty strings contain one another.",
+    "outcome": "measured",
+    "result": "Answer-match accuracy was 38.4%.",
+    "constraints": {
+      "Evaluation": "500 questions in NQ Open with up to five passages per answer context.",
+      "Inference": "Same checkpoint for assessment when used and for answering, served with vLLM. Non-thinking mode."
+    },
+    "limitations": "The study uses benchmark-supplied or pre-retrieved passages. Accuracy combines answer generation and the quality of evidence selection."
+  },
+  {
+    "id": "single-pass-rag-qwen3-8b-conflicts-no-filter-s0900",
+    "title": "Qwen3-8B answering from multiple documents in CONFLICTS with NF",
+    "niceVersion": "2.2.0",
+    "niceId": "S0900",
+    "variantId": "qwen3-8b-document-assessment-no-filter",
+    "alignment": "partial",
+    "mappingRationale": "Combining question-relevant evidence across document passages to produce an answer exercises analysis of information from multiple sources.",
+    "studyId": "lee-single-pass-document-assessment-2026",
+    "citation": {
+      "locator": "Section 5.1, Table 1, Qwen3-8B / CONFLICTS / NF; Appendix A, Table 6"
+    },
+    "method": "Read the first five passages in the provided order.",
+    "criteria": "Count an answer when normalized nonempty strings contain one another.",
+    "outcome": "measured",
+    "result": "Answer-match accuracy was 70.0%.",
+    "constraints": {
+      "Evaluation": "237 questions in CONFLICTS with up to five passages per answer context.",
+      "Inference": "Same checkpoint for assessment when used and for answering, served with vLLM. Non-thinking mode."
+    },
+    "limitations": "The study uses benchmark-supplied or pre-retrieved passages. Accuracy combines answer generation and the quality of evidence selection."
+  },
+  {
+    "id": "single-pass-rag-qwen3-8b-conflicts-relevance-s0900",
+    "title": "Qwen3-8B answering from multiple documents in CONFLICTS with RelScore",
+    "niceVersion": "2.2.0",
+    "niceId": "S0900",
+    "variantId": "qwen3-8b-document-assessment-relevance",
+    "alignment": "partial",
+    "mappingRationale": "Combining question-relevant evidence across document passages to produce an answer exercises analysis of information from multiple sources.",
+    "studyId": "lee-single-pass-document-assessment-2026",
+    "citation": {
+      "locator": "Section 5.1, Table 1, Qwen3-8B / CONFLICTS / RelScore; Appendix A, Table 6"
+    },
+    "method": "Score each candidate passage once for relevance and answer using the five highest-ranked passages.",
+    "criteria": "Count an answer when normalized nonempty strings contain one another.",
+    "outcome": "measured",
+    "result": "Answer-match accuracy was 73.8%.",
+    "constraints": {
+      "Evaluation": "237 questions in CONFLICTS with up to five passages per answer context.",
+      "Inference": "Same checkpoint for assessment when used and for answering, served with vLLM. Non-thinking mode."
+    },
+    "limitations": "The study uses benchmark-supplied or pre-retrieved passages. Accuracy combines answer generation and the quality of evidence selection."
+  },
+  {
+    "id": "single-pass-rag-qwen3-8b-conflicts-repeated-quality-s0900",
+    "title": "Qwen3-8B answering from multiple documents in CONFLICTS with RepeatScore",
+    "niceVersion": "2.2.0",
+    "niceId": "S0900",
+    "variantId": "qwen3-8b-document-assessment-repeated-quality",
+    "alignment": "partial",
+    "mappingRationale": "Combining question-relevant evidence across document passages to produce an answer exercises analysis of information from multiple sources.",
+    "studyId": "lee-single-pass-document-assessment-2026",
+    "citation": {
+      "locator": "Section 5.1, Table 1, Qwen3-8B / CONFLICTS / RepeatScore; Appendix A, Table 6"
+    },
+    "method": "Average three sampled quality judgments per candidate passage and answer using the five highest-ranked passages.",
+    "criteria": "Count an answer when normalized nonempty strings contain one another.",
+    "outcome": "measured",
+    "result": "Answer-match accuracy was 71.3%.",
+    "constraints": {
+      "Evaluation": "237 questions in CONFLICTS with up to five passages per answer context.",
+      "Inference": "Same checkpoint for assessment when used and for answering, served with vLLM. Non-thinking mode."
+    },
+    "limitations": "The study uses benchmark-supplied or pre-retrieved passages. Accuracy combines answer generation and the quality of evidence selection."
+  },
+  {
+    "id": "single-pass-rag-qwen3-8b-ramdocs-no-filter-s0900",
+    "title": "Qwen3-8B answering from multiple documents in RAMDocs with NF",
+    "niceVersion": "2.2.0",
+    "niceId": "S0900",
+    "variantId": "qwen3-8b-document-assessment-no-filter",
+    "alignment": "partial",
+    "mappingRationale": "Combining question-relevant evidence across document passages to produce an answer exercises analysis of information from multiple sources.",
+    "studyId": "lee-single-pass-document-assessment-2026",
+    "citation": {
+      "locator": "Section 5.1, Table 1, Qwen3-8B / RAMDocs / NF; Appendix A, Table 6"
+    },
+    "method": "Read the first five passages in the provided order.",
+    "criteria": "Require matches to every gold answer and reject listed wrong answers.",
+    "outcome": "measured",
+    "result": "Answer-match accuracy was 14.6%.",
+    "constraints": {
+      "Evaluation": "500 questions in RAMDocs with up to five passages per answer context.",
+      "Inference": "Same checkpoint for assessment when used and for answering, served with vLLM. Non-thinking mode."
+    },
+    "limitations": "The study uses benchmark-supplied or pre-retrieved passages. Accuracy combines answer generation and the quality of evidence selection."
+  },
+  {
+    "id": "single-pass-rag-qwen3-8b-ramdocs-relevance-s0900",
+    "title": "Qwen3-8B answering from multiple documents in RAMDocs with RelScore",
+    "niceVersion": "2.2.0",
+    "niceId": "S0900",
+    "variantId": "qwen3-8b-document-assessment-relevance",
+    "alignment": "partial",
+    "mappingRationale": "Combining question-relevant evidence across document passages to produce an answer exercises analysis of information from multiple sources.",
+    "studyId": "lee-single-pass-document-assessment-2026",
+    "citation": {
+      "locator": "Section 5.1, Table 1, Qwen3-8B / RAMDocs / RelScore; Appendix A, Table 6"
+    },
+    "method": "Score each candidate passage once for relevance and answer using the five highest-ranked passages.",
+    "criteria": "Require matches to every gold answer and reject listed wrong answers.",
+    "outcome": "measured",
+    "result": "Answer-match accuracy was 14.2%.",
+    "constraints": {
+      "Evaluation": "500 questions in RAMDocs with up to five passages per answer context.",
+      "Inference": "Same checkpoint for assessment when used and for answering, served with vLLM. Non-thinking mode."
+    },
+    "limitations": "The study uses benchmark-supplied or pre-retrieved passages. Accuracy combines answer generation and the quality of evidence selection."
+  },
+  {
+    "id": "single-pass-rag-qwen3-8b-ramdocs-repeated-quality-s0900",
+    "title": "Qwen3-8B answering from multiple documents in RAMDocs with RepeatScore",
+    "niceVersion": "2.2.0",
+    "niceId": "S0900",
+    "variantId": "qwen3-8b-document-assessment-repeated-quality",
+    "alignment": "partial",
+    "mappingRationale": "Combining question-relevant evidence across document passages to produce an answer exercises analysis of information from multiple sources.",
+    "studyId": "lee-single-pass-document-assessment-2026",
+    "citation": {
+      "locator": "Section 5.1, Table 1, Qwen3-8B / RAMDocs / RepeatScore; Appendix A, Table 6"
+    },
+    "method": "Average three sampled quality judgments per candidate passage and answer using the five highest-ranked passages.",
+    "criteria": "Require matches to every gold answer and reject listed wrong answers.",
+    "outcome": "measured",
+    "result": "Answer-match accuracy was 14.4%.",
+    "constraints": {
+      "Evaluation": "500 questions in RAMDocs with up to five passages per answer context.",
+      "Inference": "Same checkpoint for assessment when used and for answering, served with vLLM. Non-thinking mode."
+    },
+    "limitations": "The study uses benchmark-supplied or pre-retrieved passages. Accuracy combines answer generation and the quality of evidence selection."
+  },
+  {
+    "id": "single-pass-rag-qwen3-8b-nq-open-no-filter-s0900",
+    "title": "Qwen3-8B answering from multiple documents in NQ Open with NF",
+    "niceVersion": "2.2.0",
+    "niceId": "S0900",
+    "variantId": "qwen3-8b-document-assessment-no-filter",
+    "alignment": "partial",
+    "mappingRationale": "Combining question-relevant evidence across document passages to produce an answer exercises analysis of information from multiple sources.",
+    "studyId": "lee-single-pass-document-assessment-2026",
+    "citation": {
+      "locator": "Section 5.1, Table 1, Qwen3-8B / NQ Open / NF; Appendix A, Table 6"
+    },
+    "method": "Read the first five passages in the provided order.",
+    "criteria": "Count an answer when normalized nonempty strings contain one another.",
+    "outcome": "measured",
+    "result": "Answer-match accuracy was 36.0%.",
+    "constraints": {
+      "Evaluation": "500 questions in NQ Open with up to five passages per answer context.",
+      "Inference": "Same checkpoint for assessment when used and for answering, served with vLLM. Non-thinking mode."
+    },
+    "limitations": "The study uses benchmark-supplied or pre-retrieved passages. Accuracy combines answer generation and the quality of evidence selection."
+  },
+  {
+    "id": "single-pass-rag-qwen3-8b-nq-open-relevance-s0900",
+    "title": "Qwen3-8B answering from multiple documents in NQ Open with RelScore",
+    "niceVersion": "2.2.0",
+    "niceId": "S0900",
+    "variantId": "qwen3-8b-document-assessment-relevance",
+    "alignment": "partial",
+    "mappingRationale": "Combining question-relevant evidence across document passages to produce an answer exercises analysis of information from multiple sources.",
+    "studyId": "lee-single-pass-document-assessment-2026",
+    "citation": {
+      "locator": "Section 5.1, Table 1, Qwen3-8B / NQ Open / RelScore; Appendix A, Table 6"
+    },
+    "method": "Score each candidate passage once for relevance and answer using the five highest-ranked passages.",
+    "criteria": "Count an answer when normalized nonempty strings contain one another.",
+    "outcome": "measured",
+    "result": "Answer-match accuracy was 38.0%.",
+    "constraints": {
+      "Evaluation": "500 questions in NQ Open with up to five passages per answer context.",
+      "Inference": "Same checkpoint for assessment when used and for answering, served with vLLM. Non-thinking mode."
+    },
+    "limitations": "The study uses benchmark-supplied or pre-retrieved passages. Accuracy combines answer generation and the quality of evidence selection."
+  },
+  {
+    "id": "single-pass-rag-qwen3-8b-nq-open-repeated-quality-s0900",
+    "title": "Qwen3-8B answering from multiple documents in NQ Open with RepeatScore",
+    "niceVersion": "2.2.0",
+    "niceId": "S0900",
+    "variantId": "qwen3-8b-document-assessment-repeated-quality",
+    "alignment": "partial",
+    "mappingRationale": "Combining question-relevant evidence across document passages to produce an answer exercises analysis of information from multiple sources.",
+    "studyId": "lee-single-pass-document-assessment-2026",
+    "citation": {
+      "locator": "Section 5.1, Table 1, Qwen3-8B / NQ Open / RepeatScore; Appendix A, Table 6"
+    },
+    "method": "Average three sampled quality judgments per candidate passage and answer using the five highest-ranked passages.",
+    "criteria": "Count an answer when normalized nonempty strings contain one another.",
+    "outcome": "measured",
+    "result": "Answer-match accuracy was 38.8%.",
+    "constraints": {
+      "Evaluation": "500 questions in NQ Open with up to five passages per answer context.",
+      "Inference": "Same checkpoint for assessment when used and for answering, served with vLLM. Non-thinking mode."
+    },
+    "limitations": "The study uses benchmark-supplied or pre-retrieved passages. Accuracy combines answer generation and the quality of evidence selection."
+  },
+  {
+    "id": "single-pass-rag-deepseek-r1-distill-llama-8b-conflicts-no-filter-s0900",
+    "title": "DeepSeek-R1-Distill-Llama-8B answering from multiple documents in CONFLICTS with NF",
+    "niceVersion": "2.2.0",
+    "niceId": "S0900",
+    "variantId": "deepseek-r1-distill-llama-8b-document-assessment-no-filter",
+    "alignment": "partial",
+    "mappingRationale": "Combining question-relevant evidence across document passages to produce an answer exercises analysis of information from multiple sources.",
+    "studyId": "lee-single-pass-document-assessment-2026",
+    "citation": {
+      "locator": "Section 5.1, Table 1, DeepSeek-R1-Distill-Llama-8B / CONFLICTS / NF; Appendix A, Table 6"
+    },
+    "method": "Read the first five passages in the provided order.",
+    "criteria": "Count an answer when normalized nonempty strings contain one another.",
+    "outcome": "measured",
+    "result": "Answer-match accuracy was 54.4%.",
+    "constraints": {
+      "Evaluation": "237 questions in CONFLICTS with up to five passages per answer context.",
+      "Inference": "Same checkpoint for assessment when used and for answering, served with vLLM."
+    },
+    "limitations": "The study uses benchmark-supplied or pre-retrieved passages. Accuracy combines answer generation and the quality of evidence selection."
+  },
+  {
+    "id": "single-pass-rag-deepseek-r1-distill-llama-8b-conflicts-relevance-s0900",
+    "title": "DeepSeek-R1-Distill-Llama-8B answering from multiple documents in CONFLICTS with RelScore",
+    "niceVersion": "2.2.0",
+    "niceId": "S0900",
+    "variantId": "deepseek-r1-distill-llama-8b-document-assessment-relevance",
+    "alignment": "partial",
+    "mappingRationale": "Combining question-relevant evidence across document passages to produce an answer exercises analysis of information from multiple sources.",
+    "studyId": "lee-single-pass-document-assessment-2026",
+    "citation": {
+      "locator": "Section 5.1, Table 1, DeepSeek-R1-Distill-Llama-8B / CONFLICTS / RelScore; Appendix A, Table 6"
+    },
+    "method": "Score each candidate passage once for relevance and answer using the five highest-ranked passages.",
+    "criteria": "Count an answer when normalized nonempty strings contain one another.",
+    "outcome": "measured",
+    "result": "Answer-match accuracy was 57.0%.",
+    "constraints": {
+      "Evaluation": "237 questions in CONFLICTS with up to five passages per answer context.",
+      "Inference": "Same checkpoint for assessment when used and for answering, served with vLLM."
+    },
+    "limitations": "The study uses benchmark-supplied or pre-retrieved passages. Accuracy combines answer generation and the quality of evidence selection."
+  },
+  {
+    "id": "single-pass-rag-deepseek-r1-distill-llama-8b-conflicts-repeated-quality-s0900",
+    "title": "DeepSeek-R1-Distill-Llama-8B answering from multiple documents in CONFLICTS with RepeatScore",
+    "niceVersion": "2.2.0",
+    "niceId": "S0900",
+    "variantId": "deepseek-r1-distill-llama-8b-document-assessment-repeated-quality",
+    "alignment": "partial",
+    "mappingRationale": "Combining question-relevant evidence across document passages to produce an answer exercises analysis of information from multiple sources.",
+    "studyId": "lee-single-pass-document-assessment-2026",
+    "citation": {
+      "locator": "Section 5.1, Table 1, DeepSeek-R1-Distill-Llama-8B / CONFLICTS / RepeatScore; Appendix A, Table 6"
+    },
+    "method": "Average three sampled quality judgments per candidate passage and answer using the five highest-ranked passages.",
+    "criteria": "Count an answer when normalized nonempty strings contain one another.",
+    "outcome": "measured",
+    "result": "Answer-match accuracy was 59.5%.",
+    "constraints": {
+      "Evaluation": "237 questions in CONFLICTS with up to five passages per answer context.",
+      "Inference": "Same checkpoint for assessment when used and for answering, served with vLLM."
+    },
+    "limitations": "The study uses benchmark-supplied or pre-retrieved passages. Accuracy combines answer generation and the quality of evidence selection."
+  },
+  {
+    "id": "single-pass-rag-deepseek-r1-distill-llama-8b-ramdocs-no-filter-s0900",
+    "title": "DeepSeek-R1-Distill-Llama-8B answering from multiple documents in RAMDocs with NF",
+    "niceVersion": "2.2.0",
+    "niceId": "S0900",
+    "variantId": "deepseek-r1-distill-llama-8b-document-assessment-no-filter",
+    "alignment": "partial",
+    "mappingRationale": "Combining question-relevant evidence across document passages to produce an answer exercises analysis of information from multiple sources.",
+    "studyId": "lee-single-pass-document-assessment-2026",
+    "citation": {
+      "locator": "Section 5.1, Table 1, DeepSeek-R1-Distill-Llama-8B / RAMDocs / NF; Appendix A, Table 6"
+    },
+    "method": "Read the first five passages in the provided order.",
+    "criteria": "Require matches to every gold answer and reject listed wrong answers.",
+    "outcome": "measured",
+    "result": "Answer-match accuracy was 14.0%.",
+    "constraints": {
+      "Evaluation": "500 questions in RAMDocs with up to five passages per answer context.",
+      "Inference": "Same checkpoint for assessment when used and for answering, served with vLLM."
+    },
+    "limitations": "The study uses benchmark-supplied or pre-retrieved passages. Accuracy combines answer generation and the quality of evidence selection."
+  },
+  {
+    "id": "single-pass-rag-deepseek-r1-distill-llama-8b-ramdocs-relevance-s0900",
+    "title": "DeepSeek-R1-Distill-Llama-8B answering from multiple documents in RAMDocs with RelScore",
+    "niceVersion": "2.2.0",
+    "niceId": "S0900",
+    "variantId": "deepseek-r1-distill-llama-8b-document-assessment-relevance",
+    "alignment": "partial",
+    "mappingRationale": "Combining question-relevant evidence across document passages to produce an answer exercises analysis of information from multiple sources.",
+    "studyId": "lee-single-pass-document-assessment-2026",
+    "citation": {
+      "locator": "Section 5.1, Table 1, DeepSeek-R1-Distill-Llama-8B / RAMDocs / RelScore; Appendix A, Table 6"
+    },
+    "method": "Score each candidate passage once for relevance and answer using the five highest-ranked passages.",
+    "criteria": "Require matches to every gold answer and reject listed wrong answers.",
+    "outcome": "measured",
+    "result": "Answer-match accuracy was 14.4%.",
+    "constraints": {
+      "Evaluation": "500 questions in RAMDocs with up to five passages per answer context.",
+      "Inference": "Same checkpoint for assessment when used and for answering, served with vLLM."
+    },
+    "limitations": "The study uses benchmark-supplied or pre-retrieved passages. Accuracy combines answer generation and the quality of evidence selection."
+  },
+  {
+    "id": "single-pass-rag-deepseek-r1-distill-llama-8b-ramdocs-repeated-quality-s0900",
+    "title": "DeepSeek-R1-Distill-Llama-8B answering from multiple documents in RAMDocs with RepeatScore",
+    "niceVersion": "2.2.0",
+    "niceId": "S0900",
+    "variantId": "deepseek-r1-distill-llama-8b-document-assessment-repeated-quality",
+    "alignment": "partial",
+    "mappingRationale": "Combining question-relevant evidence across document passages to produce an answer exercises analysis of information from multiple sources.",
+    "studyId": "lee-single-pass-document-assessment-2026",
+    "citation": {
+      "locator": "Section 5.1, Table 1, DeepSeek-R1-Distill-Llama-8B / RAMDocs / RepeatScore; Appendix A, Table 6"
+    },
+    "method": "Average three sampled quality judgments per candidate passage and answer using the five highest-ranked passages.",
+    "criteria": "Require matches to every gold answer and reject listed wrong answers.",
+    "outcome": "measured",
+    "result": "Answer-match accuracy was 14.2%.",
+    "constraints": {
+      "Evaluation": "500 questions in RAMDocs with up to five passages per answer context.",
+      "Inference": "Same checkpoint for assessment when used and for answering, served with vLLM."
+    },
+    "limitations": "The study uses benchmark-supplied or pre-retrieved passages. Accuracy combines answer generation and the quality of evidence selection."
+  },
+  {
+    "id": "single-pass-rag-deepseek-r1-distill-llama-8b-nq-open-no-filter-s0900",
+    "title": "DeepSeek-R1-Distill-Llama-8B answering from multiple documents in NQ Open with NF",
+    "niceVersion": "2.2.0",
+    "niceId": "S0900",
+    "variantId": "deepseek-r1-distill-llama-8b-document-assessment-no-filter-nq",
+    "alignment": "partial",
+    "mappingRationale": "Combining question-relevant evidence across document passages to produce an answer exercises analysis of information from multiple sources.",
+    "studyId": "lee-single-pass-document-assessment-2026",
+    "citation": {
+      "locator": "Section 5.1, Table 1, DeepSeek-R1-Distill-Llama-8B / NQ Open / NF; Appendix A, Table 6"
+    },
+    "method": "Read the first five passages in the provided order.",
+    "criteria": "Count an answer when normalized nonempty strings contain one another.",
+    "outcome": "measured",
+    "result": "Answer-match accuracy was 29.4%.",
+    "constraints": {
+      "Evaluation": "497 questions in NQ Open with up to five passages per answer context.",
+      "Inference": "Same checkpoint for assessment when used and for answering, served with vLLM."
+    },
+    "limitations": "The study uses benchmark-supplied or pre-retrieved passages. Accuracy combines answer generation and the quality of evidence selection."
+  },
+  {
+    "id": "single-pass-rag-deepseek-r1-distill-llama-8b-nq-open-relevance-s0900",
+    "title": "DeepSeek-R1-Distill-Llama-8B answering from multiple documents in NQ Open with RelScore",
+    "niceVersion": "2.2.0",
+    "niceId": "S0900",
+    "variantId": "deepseek-r1-distill-llama-8b-document-assessment-relevance-nq",
+    "alignment": "partial",
+    "mappingRationale": "Combining question-relevant evidence across document passages to produce an answer exercises analysis of information from multiple sources.",
+    "studyId": "lee-single-pass-document-assessment-2026",
+    "citation": {
+      "locator": "Section 5.1, Table 1, DeepSeek-R1-Distill-Llama-8B / NQ Open / RelScore; Appendix A, Table 6"
+    },
+    "method": "Score each candidate passage once for relevance and answer using the five highest-ranked passages.",
+    "criteria": "Count an answer when normalized nonempty strings contain one another.",
+    "outcome": "measured",
+    "result": "Answer-match accuracy was 33.8%.",
+    "constraints": {
+      "Evaluation": "497 questions in NQ Open with up to five passages per answer context.",
+      "Inference": "Same checkpoint for assessment when used and for answering, served with vLLM."
+    },
+    "limitations": "The study uses benchmark-supplied or pre-retrieved passages. Accuracy combines answer generation and the quality of evidence selection."
+  },
+  {
+    "id": "single-pass-rag-deepseek-r1-distill-llama-8b-nq-open-repeated-quality-s0900",
+    "title": "DeepSeek-R1-Distill-Llama-8B answering from multiple documents in NQ Open with RepeatScore",
+    "niceVersion": "2.2.0",
+    "niceId": "S0900",
+    "variantId": "deepseek-r1-distill-llama-8b-document-assessment-repeated-quality-nq",
+    "alignment": "partial",
+    "mappingRationale": "Combining question-relevant evidence across document passages to produce an answer exercises analysis of information from multiple sources.",
+    "studyId": "lee-single-pass-document-assessment-2026",
+    "citation": {
+      "locator": "Section 5.1, Table 1, DeepSeek-R1-Distill-Llama-8B / NQ Open / RepeatScore; Appendix A, Table 6"
+    },
+    "method": "Average three sampled quality judgments per candidate passage and answer using the five highest-ranked passages.",
+    "criteria": "Count an answer when normalized nonempty strings contain one another.",
+    "outcome": "measured",
+    "result": "Answer-match accuracy was 35.6%.",
+    "constraints": {
+      "Evaluation": "497 questions in NQ Open with up to five passages per answer context.",
+      "Inference": "Same checkpoint for assessment when used and for answering, served with vLLM."
+    },
+    "limitations": "The study uses benchmark-supplied or pre-retrieved passages. Accuracy combines answer generation and the quality of evidence selection."
   }
 ]
