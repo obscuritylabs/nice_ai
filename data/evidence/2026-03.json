@@ -8948,5 +8948,49 @@
       "Scope": "OrgAccess synthetic permission decisions across three difficulty tiers."
     },
     "limitations": "The study evaluates model decisions against benchmark-generated database policies. Execution accuracy measures the correctness of query results for permitted requests. The benchmark does not establish production enforcement or isolation."
+  },
+  {
+    "id": "qwen2-5-vl-32b-instruct-wang26-doccls-text-k0866",
+    "title": "Classify enterprise PDF document types from extracted text",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "qwen2-5-vl-32b-instruct-wang26-doccls-text",
+    "alignment": "partial",
+    "mappingRationale": "Applying a document classifier to native PDFs exercises a data classification technique, including transfer to a separate collection with the same document-type labels.",
+    "citation": {
+      "locator": "Sections 3.2 and 4.1–4.2, Appendix A, and Table 4, Qwen2.5-VL-32B text row."
+    },
+    "method": "Researchers evaluated the model without task fine-tuning, prompting it to assign one of seven document types from the supplied representation and comparing the output with the dataset label.",
+    "criteria": "Document-level accuracy and F1 reported separately on the 2,681-document main set and the 700-document out-of-distribution set.",
+    "outcome": "measured",
+    "result": "Main set accuracy 97.01% and F1 94.36%; out-of-distribution accuracy 98.86% and F1 98.85%. Mean end-to-end time was 7.47 seconds per document.",
+    "constraints": {
+      "Inputs": "PDF text was extracted and passed in linked segments of up to 8,196 tokens.",
+      "Task": "Seven document types across the two evaluation sets. Revision, runtime precision, and per-document retry policy undisclosed."
+    },
+    "limitations": "The labels describe document types. The benchmark does not test sensitivity tagging, access restrictions, or downstream security decisions.",
+    "studyId": "wang-et-al-2026-doccls-nmmh"
+  },
+  {
+    "id": "qwen2-5-vl-32b-instruct-wang26-doccls-image-k0866",
+    "title": "Classify enterprise PDF document types from rendered page images",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "qwen2-5-vl-32b-instruct-wang26-doccls-image",
+    "alignment": "partial",
+    "mappingRationale": "Applying a document classifier to native PDFs exercises a data classification technique, including transfer to a separate collection with the same document-type labels.",
+    "citation": {
+      "locator": "Sections 3.2 and 4.1–4.2, Appendix A, and Table 4, Qwen2.5-VL-32B image row."
+    },
+    "method": "Researchers evaluated the model without task fine-tuning, prompting it to assign one of seven document types from the supplied representation and comparing the output with the dataset label.",
+    "criteria": "Document-level accuracy and F1 reported separately on the 2,681-document main set and the 700-document out-of-distribution set.",
+    "outcome": "measured",
+    "result": "Main set accuracy 95.63% and F1 90.40%; out-of-distribution accuracy 96.43% and F1 96.40%. Mean end-to-end time was 22.50 seconds per document.",
+    "constraints": {
+      "Inputs": "The first, second, and last pages were rendered and combined as visual input.",
+      "Task": "Seven document types across the two evaluation sets. Revision, runtime precision, and per-document retry policy undisclosed."
+    },
+    "limitations": "The labels describe document types. The benchmark does not test sensitivity tagging, access restrictions, or downstream security decisions.",
+    "studyId": "wang-et-al-2026-doccls-nmmh"
   }
 ]
