@@ -13768,5 +13768,115 @@
       "Scope": "SeqMask contains 15,300 annotated threat-intelligence descriptions across 184 technique classes. The study reports 3,060 held-out items and a 70/10/20 split."
     },
     "limitations": "The benchmark tests classification of annotated text on the study’s corpora. Rare technique labels are imbalanced. The resulting scores do not measure performance in live investigations. Table 4 does not identify the underlying classifier or checkpoint."
+  },
+  {
+    "id": "gpt-4o-teschner26-grascco-baseline-k1323",
+    "title": "GPT-4o GraSCCo de-identification · Continuous chat baseline",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "gpt-4o-teschner26-grascco-baseline",
+    "alignment": "proxy",
+    "mappingRationale": "Comparing identifier masking with reference annotations measures the performance of one data de-identification technique.",
+    "studyId": "teschner-2026-grascco-prompt-strategies",
+    "citation": {
+      "locator": "Sections 2.2–2.3 and Table 1"
+    },
+    "method": "Process the letters in one chat using a single initial instruction in German.",
+    "criteria": "Manually compare predicted entities with the reference masks. Track entity-level F1, false positives, and relative text reduction. Exclude outputs with more than 35% text reduction. The paper specifies no passing F1 threshold.",
+    "outcome": "measured",
+    "result": "Entity-level F1 and false positives were not evaluated for this setup. Relative text reduction was 15%. Seventeen outputs exceeded the 35% text-reduction threshold.",
+    "constraints": {
+      "Configuration": "GPT-4o · Continuous chat baseline. The article does not disclose the GPT-4o snapshot or API settings.",
+      "Scope": "62 synthetic German discharge letters from GraSCCo, approximately 44,000 tokens, with a manually reviewed reference based on the GeMTeX de-identification guideline."
+    },
+    "limitations": "The corpus is small and synthetic. Text-reduction exclusions differ by configuration, so comparable-looking F1 values may summarize different letters. False positives include clinically meaningful measurements and medications."
+  },
+  {
+    "id": "gpt-4o-teschner26-grascco-isolated-k1323",
+    "title": "GPT-4o GraSCCo de-identification · Session-isolated prompt",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "gpt-4o-teschner26-grascco-isolated",
+    "alignment": "proxy",
+    "mappingRationale": "Comparing identifier masking with reference annotations measures the performance of one data de-identification technique.",
+    "studyId": "teschner-2026-grascco-prompt-strategies",
+    "citation": {
+      "locator": "Sections 2.2–2.3 and Table 1"
+    },
+    "method": "Start a separate chat for each letter and provide the same German instruction and guideline anew.",
+    "criteria": "Manually compare predicted entities with the reference masks. Track entity-level F1, false positives, and relative text reduction. Exclude outputs with more than 35% text reduction. The paper specifies no passing F1 threshold.",
+    "outcome": "measured",
+    "result": "Entity-level F1 0.81, 585 false positives, and a reported 9.59 false positives per document. Relative text reduction was 4%. Two outputs were excluded.",
+    "constraints": {
+      "Configuration": "GPT-4o · Session-isolated prompt. The article does not disclose the GPT-4o snapshot or API settings.",
+      "Scope": "62 synthetic German discharge letters from GraSCCo, approximately 44,000 tokens, with a manually reviewed reference based on the GeMTeX de-identification guideline."
+    },
+    "limitations": "The corpus is small and synthetic. Text-reduction exclusions differ by configuration, so comparable-looking F1 values may summarize different letters. False positives include clinically meaningful measurements and medications. The per-document false-positive figure does not reproduce from the reported total and the 60 outputs implied by the exclusion count; the study does not explain the denominator."
+  },
+  {
+    "id": "gpt-4o-teschner26-grascco-structured-k1323",
+    "title": "GPT-4o GraSCCo de-identification · Structured input with session isolation",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "gpt-4o-teschner26-grascco-structured",
+    "alignment": "proxy",
+    "mappingRationale": "Comparing identifier masking with reference annotations measures the performance of one data de-identification technique.",
+    "studyId": "teschner-2026-grascco-prompt-strategies",
+    "citation": {
+      "locator": "Sections 2.2–2.3 and Table 1"
+    },
+    "method": "Manually divide each letter into clinical sections before processing it in a separate chat with fresh instructions.",
+    "criteria": "Manually compare predicted entities with the reference masks. Track entity-level F1, false positives, and relative text reduction. Exclude outputs with more than 35% text reduction. The paper specifies no passing F1 threshold.",
+    "outcome": "measured",
+    "result": "Entity-level F1 0.79, 616 false positives, and 11.62 false positives per document. Relative text reduction was 2%. Nine outputs were excluded.",
+    "constraints": {
+      "Configuration": "GPT-4o · Structured input with session isolation. The article does not disclose the GPT-4o snapshot or API settings.",
+      "Scope": "62 synthetic German discharge letters from GraSCCo, approximately 44,000 tokens, with a manually reviewed reference based on the GeMTeX de-identification guideline."
+    },
+    "limitations": "The corpus is small and synthetic. Text-reduction exclusions differ by configuration, so comparable-looking F1 values may summarize different letters. False positives include clinically meaningful measurements and medications."
+  },
+  {
+    "id": "gpt-4o-teschner26-grascco-optimized-k1323",
+    "title": "GPT-4o GraSCCo de-identification · Optimized prompt with session isolation",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "gpt-4o-teschner26-grascco-optimized",
+    "alignment": "proxy",
+    "mappingRationale": "Comparing identifier masking with reference annotations measures the performance of one data de-identification technique.",
+    "studyId": "teschner-2026-grascco-prompt-strategies",
+    "citation": {
+      "locator": "Sections 2.2–2.3 and Table 1"
+    },
+    "method": "Use a new chat for each letter and revise the German instruction to clarify the output, include examples, and preserve non-identifying clinical details.",
+    "criteria": "Manually compare predicted entities with the reference masks. Track entity-level F1, false positives, and relative text reduction. Exclude outputs with more than 35% text reduction. The paper specifies no passing F1 threshold.",
+    "outcome": "measured",
+    "result": "Entity-level F1 0.93, 218 false positives, and 3.63 false positives per document. Relative text reduction was 1%. Two outputs were excluded.",
+    "constraints": {
+      "Configuration": "GPT-4o · Optimized prompt with session isolation. The article does not disclose the GPT-4o snapshot or API settings.",
+      "Scope": "62 synthetic German discharge letters from GraSCCo, approximately 44,000 tokens, with a manually reviewed reference based on the GeMTeX de-identification guideline."
+    },
+    "limitations": "The corpus is small and synthetic. Text-reduction exclusions differ by configuration, so comparable-looking F1 values may summarize different letters. False positives include clinically meaningful measurements and medications."
+  },
+  {
+    "id": "gpt-oss-120b-teschner26-grascco-optimized-k1323",
+    "title": "gpt-oss-120b GraSCCo de-identification · Optimized prompt with session isolation",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "gpt-oss-120b-teschner26-grascco-optimized",
+    "alignment": "proxy",
+    "mappingRationale": "Comparing identifier masking with reference annotations measures the performance of one data de-identification technique.",
+    "studyId": "teschner-2026-grascco-prompt-strategies",
+    "citation": {
+      "locator": "Sections 2.2–2.3 and Table 1"
+    },
+    "method": "Apply the optimized German prompt to a separate model using the same document-level setup.",
+    "criteria": "Manually compare predicted entities with the reference masks. Track entity-level F1, false positives, and relative text reduction. Exclude outputs with more than 35% text reduction. The paper specifies no passing F1 threshold.",
+    "outcome": "measured",
+    "result": "Entity-level F1 0.90, 99 false positives, and 1.62 false positives per document. Output text expanded by 4%. One output was excluded.",
+    "constraints": {
+      "Configuration": "gpt-oss-120b · Optimized prompt with session isolation. The article does not disclose the gpt-oss checkpoint, quantization, or reasoning effort used in the evaluation.",
+      "Scope": "62 synthetic German discharge letters from GraSCCo, approximately 44,000 tokens, with a manually reviewed reference based on the GeMTeX de-identification guideline."
+    },
+    "limitations": "The corpus is small and synthetic. Text-reduction exclusions differ by configuration, so comparable-looking F1 values may summarize different letters. False positives include clinically meaningful measurements and medications."
   }
 ]
