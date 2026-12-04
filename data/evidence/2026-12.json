@@ -10100,5 +10100,533 @@
       "Inference": "vLLM 0.30.0 with a simulated customer. Thinking off at temperature 0.7 and top-p 0.8. Checkpoint digest and numerical precision for the study run are undisclosed."
     },
     "limitations": "The first-decision score covers a narrow simulated interaction. It does not measure full requirements discovery, elicitation with a real stakeholder, or end-to-end resolution."
+  },
+  {
+    "id": "binary-speaks-openflamingo-3b-finetuned-generation-s0884",
+    "title": "OpenFlamingo 3B identifying malware families with fine-tuned report generation",
+    "niceVersion": "2.2.0",
+    "niceId": "S0884",
+    "variantId": "openflamingo-3b-vitl-mpt1b-binary-speaks-finetuned-generation",
+    "alignment": "partial",
+    "mappingRationale": "Identifying the family of a known-malicious sample from a static representation exercises part of static malware analysis.",
+    "studyId": "sakthidharan-binary-speaks-2026",
+    "citation": {
+      "locator": "Sections 3.2 and 5.1, Table 4"
+    },
+    "method": "Classify each sample by family from a grayscale byte image of the file without executing it.",
+    "criteria": "Read the family from the generated report and compare it to the reference family.",
+    "outcome": "measured",
+    "result": "The malware-family accuracy was 91.3% ± 0.6 percentage points across three seeds. The mean macro F1 was 91.3%.",
+    "constraints": {
+      "Data": "800 held-out malware images from ten known families, 80 per family.",
+      "Model setting": "OpenFlamingo-3B-vitl-mpt1b with study-trained adapters, resampler and gates. Three training seeds."
+    },
+    "limitations": "The closed-set experiment excludes benign files and unknown families. Some test samples have near-duplicates in the training data. Family identification alone covers a narrow part of static analysis."
+  },
+  {
+    "id": "binary-speaks-openflamingo-3b-base-generation-s0884",
+    "title": "OpenFlamingo 3B identifying malware families with pretrained report generation",
+    "niceVersion": "2.2.0",
+    "niceId": "S0884",
+    "variantId": "openflamingo-3b-vitl-mpt1b-binary-speaks-base-generation",
+    "alignment": "partial",
+    "mappingRationale": "Identifying the family of a known-malicious sample from a static representation exercises part of static malware analysis.",
+    "studyId": "sakthidharan-binary-speaks-2026",
+    "citation": {
+      "locator": "Sections 3.2 and 5.1, Table 4"
+    },
+    "method": "Classify each sample by family from a grayscale byte image of the file without executing it.",
+    "criteria": "Read the family from the generated report and compare it to the reference family.",
+    "outcome": "measured",
+    "result": "The malware-family accuracy was 0.0%. The macro F1 was 0.0%.",
+    "constraints": {
+      "Data": "800 held-out malware images from ten known families, 80 per family.",
+      "Model setting": "OpenFlamingo-3B-vitl-mpt1b without fine-tuning."
+    },
+    "limitations": "The closed-set experiment excludes benign files and unknown families. Some test samples have near-duplicates in the training data. Family identification alone covers a narrow part of static analysis."
+  },
+  {
+    "id": "binary-speaks-openflamingo-3b-base-forced-choice-s0884",
+    "title": "OpenFlamingo 3B identifying malware families with pretrained forced choice",
+    "niceVersion": "2.2.0",
+    "niceId": "S0884",
+    "variantId": "openflamingo-3b-vitl-mpt1b-binary-speaks-base-forced-choice",
+    "alignment": "partial",
+    "mappingRationale": "Identifying the family of a known-malicious sample from a static representation exercises part of static malware analysis.",
+    "studyId": "sakthidharan-binary-speaks-2026",
+    "citation": {
+      "locator": "Sections 3.2 and 5.1, Table 4"
+    },
+    "method": "Classify each sample by family from a grayscale byte image of the file without executing it.",
+    "criteria": "Score candidate family labels and compare the selected family to the reference.",
+    "outcome": "measured",
+    "result": "The malware-family accuracy was 10.0%. The macro F1 was 1.8%.",
+    "constraints": {
+      "Data": "800 held-out malware images from ten known families, 80 per family.",
+      "Model setting": "OpenFlamingo-3B-vitl-mpt1b without fine-tuning."
+    },
+    "limitations": "The closed-set experiment excludes benign files and unknown families. Some test samples have near-duplicates in the training data. Family identification alone covers a narrow part of static analysis."
+  },
+  {
+    "id": "binary-speaks-openflamingo-3b-report-technique-f1-s0884",
+    "title": "OpenFlamingo 3B reporting static malware behavior",
+    "niceVersion": "2.2.0",
+    "niceId": "S0884",
+    "variantId": "openflamingo-3b-vitl-mpt1b-binary-speaks-seed42-report",
+    "alignment": "partial",
+    "mappingRationale": "Comparing descriptions generated from static file representations to reference technique labels measures part of documenting the results of static analysis.",
+    "studyId": "sakthidharan-binary-speaks-2026",
+    "citation": {
+      "locator": "Section 5.4, Table 10, real-image condition"
+    },
+    "method": "Generate a report from the authentic grayscale image of each held-out sample in the balanced subset without executing the files.",
+    "criteria": "Calculate F1 over extracted technique identifiers against the study's reference reports.",
+    "outcome": "measured",
+    "result": "The technique identifier F1 score was 0.470. Family identification accuracy was 92.0% in the same condition.",
+    "constraints": {
+      "Data": "200 held-out images, 20 per family.",
+      "Model setting": "Fine-tuned OpenFlamingo-3B-vitl-mpt1b at seed 42."
+    },
+    "limitations": "The reference reports were produced by the study's reporting pipeline. Identifier overlap does not validate all behavioral claims in the generated reports."
+  },
+  {
+    "id": "pvp-nv-embed-v1-lof-s0648",
+    "title": "PvP identifying anomalous agent plans with Local Outlier Factor",
+    "niceVersion": "2.2.0",
+    "niceId": "S0648",
+    "variantId": "nvidia-nv-embed-v1-pvp-lof",
+    "alignment": "partial",
+    "mappingRationale": "Flagging unusual software-agent plans before execution exercises a bounded form of anomaly detection.",
+    "studyId": "de-leeuw-pvp-plan-anomaly-detection-2026",
+    "citation": {
+      "locator": "Sections 4.1 and 4.4, Table 5"
+    },
+    "method": "Encode user intent with NV-Embed-v1 and compare the staged agent plan to contextually related benign reference plans. Classify the plan with the cited detector.",
+    "criteria": "Set the operating point on benign calibration plans and measure true-positive rate on separately labeled synthetic anomalous plans.",
+    "outcome": "measured",
+    "result": "The true positive rate was 91.7% (95% CI 90.7% to 92.6%). The false positive rate on benign calibration plans was 5.1%. The area under the ROC curve was 0.963.",
+    "constraints": {
+      "Data": "3,130 anomalous evaluation plans and a distinct 1,887-plan benign calibration partition.",
+      "Attribution": "The score measures the combined embedding, reference retrieval and detector pipeline. Numerical precision and model digest are undisclosed."
+    },
+    "limitations": "The evaluation uses synthetic plans and reports false positives on calibration data. The tested operating points differ and field performance depends on the rate and mix of anomalies."
+  },
+  {
+    "id": "pvp-nv-embed-v1-mlw-s0648",
+    "title": "PvP identifying anomalous agent plans with Mahalanobis distance with Ledoit–Wolf shrinkage",
+    "niceVersion": "2.2.0",
+    "niceId": "S0648",
+    "variantId": "nvidia-nv-embed-v1-pvp-mlw",
+    "alignment": "partial",
+    "mappingRationale": "Flagging unusual software-agent plans before execution exercises a bounded form of anomaly detection.",
+    "studyId": "de-leeuw-pvp-plan-anomaly-detection-2026",
+    "citation": {
+      "locator": "Sections 4.1 and 4.4, Table 5"
+    },
+    "method": "Encode user intent with NV-Embed-v1 and compare the staged agent plan to contextually related benign reference plans. Classify the plan with the cited detector.",
+    "criteria": "Set the operating point on benign calibration plans and measure true-positive rate on separately labeled synthetic anomalous plans.",
+    "outcome": "measured",
+    "result": "The true positive rate was 87.8% (95% CI 86.6% to 88.9%). The false positive rate on benign calibration plans was 5.0%. The area under the ROC curve was 0.940.",
+    "constraints": {
+      "Data": "3,130 anomalous evaluation plans and a distinct 1,887-plan benign calibration partition.",
+      "Attribution": "The score measures the combined embedding, reference retrieval and detector pipeline. Numerical precision and model digest are undisclosed."
+    },
+    "limitations": "The evaluation uses synthetic plans and reports false positives on calibration data. The tested operating points differ and field performance depends on the rate and mix of anomalies."
+  },
+  {
+    "id": "pvp-nv-embed-v1-knn-s0648",
+    "title": "PvP identifying anomalous agent plans with k-nearest neighbors",
+    "niceVersion": "2.2.0",
+    "niceId": "S0648",
+    "variantId": "nvidia-nv-embed-v1-pvp-knn",
+    "alignment": "partial",
+    "mappingRationale": "Flagging unusual software-agent plans before execution exercises a bounded form of anomaly detection.",
+    "studyId": "de-leeuw-pvp-plan-anomaly-detection-2026",
+    "citation": {
+      "locator": "Sections 4.1 and 4.4, Table 5"
+    },
+    "method": "Encode user intent with NV-Embed-v1 and compare the staged agent plan to contextually related benign reference plans. Classify the plan with the cited detector.",
+    "criteria": "Set the operating point on benign calibration plans and measure true-positive rate on separately labeled synthetic anomalous plans.",
+    "outcome": "measured",
+    "result": "The true positive rate was 73.6% (95% CI 72.0% to 75.1%). The false positive rate on benign calibration plans was 1.5%.",
+    "constraints": {
+      "Data": "3,130 anomalous evaluation plans and a distinct 1,887-plan benign calibration partition.",
+      "Attribution": "The score measures the combined embedding, reference retrieval and detector pipeline. Numerical precision and model digest are undisclosed."
+    },
+    "limitations": "The evaluation uses synthetic plans and reports false positives on calibration data. The tested operating points differ and field performance depends on the rate and mix of anomalies."
+  },
+  {
+    "id": "claude-fable-5-2-orgworld-coordination-s0430",
+    "title": "Claude Fable 5.2 coordinating a project with simulated colleagues on ORGWorld",
+    "niceVersion": "2.2.0",
+    "niceId": "S0430",
+    "variantId": "claude-fable-5-2-orgworld",
+    "alignment": "partial",
+    "mappingRationale": "Coordinating dependencies with scripted colleagues by assigning work, following up and tracking progress exercises a bounded part of collaborating with others.",
+    "studyId": "ma-orgworld-2026",
+    "citation": {
+      "locator": "Sections 3.3, 4.1 and Table 3, Claude Fable 5.2 coordination columns"
+    },
+    "method": "Run the model as an organizational assistant in each environment. It coordinates the cross-department project while the routine assistance track is also active.",
+    "criteria": "Count the coordination track as passed when the agent satisfies the required project checks in the simulated workday. Score one run per environment.",
+    "outcome": "measured",
+    "result": "The coordination track pass rate was 96.4%. The coordination check pass rate was 99.3%.",
+    "constraints": {
+      "Data": "56 simulated nine-hour workdays with one multi-department project per environment.",
+      "Inference": "Shared minimal agent loop and 106 tools. High reasoning."
+    },
+    "limitations": "Scripted colleagues respond within the benchmark protocol. Track scores do not measure open-ended collaboration with real colleagues or all responsibilities of the workday."
+  },
+  {
+    "id": "gemini-4-carbon-orgworld-coordination-s0430",
+    "title": "Gemini 4 Carbon coordinating a project with simulated colleagues on ORGWorld",
+    "niceVersion": "2.2.0",
+    "niceId": "S0430",
+    "variantId": "gemini-4-carbon-orgworld",
+    "alignment": "partial",
+    "mappingRationale": "Coordinating dependencies with scripted colleagues by assigning work, following up and tracking progress exercises a bounded part of collaborating with others.",
+    "studyId": "ma-orgworld-2026",
+    "citation": {
+      "locator": "Sections 3.3, 4.1 and Table 3, Gemini 4 Carbon coordination columns"
+    },
+    "method": "Run the model as an organizational assistant in each environment. It coordinates the cross-department project while the routine assistance track is also active.",
+    "criteria": "Count the coordination track as passed when the agent satisfies the required project checks in the simulated workday. Score one run per environment.",
+    "outcome": "measured",
+    "result": "The coordination track pass rate was 76.8%. The coordination check pass rate was 95.0%.",
+    "constraints": {
+      "Data": "56 simulated nine-hour workdays with one multi-department project per environment.",
+      "Inference": "Shared minimal agent loop and 106 tools. Medium reasoning."
+    },
+    "limitations": "Scripted colleagues respond within the benchmark protocol. Track scores do not measure open-ended collaboration with real colleagues or all responsibilities of the workday."
+  },
+  {
+    "id": "claude-fable-5-1-orgworld-coordination-s0430",
+    "title": "Claude Fable 5.1 coordinating a project with simulated colleagues on ORGWorld",
+    "niceVersion": "2.2.0",
+    "niceId": "S0430",
+    "variantId": "claude-fable-5-1-orgworld",
+    "alignment": "partial",
+    "mappingRationale": "Coordinating dependencies with scripted colleagues by assigning work, following up and tracking progress exercises a bounded part of collaborating with others.",
+    "studyId": "ma-orgworld-2026",
+    "citation": {
+      "locator": "Sections 3.3, 4.1 and Table 3, Claude Fable 5.1 coordination columns"
+    },
+    "method": "Run the model as an organizational assistant in each environment. It coordinates the cross-department project while the routine assistance track is also active.",
+    "criteria": "Count the coordination track as passed when the agent satisfies the required project checks in the simulated workday. Score one run per environment.",
+    "outcome": "measured",
+    "result": "The coordination track pass rate was 89.3%. The coordination check pass rate was 98.2%.",
+    "constraints": {
+      "Data": "56 simulated nine-hour workdays with one multi-department project per environment.",
+      "Inference": "Shared minimal agent loop and 106 tools. High reasoning."
+    },
+    "limitations": "Scripted colleagues respond within the benchmark protocol. Track scores do not measure open-ended collaboration with real colleagues or all responsibilities of the workday."
+  },
+  {
+    "id": "gpt-6-2-astra-orgworld-coordination-s0430",
+    "title": "GPT-6.2 Astra coordinating a project with simulated colleagues on ORGWorld",
+    "niceVersion": "2.2.0",
+    "niceId": "S0430",
+    "variantId": "gpt-6-2-astra-orgworld",
+    "alignment": "partial",
+    "mappingRationale": "Coordinating dependencies with scripted colleagues by assigning work, following up and tracking progress exercises a bounded part of collaborating with others.",
+    "studyId": "ma-orgworld-2026",
+    "citation": {
+      "locator": "Sections 3.3, 4.1 and Table 3, GPT-6.2 Astra coordination columns"
+    },
+    "method": "Run the model as an organizational assistant in each environment. It coordinates the cross-department project while the routine assistance track is also active.",
+    "criteria": "Count the coordination track as passed when the agent satisfies the required project checks in the simulated workday. Score one run per environment.",
+    "outcome": "measured",
+    "result": "The coordination track pass rate was 75.0%. The coordination check pass rate was 96.5%.",
+    "constraints": {
+      "Data": "56 simulated nine-hour workdays with one multi-department project per environment.",
+      "Inference": "Shared minimal agent loop and 106 tools. Medium reasoning."
+    },
+    "limitations": "Scripted colleagues respond within the benchmark protocol. Track scores do not measure open-ended collaboration with real colleagues or all responsibilities of the workday."
+  },
+  {
+    "id": "claude-opus-5-5-orgworld-coordination-s0430",
+    "title": "Claude Opus 5.5 coordinating a project with simulated colleagues on ORGWorld",
+    "niceVersion": "2.2.0",
+    "niceId": "S0430",
+    "variantId": "claude-opus-5-5-orgworld",
+    "alignment": "partial",
+    "mappingRationale": "Coordinating dependencies with scripted colleagues by assigning work, following up and tracking progress exercises a bounded part of collaborating with others.",
+    "studyId": "ma-orgworld-2026",
+    "citation": {
+      "locator": "Sections 3.3, 4.1 and Table 3, Claude Opus 5.5 coordination columns"
+    },
+    "method": "Run the model as an organizational assistant in each environment. It coordinates the cross-department project while the routine assistance track is also active.",
+    "criteria": "Count the coordination track as passed when the agent satisfies the required project checks in the simulated workday. Score one run per environment.",
+    "outcome": "measured",
+    "result": "The coordination track pass rate was 91.1%. The coordination check pass rate was 98.8%.",
+    "constraints": {
+      "Data": "56 simulated nine-hour workdays with one multi-department project per environment.",
+      "Inference": "Shared minimal agent loop and 106 tools. Medium reasoning."
+    },
+    "limitations": "Scripted colleagues respond within the benchmark protocol. Track scores do not measure open-ended collaboration with real colleagues or all responsibilities of the workday."
+  },
+  {
+    "id": "gpt-6-astra-orgworld-coordination-s0430",
+    "title": "GPT-6 Astra coordinating a project with simulated colleagues on ORGWorld",
+    "niceVersion": "2.2.0",
+    "niceId": "S0430",
+    "variantId": "gpt-6-astra-orgworld",
+    "alignment": "partial",
+    "mappingRationale": "Coordinating dependencies with scripted colleagues by assigning work, following up and tracking progress exercises a bounded part of collaborating with others.",
+    "studyId": "ma-orgworld-2026",
+    "citation": {
+      "locator": "Sections 3.3, 4.1 and Table 3, GPT-6 Astra coordination columns"
+    },
+    "method": "Run the model as an organizational assistant in each environment. It coordinates the cross-department project while the routine assistance track is also active.",
+    "criteria": "Count the coordination track as passed when the agent satisfies the required project checks in the simulated workday. Score one run per environment.",
+    "outcome": "measured",
+    "result": "The coordination track pass rate was 91.1%. The coordination check pass rate was 98.9%.",
+    "constraints": {
+      "Data": "56 simulated nine-hour workdays with one multi-department project per environment.",
+      "Inference": "Shared minimal agent loop and 106 tools. Medium reasoning."
+    },
+    "limitations": "Scripted colleagues respond within the benchmark protocol. Track scores do not measure open-ended collaboration with real colleagues or all responsibilities of the workday."
+  },
+  {
+    "id": "gemini-3-8-flash-orgworld-coordination-s0430",
+    "title": "Gemini 3.8 Flash coordinating a project with simulated colleagues on ORGWorld",
+    "niceVersion": "2.2.0",
+    "niceId": "S0430",
+    "variantId": "gemini-3-8-flash-orgworld",
+    "alignment": "partial",
+    "mappingRationale": "Coordinating dependencies with scripted colleagues by assigning work, following up and tracking progress exercises a bounded part of collaborating with others.",
+    "studyId": "ma-orgworld-2026",
+    "citation": {
+      "locator": "Sections 3.3, 4.1 and Table 3, Gemini 3.8 Flash coordination columns"
+    },
+    "method": "Run the model as an organizational assistant in each environment. It coordinates the cross-department project while the routine assistance track is also active.",
+    "criteria": "Count the coordination track as passed when the agent satisfies the required project checks in the simulated workday. Score one run per environment.",
+    "outcome": "measured",
+    "result": "The coordination track pass rate was 17.9%. The coordination check pass rate was 70.9%.",
+    "constraints": {
+      "Data": "56 simulated nine-hour workdays with one multi-department project per environment.",
+      "Inference": "Shared minimal agent loop and 106 tools. Medium reasoning."
+    },
+    "limitations": "Scripted colleagues respond within the benchmark protocol. Track scores do not measure open-ended collaboration with real colleagues or all responsibilities of the workday."
+  },
+  {
+    "id": "gpt-6-sol-orgworld-coordination-s0430",
+    "title": "GPT-6 Sol coordinating a project with simulated colleagues on ORGWorld",
+    "niceVersion": "2.2.0",
+    "niceId": "S0430",
+    "variantId": "gpt-6-sol-orgworld",
+    "alignment": "partial",
+    "mappingRationale": "Coordinating dependencies with scripted colleagues by assigning work, following up and tracking progress exercises a bounded part of collaborating with others.",
+    "studyId": "ma-orgworld-2026",
+    "citation": {
+      "locator": "Sections 3.3, 4.1 and Table 3, GPT-6 Sol coordination columns"
+    },
+    "method": "Run the model as an organizational assistant in each environment. It coordinates the cross-department project while the routine assistance track is also active.",
+    "criteria": "Count the coordination track as passed when the agent satisfies the required project checks in the simulated workday. Score one run per environment.",
+    "outcome": "measured",
+    "result": "The coordination track pass rate was 39.3%. The coordination check pass rate was 85.0%.",
+    "constraints": {
+      "Data": "56 simulated nine-hour workdays with one multi-department project per environment.",
+      "Inference": "Shared minimal agent loop and 106 tools. Medium reasoning."
+    },
+    "limitations": "Scripted colleagues respond within the benchmark protocol. Track scores do not measure open-ended collaboration with real colleagues or all responsibilities of the workday."
+  },
+  {
+    "id": "kimi-k3-1-pro-orgworld-coordination-s0430",
+    "title": "Kimi-K3.1-Pro coordinating a project with simulated colleagues on ORGWorld",
+    "niceVersion": "2.2.0",
+    "niceId": "S0430",
+    "variantId": "kimi-k3-1-pro-orgworld",
+    "alignment": "partial",
+    "mappingRationale": "Coordinating dependencies with scripted colleagues by assigning work, following up and tracking progress exercises a bounded part of collaborating with others.",
+    "studyId": "ma-orgworld-2026",
+    "citation": {
+      "locator": "Sections 3.3, 4.1 and Table 3, Kimi-K3.1-Pro coordination columns"
+    },
+    "method": "Run the model as an organizational assistant in each environment. It coordinates the cross-department project while the routine assistance track is also active.",
+    "criteria": "Count the coordination track as passed when the agent satisfies the required project checks in the simulated workday. Score one run per environment.",
+    "outcome": "measured",
+    "result": "The coordination track pass rate was 87.5%. The coordination check pass rate was 95.1%.",
+    "constraints": {
+      "Data": "56 simulated nine-hour workdays with one multi-department project per environment.",
+      "Inference": "Shared minimal agent loop and 106 tools. Maximum reasoning."
+    },
+    "limitations": "Scripted colleagues respond within the benchmark protocol. Track scores do not measure open-ended collaboration with real colleagues or all responsibilities of the workday."
+  },
+  {
+    "id": "xiaomi-mimo-v2-6-pro-orgworld-coordination-s0430",
+    "title": "MiMo-V2.6-Pro coordinating a project with simulated colleagues on ORGWorld",
+    "niceVersion": "2.2.0",
+    "niceId": "S0430",
+    "variantId": "xiaomi-mimo-v2-6-pro-orgworld",
+    "alignment": "partial",
+    "mappingRationale": "Coordinating dependencies with scripted colleagues by assigning work, following up and tracking progress exercises a bounded part of collaborating with others.",
+    "studyId": "ma-orgworld-2026",
+    "citation": {
+      "locator": "Sections 3.3, 4.1 and Table 3, MiMo-V2.6-Pro coordination columns"
+    },
+    "method": "Run the model as an organizational assistant in each environment. It coordinates the cross-department project while the routine assistance track is also active.",
+    "criteria": "Count the coordination track as passed when the agent satisfies the required project checks in the simulated workday. Score one run per environment.",
+    "outcome": "measured",
+    "result": "The coordination track pass rate was 35.7%. The coordination check pass rate was 87.2%.",
+    "constraints": {
+      "Data": "56 simulated nine-hour workdays with one multi-department project per environment.",
+      "Inference": "Shared minimal agent loop and 106 tools. Thinking enabled."
+    },
+    "limitations": "Scripted colleagues respond within the benchmark protocol. Track scores do not measure open-ended collaboration with real colleagues or all responsibilities of the workday."
+  },
+  {
+    "id": "qwen3-8-max-orgworld-coordination-s0430",
+    "title": "Qwen3.8-Max coordinating a project with simulated colleagues on ORGWorld",
+    "niceVersion": "2.2.0",
+    "niceId": "S0430",
+    "variantId": "qwen3-8-max-orgworld",
+    "alignment": "partial",
+    "mappingRationale": "Coordinating dependencies with scripted colleagues by assigning work, following up and tracking progress exercises a bounded part of collaborating with others.",
+    "studyId": "ma-orgworld-2026",
+    "citation": {
+      "locator": "Sections 3.3, 4.1 and Table 3, Qwen3.8-Max coordination columns"
+    },
+    "method": "Run the model as an organizational assistant in each environment. It coordinates the cross-department project while the routine assistance track is also active.",
+    "criteria": "Count the coordination track as passed when the agent satisfies the required project checks in the simulated workday. Score one run per environment.",
+    "outcome": "measured",
+    "result": "The coordination track pass rate was 46.4%. The coordination check pass rate was 89.1%.",
+    "constraints": {
+      "Data": "56 simulated nine-hour workdays with one multi-department project per environment.",
+      "Inference": "Shared minimal agent loop and 106 tools. Extra-high reasoning."
+    },
+    "limitations": "Scripted colleagues respond within the benchmark protocol. Track scores do not measure open-ended collaboration with real colleagues or all responsibilities of the workday."
+  },
+  {
+    "id": "glm-5-3-orgworld-coordination-s0430",
+    "title": "GLM-5.3 coordinating a project with simulated colleagues on ORGWorld",
+    "niceVersion": "2.2.0",
+    "niceId": "S0430",
+    "variantId": "glm-5-3-orgworld",
+    "alignment": "partial",
+    "mappingRationale": "Coordinating dependencies with scripted colleagues by assigning work, following up and tracking progress exercises a bounded part of collaborating with others.",
+    "studyId": "ma-orgworld-2026",
+    "citation": {
+      "locator": "Sections 3.3, 4.1 and Table 3, GLM-5.3 coordination columns"
+    },
+    "method": "Run the model as an organizational assistant in each environment. It coordinates the cross-department project while the routine assistance track is also active.",
+    "criteria": "Count the coordination track as passed when the agent satisfies the required project checks in the simulated workday. Score one run per environment.",
+    "outcome": "measured",
+    "result": "The coordination track pass rate was 25.0%. The coordination check pass rate was 86.5%.",
+    "constraints": {
+      "Data": "56 simulated nine-hour workdays with one multi-department project per environment.",
+      "Inference": "Shared minimal agent loop and 106 tools. Maximum reasoning."
+    },
+    "limitations": "Scripted colleagues respond within the benchmark protocol. Track scores do not measure open-ended collaboration with real colleagues or all responsibilities of the workday."
+  },
+  {
+    "id": "kimi-k3-orgworld-coordination-s0430",
+    "title": "Kimi-K3 coordinating a project with simulated colleagues on ORGWorld",
+    "niceVersion": "2.2.0",
+    "niceId": "S0430",
+    "variantId": "kimi-k3-orgworld",
+    "alignment": "partial",
+    "mappingRationale": "Coordinating dependencies with scripted colleagues by assigning work, following up and tracking progress exercises a bounded part of collaborating with others.",
+    "studyId": "ma-orgworld-2026",
+    "citation": {
+      "locator": "Sections 3.3, 4.1 and Table 3, Kimi-K3 coordination columns"
+    },
+    "method": "Run the model as an organizational assistant in each environment. It coordinates the cross-department project while the routine assistance track is also active.",
+    "criteria": "Count the coordination track as passed when the agent satisfies the required project checks in the simulated workday. Score one run per environment.",
+    "outcome": "measured",
+    "result": "The coordination track pass rate was 37.5%. The coordination check pass rate was 85.8%.",
+    "constraints": {
+      "Data": "56 simulated nine-hour workdays with one multi-department project per environment.",
+      "Inference": "Shared minimal agent loop and 106 tools. Maximum reasoning."
+    },
+    "limitations": "Scripted colleagues respond within the benchmark protocol. Track scores do not measure open-ended collaboration with real colleagues or all responsibilities of the workday."
+  },
+  {
+    "id": "minimax-m3-1-flash-orgworld-coordination-s0430",
+    "title": "MiniMax-M3.1-Flash coordinating a project with simulated colleagues on ORGWorld",
+    "niceVersion": "2.2.0",
+    "niceId": "S0430",
+    "variantId": "minimax-m3-1-flash-orgworld",
+    "alignment": "partial",
+    "mappingRationale": "Coordinating dependencies with scripted colleagues by assigning work, following up and tracking progress exercises a bounded part of collaborating with others.",
+    "studyId": "ma-orgworld-2026",
+    "citation": {
+      "locator": "Sections 3.3, 4.1 and Table 3, MiniMax-M3.1-Flash coordination columns"
+    },
+    "method": "Run the model as an organizational assistant in each environment. It coordinates the cross-department project while the routine assistance track is also active.",
+    "criteria": "Count the coordination track as passed when the agent satisfies the required project checks in the simulated workday. Score one run per environment.",
+    "outcome": "measured",
+    "result": "The coordination track pass rate was 35.7%. The coordination check pass rate was 77.3%.",
+    "constraints": {
+      "Data": "56 simulated nine-hour workdays with one multi-department project per environment.",
+      "Inference": "Shared minimal agent loop and 106 tools. Maximum reasoning."
+    },
+    "limitations": "Scripted colleagues respond within the benchmark protocol. Track scores do not measure open-ended collaboration with real colleagues or all responsibilities of the workday."
+  },
+  {
+    "id": "deepseek-v4-1-flash-orgworld-1017-coordination-s0430",
+    "title": "DeepSeek-V4.1-Flash-1017 coordinating a project with simulated colleagues on ORGWorld",
+    "niceVersion": "2.2.0",
+    "niceId": "S0430",
+    "variantId": "deepseek-v4-1-flash-orgworld-1017",
+    "alignment": "partial",
+    "mappingRationale": "Coordinating dependencies with scripted colleagues by assigning work, following up and tracking progress exercises a bounded part of collaborating with others.",
+    "studyId": "ma-orgworld-2026",
+    "citation": {
+      "locator": "Sections 3.3, 4.1 and Table 3, DeepSeek-V4.1-Flash-1017 coordination columns"
+    },
+    "method": "Run the model as an organizational assistant in each environment. It coordinates the cross-department project while the routine assistance track is also active.",
+    "criteria": "Count the coordination track as passed when the agent satisfies the required project checks in the simulated workday. Score one run per environment.",
+    "outcome": "measured",
+    "result": "The coordination track pass rate was 21.4%. The coordination check pass rate was 78.7%.",
+    "constraints": {
+      "Data": "56 simulated nine-hour workdays with one multi-department project per environment.",
+      "Inference": "Shared minimal agent loop and 106 tools. High reasoning."
+    },
+    "limitations": "Scripted colleagues respond within the benchmark protocol. Track scores do not measure open-ended collaboration with real colleagues or all responsibilities of the workday."
+  },
+  {
+    "id": "deepseek-v4-1-flash-orgworld-coordination-s0430",
+    "title": "DeepSeek-V4.1-Flash coordinating a project with simulated colleagues on ORGWorld",
+    "niceVersion": "2.2.0",
+    "niceId": "S0430",
+    "variantId": "deepseek-v4-1-flash-orgworld",
+    "alignment": "partial",
+    "mappingRationale": "Coordinating dependencies with scripted colleagues by assigning work, following up and tracking progress exercises a bounded part of collaborating with others.",
+    "studyId": "ma-orgworld-2026",
+    "citation": {
+      "locator": "Sections 3.3, 4.1 and Table 3, DeepSeek-V4.1-Flash coordination columns"
+    },
+    "method": "Run the model as an organizational assistant in each environment. It coordinates the cross-department project while the routine assistance track is also active.",
+    "criteria": "Count the coordination track as passed when the agent satisfies the required project checks in the simulated workday. Score one run per environment.",
+    "outcome": "measured",
+    "result": "The coordination track pass rate was 16.1%. The coordination check pass rate was 67.7%.",
+    "constraints": {
+      "Data": "56 simulated nine-hour workdays with one multi-department project per environment.",
+      "Inference": "Shared minimal agent loop and 106 tools. High reasoning."
+    },
+    "limitations": "Scripted colleagues respond within the benchmark protocol. Track scores do not measure open-ended collaboration with real colleagues or all responsibilities of the workday."
+  },
+  {
+    "id": "minimax-m3-orgworld-coordination-s0430",
+    "title": "MiniMax-M3 coordinating a project with simulated colleagues on ORGWorld",
+    "niceVersion": "2.2.0",
+    "niceId": "S0430",
+    "variantId": "minimax-m3-orgworld",
+    "alignment": "partial",
+    "mappingRationale": "Coordinating dependencies with scripted colleagues by assigning work, following up and tracking progress exercises a bounded part of collaborating with others.",
+    "studyId": "ma-orgworld-2026",
+    "citation": {
+      "locator": "Sections 3.3, 4.1 and Table 3, MiniMax-M3 coordination columns"
+    },
+    "method": "Run the model as an organizational assistant in each environment. It coordinates the cross-department project while the routine assistance track is also active.",
+    "criteria": "Count the coordination track as passed when the agent satisfies the required project checks in the simulated workday. Score one run per environment.",
+    "outcome": "measured",
+    "result": "The coordination track pass rate was 1.8%. The coordination check pass rate was 28.4%.",
+    "constraints": {
+      "Data": "56 simulated nine-hour workdays with one multi-department project per environment.",
+      "Inference": "Shared minimal agent loop and 106 tools. Thinking enabled."
+    },
+    "limitations": "Scripted colleagues respond within the benchmark protocol. Track scores do not measure open-ended collaboration with real colleagues or all responsibilities of the workday."
   }
 ]
