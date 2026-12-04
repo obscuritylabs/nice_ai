@@ -11772,5 +11772,555 @@
       "Scope": "189 use cases and subflows, 599 sentences, 342 code files, and 594 reference links in eTour and iTrust."
     },
     "limitations": "Results use two datasets and depend on the reference links and measurement heuristics. The regression estimates are conditional on the study’s specified model and covariates. The results describe the complete retrieval-and-classification pipeline."
+  },
+  {
+    "id": "ftlr-fine-grained-traceability-shi26-ftlr-file-raw-cosine-k1377",
+    "title": "FTLR on normalized requirements traceability (file level, original requirements, cosine similarity)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1377",
+    "variantId": "ftlr-fine-grained-traceability-shi26-ftlr-file-raw-cosine",
+    "alignment": "proxy",
+    "mappingRationale": "Recovering reference links between requirements and implementation exercises software traceability practices. Scores give indirect evidence of knowledge of those practices under the tested configuration.",
+    "studyId": "shi-2026-normalized-use-case-traceability",
+    "citation": {
+      "locator": "Section IV-B, Tables IV and VI"
+    },
+    "method": "Use FTLR to score candidate links with cosine similarity, from file pairs or via finer requirement elements and code methods as specified. Use the original requirements as input.",
+    "criteria": "Compare recovered requirement-to-code links with the named dataset references. Measure precision, recall and F1. The authors set no pass threshold.",
+    "outcome": "measured",
+    "result": "Precision/recall/F1: eTour 0.415/0.380/0.397, iTrust 0.141/0.269/0.185, EanciTrans 0.178/0.208/0.192, LibEST 0.288/0.980/0.445.",
+    "constraints": {
+      "Configuration": "file level, original requirements, cosine similarity",
+      "Scope": "eTour, iTrust, EanciTrans and LibEST. EanciTrans requirements were translated from Italian to English."
+    },
+    "limitations": "Results depend on the project, input requirements, and link aggregation. Industrial-scale repositories were outside the evaluation. The exact FTLR release is unspecified."
+  },
+  {
+    "id": "ftlr-fine-grained-traceability-shi26-ftlr-file-cnl-cosine-k1377",
+    "title": "FTLR on normalized requirements traceability (file level, requirements-only CNL-B use cases, cosine similarity)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1377",
+    "variantId": "ftlr-fine-grained-traceability-shi26-ftlr-file-cnl-cosine",
+    "alignment": "proxy",
+    "mappingRationale": "Recovering reference links between requirements and implementation exercises software traceability practices. Scores give indirect evidence of knowledge of those practices under the tested configuration.",
+    "studyId": "shi-2026-normalized-use-case-traceability",
+    "citation": {
+      "locator": "Section IV-B, Tables IV and VI"
+    },
+    "method": "Use FTLR to score candidate links with cosine similarity, from file pairs or via finer requirement elements and code methods as specified. Decompose and normalize requirements into controlled-language use cases with Qwen3-Max-Instruct.",
+    "criteria": "Compare recovered requirement-to-code links with the named dataset references. Measure precision, recall and F1. The authors set no pass threshold.",
+    "outcome": "measured",
+    "result": "Precision/recall/F1: eTour 0.279/0.263/0.271, iTrust 0.258/0.259/0.258, EanciTrans 0.256/0.924/0.401, LibEST 0.315/0.951/0.473. F1 with original requirements: eTour 0.397, iTrust 0.185, EanciTrans 0.192, LibEST 0.445.",
+    "constraints": {
+      "Configuration": "file level, requirements-only CNL-B use cases, cosine similarity",
+      "Scope": "eTour, iTrust, EanciTrans and LibEST. EanciTrans requirements were translated from Italian to English."
+    },
+    "limitations": "Results depend on the project, input requirements, and link aggregation. Industrial-scale repositories were outside the evaluation. The exact FTLR release is unspecified."
+  },
+  {
+    "id": "ftlr-fine-grained-traceability-shi26-ftlr-file-code-cosine-k1377",
+    "title": "FTLR on normalized requirements traceability (file level, code-augmented CNL-B use cases, cosine similarity)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1377",
+    "variantId": "ftlr-fine-grained-traceability-shi26-ftlr-file-code-cosine",
+    "alignment": "proxy",
+    "mappingRationale": "Recovering reference links between requirements and implementation exercises software traceability practices. Scores give indirect evidence of knowledge of those practices under the tested configuration.",
+    "studyId": "shi-2026-normalized-use-case-traceability",
+    "citation": {
+      "locator": "Section IV-B, Tables IV and VI"
+    },
+    "method": "Use FTLR to score candidate links with cosine similarity, from file pairs or via finer requirement elements and code methods as specified. Use Qwen3-Max-Instruct to generate structured use cases with code context derived from existing reference links.",
+    "criteria": "Compare recovered requirement-to-code links with the named dataset references. Measure precision, recall and F1. The authors set no pass threshold.",
+    "outcome": "measured",
+    "result": "Precision/recall/F1: eTour 0.268/0.201/0.230, iTrust 0.196/0.213/0.204, EanciTrans 0.263/0.915/0.408, LibEST 0.327/0.912/0.481. F1 with original requirements: eTour 0.397, iTrust 0.185, EanciTrans 0.192, LibEST 0.445.",
+    "constraints": {
+      "Configuration": "file level, code-augmented CNL-B use cases, cosine similarity",
+      "Scope": "eTour, iTrust, EanciTrans and LibEST. EanciTrans requirements were translated from Italian to English."
+    },
+    "limitations": "Results depend on the project, input requirements, and link aggregation. Industrial-scale repositories were outside the evaluation. The exact FTLR release is unspecified. Existing reference links helped select code context for normalization. This comparison does not estimate recovery on an unlinked project."
+  },
+  {
+    "id": "ftlr-fine-grained-traceability-shi26-ftlr-file-raw-wmd-k1377",
+    "title": "FTLR on normalized requirements traceability (file level, original requirements, Word Mover’s Distance)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1377",
+    "variantId": "ftlr-fine-grained-traceability-shi26-ftlr-file-raw-wmd",
+    "alignment": "proxy",
+    "mappingRationale": "Recovering reference links between requirements and implementation exercises software traceability practices. Scores give indirect evidence of knowledge of those practices under the tested configuration.",
+    "studyId": "shi-2026-normalized-use-case-traceability",
+    "citation": {
+      "locator": "Section IV-B, Tables IV and VI"
+    },
+    "method": "Use FTLR to score candidate links with Word Mover’s Distance, from file pairs or via finer requirement elements and code methods as specified. Use the original requirements as input.",
+    "criteria": "Compare recovered requirement-to-code links with the named dataset references. Measure precision, recall and F1. The authors set no pass threshold.",
+    "outcome": "measured",
+    "result": "Precision/recall/F1: eTour 0.496/0.367/0.422, iTrust 0.166/0.311/0.217, EanciTrans 0.185/0.270/0.220, LibEST 0.330/0.868/0.478.",
+    "constraints": {
+      "Configuration": "file level, original requirements, Word Mover’s Distance",
+      "Scope": "eTour, iTrust, EanciTrans and LibEST. EanciTrans requirements were translated from Italian to English."
+    },
+    "limitations": "Results depend on the project, input requirements, and link aggregation. Industrial-scale repositories were outside the evaluation. The exact FTLR release is unspecified."
+  },
+  {
+    "id": "ftlr-fine-grained-traceability-shi26-ftlr-file-cnl-wmd-k1377",
+    "title": "FTLR on normalized requirements traceability (file level, requirements-only CNL-B use cases, Word Mover’s Distance)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1377",
+    "variantId": "ftlr-fine-grained-traceability-shi26-ftlr-file-cnl-wmd",
+    "alignment": "proxy",
+    "mappingRationale": "Recovering reference links between requirements and implementation exercises software traceability practices. Scores give indirect evidence of knowledge of those practices under the tested configuration.",
+    "studyId": "shi-2026-normalized-use-case-traceability",
+    "citation": {
+      "locator": "Section IV-B, Tables IV and VI"
+    },
+    "method": "Use FTLR to score candidate links with Word Mover’s Distance, from file pairs or via finer requirement elements and code methods as specified. Decompose and normalize requirements into controlled-language use cases with Qwen3-Max-Instruct.",
+    "criteria": "Compare recovered requirement-to-code links with the named dataset references. Measure precision, recall and F1. The authors set no pass threshold.",
+    "outcome": "measured",
+    "result": "Precision/recall/F1: eTour 0.327/0.474/0.387, iTrust 0.323/0.255/0.285, EanciTrans 0.362/0.554/0.438, LibEST 0.386/0.730/0.505. F1 with original requirements: eTour 0.422, iTrust 0.217, EanciTrans 0.220, LibEST 0.478.",
+    "constraints": {
+      "Configuration": "file level, requirements-only CNL-B use cases, Word Mover’s Distance",
+      "Scope": "eTour, iTrust, EanciTrans and LibEST. EanciTrans requirements were translated from Italian to English."
+    },
+    "limitations": "Results depend on the project, input requirements, and link aggregation. Industrial-scale repositories were outside the evaluation. The exact FTLR release is unspecified."
+  },
+  {
+    "id": "ftlr-fine-grained-traceability-shi26-ftlr-file-code-wmd-k1377",
+    "title": "FTLR on normalized requirements traceability (file level, code-augmented CNL-B use cases, Word Mover’s Distance)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1377",
+    "variantId": "ftlr-fine-grained-traceability-shi26-ftlr-file-code-wmd",
+    "alignment": "proxy",
+    "mappingRationale": "Recovering reference links between requirements and implementation exercises software traceability practices. Scores give indirect evidence of knowledge of those practices under the tested configuration.",
+    "studyId": "shi-2026-normalized-use-case-traceability",
+    "citation": {
+      "locator": "Section IV-B, Tables IV and VI"
+    },
+    "method": "Use FTLR to score candidate links with Word Mover’s Distance, from file pairs or via finer requirement elements and code methods as specified. Use Qwen3-Max-Instruct to generate structured use cases with code context derived from existing reference links.",
+    "criteria": "Compare recovered requirement-to-code links with the named dataset references. Measure precision, recall and F1. The authors set no pass threshold.",
+    "outcome": "measured",
+    "result": "Precision/recall/F1: eTour 0.311/0.526/0.391, iTrust 0.331/0.479/0.391, EanciTrans 0.359/0.603/0.450, LibEST 0.439/0.819/0.572. F1 with original requirements: eTour 0.422, iTrust 0.217, EanciTrans 0.220, LibEST 0.478.",
+    "constraints": {
+      "Configuration": "file level, code-augmented CNL-B use cases, Word Mover’s Distance",
+      "Scope": "eTour, iTrust, EanciTrans and LibEST. EanciTrans requirements were translated from Italian to English."
+    },
+    "limitations": "Results depend on the project, input requirements, and link aggregation. Industrial-scale repositories were outside the evaluation. The exact FTLR release is unspecified. Existing reference links helped select code context for normalization. This comparison does not estimate recovery on an unlinked project."
+  },
+  {
+    "id": "ftlr-fine-grained-traceability-shi26-ftlr-element-raw-cosine-k1377",
+    "title": "FTLR on normalized requirements traceability (element level, original requirements, cosine similarity)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1377",
+    "variantId": "ftlr-fine-grained-traceability-shi26-ftlr-element-raw-cosine",
+    "alignment": "proxy",
+    "mappingRationale": "Recovering reference links between requirements and implementation exercises software traceability practices. Scores give indirect evidence of knowledge of those practices under the tested configuration.",
+    "studyId": "shi-2026-normalized-use-case-traceability",
+    "citation": {
+      "locator": "Section IV-B, Tables IV and VII"
+    },
+    "method": "Use FTLR to score candidate links with cosine similarity, from file pairs or via finer requirement elements and code methods as specified. Use the original requirements as input.",
+    "criteria": "Compare recovered requirement-to-code links with the named dataset references. Measure precision, recall and F1. The authors set no pass threshold.",
+    "outcome": "measured",
+    "result": "Precision/recall/F1: eTour 0.550/0.432/0.484, iTrust 0.333/0.203/0.252, EanciTrans 0.350/0.236/0.282, LibEST 0.395/0.824/0.534.",
+    "constraints": {
+      "Configuration": "element level, original requirements, cosine similarity",
+      "Scope": "eTour, iTrust, EanciTrans and LibEST. EanciTrans requirements were translated from Italian to English."
+    },
+    "limitations": "Results depend on the project, input requirements, and link aggregation. Industrial-scale repositories were outside the evaluation. The exact FTLR release is unspecified."
+  },
+  {
+    "id": "ftlr-fine-grained-traceability-shi26-ftlr-element-cnl-cosine-k1377",
+    "title": "FTLR on normalized requirements traceability (element level, requirements-only CNL-B use cases, cosine similarity)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1377",
+    "variantId": "ftlr-fine-grained-traceability-shi26-ftlr-element-cnl-cosine",
+    "alignment": "proxy",
+    "mappingRationale": "Recovering reference links between requirements and implementation exercises software traceability practices. Scores give indirect evidence of knowledge of those practices under the tested configuration.",
+    "studyId": "shi-2026-normalized-use-case-traceability",
+    "citation": {
+      "locator": "Section IV-B, Tables IV and VII"
+    },
+    "method": "Use FTLR to score candidate links with cosine similarity, from file pairs or via finer requirement elements and code methods as specified. Decompose and normalize requirements into controlled-language use cases with Qwen3-Max-Instruct.",
+    "criteria": "Compare recovered requirement-to-code links with the named dataset references. Measure precision, recall and F1. The authors set no pass threshold.",
+    "outcome": "measured",
+    "result": "Precision/recall/F1: eTour 0.317/0.425/0.363, iTrust 0.396/0.280/0.328, EanciTrans 0.496/0.363/0.420, LibEST 0.455/0.819/0.585. F1 with original requirements: eTour 0.484, iTrust 0.252, EanciTrans 0.282, LibEST 0.534.",
+    "constraints": {
+      "Configuration": "element level, requirements-only CNL-B use cases, cosine similarity",
+      "Scope": "eTour, iTrust, EanciTrans and LibEST. EanciTrans requirements were translated from Italian to English."
+    },
+    "limitations": "Results depend on the project, input requirements, and link aggregation. Industrial-scale repositories were outside the evaluation. The exact FTLR release is unspecified."
+  },
+  {
+    "id": "ftlr-fine-grained-traceability-shi26-ftlr-element-code-cosine-k1377",
+    "title": "FTLR on normalized requirements traceability (element level, code-augmented CNL-B use cases, cosine similarity)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1377",
+    "variantId": "ftlr-fine-grained-traceability-shi26-ftlr-element-code-cosine",
+    "alignment": "proxy",
+    "mappingRationale": "Recovering reference links between requirements and implementation exercises software traceability practices. Scores give indirect evidence of knowledge of those practices under the tested configuration.",
+    "studyId": "shi-2026-normalized-use-case-traceability",
+    "citation": {
+      "locator": "Section IV-B, Tables IV and VII"
+    },
+    "method": "Use FTLR to score candidate links with cosine similarity, from file pairs or via finer requirement elements and code methods as specified. Use Qwen3-Max-Instruct to generate structured use cases with code context derived from existing reference links.",
+    "criteria": "Compare recovered requirement-to-code links with the named dataset references. Measure precision, recall and F1. The authors set no pass threshold.",
+    "outcome": "measured",
+    "result": "Precision/recall/F1: eTour 0.252/0.594/0.354, iTrust 0.305/0.402/0.347, EanciTrans 0.608/0.517/0.559, LibEST 0.445/0.912/0.598. F1 with original requirements: eTour 0.484, iTrust 0.252, EanciTrans 0.282, LibEST 0.534.",
+    "constraints": {
+      "Configuration": "element level, code-augmented CNL-B use cases, cosine similarity",
+      "Scope": "eTour, iTrust, EanciTrans and LibEST. EanciTrans requirements were translated from Italian to English."
+    },
+    "limitations": "Results depend on the project, input requirements, and link aggregation. Industrial-scale repositories were outside the evaluation. The exact FTLR release is unspecified. Existing reference links helped select code context for normalization. This comparison does not estimate recovery on an unlinked project."
+  },
+  {
+    "id": "ftlr-fine-grained-traceability-shi26-ftlr-element-raw-wmd-k1377",
+    "title": "FTLR on normalized requirements traceability (element level, original requirements, Word Mover’s Distance)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1377",
+    "variantId": "ftlr-fine-grained-traceability-shi26-ftlr-element-raw-wmd",
+    "alignment": "proxy",
+    "mappingRationale": "Recovering reference links between requirements and implementation exercises software traceability practices. Scores give indirect evidence of knowledge of those practices under the tested configuration.",
+    "studyId": "shi-2026-normalized-use-case-traceability",
+    "citation": {
+      "locator": "Section IV-B, Tables IV and VII"
+    },
+    "method": "Use FTLR to score candidate links with Word Mover’s Distance, from file pairs or via finer requirement elements and code methods as specified. Use the original requirements as input.",
+    "criteria": "Compare recovered requirement-to-code links with the named dataset references. Measure precision, recall and F1. The authors set no pass threshold.",
+    "outcome": "measured",
+    "result": "Precision/recall/F1: eTour 0.501/0.597/0.545, iTrust 0.285/0.206/0.239, EanciTrans 0.421/0.192/0.264, LibEST 0.700/0.034/0.065.",
+    "constraints": {
+      "Configuration": "element level, original requirements, Word Mover’s Distance",
+      "Scope": "eTour, iTrust, EanciTrans and LibEST. EanciTrans requirements were translated from Italian to English."
+    },
+    "limitations": "Results depend on the project, input requirements, and link aggregation. Industrial-scale repositories were outside the evaluation. The exact FTLR release is unspecified."
+  },
+  {
+    "id": "ftlr-fine-grained-traceability-shi26-ftlr-element-cnl-wmd-k1377",
+    "title": "FTLR on normalized requirements traceability (element level, requirements-only CNL-B use cases, Word Mover’s Distance)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1377",
+    "variantId": "ftlr-fine-grained-traceability-shi26-ftlr-element-cnl-wmd",
+    "alignment": "proxy",
+    "mappingRationale": "Recovering reference links between requirements and implementation exercises software traceability practices. Scores give indirect evidence of knowledge of those practices under the tested configuration.",
+    "studyId": "shi-2026-normalized-use-case-traceability",
+    "citation": {
+      "locator": "Section IV-B, Tables IV and VII"
+    },
+    "method": "Use FTLR to score candidate links with Word Mover’s Distance, from file pairs or via finer requirement elements and code methods as specified. Decompose and normalize requirements into controlled-language use cases with Qwen3-Max-Instruct.",
+    "criteria": "Compare recovered requirement-to-code links with the named dataset references. Measure precision, recall and F1. The authors set no pass threshold.",
+    "outcome": "measured",
+    "result": "Precision/recall/F1: eTour 0.294/0.588/0.392, iTrust 0.248/0.308/0.275, EanciTrans 0.526/0.358/0.426, LibEST 0.450/0.814/0.579. F1 with original requirements: eTour 0.545, iTrust 0.239, EanciTrans 0.264, LibEST 0.065.",
+    "constraints": {
+      "Configuration": "element level, requirements-only CNL-B use cases, Word Mover’s Distance",
+      "Scope": "eTour, iTrust, EanciTrans and LibEST. EanciTrans requirements were translated from Italian to English."
+    },
+    "limitations": "Results depend on the project, input requirements, and link aggregation. Industrial-scale repositories were outside the evaluation. The exact FTLR release is unspecified."
+  },
+  {
+    "id": "ftlr-fine-grained-traceability-shi26-ftlr-element-code-wmd-k1377",
+    "title": "FTLR on normalized requirements traceability (element level, code-augmented CNL-B use cases, Word Mover’s Distance)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1377",
+    "variantId": "ftlr-fine-grained-traceability-shi26-ftlr-element-code-wmd",
+    "alignment": "proxy",
+    "mappingRationale": "Recovering reference links between requirements and implementation exercises software traceability practices. Scores give indirect evidence of knowledge of those practices under the tested configuration.",
+    "studyId": "shi-2026-normalized-use-case-traceability",
+    "citation": {
+      "locator": "Section IV-B, Tables IV and VII"
+    },
+    "method": "Use FTLR to score candidate links with Word Mover’s Distance, from file pairs or via finer requirement elements and code methods as specified. Use Qwen3-Max-Instruct to generate structured use cases with code context derived from existing reference links.",
+    "criteria": "Compare recovered requirement-to-code links with the named dataset references. Measure precision, recall and F1. The authors set no pass threshold.",
+    "outcome": "measured",
+    "result": "Precision/recall/F1: eTour 0.238/0.714/0.357, iTrust 0.259/0.392/0.312, EanciTrans 0.529/0.624/0.573, LibEST 0.445/0.877/0.591. F1 with original requirements: eTour 0.545, iTrust 0.239, EanciTrans 0.264, LibEST 0.065.",
+    "constraints": {
+      "Configuration": "element level, code-augmented CNL-B use cases, Word Mover’s Distance",
+      "Scope": "eTour, iTrust, EanciTrans and LibEST. EanciTrans requirements were translated from Italian to English."
+    },
+    "limitations": "Results depend on the project, input requirements, and link aggregation. Industrial-scale repositories were outside the evaluation. The exact FTLR release is unspecified. Existing reference links helped select code context for normalization. This comparison does not estimate recovery on an unlinked project."
+  },
+  {
+    "id": "gpt-4o-shi26-lissa-file-raw-existence-k1377",
+    "title": "GPT-4o in LiSSA on normalized requirements traceability (file level, original requirements, existence-based aggregation)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1377",
+    "variantId": "gpt-4o-shi26-lissa-file-raw-existence",
+    "alignment": "proxy",
+    "mappingRationale": "Recovering reference links between requirements and implementation exercises software traceability practices. Scores give indirect evidence of knowledge of those practices under the tested configuration.",
+    "studyId": "shi-2026-normalized-use-case-traceability",
+    "citation": {
+      "locator": "Section IV-B, Tables V and VIII"
+    },
+    "method": "Retrieve LiSSA candidates with the all-MiniLM-L6-v2.onnx embedding model. Classify candidate links with the gpt-4o-2024-05-13 chain-of-thought prompt, then aggregate using the designated rule. Use the original requirements as input.",
+    "criteria": "Compare recovered requirement-to-code links with the named dataset references. Measure precision, recall and F1. The authors set no pass threshold.",
+    "outcome": "measured",
+    "result": "Precision/recall/F1: EanciTrans 0.280/0.171/0.212, eTour 0.521/0.523/0.522, iTrust 0.080/0.070/0.075.",
+    "constraints": {
+      "Configuration": "file level, original requirements, existence-based aggregation",
+      "Scope": "Java datasets eTour, iTrust and EanciTrans. EanciTrans requirements were translated from Italian to English."
+    },
+    "limitations": "Results depend on the project, input requirements, and link aggregation. Industrial-scale repositories were outside the evaluation. The numeric retrieval budget and API sampling settings are undisclosed. Section III-E excludes LibEST from LiSSA while some tables give file-level LibEST scores. These figures cover the Java datasets."
+  },
+  {
+    "id": "gpt-4o-shi26-lissa-file-cnl-existence-k1377",
+    "title": "GPT-4o in LiSSA on normalized requirements traceability (file level, requirements-only CNL-B use cases, existence-based aggregation)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1377",
+    "variantId": "gpt-4o-shi26-lissa-file-cnl-existence",
+    "alignment": "proxy",
+    "mappingRationale": "Recovering reference links between requirements and implementation exercises software traceability practices. Scores give indirect evidence of knowledge of those practices under the tested configuration.",
+    "studyId": "shi-2026-normalized-use-case-traceability",
+    "citation": {
+      "locator": "Section IV-B, Tables V and VIII"
+    },
+    "method": "Retrieve LiSSA candidates with the all-MiniLM-L6-v2.onnx embedding model. Classify candidate links with the gpt-4o-2024-05-13 chain-of-thought prompt, then aggregate using the designated rule. Decompose and normalize requirements into controlled-language use cases with Qwen3-Max-Instruct.",
+    "criteria": "Compare recovered requirement-to-code links with the named dataset references. Measure precision, recall and F1. The authors set no pass threshold.",
+    "outcome": "measured",
+    "result": "Precision/recall/F1: EanciTrans 0.694/0.212/0.324, eTour 0.469/0.523/0.495, iTrust 0.047/0.066/0.055. F1 with original requirements and existence-based aggregation: EanciTrans 0.212, eTour 0.522, iTrust 0.075.",
+    "constraints": {
+      "Configuration": "file level, requirements-only CNL-B use cases, existence-based aggregation",
+      "Scope": "Java datasets eTour, iTrust and EanciTrans. EanciTrans requirements were translated from Italian to English."
+    },
+    "limitations": "Results depend on the project, input requirements, and link aggregation. Industrial-scale repositories were outside the evaluation. The numeric retrieval budget and API sampling settings are undisclosed. Section III-E excludes LibEST from LiSSA while some tables give file-level LibEST scores. These figures cover the Java datasets."
+  },
+  {
+    "id": "gpt-4o-shi26-lissa-file-code-existence-k1377",
+    "title": "GPT-4o in LiSSA on normalized requirements traceability (file level, code-augmented CNL-B use cases, existence-based aggregation)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1377",
+    "variantId": "gpt-4o-shi26-lissa-file-code-existence",
+    "alignment": "proxy",
+    "mappingRationale": "Recovering reference links between requirements and implementation exercises software traceability practices. Scores give indirect evidence of knowledge of those practices under the tested configuration.",
+    "studyId": "shi-2026-normalized-use-case-traceability",
+    "citation": {
+      "locator": "Section IV-B, Tables V and VIII"
+    },
+    "method": "Retrieve LiSSA candidates with the all-MiniLM-L6-v2.onnx embedding model. Classify candidate links with the gpt-4o-2024-05-13 chain-of-thought prompt, then aggregate using the designated rule. Use Qwen3-Max-Instruct to generate structured use cases with code context derived from existing reference links.",
+    "criteria": "Compare recovered requirement-to-code links with the named dataset references. Measure precision, recall and F1. The authors set no pass threshold.",
+    "outcome": "measured",
+    "result": "Precision/recall/F1: EanciTrans 0.511/0.511/0.511, eTour 0.183/0.727/0.293, iTrust 0.022/0.259/0.041. F1 with original requirements and existence-based aggregation: EanciTrans 0.212, eTour 0.522, iTrust 0.075.",
+    "constraints": {
+      "Configuration": "file level, code-augmented CNL-B use cases, existence-based aggregation",
+      "Scope": "Java datasets eTour, iTrust and EanciTrans. EanciTrans requirements were translated from Italian to English."
+    },
+    "limitations": "Results depend on the project, input requirements, and link aggregation. Industrial-scale repositories were outside the evaluation. The numeric retrieval budget and API sampling settings are undisclosed. Section III-E excludes LibEST from LiSSA while some tables give file-level LibEST scores. These figures cover the Java datasets. Existing reference links helped select code context for normalization. This comparison does not estimate recovery on an unlinked project."
+  },
+  {
+    "id": "gpt-4o-shi26-lissa-file-cnl-coverage-k1377",
+    "title": "GPT-4o in LiSSA on normalized requirements traceability (file level, requirements-only CNL-B use cases, relative-coverage aggregation)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1377",
+    "variantId": "gpt-4o-shi26-lissa-file-cnl-coverage",
+    "alignment": "proxy",
+    "mappingRationale": "Recovering reference links between requirements and implementation exercises software traceability practices. Scores give indirect evidence of knowledge of those practices under the tested configuration.",
+    "studyId": "shi-2026-normalized-use-case-traceability",
+    "citation": {
+      "locator": "Section IV-B, Tables V and VIII"
+    },
+    "method": "Retrieve LiSSA candidates with the all-MiniLM-L6-v2.onnx embedding model. Classify candidate links with the gpt-4o-2024-05-13 chain-of-thought prompt, then aggregate using the designated rule. Decompose and normalize requirements into controlled-language use cases with Qwen3-Max-Instruct.",
+    "criteria": "Compare recovered requirement-to-code links with the named dataset references. Measure precision, recall and F1. The authors set no pass threshold.",
+    "outcome": "measured",
+    "result": "Precision/recall/F1: EanciTrans 0.694/0.212/0.324, eTour 0.488/0.510/0.498, iTrust 0.049/0.066/0.057. F1 with original requirements and existence-based aggregation: EanciTrans 0.212, eTour 0.522, iTrust 0.075.",
+    "constraints": {
+      "Configuration": "file level, requirements-only CNL-B use cases, relative-coverage aggregation",
+      "Scope": "Java datasets eTour, iTrust and EanciTrans. EanciTrans requirements were translated from Italian to English."
+    },
+    "limitations": "Results depend on the project, input requirements, and link aggregation. Industrial-scale repositories were outside the evaluation. The numeric retrieval budget and API sampling settings are undisclosed. Section III-E excludes LibEST from LiSSA while some tables give file-level LibEST scores. These figures cover the Java datasets."
+  },
+  {
+    "id": "gpt-4o-shi26-lissa-file-code-coverage-k1377",
+    "title": "GPT-4o in LiSSA on normalized requirements traceability (file level, code-augmented CNL-B use cases, relative-coverage aggregation)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1377",
+    "variantId": "gpt-4o-shi26-lissa-file-code-coverage",
+    "alignment": "proxy",
+    "mappingRationale": "Recovering reference links between requirements and implementation exercises software traceability practices. Scores give indirect evidence of knowledge of those practices under the tested configuration.",
+    "studyId": "shi-2026-normalized-use-case-traceability",
+    "citation": {
+      "locator": "Section IV-B, Tables V and VIII"
+    },
+    "method": "Retrieve LiSSA candidates with the all-MiniLM-L6-v2.onnx embedding model. Classify candidate links with the gpt-4o-2024-05-13 chain-of-thought prompt, then aggregate using the designated rule. Use Qwen3-Max-Instruct to generate structured use cases with code context derived from existing reference links.",
+    "criteria": "Compare recovered requirement-to-code links with the named dataset references. Measure precision, recall and F1. The authors set no pass threshold.",
+    "outcome": "measured",
+    "result": "Precision/recall/F1: EanciTrans 0.528/0.504/0.516, eTour 0.441/0.471/0.455, iTrust 0.059/0.192/0.091. F1 with original requirements and existence-based aggregation: EanciTrans 0.212, eTour 0.522, iTrust 0.075.",
+    "constraints": {
+      "Configuration": "file level, code-augmented CNL-B use cases, relative-coverage aggregation",
+      "Scope": "Java datasets eTour, iTrust and EanciTrans. EanciTrans requirements were translated from Italian to English."
+    },
+    "limitations": "Results depend on the project, input requirements, and link aggregation. Industrial-scale repositories were outside the evaluation. The numeric retrieval budget and API sampling settings are undisclosed. Section III-E excludes LibEST from LiSSA while some tables give file-level LibEST scores. These figures cover the Java datasets. Existing reference links helped select code context for normalization. This comparison does not estimate recovery on an unlinked project."
+  },
+  {
+    "id": "gpt-4o-shi26-lissa-element-raw-existence-k1377",
+    "title": "GPT-4o in LiSSA on normalized requirements traceability (element level, original requirements, existence-based aggregation)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1377",
+    "variantId": "gpt-4o-shi26-lissa-element-raw-existence",
+    "alignment": "proxy",
+    "mappingRationale": "Recovering reference links between requirements and implementation exercises software traceability practices. Scores give indirect evidence of knowledge of those practices under the tested configuration.",
+    "studyId": "shi-2026-normalized-use-case-traceability",
+    "citation": {
+      "locator": "Section IV-B, Tables V and IX"
+    },
+    "method": "Retrieve LiSSA candidates with the all-MiniLM-L6-v2.onnx embedding model. Classify candidate links with the gpt-4o-2024-05-13 chain-of-thought prompt, then aggregate using the designated rule. Use the original requirements as input.",
+    "criteria": "Compare recovered requirement-to-code links with the named dataset references. Measure precision, recall and F1. The authors set no pass threshold.",
+    "outcome": "measured",
+    "result": "Precision/recall/F1: EanciTrans 0.172/0.273/0.211, eTour 0.145/0.370/0.208, iTrust 0.229/0.381/0.286.",
+    "constraints": {
+      "Configuration": "element level, original requirements, existence-based aggregation",
+      "Scope": "Java datasets eTour, iTrust and EanciTrans. EanciTrans requirements were translated from Italian to English."
+    },
+    "limitations": "Results depend on the project, input requirements, and link aggregation. Industrial-scale repositories were outside the evaluation. The numeric retrieval budget and API sampling settings are undisclosed. Section III-E excludes LibEST from LiSSA while some tables give file-level LibEST scores. These figures cover the Java datasets."
+  },
+  {
+    "id": "gpt-4o-shi26-lissa-element-cnl-existence-k1377",
+    "title": "GPT-4o in LiSSA on normalized requirements traceability (element level, requirements-only CNL-B use cases, existence-based aggregation)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1377",
+    "variantId": "gpt-4o-shi26-lissa-element-cnl-existence",
+    "alignment": "proxy",
+    "mappingRationale": "Recovering reference links between requirements and implementation exercises software traceability practices. Scores give indirect evidence of knowledge of those practices under the tested configuration.",
+    "studyId": "shi-2026-normalized-use-case-traceability",
+    "citation": {
+      "locator": "Section IV-B, Tables V and IX"
+    },
+    "method": "Retrieve LiSSA candidates with the all-MiniLM-L6-v2.onnx embedding model. Classify candidate links with the gpt-4o-2024-05-13 chain-of-thought prompt, then aggregate using the designated rule. Decompose and normalize requirements into controlled-language use cases with Qwen3-Max-Instruct.",
+    "criteria": "Compare recovered requirement-to-code links with the named dataset references. Measure precision, recall and F1. The authors set no pass threshold.",
+    "outcome": "measured",
+    "result": "Precision/recall/F1: EanciTrans 0.466/0.376/0.416, eTour 0.141/0.458/0.216, iTrust 0.071/0.612/0.127. F1 with original requirements and existence-based aggregation: EanciTrans 0.211, eTour 0.208, iTrust 0.286.",
+    "constraints": {
+      "Configuration": "element level, requirements-only CNL-B use cases, existence-based aggregation",
+      "Scope": "Java datasets eTour, iTrust and EanciTrans. EanciTrans requirements were translated from Italian to English."
+    },
+    "limitations": "Results depend on the project, input requirements, and link aggregation. Industrial-scale repositories were outside the evaluation. The numeric retrieval budget and API sampling settings are undisclosed. Section III-E excludes LibEST from LiSSA while some tables give file-level LibEST scores. These figures cover the Java datasets."
+  },
+  {
+    "id": "gpt-4o-shi26-lissa-element-code-existence-k1377",
+    "title": "GPT-4o in LiSSA on normalized requirements traceability (element level, code-augmented CNL-B use cases, existence-based aggregation)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1377",
+    "variantId": "gpt-4o-shi26-lissa-element-code-existence",
+    "alignment": "proxy",
+    "mappingRationale": "Recovering reference links between requirements and implementation exercises software traceability practices. Scores give indirect evidence of knowledge of those practices under the tested configuration.",
+    "studyId": "shi-2026-normalized-use-case-traceability",
+    "citation": {
+      "locator": "Section IV-B, Tables V and IX"
+    },
+    "method": "Retrieve LiSSA candidates with the all-MiniLM-L6-v2.onnx embedding model. Classify candidate links with the gpt-4o-2024-05-13 chain-of-thought prompt, then aggregate using the designated rule. Use Qwen3-Max-Instruct to generate structured use cases with code context derived from existing reference links.",
+    "criteria": "Compare recovered requirement-to-code links with the named dataset references. Measure precision, recall and F1. The authors set no pass threshold.",
+    "outcome": "measured",
+    "result": "Precision/recall/F1: EanciTrans 0.341/0.743/0.468, eTour 0.088/0.519/0.151, iTrust 0.045/0.927/0.086. F1 with original requirements and existence-based aggregation: EanciTrans 0.211, eTour 0.208, iTrust 0.286.",
+    "constraints": {
+      "Configuration": "element level, code-augmented CNL-B use cases, existence-based aggregation",
+      "Scope": "Java datasets eTour, iTrust and EanciTrans. EanciTrans requirements were translated from Italian to English."
+    },
+    "limitations": "Results depend on the project, input requirements, and link aggregation. Industrial-scale repositories were outside the evaluation. The numeric retrieval budget and API sampling settings are undisclosed. Section III-E excludes LibEST from LiSSA while some tables give file-level LibEST scores. These figures cover the Java datasets. Existing reference links helped select code context for normalization. This comparison does not estimate recovery on an unlinked project."
+  },
+  {
+    "id": "gpt-4o-shi26-lissa-element-cnl-cascade-k1377",
+    "title": "GPT-4o in LiSSA on normalized requirements traceability (element level, requirements-only CNL-B use cases, multi-stage cascade aggregation)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1377",
+    "variantId": "gpt-4o-shi26-lissa-element-cnl-cascade",
+    "alignment": "proxy",
+    "mappingRationale": "Recovering reference links between requirements and implementation exercises software traceability practices. Scores give indirect evidence of knowledge of those practices under the tested configuration.",
+    "studyId": "shi-2026-normalized-use-case-traceability",
+    "citation": {
+      "locator": "Section IV-B, Tables V and IX"
+    },
+    "method": "Retrieve LiSSA candidates with the all-MiniLM-L6-v2.onnx embedding model. Classify candidate links with the gpt-4o-2024-05-13 chain-of-thought prompt, then aggregate using the designated rule. Decompose and normalize requirements into controlled-language use cases with Qwen3-Max-Instruct.",
+    "criteria": "Compare recovered requirement-to-code links with the named dataset references. Measure precision, recall and F1. The authors set no pass threshold.",
+    "outcome": "measured",
+    "result": "Precision/recall/F1: EanciTrans 0.466/0.376/0.416, eTour 0.183/0.409/0.253, iTrust 0.317/0.287/0.301. F1 with original requirements and existence-based aggregation: EanciTrans 0.211, eTour 0.208, iTrust 0.286.",
+    "constraints": {
+      "Configuration": "element level, requirements-only CNL-B use cases, multi-stage cascade aggregation",
+      "Scope": "Java datasets eTour, iTrust and EanciTrans. EanciTrans requirements were translated from Italian to English."
+    },
+    "limitations": "Results depend on the project, input requirements, and link aggregation. Industrial-scale repositories were outside the evaluation. The numeric retrieval budget and API sampling settings are undisclosed. Section III-E excludes LibEST from LiSSA while some tables give file-level LibEST scores. These figures cover the Java datasets."
+  },
+  {
+    "id": "gpt-4o-shi26-lissa-element-code-cascade-k1377",
+    "title": "GPT-4o in LiSSA on normalized requirements traceability (element level, code-augmented CNL-B use cases, multi-stage cascade aggregation)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1377",
+    "variantId": "gpt-4o-shi26-lissa-element-code-cascade",
+    "alignment": "proxy",
+    "mappingRationale": "Recovering reference links between requirements and implementation exercises software traceability practices. Scores give indirect evidence of knowledge of those practices under the tested configuration.",
+    "studyId": "shi-2026-normalized-use-case-traceability",
+    "citation": {
+      "locator": "Section IV-B, Tables V and IX"
+    },
+    "method": "Retrieve LiSSA candidates with the all-MiniLM-L6-v2.onnx embedding model. Classify candidate links with the gpt-4o-2024-05-13 chain-of-thought prompt, then aggregate using the designated rule. Use Qwen3-Max-Instruct to generate structured use cases with code context derived from existing reference links.",
+    "criteria": "Compare recovered requirement-to-code links with the named dataset references. Measure precision, recall and F1. The authors set no pass threshold.",
+    "outcome": "measured",
+    "result": "Precision/recall/F1: EanciTrans 0.341/0.743/0.468, eTour 0.273/0.231/0.250, iTrust 0.335/0.409/0.369. F1 with original requirements and existence-based aggregation: EanciTrans 0.211, eTour 0.208, iTrust 0.286.",
+    "constraints": {
+      "Configuration": "element level, code-augmented CNL-B use cases, multi-stage cascade aggregation",
+      "Scope": "Java datasets eTour, iTrust and EanciTrans. EanciTrans requirements were translated from Italian to English."
+    },
+    "limitations": "Results depend on the project, input requirements, and link aggregation. Industrial-scale repositories were outside the evaluation. The numeric retrieval budget and API sampling settings are undisclosed. Section III-E excludes LibEST from LiSSA while some tables give file-level LibEST scores. These figures cover the Java datasets. Existing reference links helped select code context for normalization. This comparison does not estimate recovery on an unlinked project."
+  },
+  {
+    "id": "ftlr-fine-grained-traceability-shi26-ftlr-file-technical-cosine-k1377",
+    "title": "FTLR on normalized requirements traceability (file level, technical-layer CNL-B use cases, cosine similarity)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1377",
+    "variantId": "ftlr-fine-grained-traceability-shi26-ftlr-file-technical-cosine",
+    "alignment": "proxy",
+    "mappingRationale": "Recovering reference links between requirements and implementation exercises software traceability practices. Scores give indirect evidence of knowledge of those practices under the tested configuration.",
+    "studyId": "shi-2026-normalized-use-case-traceability",
+    "citation": {
+      "locator": "Section VI-A, Tables X and XI"
+    },
+    "method": "Use FTLR to score candidate links with cosine similarity, from file pairs or via finer requirement elements and code methods as specified. Use a prompt that splits requirements by technical implementation layer.",
+    "criteria": "Compare recovered requirement-to-code links with the named dataset references. Measure precision, recall and F1. The authors set no pass threshold.",
+    "outcome": "measured",
+    "result": "Precision/recall/F1: EanciTrans 0.257/0.931/0.403, LibEST 0.315/0.995/0.478. F1 with business-logic splitting: EanciTrans 0.401, LibEST 0.473.",
+    "constraints": {
+      "Configuration": "file level, technical-layer CNL-B use cases, cosine similarity",
+      "Scope": "EanciTrans and LibEST."
+    },
+    "limitations": "Results depend on the project, input requirements, and link aggregation. Industrial-scale repositories were outside the evaluation. The exact FTLR release is unspecified. The alternative splitting prompts were evaluated on a subset of the main datasets."
+  },
+  {
+    "id": "gpt-4o-shi26-lissa-file-technical-coverage-k1377",
+    "title": "GPT-4o in LiSSA on normalized requirements traceability (file level, technical-layer CNL-B use cases, relative-coverage aggregation)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1377",
+    "variantId": "gpt-4o-shi26-lissa-file-technical-coverage",
+    "alignment": "proxy",
+    "mappingRationale": "Recovering reference links between requirements and implementation exercises software traceability practices. Scores give indirect evidence of knowledge of those practices under the tested configuration.",
+    "studyId": "shi-2026-normalized-use-case-traceability",
+    "citation": {
+      "locator": "Section VI-A, Tables X and XI"
+    },
+    "method": "Retrieve LiSSA candidates with the all-MiniLM-L6-v2.onnx embedding model. Classify candidate links with the gpt-4o-2024-05-13 chain-of-thought prompt, then aggregate using the designated rule. Use a prompt that splits requirements by technical implementation layer.",
+    "criteria": "Compare recovered requirement-to-code links with the named dataset references. Measure precision, recall and F1. The authors set no pass threshold.",
+    "outcome": "measured",
+    "result": "Precision/recall/F1: EanciTrans 0.657/0.243/0.355. F1 with business-logic splitting: EanciTrans 0.324.",
+    "constraints": {
+      "Configuration": "file level, technical-layer CNL-B use cases, relative-coverage aggregation",
+      "Scope": "EanciTrans, the Java project in this ablation."
+    },
+    "limitations": "Results depend on the project, input requirements, and link aggregation. Industrial-scale repositories were outside the evaluation. The numeric retrieval budget and API sampling settings are undisclosed. Section III-E excludes LibEST from LiSSA while some tables give file-level LibEST scores. These figures cover the Java datasets. The alternative splitting prompts were evaluated on a subset of the main datasets."
+  },
+  {
+    "id": "qwen3-max-shi26-cnl-b-requirements-t1562",
+    "title": "Qwen3-Max-Instruct on documenting requirements as structured use cases",
+    "niceVersion": "2.2.0",
+    "niceId": "T1562",
+    "variantId": "qwen3-max-shi26-cnl-b-requirements",
+    "alignment": "partial",
+    "mappingRationale": "Rewriting supplied system requirements as structured use-case documents covers a bounded part of documenting system requirements.",
+    "studyId": "shi-2026-normalized-use-case-traceability",
+    "citation": {
+      "locator": "Sections III-D, III-F and IV-A, Table II and Appendix A, Table XII"
+    },
+    "method": "Decompose requirements, generate CNL-B use cases, and apply automated format checks and manual review. Two reviewers independent of the authors evaluated a random sample against its source requirements.",
+    "criteria": "Rate fidelity to the original requirements, completeness of key logic, and format compliance on five-point scales. The authors give no benchmark-wide pass criterion.",
+    "outcome": "measured",
+    "result": "Reviewer A/B mean scores were 4.480/4.488 for fidelity, 4.477/4.423 for completeness and 4.768/4.815 for compliance. The reported Cohen’s kappa was 0.8323.",
+    "constraints": {
+      "Configuration": "Qwen3-Max-Instruct as named by the authors. The serving snapshot and sampling settings are undisclosed. Prompts were refined using eANCI examples and cross-checked on three model families.",
+      "Scope": "Audit sample of 60 generated outputs from a pool of 321, drawn from eTour, iTrust and LibEST."
+    },
+    "limitations": "The audit scores sampled outputs from one generation workflow. The studied process included prompt refinement and format validation. The paper does not report separate scores for the other models used to cross-check the prompts."
   }
 ]
