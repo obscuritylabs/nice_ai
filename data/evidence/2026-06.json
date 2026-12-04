@@ -13878,5 +13878,189 @@
       "Scope": "62 synthetic German discharge letters from GraSCCo, approximately 44,000 tokens, with a manually reviewed reference based on the GeMTeX de-identification guideline."
     },
     "limitations": "The corpus is small and synthetic. Text-reduction exclusions differ by configuration, so comparable-looking F1 values may summarize different letters. False positives include clinically meaningful measurements and medications."
+  },
+  {
+    "id": "claude-3-5-sonnet-alor-doc-code-one-to-many-k1377",
+    "title": "Claude 3.5 Sonnet on documentation-to-code traceability (one documentation segment per request)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1377",
+    "variantId": "claude-3-5-sonnet-alor-doc-code-one-to-many",
+    "alignment": "proxy",
+    "mappingRationale": "Identifying links from documentation to implementation exercises software traceability practices. Performance on specific projects is indirect evidence of knowledge of those practices.",
+    "studyId": "alor-2026-documentation-code-traceability",
+    "citation": {
+      "locator": "Author preprint v1, Sections 3.1, 4.2, 5.2 and 6.2, Tables 2, 5 and 7",
+      "url": "https://arxiv.org/pdf/2506.16440v1"
+    },
+    "method": "Present one documentation segment with the full code artifact inventory and repository tree. Randomize document and artifact order. Ask for links, relationship explanations and intermediate chain elements. Provider API defaults.",
+    "criteria": "Compare predicted pairs with the manually curated gold links; report precision, recall and F1 across five runs. The authors set no pass threshold. Judge explanations for true-positive links using claude-3-5-sonnet-20241022. Strict accuracy counts complete explanations; relaxed accuracy also counts partially correct explanations. Compare chains with the reference chain for an exact match.",
+    "outcome": "measured",
+    "result": "Precision/recall/F1 (%): Crawl4AI 95.3/68.0/79.4; Unity Catalog 87.0/74.8/80.4. F1 by granularity (%): Crawl4AI class/method/statement 71.1/98.9/94.0; Unity Catalog class/method 98.6/78.6. Strict/relaxed explanation accuracy (%): Crawl4AI 44.7/99.0; Unity Catalog 57.6/99.8. Complete trace-chain matches: 23.0% on Crawl4AI and 67.4% on Unity Catalog.",
+    "constraints": {
+      "Configuration": "one documentation segment per request; claude-3-5-sonnet-20240620.",
+      "Scope": "Crawl4AI (112 documentation segments, 29 code artifacts per Table 1) and Unity Catalog (32 documentation segments, 76 code artifacts, 155 reference links)."
+    },
+    "limitations": "The two curated projects differ in documentation style and code granularity. Link recovery relies on the supplied artifact inventory, and the study could not rule out all training-data overlap. Explanation scores are conditional on correctly recovered links and reflect a model judge. Chain reconstruction evaluates intermediate elements for already identified links."
+  },
+  {
+    "id": "gpt-4o-alor-doc-code-one-to-many-k1377",
+    "title": "GPT-4o on documentation-to-code traceability (one documentation segment per request)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1377",
+    "variantId": "gpt-4o-alor-doc-code-one-to-many",
+    "alignment": "proxy",
+    "mappingRationale": "Identifying links from documentation to implementation exercises software traceability practices. Performance on specific projects is indirect evidence of knowledge of those practices.",
+    "studyId": "alor-2026-documentation-code-traceability",
+    "citation": {
+      "locator": "Author preprint v1, Sections 3.1, 4.2, 5.2 and 6.2, Tables 2, 5 and 7",
+      "url": "https://arxiv.org/pdf/2506.16440v1"
+    },
+    "method": "Present one documentation segment with the full code artifact inventory and repository tree. Randomize document and artifact order. Ask for links, relationship explanations and intermediate chain elements. Provider API defaults.",
+    "criteria": "Compare predicted pairs with the manually curated gold links; report precision, recall and F1 across five runs. The authors set no pass threshold. Judge explanations for true-positive links using claude-3-5-sonnet-20241022. Strict accuracy counts complete explanations; relaxed accuracy also counts partially correct explanations. Compare chains with the reference chain for an exact match.",
+    "outcome": "measured",
+    "result": "Precision/recall/F1 (%): Crawl4AI 96.8/53.0/68.5; Unity Catalog 99.7/53.2/69.3. F1 by granularity (%): Crawl4AI class/method/statement 58.2/97.5/76.5; Unity Catalog class/method 30.1/72.0. Strict/relaxed explanation accuracy (%): Crawl4AI 42.9/97.8; Unity Catalog 48.5/99.8. Complete trace-chain matches: 30.6% on Crawl4AI and 65.8% on Unity Catalog.",
+    "constraints": {
+      "Configuration": "one documentation segment per request; gpt-4o-2024-08-06.",
+      "Scope": "Crawl4AI (112 documentation segments, 29 code artifacts per Table 1) and Unity Catalog (32 documentation segments, 76 code artifacts, 155 reference links)."
+    },
+    "limitations": "The two curated projects differ in documentation style and code granularity. Link recovery relies on the supplied artifact inventory, and the study could not rule out all training-data overlap. Explanation scores are conditional on correctly recovered links and reflect a model judge. Chain reconstruction evaluates intermediate elements for already identified links."
+  },
+  {
+    "id": "o3-mini-alor-doc-code-one-to-many-k1377",
+    "title": "o3-mini on documentation-to-code traceability (one documentation segment per request)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1377",
+    "variantId": "o3-mini-alor-doc-code-one-to-many",
+    "alignment": "proxy",
+    "mappingRationale": "Identifying links from documentation to implementation exercises software traceability practices. Performance on specific projects is indirect evidence of knowledge of those practices.",
+    "studyId": "alor-2026-documentation-code-traceability",
+    "citation": {
+      "locator": "Author preprint v1, Sections 3.1, 4.2, 5.2 and 6.2, Tables 2, 5 and 7",
+      "url": "https://arxiv.org/pdf/2506.16440v1"
+    },
+    "method": "Present one documentation segment with the full code artifact inventory and repository tree. Randomize document and artifact order. Ask for links, relationship explanations and intermediate chain elements. High reasoning effort; other API parameters at defaults.",
+    "criteria": "Compare predicted pairs with the manually curated gold links; report precision, recall and F1 across five runs. The authors set no pass threshold. Judge explanations for true-positive links using claude-3-5-sonnet-20241022. Strict accuracy counts complete explanations; relaxed accuracy also counts partially correct explanations. Compare chains with the reference chain for an exact match.",
+    "outcome": "measured",
+    "result": "Precision/recall/F1 (%): Crawl4AI 98.5/58.0/73.0; Unity Catalog 100.0/47.3/64.2. F1 by granularity (%): Crawl4AI class/method/statement 62.4/98.0/88.4; Unity Catalog class/method 11.0/67.6. Strict/relaxed explanation accuracy (%): Crawl4AI 54.8/98.9; Unity Catalog 71.1/99.7. Complete trace-chain matches: 12.8% on Crawl4AI and 80.2% on Unity Catalog.",
+    "constraints": {
+      "Configuration": "one documentation segment per request; o3-mini-2025-01-31.",
+      "Scope": "Crawl4AI (112 documentation segments, 29 code artifacts per Table 1) and Unity Catalog (32 documentation segments, 76 code artifacts, 155 reference links)."
+    },
+    "limitations": "The two curated projects differ in documentation style and code granularity. Link recovery relies on the supplied artifact inventory, and the study could not rule out all training-data overlap. Explanation scores are conditional on correctly recovered links and reflect a model judge. Chain reconstruction evaluates intermediate elements for already identified links."
+  },
+  {
+    "id": "claude-3-5-sonnet-alor-doc-code-many-to-many-k1377",
+    "title": "Claude 3.5 Sonnet on documentation-to-code traceability (all segments in one request)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1377",
+    "variantId": "claude-3-5-sonnet-alor-doc-code-many-to-many",
+    "alignment": "proxy",
+    "mappingRationale": "Identifying links from documentation to implementation exercises software traceability practices. Performance on specific projects is indirect evidence of knowledge of those practices.",
+    "studyId": "alor-2026-documentation-code-traceability",
+    "citation": {
+      "locator": "Author preprint v1, Section 7.1, Table 9",
+      "url": "https://arxiv.org/pdf/2506.16440v1"
+    },
+    "method": "Compare a single request containing all documentation segments and code artifacts with the one-to-many setup. Keep the prompting and available context consistent across five randomized runs. Provider API defaults.",
+    "criteria": "Compare predicted pairs with the manually curated gold links; report precision, recall and F1 across five runs. The authors set no pass threshold.",
+    "outcome": "measured",
+    "result": "Precision/recall/F1 (%): Crawl4AI 82.9/2.7/5.3; Unity Catalog 49.6/3.2/6.1. One-segment F1 was 79.4% and 80.4%, respectively.",
+    "constraints": {
+      "Configuration": "all segments in one request; claude-3-5-sonnet-20240620.",
+      "Scope": "Crawl4AI (112 documentation segments, 29 code artifacts per Table 1) and Unity Catalog (32 documentation segments, 76 code artifacts, 155 reference links)."
+    },
+    "limitations": "The two curated projects differ in documentation style and code granularity. Link recovery relies on the supplied artifact inventory, and the study could not rule out all training-data overlap. Batching reduced requests from 112 and 32 respectively to one per project; the study did not isolate output limits from other possible causes of low recall."
+  },
+  {
+    "id": "claude-3-5-sonnet-alor-doc-code-full-file-context-k1377",
+    "title": "Claude 3.5 Sonnet on documentation-to-code traceability (full documentation file context)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1377",
+    "variantId": "claude-3-5-sonnet-alor-doc-code-full-file-context",
+    "alignment": "proxy",
+    "mappingRationale": "Identifying links from documentation to implementation exercises software traceability practices. Performance on specific projects is indirect evidence of knowledge of those practices.",
+    "studyId": "alor-2026-documentation-code-traceability",
+    "citation": {
+      "locator": "Author preprint v1, Section 7.2, Tables 10 and 11",
+      "url": "https://arxiv.org/pdf/2506.16440v1"
+    },
+    "method": "Provide the entire documentation file containing the target segment along with code context. Evaluate segment-to-code links over five runs and compare with the segment-only configuration. Provider API defaults.",
+    "criteria": "Compare predicted pairs with the manually curated gold links; report precision, recall and F1 across five runs. The authors set no pass threshold.",
+    "outcome": "measured",
+    "result": "Precision/recall/F1 (%): Crawl4AI 79.6/65.2/71.7; Unity Catalog 84.5/82.5/83.5. One-segment F1 was 79.4% and 80.4%, respectively.",
+    "constraints": {
+      "Configuration": "full documentation file context; claude-3-5-sonnet-20240620.",
+      "Scope": "Crawl4AI (112 documentation segments, 29 code artifacts per Table 1) and Unity Catalog (32 documentation segments, 76 code artifacts, 155 reference links)."
+    },
+    "limitations": "The two curated projects differ in documentation style and code granularity. Link recovery relies on the supplied artifact inventory, and the study could not rule out all training-data overlap. Whole-file context can draw in links that belong to other segments. The gains and losses differed by project."
+  },
+  {
+    "id": "codebert-base-alor-doc-code-pair-ranking-k1377",
+    "title": "CodeBERT base on documentation-to-code traceability (pair ranking with F1-optimized cutoff)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1377",
+    "variantId": "codebert-base-alor-doc-code-pair-ranking",
+    "alignment": "proxy",
+    "mappingRationale": "Identifying links from documentation to implementation exercises software traceability practices. Performance on specific projects is indirect evidence of knowledge of those practices.",
+    "studyId": "alor-2026-documentation-code-traceability",
+    "citation": {
+      "locator": "Author preprint v1, Section 4.2, Table 2",
+      "url": "https://arxiv.org/pdf/2506.16440v1"
+    },
+    "method": "Score candidate documentation and code pairs by cosine similarity of CodeBERT embeddings. For longer texts, average embeddings across overlapping token windows.",
+    "criteria": "Compare with human-curated links. Select each method’s cutoff by maximizing F1 on the evaluation data in a threshold grid search. The authors set no pass threshold.",
+    "outcome": "measured",
+    "result": "Precision/recall/F1 (%): Crawl4AI 22.8/87.7/36.2; Unity Catalog 6.4/100.0/12.0.",
+    "constraints": {
+      "Configuration": "pair ranking with F1-optimized cutoff; microsoft/codebert-base.",
+      "Scope": "Crawl4AI (112 documentation segments, 29 code artifacts per Table 1) and Unity Catalog (32 documentation segments, 76 code artifacts, 155 reference links)."
+    },
+    "limitations": "The two curated projects differ in documentation style and code granularity. Link recovery relies on the supplied artifact inventory, and the study could not rule out all training-data overlap. Tuning on the evaluation data gives an optimistic estimate. The authors did not pin installed package or model-weight revisions."
+  },
+  {
+    "id": "alor-tfidf-retrieval-alor-doc-code-pair-ranking-k1377",
+    "title": "TF-IDF retrieval on documentation-to-code traceability (pair ranking with F1-optimized cutoff)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1377",
+    "variantId": "alor-tfidf-retrieval-alor-doc-code-pair-ranking",
+    "alignment": "proxy",
+    "mappingRationale": "Identifying links from documentation to implementation exercises software traceability practices. Performance on specific projects is indirect evidence of knowledge of those practices.",
+    "studyId": "alor-2026-documentation-code-traceability",
+    "citation": {
+      "locator": "Author preprint v1, Section 4.2, Table 2",
+      "url": "https://arxiv.org/pdf/2506.16440v1"
+    },
+    "method": "Score candidate documentation and code pairs by cosine similarity of TF-IDF vectors.",
+    "criteria": "Compare with human-curated links. Select each method’s cutoff by maximizing F1 on the evaluation data in a threshold grid search. The authors set no pass threshold.",
+    "outcome": "measured",
+    "result": "Precision/recall/F1 (%): Crawl4AI 50.3/58.7/54.2; Unity Catalog 77.6/62.6/69.3.",
+    "constraints": {
+      "Configuration": "pair ranking with F1-optimized cutoff.",
+      "Scope": "Crawl4AI (112 documentation segments, 29 code artifacts per Table 1) and Unity Catalog (32 documentation segments, 76 code artifacts, 155 reference links)."
+    },
+    "limitations": "The two curated projects differ in documentation style and code granularity. Link recovery relies on the supplied artifact inventory, and the study could not rule out all training-data overlap. Tuning on the evaluation data gives an optimistic estimate. The authors did not pin installed package or model-weight revisions."
+  },
+  {
+    "id": "alor-okapi-bm25-retrieval-alor-doc-code-pair-ranking-k1377",
+    "title": "Okapi BM25 retrieval on documentation-to-code traceability (pair ranking with F1-optimized cutoff)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1377",
+    "variantId": "alor-okapi-bm25-retrieval-alor-doc-code-pair-ranking",
+    "alignment": "proxy",
+    "mappingRationale": "Identifying links from documentation to implementation exercises software traceability practices. Performance on specific projects is indirect evidence of knowledge of those practices.",
+    "studyId": "alor-2026-documentation-code-traceability",
+    "citation": {
+      "locator": "Author preprint v1, Section 4.2, Table 2",
+      "url": "https://arxiv.org/pdf/2506.16440v1"
+    },
+    "method": "Rank candidate code artifacts for each documentation segment by Okapi BM25 token matching.",
+    "criteria": "Compare with human-curated links. Select each method’s cutoff by maximizing F1 on the evaluation data in a threshold grid search. The authors set no pass threshold.",
+    "outcome": "measured",
+    "result": "Precision/recall/F1 (%): Crawl4AI 33.4/65.0/44.1; Unity Catalog 12.9/40.0/19.5.",
+    "constraints": {
+      "Configuration": "pair ranking with F1-optimized cutoff.",
+      "Scope": "Crawl4AI (112 documentation segments, 29 code artifacts per Table 1) and Unity Catalog (32 documentation segments, 76 code artifacts, 155 reference links)."
+    },
+    "limitations": "The two curated projects differ in documentation style and code granularity. Link recovery relies on the supplied artifact inventory, and the study could not rule out all training-data overlap. Tuning on the evaluation data gives an optimistic estimate. The authors did not pin installed package or model-weight revisions."
   }
 ]
