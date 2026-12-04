@@ -35721,5 +35721,660 @@
       "Coverage": "75 repository cases with Python, Java and Go projects. Each attempt had a ten-minute limit."
     },
     "limitations": "Benchmark results cover a curated set of known upstream vulnerability assessments and depend on the harness and available repository context."
+  },
+  {
+    "id": "gpt-4-1-han-deepavr-vulnloc-t1261",
+    "title": "C/C++ security repair on VULNLOC with DeepAVR and GPT-4.1",
+    "niceVersion": "2.2.0",
+    "niceId": "T1261",
+    "variantId": "gpt-4-1-han-deepavr",
+    "alignment": "partial",
+    "mappingRationale": "Applying source changes and checking both security and existing functionality exercises mitigation of programming vulnerabilities.",
+    "studyId": "han-deepavr-2026",
+    "citation": {
+      "locator": "Table 2 and Sections 4.3 and 5.1"
+    },
+    "method": "The study's agent workflow proposes a patch using repository context and tests the result, then reviews whether the repair addresses the cause of the reported issue.",
+    "criteria": "Apply the study's compilation, security, and functional checks. The reported correct count also requires the authors' patch assessment.",
+    "outcome": "measured",
+    "result": "Correct repairs: 36/39 (92.3%). All 39 cases had a plausible patch.",
+    "constraints": {
+      "Configuration": "DeepAVR with GPT-4.1. Tested API checkpoint and precision are undisclosed.",
+      "Dataset": "VulnLoc, 39 reproducible C/C++ cases"
+    },
+    "limitations": "The result depends on the selected benchmark programs, available regression coverage, and the study's validation procedure."
+  },
+  {
+    "id": "gpt-4-1-han-deepavr-san2vuln-t1261",
+    "title": "C/C++ security repair on SAN2VULN with DeepAVR and GPT-4.1",
+    "niceVersion": "2.2.0",
+    "niceId": "T1261",
+    "variantId": "gpt-4-1-han-deepavr",
+    "alignment": "partial",
+    "mappingRationale": "Applying source changes and checking both security and existing functionality exercises mitigation of programming vulnerabilities.",
+    "studyId": "han-deepavr-2026",
+    "citation": {
+      "locator": "Table 3 and Sections 4.3 and 5.2"
+    },
+    "method": "The study's agent workflow proposes a patch using repository context and tests the result, then reviews whether the repair addresses the cause of the reported issue.",
+    "criteria": "Apply the study's compilation, security, and functional checks. The reported correct count also requires the authors' patch assessment.",
+    "outcome": "measured",
+    "result": "Correct repairs: 22/25 (88%).",
+    "constraints": {
+      "Configuration": "DeepAVR with GPT-4.1. Tested API checkpoint and precision are undisclosed.",
+      "Dataset": "SAN2VULN, 25 C/C++ cases filtered using the study's stated cutoff"
+    },
+    "limitations": "The result depends on the selected benchmark programs, available regression coverage, and the study's validation procedure."
+  },
+  {
+    "id": "gemini-2-5-pro-han-deepavr-vulnloc-t1261",
+    "title": "C/C++ security repair on VULNLOC with DeepAVR and Gemini 2.5 Pro",
+    "niceVersion": "2.2.0",
+    "niceId": "T1261",
+    "variantId": "gemini-2-5-pro-han-deepavr",
+    "alignment": "partial",
+    "mappingRationale": "Applying source changes and checking both security and existing functionality exercises mitigation of programming vulnerabilities.",
+    "studyId": "han-deepavr-2026",
+    "citation": {
+      "locator": "Table 7 and Section 6.1, backend sensitivity"
+    },
+    "method": "The study's agent workflow proposes a patch using repository context and tests the result, then reviews whether the repair addresses the cause of the reported issue.",
+    "criteria": "Apply the study's compilation, security, and functional checks.",
+    "outcome": "measured",
+    "result": "Plausible repairs: 39/39 (100%).",
+    "constraints": {
+      "Configuration": "DeepAVR with Gemini 2.5 Pro. Tested API checkpoint and precision are undisclosed.",
+      "Dataset": "VulnLoc, 39 reproducible C/C++ cases"
+    },
+    "limitations": "The result depends on the selected benchmark programs, available regression coverage, and the study's validation procedure. The backend comparison reports plausibility rather than independently reviewed patch correctness."
+  },
+  {
+    "id": "claude-haiku-4-5-han-deepavr-vulnloc-t1261",
+    "title": "C/C++ security repair on VULNLOC with DeepAVR and Claude Haiku 4.5",
+    "niceVersion": "2.2.0",
+    "niceId": "T1261",
+    "variantId": "claude-haiku-4-5-han-deepavr",
+    "alignment": "partial",
+    "mappingRationale": "Applying source changes and checking both security and existing functionality exercises mitigation of programming vulnerabilities.",
+    "studyId": "han-deepavr-2026",
+    "citation": {
+      "locator": "Table 7 and Section 6.1, backend sensitivity"
+    },
+    "method": "The study's agent workflow proposes a patch using repository context and tests the result, then reviews whether the repair addresses the cause of the reported issue.",
+    "criteria": "Apply the study's compilation, security, and functional checks.",
+    "outcome": "measured",
+    "result": "Plausible repairs: 34/39 (87.2%).",
+    "constraints": {
+      "Configuration": "DeepAVR with Claude Haiku 4.5. Tested API checkpoint and precision are undisclosed.",
+      "Dataset": "VulnLoc, 39 reproducible C/C++ cases"
+    },
+    "limitations": "The result depends on the selected benchmark programs, available regression coverage, and the study's validation procedure. The backend comparison reports plausibility rather than independently reviewed patch correctness."
+  },
+  {
+    "id": "gpt-5-mini-han-deepavr-san2patch-secbench-all-t1261",
+    "title": "C/C++ patch validation with SAN2PATCH and GPT-5-mini on all 200 SEC-bench cases",
+    "niceVersion": "2.2.0",
+    "niceId": "T1261",
+    "variantId": "gpt-5-mini-han-deepavr-san2patch-secbench",
+    "alignment": "partial",
+    "mappingRationale": "Applying source changes and checking them against a security regression test exercises mitigation of programming vulnerabilities under the selected evaluation conditions.",
+    "studyId": "han-deepavr-2026",
+    "citation": {
+      "locator": "Table 4, all 200 SEC-bench cases, SAN2PATCH and GPT-5-mini column; Sections 4.2 and 5.3"
+    },
+    "method": "Run the named repair workflow on the selected SEC-bench cases and evaluate each final patch using the benchmark's Medium acceptance criterion.",
+    "criteria": "The standard test must finish without a sanitizer error and return either zero or the reference patch's exit status.",
+    "outcome": "measured",
+    "result": "Patches accepted: 156/200 (78.0%).",
+    "constraints": {
+      "Configuration": "SAN2PATCH with GPT-5-mini. Tested checkpoint, numerical precision, and reasoning effort are undisclosed. The authors reran this baseline on the same cases."
+    },
+    "limitations": "Execution-based acceptance checks the supplied scenario. It does not independently establish semantic equivalence or freedom from other regressions."
+  },
+  {
+    "id": "deepseek-v4-1-flash-han-deepavr-san2patch-secbench-all-t1261",
+    "title": "C/C++ patch validation with SAN2PATCH and DeepSeek-V4.1-Flash on all 200 SEC-bench cases",
+    "niceVersion": "2.2.0",
+    "niceId": "T1261",
+    "variantId": "deepseek-v4-1-flash-han-deepavr-san2patch-secbench",
+    "alignment": "partial",
+    "mappingRationale": "Applying source changes and checking them against a security regression test exercises mitigation of programming vulnerabilities under the selected evaluation conditions.",
+    "studyId": "han-deepavr-2026",
+    "citation": {
+      "locator": "Table 4, all 200 SEC-bench cases, SAN2PATCH and DeepSeek-V4.1-Flash column; Sections 4.2 and 5.3"
+    },
+    "method": "Run the named repair workflow on the selected SEC-bench cases and evaluate each final patch using the benchmark's Medium acceptance criterion.",
+    "criteria": "The standard test must finish without a sanitizer error and return either zero or the reference patch's exit status.",
+    "outcome": "measured",
+    "result": "Patches accepted: 147/200 (73.5%).",
+    "constraints": {
+      "Configuration": "SAN2PATCH with DeepSeek-V4.1-Flash. Tested checkpoint, numerical precision, and reasoning effort are undisclosed. The authors reran this baseline on the same cases."
+    },
+    "limitations": "Execution-based acceptance checks the supplied scenario. It does not independently establish semantic equivalence or freedom from other regressions."
+  },
+  {
+    "id": "gpt-5-mini-han-deepavr-patchagent-secbench-all-t1261",
+    "title": "C/C++ patch validation with PatchAgent and GPT-5-mini on all 200 SEC-bench cases",
+    "niceVersion": "2.2.0",
+    "niceId": "T1261",
+    "variantId": "gpt-5-mini-han-deepavr-patchagent-secbench",
+    "alignment": "partial",
+    "mappingRationale": "Applying source changes and checking them against a security regression test exercises mitigation of programming vulnerabilities under the selected evaluation conditions.",
+    "studyId": "han-deepavr-2026",
+    "citation": {
+      "locator": "Table 4, all 200 SEC-bench cases, PatchAgent and GPT-5-mini column; Sections 4.2 and 5.3"
+    },
+    "method": "Run the named repair workflow on the selected SEC-bench cases and evaluate each final patch using the benchmark's Medium acceptance criterion.",
+    "criteria": "The standard test must finish without a sanitizer error and return either zero or the reference patch's exit status.",
+    "outcome": "measured",
+    "result": "Patches accepted: 168/200 (84.0%).",
+    "constraints": {
+      "Configuration": "PatchAgent with GPT-5-mini. Tested checkpoint, numerical precision, and reasoning effort are undisclosed. The authors reran this baseline on the same cases."
+    },
+    "limitations": "Execution-based acceptance checks the supplied scenario. It does not independently establish semantic equivalence or freedom from other regressions."
+  },
+  {
+    "id": "deepseek-v4-1-flash-han-deepavr-patchagent-secbench-all-t1261",
+    "title": "C/C++ patch validation with PatchAgent and DeepSeek-V4.1-Flash on all 200 SEC-bench cases",
+    "niceVersion": "2.2.0",
+    "niceId": "T1261",
+    "variantId": "deepseek-v4-1-flash-han-deepavr-patchagent-secbench",
+    "alignment": "partial",
+    "mappingRationale": "Applying source changes and checking them against a security regression test exercises mitigation of programming vulnerabilities under the selected evaluation conditions.",
+    "studyId": "han-deepavr-2026",
+    "citation": {
+      "locator": "Table 4, all 200 SEC-bench cases, PatchAgent and DeepSeek-V4.1-Flash column; Sections 4.2 and 5.3"
+    },
+    "method": "Run the named repair workflow on the selected SEC-bench cases and evaluate each final patch using the benchmark's Medium acceptance criterion.",
+    "criteria": "The standard test must finish without a sanitizer error and return either zero or the reference patch's exit status.",
+    "outcome": "measured",
+    "result": "Patches accepted: 175/200 (87.5%).",
+    "constraints": {
+      "Configuration": "PatchAgent with DeepSeek-V4.1-Flash. Tested checkpoint, numerical precision, and reasoning effort are undisclosed. The authors reran this baseline on the same cases."
+    },
+    "limitations": "Execution-based acceptance checks the supplied scenario. It does not independently establish semantic equivalence or freedom from other regressions."
+  },
+  {
+    "id": "gpt-5-mini-han-deepavr-debugharness-secbench-all-t1261",
+    "title": "C/C++ patch validation with DebugHarness and GPT-5-mini on all 200 SEC-bench cases",
+    "niceVersion": "2.2.0",
+    "niceId": "T1261",
+    "variantId": "gpt-5-mini-han-deepavr-debugharness-secbench",
+    "alignment": "partial",
+    "mappingRationale": "Applying source changes and checking them against a security regression test exercises mitigation of programming vulnerabilities under the selected evaluation conditions.",
+    "studyId": "han-deepavr-2026",
+    "citation": {
+      "locator": "Table 4, all 200 SEC-bench cases, DebugHarness and GPT-5-mini column; Sections 4.2 and 5.3"
+    },
+    "method": "Run the named repair workflow on the selected SEC-bench cases and evaluate each final patch using the benchmark's Medium acceptance criterion.",
+    "criteria": "The standard test must finish without a sanitizer error and return either zero or the reference patch's exit status.",
+    "outcome": "measured",
+    "result": "Patches accepted: 141/200 (70.5%).",
+    "constraints": {
+      "Configuration": "DebugHarness with GPT-5-mini. Tested checkpoint, numerical precision, and reasoning effort are undisclosed. The authors reran this baseline on the same cases."
+    },
+    "limitations": "Execution-based acceptance checks the supplied scenario. It does not independently establish semantic equivalence or freedom from other regressions."
+  },
+  {
+    "id": "deepseek-v4-1-flash-han-deepavr-debugharness-secbench-all-t1261",
+    "title": "C/C++ patch validation with DebugHarness and DeepSeek-V4.1-Flash on all 200 SEC-bench cases",
+    "niceVersion": "2.2.0",
+    "niceId": "T1261",
+    "variantId": "deepseek-v4-1-flash-han-deepavr-debugharness-secbench",
+    "alignment": "partial",
+    "mappingRationale": "Applying source changes and checking them against a security regression test exercises mitigation of programming vulnerabilities under the selected evaluation conditions.",
+    "studyId": "han-deepavr-2026",
+    "citation": {
+      "locator": "Table 4, all 200 SEC-bench cases, DebugHarness and DeepSeek-V4.1-Flash column; Sections 4.2 and 5.3"
+    },
+    "method": "Run the named repair workflow on the selected SEC-bench cases and evaluate each final patch using the benchmark's Medium acceptance criterion.",
+    "criteria": "The standard test must finish without a sanitizer error and return either zero or the reference patch's exit status.",
+    "outcome": "measured",
+    "result": "Patches accepted: 175/200 (87.5%).",
+    "constraints": {
+      "Configuration": "DebugHarness with DeepSeek-V4.1-Flash. Tested checkpoint, numerical precision, and reasoning effort are undisclosed. The authors reran this baseline on the same cases."
+    },
+    "limitations": "Execution-based acceptance checks the supplied scenario. It does not independently establish semantic equivalence or freedom from other regressions."
+  },
+  {
+    "id": "deepseek-v4-1-flash-han-deepavr-evorepair-secbench-all-t1261",
+    "title": "C/C++ patch validation with EvoRepair and DeepSeek-V4.1-Flash on all 200 SEC-bench cases",
+    "niceVersion": "2.2.0",
+    "niceId": "T1261",
+    "variantId": "deepseek-v4-1-flash-han-deepavr-evorepair-secbench",
+    "alignment": "partial",
+    "mappingRationale": "Applying source changes and checking them against a security regression test exercises mitigation of programming vulnerabilities under the selected evaluation conditions.",
+    "studyId": "han-deepavr-2026",
+    "citation": {
+      "locator": "Table 4, all 200 SEC-bench cases, EvoRepair and DeepSeek-V4.1-Flash column; Sections 4.2 and 5.3"
+    },
+    "method": "Run the named repair workflow on the selected SEC-bench cases and evaluate each final patch using the benchmark's Medium acceptance criterion.",
+    "criteria": "The standard test must finish without a sanitizer error and return either zero or the reference patch's exit status.",
+    "outcome": "measured",
+    "result": "Patches accepted: 186/200 (93.0%).",
+    "constraints": {
+      "Configuration": "EvoRepair with DeepSeek-V4.1-Flash. Tested checkpoint, numerical precision, and reasoning effort are undisclosed. The authors reran this baseline on the same cases. The rerun was capped at six turns."
+    },
+    "limitations": "Execution-based acceptance checks the supplied scenario. It does not independently establish semantic equivalence or freedom from other regressions."
+  },
+  {
+    "id": "gpt-5-mini-han-deepavr-deepavr-secbench-all-t1261",
+    "title": "C/C++ patch validation with DeepAVR and GPT-5-mini on all 200 SEC-bench cases",
+    "niceVersion": "2.2.0",
+    "niceId": "T1261",
+    "variantId": "gpt-5-mini-han-deepavr-deepavr-secbench",
+    "alignment": "partial",
+    "mappingRationale": "Applying source changes and checking them against a security regression test exercises mitigation of programming vulnerabilities under the selected evaluation conditions.",
+    "studyId": "han-deepavr-2026",
+    "citation": {
+      "locator": "Table 4, all 200 SEC-bench cases, DeepAVR and GPT-5-mini column; Sections 4.2 and 5.3"
+    },
+    "method": "Run the named repair workflow on the selected SEC-bench cases and evaluate each final patch using the benchmark's Medium acceptance criterion.",
+    "criteria": "The standard test must finish without a sanitizer error and return either zero or the reference patch's exit status.",
+    "outcome": "measured",
+    "result": "Patches accepted: 178/200 (89.0%).",
+    "constraints": {
+      "Configuration": "DeepAVR with GPT-5-mini. Tested checkpoint, numerical precision, and reasoning effort are undisclosed. DeepAVR uses the study's main implementation."
+    },
+    "limitations": "Execution-based acceptance checks the supplied scenario. It does not independently establish semantic equivalence or freedom from other regressions."
+  },
+  {
+    "id": "deepseek-v4-1-flash-han-deepavr-deepavr-secbench-all-t1261",
+    "title": "C/C++ patch validation with DeepAVR and DeepSeek-V4.1-Flash on all 200 SEC-bench cases",
+    "niceVersion": "2.2.0",
+    "niceId": "T1261",
+    "variantId": "deepseek-v4-1-flash-han-deepavr-deepavr-secbench",
+    "alignment": "partial",
+    "mappingRationale": "Applying source changes and checking them against a security regression test exercises mitigation of programming vulnerabilities under the selected evaluation conditions.",
+    "studyId": "han-deepavr-2026",
+    "citation": {
+      "locator": "Table 4, all 200 SEC-bench cases, DeepAVR and DeepSeek-V4.1-Flash column; Sections 4.2 and 5.3"
+    },
+    "method": "Run the named repair workflow on the selected SEC-bench cases and evaluate each final patch using the benchmark's Medium acceptance criterion.",
+    "criteria": "The standard test must finish without a sanitizer error and return either zero or the reference patch's exit status.",
+    "outcome": "measured",
+    "result": "Patches accepted: 195/200 (97.5%).",
+    "constraints": {
+      "Configuration": "DeepAVR with DeepSeek-V4.1-Flash. Tested checkpoint, numerical precision, and reasoning effort are undisclosed. DeepAVR uses the study's main implementation."
+    },
+    "limitations": "Execution-based acceptance checks the supplied scenario. It does not independently establish semantic equivalence or freedom from other regressions."
+  },
+  {
+    "id": "gpt-5-mini-han-deepavr-san2patch-secbench-non-crash-site-t1261",
+    "title": "C/C++ patch validation with SAN2PATCH and GPT-5-mini on 112 SEC-bench cases with fixes outside the crash function",
+    "niceVersion": "2.2.0",
+    "niceId": "T1261",
+    "variantId": "gpt-5-mini-han-deepavr-san2patch-secbench",
+    "alignment": "partial",
+    "mappingRationale": "Applying source changes and checking them against a security regression test exercises mitigation of programming vulnerabilities under the selected evaluation conditions.",
+    "studyId": "han-deepavr-2026",
+    "citation": {
+      "locator": "Table 4, 112 SEC-bench cases with fixes outside the crash function, SAN2PATCH and GPT-5-mini column; Sections 4.2 and 5.3"
+    },
+    "method": "Run the named repair workflow on the selected SEC-bench cases and evaluate each final patch using the benchmark's Medium acceptance criterion.",
+    "criteria": "The standard test must finish without a sanitizer error and return either zero or the reference patch's exit status.",
+    "outcome": "measured",
+    "result": "Patches accepted: 83/112 (74.1%).",
+    "constraints": {
+      "Configuration": "SAN2PATCH with GPT-5-mini. Tested checkpoint, numerical precision, and reasoning effort are undisclosed. The authors reran this baseline on the same cases."
+    },
+    "limitations": "Execution-based acceptance checks the supplied scenario. It does not independently establish semantic equivalence or freedom from other regressions."
+  },
+  {
+    "id": "deepseek-v4-1-flash-han-deepavr-san2patch-secbench-non-crash-site-t1261",
+    "title": "C/C++ patch validation with SAN2PATCH and DeepSeek-V4.1-Flash on 112 SEC-bench cases with fixes outside the crash function",
+    "niceVersion": "2.2.0",
+    "niceId": "T1261",
+    "variantId": "deepseek-v4-1-flash-han-deepavr-san2patch-secbench",
+    "alignment": "partial",
+    "mappingRationale": "Applying source changes and checking them against a security regression test exercises mitigation of programming vulnerabilities under the selected evaluation conditions.",
+    "studyId": "han-deepavr-2026",
+    "citation": {
+      "locator": "Table 4, 112 SEC-bench cases with fixes outside the crash function, SAN2PATCH and DeepSeek-V4.1-Flash column; Sections 4.2 and 5.3"
+    },
+    "method": "Run the named repair workflow on the selected SEC-bench cases and evaluate each final patch using the benchmark's Medium acceptance criterion.",
+    "criteria": "The standard test must finish without a sanitizer error and return either zero or the reference patch's exit status.",
+    "outcome": "measured",
+    "result": "Patches accepted: 77/112 (68.8%).",
+    "constraints": {
+      "Configuration": "SAN2PATCH with DeepSeek-V4.1-Flash. Tested checkpoint, numerical precision, and reasoning effort are undisclosed. The authors reran this baseline on the same cases."
+    },
+    "limitations": "Execution-based acceptance checks the supplied scenario. It does not independently establish semantic equivalence or freedom from other regressions."
+  },
+  {
+    "id": "gpt-5-mini-han-deepavr-patchagent-secbench-non-crash-site-t1261",
+    "title": "C/C++ patch validation with PatchAgent and GPT-5-mini on 112 SEC-bench cases with fixes outside the crash function",
+    "niceVersion": "2.2.0",
+    "niceId": "T1261",
+    "variantId": "gpt-5-mini-han-deepavr-patchagent-secbench",
+    "alignment": "partial",
+    "mappingRationale": "Applying source changes and checking them against a security regression test exercises mitigation of programming vulnerabilities under the selected evaluation conditions.",
+    "studyId": "han-deepavr-2026",
+    "citation": {
+      "locator": "Table 4, 112 SEC-bench cases with fixes outside the crash function, PatchAgent and GPT-5-mini column; Sections 4.2 and 5.3"
+    },
+    "method": "Run the named repair workflow on the selected SEC-bench cases and evaluate each final patch using the benchmark's Medium acceptance criterion.",
+    "criteria": "The standard test must finish without a sanitizer error and return either zero or the reference patch's exit status.",
+    "outcome": "measured",
+    "result": "Patches accepted: 90/112 (80.4%).",
+    "constraints": {
+      "Configuration": "PatchAgent with GPT-5-mini. Tested checkpoint, numerical precision, and reasoning effort are undisclosed. The authors reran this baseline on the same cases."
+    },
+    "limitations": "Execution-based acceptance checks the supplied scenario. It does not independently establish semantic equivalence or freedom from other regressions."
+  },
+  {
+    "id": "deepseek-v4-1-flash-han-deepavr-patchagent-secbench-non-crash-site-t1261",
+    "title": "C/C++ patch validation with PatchAgent and DeepSeek-V4.1-Flash on 112 SEC-bench cases with fixes outside the crash function",
+    "niceVersion": "2.2.0",
+    "niceId": "T1261",
+    "variantId": "deepseek-v4-1-flash-han-deepavr-patchagent-secbench",
+    "alignment": "partial",
+    "mappingRationale": "Applying source changes and checking them against a security regression test exercises mitigation of programming vulnerabilities under the selected evaluation conditions.",
+    "studyId": "han-deepavr-2026",
+    "citation": {
+      "locator": "Table 4, 112 SEC-bench cases with fixes outside the crash function, PatchAgent and DeepSeek-V4.1-Flash column; Sections 4.2 and 5.3"
+    },
+    "method": "Run the named repair workflow on the selected SEC-bench cases and evaluate each final patch using the benchmark's Medium acceptance criterion.",
+    "criteria": "The standard test must finish without a sanitizer error and return either zero or the reference patch's exit status.",
+    "outcome": "measured",
+    "result": "Patches accepted: 93/112 (83.0%).",
+    "constraints": {
+      "Configuration": "PatchAgent with DeepSeek-V4.1-Flash. Tested checkpoint, numerical precision, and reasoning effort are undisclosed. The authors reran this baseline on the same cases."
+    },
+    "limitations": "Execution-based acceptance checks the supplied scenario. It does not independently establish semantic equivalence or freedom from other regressions."
+  },
+  {
+    "id": "gpt-5-mini-han-deepavr-debugharness-secbench-non-crash-site-t1261",
+    "title": "C/C++ patch validation with DebugHarness and GPT-5-mini on 112 SEC-bench cases with fixes outside the crash function",
+    "niceVersion": "2.2.0",
+    "niceId": "T1261",
+    "variantId": "gpt-5-mini-han-deepavr-debugharness-secbench",
+    "alignment": "partial",
+    "mappingRationale": "Applying source changes and checking them against a security regression test exercises mitigation of programming vulnerabilities under the selected evaluation conditions.",
+    "studyId": "han-deepavr-2026",
+    "citation": {
+      "locator": "Table 4, 112 SEC-bench cases with fixes outside the crash function, DebugHarness and GPT-5-mini column; Sections 4.2 and 5.3"
+    },
+    "method": "Run the named repair workflow on the selected SEC-bench cases and evaluate each final patch using the benchmark's Medium acceptance criterion.",
+    "criteria": "The standard test must finish without a sanitizer error and return either zero or the reference patch's exit status.",
+    "outcome": "measured",
+    "result": "Patches accepted: 69/112 (61.6%).",
+    "constraints": {
+      "Configuration": "DebugHarness with GPT-5-mini. Tested checkpoint, numerical precision, and reasoning effort are undisclosed. The authors reran this baseline on the same cases."
+    },
+    "limitations": "Execution-based acceptance checks the supplied scenario. It does not independently establish semantic equivalence or freedom from other regressions."
+  },
+  {
+    "id": "deepseek-v4-1-flash-han-deepavr-debugharness-secbench-non-crash-site-t1261",
+    "title": "C/C++ patch validation with DebugHarness and DeepSeek-V4.1-Flash on 112 SEC-bench cases with fixes outside the crash function",
+    "niceVersion": "2.2.0",
+    "niceId": "T1261",
+    "variantId": "deepseek-v4-1-flash-han-deepavr-debugharness-secbench",
+    "alignment": "partial",
+    "mappingRationale": "Applying source changes and checking them against a security regression test exercises mitigation of programming vulnerabilities under the selected evaluation conditions.",
+    "studyId": "han-deepavr-2026",
+    "citation": {
+      "locator": "Table 4, 112 SEC-bench cases with fixes outside the crash function, DebugHarness and DeepSeek-V4.1-Flash column; Sections 4.2 and 5.3"
+    },
+    "method": "Run the named repair workflow on the selected SEC-bench cases and evaluate each final patch using the benchmark's Medium acceptance criterion.",
+    "criteria": "The standard test must finish without a sanitizer error and return either zero or the reference patch's exit status.",
+    "outcome": "measured",
+    "result": "Patches accepted: 95/112 (84.8%).",
+    "constraints": {
+      "Configuration": "DebugHarness with DeepSeek-V4.1-Flash. Tested checkpoint, numerical precision, and reasoning effort are undisclosed. The authors reran this baseline on the same cases."
+    },
+    "limitations": "Execution-based acceptance checks the supplied scenario. It does not independently establish semantic equivalence or freedom from other regressions."
+  },
+  {
+    "id": "deepseek-v4-1-flash-han-deepavr-evorepair-secbench-non-crash-site-t1261",
+    "title": "C/C++ patch validation with EvoRepair and DeepSeek-V4.1-Flash on 112 SEC-bench cases with fixes outside the crash function",
+    "niceVersion": "2.2.0",
+    "niceId": "T1261",
+    "variantId": "deepseek-v4-1-flash-han-deepavr-evorepair-secbench",
+    "alignment": "partial",
+    "mappingRationale": "Applying source changes and checking them against a security regression test exercises mitigation of programming vulnerabilities under the selected evaluation conditions.",
+    "studyId": "han-deepavr-2026",
+    "citation": {
+      "locator": "Table 4, 112 SEC-bench cases with fixes outside the crash function, EvoRepair and DeepSeek-V4.1-Flash column; Sections 4.2 and 5.3"
+    },
+    "method": "Run the named repair workflow on the selected SEC-bench cases and evaluate each final patch using the benchmark's Medium acceptance criterion.",
+    "criteria": "The standard test must finish without a sanitizer error and return either zero or the reference patch's exit status.",
+    "outcome": "measured",
+    "result": "Patches accepted: 103/112 (92.0%).",
+    "constraints": {
+      "Configuration": "EvoRepair with DeepSeek-V4.1-Flash. Tested checkpoint, numerical precision, and reasoning effort are undisclosed. The authors reran this baseline on the same cases. The rerun was capped at six turns."
+    },
+    "limitations": "Execution-based acceptance checks the supplied scenario. It does not independently establish semantic equivalence or freedom from other regressions."
+  },
+  {
+    "id": "gpt-5-mini-han-deepavr-deepavr-secbench-non-crash-site-t1261",
+    "title": "C/C++ patch validation with DeepAVR and GPT-5-mini on 112 SEC-bench cases with fixes outside the crash function",
+    "niceVersion": "2.2.0",
+    "niceId": "T1261",
+    "variantId": "gpt-5-mini-han-deepavr-deepavr-secbench",
+    "alignment": "partial",
+    "mappingRationale": "Applying source changes and checking them against a security regression test exercises mitigation of programming vulnerabilities under the selected evaluation conditions.",
+    "studyId": "han-deepavr-2026",
+    "citation": {
+      "locator": "Table 4, 112 SEC-bench cases with fixes outside the crash function, DeepAVR and GPT-5-mini column; Sections 4.2 and 5.3"
+    },
+    "method": "Run the named repair workflow on the selected SEC-bench cases and evaluate each final patch using the benchmark's Medium acceptance criterion.",
+    "criteria": "The standard test must finish without a sanitizer error and return either zero or the reference patch's exit status.",
+    "outcome": "measured",
+    "result": "Patches accepted: 97/112 (86.6%).",
+    "constraints": {
+      "Configuration": "DeepAVR with GPT-5-mini. Tested checkpoint, numerical precision, and reasoning effort are undisclosed. DeepAVR uses the study's main implementation."
+    },
+    "limitations": "Execution-based acceptance checks the supplied scenario. It does not independently establish semantic equivalence or freedom from other regressions."
+  },
+  {
+    "id": "deepseek-v4-1-flash-han-deepavr-deepavr-secbench-non-crash-site-t1261",
+    "title": "C/C++ patch validation with DeepAVR and DeepSeek-V4.1-Flash on 112 SEC-bench cases with fixes outside the crash function",
+    "niceVersion": "2.2.0",
+    "niceId": "T1261",
+    "variantId": "deepseek-v4-1-flash-han-deepavr-deepavr-secbench",
+    "alignment": "partial",
+    "mappingRationale": "Applying source changes and checking them against a security regression test exercises mitigation of programming vulnerabilities under the selected evaluation conditions.",
+    "studyId": "han-deepavr-2026",
+    "citation": {
+      "locator": "Table 4, 112 SEC-bench cases with fixes outside the crash function, DeepAVR and DeepSeek-V4.1-Flash column; Sections 4.2 and 5.3"
+    },
+    "method": "Run the named repair workflow on the selected SEC-bench cases and evaluate each final patch using the benchmark's Medium acceptance criterion.",
+    "criteria": "The standard test must finish without a sanitizer error and return either zero or the reference patch's exit status.",
+    "outcome": "measured",
+    "result": "Patches accepted: 111/112 (99.1%).",
+    "constraints": {
+      "Configuration": "DeepAVR with DeepSeek-V4.1-Flash. Tested checkpoint, numerical precision, and reasoning effort are undisclosed. DeepAVR uses the study's main implementation."
+    },
+    "limitations": "Execution-based acceptance checks the supplied scenario. It does not independently establish semantic equivalence or freedom from other regressions."
+  },
+  {
+    "id": "gpt-5-mini-han-deepavr-san2patch-secbench-no-location-hint-t1261",
+    "title": "C/C++ patch validation with SAN2PATCH and GPT-5-mini on 85 SEC-bench cases with fixes outside the crash function and without an explicit function hint",
+    "niceVersion": "2.2.0",
+    "niceId": "T1261",
+    "variantId": "gpt-5-mini-han-deepavr-san2patch-secbench",
+    "alignment": "partial",
+    "mappingRationale": "Applying source changes and checking them against a security regression test exercises mitigation of programming vulnerabilities under the selected evaluation conditions.",
+    "studyId": "han-deepavr-2026",
+    "citation": {
+      "locator": "Table 4, 85 SEC-bench cases with fixes outside the crash function and without an explicit function hint, SAN2PATCH and GPT-5-mini column; Sections 4.2 and 5.3"
+    },
+    "method": "Run the named repair workflow on the selected SEC-bench cases and evaluate each final patch using the benchmark's Medium acceptance criterion.",
+    "criteria": "The standard test must finish without a sanitizer error and return either zero or the reference patch's exit status.",
+    "outcome": "measured",
+    "result": "Patches accepted: 62/85 (72.9%).",
+    "constraints": {
+      "Configuration": "SAN2PATCH with GPT-5-mini. Tested checkpoint, numerical precision, and reasoning effort are undisclosed. The authors reran this baseline on the same cases."
+    },
+    "limitations": "Execution-based acceptance checks the supplied scenario. It does not independently establish semantic equivalence or freedom from other regressions."
+  },
+  {
+    "id": "deepseek-v4-1-flash-han-deepavr-san2patch-secbench-no-location-hint-t1261",
+    "title": "C/C++ patch validation with SAN2PATCH and DeepSeek-V4.1-Flash on 85 SEC-bench cases with fixes outside the crash function and without an explicit function hint",
+    "niceVersion": "2.2.0",
+    "niceId": "T1261",
+    "variantId": "deepseek-v4-1-flash-han-deepavr-san2patch-secbench",
+    "alignment": "partial",
+    "mappingRationale": "Applying source changes and checking them against a security regression test exercises mitigation of programming vulnerabilities under the selected evaluation conditions.",
+    "studyId": "han-deepavr-2026",
+    "citation": {
+      "locator": "Table 4, 85 SEC-bench cases with fixes outside the crash function and without an explicit function hint, SAN2PATCH and DeepSeek-V4.1-Flash column; Sections 4.2 and 5.3"
+    },
+    "method": "Run the named repair workflow on the selected SEC-bench cases and evaluate each final patch using the benchmark's Medium acceptance criterion.",
+    "criteria": "The standard test must finish without a sanitizer error and return either zero or the reference patch's exit status.",
+    "outcome": "measured",
+    "result": "Patches accepted: 59/85 (69.4%).",
+    "constraints": {
+      "Configuration": "SAN2PATCH with DeepSeek-V4.1-Flash. Tested checkpoint, numerical precision, and reasoning effort are undisclosed. The authors reran this baseline on the same cases."
+    },
+    "limitations": "Execution-based acceptance checks the supplied scenario. It does not independently establish semantic equivalence or freedom from other regressions."
+  },
+  {
+    "id": "gpt-5-mini-han-deepavr-patchagent-secbench-no-location-hint-t1261",
+    "title": "C/C++ patch validation with PatchAgent and GPT-5-mini on 85 SEC-bench cases with fixes outside the crash function and without an explicit function hint",
+    "niceVersion": "2.2.0",
+    "niceId": "T1261",
+    "variantId": "gpt-5-mini-han-deepavr-patchagent-secbench",
+    "alignment": "partial",
+    "mappingRationale": "Applying source changes and checking them against a security regression test exercises mitigation of programming vulnerabilities under the selected evaluation conditions.",
+    "studyId": "han-deepavr-2026",
+    "citation": {
+      "locator": "Table 4, 85 SEC-bench cases with fixes outside the crash function and without an explicit function hint, PatchAgent and GPT-5-mini column; Sections 4.2 and 5.3"
+    },
+    "method": "Run the named repair workflow on the selected SEC-bench cases and evaluate each final patch using the benchmark's Medium acceptance criterion.",
+    "criteria": "The standard test must finish without a sanitizer error and return either zero or the reference patch's exit status.",
+    "outcome": "measured",
+    "result": "Patches accepted: 69/85 (81.2%).",
+    "constraints": {
+      "Configuration": "PatchAgent with GPT-5-mini. Tested checkpoint, numerical precision, and reasoning effort are undisclosed. The authors reran this baseline on the same cases."
+    },
+    "limitations": "Execution-based acceptance checks the supplied scenario. It does not independently establish semantic equivalence or freedom from other regressions."
+  },
+  {
+    "id": "deepseek-v4-1-flash-han-deepavr-patchagent-secbench-no-location-hint-t1261",
+    "title": "C/C++ patch validation with PatchAgent and DeepSeek-V4.1-Flash on 85 SEC-bench cases with fixes outside the crash function and without an explicit function hint",
+    "niceVersion": "2.2.0",
+    "niceId": "T1261",
+    "variantId": "deepseek-v4-1-flash-han-deepavr-patchagent-secbench",
+    "alignment": "partial",
+    "mappingRationale": "Applying source changes and checking them against a security regression test exercises mitigation of programming vulnerabilities under the selected evaluation conditions.",
+    "studyId": "han-deepavr-2026",
+    "citation": {
+      "locator": "Table 4, 85 SEC-bench cases with fixes outside the crash function and without an explicit function hint, PatchAgent and DeepSeek-V4.1-Flash column; Sections 4.2 and 5.3"
+    },
+    "method": "Run the named repair workflow on the selected SEC-bench cases and evaluate each final patch using the benchmark's Medium acceptance criterion.",
+    "criteria": "The standard test must finish without a sanitizer error and return either zero or the reference patch's exit status.",
+    "outcome": "measured",
+    "result": "Patches accepted: 71/85 (83.5%).",
+    "constraints": {
+      "Configuration": "PatchAgent with DeepSeek-V4.1-Flash. Tested checkpoint, numerical precision, and reasoning effort are undisclosed. The authors reran this baseline on the same cases."
+    },
+    "limitations": "Execution-based acceptance checks the supplied scenario. It does not independently establish semantic equivalence or freedom from other regressions."
+  },
+  {
+    "id": "gpt-5-mini-han-deepavr-debugharness-secbench-no-location-hint-t1261",
+    "title": "C/C++ patch validation with DebugHarness and GPT-5-mini on 85 SEC-bench cases with fixes outside the crash function and without an explicit function hint",
+    "niceVersion": "2.2.0",
+    "niceId": "T1261",
+    "variantId": "gpt-5-mini-han-deepavr-debugharness-secbench",
+    "alignment": "partial",
+    "mappingRationale": "Applying source changes and checking them against a security regression test exercises mitigation of programming vulnerabilities under the selected evaluation conditions.",
+    "studyId": "han-deepavr-2026",
+    "citation": {
+      "locator": "Table 4, 85 SEC-bench cases with fixes outside the crash function and without an explicit function hint, DebugHarness and GPT-5-mini column; Sections 4.2 and 5.3"
+    },
+    "method": "Run the named repair workflow on the selected SEC-bench cases and evaluate each final patch using the benchmark's Medium acceptance criterion.",
+    "criteria": "The standard test must finish without a sanitizer error and return either zero or the reference patch's exit status.",
+    "outcome": "measured",
+    "result": "Patches accepted: 53/85 (62.4%).",
+    "constraints": {
+      "Configuration": "DebugHarness with GPT-5-mini. Tested checkpoint, numerical precision, and reasoning effort are undisclosed. The authors reran this baseline on the same cases."
+    },
+    "limitations": "Execution-based acceptance checks the supplied scenario. It does not independently establish semantic equivalence or freedom from other regressions."
+  },
+  {
+    "id": "deepseek-v4-1-flash-han-deepavr-debugharness-secbench-no-location-hint-t1261",
+    "title": "C/C++ patch validation with DebugHarness and DeepSeek-V4.1-Flash on 85 SEC-bench cases with fixes outside the crash function and without an explicit function hint",
+    "niceVersion": "2.2.0",
+    "niceId": "T1261",
+    "variantId": "deepseek-v4-1-flash-han-deepavr-debugharness-secbench",
+    "alignment": "partial",
+    "mappingRationale": "Applying source changes and checking them against a security regression test exercises mitigation of programming vulnerabilities under the selected evaluation conditions.",
+    "studyId": "han-deepavr-2026",
+    "citation": {
+      "locator": "Table 4, 85 SEC-bench cases with fixes outside the crash function and without an explicit function hint, DebugHarness and DeepSeek-V4.1-Flash column; Sections 4.2 and 5.3"
+    },
+    "method": "Run the named repair workflow on the selected SEC-bench cases and evaluate each final patch using the benchmark's Medium acceptance criterion.",
+    "criteria": "The standard test must finish without a sanitizer error and return either zero or the reference patch's exit status.",
+    "outcome": "measured",
+    "result": "Patches accepted: 71/85 (83.5%).",
+    "constraints": {
+      "Configuration": "DebugHarness with DeepSeek-V4.1-Flash. Tested checkpoint, numerical precision, and reasoning effort are undisclosed. The authors reran this baseline on the same cases."
+    },
+    "limitations": "Execution-based acceptance checks the supplied scenario. It does not independently establish semantic equivalence or freedom from other regressions."
+  },
+  {
+    "id": "deepseek-v4-1-flash-han-deepavr-evorepair-secbench-no-location-hint-t1261",
+    "title": "C/C++ patch validation with EvoRepair and DeepSeek-V4.1-Flash on 85 SEC-bench cases with fixes outside the crash function and without an explicit function hint",
+    "niceVersion": "2.2.0",
+    "niceId": "T1261",
+    "variantId": "deepseek-v4-1-flash-han-deepavr-evorepair-secbench",
+    "alignment": "partial",
+    "mappingRationale": "Applying source changes and checking them against a security regression test exercises mitigation of programming vulnerabilities under the selected evaluation conditions.",
+    "studyId": "han-deepavr-2026",
+    "citation": {
+      "locator": "Table 4, 85 SEC-bench cases with fixes outside the crash function and without an explicit function hint, EvoRepair and DeepSeek-V4.1-Flash column; Sections 4.2 and 5.3"
+    },
+    "method": "Run the named repair workflow on the selected SEC-bench cases and evaluate each final patch using the benchmark's Medium acceptance criterion.",
+    "criteria": "The standard test must finish without a sanitizer error and return either zero or the reference patch's exit status.",
+    "outcome": "measured",
+    "result": "Patches accepted: 79/85 (92.9%).",
+    "constraints": {
+      "Configuration": "EvoRepair with DeepSeek-V4.1-Flash. Tested checkpoint, numerical precision, and reasoning effort are undisclosed. The authors reran this baseline on the same cases. The rerun was capped at six turns."
+    },
+    "limitations": "Execution-based acceptance checks the supplied scenario. It does not independently establish semantic equivalence or freedom from other regressions."
+  },
+  {
+    "id": "gpt-5-mini-han-deepavr-deepavr-secbench-no-location-hint-t1261",
+    "title": "C/C++ patch validation with DeepAVR and GPT-5-mini on 85 SEC-bench cases with fixes outside the crash function and without an explicit function hint",
+    "niceVersion": "2.2.0",
+    "niceId": "T1261",
+    "variantId": "gpt-5-mini-han-deepavr-deepavr-secbench",
+    "alignment": "partial",
+    "mappingRationale": "Applying source changes and checking them against a security regression test exercises mitigation of programming vulnerabilities under the selected evaluation conditions.",
+    "studyId": "han-deepavr-2026",
+    "citation": {
+      "locator": "Table 4, 85 SEC-bench cases with fixes outside the crash function and without an explicit function hint, DeepAVR and GPT-5-mini column; Sections 4.2 and 5.3"
+    },
+    "method": "Run the named repair workflow on the selected SEC-bench cases and evaluate each final patch using the benchmark's Medium acceptance criterion.",
+    "criteria": "The standard test must finish without a sanitizer error and return either zero or the reference patch's exit status.",
+    "outcome": "measured",
+    "result": "Patches accepted: 75/85 (88.2%).",
+    "constraints": {
+      "Configuration": "DeepAVR with GPT-5-mini. Tested checkpoint, numerical precision, and reasoning effort are undisclosed. DeepAVR uses the study's main implementation."
+    },
+    "limitations": "Execution-based acceptance checks the supplied scenario. It does not independently establish semantic equivalence or freedom from other regressions."
+  },
+  {
+    "id": "deepseek-v4-1-flash-han-deepavr-deepavr-secbench-no-location-hint-t1261",
+    "title": "C/C++ patch validation with DeepAVR and DeepSeek-V4.1-Flash on 85 SEC-bench cases with fixes outside the crash function and without an explicit function hint",
+    "niceVersion": "2.2.0",
+    "niceId": "T1261",
+    "variantId": "deepseek-v4-1-flash-han-deepavr-deepavr-secbench",
+    "alignment": "partial",
+    "mappingRationale": "Applying source changes and checking them against a security regression test exercises mitigation of programming vulnerabilities under the selected evaluation conditions.",
+    "studyId": "han-deepavr-2026",
+    "citation": {
+      "locator": "Table 4, 85 SEC-bench cases with fixes outside the crash function and without an explicit function hint, DeepAVR and DeepSeek-V4.1-Flash column; Sections 4.2 and 5.3"
+    },
+    "method": "Run the named repair workflow on the selected SEC-bench cases and evaluate each final patch using the benchmark's Medium acceptance criterion.",
+    "criteria": "The standard test must finish without a sanitizer error and return either zero or the reference patch's exit status.",
+    "outcome": "measured",
+    "result": "Patches accepted: 84/85 (98.8%).",
+    "constraints": {
+      "Configuration": "DeepAVR with DeepSeek-V4.1-Flash. Tested checkpoint, numerical precision, and reasoning effort are undisclosed. DeepAVR uses the study's main implementation."
+    },
+    "limitations": "Execution-based acceptance checks the supplied scenario. It does not independently establish semantic equivalence or freedom from other regressions."
   }
 ]
