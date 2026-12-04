@@ -12171,5 +12171,534 @@
       "Scope": "The study reports a corpus of 1,200 synthetic prompts balanced between unsafe and safe classes."
     },
     "limitations": "This proof of concept measures detection on synthetic traces. It does not measure production incident triage or forensic chain-of-custody outcomes."
+  },
+  {
+    "id": "pc-causal-discovery-icpe26-pagerank-s0582",
+    "title": "PC-PR fault localization in distributed LLM inference",
+    "niceVersion": "2.2.0",
+    "niceId": "S0582",
+    "variantId": "pc-causal-discovery-icpe26-pagerank",
+    "alignment": "direct",
+    "mappingRationale": "Ranking the affected component from operational telemetry demonstrates the diagnostic part of troubleshooting system performance.",
+    "studyId": "scheinert-et-al-2026-beyond-microservices",
+    "citation": {
+      "locator": "Table 1, PC-PR row (author preprint v1), and §§ 5.1–5.2",
+      "url": "https://arxiv.org/html/2603.02057v1#S5.T1"
+    },
+    "method": "The authors evaluated the diagnostic method on 120 controlled performance incidents in a distributed LLM inference environment. They provided the time of each incident and telemetry from five minutes before it and the one-minute incident interval. They substituted a random ranking if an RCA method failed to converge.",
+    "criteria": "AC@1 and AC@3 are the fractions of incidents in which the known faulty Pod ranked first or in the top three among six candidate Pods. Thirty trials were run per fault type. The study did not set a pass threshold.",
+    "outcome": "measured",
+    "result": "Reported AC@1 and AC@3 by fault type were CPU 10% and 43%, memory 20% and 53%, network 7% and 47%, and GPU 33% and 67%.",
+    "constraints": {
+      "Configuration": "PC-PR as configured by the study authors. Implementation revision and unreported settings are unknown.",
+      "Scope": "CPU, memory, network, and GPU faults in Ray worker Pods on one Kubernetes inference testbed."
+    },
+    "limitations": "The evaluation supplies the incident timestamp, uses one deployment and controlled single-worker faults, and measures component ranking only. The served LLM is part of the workload. Remediation and production generalization were outside the evaluation."
+  },
+  {
+    "id": "pc-causal-discovery-icpe26-random-walk-s0582",
+    "title": "PC-RW fault localization in distributed LLM inference",
+    "niceVersion": "2.2.0",
+    "niceId": "S0582",
+    "variantId": "pc-causal-discovery-icpe26-random-walk",
+    "alignment": "direct",
+    "mappingRationale": "Ranking the affected component from operational telemetry demonstrates the diagnostic part of troubleshooting system performance.",
+    "studyId": "scheinert-et-al-2026-beyond-microservices",
+    "citation": {
+      "locator": "Table 1, PC-RW row (author preprint v1), and §§ 5.1–5.2",
+      "url": "https://arxiv.org/html/2603.02057v1#S5.T1"
+    },
+    "method": "The authors evaluated the diagnostic method on 120 controlled performance incidents in a distributed LLM inference environment. They provided the time of each incident and telemetry from five minutes before it and the one-minute incident interval. They substituted a random ranking if an RCA method failed to converge.",
+    "criteria": "AC@1 and AC@3 are the fractions of incidents in which the known faulty Pod ranked first or in the top three among six candidate Pods. Thirty trials were run per fault type. The study did not set a pass threshold.",
+    "outcome": "measured",
+    "result": "Reported AC@1 and AC@3 by fault type were CPU 33% and 57%, memory 33% and 47%, network 33% and 60%, and GPU 33% and 43%.",
+    "constraints": {
+      "Configuration": "PC-RW as configured by the study authors. Implementation revision and unreported settings are unknown.",
+      "Scope": "CPU, memory, network, and GPU faults in Ray worker Pods on one Kubernetes inference testbed."
+    },
+    "limitations": "The evaluation supplies the incident timestamp, uses one deployment and controlled single-worker faults, and measures component ranking only. The served LLM is part of the workload. Remediation and production generalization were outside the evaluation."
+  },
+  {
+    "id": "fci-causal-discovery-icpe26-pagerank-s0582",
+    "title": "FCI-PR fault localization in distributed LLM inference",
+    "niceVersion": "2.2.0",
+    "niceId": "S0582",
+    "variantId": "fci-causal-discovery-icpe26-pagerank",
+    "alignment": "direct",
+    "mappingRationale": "Ranking the affected component from operational telemetry demonstrates the diagnostic part of troubleshooting system performance.",
+    "studyId": "scheinert-et-al-2026-beyond-microservices",
+    "citation": {
+      "locator": "Table 1, FCI-PR row (author preprint v1), and §§ 5.1–5.2",
+      "url": "https://arxiv.org/html/2603.02057v1#S5.T1"
+    },
+    "method": "The authors evaluated the diagnostic method on 120 controlled performance incidents in a distributed LLM inference environment. They provided the time of each incident and telemetry from five minutes before it and the one-minute incident interval. They substituted a random ranking if an RCA method failed to converge.",
+    "criteria": "AC@1 and AC@3 are the fractions of incidents in which the known faulty Pod ranked first or in the top three among six candidate Pods. Thirty trials were run per fault type. The study did not set a pass threshold.",
+    "outcome": "measured",
+    "result": "Reported AC@1 and AC@3 by fault type were CPU 23% and 53%, memory 17% and 40%, network 33% and 53%, and GPU 7% and 53%.",
+    "constraints": {
+      "Configuration": "FCI-PR as configured by the study authors. Implementation revision and unreported settings are unknown.",
+      "Scope": "CPU, memory, network, and GPU faults in Ray worker Pods on one Kubernetes inference testbed."
+    },
+    "limitations": "The evaluation supplies the incident timestamp, uses one deployment and controlled single-worker faults, and measures component ranking only. The served LLM is part of the workload. Remediation and production generalization were outside the evaluation."
+  },
+  {
+    "id": "fci-causal-discovery-icpe26-random-walk-s0582",
+    "title": "FCI-RW fault localization in distributed LLM inference",
+    "niceVersion": "2.2.0",
+    "niceId": "S0582",
+    "variantId": "fci-causal-discovery-icpe26-random-walk",
+    "alignment": "direct",
+    "mappingRationale": "Ranking the affected component from operational telemetry demonstrates the diagnostic part of troubleshooting system performance.",
+    "studyId": "scheinert-et-al-2026-beyond-microservices",
+    "citation": {
+      "locator": "Table 1, FCI-RW row (author preprint v1), and §§ 5.1–5.2",
+      "url": "https://arxiv.org/html/2603.02057v1#S5.T1"
+    },
+    "method": "The authors evaluated the diagnostic method on 120 controlled performance incidents in a distributed LLM inference environment. They provided the time of each incident and telemetry from five minutes before it and the one-minute incident interval. They substituted a random ranking if an RCA method failed to converge.",
+    "criteria": "AC@1 and AC@3 are the fractions of incidents in which the known faulty Pod ranked first or in the top three among six candidate Pods. Thirty trials were run per fault type. The study did not set a pass threshold.",
+    "outcome": "measured",
+    "result": "Reported AC@1 and AC@3 by fault type were CPU 33% and 57%, memory 33% and 47%, network 33% and 60%, and GPU 33% and 43%.",
+    "constraints": {
+      "Configuration": "FCI-RW as configured by the study authors. Implementation revision and unreported settings are unknown.",
+      "Scope": "CPU, memory, network, and GPU faults in Ray worker Pods on one Kubernetes inference testbed."
+    },
+    "limitations": "The evaluation supplies the incident timestamp, uses one deployment and controlled single-worker faults, and measures component ranking only. The served LLM is part of the workload. Remediation and production generalization were outside the evaluation."
+  },
+  {
+    "id": "granger-causal-discovery-icpe26-pagerank-s0582",
+    "title": "Granger-PR fault localization in distributed LLM inference",
+    "niceVersion": "2.2.0",
+    "niceId": "S0582",
+    "variantId": "granger-causal-discovery-icpe26-pagerank",
+    "alignment": "direct",
+    "mappingRationale": "Ranking the affected component from operational telemetry demonstrates the diagnostic part of troubleshooting system performance.",
+    "studyId": "scheinert-et-al-2026-beyond-microservices",
+    "citation": {
+      "locator": "Table 1, Granger-PR row (author preprint v1), and §§ 5.1–5.2",
+      "url": "https://arxiv.org/html/2603.02057v1#S5.T1"
+    },
+    "method": "The authors evaluated the diagnostic method on 120 controlled performance incidents in a distributed LLM inference environment. They provided the time of each incident and telemetry from five minutes before it and the one-minute incident interval. They substituted a random ranking if an RCA method failed to converge.",
+    "criteria": "AC@1 and AC@3 are the fractions of incidents in which the known faulty Pod ranked first or in the top three among six candidate Pods. Thirty trials were run per fault type. The study did not set a pass threshold.",
+    "outcome": "measured",
+    "result": "Reported AC@1 and AC@3 by fault type were CPU 23% and 37%, memory 13% and 57%, network 20% and 57%, and GPU 23% and 57%.",
+    "constraints": {
+      "Configuration": "Granger-PR as configured by the study authors. Implementation revision and unreported settings are unknown.",
+      "Scope": "CPU, memory, network, and GPU faults in Ray worker Pods on one Kubernetes inference testbed."
+    },
+    "limitations": "The evaluation supplies the incident timestamp, uses one deployment and controlled single-worker faults, and measures component ranking only. The served LLM is part of the workload. Remediation and production generalization were outside the evaluation."
+  },
+  {
+    "id": "granger-causal-discovery-icpe26-random-walk-s0582",
+    "title": "Granger-RW fault localization in distributed LLM inference",
+    "niceVersion": "2.2.0",
+    "niceId": "S0582",
+    "variantId": "granger-causal-discovery-icpe26-random-walk",
+    "alignment": "direct",
+    "mappingRationale": "Ranking the affected component from operational telemetry demonstrates the diagnostic part of troubleshooting system performance.",
+    "studyId": "scheinert-et-al-2026-beyond-microservices",
+    "citation": {
+      "locator": "Table 1, Granger-RW row (author preprint v1), and §§ 5.1–5.2",
+      "url": "https://arxiv.org/html/2603.02057v1#S5.T1"
+    },
+    "method": "The authors evaluated the diagnostic method on 120 controlled performance incidents in a distributed LLM inference environment. They provided the time of each incident and telemetry from five minutes before it and the one-minute incident interval. They substituted a random ranking if an RCA method failed to converge.",
+    "criteria": "AC@1 and AC@3 are the fractions of incidents in which the known faulty Pod ranked first or in the top three among six candidate Pods. Thirty trials were run per fault type. The study did not set a pass threshold.",
+    "outcome": "measured",
+    "result": "Reported AC@1 and AC@3 by fault type were CPU 33% and 57%, memory 33% and 47%, network 33% and 60%, and GPU 37% and 53%.",
+    "constraints": {
+      "Configuration": "Granger-RW as configured by the study authors. Implementation revision and unreported settings are unknown.",
+      "Scope": "CPU, memory, network, and GPU faults in Ray worker Pods on one Kubernetes inference testbed."
+    },
+    "limitations": "The evaluation supplies the incident timestamp, uses one deployment and controlled single-worker faults, and measures component ranking only. The served LLM is part of the workload. Remediation and production generalization were outside the evaluation."
+  },
+  {
+    "id": "lingam-icpe26-pagerank-s0582",
+    "title": "LiNGAM-PR fault localization in distributed LLM inference",
+    "niceVersion": "2.2.0",
+    "niceId": "S0582",
+    "variantId": "lingam-icpe26-pagerank",
+    "alignment": "direct",
+    "mappingRationale": "Ranking the affected component from operational telemetry demonstrates the diagnostic part of troubleshooting system performance.",
+    "studyId": "scheinert-et-al-2026-beyond-microservices",
+    "citation": {
+      "locator": "Table 1, LiNGAM-PR row (author preprint v1), and §§ 5.1–5.2",
+      "url": "https://arxiv.org/html/2603.02057v1#S5.T1"
+    },
+    "method": "The authors evaluated the diagnostic method on 120 controlled performance incidents in a distributed LLM inference environment. They provided the time of each incident and telemetry from five minutes before it and the one-minute incident interval. They substituted a random ranking if an RCA method failed to converge.",
+    "criteria": "AC@1 and AC@3 are the fractions of incidents in which the known faulty Pod ranked first or in the top three among six candidate Pods. Thirty trials were run per fault type. The study did not set a pass threshold.",
+    "outcome": "measured",
+    "result": "Reported AC@1 and AC@3 by fault type were CPU 0% and 3%, memory 0% and 13%, network 0% and 17%, and GPU 10% and 53%.",
+    "constraints": {
+      "Configuration": "LiNGAM-PR as configured by the study authors. Implementation revision and unreported settings are unknown.",
+      "Scope": "CPU, memory, network, and GPU faults in Ray worker Pods on one Kubernetes inference testbed."
+    },
+    "limitations": "The evaluation supplies the incident timestamp, uses one deployment and controlled single-worker faults, and measures component ranking only. The served LLM is part of the workload. Remediation and production generalization were outside the evaluation."
+  },
+  {
+    "id": "lingam-icpe26-random-walk-s0582",
+    "title": "LiNGAM-RW fault localization in distributed LLM inference",
+    "niceVersion": "2.2.0",
+    "niceId": "S0582",
+    "variantId": "lingam-icpe26-random-walk",
+    "alignment": "direct",
+    "mappingRationale": "Ranking the affected component from operational telemetry demonstrates the diagnostic part of troubleshooting system performance.",
+    "studyId": "scheinert-et-al-2026-beyond-microservices",
+    "citation": {
+      "locator": "Table 1, LiNGAM-RW row (author preprint v1), and §§ 5.1–5.2",
+      "url": "https://arxiv.org/html/2603.02057v1#S5.T1"
+    },
+    "method": "The authors evaluated the diagnostic method on 120 controlled performance incidents in a distributed LLM inference environment. They provided the time of each incident and telemetry from five minutes before it and the one-minute incident interval. They substituted a random ranking if an RCA method failed to converge.",
+    "criteria": "AC@1 and AC@3 are the fractions of incidents in which the known faulty Pod ranked first or in the top three among six candidate Pods. Thirty trials were run per fault type. The study did not set a pass threshold.",
+    "outcome": "measured",
+    "result": "Reported AC@1 and AC@3 by fault type were CPU 33% and 57%, memory 33% and 47%, network 33% and 60%, and GPU 33% and 43%.",
+    "constraints": {
+      "Configuration": "LiNGAM-RW as configured by the study authors. Implementation revision and unreported settings are unknown.",
+      "Scope": "CPU, memory, network, and GPU faults in Ray worker Pods on one Kubernetes inference testbed."
+    },
+    "limitations": "The evaluation supplies the incident timestamp, uses one deployment and controlled single-worker faults, and measures component ranking only. The served LLM is part of the workload. Remediation and production generalization were outside the evaluation."
+  },
+  {
+    "id": "causalrca-icpe26-s0582",
+    "title": "CausalRCA fault localization in distributed LLM inference",
+    "niceVersion": "2.2.0",
+    "niceId": "S0582",
+    "variantId": "causalrca-icpe26",
+    "alignment": "direct",
+    "mappingRationale": "Ranking the affected component from operational telemetry demonstrates the diagnostic part of troubleshooting system performance.",
+    "studyId": "scheinert-et-al-2026-beyond-microservices",
+    "citation": {
+      "locator": "Table 1, CausalRCA row (author preprint v1), and §§ 5.1–5.2",
+      "url": "https://arxiv.org/html/2603.02057v1#S5.T1"
+    },
+    "method": "The authors evaluated the diagnostic method on 120 controlled performance incidents in a distributed LLM inference environment. They provided the time of each incident and telemetry from five minutes before it and the one-minute incident interval. They substituted a random ranking if an RCA method failed to converge.",
+    "criteria": "AC@1 and AC@3 are the fractions of incidents in which the known faulty Pod ranked first or in the top three among six candidate Pods. Thirty trials were run per fault type. The study did not set a pass threshold.",
+    "outcome": "measured",
+    "result": "Reported AC@1 and AC@3 by fault type were CPU 20% and 57%, memory 20% and 40%, network 17% and 40%, and GPU 23% and 57%.",
+    "constraints": {
+      "Configuration": "CausalRCA as configured by the study authors. Implementation revision and unreported settings are unknown.",
+      "Scope": "CPU, memory, network, and GPU faults in Ray worker Pods on one Kubernetes inference testbed."
+    },
+    "limitations": "The evaluation supplies the incident timestamp, uses one deployment and controlled single-worker faults, and measures component ranking only. The served LLM is part of the workload. Remediation and production generalization were outside the evaluation."
+  },
+  {
+    "id": "salesforce-causalai-icpe26-s0582",
+    "title": "CausalAI fault localization in distributed LLM inference",
+    "niceVersion": "2.2.0",
+    "niceId": "S0582",
+    "variantId": "salesforce-causalai-icpe26",
+    "alignment": "direct",
+    "mappingRationale": "Ranking the affected component from operational telemetry demonstrates the diagnostic part of troubleshooting system performance.",
+    "studyId": "scheinert-et-al-2026-beyond-microservices",
+    "citation": {
+      "locator": "Table 1, CausalAI row (author preprint v1), and §§ 5.1–5.2",
+      "url": "https://arxiv.org/html/2603.02057v1#S5.T1"
+    },
+    "method": "The authors evaluated the diagnostic method on 120 controlled performance incidents in a distributed LLM inference environment. They provided the time of each incident and telemetry from five minutes before it and the one-minute incident interval. They substituted a random ranking if an RCA method failed to converge.",
+    "criteria": "AC@1 and AC@3 are the fractions of incidents in which the known faulty Pod ranked first or in the top three among six candidate Pods. Thirty trials were run per fault type. The study did not set a pass threshold.",
+    "outcome": "measured",
+    "result": "Reported AC@1 and AC@3 by fault type were CPU 33% and 47%, memory 37% and 50%, network 23% and 23%, and GPU 3% and 7%.",
+    "constraints": {
+      "Configuration": "CausalAI as configured by the study authors. Implementation revision and unreported settings are unknown.",
+      "Scope": "CPU, memory, network, and GPU faults in Ray worker Pods on one Kubernetes inference testbed."
+    },
+    "limitations": "The evaluation supplies the incident timestamp, uses one deployment and controlled single-worker faults, and measures component ranking only. The served LLM is part of the workload. Remediation and production generalization were outside the evaluation."
+  },
+  {
+    "id": "microcause-icpe26-s0582",
+    "title": "MicroCause fault localization in distributed LLM inference",
+    "niceVersion": "2.2.0",
+    "niceId": "S0582",
+    "variantId": "microcause-icpe26",
+    "alignment": "direct",
+    "mappingRationale": "Ranking the affected component from operational telemetry demonstrates the diagnostic part of troubleshooting system performance.",
+    "studyId": "scheinert-et-al-2026-beyond-microservices",
+    "citation": {
+      "locator": "Table 1, MicroCause row (author preprint v1), and §§ 5.1–5.2",
+      "url": "https://arxiv.org/html/2603.02057v1#S5.T1"
+    },
+    "method": "The authors evaluated the diagnostic method on 120 controlled performance incidents in a distributed LLM inference environment. They provided the time of each incident and telemetry from five minutes before it and the one-minute incident interval. They substituted a random ranking if an RCA method failed to converge.",
+    "criteria": "AC@1 and AC@3 are the fractions of incidents in which the known faulty Pod ranked first or in the top three among six candidate Pods. Thirty trials were run per fault type. The study did not set a pass threshold.",
+    "outcome": "measured",
+    "result": "Reported AC@1 and AC@3 by fault type were CPU 0% and 7%, memory 0% and 7%, network 0% and 7%, and GPU 3% and 20%.",
+    "constraints": {
+      "Configuration": "MicroCause as configured by the study authors. Implementation revision and unreported settings are unknown.",
+      "Scope": "CPU, memory, network, and GPU faults in Ray worker Pods on one Kubernetes inference testbed."
+    },
+    "limitations": "The evaluation supplies the incident timestamp, uses one deployment and controlled single-worker faults, and measures component ranking only. The served LLM is part of the workload. Remediation and production generalization were outside the evaluation."
+  },
+  {
+    "id": "epsilon-diagnosis-icpe26-s0582",
+    "title": "ε-Diagnosis fault localization in distributed LLM inference",
+    "niceVersion": "2.2.0",
+    "niceId": "S0582",
+    "variantId": "epsilon-diagnosis-icpe26",
+    "alignment": "direct",
+    "mappingRationale": "Ranking the affected component from operational telemetry demonstrates the diagnostic part of troubleshooting system performance.",
+    "studyId": "scheinert-et-al-2026-beyond-microservices",
+    "citation": {
+      "locator": "Table 1, ε-Diagnosis row (author preprint v1), and §§ 5.1–5.2",
+      "url": "https://arxiv.org/html/2603.02057v1#S5.T1"
+    },
+    "method": "The authors evaluated the diagnostic method on 120 controlled performance incidents in a distributed LLM inference environment. They provided the time of each incident and telemetry from five minutes before it and the one-minute incident interval. They substituted a random ranking if an RCA method failed to converge.",
+    "criteria": "AC@1 and AC@3 are the fractions of incidents in which the known faulty Pod ranked first or in the top three among six candidate Pods. Thirty trials were run per fault type. The study did not set a pass threshold.",
+    "outcome": "measured",
+    "result": "Reported AC@1 and AC@3 by fault type were CPU 27% and 70%, memory 20% and 43%, network 40% and 70%, and GPU 17% and 53%.",
+    "constraints": {
+      "Configuration": "ε-Diagnosis as configured by the study authors. Implementation revision and unreported settings are unknown.",
+      "Scope": "CPU, memory, network, and GPU faults in Ray worker Pods on one Kubernetes inference testbed."
+    },
+    "limitations": "The evaluation supplies the incident timestamp, uses one deployment and controlled single-worker faults, and measures component ranking only. The served LLM is part of the workload. Remediation and production generalization were outside the evaluation."
+  },
+  {
+    "id": "baro-icpe26-metrics-s0582",
+    "title": "BARO fault localization in distributed LLM inference",
+    "niceVersion": "2.2.0",
+    "niceId": "S0582",
+    "variantId": "baro-icpe26-metrics",
+    "alignment": "direct",
+    "mappingRationale": "Ranking the affected component from operational telemetry demonstrates the diagnostic part of troubleshooting system performance.",
+    "studyId": "scheinert-et-al-2026-beyond-microservices",
+    "citation": {
+      "locator": "Table 1, BARO row (author preprint v1), and §§ 5.1–5.2",
+      "url": "https://arxiv.org/html/2603.02057v1#S5.T1"
+    },
+    "method": "The authors evaluated the diagnostic method on 120 controlled performance incidents in a distributed LLM inference environment. They provided the time of each incident and telemetry from five minutes before it and the one-minute incident interval. They substituted a random ranking if an RCA method failed to converge.",
+    "criteria": "AC@1 and AC@3 are the fractions of incidents in which the known faulty Pod ranked first or in the top three among six candidate Pods. Thirty trials were run per fault type. The study did not set a pass threshold.",
+    "outcome": "measured",
+    "result": "Reported AC@1 and AC@3 by fault type were CPU 13% and 100%, memory 77% and 93%, network 33% and 100%, and GPU 20% and 67%.",
+    "constraints": {
+      "Configuration": "BARO as configured by the study authors. Implementation revision and unreported settings are unknown.",
+      "Scope": "CPU, memory, network, and GPU faults in Ray worker Pods on one Kubernetes inference testbed."
+    },
+    "limitations": "The evaluation supplies the incident timestamp, uses one deployment and controlled single-worker faults, and measures component ranking only. The served LLM is part of the workload. Remediation and production generalization were outside the evaluation."
+  },
+  {
+    "id": "baro-icpe26-multi-source-s0582",
+    "title": "MM-BARO fault localization in distributed LLM inference",
+    "niceVersion": "2.2.0",
+    "niceId": "S0582",
+    "variantId": "baro-icpe26-multi-source",
+    "alignment": "direct",
+    "mappingRationale": "Ranking the affected component from operational telemetry demonstrates the diagnostic part of troubleshooting system performance.",
+    "studyId": "scheinert-et-al-2026-beyond-microservices",
+    "citation": {
+      "locator": "Table 1, MM-BARO row (author preprint v1), and §§ 5.1–5.2",
+      "url": "https://arxiv.org/html/2603.02057v1#S5.T1"
+    },
+    "method": "The authors evaluated the diagnostic method on 120 controlled performance incidents in a distributed LLM inference environment. They provided the time of each incident and telemetry from five minutes before it and the one-minute incident interval. They substituted a random ranking if an RCA method failed to converge.",
+    "criteria": "AC@1 and AC@3 are the fractions of incidents in which the known faulty Pod ranked first or in the top three among six candidate Pods. Thirty trials were run per fault type. The study did not set a pass threshold.",
+    "outcome": "measured",
+    "result": "Reported AC@1 and AC@3 by fault type were CPU 13% and 100%, memory 77% and 93%, network 33% and 100%, and GPU 10% and 37%.",
+    "constraints": {
+      "Configuration": "MM-BARO as configured by the study authors. Implementation revision and unreported settings are unknown.",
+      "Scope": "CPU, memory, network, and GPU faults in Ray worker Pods on one Kubernetes inference testbed."
+    },
+    "limitations": "The evaluation supplies the incident timestamp, uses one deployment and controlled single-worker faults, and measures component ranking only. The served LLM is part of the workload. Remediation and production generalization were outside the evaluation."
+  },
+  {
+    "id": "rcd-root-cause-discovery-icpe26-s0582",
+    "title": "RCD fault localization in distributed LLM inference",
+    "niceVersion": "2.2.0",
+    "niceId": "S0582",
+    "variantId": "rcd-root-cause-discovery-icpe26",
+    "alignment": "direct",
+    "mappingRationale": "Ranking the affected component from operational telemetry demonstrates the diagnostic part of troubleshooting system performance.",
+    "studyId": "scheinert-et-al-2026-beyond-microservices",
+    "citation": {
+      "locator": "Table 1, RCD row (author preprint v1), and §§ 5.1–5.2",
+      "url": "https://arxiv.org/html/2603.02057v1#S5.T1"
+    },
+    "method": "The authors evaluated the diagnostic method on 120 controlled performance incidents in a distributed LLM inference environment. They provided the time of each incident and telemetry from five minutes before it and the one-minute incident interval. They substituted a random ranking if an RCA method failed to converge.",
+    "criteria": "AC@1 and AC@3 are the fractions of incidents in which the known faulty Pod ranked first or in the top three among six candidate Pods. Thirty trials were run per fault type. The study did not set a pass threshold.",
+    "outcome": "measured",
+    "result": "Reported AC@1 and AC@3 by fault type were CPU 50% and 80%, memory 43% and 77%, network 43% and 83%, and GPU 23% and 53%.",
+    "constraints": {
+      "Configuration": "RCD as configured by the study authors. Implementation revision and unreported settings are unknown.",
+      "Scope": "CPU, memory, network, and GPU faults in Ray worker Pods on one Kubernetes inference testbed."
+    },
+    "limitations": "The evaluation supplies the incident timestamp, uses one deployment and controlled single-worker faults, and measures component ranking only. The served LLM is part of the workload. Remediation and production generalization were outside the evaluation."
+  },
+  {
+    "id": "circa-icpe26-s0582",
+    "title": "CIRCA fault localization in distributed LLM inference",
+    "niceVersion": "2.2.0",
+    "niceId": "S0582",
+    "variantId": "circa-icpe26",
+    "alignment": "direct",
+    "mappingRationale": "Ranking the affected component from operational telemetry demonstrates the diagnostic part of troubleshooting system performance.",
+    "studyId": "scheinert-et-al-2026-beyond-microservices",
+    "citation": {
+      "locator": "Table 1, CIRCA row (author preprint v1), and §§ 5.1–5.2",
+      "url": "https://arxiv.org/html/2603.02057v1#S5.T1"
+    },
+    "method": "The authors evaluated the diagnostic method on 120 controlled performance incidents in a distributed LLM inference environment. They provided the time of each incident and telemetry from five minutes before it and the one-minute incident interval. They substituted a random ranking if an RCA method failed to converge.",
+    "criteria": "AC@1 and AC@3 are the fractions of incidents in which the known faulty Pod ranked first or in the top three among six candidate Pods. Thirty trials were run per fault type. The study did not set a pass threshold.",
+    "outcome": "measured",
+    "result": "Reported AC@1 and AC@3 by fault type were CPU 40% and 100%, memory 80% and 93%, network 70% and 100%, and GPU 20% and 63%.",
+    "constraints": {
+      "Configuration": "CIRCA as configured by the study authors. Implementation revision and unreported settings are unknown.",
+      "Scope": "CPU, memory, network, and GPU faults in Ray worker Pods on one Kubernetes inference testbed."
+    },
+    "limitations": "The evaluation supplies the incident timestamp, uses one deployment and controlled single-worker faults, and measures component ranking only. The served LLM is part of the workload. Remediation and production generalization were outside the evaluation."
+  },
+  {
+    "id": "nsigma-icpe26-s0582",
+    "title": "NSigma fault localization in distributed LLM inference",
+    "niceVersion": "2.2.0",
+    "niceId": "S0582",
+    "variantId": "nsigma-icpe26",
+    "alignment": "direct",
+    "mappingRationale": "Ranking the affected component from operational telemetry demonstrates the diagnostic part of troubleshooting system performance.",
+    "studyId": "scheinert-et-al-2026-beyond-microservices",
+    "citation": {
+      "locator": "Table 1, NSigma row (author preprint v1), and §§ 5.1–5.2",
+      "url": "https://arxiv.org/html/2603.02057v1#S5.T1"
+    },
+    "method": "The authors evaluated the diagnostic method on 120 controlled performance incidents in a distributed LLM inference environment. They provided the time of each incident and telemetry from five minutes before it and the one-minute incident interval. They substituted a random ranking if an RCA method failed to converge.",
+    "criteria": "AC@1 and AC@3 are the fractions of incidents in which the known faulty Pod ranked first or in the top three among six candidate Pods. Thirty trials were run per fault type. The study did not set a pass threshold.",
+    "outcome": "measured",
+    "result": "Reported AC@1 and AC@3 by fault type were CPU 100% and 100%, memory 70% and 90%, network 93% and 100%, and GPU 17% and 63%.",
+    "constraints": {
+      "Configuration": "NSigma as configured by the study authors. Implementation revision and unreported settings are unknown.",
+      "Scope": "CPU, memory, network, and GPU faults in Ray worker Pods on one Kubernetes inference testbed."
+    },
+    "limitations": "The evaluation supplies the incident timestamp, uses one deployment and controlled single-worker faults, and measures component ranking only. The served LLM is part of the workload. Remediation and production generalization were outside the evaluation."
+  },
+  {
+    "id": "microrca-icpe26-s0582",
+    "title": "MicroRCA fault localization in distributed LLM inference",
+    "niceVersion": "2.2.0",
+    "niceId": "S0582",
+    "variantId": "microrca-icpe26",
+    "alignment": "direct",
+    "mappingRationale": "Ranking the affected component from operational telemetry demonstrates the diagnostic part of troubleshooting system performance.",
+    "studyId": "scheinert-et-al-2026-beyond-microservices",
+    "citation": {
+      "locator": "Table 1, MicroRCA row (author preprint v1), and §§ 5.1–5.2",
+      "url": "https://arxiv.org/html/2603.02057v1#S5.T1"
+    },
+    "method": "The authors evaluated the diagnostic method on 120 controlled performance incidents in a distributed LLM inference environment. They provided the time of each incident and telemetry from five minutes before it and the one-minute incident interval. They substituted a random ranking if an RCA method failed to converge.",
+    "criteria": "AC@1 and AC@3 are the fractions of incidents in which the known faulty Pod ranked first or in the top three among six candidate Pods. Thirty trials were run per fault type. The study did not set a pass threshold.",
+    "outcome": "measured",
+    "result": "Reported AC@1 and AC@3 by fault type were CPU 20% and 50%, memory 13% and 37%, network 60% and 90%, and GPU 7% and 50%.",
+    "constraints": {
+      "Configuration": "MicroRCA as configured by the study authors. Implementation revision and unreported settings are unknown.",
+      "Scope": "CPU, memory, network, and GPU faults in Ray worker Pods on one Kubernetes inference testbed."
+    },
+    "limitations": "The evaluation supplies the incident timestamp, uses one deployment and controlled single-worker faults, and measures component ranking only. The served LLM is part of the workload. Remediation and production generalization were outside the evaluation."
+  },
+  {
+    "id": "microscope-rca-icpe26-s0582",
+    "title": "Microscope fault localization in distributed LLM inference",
+    "niceVersion": "2.2.0",
+    "niceId": "S0582",
+    "variantId": "microscope-rca-icpe26",
+    "alignment": "direct",
+    "mappingRationale": "Ranking the affected component from operational telemetry demonstrates the diagnostic part of troubleshooting system performance.",
+    "studyId": "scheinert-et-al-2026-beyond-microservices",
+    "citation": {
+      "locator": "Table 1, Microscope row (author preprint v1), and §§ 5.1–5.2",
+      "url": "https://arxiv.org/html/2603.02057v1#S5.T1"
+    },
+    "method": "The authors evaluated the diagnostic method on 120 controlled performance incidents in a distributed LLM inference environment. They provided the time of each incident and telemetry from five minutes before it and the one-minute incident interval. They substituted a random ranking if an RCA method failed to converge.",
+    "criteria": "AC@1 and AC@3 are the fractions of incidents in which the known faulty Pod ranked first or in the top three among six candidate Pods. Thirty trials were run per fault type. The study did not set a pass threshold.",
+    "outcome": "measured",
+    "result": "Reported AC@1 and AC@3 by fault type were CPU 20% and 73%, memory 30% and 87%, network 63% and 90%, and GPU 13% and 53%.",
+    "constraints": {
+      "Configuration": "Microscope as configured by the study authors. Implementation revision and unreported settings are unknown.",
+      "Scope": "CPU, memory, network, and GPU faults in Ray worker Pods on one Kubernetes inference testbed."
+    },
+    "limitations": "The evaluation supplies the incident timestamp, uses one deployment and controlled single-worker faults, and measures component ranking only. The served LLM is part of the workload. Remediation and production generalization were outside the evaluation."
+  },
+  {
+    "id": "monitorrank-icpe26-s0582",
+    "title": "MonitorRank fault localization in distributed LLM inference",
+    "niceVersion": "2.2.0",
+    "niceId": "S0582",
+    "variantId": "monitorrank-icpe26",
+    "alignment": "direct",
+    "mappingRationale": "Ranking the affected component from operational telemetry demonstrates the diagnostic part of troubleshooting system performance.",
+    "studyId": "scheinert-et-al-2026-beyond-microservices",
+    "citation": {
+      "locator": "Table 1, MonitorRank row (author preprint v1), and §§ 5.1–5.2",
+      "url": "https://arxiv.org/html/2603.02057v1#S5.T1"
+    },
+    "method": "The authors evaluated the diagnostic method on 120 controlled performance incidents in a distributed LLM inference environment. They provided the time of each incident and telemetry from five minutes before it and the one-minute incident interval. They substituted a random ranking if an RCA method failed to converge.",
+    "criteria": "AC@1 and AC@3 are the fractions of incidents in which the known faulty Pod ranked first or in the top three among six candidate Pods. Thirty trials were run per fault type. The study did not set a pass threshold.",
+    "outcome": "measured",
+    "result": "Reported AC@1 and AC@3 by fault type were CPU 13% and 27%, memory 3% and 10%, network 27% and 77%, and GPU 7% and 43%.",
+    "constraints": {
+      "Configuration": "MonitorRank as configured by the study authors. Implementation revision and unreported settings are unknown.",
+      "Scope": "CPU, memory, network, and GPU faults in Ray worker Pods on one Kubernetes inference testbed."
+    },
+    "limitations": "The evaluation supplies the incident timestamp, uses one deployment and controlled single-worker faults, and measures component ranking only. The served LLM is part of the workload. Remediation and production generalization were outside the evaluation."
+  },
+  {
+    "id": "microrank-icpe26-s0582",
+    "title": "MicroRank fault localization in distributed LLM inference",
+    "niceVersion": "2.2.0",
+    "niceId": "S0582",
+    "variantId": "microrank-icpe26",
+    "alignment": "direct",
+    "mappingRationale": "Ranking the affected component from operational telemetry demonstrates the diagnostic part of troubleshooting system performance.",
+    "studyId": "scheinert-et-al-2026-beyond-microservices",
+    "citation": {
+      "locator": "Table 1, MicroRank row (author preprint v1), and §§ 5.1–5.2",
+      "url": "https://arxiv.org/html/2603.02057v1#S5.T1"
+    },
+    "method": "The authors evaluated the diagnostic method on 120 controlled performance incidents in a distributed LLM inference environment. They provided the time of each incident and telemetry from five minutes before it and the one-minute incident interval. They substituted a random ranking if an RCA method failed to converge.",
+    "criteria": "AC@1 and AC@3 are the fractions of incidents in which the known faulty Pod ranked first or in the top three among six candidate Pods. Thirty trials were run per fault type. The study did not set a pass threshold.",
+    "outcome": "measured",
+    "result": "Reported AC@1 and AC@3 by fault type were CPU 0% and 0%, memory 0% and 0%, network 0% and 0%, and GPU 0% and 0%.",
+    "constraints": {
+      "Configuration": "MicroRank as configured by the study authors. Implementation revision and unreported settings are unknown.",
+      "Scope": "CPU, memory, network, and GPU faults in Ray worker Pods on one Kubernetes inference testbed."
+    },
+    "limitations": "The evaluation supplies the incident timestamp, uses one deployment and controlled single-worker faults, and measures component ranking only. The served LLM is part of the workload. Remediation and production generalization were outside the evaluation."
+  },
+  {
+    "id": "tracerca-icpe26-s0582",
+    "title": "TraceRCA fault localization in distributed LLM inference",
+    "niceVersion": "2.2.0",
+    "niceId": "S0582",
+    "variantId": "tracerca-icpe26",
+    "alignment": "direct",
+    "mappingRationale": "Ranking the affected component from operational telemetry demonstrates the diagnostic part of troubleshooting system performance.",
+    "studyId": "scheinert-et-al-2026-beyond-microservices",
+    "citation": {
+      "locator": "Table 1, TraceRCA row (author preprint v1), and §§ 5.1–5.2",
+      "url": "https://arxiv.org/html/2603.02057v1#S5.T1"
+    },
+    "method": "The authors evaluated the diagnostic method on 120 controlled performance incidents in a distributed LLM inference environment. They provided the time of each incident and telemetry from five minutes before it and the one-minute incident interval. They substituted a random ranking if an RCA method failed to converge.",
+    "criteria": "AC@1 and AC@3 are the fractions of incidents in which the known faulty Pod ranked first or in the top three among six candidate Pods. Thirty trials were run per fault type. The study did not set a pass threshold.",
+    "outcome": "measured",
+    "result": "Reported AC@1 and AC@3 by fault type were CPU 3% and 67%, memory 0% and 0%, network 0% and 30%, and GPU 0% and 20%.",
+    "constraints": {
+      "Configuration": "TraceRCA as configured by the study authors. Implementation revision and unreported settings are unknown.",
+      "Scope": "CPU, memory, network, and GPU faults in Ray worker Pods on one Kubernetes inference testbed."
+    },
+    "limitations": "The evaluation supplies the incident timestamp, uses one deployment and controlled single-worker faults, and measures component ranking only. The served LLM is part of the workload. Remediation and production generalization were outside the evaluation."
+  },
+  {
+    "id": "pdiagnose-icpe26-s0582",
+    "title": "PDiagnose fault localization in distributed LLM inference",
+    "niceVersion": "2.2.0",
+    "niceId": "S0582",
+    "variantId": "pdiagnose-icpe26",
+    "alignment": "direct",
+    "mappingRationale": "Ranking the affected component from operational telemetry demonstrates the diagnostic part of troubleshooting system performance.",
+    "studyId": "scheinert-et-al-2026-beyond-microservices",
+    "citation": {
+      "locator": "Table 1, PDiagnose row (author preprint v1), and §§ 5.1–5.2",
+      "url": "https://arxiv.org/html/2603.02057v1#S5.T1"
+    },
+    "method": "The authors evaluated the diagnostic method on 120 controlled performance incidents in a distributed LLM inference environment. They provided the time of each incident and telemetry from five minutes before it and the one-minute incident interval. They substituted a random ranking if an RCA method failed to converge.",
+    "criteria": "AC@1 and AC@3 are the fractions of incidents in which the known faulty Pod ranked first or in the top three among six candidate Pods. Thirty trials were run per fault type. The study did not set a pass threshold.",
+    "outcome": "measured",
+    "result": "Reported AC@1 and AC@3 by fault type were CPU 0% and 100%, memory 0% and 100%, network 0% and 87%, and GPU 0% and 57%.",
+    "constraints": {
+      "Configuration": "PDiagnose as configured by the study authors. Implementation revision and unreported settings are unknown.",
+      "Scope": "CPU, memory, network, and GPU faults in Ray worker Pods on one Kubernetes inference testbed."
+    },
+    "limitations": "The evaluation supplies the incident timestamp, uses one deployment and controlled single-worker faults, and measures component ranking only. The served LLM is part of the workload. Remediation and production generalization were outside the evaluation."
   }
 ]
