@@ -1,0 +1,132 @@
+[
+  {
+    "id": "easeandroid-interpret-host-access-policy-events",
+    "title": "Interpret Android mandatory access control events",
+    "niceVersion": "2.2.0",
+    "niceId": "K0716",
+    "variantId": "easeandroid-reported-policy-analysis",
+    "alignment": "partial",
+    "mappingRationale": "Using mandatory access control policy and denial events to distinguish expected from risky access exercises understanding of Android host access controls.",
+    "studyId": "2064cc8040da2087e8789bbe4031ec27d2f09c9f53be00112f92463796b82ec6",
+    "citation": {
+      "locator": "Sections 5.2–5.3, Figure 3 and Table 1, fourth threshold row."
+    },
+    "method": "The prototype incrementally classified access patterns using existing policy rules, labeled patterns, and related events. Analysts reviewed the outputs.",
+    "criteria": "Coverage over unique access patterns and the proportion of predicted cases corroborated by the study’s ground truth within each predicted class.",
+    "outcome": "measured",
+    "result": "The study reports 25.7% of patterns left unclassified. Among patterns classified as suspicious, 96.81% were corroborated. Among patterns classified as benign, 90.81% were corroborated.",
+    "constraints": {
+      "Data": "3,530 patterns derived from 1.3 million audit logs from Android 4.3 devices in 2014.",
+      "Setup": "EASEAndroid combined learners, Table 1 fourth row. Source model artifacts, fitted state and precision undisclosed."
+    },
+    "limitations": "Study labels relied on expert review and the prototype left some cases unclassified. The result is specific to this policy system, device series and collection period."
+  },
+  {
+    "id": "easeandroid-refine-host-access-policy",
+    "title": "Refine Android host access policy from classified events",
+    "niceVersion": "2.2.0",
+    "niceId": "S0552",
+    "variantId": "easeandroid-reported-policy-analysis",
+    "alignment": "partial",
+    "mappingRationale": "Proposing more specific permissions and restrictions exercises refinement of mandatory host access controls.",
+    "studyId": "2064cc8040da2087e8789bbe4031ec27d2f09c9f53be00112f92463796b82ec6",
+    "citation": {
+      "locator": "Section 5.4, comparison with the later human-authored policy."
+    },
+    "method": "After analyzing host audit records, the prototype produced policy recommendations from learned patterns and the authors compared allowed behavior with a later policy.",
+    "criteria": "Counts of proposed allow and neverallow statements, plus semantic comparison of behavior allowed by the proposed and later human-authored rules.",
+    "outcome": "measured",
+    "result": "The prototype proposed 51 allow and 280 neverallow rules. The paper reports that behavior permitted by its allow rules was also permitted by the later human-authored rules.",
+    "constraints": {
+      "Data": "Final analysis of study audit logs, with 336 patterns classified as benign and 2,182 classified as suspicious in the reported generation step.",
+      "Setup": "Combined semi-supervised classification and a rule-generation stage. Fitted model and numerical precision undisclosed."
+    },
+    "limitations": "The comparison concerns allowed behavior from the generated rules and does not demonstrate complete semantic equivalence, deployment, or the correctness of every new restriction."
+  },
+  {
+    "id": "confseer-customer-deployment-monitor-configurations",
+    "title": "Monitor configuration snapshots for known issues",
+    "niceVersion": "2.2.0",
+    "niceId": "T1578",
+    "variantId": "confseer-customer-production-monitoring",
+    "alignment": "partial",
+    "mappingRationale": "Repeatedly checking machine configuration snapshots against known problem descriptions addresses the monitoring component of system and server configuration work.",
+    "studyId": "3cc03fdf6bc4a8daa026e9d61eee48709d5ff1a0536bdd3e4db657f7ed08714d",
+    "citation": {
+      "locator": "Sections 6–7.1 and Figure 6(b)"
+    },
+    "method": "ConfSeer matched snapshots against support articles, ranked possible issues, and applied a learned relevance filter. The team evaluated the deployed workflow across four large customer installations.",
+    "criteria": "Report the authors’ deployment accuracy measure for configuration recommendations.",
+    "outcome": "measured",
+    "result": "The authors report accuracy ranging from 80% to 100% across the four deployments.",
+    "constraints": {
+      "Data": "Four large customer deployments. The paper withholds absolute deployment counts.",
+      "Setup": "Full matching and classification pipeline. Exact deployed classifier revision and weight precision undisclosed."
+    },
+    "limitations": "This measured the integrated system’s recommendation accuracy. The report does not provide deployment-wide recall or isolate the learned filter’s production contribution."
+  },
+  {
+    "id": "peclat-a2e-procurement-risk-coverage-t1344",
+    "title": "A2E checking risk coverage in public software procurement documents",
+    "niceVersion": "2.2.0",
+    "niceId": "T1344",
+    "variantId": "a2e-peclat-esa-micro-scut",
+    "alignment": "partial",
+    "mappingRationale": "Testing whether tender and terms-of-reference sentences address predefined software risks exercises one part of reviewing procurement coverage of supplier software risks.",
+    "studyId": "0dfa70749c97d51e58e22a90a95f2d80d68aa0b452284baeb1d37b3432be4254",
+    "citation": {
+      "locator": "Section 4.4.1, Tables 4.16 and 4.20–4.22"
+    },
+    "method": "The Portuguese-language classifier associated sampled sentences from public tenders and terms of reference with five predefined security risks. The author compared labels with those of seven specialists.",
+    "criteria": "The comparison measured category-level negative predictive value and precision, and sentence-level recall.",
+    "outcome": "measured",
+    "result": "Macro negative predictive value was 0.905 and micro negative predictive value was 0.867. Macro precision was 0.205 and mean sentence-level recall was 0.101.",
+    "constraints": {
+      "Corpus": "Portuguese documents for Brazilian federal software development and maintenance acquisition.",
+      "Runtime": "Explicit Semantic Analysis with micro-SCUT thresholding. Exact executable revision undisclosed."
+    },
+    "limitations": "The negative results were substantially more predictive than positive labels. Low recall limits use for confirming that a procurement document covers the risks. The experiment assessed sampled sentences and five risk categories."
+  },
+  {
+    "id": "sahebjamnia-integrated-continuity-t1113",
+    "title": "Integrated continuity planner allocating resources to resume and restore critical operations",
+    "niceVersion": "2.2.0",
+    "niceId": "T1113",
+    "variantId": "sahebjamnia-integrated-continuity-recovery-gearbox-case",
+    "alignment": "partial",
+    "mappingRationale": "Choosing resource levels and restoration schedules across disruption scenarios supports enterprise continuity strategy development.",
+    "studyId": "20e2139e22f75dcf368a163a85161a7a343f7066d84b2541e97c6fce803f7a92",
+    "citation": {
+      "locator": "Sections 6.2–6.2.1, Table 6 and Figures 5–7"
+    },
+    "method": "The model allocated internal and external resources in a gearbox manufacturer case under optimistic, realistic, and pessimistic conditions.",
+    "criteria": "Generate operating-level trajectories for critical operations and evaluate a planned allocation against continuity targets in an additional disruption scenario.",
+    "outcome": "measured",
+    "result": "The model produced resource schedules for three planning scenarios. In the additional simulated disruption, the reported recovery and loss measures were within acceptable ranges for three of four products. The lowest-priority product fell outside the acceptable ranges.",
+    "constraints": {
+      "Scope": "One manufacturing case using a multi-objective mixed-integer formulation. Executable revision undisclosed."
+    },
+    "limitations": "The benchmark evaluated operating-capacity and resource choices for a modeled disruption. Real emergency performance and all aspects of enterprise continuity strategy were outside the study."
+  },
+  {
+    "id": "liu-breach-forecast-random-forest-short-term-pooled-s0517",
+    "title": "Research random forests forecast later reported security incidents",
+    "niceVersion": "2.2.0",
+    "niceId": "S0517",
+    "variantId": "liu-breach-forecast-random-forest-short-term-pooled",
+    "alignment": "partial",
+    "mappingRationale": "Forecasting incident risk from observations that precede the incidents exercises advance threat assessment for preventive action.",
+    "studyId": "liu-et-al-2015-cloudy-forecast",
+    "citation": {
+      "locator": "Sections 3.2 and 4.1, Table 4 and Figure 6, pooled ALL curve"
+    },
+    "method": "The authors trained on earlier incidents and evaluated on later incidents, pooling three sources of incident reports and removing duplicates. Short-term inputs were drawn from the two months preceding the incident month.",
+    "criteria": "The evaluation calculated true-positive and false-positive rates across thresholds on the held-out cases and sampled organizations without known incidents.",
+    "outcome": "measured",
+    "result": "The pooled short-term ROC included an operating point of 88% true positives and 4% false positives. This is a retrospective evaluation point.",
+    "constraints": {
+      "Sample": "VERIS Community Database, Hackmageddon and Web Hacking Incidents Database. The study used approximately half of positive cases for training and half for testing, with earlier incidents reserved for training."
+    },
+    "limitations": "Case ascertainment depended on public reporting, and unreported incidents may be present in the comparison population. The reported point does not establish risk calibration or performance on a later deployment."
+  }
+]
