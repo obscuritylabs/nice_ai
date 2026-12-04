@@ -635,5 +635,28 @@
       "Scope": "Incident reports and triage discussions from 14 Microsoft online service systems, using four earlier months for training and two subsequent months for testing."
     },
     "limitations": "The reported improvement is relative to this variant. The study does not tabulate absolute mean accuracy for this variant."
+  },
+  {
+    "id": "weka-j48-bettaieb19-project-control-recommendation-t1083",
+    "title": "Recommend applicable ISO security controls for bank projects",
+    "niceVersion": "2.2.0",
+    "niceId": "T1083",
+    "variantId": "weka-j48-bettaieb19-cost-sensitive",
+    "alignment": "partial",
+    "mappingRationale": "Selecting which ISO controls are relevant supports project control determination. Analysts still have to vet the recommendations and decide on controls outside the model’s scope.",
+    "citation": {
+      "locator": "Sections 5.4–5.5 and 6.3, experiment III and Figures 3–5."
+    },
+    "method": "The study withheld one historical project at a time, trained a binary J48 classifier per eligible ISO control on the other projects, and predicted which controls applied to the withheld project.",
+    "criteria": "Mean per-project precision and recall against the historical applicability labels over 227 leave-one-project-out rounds.",
+    "outcome": "measured",
+    "result": "Mean project recall was 94.85% and mean precision was 67.38%. Eight of 227 projects had recall below 75%. The study reports an average of 6.3 correct and 3.1 incorrect recommendations per project.",
+    "constraints": {
+      "Data": "Historical assessments from one bank. Controls needed at least five observed occurrences to enter the evaluation.",
+      "Configuration": "Weka J48 with 0.001 pruning confidence, seven minimum instances per leaf, and a 12:1 cost ratio for false negatives versus false positives. Weka release and numerical precision were undisclosed.",
+      "Verification": "Comparison with historical control applicability records in leave-one-project-out validation. The study proposed analyst vetting for practical use."
+    },
+    "limitations": "Low-prevalence controls caused most of the poor-recall cases. The study did not measure live adoption or verify final control choices and risk coverage in other organizations.",
+    "studyId": "bettaieb-et-al-2019-security-control-identification"
   }
 ]
