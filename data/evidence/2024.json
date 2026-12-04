@@ -6884,5 +6884,235 @@
       "Scope": "One internal Microsoft Azure service guide, iteratively revised with human feedback."
     },
     "limitations": "The published case study evaluated the generated plan. It did not measure correct diagnoses on a set of network incidents, and the underlying internal guide was withheld."
+  },
+  {
+    "id": "gpt-4-flash24-cot-s0175",
+    "title": "GPT-4 with chain-of-thought prompting diagnosis of recurring cloud incidents",
+    "niceVersion": "2.2.0",
+    "niceId": "S0175",
+    "variantId": "gpt-4-flash24-cot",
+    "alignment": "direct",
+    "mappingRationale": "Comparing an incident diagnosis against the known cause evaluates root cause analysis.",
+    "studyId": "zhang-et-al-2024-flash-diagnosis",
+    "citation": {
+      "locator": "§§ 4.1–4.2 and Table 2, CoT row",
+      "url": "https://www.microsoft.com/en-us/research/wp-content/uploads/2024/10/FLASH_Paper.pdf#page=12"
+    },
+    "method": "GPT-4 prompted to break down incident diagnosis into smaller steps.",
+    "criteria": "Final diagnosis accuracy was scored against the ground-truth labels. The reported average gives equal weight to each scenario.",
+    "outcome": "measured",
+    "result": "Reported mean scenario accuracy was 6.8%. Scenario accuracies were Setting Drift Alert 4.0%, TIP Session 0.0%, CAPA Wrong Mapping 30.0%, NameResolver Queue Length 0.0%, NSM-to-RNM Connection 0.0%.",
+    "constraints": {
+      "Configuration": "GPT-4 with chain-of-thought prompting as evaluated by Zhang et al. The exact model snapshot and tool versions are unknown.",
+      "Scope": "Retrospective evaluation of 250 production incident records spanning five recurring scenarios at one provider."
+    },
+    "limitations": "Incidents in the same troubleshooting group can share the diagnosis label. Scores summarize outcome matching on this dataset and can depend on guide or tool availability."
+  },
+  {
+    "id": "gpt-4-flash24-rag-s0175",
+    "title": "GPT-4 with guide retrieval diagnosis of recurring cloud incidents",
+    "niceVersion": "2.2.0",
+    "niceId": "S0175",
+    "variantId": "gpt-4-flash24-rag",
+    "alignment": "direct",
+    "mappingRationale": "Comparing an incident diagnosis against the known cause evaluates root cause analysis.",
+    "studyId": "zhang-et-al-2024-flash-diagnosis",
+    "citation": {
+      "locator": "§§ 4.1–4.2 and Table 2, RAG row",
+      "url": "https://www.microsoft.com/en-us/research/wp-content/uploads/2024/10/FLASH_Paper.pdf#page=12"
+    },
+    "method": "GPT-4 supplied with the retrieved troubleshooting guide.",
+    "criteria": "Final diagnosis accuracy was scored against the ground-truth labels. The reported average gives equal weight to each scenario.",
+    "outcome": "measured",
+    "result": "Reported mean scenario accuracy was 37.1%. Scenario accuracies were Setting Drift Alert 14.0%, TIP Session 80.0%, CAPA Wrong Mapping 30.0%, NameResolver Queue Length 30.0%, NSM-to-RNM Connection 31.3%.",
+    "constraints": {
+      "Configuration": "GPT-4 with guide retrieval as evaluated by Zhang et al. The exact model snapshot and tool versions are unknown.",
+      "Scope": "Retrospective evaluation of 250 production incident records spanning five recurring scenarios at one provider."
+    },
+    "limitations": "Incidents in the same troubleshooting group can share the diagnosis label. Scores summarize outcome matching on this dataset and can depend on guide or tool availability."
+  },
+  {
+    "id": "flash24-in-context-learning-s0175",
+    "title": "In-context learning diagnosis of recurring cloud incidents",
+    "niceVersion": "2.2.0",
+    "niceId": "S0175",
+    "variantId": "flash24-in-context-learning",
+    "alignment": "direct",
+    "mappingRationale": "Comparing an incident diagnosis against the known cause evaluates root cause analysis.",
+    "studyId": "zhang-et-al-2024-flash-diagnosis",
+    "citation": {
+      "locator": "§§ 4.1–4.2 and Table 2, ICL row",
+      "url": "https://www.microsoft.com/en-us/research/wp-content/uploads/2024/10/FLASH_Paper.pdf#page=12"
+    },
+    "method": "The model received similar historical incidents as examples.",
+    "criteria": "Final diagnosis accuracy was scored against the ground-truth labels. The reported average gives equal weight to each scenario.",
+    "outcome": "measured",
+    "result": "Reported mean scenario accuracy was 46.8%. Scenario accuracies were Setting Drift Alert 63.0%, TIP Session 76.0%, CAPA Wrong Mapping 35.0%, NameResolver Queue Length 30.0%, NSM-to-RNM Connection 30.0%.",
+    "constraints": {
+      "Configuration": "In-context learning as evaluated by Zhang et al. The result row does not specify the backbone model or revision.",
+      "Scope": "Retrospective evaluation of 250 production incident records spanning five recurring scenarios at one provider."
+    },
+    "limitations": "Incidents in the same troubleshooting group can share the diagnosis label. Scores summarize outcome matching on this dataset and can depend on guide or tool availability."
+  },
+  {
+    "id": "react-flash24-s0175",
+    "title": "ReAct diagnosis of recurring cloud incidents",
+    "niceVersion": "2.2.0",
+    "niceId": "S0175",
+    "variantId": "react-flash24",
+    "alignment": "direct",
+    "mappingRationale": "Comparing an incident diagnosis against the known cause evaluates root cause analysis.",
+    "studyId": "zhang-et-al-2024-flash-diagnosis",
+    "citation": {
+      "locator": "§§ 4.1–4.2 and Table 2, ReAct row",
+      "url": "https://www.microsoft.com/en-us/research/wp-content/uploads/2024/10/FLASH_Paper.pdf#page=12"
+    },
+    "method": "The agent combined reasoning with tool use through the ReAct approach.",
+    "criteria": "Final diagnosis accuracy was scored against the ground-truth labels. The reported average gives equal weight to each scenario.",
+    "outcome": "measured",
+    "result": "Reported mean scenario accuracy was 41.7%. Scenario accuracies were Setting Drift Alert 52.0%, TIP Session 62.0%, CAPA Wrong Mapping 22.0%, NameResolver Queue Length 40.0%, NSM-to-RNM Connection 32.5%.",
+    "constraints": {
+      "Configuration": "ReAct as evaluated by Zhang et al. The result row does not specify the backbone model or revision.",
+      "Scope": "Retrospective evaluation of 250 production incident records spanning five recurring scenarios at one provider."
+    },
+    "limitations": "Incidents in the same troubleshooting group can share the diagnosis label. Scores summarize outcome matching on this dataset and can depend on guide or tool availability."
+  },
+  {
+    "id": "taskweaver-flash24-s0175",
+    "title": "TaskWeaver diagnosis of recurring cloud incidents",
+    "niceVersion": "2.2.0",
+    "niceId": "S0175",
+    "variantId": "taskweaver-flash24",
+    "alignment": "direct",
+    "mappingRationale": "Comparing an incident diagnosis against the known cause evaluates root cause analysis.",
+    "studyId": "zhang-et-al-2024-flash-diagnosis",
+    "citation": {
+      "locator": "§§ 4.1–4.2 and Table 2, TaskWeaver row",
+      "url": "https://www.microsoft.com/en-us/research/wp-content/uploads/2024/10/FLASH_Paper.pdf#page=12"
+    },
+    "method": "The agent used the TaskWeaver framework for data analysis and tool coordination.",
+    "criteria": "Final diagnosis accuracy was scored against the ground-truth labels. The reported average gives equal weight to each scenario.",
+    "outcome": "measured",
+    "result": "Reported mean scenario accuracy was 60.7%. Scenario accuracies were Setting Drift Alert 80.0%, TIP Session 71.0%, CAPA Wrong Mapping 26.0%, NameResolver Queue Length 84.0%, NSM-to-RNM Connection 42.5%.",
+    "constraints": {
+      "Configuration": "TaskWeaver as evaluated by Zhang et al. The result row does not specify the backbone model or revision.",
+      "Scope": "Retrospective evaluation of 250 production incident records spanning five recurring scenarios at one provider."
+    },
+    "limitations": "Incidents in the same troubleshooting group can share the diagnosis label. Scores summarize outcome matching on this dataset and can depend on guide or tool availability."
+  },
+  {
+    "id": "gpt-4-flash24-full-s0175",
+    "title": "GPT-4 with FLASH diagnosis of recurring cloud incidents",
+    "niceVersion": "2.2.0",
+    "niceId": "S0175",
+    "variantId": "gpt-4-flash24-full",
+    "alignment": "direct",
+    "mappingRationale": "Comparing an incident diagnosis against the known cause evaluates root cause analysis.",
+    "studyId": "zhang-et-al-2024-flash-diagnosis",
+    "citation": {
+      "locator": "§§ 4.1–4.2 and Table 2, FLASH row",
+      "url": "https://www.microsoft.com/en-us/research/wp-content/uploads/2024/10/FLASH_Paper.pdf#page=12"
+    },
+    "method": "The FLASH agent used troubleshooting guides, status supervision, and hindsight from earlier failures.",
+    "criteria": "Final diagnosis accuracy was scored against the ground-truth labels. The reported average gives equal weight to each scenario.",
+    "outcome": "measured",
+    "result": "Reported mean scenario accuracy was 73.9%. Scenario accuracies were Setting Drift Alert 87.0%, TIP Session 86.0%, CAPA Wrong Mapping 48.0%, NameResolver Queue Length 87.0%, NSM-to-RNM Connection 61.3%.",
+    "constraints": {
+      "Configuration": "GPT-4 with FLASH as evaluated by Zhang et al. The exact model snapshot and tool versions are unknown.",
+      "Scope": "Retrospective evaluation of 250 production incident records spanning five recurring scenarios at one provider."
+    },
+    "limitations": "Incidents in the same troubleshooting group can share the diagnosis label. Scores summarize outcome matching on this dataset and can depend on guide or tool availability."
+  },
+  {
+    "id": "gpt-4-flash24-full-review-s0175",
+    "title": "On-call engineer review of FLASH incident diagnoses",
+    "niceVersion": "2.2.0",
+    "niceId": "S0175",
+    "variantId": "gpt-4-flash24-full",
+    "alignment": "direct",
+    "mappingRationale": "Comparing an incident diagnosis against the known cause evaluates root cause analysis.",
+    "studyId": "zhang-et-al-2024-flash-diagnosis",
+    "citation": {
+      "locator": "§ 4.2, Table 3",
+      "url": "https://www.microsoft.com/en-us/research/wp-content/uploads/2024/10/FLASH_Paper.pdf#page=13"
+    },
+    "method": "On-call engineers responsible for the incidents assessed the FLASH output on fifteen incidents from two recurring cloud scenarios.",
+    "criteria": "Reviewers checked guide selection against the reference, rated plan appropriateness and diagnosis accuracy, and provided an overall rating on a five-point scale.",
+    "outcome": "measured",
+    "result": "Engineers marked 11 of 15 diagnoses correct (73.3%). All 15 selected guides and all 15 troubleshooting plans were marked correct. The mean rating was 4.3/5.",
+    "constraints": {
+      "Configuration": "GPT-4 with FLASH. The GPT-4 snapshot and tool versions are unknown.",
+      "Scope": "15 incidents from the Setting Drift Alert and NSM-to-RNM Connection scenarios."
+    },
+    "limitations": "This small engineer review measured correctness of the generated diagnosis and plans. Service restoration was outside these reported assessments."
+  },
+  {
+    "id": "gpt-4-flash24-no-reflection-s0175",
+    "title": "FLASH without reflection on two recurring cloud incident scenarios",
+    "niceVersion": "2.2.0",
+    "niceId": "S0175",
+    "variantId": "gpt-4-flash24-no-reflection",
+    "alignment": "direct",
+    "mappingRationale": "Comparing an incident diagnosis against the known cause evaluates root cause analysis.",
+    "studyId": "zhang-et-al-2024-flash-diagnosis",
+    "citation": {
+      "locator": "§ 4.3 and Figure 8, without reflection bars",
+      "url": "https://www.microsoft.com/en-us/research/wp-content/uploads/2024/10/FLASH_Paper.pdf#page=13"
+    },
+    "method": "The experiment compared three reflection settings of FLASH. The authors used the first five incidents per scenario to collect hindsight and the remaining five for testing.",
+    "criteria": "Figure 8 plots diagnosis accuracy for each of the two scenarios separately.",
+    "outcome": "measured",
+    "result": "The bars show approximately 86% for Setting Drift Alert and 60% for NSM-to-RNM Connection.",
+    "constraints": {
+      "Configuration": "GPT-4 with FLASH without reflection. The model snapshot and tool versions are unknown.",
+      "Scope": "Two recurring incident scenarios, with five incidents per scenario identified for held-out testing."
+    },
+    "limitations": "The values are read from unlabeled bars. The paper does not provide the underlying prediction counts for these figure values."
+  },
+  {
+    "id": "gpt-4-flash24-reflection-s0175",
+    "title": "FLASH with reflection alone on two recurring cloud incident scenarios",
+    "niceVersion": "2.2.0",
+    "niceId": "S0175",
+    "variantId": "gpt-4-flash24-reflection",
+    "alignment": "direct",
+    "mappingRationale": "Comparing an incident diagnosis against the known cause evaluates root cause analysis.",
+    "studyId": "zhang-et-al-2024-flash-diagnosis",
+    "citation": {
+      "locator": "§ 4.3 and Figure 8, with reflection alone bars",
+      "url": "https://www.microsoft.com/en-us/research/wp-content/uploads/2024/10/FLASH_Paper.pdf#page=13"
+    },
+    "method": "The experiment compared three reflection settings of FLASH. The authors used the first five incidents per scenario to collect hindsight and the remaining five for testing.",
+    "criteria": "Figure 8 plots diagnosis accuracy for each of the two scenarios separately.",
+    "outcome": "measured",
+    "result": "The bars show approximately 84% for Setting Drift Alert and 62.5% for NSM-to-RNM Connection.",
+    "constraints": {
+      "Configuration": "GPT-4 with FLASH with reflection alone. The model snapshot and tool versions are unknown.",
+      "Scope": "Two recurring incident scenarios, with five incidents per scenario identified for held-out testing."
+    },
+    "limitations": "The values are read from unlabeled bars. The paper does not provide the underlying prediction counts for these figure values."
+  },
+  {
+    "id": "gpt-4-flash24-hindsight-s0175",
+    "title": "FLASH with hindsight-guided reflection on two recurring cloud incident scenarios",
+    "niceVersion": "2.2.0",
+    "niceId": "S0175",
+    "variantId": "gpt-4-flash24-hindsight",
+    "alignment": "direct",
+    "mappingRationale": "Comparing an incident diagnosis against the known cause evaluates root cause analysis.",
+    "studyId": "zhang-et-al-2024-flash-diagnosis",
+    "citation": {
+      "locator": "§ 4.3 and Figure 8, with hindsight-guided reflection bars",
+      "url": "https://www.microsoft.com/en-us/research/wp-content/uploads/2024/10/FLASH_Paper.pdf#page=13"
+    },
+    "method": "The experiment compared three reflection settings of FLASH. The authors used the first five incidents per scenario to collect hindsight and the remaining five for testing.",
+    "criteria": "Figure 8 plots diagnosis accuracy for each of the two scenarios separately.",
+    "outcome": "measured",
+    "result": "The bars show approximately 92% for Setting Drift Alert and 67.5% for NSM-to-RNM Connection.",
+    "constraints": {
+      "Configuration": "GPT-4 with FLASH with hindsight-guided reflection. The model snapshot and tool versions are unknown.",
+      "Scope": "Two recurring incident scenarios, with five incidents per scenario identified for held-out testing."
+    },
+    "limitations": "The values are read from unlabeled bars. The paper does not provide the underlying prediction counts for these figure values."
   }
 ]
