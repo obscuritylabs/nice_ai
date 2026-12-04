@@ -1,9 +1,16 @@
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
-import evidence from "../data/evidence.json" with { type: "json" };
-
 import nice from "../data/nice.json" with { type: "json" };
 import studies from "../data/studies.json" with { type: "json" };
 
+const monolith = new URL("../data/evidence.json", import.meta.url);
+const shards = new URL("../data/evidence/", import.meta.url);
+const readJSON = url => JSON.parse(readFileSync(url, "utf8"));
+const usesMonolith = existsSync(monolith);
+const evidence = usesMonolith ? readJSON(monolith) : readdirSync(shards)
+  .filter(name => name.endsWith(".json") && name !== "order.json")
+  .flatMap(name => readJSON(new URL(name, shards)));
+const evidenceOrder = usesMonolith ? evidence.map(record => record.id) : readJSON(new URL("order.json", shards));
 const finding = evidence.find(record => record.id === "talos-log-review-medium");
 
 async function expectFinding(page) {
@@ -245,6 +252,7 @@ test("static lookups discover and cite the same finding from both indexes", asyn
   const findingsUrl = new URL(manifest.indexes.findings, manifestUrl);
   const findings = await getJson(findingsUrl);
   expect(findings).toHaveLength(evidence.length);
+  expect(findings.map(row => row.id)).toEqual(evidenceOrder);
   expect(new URL(findings.find(row => row.id === finding.id).url, findingsUrl).href).toBe(findingUrl.href);
 
   const study = studies.find(row => row.id === finding.studyId);

@@ -28,6 +28,14 @@ URL fragment to run the standalone browser checks.
 | `data/studies.json` | Publication metadata keyed by stable study ID |
 | `data/evidence.json` | Cited findings, conditions, outcomes, and mapping rationale |
 
+The loader also accepts a sharded `data/evidence/` directory when
+`data/evidence.json` is absent. Store findings in JSON arrays named `YYYY.json`
+for annual buckets or `YYYY-MM.json` for monthly buckets. If a year uses monthly
+buckets, put its year-only findings in `YYYY-unknown-month.json`. Use
+the resolved citation's publication date in `YYYY`, `YYYY-MM`, or `YYYY-MM-DD`
+format. Use `undated.json` when the date has none of these forms. List every
+finding ID exactly once in `order.json`, in the original append order.
+
 For each finding, set `studyId` to an existing study ID or add a study with
 a permanent unique ID, authors, title, publisher, date, and DOI when available.
 Keep the ID when correcting publication details. Put the shared source URL on
