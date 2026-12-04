@@ -7850,5 +7850,925 @@
       "Scope": "Sixteen public Loghub datasets in the main comparison, using the evaluation’s 2,000-message datasets."
     },
     "limitations": "This evaluation measures log-template extraction and grouping. It does not evaluate downstream incident diagnosis or recovery."
+  },
+  {
+    "id": "drain-log-parser-llmparser24-baseline-s0866",
+    "title": "Drain reference results on corrected Loghub",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "drain-log-parser-llmparser24-baseline",
+    "alignment": "partial",
+    "mappingRationale": "Extracting static templates and variable fields prepares logs for analysis, one component of the broader NICE skill.",
+    "studyId": "ma-et-al-2024-llmparser",
+    "citation": {
+      "locator": "Table 2, Average row, p. 7",
+      "url": "https://petertsehsun.github.io/papers/LLMParser.pdf#page=7"
+    },
+    "method": "The comparison uses a corrected-dataset baseline reported by Khan et al.",
+    "criteria": "Grouping accuracy (GA) is the share of messages assigned to an exact reference group. Parsing accuracy (PA) is the share with a template matching the reference. The study specifies no passing cutoff.",
+    "outcome": "measured",
+    "result": "Mean grouping accuracy 0.8605 and mean parsing accuracy 0.3353.",
+    "constraints": {
+      "Configuration": "Study baseline in the corrected Loghub comparison.",
+      "Scope": "Corrected Loghub samples of 2,000 messages per system across 16 systems."
+    },
+    "limitations": "The benchmark measures template extraction on public systems. It provides no downstream assessment of incident analysis. The exact implementation revision for this comparator is unspecified. The prose reverses the Drain and Logram grouping averages. This record follows the labeled table."
+  },
+  {
+    "id": "logram-llmparser24-baseline-s0866",
+    "title": "Logram reference results on corrected Loghub",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "logram-llmparser24-baseline",
+    "alignment": "partial",
+    "mappingRationale": "Extracting static templates and variable fields prepares logs for analysis, one component of the broader NICE skill.",
+    "studyId": "ma-et-al-2024-llmparser",
+    "citation": {
+      "locator": "Table 2, Average row, p. 7",
+      "url": "https://petertsehsun.github.io/papers/LLMParser.pdf#page=7"
+    },
+    "method": "The comparison uses a corrected-dataset baseline reported by Khan et al.",
+    "criteria": "Grouping accuracy (GA) is the share of messages assigned to an exact reference group. Parsing accuracy (PA) is the share with a template matching the reference. The study specifies no passing cutoff.",
+    "outcome": "measured",
+    "result": "Mean grouping accuracy 0.5513 and mean parsing accuracy 0.1718.",
+    "constraints": {
+      "Configuration": "Study baseline in the corrected Loghub comparison.",
+      "Scope": "Corrected Loghub samples of 2,000 messages per system across 16 systems."
+    },
+    "limitations": "The benchmark measures template extraction on public systems. It provides no downstream assessment of incident analysis. The exact implementation revision for this comparator is unspecified. The prose reverses the Drain and Logram grouping averages. This record follows the labeled table."
+  },
+  {
+    "id": "logppt-llmparser24-baseline-s0866",
+    "title": "LogPPT reference results on corrected Loghub",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "logppt-llmparser24-baseline",
+    "alignment": "partial",
+    "mappingRationale": "Extracting static templates and variable fields prepares logs for analysis, one component of the broader NICE skill.",
+    "studyId": "ma-et-al-2024-llmparser",
+    "citation": {
+      "locator": "Table 2, Average row, p. 7",
+      "url": "https://petertsehsun.github.io/papers/LLMParser.pdf#page=7"
+    },
+    "method": "The authors evaluated the RoBERTa-based LogPPT parser against the reference log templates.",
+    "criteria": "Grouping accuracy (GA) is the share of messages assigned to an exact reference group. Parsing accuracy (PA) is the share with a template matching the reference. The study specifies no passing cutoff.",
+    "outcome": "measured",
+    "result": "Mean grouping accuracy 0.9229 and mean parsing accuracy 0.9162.",
+    "constraints": {
+      "Configuration": "Study baseline in the corrected Loghub comparison.",
+      "Scope": "Corrected Loghub samples of 2,000 messages per system across 16 systems."
+    },
+    "limitations": "The benchmark measures template extraction on public systems. It provides no downstream assessment of incident analysis. The exact implementation revision for this comparator is unspecified. The evaluation includes training examples and may overstate performance on new messages."
+  },
+  {
+    "id": "flan-t5-small-llmparser24-tune-25-s0866",
+    "title": "Flan-T5 Small log parsing after tuning on 25 examples per system",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "flan-t5-small-llmparser24-tune-25",
+    "alignment": "partial",
+    "mappingRationale": "Extracting static templates and variable fields prepares logs for analysis, one component of the broader NICE skill.",
+    "studyId": "ma-et-al-2024-llmparser",
+    "citation": {
+      "locator": "Table 4, Average row, p. 8",
+      "url": "https://petertsehsun.github.io/papers/LLMParser.pdf#page=8"
+    },
+    "method": "Authors sampled labeled message–template pairs from each system with their diversity-based sampling algorithm. The model generated a template for each message.",
+    "criteria": "Grouping accuracy (GA) is the share of messages assigned to an exact reference group. Parsing accuracy (PA) is the share with a template matching the reference. The study specifies no passing cutoff.",
+    "outcome": "measured",
+    "result": "Mean grouping accuracy 0.73 and mean parsing accuracy 0.91.",
+    "constraints": {
+      "Configuration": "OpenPrompt fine-tuning with 25 labeled pairs per system, 30 epochs and batch size 5. Generation uses temperature 0 and two beams.",
+      "Scope": "Corrected Loghub samples of 2,000 messages per system across 16 systems."
+    },
+    "limitations": "The benchmark measures template extraction on public systems. It provides no downstream assessment of incident analysis. The evaluation includes training examples and may overstate performance on new messages. The precise checkpoint revision and quantization are unspecified."
+  },
+  {
+    "id": "flan-t5-small-llmparser24-tune-50-s0866",
+    "title": "Flan-T5 Small log parsing after tuning on 50 examples per system",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "flan-t5-small-llmparser24-tune-50",
+    "alignment": "partial",
+    "mappingRationale": "Extracting static templates and variable fields prepares logs for analysis, one component of the broader NICE skill.",
+    "studyId": "ma-et-al-2024-llmparser",
+    "citation": {
+      "locator": "Table 2, Average row, p. 7",
+      "url": "https://petertsehsun.github.io/papers/LLMParser.pdf#page=7"
+    },
+    "method": "Authors sampled labeled message–template pairs from each system with their diversity-based sampling algorithm. The model generated a template for each message.",
+    "criteria": "Grouping accuracy (GA) is the share of messages assigned to an exact reference group. Parsing accuracy (PA) is the share with a template matching the reference. The study specifies no passing cutoff.",
+    "outcome": "measured",
+    "result": "Mean grouping accuracy 0.8367 and mean parsing accuracy 0.9484.",
+    "constraints": {
+      "Configuration": "OpenPrompt fine-tuning with 50 labeled pairs per system, 30 epochs and batch size 5. Generation uses temperature 0 and two beams.",
+      "Scope": "Corrected Loghub samples of 2,000 messages per system across 16 systems."
+    },
+    "limitations": "The benchmark measures template extraction on public systems. It provides no downstream assessment of incident analysis. The evaluation includes training examples and may overstate performance on new messages. The precise checkpoint revision and quantization are unspecified."
+  },
+  {
+    "id": "flan-t5-small-llmparser24-tune-50-unseen-messages-s0866",
+    "title": "Flan-T5 Small log parsing when training messages are held out",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "flan-t5-small-llmparser24-tune-50",
+    "alignment": "partial",
+    "mappingRationale": "Extracting static templates and variable fields prepares logs for analysis, one component of the broader NICE skill.",
+    "studyId": "ma-et-al-2024-llmparser",
+    "citation": {
+      "locator": "Table 3, Average row, p. 7",
+      "url": "https://petertsehsun.github.io/papers/LLMParser.pdf#page=7"
+    },
+    "method": "The authors filtered out exact training messages and scored generated templates on the remaining messages.",
+    "criteria": "Grouping accuracy (GA) is the share of messages assigned to an exact reference group. Parsing accuracy (PA) is the share with a template matching the reference. The study specifies no passing cutoff.",
+    "outcome": "measured",
+    "result": "Mean grouping accuracy 0.7917 and mean parsing accuracy 0.9313.",
+    "constraints": {
+      "Configuration": "OpenPrompt fine-tuning with 50 labeled pairs per system, 30 epochs and batch size 5. Generation uses temperature 0 and two beams.",
+      "Scope": "Corrected Loghub samples from 16 systems after excluding messages seen verbatim in tuning."
+    },
+    "limitations": "The benchmark measures template extraction on public systems. It provides no downstream assessment of incident analysis. The evaluated messages may share templates with the training set. The precise checkpoint revision and quantization are unspecified."
+  },
+  {
+    "id": "flan-t5-small-llmparser24-tune-50-unseen-templates-s0866",
+    "title": "Flan-T5 Small accuracy on unseen and seen log templates",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "flan-t5-small-llmparser24-tune-50",
+    "alignment": "partial",
+    "mappingRationale": "Extracting static templates and variable fields prepares logs for analysis, one component of the broader NICE skill.",
+    "studyId": "ma-et-al-2024-llmparser",
+    "citation": {
+      "locator": "Table 6, Average row, p. 10",
+      "url": "https://petertsehsun.github.io/papers/LLMParser.pdf#page=10"
+    },
+    "method": "The authors split messages according to whether the reference template was present in the tuning data.",
+    "criteria": "Parsing accuracy is the share of messages whose generated templates match their reference templates. No passing cutoff was specified.",
+    "outcome": "measured",
+    "result": "Mean parsing accuracy 0.5645 for unseen templates and 0.9389 for seen templates.",
+    "constraints": {
+      "Configuration": "OpenPrompt fine-tuning with 50 labeled pairs per system, 30 epochs and batch size 5. Generation uses temperature 0 and two beams.",
+      "Scope": "Seven corrected Loghub systems with at least one template absent from tuning."
+    },
+    "limitations": "The seven systems with unseen templates are a subset of Loghub. Nine systems already had all template types covered by tuning. The precise checkpoint revision and quantization are unspecified."
+  },
+  {
+    "id": "flan-t5-small-llmparser24-tune-75-s0866",
+    "title": "Flan-T5 Small log parsing after tuning on 75 examples per system",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "flan-t5-small-llmparser24-tune-75",
+    "alignment": "partial",
+    "mappingRationale": "Extracting static templates and variable fields prepares logs for analysis, one component of the broader NICE skill.",
+    "studyId": "ma-et-al-2024-llmparser",
+    "citation": {
+      "locator": "Table 4, Average row, p. 8",
+      "url": "https://petertsehsun.github.io/papers/LLMParser.pdf#page=8"
+    },
+    "method": "Authors sampled labeled message–template pairs from each system with their diversity-based sampling algorithm. The model generated a template for each message.",
+    "criteria": "Grouping accuracy (GA) is the share of messages assigned to an exact reference group. Parsing accuracy (PA) is the share with a template matching the reference. The study specifies no passing cutoff.",
+    "outcome": "measured",
+    "result": "Mean grouping accuracy 0.84 and mean parsing accuracy 0.96.",
+    "constraints": {
+      "Configuration": "OpenPrompt fine-tuning with 75 labeled pairs per system, 30 epochs and batch size 5. Generation uses temperature 0 and two beams.",
+      "Scope": "Corrected Loghub samples of 2,000 messages per system across 16 systems."
+    },
+    "limitations": "The benchmark measures template extraction on public systems. It provides no downstream assessment of incident analysis. The evaluation includes training examples and may overstate performance on new messages. The precise checkpoint revision and quantization are unspecified."
+  },
+  {
+    "id": "flan-t5-small-llmparser24-tune-100-s0866",
+    "title": "Flan-T5 Small log parsing after tuning on 100 examples per system",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "flan-t5-small-llmparser24-tune-100",
+    "alignment": "partial",
+    "mappingRationale": "Extracting static templates and variable fields prepares logs for analysis, one component of the broader NICE skill.",
+    "studyId": "ma-et-al-2024-llmparser",
+    "citation": {
+      "locator": "Table 4, Average row, p. 8",
+      "url": "https://petertsehsun.github.io/papers/LLMParser.pdf#page=8"
+    },
+    "method": "Authors sampled labeled message–template pairs from each system with their diversity-based sampling algorithm. The model generated a template for each message.",
+    "criteria": "Grouping accuracy (GA) is the share of messages assigned to an exact reference group. Parsing accuracy (PA) is the share with a template matching the reference. The study specifies no passing cutoff.",
+    "outcome": "measured",
+    "result": "Mean grouping accuracy 0.83 and mean parsing accuracy 0.96.",
+    "constraints": {
+      "Configuration": "OpenPrompt fine-tuning with 100 labeled pairs per system, 30 epochs and batch size 5. Generation uses temperature 0 and two beams.",
+      "Scope": "Corrected Loghub samples of 2,000 messages per system across 16 systems."
+    },
+    "limitations": "The benchmark measures template extraction on public systems. It provides no downstream assessment of incident analysis. The evaluation includes training examples and may overstate performance on new messages. The precise checkpoint revision and quantization are unspecified."
+  },
+  {
+    "id": "flan-t5-base-llmparser24-tune-25-s0866",
+    "title": "Flan-T5 Base log parsing after tuning on 25 examples per system",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "flan-t5-base-llmparser24-tune-25",
+    "alignment": "partial",
+    "mappingRationale": "Extracting static templates and variable fields prepares logs for analysis, one component of the broader NICE skill.",
+    "studyId": "ma-et-al-2024-llmparser",
+    "citation": {
+      "locator": "Table 4, Average row, p. 8",
+      "url": "https://petertsehsun.github.io/papers/LLMParser.pdf#page=8"
+    },
+    "method": "Authors sampled labeled message–template pairs from each system with their diversity-based sampling algorithm. The model generated a template for each message.",
+    "criteria": "Grouping accuracy (GA) is the share of messages assigned to an exact reference group. Parsing accuracy (PA) is the share with a template matching the reference. The study specifies no passing cutoff.",
+    "outcome": "measured",
+    "result": "Mean grouping accuracy 0.87 and mean parsing accuracy 0.93.",
+    "constraints": {
+      "Configuration": "OpenPrompt fine-tuning with 25 labeled pairs per system, 30 epochs and batch size 5. Generation uses temperature 0 and two beams.",
+      "Scope": "Corrected Loghub samples of 2,000 messages per system across 16 systems."
+    },
+    "limitations": "The benchmark measures template extraction on public systems. It provides no downstream assessment of incident analysis. The evaluation includes training examples and may overstate performance on new messages. The precise checkpoint revision and quantization are unspecified."
+  },
+  {
+    "id": "flan-t5-base-llmparser24-tune-50-s0866",
+    "title": "Flan-T5 Base log parsing after tuning on 50 examples per system",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "flan-t5-base-llmparser24-tune-50",
+    "alignment": "partial",
+    "mappingRationale": "Extracting static templates and variable fields prepares logs for analysis, one component of the broader NICE skill.",
+    "studyId": "ma-et-al-2024-llmparser",
+    "citation": {
+      "locator": "Table 2, Average row, p. 7",
+      "url": "https://petertsehsun.github.io/papers/LLMParser.pdf#page=7"
+    },
+    "method": "Authors sampled labeled message–template pairs from each system with their diversity-based sampling algorithm. The model generated a template for each message.",
+    "criteria": "Grouping accuracy (GA) is the share of messages assigned to an exact reference group. Parsing accuracy (PA) is the share with a template matching the reference. The study specifies no passing cutoff.",
+    "outcome": "measured",
+    "result": "Mean grouping accuracy 0.8803 and mean parsing accuracy 0.9570.",
+    "constraints": {
+      "Configuration": "OpenPrompt fine-tuning with 50 labeled pairs per system, 30 epochs and batch size 5. Generation uses temperature 0 and two beams.",
+      "Scope": "Corrected Loghub samples of 2,000 messages per system across 16 systems."
+    },
+    "limitations": "The benchmark measures template extraction on public systems. It provides no downstream assessment of incident analysis. The evaluation includes training examples and may overstate performance on new messages. The precise checkpoint revision and quantization are unspecified."
+  },
+  {
+    "id": "flan-t5-base-llmparser24-tune-50-unseen-messages-s0866",
+    "title": "Flan-T5 Base log parsing when training messages are held out",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "flan-t5-base-llmparser24-tune-50",
+    "alignment": "partial",
+    "mappingRationale": "Extracting static templates and variable fields prepares logs for analysis, one component of the broader NICE skill.",
+    "studyId": "ma-et-al-2024-llmparser",
+    "citation": {
+      "locator": "Table 3, Average row, p. 7",
+      "url": "https://petertsehsun.github.io/papers/LLMParser.pdf#page=7"
+    },
+    "method": "The authors filtered out exact training messages and scored generated templates on the remaining messages.",
+    "criteria": "Grouping accuracy (GA) is the share of messages assigned to an exact reference group. Parsing accuracy (PA) is the share with a template matching the reference. The study specifies no passing cutoff.",
+    "outcome": "measured",
+    "result": "Mean grouping accuracy 0.8527 and mean parsing accuracy 0.9413.",
+    "constraints": {
+      "Configuration": "OpenPrompt fine-tuning with 50 labeled pairs per system, 30 epochs and batch size 5. Generation uses temperature 0 and two beams.",
+      "Scope": "Corrected Loghub samples from 16 systems after excluding messages seen verbatim in tuning."
+    },
+    "limitations": "The benchmark measures template extraction on public systems. It provides no downstream assessment of incident analysis. The evaluated messages may share templates with the training set. The precise checkpoint revision and quantization are unspecified."
+  },
+  {
+    "id": "flan-t5-base-llmparser24-tune-50-unseen-templates-s0866",
+    "title": "Flan-T5 Base accuracy on unseen and seen log templates",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "flan-t5-base-llmparser24-tune-50",
+    "alignment": "partial",
+    "mappingRationale": "Extracting static templates and variable fields prepares logs for analysis, one component of the broader NICE skill.",
+    "studyId": "ma-et-al-2024-llmparser",
+    "citation": {
+      "locator": "Table 6, Average row, p. 10",
+      "url": "https://petertsehsun.github.io/papers/LLMParser.pdf#page=10"
+    },
+    "method": "The authors split messages according to whether the reference template was present in the tuning data.",
+    "criteria": "Parsing accuracy is the share of messages whose generated templates match their reference templates. No passing cutoff was specified.",
+    "outcome": "measured",
+    "result": "Mean parsing accuracy 0.6385 for unseen templates and 0.9506 for seen templates.",
+    "constraints": {
+      "Configuration": "OpenPrompt fine-tuning with 50 labeled pairs per system, 30 epochs and batch size 5. Generation uses temperature 0 and two beams.",
+      "Scope": "Seven corrected Loghub systems with at least one template absent from tuning."
+    },
+    "limitations": "The seven systems with unseen templates are a subset of Loghub. Nine systems already had all template types covered by tuning. The precise checkpoint revision and quantization are unspecified."
+  },
+  {
+    "id": "flan-t5-base-llmparser24-tune-75-s0866",
+    "title": "Flan-T5 Base log parsing after tuning on 75 examples per system",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "flan-t5-base-llmparser24-tune-75",
+    "alignment": "partial",
+    "mappingRationale": "Extracting static templates and variable fields prepares logs for analysis, one component of the broader NICE skill.",
+    "studyId": "ma-et-al-2024-llmparser",
+    "citation": {
+      "locator": "Table 4, Average row, p. 8",
+      "url": "https://petertsehsun.github.io/papers/LLMParser.pdf#page=8"
+    },
+    "method": "Authors sampled labeled message–template pairs from each system with their diversity-based sampling algorithm. The model generated a template for each message.",
+    "criteria": "Grouping accuracy (GA) is the share of messages assigned to an exact reference group. Parsing accuracy (PA) is the share with a template matching the reference. The study specifies no passing cutoff.",
+    "outcome": "measured",
+    "result": "Mean grouping accuracy 0.91 and mean parsing accuracy 0.97.",
+    "constraints": {
+      "Configuration": "OpenPrompt fine-tuning with 75 labeled pairs per system, 30 epochs and batch size 5. Generation uses temperature 0 and two beams.",
+      "Scope": "Corrected Loghub samples of 2,000 messages per system across 16 systems."
+    },
+    "limitations": "The benchmark measures template extraction on public systems. It provides no downstream assessment of incident analysis. The evaluation includes training examples and may overstate performance on new messages. The precise checkpoint revision and quantization are unspecified."
+  },
+  {
+    "id": "flan-t5-base-llmparser24-tune-100-s0866",
+    "title": "Flan-T5 Base log parsing after tuning on 100 examples per system",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "flan-t5-base-llmparser24-tune-100",
+    "alignment": "partial",
+    "mappingRationale": "Extracting static templates and variable fields prepares logs for analysis, one component of the broader NICE skill.",
+    "studyId": "ma-et-al-2024-llmparser",
+    "citation": {
+      "locator": "Table 4, Average row, p. 8",
+      "url": "https://petertsehsun.github.io/papers/LLMParser.pdf#page=8"
+    },
+    "method": "Authors sampled labeled message–template pairs from each system with their diversity-based sampling algorithm. The model generated a template for each message.",
+    "criteria": "Grouping accuracy (GA) is the share of messages assigned to an exact reference group. Parsing accuracy (PA) is the share with a template matching the reference. The study specifies no passing cutoff.",
+    "outcome": "measured",
+    "result": "Mean grouping accuracy 0.89 and mean parsing accuracy 0.98.",
+    "constraints": {
+      "Configuration": "OpenPrompt fine-tuning with 100 labeled pairs per system, 30 epochs and batch size 5. Generation uses temperature 0 and two beams.",
+      "Scope": "Corrected Loghub samples of 2,000 messages per system across 16 systems."
+    },
+    "limitations": "The benchmark measures template extraction on public systems. It provides no downstream assessment of incident analysis. The evaluation includes training examples and may overstate performance on new messages. The precise checkpoint revision and quantization are unspecified."
+  },
+  {
+    "id": "llama-1-7b-llmparser24-tune-25-s0866",
+    "title": "LLaMA 7B log parsing after tuning on 25 examples per system",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "llama-1-7b-llmparser24-tune-25",
+    "alignment": "partial",
+    "mappingRationale": "Extracting static templates and variable fields prepares logs for analysis, one component of the broader NICE skill.",
+    "studyId": "ma-et-al-2024-llmparser",
+    "citation": {
+      "locator": "Table 4, Average row, p. 8",
+      "url": "https://petertsehsun.github.io/papers/LLMParser.pdf#page=8"
+    },
+    "method": "Authors sampled labeled message–template pairs from each system with their diversity-based sampling algorithm. The model generated a template for each message.",
+    "criteria": "Grouping accuracy (GA) is the share of messages assigned to an exact reference group. Parsing accuracy (PA) is the share with a template matching the reference. The study specifies no passing cutoff.",
+    "outcome": "measured",
+    "result": "Mean grouping accuracy 0.82 and mean parsing accuracy 0.93.",
+    "constraints": {
+      "Configuration": "LoRA fine-tuning via PEFT v0.3.0 with 25 labeled pairs per system, 30 epochs and batch size 5. Generation uses temperature 0 and two beams.",
+      "Scope": "Corrected Loghub samples of 2,000 messages per system across 16 systems."
+    },
+    "limitations": "The benchmark measures template extraction on public systems. It provides no downstream assessment of incident analysis. The evaluation includes training examples and may overstate performance on new messages. The precise checkpoint revision and quantization are unspecified."
+  },
+  {
+    "id": "llama-1-7b-llmparser24-tune-50-s0866",
+    "title": "LLaMA 7B log parsing after tuning on 50 examples per system",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "llama-1-7b-llmparser24-tune-50",
+    "alignment": "partial",
+    "mappingRationale": "Extracting static templates and variable fields prepares logs for analysis, one component of the broader NICE skill.",
+    "studyId": "ma-et-al-2024-llmparser",
+    "citation": {
+      "locator": "Table 2, Average row, p. 7",
+      "url": "https://petertsehsun.github.io/papers/LLMParser.pdf#page=7"
+    },
+    "method": "Authors sampled labeled message–template pairs from each system with their diversity-based sampling algorithm. The model generated a template for each message.",
+    "criteria": "Grouping accuracy (GA) is the share of messages assigned to an exact reference group. Parsing accuracy (PA) is the share with a template matching the reference. The study specifies no passing cutoff.",
+    "outcome": "measured",
+    "result": "Mean grouping accuracy 0.8873 and mean parsing accuracy 0.9587.",
+    "constraints": {
+      "Configuration": "LoRA fine-tuning via PEFT v0.3.0 with 50 labeled pairs per system, 30 epochs and batch size 5. Generation uses temperature 0 and two beams.",
+      "Scope": "Corrected Loghub samples of 2,000 messages per system across 16 systems."
+    },
+    "limitations": "The benchmark measures template extraction on public systems. It provides no downstream assessment of incident analysis. The evaluation includes training examples and may overstate performance on new messages. The precise checkpoint revision and quantization are unspecified."
+  },
+  {
+    "id": "llama-1-7b-llmparser24-tune-50-unseen-messages-s0866",
+    "title": "LLaMA 7B log parsing when training messages are held out",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "llama-1-7b-llmparser24-tune-50",
+    "alignment": "partial",
+    "mappingRationale": "Extracting static templates and variable fields prepares logs for analysis, one component of the broader NICE skill.",
+    "studyId": "ma-et-al-2024-llmparser",
+    "citation": {
+      "locator": "Table 3, Average row, p. 7",
+      "url": "https://petertsehsun.github.io/papers/LLMParser.pdf#page=7"
+    },
+    "method": "The authors filtered out exact training messages and scored generated templates on the remaining messages.",
+    "criteria": "Grouping accuracy (GA) is the share of messages assigned to an exact reference group. Parsing accuracy (PA) is the share with a template matching the reference. The study specifies no passing cutoff.",
+    "outcome": "measured",
+    "result": "Mean grouping accuracy 0.8570 and mean parsing accuracy 0.9426.",
+    "constraints": {
+      "Configuration": "LoRA fine-tuning via PEFT v0.3.0 with 50 labeled pairs per system, 30 epochs and batch size 5. Generation uses temperature 0 and two beams.",
+      "Scope": "Corrected Loghub samples from 16 systems after excluding messages seen verbatim in tuning."
+    },
+    "limitations": "The benchmark measures template extraction on public systems. It provides no downstream assessment of incident analysis. The evaluated messages may share templates with the training set. The precise checkpoint revision and quantization are unspecified."
+  },
+  {
+    "id": "llama-1-7b-llmparser24-tune-50-unseen-templates-s0866",
+    "title": "LLaMA 7B accuracy on unseen and seen log templates",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "llama-1-7b-llmparser24-tune-50",
+    "alignment": "partial",
+    "mappingRationale": "Extracting static templates and variable fields prepares logs for analysis, one component of the broader NICE skill.",
+    "studyId": "ma-et-al-2024-llmparser",
+    "citation": {
+      "locator": "Table 6, Average row, p. 10",
+      "url": "https://petertsehsun.github.io/papers/LLMParser.pdf#page=10"
+    },
+    "method": "The authors split messages according to whether the reference template was present in the tuning data.",
+    "criteria": "Parsing accuracy is the share of messages whose generated templates match their reference templates. No passing cutoff was specified.",
+    "outcome": "measured",
+    "result": "Mean parsing accuracy 0.6507 for unseen templates and 0.9539 for seen templates.",
+    "constraints": {
+      "Configuration": "LoRA fine-tuning via PEFT v0.3.0 with 50 labeled pairs per system, 30 epochs and batch size 5. Generation uses temperature 0 and two beams.",
+      "Scope": "Seven corrected Loghub systems with at least one template absent from tuning."
+    },
+    "limitations": "The seven systems with unseen templates are a subset of Loghub. Nine systems already had all template types covered by tuning. The precise checkpoint revision and quantization are unspecified. The prose gives a different unseen-template value. This record follows the labeled table."
+  },
+  {
+    "id": "llama-1-7b-llmparser24-tune-75-s0866",
+    "title": "LLaMA 7B log parsing after tuning on 75 examples per system",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "llama-1-7b-llmparser24-tune-75",
+    "alignment": "partial",
+    "mappingRationale": "Extracting static templates and variable fields prepares logs for analysis, one component of the broader NICE skill.",
+    "studyId": "ma-et-al-2024-llmparser",
+    "citation": {
+      "locator": "Table 4, Average row, p. 8",
+      "url": "https://petertsehsun.github.io/papers/LLMParser.pdf#page=8"
+    },
+    "method": "Authors sampled labeled message–template pairs from each system with their diversity-based sampling algorithm. The model generated a template for each message.",
+    "criteria": "Grouping accuracy (GA) is the share of messages assigned to an exact reference group. Parsing accuracy (PA) is the share with a template matching the reference. The study specifies no passing cutoff.",
+    "outcome": "measured",
+    "result": "Mean grouping accuracy 0.86 and mean parsing accuracy 0.98.",
+    "constraints": {
+      "Configuration": "LoRA fine-tuning via PEFT v0.3.0 with 75 labeled pairs per system, 30 epochs and batch size 5. Generation uses temperature 0 and two beams.",
+      "Scope": "Corrected Loghub samples of 2,000 messages per system across 16 systems."
+    },
+    "limitations": "The benchmark measures template extraction on public systems. It provides no downstream assessment of incident analysis. The evaluation includes training examples and may overstate performance on new messages. The precise checkpoint revision and quantization are unspecified."
+  },
+  {
+    "id": "llama-1-7b-llmparser24-tune-100-s0866",
+    "title": "LLaMA 7B log parsing after tuning on 100 examples per system",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "llama-1-7b-llmparser24-tune-100",
+    "alignment": "partial",
+    "mappingRationale": "Extracting static templates and variable fields prepares logs for analysis, one component of the broader NICE skill.",
+    "studyId": "ma-et-al-2024-llmparser",
+    "citation": {
+      "locator": "Table 4, Average row, p. 8",
+      "url": "https://petertsehsun.github.io/papers/LLMParser.pdf#page=8"
+    },
+    "method": "Authors sampled labeled message–template pairs from each system with their diversity-based sampling algorithm. The model generated a template for each message.",
+    "criteria": "Grouping accuracy (GA) is the share of messages assigned to an exact reference group. Parsing accuracy (PA) is the share with a template matching the reference. The study specifies no passing cutoff.",
+    "outcome": "measured",
+    "result": "Mean grouping accuracy 0.87 and mean parsing accuracy 0.98.",
+    "constraints": {
+      "Configuration": "LoRA fine-tuning via PEFT v0.3.0 with 100 labeled pairs per system, 30 epochs and batch size 5. Generation uses temperature 0 and two beams.",
+      "Scope": "Corrected Loghub samples of 2,000 messages per system across 16 systems."
+    },
+    "limitations": "The benchmark measures template extraction on public systems. It provides no downstream assessment of incident analysis. The evaluation includes training examples and may overstate performance on new messages. The precise checkpoint revision and quantization are unspecified."
+  },
+  {
+    "id": "chatglm-6b-llmparser24-tune-25-s0866",
+    "title": "ChatGLM-6B log parsing after tuning on 25 examples per system",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "chatglm-6b-llmparser24-tune-25",
+    "alignment": "partial",
+    "mappingRationale": "Extracting static templates and variable fields prepares logs for analysis, one component of the broader NICE skill.",
+    "studyId": "ma-et-al-2024-llmparser",
+    "citation": {
+      "locator": "Table 4, Average row, p. 8",
+      "url": "https://petertsehsun.github.io/papers/LLMParser.pdf#page=8"
+    },
+    "method": "Authors sampled labeled message–template pairs from each system with their diversity-based sampling algorithm. The model generated a template for each message.",
+    "criteria": "Grouping accuracy (GA) is the share of messages assigned to an exact reference group. Parsing accuracy (PA) is the share with a template matching the reference. The study specifies no passing cutoff.",
+    "outcome": "measured",
+    "result": "Mean grouping accuracy 0.73 and mean parsing accuracy 0.79.",
+    "constraints": {
+      "Configuration": "LoRA fine-tuning via PEFT v0.3.0 with 25 labeled pairs per system, 30 epochs and batch size 5. Generation uses temperature 0 and two beams.",
+      "Scope": "Corrected Loghub samples of 2,000 messages per system across 16 systems."
+    },
+    "limitations": "The benchmark measures template extraction on public systems. It provides no downstream assessment of incident analysis. The evaluation includes training examples and may overstate performance on new messages. The precise checkpoint revision and quantization are unspecified."
+  },
+  {
+    "id": "chatglm-6b-llmparser24-tune-50-s0866",
+    "title": "ChatGLM-6B log parsing after tuning on 50 examples per system",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "chatglm-6b-llmparser24-tune-50",
+    "alignment": "partial",
+    "mappingRationale": "Extracting static templates and variable fields prepares logs for analysis, one component of the broader NICE skill.",
+    "studyId": "ma-et-al-2024-llmparser",
+    "citation": {
+      "locator": "Table 2, Average row, p. 7",
+      "url": "https://petertsehsun.github.io/papers/LLMParser.pdf#page=7"
+    },
+    "method": "Authors sampled labeled message–template pairs from each system with their diversity-based sampling algorithm. The model generated a template for each message.",
+    "criteria": "Grouping accuracy (GA) is the share of messages assigned to an exact reference group. Parsing accuracy (PA) is the share with a template matching the reference. The study specifies no passing cutoff.",
+    "outcome": "measured",
+    "result": "Mean grouping accuracy 0.7546 and mean parsing accuracy 0.9076.",
+    "constraints": {
+      "Configuration": "LoRA fine-tuning via PEFT v0.3.0 with 50 labeled pairs per system, 30 epochs and batch size 5. Generation uses temperature 0 and two beams.",
+      "Scope": "Corrected Loghub samples of 2,000 messages per system across 16 systems."
+    },
+    "limitations": "The benchmark measures template extraction on public systems. It provides no downstream assessment of incident analysis. The evaluation includes training examples and may overstate performance on new messages. The precise checkpoint revision and quantization are unspecified."
+  },
+  {
+    "id": "chatglm-6b-llmparser24-tune-50-unseen-messages-s0866",
+    "title": "ChatGLM-6B log parsing when training messages are held out",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "chatglm-6b-llmparser24-tune-50",
+    "alignment": "partial",
+    "mappingRationale": "Extracting static templates and variable fields prepares logs for analysis, one component of the broader NICE skill.",
+    "studyId": "ma-et-al-2024-llmparser",
+    "citation": {
+      "locator": "Table 3, Average row, p. 7",
+      "url": "https://petertsehsun.github.io/papers/LLMParser.pdf#page=7"
+    },
+    "method": "The authors filtered out exact training messages and scored generated templates on the remaining messages.",
+    "criteria": "Grouping accuracy (GA) is the share of messages assigned to an exact reference group. Parsing accuracy (PA) is the share with a template matching the reference. The study specifies no passing cutoff.",
+    "outcome": "measured",
+    "result": "Mean grouping accuracy 0.6886 and mean parsing accuracy 0.8925.",
+    "constraints": {
+      "Configuration": "LoRA fine-tuning via PEFT v0.3.0 with 50 labeled pairs per system, 30 epochs and batch size 5. Generation uses temperature 0 and two beams.",
+      "Scope": "Corrected Loghub samples from 16 systems after excluding messages seen verbatim in tuning."
+    },
+    "limitations": "The benchmark measures template extraction on public systems. It provides no downstream assessment of incident analysis. The evaluated messages may share templates with the training set. The precise checkpoint revision and quantization are unspecified."
+  },
+  {
+    "id": "chatglm-6b-llmparser24-tune-50-unseen-templates-s0866",
+    "title": "ChatGLM-6B accuracy on unseen and seen log templates",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "chatglm-6b-llmparser24-tune-50",
+    "alignment": "partial",
+    "mappingRationale": "Extracting static templates and variable fields prepares logs for analysis, one component of the broader NICE skill.",
+    "studyId": "ma-et-al-2024-llmparser",
+    "citation": {
+      "locator": "Table 6, Average row, p. 10",
+      "url": "https://petertsehsun.github.io/papers/LLMParser.pdf#page=10"
+    },
+    "method": "The authors split messages according to whether the reference template was present in the tuning data.",
+    "criteria": "Parsing accuracy is the share of messages whose generated templates match their reference templates. No passing cutoff was specified.",
+    "outcome": "measured",
+    "result": "Mean parsing accuracy 0.5709 for unseen templates and 0.8654 for seen templates.",
+    "constraints": {
+      "Configuration": "LoRA fine-tuning via PEFT v0.3.0 with 50 labeled pairs per system, 30 epochs and batch size 5. Generation uses temperature 0 and two beams.",
+      "Scope": "Seven corrected Loghub systems with at least one template absent from tuning."
+    },
+    "limitations": "The seven systems with unseen templates are a subset of Loghub. Nine systems already had all template types covered by tuning. The precise checkpoint revision and quantization are unspecified."
+  },
+  {
+    "id": "chatglm-6b-llmparser24-tune-75-s0866",
+    "title": "ChatGLM-6B log parsing after tuning on 75 examples per system",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "chatglm-6b-llmparser24-tune-75",
+    "alignment": "partial",
+    "mappingRationale": "Extracting static templates and variable fields prepares logs for analysis, one component of the broader NICE skill.",
+    "studyId": "ma-et-al-2024-llmparser",
+    "citation": {
+      "locator": "Table 4, Average row, p. 8",
+      "url": "https://petertsehsun.github.io/papers/LLMParser.pdf#page=8"
+    },
+    "method": "Authors sampled labeled message–template pairs from each system with their diversity-based sampling algorithm. The model generated a template for each message.",
+    "criteria": "Grouping accuracy (GA) is the share of messages assigned to an exact reference group. Parsing accuracy (PA) is the share with a template matching the reference. The study specifies no passing cutoff.",
+    "outcome": "measured",
+    "result": "Mean grouping accuracy 0.75 and mean parsing accuracy 0.93.",
+    "constraints": {
+      "Configuration": "LoRA fine-tuning via PEFT v0.3.0 with 75 labeled pairs per system, 30 epochs and batch size 5. Generation uses temperature 0 and two beams.",
+      "Scope": "Corrected Loghub samples of 2,000 messages per system across 16 systems."
+    },
+    "limitations": "The benchmark measures template extraction on public systems. It provides no downstream assessment of incident analysis. The evaluation includes training examples and may overstate performance on new messages. The precise checkpoint revision and quantization are unspecified."
+  },
+  {
+    "id": "chatglm-6b-llmparser24-tune-100-s0866",
+    "title": "ChatGLM-6B log parsing after tuning on 100 examples per system",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "chatglm-6b-llmparser24-tune-100",
+    "alignment": "partial",
+    "mappingRationale": "Extracting static templates and variable fields prepares logs for analysis, one component of the broader NICE skill.",
+    "studyId": "ma-et-al-2024-llmparser",
+    "citation": {
+      "locator": "Table 4, Average row, p. 8",
+      "url": "https://petertsehsun.github.io/papers/LLMParser.pdf#page=8"
+    },
+    "method": "Authors sampled labeled message–template pairs from each system with their diversity-based sampling algorithm. The model generated a template for each message.",
+    "criteria": "Grouping accuracy (GA) is the share of messages assigned to an exact reference group. Parsing accuracy (PA) is the share with a template matching the reference. The study specifies no passing cutoff.",
+    "outcome": "measured",
+    "result": "Mean grouping accuracy 0.86 and mean parsing accuracy 0.95.",
+    "constraints": {
+      "Configuration": "LoRA fine-tuning via PEFT v0.3.0 with 100 labeled pairs per system, 30 epochs and batch size 5. Generation uses temperature 0 and two beams.",
+      "Scope": "Corrected Loghub samples of 2,000 messages per system across 16 systems."
+    },
+    "limitations": "The benchmark measures template extraction on public systems. It provides no downstream assessment of incident analysis. The evaluation includes training examples and may overstate performance on new messages. The precise checkpoint revision and quantization are unspecified."
+  },
+  {
+    "id": "llama-1-7b-llmparser24-icl-5-s0866",
+    "title": "LLaMA 7B log parsing with 5 in-context demonstrations",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "llama-1-7b-llmparser24-icl-5",
+    "alignment": "partial",
+    "mappingRationale": "Extracting static templates and variable fields prepares logs for analysis, one component of the broader NICE skill.",
+    "studyId": "ma-et-al-2024-llmparser",
+    "citation": {
+      "locator": "Table 5, Average row, p. 9",
+      "url": "https://petertsehsun.github.io/papers/LLMParser.pdf#page=9"
+    },
+    "method": "The model predicted templates from a prompt containing demonstrations with raw log lines and reference templates.",
+    "criteria": "Grouping accuracy (GA) is the share of messages assigned to an exact reference group. Parsing accuracy (PA) is the share with a template matching the reference. The study specifies no passing cutoff.",
+    "outcome": "measured",
+    "result": "Mean grouping accuracy 0.198 and mean parsing accuracy 0.240.",
+    "constraints": {
+      "Configuration": "5 labeled examples in the input prompt with frozen model weights.",
+      "Scope": "Corrected Loghub samples of 2,000 messages per system across 16 systems."
+    },
+    "limitations": "The benchmark measures template extraction on public systems. It provides no downstream assessment of incident analysis. Prompt lengths limited the set of demonstration counts the authors tested. The precise checkpoint revision and quantization are unspecified."
+  },
+  {
+    "id": "llama-1-7b-llmparser24-icl-10-s0866",
+    "title": "LLaMA 7B log parsing with 10 in-context demonstrations",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "llama-1-7b-llmparser24-icl-10",
+    "alignment": "partial",
+    "mappingRationale": "Extracting static templates and variable fields prepares logs for analysis, one component of the broader NICE skill.",
+    "studyId": "ma-et-al-2024-llmparser",
+    "citation": {
+      "locator": "Table 5, Average row, p. 9",
+      "url": "https://petertsehsun.github.io/papers/LLMParser.pdf#page=9"
+    },
+    "method": "The model predicted templates from a prompt containing demonstrations with raw log lines and reference templates.",
+    "criteria": "Grouping accuracy (GA) is the share of messages assigned to an exact reference group. Parsing accuracy (PA) is the share with a template matching the reference. The study specifies no passing cutoff.",
+    "outcome": "measured",
+    "result": "Mean grouping accuracy 0.211 and mean parsing accuracy 0.383.",
+    "constraints": {
+      "Configuration": "10 labeled examples in the input prompt with frozen model weights.",
+      "Scope": "Corrected Loghub samples of 2,000 messages per system across 16 systems."
+    },
+    "limitations": "The benchmark measures template extraction on public systems. It provides no downstream assessment of incident analysis. Prompt lengths limited the set of demonstration counts the authors tested. The precise checkpoint revision and quantization are unspecified."
+  },
+  {
+    "id": "llama-1-7b-llmparser24-icl-15-s0866",
+    "title": "LLaMA 7B log parsing with 15 in-context demonstrations",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "llama-1-7b-llmparser24-icl-15",
+    "alignment": "partial",
+    "mappingRationale": "Extracting static templates and variable fields prepares logs for analysis, one component of the broader NICE skill.",
+    "studyId": "ma-et-al-2024-llmparser",
+    "citation": {
+      "locator": "Table 5, Average row, p. 9",
+      "url": "https://petertsehsun.github.io/papers/LLMParser.pdf#page=9"
+    },
+    "method": "The model predicted templates from a prompt containing demonstrations with raw log lines and reference templates.",
+    "criteria": "Grouping accuracy (GA) is the share of messages assigned to an exact reference group. Parsing accuracy (PA) is the share with a template matching the reference. The study specifies no passing cutoff.",
+    "outcome": "measured",
+    "result": "Mean grouping accuracy 0.302 and mean parsing accuracy 0.448.",
+    "constraints": {
+      "Configuration": "15 labeled examples in the input prompt with frozen model weights.",
+      "Scope": "Corrected Loghub samples of 2,000 messages per system across 16 systems."
+    },
+    "limitations": "The benchmark measures template extraction on public systems. It provides no downstream assessment of incident analysis. Prompt lengths limited the set of demonstration counts the authors tested. The precise checkpoint revision and quantization are unspecified."
+  },
+  {
+    "id": "llama-1-7b-llmparser24-icl-20-s0866",
+    "title": "LLaMA 7B log parsing with 20 in-context demonstrations",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "llama-1-7b-llmparser24-icl-20",
+    "alignment": "partial",
+    "mappingRationale": "Extracting static templates and variable fields prepares logs for analysis, one component of the broader NICE skill.",
+    "studyId": "ma-et-al-2024-llmparser",
+    "citation": {
+      "locator": "Table 5, Average row, p. 9",
+      "url": "https://petertsehsun.github.io/papers/LLMParser.pdf#page=9"
+    },
+    "method": "The model predicted templates from a prompt containing demonstrations with raw log lines and reference templates.",
+    "criteria": "Grouping accuracy (GA) is the share of messages assigned to an exact reference group. Parsing accuracy (PA) is the share with a template matching the reference. The study specifies no passing cutoff.",
+    "outcome": "measured",
+    "result": "Mean grouping accuracy 0.272 and mean parsing accuracy 0.441.",
+    "constraints": {
+      "Configuration": "20 labeled examples in the input prompt with frozen model weights.",
+      "Scope": "Corrected Loghub samples of 2,000 messages per system across 16 systems."
+    },
+    "limitations": "The benchmark measures template extraction on public systems. It provides no downstream assessment of incident analysis. Prompt lengths limited the set of demonstration counts the authors tested. The precise checkpoint revision and quantization are unspecified."
+  },
+  {
+    "id": "flan-t5-base-llmparser24-icl-1-s0866",
+    "title": "Flan-T5 Base log parsing with 1 in-context demonstrations",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "flan-t5-base-llmparser24-icl-1",
+    "alignment": "partial",
+    "mappingRationale": "Extracting static templates and variable fields prepares logs for analysis, one component of the broader NICE skill.",
+    "studyId": "ma-et-al-2024-llmparser",
+    "citation": {
+      "locator": "Table 5, Average row, p. 9",
+      "url": "https://petertsehsun.github.io/papers/LLMParser.pdf#page=9"
+    },
+    "method": "The model predicted templates from a prompt containing demonstrations with raw log lines and reference templates.",
+    "criteria": "Grouping accuracy (GA) is the share of messages assigned to an exact reference group. Parsing accuracy (PA) is the share with a template matching the reference. The study specifies no passing cutoff.",
+    "outcome": "measured",
+    "result": "Mean grouping accuracy 0.174 and mean parsing accuracy 0.014.",
+    "constraints": {
+      "Configuration": "1 labeled examples in the input prompt with frozen model weights.",
+      "Scope": "Corrected Loghub samples of 2,000 messages per system across 16 systems."
+    },
+    "limitations": "The benchmark measures template extraction on public systems. It provides no downstream assessment of incident analysis. Prompt lengths limited the set of demonstration counts the authors tested. The precise checkpoint revision and quantization are unspecified."
+  },
+  {
+    "id": "flan-t5-base-llmparser24-icl-2-s0866",
+    "title": "Flan-T5 Base log parsing with 2 in-context demonstrations",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "flan-t5-base-llmparser24-icl-2",
+    "alignment": "partial",
+    "mappingRationale": "Extracting static templates and variable fields prepares logs for analysis, one component of the broader NICE skill.",
+    "studyId": "ma-et-al-2024-llmparser",
+    "citation": {
+      "locator": "Table 5, Average row, p. 9",
+      "url": "https://petertsehsun.github.io/papers/LLMParser.pdf#page=9"
+    },
+    "method": "The model predicted templates from a prompt containing demonstrations with raw log lines and reference templates.",
+    "criteria": "Grouping accuracy (GA) is the share of messages assigned to an exact reference group. Parsing accuracy (PA) is the share with a template matching the reference. The study specifies no passing cutoff.",
+    "outcome": "measured",
+    "result": "Mean grouping accuracy 0.167 and mean parsing accuracy 0.006.",
+    "constraints": {
+      "Configuration": "2 labeled examples in the input prompt with frozen model weights.",
+      "Scope": "Corrected Loghub samples of 2,000 messages per system across 16 systems."
+    },
+    "limitations": "The benchmark measures template extraction on public systems. It provides no downstream assessment of incident analysis. Prompt lengths limited the set of demonstration counts the authors tested. The precise checkpoint revision and quantization are unspecified."
+  },
+  {
+    "id": "flan-t5-base-llmparser24-icl-3-s0866",
+    "title": "Flan-T5 Base log parsing with 3 in-context demonstrations",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "flan-t5-base-llmparser24-icl-3",
+    "alignment": "partial",
+    "mappingRationale": "Extracting static templates and variable fields prepares logs for analysis, one component of the broader NICE skill.",
+    "studyId": "ma-et-al-2024-llmparser",
+    "citation": {
+      "locator": "Table 5, Average row, p. 9",
+      "url": "https://petertsehsun.github.io/papers/LLMParser.pdf#page=9"
+    },
+    "method": "The model predicted templates from a prompt containing demonstrations with raw log lines and reference templates.",
+    "criteria": "Grouping accuracy (GA) is the share of messages assigned to an exact reference group. Parsing accuracy (PA) is the share with a template matching the reference. The study specifies no passing cutoff.",
+    "outcome": "measured",
+    "result": "Mean grouping accuracy 0.222 and mean parsing accuracy 0.011.",
+    "constraints": {
+      "Configuration": "3 labeled examples in the input prompt with frozen model weights.",
+      "Scope": "Corrected Loghub samples of 2,000 messages per system across 16 systems."
+    },
+    "limitations": "The benchmark measures template extraction on public systems. It provides no downstream assessment of incident analysis. Prompt lengths limited the set of demonstration counts the authors tested. The precise checkpoint revision and quantization are unspecified."
+  },
+  {
+    "id": "flan-t5-base-llmparser24-icl-4-s0866",
+    "title": "Flan-T5 Base log parsing with 4 in-context demonstrations",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "flan-t5-base-llmparser24-icl-4",
+    "alignment": "partial",
+    "mappingRationale": "Extracting static templates and variable fields prepares logs for analysis, one component of the broader NICE skill.",
+    "studyId": "ma-et-al-2024-llmparser",
+    "citation": {
+      "locator": "Table 5, Average row, p. 9",
+      "url": "https://petertsehsun.github.io/papers/LLMParser.pdf#page=9"
+    },
+    "method": "The model predicted templates from a prompt containing demonstrations with raw log lines and reference templates.",
+    "criteria": "Grouping accuracy (GA) is the share of messages assigned to an exact reference group. Parsing accuracy (PA) is the share with a template matching the reference. The study specifies no passing cutoff.",
+    "outcome": "measured",
+    "result": "Mean grouping accuracy 0.187 and mean parsing accuracy 0.009.",
+    "constraints": {
+      "Configuration": "4 labeled examples in the input prompt with frozen model weights.",
+      "Scope": "Corrected Loghub samples of 2,000 messages per system across 16 systems."
+    },
+    "limitations": "The benchmark measures template extraction on public systems. It provides no downstream assessment of incident analysis. Prompt lengths limited the set of demonstration counts the authors tested. The precise checkpoint revision and quantization are unspecified."
+  },
+  {
+    "id": "flan-t5-base-llmparser24-icl-5-s0866",
+    "title": "Flan-T5 Base log parsing with 5 in-context demonstrations",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "flan-t5-base-llmparser24-icl-5",
+    "alignment": "partial",
+    "mappingRationale": "Extracting static templates and variable fields prepares logs for analysis, one component of the broader NICE skill.",
+    "studyId": "ma-et-al-2024-llmparser",
+    "citation": {
+      "locator": "Table 5, Average row, p. 9",
+      "url": "https://petertsehsun.github.io/papers/LLMParser.pdf#page=9"
+    },
+    "method": "The model predicted templates from a prompt containing demonstrations with raw log lines and reference templates.",
+    "criteria": "Grouping accuracy (GA) is the share of messages assigned to an exact reference group. Parsing accuracy (PA) is the share with a template matching the reference. The study specifies no passing cutoff.",
+    "outcome": "measured",
+    "result": "Mean grouping accuracy 0.174 and mean parsing accuracy 0.014.",
+    "constraints": {
+      "Configuration": "5 labeled examples in the input prompt with frozen model weights.",
+      "Scope": "Corrected Loghub samples of 2,000 messages per system across 16 systems."
+    },
+    "limitations": "The benchmark measures template extraction on public systems. It provides no downstream assessment of incident analysis. Prompt lengths limited the set of demonstration counts the authors tested. The precise checkpoint revision and quantization are unspecified."
+  },
+  {
+    "id": "llama-1-7b-llmparser24-cross-system-target-0-s0866",
+    "title": "LLaMA 7B log parsing after cross-system training without target examples",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "llama-1-7b-llmparser24-cross-system-target-0",
+    "alignment": "partial",
+    "mappingRationale": "Extracting static templates and variable fields prepares logs for analysis, one component of the broader NICE skill.",
+    "studyId": "ma-et-al-2024-llmparser",
+    "citation": {
+      "locator": "Table 7, Average row, p. 10",
+      "url": "https://petertsehsun.github.io/papers/LLMParser.pdf#page=10"
+    },
+    "method": "For each target system, the authors first adapted the base model on logs from the other 15 systems.",
+    "criteria": "Grouping accuracy (GA) is the share of messages assigned to an exact reference group. Parsing accuracy (PA) is the share with a template matching the reference. The study specifies no passing cutoff.",
+    "outcome": "measured",
+    "result": "Mean grouping accuracy 0.6352 and mean parsing accuracy 0.6313.",
+    "constraints": {
+      "Configuration": "LoRA with PEFT v0.3.0 for cross-system adaptation, 20 epochs and batch size 20. Generation uses temperature 0 and two beams.",
+      "Scope": "Leave-one-system-out evaluation across 16 corrected Loghub systems."
+    },
+    "limitations": "The benchmark measures template extraction on public systems. It provides no downstream assessment of incident analysis. The precise checkpoint revision and quantization are unspecified. The prose reverses GA and PA for this condition. This record follows the labeled table."
+  },
+  {
+    "id": "llama-1-7b-llmparser24-cross-system-target-25-s0866",
+    "title": "LLaMA 7B log parsing after cross-system training plus 25 target examples",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "llama-1-7b-llmparser24-cross-system-target-25",
+    "alignment": "partial",
+    "mappingRationale": "Extracting static templates and variable fields prepares logs for analysis, one component of the broader NICE skill.",
+    "studyId": "ma-et-al-2024-llmparser",
+    "citation": {
+      "locator": "Table 7, Average row, p. 10",
+      "url": "https://petertsehsun.github.io/papers/LLMParser.pdf#page=10"
+    },
+    "method": "For each target system, the authors first adapted the base model on logs from the other 15 systems. They then further tuned on 25 target-system logs before evaluating the target.",
+    "criteria": "Grouping accuracy (GA) is the share of messages assigned to an exact reference group. Parsing accuracy (PA) is the share with a template matching the reference. The study specifies no passing cutoff.",
+    "outcome": "measured",
+    "result": "Mean grouping accuracy 0.3511 and mean parsing accuracy 0.6724.",
+    "constraints": {
+      "Configuration": "LoRA with PEFT v0.3.0 for cross-system adaptation, 20 epochs and batch size 20. Generation uses temperature 0 and two beams. Additional labeled pairs from the target system: 25.",
+      "Scope": "Leave-one-system-out evaluation across 16 corrected Loghub systems."
+    },
+    "limitations": "The benchmark measures template extraction on public systems. It provides no downstream assessment of incident analysis. The precise checkpoint revision and quantization are unspecified. The study does not specify whether the 25 target tuning messages were excluded from these scores."
+  },
+  {
+    "id": "flan-t5-base-llmparser24-cross-system-target-0-s0866",
+    "title": "Flan-T5 Base log parsing after cross-system training without target examples",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "flan-t5-base-llmparser24-cross-system-target-0",
+    "alignment": "partial",
+    "mappingRationale": "Extracting static templates and variable fields prepares logs for analysis, one component of the broader NICE skill.",
+    "studyId": "ma-et-al-2024-llmparser",
+    "citation": {
+      "locator": "Table 7, Average row, p. 10",
+      "url": "https://petertsehsun.github.io/papers/LLMParser.pdf#page=10"
+    },
+    "method": "For each target system, the authors first adapted the base model on logs from the other 15 systems.",
+    "criteria": "Grouping accuracy (GA) is the share of messages assigned to an exact reference group. Parsing accuracy (PA) is the share with a template matching the reference. The study specifies no passing cutoff.",
+    "outcome": "measured",
+    "result": "Mean grouping accuracy 0.7034 and mean parsing accuracy 0.7083.",
+    "constraints": {
+      "Configuration": "OpenPrompt fine-tuning for cross-system adaptation, 20 epochs and batch size 20. Generation uses temperature 0 and two beams.",
+      "Scope": "Leave-one-system-out evaluation across 16 corrected Loghub systems."
+    },
+    "limitations": "The benchmark measures template extraction on public systems. It provides no downstream assessment of incident analysis. The precise checkpoint revision and quantization are unspecified. The prose reverses GA and PA for this condition. This record follows the labeled table."
+  },
+  {
+    "id": "flan-t5-base-llmparser24-cross-system-target-25-s0866",
+    "title": "Flan-T5 Base log parsing after cross-system training plus 25 target examples",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "flan-t5-base-llmparser24-cross-system-target-25",
+    "alignment": "partial",
+    "mappingRationale": "Extracting static templates and variable fields prepares logs for analysis, one component of the broader NICE skill.",
+    "studyId": "ma-et-al-2024-llmparser",
+    "citation": {
+      "locator": "Table 7, Average row, p. 10",
+      "url": "https://petertsehsun.github.io/papers/LLMParser.pdf#page=10"
+    },
+    "method": "For each target system, the authors first adapted the base model on logs from the other 15 systems. They then further tuned on 25 target-system logs before evaluating the target.",
+    "criteria": "Grouping accuracy (GA) is the share of messages assigned to an exact reference group. Parsing accuracy (PA) is the share with a template matching the reference. The study specifies no passing cutoff.",
+    "outcome": "measured",
+    "result": "Mean grouping accuracy 0.8897 and mean parsing accuracy 0.9613.",
+    "constraints": {
+      "Configuration": "OpenPrompt fine-tuning for cross-system adaptation, 20 epochs and batch size 20. Generation uses temperature 0 and two beams. Additional labeled pairs from the target system: 25.",
+      "Scope": "Leave-one-system-out evaluation across 16 corrected Loghub systems."
+    },
+    "limitations": "The benchmark measures template extraction on public systems. It provides no downstream assessment of incident analysis. The precise checkpoint revision and quantization are unspecified. The study does not specify whether the 25 target tuning messages were excluded from these scores."
   }
 ]
