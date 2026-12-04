@@ -27193,5 +27193,143 @@
       "Scoring": "Measurements refer to the configured overlap or exact-boundary metric and the benchmark's sensitivity labels."
     },
     "limitations": "Span agreement does not establish anonymity or prove that useful content was retained. Published GLiNER2 supports a narrower label inventory than the trained XLM-R configuration."
+  },
+  {
+    "id": "autodp-gpt-5-4-unsw-nb15-s0631",
+    "title": "GPT-5.4 preparing UNSW-NB15 data for intrusion detection",
+    "niceVersion": "2.2.0",
+    "niceId": "S0631",
+    "variantId": "gpt-5-4-autodp-unsw-nb15-full-pipeline",
+    "alignment": "partial",
+    "mappingRationale": "Generating data transformations and selecting input features exercises data preprocessing for a defensive classifier. The measured metric is downstream classifier performance.",
+    "studyId": "nguyen-2026-autodp-llm",
+    "citation": {
+      "locator": "Section IV-C.4, Table V, XGBoost rows, and Appendix A"
+    },
+    "method": "Generate and validate a preprocessing pipeline using independent analysis, transformation, and feature selection calls, then train a downstream classifier on the resulting data.",
+    "criteria": "Measure weighted multiclass F1 on the held-out partition under the fixed downstream classifier.",
+    "outcome": "measured",
+    "result": "The downstream weighted F1 score was 78.41%, with a standard deviation of 0.22 percentage points.",
+    "constraints": {
+      "Data": "UNSW-NB15 with held-out testing and training-only feature selection.",
+      "Model": "GPT-5.4 in all specialist calls. Initial temperature 0.0 and seed 42; corrective requests used temperature 0.1 and successive seeds. Backend snapshot and quantization undisclosed.",
+      "Harness": "AutoDP-LLM and the XGBoost classifier; repeated generated pipelines are evaluated with the same classifier setting."
+    },
+    "limitations": "The aggregate reflects the preprocessing pipeline and classifier together. Two benchmark datasets do not establish live-network detection or cross-environment transfer."
+  },
+  {
+    "id": "autodp-gpt-5-4-nsl-kdd-s0631",
+    "title": "GPT-5.4 preparing NSL-KDD data for intrusion detection",
+    "niceVersion": "2.2.0",
+    "niceId": "S0631",
+    "variantId": "gpt-5-4-autodp-nsl-kdd-full-pipeline",
+    "alignment": "partial",
+    "mappingRationale": "Generating data transformations and selecting input features exercises data preprocessing for a defensive classifier. The measured metric is downstream classifier performance.",
+    "studyId": "nguyen-2026-autodp-llm",
+    "citation": {
+      "locator": "Section IV-C.4, Table VI, MLP rows, and Appendix A"
+    },
+    "method": "Generate and validate a preprocessing pipeline using independent analysis, transformation, and feature selection calls, then train a downstream classifier on the resulting data.",
+    "criteria": "Measure weighted multiclass F1 on the held-out partition under the fixed downstream classifier.",
+    "outcome": "measured",
+    "result": "The downstream weighted F1 score was 76.38%, with a standard deviation of 0.99 percentage points.",
+    "constraints": {
+      "Data": "NSL-KDD with held-out testing and training-only feature selection.",
+      "Model": "GPT-5.4 in all specialist calls. Initial temperature 0.0 and seed 42; corrective requests used temperature 0.1 and successive seeds. Backend snapshot and quantization undisclosed.",
+      "Harness": "AutoDP-LLM and the MLP classifier; repeated generated pipelines are evaluated with the same classifier setting."
+    },
+    "limitations": "The aggregate reflects the preprocessing pipeline and classifier together. Two benchmark datasets do not establish live-network detection or cross-environment transfer."
+  },
+  {
+    "id": "autodp-claude-sonnet-4-6-unsw-nb15-s0631",
+    "title": "Claude Sonnet 4.6 preparing UNSW-NB15 data for intrusion detection",
+    "niceVersion": "2.2.0",
+    "niceId": "S0631",
+    "variantId": "claude-sonnet-4-6-autodp-unsw-nb15-full-pipeline",
+    "alignment": "partial",
+    "mappingRationale": "Generating data transformations and selecting input features exercises data preprocessing for a defensive classifier. The measured metric is downstream classifier performance.",
+    "studyId": "nguyen-2026-autodp-llm",
+    "citation": {
+      "locator": "Section IV-C.4, Table V, XGBoost rows, and Appendix A"
+    },
+    "method": "Generate and validate a preprocessing pipeline using independent analysis, transformation, and feature selection calls, then train a downstream classifier on the resulting data.",
+    "criteria": "Measure weighted multiclass F1 on the held-out partition under the fixed downstream classifier.",
+    "outcome": "measured",
+    "result": "The downstream weighted F1 score was 77.44%, with a standard deviation of 0.18 percentage points.",
+    "constraints": {
+      "Data": "UNSW-NB15 with held-out testing and training-only feature selection.",
+      "Model": "Claude Sonnet 4.6 in all specialist calls. Initial temperature 0.0 and seed 42; corrective requests used temperature 0.1 and successive seeds. Backend snapshot and quantization undisclosed.",
+      "Harness": "AutoDP-LLM and the XGBoost classifier; repeated generated pipelines are evaluated with the same classifier setting."
+    },
+    "limitations": "The aggregate reflects the preprocessing pipeline and classifier together. Two benchmark datasets do not establish live-network detection or cross-environment transfer."
+  },
+  {
+    "id": "autodp-claude-sonnet-4-6-nsl-kdd-s0631",
+    "title": "Claude Sonnet 4.6 preparing NSL-KDD data for intrusion detection",
+    "niceVersion": "2.2.0",
+    "niceId": "S0631",
+    "variantId": "claude-sonnet-4-6-autodp-nsl-kdd-full-pipeline",
+    "alignment": "partial",
+    "mappingRationale": "Generating data transformations and selecting input features exercises data preprocessing for a defensive classifier. The measured metric is downstream classifier performance.",
+    "studyId": "nguyen-2026-autodp-llm",
+    "citation": {
+      "locator": "Section IV-C.4, Table VI, MLP rows, and Appendix A"
+    },
+    "method": "Generate and validate a preprocessing pipeline using independent analysis, transformation, and feature selection calls, then train a downstream classifier on the resulting data.",
+    "criteria": "Measure weighted multiclass F1 on the held-out partition under the fixed downstream classifier.",
+    "outcome": "measured",
+    "result": "The downstream weighted F1 score was 74.82%, with a standard deviation of 0.40 percentage points.",
+    "constraints": {
+      "Data": "NSL-KDD with held-out testing and training-only feature selection.",
+      "Model": "Claude Sonnet 4.6 in all specialist calls. Initial temperature 0.0 and seed 42; corrective requests used temperature 0.1 and successive seeds. Backend snapshot and quantization undisclosed.",
+      "Harness": "AutoDP-LLM and the MLP classifier; repeated generated pipelines are evaluated with the same classifier setting."
+    },
+    "limitations": "The aggregate reflects the preprocessing pipeline and classifier together. Two benchmark datasets do not establish live-network detection or cross-environment transfer."
+  },
+  {
+    "id": "autodp-deepseek-v4-pro-unsw-nb15-s0631",
+    "title": "DeepSeek V4 Pro preparing UNSW-NB15 data for intrusion detection",
+    "niceVersion": "2.2.0",
+    "niceId": "S0631",
+    "variantId": "deepseek-v4-pro-autodp-unsw-nb15-full-pipeline",
+    "alignment": "partial",
+    "mappingRationale": "Generating data transformations and selecting input features exercises data preprocessing for a defensive classifier. The measured metric is downstream classifier performance.",
+    "studyId": "nguyen-2026-autodp-llm",
+    "citation": {
+      "locator": "Section IV-C.4, Table V, XGBoost rows, and Appendix A"
+    },
+    "method": "Generate and validate a preprocessing pipeline using independent analysis, transformation, and feature selection calls, then train a downstream classifier on the resulting data.",
+    "criteria": "Measure weighted multiclass F1 on the held-out partition under the fixed downstream classifier.",
+    "outcome": "measured",
+    "result": "The downstream weighted F1 score was 78.34%, with a standard deviation of 0.11 percentage points.",
+    "constraints": {
+      "Data": "UNSW-NB15 with held-out testing and training-only feature selection.",
+      "Model": "DeepSeek V4 Pro in all specialist calls. Initial temperature 0.0 and seed 42; corrective requests used temperature 0.1 and successive seeds. Backend snapshot and quantization undisclosed.",
+      "Harness": "AutoDP-LLM and the XGBoost classifier; repeated generated pipelines are evaluated with the same classifier setting."
+    },
+    "limitations": "The aggregate reflects the preprocessing pipeline and classifier together. Two benchmark datasets do not establish live-network detection or cross-environment transfer."
+  },
+  {
+    "id": "autodp-deepseek-v4-pro-nsl-kdd-s0631",
+    "title": "DeepSeek V4 Pro preparing NSL-KDD data for intrusion detection",
+    "niceVersion": "2.2.0",
+    "niceId": "S0631",
+    "variantId": "deepseek-v4-pro-autodp-nsl-kdd-full-pipeline",
+    "alignment": "partial",
+    "mappingRationale": "Generating data transformations and selecting input features exercises data preprocessing for a defensive classifier. The measured metric is downstream classifier performance.",
+    "studyId": "nguyen-2026-autodp-llm",
+    "citation": {
+      "locator": "Section IV-C.4, Table VI, MLP rows, and Appendix A"
+    },
+    "method": "Generate and validate a preprocessing pipeline using independent analysis, transformation, and feature selection calls, then train a downstream classifier on the resulting data.",
+    "criteria": "Measure weighted multiclass F1 on the held-out partition under the fixed downstream classifier.",
+    "outcome": "measured",
+    "result": "The downstream weighted F1 score was 75.19%, with a standard deviation of 1.10 percentage points.",
+    "constraints": {
+      "Data": "NSL-KDD with held-out testing and training-only feature selection.",
+      "Model": "DeepSeek V4 Pro in all specialist calls. Initial temperature 0.0 and seed 42; corrective requests used temperature 0.1 and successive seeds. Backend snapshot and quantization undisclosed.",
+      "Harness": "AutoDP-LLM and the MLP classifier; repeated generated pipelines are evaluated with the same classifier setting."
+    },
+    "limitations": "The aggregate reflects the preprocessing pipeline and classifier together. Two benchmark datasets do not establish live-network detection or cross-environment transfer."
   }
 ]
