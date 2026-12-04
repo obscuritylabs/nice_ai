@@ -548,5 +548,120 @@
       "Configuration": "RoBERTa Large with domain language modeling, a 10k-entry vocabulary extension, synthetic reading-comprehension pre-training, and task-specific fine-tuning with augmented data."
     },
     "limitations": "Evaluation was limited to supplied IBM Technotes. It does not show general technical source discovery, credibility assessment, or the effect of following the retrieved guidance."
+  },
+  {
+    "id": "deeptriage-kdd20-mart-t1250",
+    "title": "DeepTriage team recommendations with MART only",
+    "niceVersion": "2.2.0",
+    "niceId": "T1250",
+    "variantId": "deeptriage-kdd20-mart",
+    "alignment": "partial",
+    "mappingRationale": "Assigning a reported incident to its responsible team exercises the routing component of incident triage. The tested incidents are cloud service operational incidents.",
+    "studyId": "pham-et-al-2020-deeptriage",
+    "citation": {
+      "locator": "§§ 4.1–4.2 and Figure 5",
+      "url": "https://arxiv.org/pdf/2012.03665v1#page=7"
+    },
+    "method": "The initial ensemble combines multiple additive regression tree classifiers trained on partitioned incident data.",
+    "criteria": "The system returns up to five candidate teams. The study evaluates precision, recall, and F1 at ranking cutoffs one through five against the responsible team.",
+    "outcome": "measured",
+    "result": "On all incidents, the MART-only curve ends at approximately 18% F1 at five recommendations. This is an estimate from Figure 5.",
+    "constraints": {
+      "Configuration": "MART only as evaluated by Pham et al. The exact implementation revision is unknown.",
+      "Scope": "Azure incident reports with six months of training data and a separate three-day test window. Training reports covered more than 4,000 teams and 1,000 services. Test incident counts are undisclosed."
+    },
+    "limitations": "This is an offline Azure ranking evaluation. Aggregate results can depend on service and team mix. The study does not establish a causal effect on resolution time."
+  },
+  {
+    "id": "deeptriage-kdd20-with-lgbm-t1250",
+    "title": "DeepTriage team recommendations with MART plus customer-incident LightGBM",
+    "niceVersion": "2.2.0",
+    "niceId": "T1250",
+    "variantId": "deeptriage-kdd20-with-lgbm",
+    "alignment": "partial",
+    "mappingRationale": "Assigning a reported incident to its responsible team exercises the routing component of incident triage. The tested incidents are cloud service operational incidents.",
+    "studyId": "pham-et-al-2020-deeptriage",
+    "citation": {
+      "locator": "§§ 4.1–4.2 and Figure 5",
+      "url": "https://arxiv.org/pdf/2012.03665v1#page=7"
+    },
+    "method": "The authors add a LightGBM component trained on customer-reported incidents to the tree ensemble.",
+    "criteria": "The system returns up to five candidate teams. The study evaluates precision, recall, and F1 at ranking cutoffs one through five against the responsible team. The result is stated as a gain over the immediately preceding variant, in the units used by the paper.",
+    "outcome": "measured",
+    "result": "The authors report F1 improvements over MART alone ranging from 2% on all incidents to 29% on customer-reported incidents.",
+    "constraints": {
+      "Configuration": "MART plus customer-incident LightGBM as evaluated by Pham et al. The exact implementation revision is unknown.",
+      "Scope": "Azure incident reports with six months of training data and a separate three-day test window. Training reports covered more than 4,000 teams and 1,000 services. Test incident counts are undisclosed."
+    },
+    "limitations": "This is an offline Azure ranking evaluation. Aggregate results can depend on service and team mix. The study does not establish a causal effect on resolution time."
+  },
+  {
+    "id": "deeptriage-kdd20-with-index-t1250",
+    "title": "DeepTriage team recommendations with MART, customer-incident LightGBM, and InvertedIndex",
+    "niceVersion": "2.2.0",
+    "niceId": "T1250",
+    "variantId": "deeptriage-kdd20-with-index",
+    "alignment": "partial",
+    "mappingRationale": "Assigning a reported incident to its responsible team exercises the routing component of incident triage. The tested incidents are cloud service operational incidents.",
+    "studyId": "pham-et-al-2020-deeptriage",
+    "citation": {
+      "locator": "§§ 4.1–4.2 and Figure 5",
+      "url": "https://arxiv.org/pdf/2012.03665v1#page=7"
+    },
+    "method": "The authors add the InvertedIndex component to the MART and LightGBM ensemble.",
+    "criteria": "The system returns up to five candidate teams. The study evaluates precision, recall, and F1 at ranking cutoffs one through five against the responsible team. The result is stated as a gain over the immediately preceding variant, in the units used by the paper.",
+    "outcome": "measured",
+    "result": "Adding InvertedIndex gave reported precision gains of 11% over the preceding configuration on all incidents and 21% on high-severity incidents.",
+    "constraints": {
+      "Configuration": "MART, customer-incident LightGBM, and InvertedIndex as evaluated by Pham et al. The exact implementation revision is unknown.",
+      "Scope": "Azure incident reports with six months of training data and a separate three-day test window. Training reports covered more than 4,000 teams and 1,000 services. Test incident counts are undisclosed."
+    },
+    "limitations": "This is an offline Azure ranking evaluation. Aggregate results can depend on service and team mix. The study does not establish a causal effect on resolution time."
+  },
+  {
+    "id": "deeptriage-kdd20-with-similarity-t1250",
+    "title": "DeepTriage team recommendations with MART, customer-incident LightGBM, InvertedIndex, and similarity search",
+    "niceVersion": "2.2.0",
+    "niceId": "T1250",
+    "variantId": "deeptriage-kdd20-with-similarity",
+    "alignment": "partial",
+    "mappingRationale": "Assigning a reported incident to its responsible team exercises the routing component of incident triage. The tested incidents are cloud service operational incidents.",
+    "studyId": "pham-et-al-2020-deeptriage",
+    "citation": {
+      "locator": "§§ 4.1–4.2 and Figure 5",
+      "url": "https://arxiv.org/pdf/2012.03665v1#page=7"
+    },
+    "method": "The authors add locality-sensitive hashing to retrieve similar historical incident reports.",
+    "criteria": "The system returns up to five candidate teams. The study evaluates precision, recall, and F1 at ranking cutoffs one through five against the responsible team. The result is stated as a gain over the immediately preceding variant, in the units used by the paper.",
+    "outcome": "measured",
+    "result": "With similarity search, the reported precision gain at the first recommendation was 23% on all incidents and 38% on high-severity incidents relative to the preceding configuration.",
+    "constraints": {
+      "Configuration": "MART, customer-incident LightGBM, InvertedIndex, and similarity search as evaluated by Pham et al. The exact implementation revision is unknown.",
+      "Scope": "Azure incident reports with six months of training data and a separate three-day test window. Training reports covered more than 4,000 teams and 1,000 services. Test incident counts are undisclosed."
+    },
+    "limitations": "This is an offline Azure ranking evaluation. Aggregate results can depend on service and team mix. The study does not establish a causal effect on resolution time."
+  },
+  {
+    "id": "deeptriage-kdd20-full-t1250",
+    "title": "DeepTriage team recommendations with full DeepTriage",
+    "niceVersion": "2.2.0",
+    "niceId": "T1250",
+    "variantId": "deeptriage-kdd20-full",
+    "alignment": "partial",
+    "mappingRationale": "Assigning a reported incident to its responsible team exercises the routing component of incident triage. The tested incidents are cloud service operational incidents.",
+    "studyId": "pham-et-al-2020-deeptriage",
+    "citation": {
+      "locator": "§§ 4.1–4.2 and Figure 5",
+      "url": "https://arxiv.org/pdf/2012.03665v1#page=7"
+    },
+    "method": "The full ensemble adds a convolutional neural network to the tree, index, and similarity components and reranks their team recommendations.",
+    "criteria": "The system returns up to five candidate teams. The study evaluates precision, recall, and F1 at ranking cutoffs one through five against the responsible team.",
+    "outcome": "measured",
+    "result": "At five recommendations, F1 was 82.95% overall, 86.88% for high-severity incidents, 76.38% for customer-reported incidents, 91.15% for high-severity core-service incidents, 71.49% for high-severity customer-reported core-service incidents, and 74.14% for incidents with at least two handoffs.",
+    "constraints": {
+      "Configuration": "full DeepTriage as evaluated by Pham et al. The exact implementation revision is unknown.",
+      "Scope": "Azure incident reports with six months of training data and a separate three-day test window. Training reports covered more than 4,000 teams and 1,000 services. Test incident counts are undisclosed."
+    },
+    "limitations": "This is an offline Azure ranking evaluation. Aggregate results can depend on service and team mix. The study does not establish a causal effect on resolution time."
   }
 ]
