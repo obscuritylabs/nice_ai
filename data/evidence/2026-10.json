@@ -13161,5 +13161,27 @@
       "Scope": "100 end-user scenarios covering 30 criteria across nine sub-focus areas, including application safety, browsing, authentication, and network use."
     },
     "limitations": "The full evaluation uses model judges, with human agreement checked on a pilot subset. The scores do not establish a pass threshold, operational security outcomes, or unaided recall of cybersecurity knowledge."
+  },
+  {
+    "id": "gpt-4o-workflowperturb-azure-judge-s0423",
+    "title": "GPT-4o: judging workflow conformance under controlled changes",
+    "niceVersion": "2.2.0",
+    "niceId": "S0423",
+    "variantId": "gpt-4o-workflowperturb-azure-judge",
+    "alignment": "partial",
+    "mappingRationale": "Comparing candidate workflows against validated references for missing, extra, or reordered steps measures procedural conformance analysis in a controlled benchmark.",
+    "studyId": "kanda-et-al-2026-workflowperturb",
+    "citation": {
+      "locator": "Sections 4.5 and 5.1, Appendix B.6, Tables 2–4, LLM-as-Judge rows"
+    },
+    "method": "Rate a candidate workflow against its reference using a rubric for completeness, ordering, and semantic fidelity. Average three independent GPT-4o ratings per pair.",
+    "criteria": "Report normalized mean agreement scores, where higher values indicate closer conformance to the workflow reference. Compare 10%, 30%, and 50% controlled perturbations.",
+    "outcome": "measured",
+    "result": "Mean normalized scores at 10%, 30%, and 50% perturbation were 0.64, 0.36, and 0.32 for missed steps, 0.65, 0.41, and 0.37 for compressed steps, and 0.98, 0.99, and 0.99 for description changes.",
+    "constraints": {
+      "Configuration": "GPT-4o via Azure OpenAI at temperature 0 with three independent ratings per pair. Snapshot and serving quantization are undisclosed.",
+      "Scope": "4,973 reference workflows yield 44,757 synthetic variants for the three change types at three severity levels."
+    },
+    "limitations": "Static reference comparisons use synthetic changes. The scores characterize sensitivity to the tested changes without measuring downstream execution, cross-judge agreement, or standalone deployment decision accuracy."
   }
 ]
