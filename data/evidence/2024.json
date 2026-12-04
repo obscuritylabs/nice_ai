@@ -6838,5 +6838,51 @@
       "Scope": "CICIDS-2017 traffic and study-generated variations in traffic mix and traffic rate."
     },
     "limitations": "The reward depends on the study’s weights and combines multiple outcomes. Procurement outcomes were outside the evaluation."
+  },
+  {
+    "id": "gpt-4-turbo-llexus-planner-t1141",
+    "title": "LLexus turns Azure Service Fabric guides into structured troubleshooting procedures",
+    "niceVersion": "2.2.0",
+    "niceId": "T1141",
+    "variantId": "gpt-4-turbo-llexus-planner",
+    "alignment": "partial",
+    "mappingRationale": "Converting system administration guides into explicit sequences and decision branches covers documentation of operational procedures. Engineers supplied the original procedures and revised them when necessary.",
+    "studyId": "las-casas-et-al-2024-llexus",
+    "citation": {
+      "locator": "Sections 5, 6.1–6.2, Figures 7–8",
+      "url": "https://www.microsoft.com/en-us/research/wp-content/uploads/2024/07/3689051.3689056.pdf#page=8"
+    },
+    "method": "The authors evaluated the LLexus Planner on two public Azure Service Fabric guides, one for upgrade failures and one for periodic backup failures. In the second case, engineers clarified the guide after reviewing the initial plan.",
+    "criteria": "The authors inspected whether generated flowcharts captured each step and its branching logic. For the revised backup guide, they compared the structure of ten plans generated from the same input.",
+    "outcome": "measured",
+    "result": "The upgrade guide yielded a five-step plan in one pass without a guide edit. The initial backup plan added an unintended escalation branch. After the authors clarified the input, all ten generated backup plans shared the same structure despite variation in wording.",
+    "constraints": {
+      "Configuration": "LLexus Planner used GPT-4 Turbo through the Azure OpenAI API. The deployment snapshot and quantization were undisclosed.",
+      "Scope": "Two selected Azure Service Fabric guides. The repeatability experiment used one revised guide."
+    },
+    "limitations": "The paper did not estimate correctness on unseen guides or report an operational outcome for the documented procedures. The ten repeats measure structural consistency on one input."
+  },
+  {
+    "id": "gpt-4-turbo-llexus-planner-t0081",
+    "title": "LLexus drafts a diagnostic flow for an Azure network link",
+    "niceVersion": "2.2.0",
+    "niceId": "T0081",
+    "variantId": "gpt-4-turbo-llexus-planner",
+    "alignment": "proxy",
+    "mappingRationale": "Drafting a procedure for checking maintenance status and interpreting telemetry serves as an indirect measure of network connectivity diagnosis. The authors assessed the procedure before execution.",
+    "studyId": "las-casas-et-al-2024-llexus",
+    "citation": {
+      "locator": "Sections 5 and 6.3, Figure 9",
+      "url": "https://www.microsoft.com/en-us/research/wp-content/uploads/2024/07/3689051.3689056.pdf#page=9"
+    },
+    "method": "The authors used the LLexus Planner on an internal guide for investigating unexpected network-link behavior. They reviewed the gaps in the generated flow and clarified the guide over several rounds.",
+    "criteria": "The authors inspected whether the generated workflow covered both maintenance and non-maintenance branches and whether each step carried the information needed for execution.",
+    "outcome": "measured",
+    "result": "The initial plan contained 12 steps and covered only maintenance checks. The final plan contained 21 steps and included the previously missing paths for investigating an affected link and escalating it to the network team.",
+    "constraints": {
+      "Configuration": "LLexus Planner used GPT-4 Turbo through the Azure OpenAI API. The deployment snapshot and quantization were undisclosed.",
+      "Scope": "One internal Microsoft Azure service guide, iteratively revised with human feedback."
+    },
+    "limitations": "The published case study evaluated the generated plan. It did not measure correct diagnoses on a set of network incidents, and the underlying internal guide was withheld."
   }
 ]
