@@ -14516,5 +14516,304 @@
       "Scope": "352 analyzable IaC-Eval timelines for this configuration, with up to five repair rounds per timeline. The study tracked 30 Checkov check IDs mapped to CIS security categories."
     },
     "limitations": "Check IDs can cover multiple resources. Inclusive detection can count ambiguous changes and strict detection can miss genuine regressions affecting only some resources. This measures logged scanner transitions, with no independent assessment of deployed infrastructure."
+  },
+  {
+    "id": "claude-3-5-sonnet-knsight-openrca-s0175",
+    "title": "Claude 3.5 Sonnet diagnoses cloud incidents with Knsight (OpenRCA)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0175",
+    "variantId": "claude-3-5-sonnet-knsight-openrca",
+    "alignment": "partial",
+    "mappingRationale": "Interpreting operational telemetry and proposing a cause for an observed cloud failure exercises root cause analysis.",
+    "studyId": "lv-he-wang-2026-knsight",
+    "citation": {
+      "locator": "Section 4, Tables 1–2, Appendix H",
+      "url": "https://aclanthology.org/2026.emnlp-industry.10.pdf#page=6"
+    },
+    "method": "Knsight interpreted visual and structured telemetry, then refined its diagnosis using a review step. The text-only ReAct comparison used the same backbone as Knsight.",
+    "criteria": "The diagnosis must exactly match the benchmark's expected answer. The aggregate is weighted by the number of cases in each OpenRCA workload.",
+    "outcome": "measured",
+    "result": "OpenRCA aggregate exact match was 28.5% for Knsight and 21.5% for matched-backbone ReAct. The study reported 11 timeouts for Knsight and 117 for matched ReAct.",
+    "constraints": {
+      "Configuration": "All Knsight reasoning roles used Claude 3.5 Sonnet. Snapshot claude-3-5-sonnet-20241022. Quantization was undisclosed.",
+      "Scope": "335 OpenRCA cases in telecom, banking, and two marketplace workloads. The stored procedure library was empty."
+    },
+    "limitations": "The score depends on the exact-match ground truth and the study's data and tool interfaces. It does not measure production operator acceptance."
+  },
+  {
+    "id": "claude-3-5-sonnet-knsight-cloudrca-offline-s0175",
+    "title": "Claude 3.5 Sonnet diagnoses cloud incidents with Knsight (offline CloudRCA)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0175",
+    "variantId": "claude-3-5-sonnet-knsight-cloudrca-offline",
+    "alignment": "partial",
+    "mappingRationale": "Interpreting operational telemetry and proposing a cause for an observed cloud failure exercises root cause analysis.",
+    "studyId": "lv-he-wang-2026-knsight",
+    "citation": {
+      "locator": "Section 4, Tables 1–2, Appendix H",
+      "url": "https://aclanthology.org/2026.emnlp-industry.10.pdf#page=6"
+    },
+    "method": "Knsight interpreted visual and structured telemetry, then refined its diagnosis using a review step. The text-only ReAct comparison used the same backbone as Knsight.",
+    "criteria": "The reported Correct metric evaluated exact agreement with the CloudRCA diagnosis reference.",
+    "outcome": "measured",
+    "result": "Exact match on CloudRCA was 60.0% for Knsight and 19.5% for matched-backbone ReAct. The authors reported a standard deviation of 2.8 percentage points for Knsight and 0.9 for ReAct over three runs.",
+    "constraints": {
+      "Configuration": "All Knsight reasoning roles used Claude 3.5 Sonnet. Snapshot claude-3-5-sonnet-20241022. Quantization was undisclosed.",
+      "Scope": "1,284 incidents from the CloudRCA production pilot, scored retrospectively. The stored procedure library was active."
+    },
+    "limitations": "The offline measure uses the provider's private telemetry and reference labels. It is distinct from live operator acceptance or successful remediation."
+  },
+  {
+    "id": "qwen2-5-vl-32b-instruct-knsight-openrca-s0175",
+    "title": "Qwen2.5-VL-32B diagnoses cloud incidents with Knsight (OpenRCA)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0175",
+    "variantId": "qwen2-5-vl-32b-instruct-knsight-openrca",
+    "alignment": "partial",
+    "mappingRationale": "Interpreting operational telemetry and proposing a cause for an observed cloud failure exercises root cause analysis.",
+    "studyId": "lv-he-wang-2026-knsight",
+    "citation": {
+      "locator": "Section 4, Tables 1–2, Appendix H",
+      "url": "https://aclanthology.org/2026.emnlp-industry.10.pdf#page=6"
+    },
+    "method": "Knsight interpreted visual and structured telemetry, then refined its diagnosis using a review step. The text-only ReAct comparison used the same backbone as Knsight.",
+    "criteria": "The diagnosis must exactly match the benchmark's expected answer. The aggregate is weighted by the number of cases in each OpenRCA workload.",
+    "outcome": "measured",
+    "result": "OpenRCA aggregate exact match was 25.8% for Knsight and 19.5% for matched-backbone ReAct.",
+    "constraints": {
+      "Configuration": "All Knsight reasoning roles used Qwen2.5-VL-32B. Exact snapshot undisclosed. Quantization was undisclosed.",
+      "Scope": "335 OpenRCA cases in telecom, banking, and two marketplace workloads. The stored procedure library was empty."
+    },
+    "limitations": "The score depends on the exact-match ground truth and the study's data and tool interfaces. It does not measure production operator acceptance."
+  },
+  {
+    "id": "qwen2-5-vl-32b-instruct-knsight-cloudrca-offline-s0175",
+    "title": "Qwen2.5-VL-32B diagnoses cloud incidents with Knsight (offline CloudRCA)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0175",
+    "variantId": "qwen2-5-vl-32b-instruct-knsight-cloudrca-offline",
+    "alignment": "partial",
+    "mappingRationale": "Interpreting operational telemetry and proposing a cause for an observed cloud failure exercises root cause analysis.",
+    "studyId": "lv-he-wang-2026-knsight",
+    "citation": {
+      "locator": "Section 4, Tables 1–2, Appendix H",
+      "url": "https://aclanthology.org/2026.emnlp-industry.10.pdf#page=6"
+    },
+    "method": "Knsight interpreted visual and structured telemetry, then refined its diagnosis using a review step. The text-only ReAct comparison used the same backbone as Knsight.",
+    "criteria": "The reported Correct metric evaluated exact agreement with the CloudRCA diagnosis reference.",
+    "outcome": "measured",
+    "result": "Exact match on CloudRCA was 54.3% for Knsight and 17.7% for matched-backbone ReAct.",
+    "constraints": {
+      "Configuration": "All Knsight reasoning roles used Qwen2.5-VL-32B. Exact snapshot undisclosed. Quantization was undisclosed.",
+      "Scope": "1,284 incidents from the CloudRCA production pilot, scored retrospectively. The stored procedure library was active."
+    },
+    "limitations": "The offline measure uses the provider's private telemetry and reference labels. It is distinct from live operator acceptance or successful remediation."
+  },
+  {
+    "id": "gpt-4o-knsight-openrca-s0175",
+    "title": "GPT-4o diagnoses cloud incidents with Knsight (OpenRCA)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0175",
+    "variantId": "gpt-4o-knsight-openrca",
+    "alignment": "partial",
+    "mappingRationale": "Interpreting operational telemetry and proposing a cause for an observed cloud failure exercises root cause analysis.",
+    "studyId": "lv-he-wang-2026-knsight",
+    "citation": {
+      "locator": "Section 4, Tables 1–2, Appendix H",
+      "url": "https://aclanthology.org/2026.emnlp-industry.10.pdf#page=6"
+    },
+    "method": "Knsight interpreted visual and structured telemetry, then refined its diagnosis using a review step. The text-only ReAct comparison used the same backbone as Knsight.",
+    "criteria": "The diagnosis must exactly match the benchmark's expected answer. The aggregate is weighted by the number of cases in each OpenRCA workload.",
+    "outcome": "measured",
+    "result": "OpenRCA aggregate exact match was 27.7% for Knsight and 19.6% for matched-backbone ReAct.",
+    "constraints": {
+      "Configuration": "All Knsight reasoning roles used GPT-4o. Exact snapshot undisclosed. Quantization was undisclosed.",
+      "Scope": "335 OpenRCA cases in telecom, banking, and two marketplace workloads. The stored procedure library was empty."
+    },
+    "limitations": "The score depends on the exact-match ground truth and the study's data and tool interfaces. It does not measure production operator acceptance."
+  },
+  {
+    "id": "gpt-4o-knsight-cloudrca-offline-s0175",
+    "title": "GPT-4o diagnoses cloud incidents with Knsight (offline CloudRCA)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0175",
+    "variantId": "gpt-4o-knsight-cloudrca-offline",
+    "alignment": "partial",
+    "mappingRationale": "Interpreting operational telemetry and proposing a cause for an observed cloud failure exercises root cause analysis.",
+    "studyId": "lv-he-wang-2026-knsight",
+    "citation": {
+      "locator": "Section 4, Tables 1–2, Appendix H",
+      "url": "https://aclanthology.org/2026.emnlp-industry.10.pdf#page=6"
+    },
+    "method": "Knsight interpreted visual and structured telemetry, then refined its diagnosis using a review step. The text-only ReAct comparison used the same backbone as Knsight.",
+    "criteria": "The reported Correct metric evaluated exact agreement with the CloudRCA diagnosis reference.",
+    "outcome": "measured",
+    "result": "Exact match on CloudRCA was 58.4% for Knsight and 18.2% for matched-backbone ReAct.",
+    "constraints": {
+      "Configuration": "All Knsight reasoning roles used GPT-4o. Exact snapshot undisclosed. Quantization was undisclosed.",
+      "Scope": "1,284 incidents from the CloudRCA production pilot, scored retrospectively. The stored procedure library was active."
+    },
+    "limitations": "The offline measure uses the provider's private telemetry and reference labels. It is distinct from live operator acceptance or successful remediation."
+  },
+  {
+    "id": "claude-3-5-sonnet-knsight-openrca-image-only-s0175",
+    "title": "Claude 3.5 Sonnet diagnoses cloud incidents with Knsight (rendered images only)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0175",
+    "variantId": "claude-3-5-sonnet-knsight-openrca-image-only",
+    "alignment": "partial",
+    "mappingRationale": "Interpreting operational telemetry and proposing a cause for an observed cloud failure exercises root cause analysis.",
+    "studyId": "lv-he-wang-2026-knsight",
+    "citation": {
+      "locator": "Section 4, Appendix F, Table 4, Appendix H",
+      "url": "https://aclanthology.org/2026.emnlp-industry.10.pdf#page=12"
+    },
+    "method": "The agent received visual telemetry without the structured feature channel. The authors compared this variant with full Knsight on the same two workloads.",
+    "criteria": "The study scored exact-match diagnosis and counted timeouts separately.",
+    "outcome": "measured",
+    "result": "Bank exact match was 30.2% with 5 timeouts. Mkt-2 exact match was 21.8% with 4 timeouts. Full Knsight scored 31.6% with 4 timeouts and 23.1% with 3, respectively.",
+    "constraints": {
+      "Configuration": "Knsight with rendered images only and the frozen Claude 3.5 Sonnet claude-3-5-sonnet-20241022 backbone. Quantization was undisclosed.",
+      "Scope": "136 Bank cases and 78 Mkt-2 cases from OpenRCA. The stored procedure library was empty."
+    },
+    "limitations": "This ablation covers two benchmark workloads. It measures performance with the altered component within the tested workflow."
+  },
+  {
+    "id": "claude-3-5-sonnet-knsight-openrca-json-only-s0175",
+    "title": "Claude 3.5 Sonnet diagnoses cloud incidents with Knsight (structured features only)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0175",
+    "variantId": "claude-3-5-sonnet-knsight-openrca-json-only",
+    "alignment": "partial",
+    "mappingRationale": "Interpreting operational telemetry and proposing a cause for an observed cloud failure exercises root cause analysis.",
+    "studyId": "lv-he-wang-2026-knsight",
+    "citation": {
+      "locator": "Section 4, Appendix F, Table 4, Appendix H",
+      "url": "https://aclanthology.org/2026.emnlp-industry.10.pdf#page=12"
+    },
+    "method": "The agent received structured telemetry features with the visual channel removed. The authors compared this variant with full Knsight on the same two workloads.",
+    "criteria": "The study scored exact-match diagnosis and counted timeouts separately.",
+    "outcome": "measured",
+    "result": "Bank exact match was 26.5% with 6 timeouts. Mkt-2 exact match was 17.3% with 5 timeouts. Full Knsight scored 31.6% with 4 timeouts and 23.1% with 3, respectively.",
+    "constraints": {
+      "Configuration": "Knsight with structured features only and the frozen Claude 3.5 Sonnet claude-3-5-sonnet-20241022 backbone. Quantization was undisclosed.",
+      "Scope": "136 Bank cases and 78 Mkt-2 cases from OpenRCA. The stored procedure library was empty."
+    },
+    "limitations": "This ablation covers two benchmark workloads. It measures performance with the altered component within the tested workflow."
+  },
+  {
+    "id": "claude-3-5-sonnet-knsight-openrca-rule-reviewer-s0175",
+    "title": "Claude 3.5 Sonnet diagnoses cloud incidents with Knsight (a rule-based reviewer)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0175",
+    "variantId": "claude-3-5-sonnet-knsight-openrca-rule-reviewer",
+    "alignment": "partial",
+    "mappingRationale": "Interpreting operational telemetry and proposing a cause for an observed cloud failure exercises root cause analysis.",
+    "studyId": "lv-he-wang-2026-knsight",
+    "citation": {
+      "locator": "Section 4, Appendix F, Table 4, Appendix H",
+      "url": "https://aclanthology.org/2026.emnlp-industry.10.pdf#page=12"
+    },
+    "method": "A fixed rule replaced the model reviewer in deciding when to refine or stop. The authors compared this variant with full Knsight on the same two workloads.",
+    "criteria": "The study scored exact-match diagnosis and counted timeouts separately.",
+    "outcome": "measured",
+    "result": "Bank exact match was 29.8% with 7 timeouts. Mkt-2 exact match was 22.2% with 5 timeouts. Full Knsight scored 31.6% with 4 timeouts and 23.1% with 3, respectively.",
+    "constraints": {
+      "Configuration": "Knsight with a rule-based reviewer and the frozen Claude 3.5 Sonnet claude-3-5-sonnet-20241022 backbone. Quantization was undisclosed.",
+      "Scope": "136 Bank cases and 78 Mkt-2 cases from OpenRCA. The stored procedure library was empty."
+    },
+    "limitations": "This ablation covers two benchmark workloads. It measures performance with the altered component within the tested workflow."
+  },
+  {
+    "id": "claude-3-5-sonnet-knsight-openrca-no-reviewer-s0175",
+    "title": "Claude 3.5 Sonnet diagnoses cloud incidents with Knsight (no reviewer)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0175",
+    "variantId": "claude-3-5-sonnet-knsight-openrca-no-reviewer",
+    "alignment": "partial",
+    "mappingRationale": "Interpreting operational telemetry and proposing a cause for an observed cloud failure exercises root cause analysis.",
+    "studyId": "lv-he-wang-2026-knsight",
+    "citation": {
+      "locator": "Section 4, Appendix F, Table 4, Appendix H",
+      "url": "https://aclanthology.org/2026.emnlp-industry.10.pdf#page=12"
+    },
+    "method": "The supervisor decided when to stop without a separate review step. The authors compared this variant with full Knsight on the same two workloads.",
+    "criteria": "The study scored exact-match diagnosis and counted timeouts separately.",
+    "outcome": "measured",
+    "result": "Bank exact match was 27.1% with 21 timeouts. Mkt-2 exact match was 18.6% with 17 timeouts. Full Knsight scored 31.6% with 4 timeouts and 23.1% with 3, respectively.",
+    "constraints": {
+      "Configuration": "Knsight with no reviewer and the frozen Claude 3.5 Sonnet claude-3-5-sonnet-20241022 backbone. Quantization was undisclosed.",
+      "Scope": "136 Bank cases and 78 Mkt-2 cases from OpenRCA. The stored procedure library was empty."
+    },
+    "limitations": "This ablation covers two benchmark workloads. It measures performance with the altered component within the tested workflow."
+  },
+  {
+    "id": "claude-3-5-sonnet-knsight-openrca-no-experts-s0175",
+    "title": "Claude 3.5 Sonnet diagnoses cloud incidents with Knsight (general diagnosis only)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0175",
+    "variantId": "claude-3-5-sonnet-knsight-openrca-no-experts",
+    "alignment": "partial",
+    "mappingRationale": "Interpreting operational telemetry and proposing a cause for an observed cloud failure exercises root cause analysis.",
+    "studyId": "lv-he-wang-2026-knsight",
+    "citation": {
+      "locator": "Section 4, Appendix F, Table 4, Appendix H",
+      "url": "https://aclanthology.org/2026.emnlp-industry.10.pdf#page=12"
+    },
+    "method": "The agent used its general diagnosis role without specialist roles. The authors compared this variant with full Knsight on the same two workloads.",
+    "criteria": "The study scored exact-match diagnosis and counted timeouts separately.",
+    "outcome": "measured",
+    "result": "Bank exact match was 30.9% with 4 timeouts. Mkt-2 exact match was 21.0% with 3 timeouts. Full Knsight scored 31.6% with 4 timeouts and 23.1% with 3, respectively.",
+    "constraints": {
+      "Configuration": "Knsight with general diagnosis only and the frozen Claude 3.5 Sonnet claude-3-5-sonnet-20241022 backbone. Quantization was undisclosed.",
+      "Scope": "136 Bank cases and 78 Mkt-2 cases from OpenRCA. The stored procedure library was empty."
+    },
+    "limitations": "This ablation covers two benchmark workloads. It measures performance with the altered component within the tested workflow."
+  },
+  {
+    "id": "claude-3-5-sonnet-knsight-cloudrca-no-shared-skills-s0175",
+    "title": "Claude 3.5 Sonnet diagnoses cloud incidents with Knsight (no shared diagnostic procedures)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0175",
+    "variantId": "claude-3-5-sonnet-knsight-cloudrca-no-shared-skills",
+    "alignment": "partial",
+    "mappingRationale": "Interpreting operational telemetry and proposing a cause for an observed cloud failure exercises root cause analysis.",
+    "studyId": "lv-he-wang-2026-knsight",
+    "citation": {
+      "locator": "Section 4, Table 3, Appendix H",
+      "url": "https://aclanthology.org/2026.emnlp-industry.10.pdf#page=6"
+    },
+    "method": "The authors removed shared diagnostic procedure retrieval from the CloudRCA assessment.",
+    "criteria": "Correct required an exact match. Partial meant at least one diagnostic subtask was correct.",
+    "outcome": "measured",
+    "result": "The variant scored 55.9% exact match and 67.3% partial. Full Knsight scored 60.0% and 74.0%, respectively.",
+    "constraints": {
+      "Configuration": "Knsight with Claude 3.5 Sonnet claude-3-5-sonnet-20241022 and shared diagnostic procedure retrieval disabled. Quantization was undisclosed.",
+      "Scope": "Offline evaluation of the private CloudRCA incident set, which contains 1,284 production cases."
+    },
+    "limitations": "This ablation tests the contribution of shared guidance in the study's workflow. Exact-match accuracy does not establish live operator acceptance."
+  },
+  {
+    "id": "claude-3-5-sonnet-knsight-production-step-confirm-s0175",
+    "title": "Claude 3.5 Sonnet diagnoses cloud incidents with Knsight (production pilot)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0175",
+    "variantId": "claude-3-5-sonnet-knsight-production-step-confirm",
+    "alignment": "partial",
+    "mappingRationale": "Interpreting operational telemetry and proposing a cause for an observed cloud failure exercises root cause analysis.",
+    "studyId": "lv-he-wang-2026-knsight",
+    "citation": {
+      "locator": "Section 4, Appendices B–C and H",
+      "url": "https://aclanthology.org/2026.emnlp-industry.10.pdf#page=10"
+    },
+    "method": "Knsight and the provider's existing diagnoser ran concurrently for each incident. On-call engineers reviewed the diagnostic candidates and supporting evidence.",
+    "criteria": "Top-1 acceptance counted incidents where the operator accepted the first proposed cause. Overrides counted as misses. Wrong-cause rate used accepted diagnoses later flagged in a postmortem.",
+    "outcome": "measured",
+    "result": "Top-1 acceptance was 71.4% (95% CI 69.0–73.7%) for Knsight and 38.9% (36.2–41.7%) for the existing diagnoser. Top-3 acceptance for Knsight was 88.2%. Postmortems flagged 7.0% of accepted Knsight diagnoses as wrong.",
+    "constraints": {
+      "Configuration": "Claude 3.5 Sonnet claude-3-5-sonnet-20241022 with Knsight in step-confirm mode and an active procedure library. Quantization was undisclosed.",
+      "Scope": "1,284 production incidents sampled from a 90-day window at one cloud services provider."
+    },
+    "limitations": "The comparison was paired but unblinded. The operators using the tool contributed to acceptance measurement, and the cases and telemetry were private. The study did not isolate the agent's effect on remediation."
   }
 ]
