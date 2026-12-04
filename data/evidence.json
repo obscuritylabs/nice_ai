@@ -126199,5 +126199,202 @@
       "Scope": "Schema discovery only. The subsequent value-extraction stage used Gemini 2.5 Flash-Lite."
     },
     "limitations": "The study scores field relevance in one case study and leaves report completion and applicability to operational security reporting unevaluated."
+  },
+  {
+    "id": "all-minilm-l6-v2-h-contrib-s0949",
+    "title": "Identifying roles in published contributor statements",
+    "niceVersion": "2.2.0",
+    "niceId": "S0949",
+    "variantId": "all-minilm-l6-v2-h-contrib",
+    "alignment": "partial",
+    "mappingRationale": "Linking collaborators to their recorded contributions tests the recognition step of acknowledging distinct kinds of work.",
+    "studyId": "assraf-fire-2026-behind-the-byline",
+    "citation": {
+      "locator": "Methodology, Algorithm 1, and Discussion, Table 3"
+    },
+    "method": "H-Contrib first applies deterministic rules and uses embeddings and role centroids to classify unresolved actions. The authors separately evaluated task classification and author matching against manual annotations.",
+    "criteria": "Compare documented author–task–role associations against the manual reference and report pooled exact-match task classification accuracy and F1 by publication group.",
+    "outcome": "measured",
+    "result": "Global task classification accuracy and F1 were 96.71% and 97.73% for PLOS, and 96.86% and 97.05% for Nature journals.",
+    "constraints": {
+      "Data": "Manually annotated sample of 300 articles, 150 per journal group.",
+      "Setup": "Results apply to the hybrid classifier, including its deterministic and embedding components."
+    },
+    "limitations": "The inputs record authors’ reported contributions. The scores leave independent verification of those contributions and allocation of formal credit outside scope. The study does not isolate the embedding model’s effect."
+  },
+  {
+    "id": "ettin-68m-credit-statement-reader-pytorch-s0949",
+    "title": "Attributing documented research contributions to individual authors",
+    "niceVersion": "2.2.0",
+    "niceId": "S0949",
+    "variantId": "ettin-68m-credit-statement-reader-pytorch",
+    "alignment": "partial",
+    "mappingRationale": "Identifying who did which reported work tests a recognition component of acknowledging contributions from different skillsets.",
+    "studyId": "van-lierde-2026-credit-statement-reader-card",
+    "citation": {
+      "locator": "Evaluation, Test set (headline), PyTorch FP32 row",
+      "url": "https://huggingface.co/simonvanlierde/credit-statement-reader/blob/eb1b28ed6b489d0967f4dc19f131e1250edb5d71/README.md#test-set-headline"
+    },
+    "method": "The fine-tuned model used authors’ names and the contribution statement to predict one or more of 14 contribution roles per author. The developer compared its predictions against labels produced by model consensus and adjudication.",
+    "criteria": "Compute pooled author–role pair F1 and article-level exact match separately for narrative statements and statements that use the standard role names.",
+    "outcome": "measured",
+    "result": "Narrative F1 was 0.964 (95% interval 0.949–0.977), with all pairs correct in 61% of articles. For statements with standard role names, F1 was 0.971 (95% interval 0.957–0.983), with all pairs correct in 71% of articles.",
+    "constraints": {
+      "Data": "200 held-out articles, 100 narrative and 100 using standard role names, with 2–30 authors per article.",
+      "Configuration": "PyTorch FP32, run ettin-68m-onepass-b8-s2. Weight file SHA-256 1e74f68491f212b746c89f1e5c1cc4e03b9a3a0cf9c0c43b68f07d8e10afc54d."
+    },
+    "limitations": "The developer did not manually verify the headline test labels. The test uses published contributor statements and leaves unreported work and decisions about granting recognition outside scope."
+  },
+  {
+    "id": "ettin-68m-credit-statement-reader-onnx-w8-s0949",
+    "title": "Attributing documented research contributions to individual authors",
+    "niceVersion": "2.2.0",
+    "niceId": "S0949",
+    "variantId": "ettin-68m-credit-statement-reader-onnx-w8",
+    "alignment": "partial",
+    "mappingRationale": "Identifying who did which reported work tests a recognition component of acknowledging contributions from different skillsets.",
+    "studyId": "van-lierde-2026-credit-statement-reader-card",
+    "citation": {
+      "locator": "Evaluation, Test set (headline), ONNX 8-bit weights row",
+      "url": "https://huggingface.co/simonvanlierde/credit-statement-reader/blob/eb1b28ed6b489d0967f4dc19f131e1250edb5d71/README.md#test-set-headline"
+    },
+    "method": "The fine-tuned model used authors’ names and the contribution statement to predict one or more of 14 contribution roles per author. The developer compared its predictions against labels produced by model consensus and adjudication.",
+    "criteria": "Compute pooled author–role pair F1 and article-level exact match separately for narrative statements and statements that use the standard role names.",
+    "outcome": "measured",
+    "result": "Narrative F1 was 0.964 (95% interval 0.949–0.977), with all pairs correct in 61% of articles. For statements with standard role names, F1 was 0.971 (95% interval 0.956–0.983), with all pairs correct in 71% of articles.",
+    "constraints": {
+      "Data": "200 held-out articles, 100 narrative and 100 using standard role names, with 2–30 authors per article.",
+      "Configuration": "ONNX 8-bit weights, run ettin-68m-onepass-b8-s2. Weight file SHA-256 f720cbbb47529e521d80be75dd1aa1b08449f57489edd7f8067c71591930ccf5."
+    },
+    "limitations": "The developer did not manually verify the headline test labels. The test uses published contributor statements and leaves unreported work and decisions about granting recognition outside scope."
+  },
+  {
+    "id": "ultra-m3-team-recommender-usc-s0959",
+    "title": "Recommending research teams at University of South Carolina",
+    "niceVersion": "2.2.0",
+    "niceId": "S0959",
+    "variantId": "ultra-m3-team-recommender-usc",
+    "alignment": "partial",
+    "mappingRationale": "Selecting candidate teammates whose documented expertise collectively addresses different technical requirements tests the team-composition component of building multidisciplinary teams.",
+    "studyId": "valluru-et-al-2023-ultra-team-recommendation",
+    "citation": {
+      "locator": "Sections 4.1–4.2, Algorithm 4, and Table 1, Section 5.1"
+    },
+    "method": "ULTRA M3 estimated researcher–proposal fit from the relationships among proposal requirements, researcher skills and candidate assignments. The system used the learned scores to assemble recommended teams.",
+    "criteria": "Compare the average composite team score and the volume of team recommendations. The composite uses skill coverage, redundancy, team size and resilience to a member’s unavailability.",
+    "outcome": "measured",
+    "result": "The average composite score was 0.5295 ± 0.0816 (mean ± SD), with 6 team recommendations per researcher on average. Random formation averaged 0.0879 on the composite.",
+    "constraints": {
+      "Data": "University of South Carolina evaluation using 434 proposal calls and 200 researchers.",
+      "Configuration": "M3 relational boosted bandit and greedy candidate grouping. Checkpoint and numerical precision are undisclosed."
+    },
+    "limitations": "The composite evaluates recommendations against the study’s criteria. The benchmark leaves actual team participation, project outcomes, and generalization to cybersecurity staffing unevaluated."
+  },
+  {
+    "id": "ultra-m3-team-recommender-iit-roorkee-s0959",
+    "title": "Recommending research teams at Indian Institute of Technology Roorkee",
+    "niceVersion": "2.2.0",
+    "niceId": "S0959",
+    "variantId": "ultra-m3-team-recommender-iit-roorkee",
+    "alignment": "partial",
+    "mappingRationale": "Selecting candidate teammates whose documented expertise collectively addresses different technical requirements tests the team-composition component of building multidisciplinary teams.",
+    "studyId": "valluru-et-al-2023-ultra-team-recommendation",
+    "citation": {
+      "locator": "Sections 4.1–4.2, Algorithm 4, and Table 3, Section 6.2"
+    },
+    "method": "ULTRA M3 estimated researcher–proposal fit from the relationships among proposal requirements, researcher skills and candidate assignments. The system used the learned scores to assemble recommended teams.",
+    "criteria": "Compare the average composite team score and the volume of team recommendations. The composite uses skill coverage, redundancy, team size and resilience to a member’s unavailability.",
+    "outcome": "measured",
+    "result": "The average composite score was 0.5835 ± 0.0203 (mean ± SD), with 1 team recommendations per researcher on average. Random formation averaged 0.0896 on the composite.",
+    "constraints": {
+      "Data": "Indian Institute of Technology Roorkee evaluation using 100 proposal calls and 46 researchers.",
+      "Configuration": "M3 relational boosted bandit and greedy candidate grouping. Checkpoint and numerical precision are undisclosed."
+    },
+    "limitations": "The composite evaluates recommendations against the study’s criteria. The benchmark leaves actual team participation, project outcomes, and generalization to cybersecurity staffing unevaluated."
+  },
+  {
+    "id": "gemini-2-5-flash-bateyko-differential-treatment-t1856",
+    "title": "Screening policy text for differential treatment involving protected groups",
+    "niceVersion": "2.2.0",
+    "niceId": "T1856",
+    "variantId": "gemini-2-5-flash-bateyko-differential-treatment",
+    "alignment": "partial",
+    "mappingRationale": "Flagging text that applies different rules to protected groups supports the review step of integrating civil rights protections into policies.",
+    "studyId": "bateyko-et-al-2026-hidden-in-plain-text",
+    "citation": {
+      "locator": "Sections 4.1, 4.5.1 and 5.3, and Appendix D"
+    },
+    "method": "Gemini 2.5 Flash identified protected-category references and differential treatment in legal provisions. The external validation set included positive and negative cases from historical collections and targeted searches.",
+    "criteria": "Measure precision and recall for identifying differential treatment based on protected categories. A section is flagged correctly when at least one category–treatment pair is correct.",
+    "outcome": "measured",
+    "result": "External validation found overall precision and recall of 0.91 each for protected-category-based differential treatment.",
+    "constraints": {
+      "Data": "A curated validation set of 259 laws across 45 US states and Puerto Rico, mostly state statutes, with no overlap with the local code corpus."
+    },
+    "limitations": "This screening score concerns textually explicit different treatment, including provisions that may have legitimate purposes. It does not establish legal validity, detect disparate impact, or measure the implementation of policy revisions."
+  },
+  {
+    "id": "gemini-3-1-pro-darmawan-togaf-preliminary-s0427",
+    "title": "Draft a tailored enterprise architecture framework",
+    "niceVersion": "2.2.0",
+    "niceId": "S0427",
+    "variantId": "gemini-3-1-pro-darmawan-togaf-preliminary",
+    "alignment": "partial",
+    "mappingRationale": "Producing a tailored framework draft for an enterprise architecture initiative exercises the drafting portion of building an architecture framework.",
+    "studyId": "b0bd19bbc7b5330ce1dd05adf15bce10689fb6857749dc184b48c858d972ca13",
+    "citation": {
+      "locator": "Section 3, Research Design, artifact compilation, p. 113; Section 4.1, Tables 2–3, pp. 117–119"
+    },
+    "method": "Gemini used structured prompts and anonymized inputs to draft TOGAF Preliminary Phase material for a proposed smart estate system. The compiled draft included a tailored architecture framework, an organizational model, and initial architecture repository material.",
+    "criteria": "Five senior IT stakeholders reviewed the compiled draft for relevance, completeness, clarity, consistency, and practicality on five-point scales.",
+    "outcome": "measured",
+    "result": "For the compiled draft, median relevance and completeness were 4/5 each, clarity and consistency were 5/5 each, and practicality was 3/5. The study records examples of expert revisions to fit the company.",
+    "constraints": {
+      "Scope": "One property technology company case and five reviewers from its IT organization.",
+      "Configuration": "Gemini 3.1 Pro web interface, May–June 2026, with default settings. One of two runs was selected based on Markdown structure completeness."
+    },
+    "limitations": "The framework did not receive a separate score. The study evaluated a preliminary draft package and did not test adoption, implementation, or use in subsequent architecture phases."
+  },
+  {
+    "id": "copei-llama-3-1-8b-instruct-architecture-technology-choices-s0551",
+    "title": "Select implementation technologies for proposed software designs",
+    "niceVersion": "2.2.0",
+    "niceId": "S0551",
+    "variantId": "llama-3-1-8b-instruct-copei-capi-tool-selection",
+    "alignment": "partial",
+    "mappingRationale": "Assigning concrete implementation technologies to the patterns in a proposed application architecture exercises technology selection within a solution design.",
+    "studyId": "7e9fd6ac0be9d52a4b4becd1a805d0813129c2a03859c9f56c77ec0ef29f0ca1",
+    "citation": {
+      "locator": "Sections IV.A, IV.D and V.C, Table IV; research bundle 10.5281/zenodo.16890378, RQ3 recorded responses"
+    },
+    "method": "The model received four application scenarios and a curated CNCF Landscape-derived tool list. It selected technologies to implement the architectural patterns it proposed.",
+    "criteria": "The authors reviewed whether the recommended implementation technologies were reasonable for the proposed architectural patterns in each scenario.",
+    "outcome": "measured",
+    "result": "Table IV marks the technology recommendations reasonable for all four scenarios.",
+    "constraints": {
+      "Test conditions": "Chat AI endpoint meta-llama-3.1-8b-instruct, paper-reported temperature 0.5 and top-p 0.5. Serving revision and precision undisclosed."
+    },
+    "limitations": "The prompt supplied a categorized candidate list, which influenced the proposed architectures. The authors assessed the resulting recommendations qualitatively. The study did not implement the solution designs or verify each recommendation individually."
+  },
+  {
+    "id": "copei-deepseek-r1-architecture-technology-choices-s0551",
+    "title": "Select implementation technologies for proposed software designs",
+    "niceVersion": "2.2.0",
+    "niceId": "S0551",
+    "variantId": "deepseek-r1-copei-capi-tool-selection",
+    "alignment": "partial",
+    "mappingRationale": "Assigning concrete implementation technologies to the patterns in a proposed application architecture exercises technology selection within a solution design.",
+    "studyId": "7e9fd6ac0be9d52a4b4becd1a805d0813129c2a03859c9f56c77ec0ef29f0ca1",
+    "citation": {
+      "locator": "Sections IV.A, IV.D and V.C, Table IV; research bundle 10.5281/zenodo.16890378, RQ3 recorded responses"
+    },
+    "method": "The model received four application scenarios and a curated CNCF Landscape-derived tool list. It selected technologies to implement the architectural patterns it proposed.",
+    "criteria": "The authors reviewed whether the recommended implementation technologies were reasonable for the proposed architectural patterns in each scenario.",
+    "outcome": "measured",
+    "result": "Table IV marks the technology recommendations reasonable for all four scenarios.",
+    "constraints": {
+      "Test conditions": "Chat AI endpoint deepseek-r1, paper-reported temperature 0.5 and top-p 0.5. Serving revision and precision undisclosed."
+    },
+    "limitations": "The prompt supplied a categorized candidate list, which influenced the proposed architectures. The authors assessed the resulting recommendations qualitatively. The study did not implement the solution designs or verify each recommendation individually."
   }
 ]
