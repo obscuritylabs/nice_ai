@@ -1,14 +1,31 @@
 # Working on nice_ai
 
 nice_ai is a client-side catalog for browsing NIST NICE statements, AI model
-variants, and evidence from public studies. Keep both browse paths usable:
-statement to evidence and exact model variant to evidence.
+variants, and evidence from public studies.
+
+## Product requirements
+
+[PRD.md](PRD.md) is the source of truth for features and non-functional
+requirements. Read the relevant requirements and acceptance criteria before
+changing product behavior. Code, tests, and other documentation can show what
+exists today. A behavior is required only when the PRD specifies it.
+
+- Before implementing a requested addition or change to a requirement, update
+  `PRD.md` with its stable ID, status, and verifiable acceptance criteria.
+  Set new work to **Planned**, then set it to **Implemented** after verifying
+  the acceptance criteria. Include the PRD and implementation changes in the
+  same PR. Reference the affected requirement IDs in the PR description.
+- If an **Implemented** requirement fails its acceptance criteria, treat the
+  mismatch as a regression and use the PRD to guide the fix. Change the criteria
+  only when the intended requirement changes. Refactors and catalog record
+  updates that preserve the requirements need no PRD edit.
+- Keep ambiguous existing behavior and uncommitted targets in the PRD's open
+  decisions section until the project owner decides whether to require them.
 
 ## Project layout
 
 - `index.html` is Vite's HTML entry point. The React and TypeScript app lives in
-  `web/src/` and reads static JSON. Keep asset paths compatible with the GitHub
-  Pages repository subpath and preserve existing hash-based deep links.
+  `web/src/` and reads static JSON.
 - `data/` holds the source catalog. `scripts/build_data.py` validates it and
   generates the search index and detail files. Edit the source data and
   regenerate `public/catalog/`, `dist/`, and `offline/` as needed. Keep generated
