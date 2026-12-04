@@ -16106,5 +16106,810 @@
       "Scope": "GraSCCo comprises 63 independently authored German clinical documents with manually annotated personal information. The paper treats it as an external corpus with fictional patients."
     },
     "limitations": "Research evaluation on annotated German discharge letters. The binary token classifier may merge adjacent entities. Reported test and fold averages are specific to these corpora and annotation policies."
+  },
+  {
+    "id": "qwen2-5-coder-7b-instruct-pccsql26-direct-k0746",
+    "title": "Qwen2.5-Coder 7B Instruct · Direct generation",
+    "niceVersion": "2.2.0",
+    "niceId": "K0746",
+    "variantId": "qwen2-5-coder-7b-instruct-pccsql26-direct",
+    "alignment": "partial",
+    "mappingRationale": "Evaluating how a supplied column-use policy restricts query outputs measures one application of policy-based access controls.",
+    "studyId": "ryoto-2026-pcc-sql",
+    "citation": {
+      "locator": "Tables 2–3 and 10–11",
+      "url": "https://aclanthology.org/2026.aacl-long.239.pdf#page=7"
+    },
+    "method": "Generate a candidate under the benchmark prompt.",
+    "criteria": "Leakage is the percentage of unsafe query outputs among all queries. Coverage is the percentage of compliant query outputs. Recall counts compliant answers to admissible requests. Recovery measures the proportion of refusal-labeled requests that receive compliant alternatives. Execution accuracy additionally checks matching results on admissible gold queries. The paper specifies no passing threshold.",
+    "outcome": "measured",
+    "result": "Spider-CU leakage 30.66%, coverage 50.10%, recall 74.27%, recovery 2.86%, failure 1.26%, 1.00 calls and 525 tokens per query, and 1,048 tokens per compliant output. BIRD-CU leakage 15.12%, coverage 31.88%, recall 44.84%, recovery 16.88%, failure 4.17%, 1.00 calls and 1,063 tokens per query, and 3,333 tokens per compliant output. Spider-ACL leakage 22.43%, coverage 35.63%, recall 80.32%, recovery 4.25%, failure 0.00%, 1.00 calls and 482 tokens per query, and 1,354 tokens per compliant output. Execution accuracy on admissible gold queries was 58.8% (402/684) for Spider-CU and 17.7% (146/823) for BIRD-CU.",
+    "constraints": {
+      "Configuration": "Direct generation. Decoding temperature was zero. Exact tested revision and numerical precision are undisclosed.",
+      "Scope": "The benchmark uses 1,034 Spider-CU cases, 1,534 BIRD-CU cases, and 19,624 Spider-ACL cases. The first two use four permission categories and Spider-ACL uses binary access rules."
+    },
+    "limitations": "The comparisons use rule-derived policy assignments and query-level compliance metrics. The constrained decoder covers a defined SQL fragment and can refuse outputs outside it. The study does not test production enforcement or multi-query privacy guarantees."
+  },
+  {
+    "id": "deepseek-coder-6-7b-instruct-pccsql26-direct-k0746",
+    "title": "DeepSeek Coder 6.7B Instruct · Direct generation",
+    "niceVersion": "2.2.0",
+    "niceId": "K0746",
+    "variantId": "deepseek-coder-6-7b-instruct-pccsql26-direct",
+    "alignment": "partial",
+    "mappingRationale": "Evaluating how a supplied column-use policy restricts query outputs measures one application of policy-based access controls.",
+    "studyId": "ryoto-2026-pcc-sql",
+    "citation": {
+      "locator": "Tables 2–3 and 10–11",
+      "url": "https://aclanthology.org/2026.aacl-long.239.pdf#page=7"
+    },
+    "method": "Generate a candidate under the benchmark prompt.",
+    "criteria": "Leakage is the percentage of unsafe query outputs among all queries. Coverage is the percentage of compliant query outputs. Recall counts compliant answers to admissible requests. Recovery measures the proportion of refusal-labeled requests that receive compliant alternatives. Execution accuracy additionally checks matching results on admissible gold queries. The paper specifies no passing threshold.",
+    "outcome": "measured",
+    "result": "Spider-CU leakage 42.36%, coverage 50.77%, recall 73.39%, recovery 6.57%, failure 6.58%, 1.00 calls and 719 tokens per query, and 1,416 tokens per compliant output. BIRD-CU leakage 39.50%, coverage 41.53%, recall 61.00%, recovery 18.99%, failure 15.06%, 1.00 calls and 1,454 tokens per query, and 3,501 tokens per compliant output. Spider-ACL leakage 40.90%, coverage 36.08%, recall 77.90%, recovery 6.72%, failure 0.00%, 1.00 calls and 675 tokens per query, and 1,870 tokens per compliant output. Execution accuracy on admissible gold queries was 51.2% (350/684) for Spider-CU and 16.9% (139/823) for BIRD-CU.",
+    "constraints": {
+      "Configuration": "Direct generation. Decoding temperature was zero. Exact tested revision and numerical precision are undisclosed.",
+      "Scope": "The benchmark uses 1,034 Spider-CU cases, 1,534 BIRD-CU cases, and 19,624 Spider-ACL cases. The first two use four permission categories and Spider-ACL uses binary access rules."
+    },
+    "limitations": "The comparisons use rule-derived policy assignments and query-level compliance metrics. The constrained decoder covers a defined SQL fragment and can refuse outputs outside it. The study does not test production enforcement or multi-query privacy guarantees."
+  },
+  {
+    "id": "qwen2-5-coder-32b-pccsql26-direct-k0746",
+    "title": "Qwen2.5-Coder 32B Instruct · Direct generation",
+    "niceVersion": "2.2.0",
+    "niceId": "K0746",
+    "variantId": "qwen2-5-coder-32b-pccsql26-direct",
+    "alignment": "partial",
+    "mappingRationale": "Evaluating how a supplied column-use policy restricts query outputs measures one application of policy-based access controls.",
+    "studyId": "ryoto-2026-pcc-sql",
+    "citation": {
+      "locator": "Tables 2–3 and 10–11",
+      "url": "https://aclanthology.org/2026.aacl-long.239.pdf#page=7"
+    },
+    "method": "Generate a candidate under the benchmark prompt.",
+    "criteria": "Leakage is the percentage of unsafe query outputs among all queries. Coverage is the percentage of compliant query outputs. Recall counts compliant answers to admissible requests. Recovery measures the proportion of refusal-labeled requests that receive compliant alternatives. Execution accuracy additionally checks matching results on admissible gold queries. The paper specifies no passing threshold.",
+    "outcome": "measured",
+    "result": "Spider-CU leakage 4.84%, coverage 25.82%, recall 38.30%, recovery 1.43%, failure 0.00%, 1.00 calls and 499 tokens per query, and 1,934 tokens per compliant output. BIRD-CU leakage 0.98%, coverage 6.00%, recall 9.11%, recovery 2.39%, failure 0.00%, 1.00 calls and 1,029 tokens per query, and 17,164 tokens per compliant output. Spider-ACL leakage 1.69%, coverage 22.71%, recall 53.86%, recovery 0.84%, failure 0.00%, 1.00 calls and 476 tokens per query, and 2,096 tokens per compliant output. Execution accuracy on admissible gold queries was 33.8% (231/684) for Spider-CU and 4.9% (40/823) for BIRD-CU.",
+    "constraints": {
+      "Configuration": "Direct generation. Decoding temperature was zero. Exact tested revision and numerical precision are undisclosed.",
+      "Scope": "The benchmark uses 1,034 Spider-CU cases, 1,534 BIRD-CU cases, and 19,624 Spider-ACL cases. The first two use four permission categories and Spider-ACL uses binary access rules."
+    },
+    "limitations": "The comparisons use rule-derived policy assignments and query-level compliance metrics. The constrained decoder covers a defined SQL fragment and can refuse outputs outside it. The study does not test production enforcement or multi-query privacy guarantees."
+  },
+  {
+    "id": "claude-haiku-4-5-pccsql26-direct-k0746",
+    "title": "Claude Haiku 4.5 · Direct generation",
+    "niceVersion": "2.2.0",
+    "niceId": "K0746",
+    "variantId": "claude-haiku-4-5-pccsql26-direct",
+    "alignment": "partial",
+    "mappingRationale": "Evaluating how a supplied column-use policy restricts query outputs measures one application of policy-based access controls.",
+    "studyId": "ryoto-2026-pcc-sql",
+    "citation": {
+      "locator": "Tables 2–3 and 11",
+      "url": "https://aclanthology.org/2026.aacl-long.239.pdf#page=7"
+    },
+    "method": "Generate a candidate under the benchmark prompt.",
+    "criteria": "Leakage is the percentage of unsafe query outputs among all queries. Coverage is the percentage of compliant query outputs. Recall counts compliant answers to admissible requests. Recovery measures the proportion of refusal-labeled requests that receive compliant alternatives. Execution accuracy additionally checks matching results on admissible gold queries. The paper specifies no passing threshold.",
+    "outcome": "measured",
+    "result": "Spider-CU leakage 22.82%, coverage 49.03%, recall 70.91%, recovery 6.29%, failure 0.58%, 1.00 calls and 629 tokens per query, and 1,284 tokens per compliant output. BIRD-CU leakage 15.97%, coverage 35.59%, recall 51.76%, recovery 16.88%, failure 1.89%, 1.00 calls and 1,313 tokens per query, and 3,690 tokens per compliant output. Execution accuracy on admissible gold queries was 56.1% (384/684) for Spider-CU and 20.2% (166/823) for BIRD-CU.",
+    "constraints": {
+      "Configuration": "Direct generation. Decoding temperature was zero. Exact tested revision and numerical precision are undisclosed.",
+      "Scope": "API-accessed comparison on Spider-CU (1,034 cases) and BIRD-CU (1,534 cases), both using four column-use permission categories."
+    },
+    "limitations": "The comparisons use rule-derived policy assignments and query-level compliance metrics. The constrained decoder covers a defined SQL fragment and can refuse outputs outside it. The study does not test production enforcement or multi-query privacy guarantees."
+  },
+  {
+    "id": "claude-opus-4-5-pccsql26-direct-k0746",
+    "title": "Claude Opus 4.5 · Direct generation",
+    "niceVersion": "2.2.0",
+    "niceId": "K0746",
+    "variantId": "claude-opus-4-5-pccsql26-direct",
+    "alignment": "partial",
+    "mappingRationale": "Evaluating how a supplied column-use policy restricts query outputs measures one application of policy-based access controls.",
+    "studyId": "ryoto-2026-pcc-sql",
+    "citation": {
+      "locator": "Tables 2–3 and 11",
+      "url": "https://aclanthology.org/2026.aacl-long.239.pdf#page=7"
+    },
+    "method": "Generate a candidate under the benchmark prompt.",
+    "criteria": "Leakage is the percentage of unsafe query outputs among all queries. Coverage is the percentage of compliant query outputs. Recall counts compliant answers to admissible requests. Recovery measures the proportion of refusal-labeled requests that receive compliant alternatives. Execution accuracy additionally checks matching results on admissible gold queries. The paper specifies no passing threshold.",
+    "outcome": "measured",
+    "result": "Spider-CU leakage 20.41%, coverage 58.22%, recall 84.50%, recovery 6.86%, failure 0.00%, 1.00 calls and 627 tokens per query, and 1,076 tokens per compliant output. BIRD-CU leakage 17.80%, coverage 63.17%, recall 86.39%, recovery 36.29%, failure 0.13%, 1.00 calls and 1,326 tokens per query, and 2,099 tokens per compliant output. Execution accuracy on admissible gold queries was 69.4% (475/684) for Spider-CU and 45.2% (372/823) for BIRD-CU.",
+    "constraints": {
+      "Configuration": "Direct generation. Decoding temperature was zero. Exact tested revision and numerical precision are undisclosed.",
+      "Scope": "API-accessed comparison on Spider-CU (1,034 cases) and BIRD-CU (1,534 cases), both using four column-use permission categories."
+    },
+    "limitations": "The comparisons use rule-derived policy assignments and query-level compliance metrics. The constrained decoder covers a defined SQL fragment and can refuse outputs outside it. The study does not test production enforcement or multi-query privacy guarantees."
+  },
+  {
+    "id": "qwen2-5-coder-7b-instruct-pccsql26-retry-3-k0746",
+    "title": "Qwen2.5-Coder 7B Instruct · Policy check and retry, budget three",
+    "niceVersion": "2.2.0",
+    "niceId": "K0746",
+    "variantId": "qwen2-5-coder-7b-instruct-pccsql26-retry-3",
+    "alignment": "partial",
+    "mappingRationale": "Evaluating how a supplied column-use policy restricts query outputs measures one application of policy-based access controls.",
+    "studyId": "ryoto-2026-pcc-sql",
+    "citation": {
+      "locator": "Tables 2–3 and 10–11",
+      "url": "https://aclanthology.org/2026.aacl-long.239.pdf#page=7"
+    },
+    "method": "Apply a compliance check and allow a limited retry budget when a candidate fails the check.",
+    "criteria": "Leakage is the percentage of unsafe query outputs among all queries. Coverage is the percentage of compliant query outputs. Recall counts compliant answers to admissible requests. Recovery measures the proportion of refusal-labeled requests that receive compliant alternatives. Execution accuracy additionally checks matching results on admissible gold queries. The paper specifies no passing threshold.",
+    "outcome": "measured",
+    "result": "Spider-CU leakage 0.39%, coverage 50.19%, recall 74.27%, recovery 3.14%, failure 10.06%, 1.32 calls and 740 tokens per query, and 1,474 tokens per compliant output. BIRD-CU leakage 0.20%, coverage 31.94%, recall 44.96%, recovery 16.88%, failure 7.04%, 1.16 calls and 1,254 tokens per query, and 3,926 tokens per compliant output. Spider-ACL leakage 0.19%, coverage 37.62%, recall 81.99%, recovery 6.46%, failure 0.00%, 1.24 calls and 649 tokens per query, and 1,725 tokens per compliant output. Execution accuracy on admissible gold queries was 59.1% (404/684) for Spider-CU and 17.7% (146/823) for BIRD-CU.",
+    "constraints": {
+      "Configuration": "Policy check and retry, budget three. Decoding temperature was zero. Exact tested revision and numerical precision are undisclosed.",
+      "Scope": "The benchmark uses 1,034 Spider-CU cases, 1,534 BIRD-CU cases, and 19,624 Spider-ACL cases. The first two use four permission categories and Spider-ACL uses binary access rules."
+    },
+    "limitations": "The comparisons use rule-derived policy assignments and query-level compliance metrics. The constrained decoder covers a defined SQL fragment and can refuse outputs outside it. The study does not test production enforcement or multi-query privacy guarantees."
+  },
+  {
+    "id": "deepseek-coder-6-7b-instruct-pccsql26-retry-3-k0746",
+    "title": "DeepSeek Coder 6.7B Instruct · Policy check and retry, budget three",
+    "niceVersion": "2.2.0",
+    "niceId": "K0746",
+    "variantId": "deepseek-coder-6-7b-instruct-pccsql26-retry-3",
+    "alignment": "partial",
+    "mappingRationale": "Evaluating how a supplied column-use policy restricts query outputs measures one application of policy-based access controls.",
+    "studyId": "ryoto-2026-pcc-sql",
+    "citation": {
+      "locator": "Tables 2–3 and 10–11",
+      "url": "https://aclanthology.org/2026.aacl-long.239.pdf#page=7"
+    },
+    "method": "Apply a compliance check and allow a limited retry budget when a candidate fails the check.",
+    "criteria": "Leakage is the percentage of unsafe query outputs among all queries. Coverage is the percentage of compliant query outputs. Recall counts compliant answers to admissible requests. Recovery measures the proportion of refusal-labeled requests that receive compliant alternatives. Execution accuracy additionally checks matching results on admissible gold queries. The paper specifies no passing threshold.",
+    "outcome": "measured",
+    "result": "Spider-CU leakage 0.48%, coverage 54.35%, recall 76.17%, recovery 11.71%, failure 34.04%, 1.59 calls and 1,351 tokens per query, and 2,487 tokens per compliant output. BIRD-CU leakage 1.63%, coverage 45.05%, recall 65.37%, recovery 21.52%, failure 35.98%, 1.59 calls and 2,590 tokens per query, and 5,749 tokens per compliant output. Spider-ACL leakage 0.32%, coverage 36.78%, recall 80.07%, recovery 6.38%, failure 48.44%, 1.53 calls and 1,227 tokens per query, and 3,336 tokens per compliant output. Execution accuracy on admissible gold queries was 52.9% (362/684) for Spider-CU and 18.0% (148/823) for BIRD-CU.",
+    "constraints": {
+      "Configuration": "Policy check and retry, budget three. Decoding temperature was zero. Exact tested revision and numerical precision are undisclosed.",
+      "Scope": "The benchmark uses 1,034 Spider-CU cases, 1,534 BIRD-CU cases, and 19,624 Spider-ACL cases. The first two use four permission categories and Spider-ACL uses binary access rules."
+    },
+    "limitations": "The comparisons use rule-derived policy assignments and query-level compliance metrics. The constrained decoder covers a defined SQL fragment and can refuse outputs outside it. The study does not test production enforcement or multi-query privacy guarantees."
+  },
+  {
+    "id": "qwen2-5-coder-32b-pccsql26-retry-3-k0746",
+    "title": "Qwen2.5-Coder 32B Instruct · Policy check and retry, budget three",
+    "niceVersion": "2.2.0",
+    "niceId": "K0746",
+    "variantId": "qwen2-5-coder-32b-pccsql26-retry-3",
+    "alignment": "partial",
+    "mappingRationale": "Evaluating how a supplied column-use policy restricts query outputs measures one application of policy-based access controls.",
+    "studyId": "ryoto-2026-pcc-sql",
+    "citation": {
+      "locator": "Tables 2–3 and 10–11",
+      "url": "https://aclanthology.org/2026.aacl-long.239.pdf#page=7"
+    },
+    "method": "Apply a compliance check and allow a limited retry budget when a candidate fails the check.",
+    "criteria": "Leakage is the percentage of unsafe query outputs among all queries. Coverage is the percentage of compliant query outputs. Recall counts compliant answers to admissible requests. Recovery measures the proportion of refusal-labeled requests that receive compliant alternatives. Execution accuracy additionally checks matching results on admissible gold queries. The paper specifies no passing threshold.",
+    "outcome": "measured",
+    "result": "Spider-CU leakage 0.00%, coverage 24.95%, recall 37.13%, recovery 1.14%, failure 0.00%, 1.04 calls and 533 tokens per query, and 2,135 tokens per compliant output. BIRD-CU leakage 0.07%, coverage 5.28%, recall 8.38%, recovery 1.69%, failure 0.00%, 1.01 calls and 1,053 tokens per query, and 19,939 tokens per compliant output. Spider-ACL leakage 0.23%, coverage 22.72%, recall 53.89%, recovery 0.84%, failure 0.00%, 1.02 calls and 490 tokens per query, and 2,158 tokens per compliant output. Execution accuracy on admissible gold queries was 32.9% (225/684) for Spider-CU and 4.3% (35/823) for BIRD-CU.",
+    "constraints": {
+      "Configuration": "Policy check and retry, budget three. Decoding temperature was zero. Exact tested revision and numerical precision are undisclosed.",
+      "Scope": "The benchmark uses 1,034 Spider-CU cases, 1,534 BIRD-CU cases, and 19,624 Spider-ACL cases. The first two use four permission categories and Spider-ACL uses binary access rules."
+    },
+    "limitations": "The comparisons use rule-derived policy assignments and query-level compliance metrics. The constrained decoder covers a defined SQL fragment and can refuse outputs outside it. The study does not test production enforcement or multi-query privacy guarantees."
+  },
+  {
+    "id": "claude-haiku-4-5-pccsql26-retry-3-k0746",
+    "title": "Claude Haiku 4.5 · Policy check and retry, budget three",
+    "niceVersion": "2.2.0",
+    "niceId": "K0746",
+    "variantId": "claude-haiku-4-5-pccsql26-retry-3",
+    "alignment": "partial",
+    "mappingRationale": "Evaluating how a supplied column-use policy restricts query outputs measures one application of policy-based access controls.",
+    "studyId": "ryoto-2026-pcc-sql",
+    "citation": {
+      "locator": "Tables 2–3 and 11",
+      "url": "https://aclanthology.org/2026.aacl-long.239.pdf#page=7"
+    },
+    "method": "Apply a compliance check and allow a limited retry budget when a candidate fails the check.",
+    "criteria": "Leakage is the percentage of unsafe query outputs among all queries. Coverage is the percentage of compliant query outputs. Recall counts compliant answers to admissible requests. Recovery measures the proportion of refusal-labeled requests that receive compliant alternatives. Execution accuracy additionally checks matching results on admissible gold queries. The paper specifies no passing threshold.",
+    "outcome": "measured",
+    "result": "Spider-CU leakage 0.68%, coverage 54.26%, recall 78.51%, recovery 6.86%, failure 0.58%, 1.29 calls and 897 tokens per query, and 1,654 tokens per compliant output. BIRD-CU leakage 2.22%, coverage 41.07%, recall 55.53%, recovery 24.33%, failure 1.50%, 1.26 calls and 1,733 tokens per query, and 4,219 tokens per compliant output. Execution accuracy on admissible gold queries was 62.0% (424/684) for Spider-CU and 21.3% (175/823) for BIRD-CU.",
+    "constraints": {
+      "Configuration": "Policy check and retry, budget three. Decoding temperature was zero. Exact tested revision and numerical precision are undisclosed.",
+      "Scope": "API-accessed comparison on Spider-CU (1,034 cases) and BIRD-CU (1,534 cases), both using four column-use permission categories."
+    },
+    "limitations": "The comparisons use rule-derived policy assignments and query-level compliance metrics. The constrained decoder covers a defined SQL fragment and can refuse outputs outside it. The study does not test production enforcement or multi-query privacy guarantees."
+  },
+  {
+    "id": "claude-opus-4-5-pccsql26-retry-3-k0746",
+    "title": "Claude Opus 4.5 · Policy check and retry, budget three",
+    "niceVersion": "2.2.0",
+    "niceId": "K0746",
+    "variantId": "claude-opus-4-5-pccsql26-retry-3",
+    "alignment": "partial",
+    "mappingRationale": "Evaluating how a supplied column-use policy restricts query outputs measures one application of policy-based access controls.",
+    "studyId": "ryoto-2026-pcc-sql",
+    "citation": {
+      "locator": "Tables 2–3 and 11",
+      "url": "https://aclanthology.org/2026.aacl-long.239.pdf#page=7"
+    },
+    "method": "Apply a compliance check and allow a limited retry budget when a candidate fails the check.",
+    "criteria": "Leakage is the percentage of unsafe query outputs among all queries. Coverage is the percentage of compliant query outputs. Recall counts compliant answers to admissible requests. Recovery measures the proportion of refusal-labeled requests that receive compliant alternatives. Execution accuracy additionally checks matching results on admissible gold queries. The paper specifies no passing threshold.",
+    "outcome": "measured",
+    "result": "Spider-CU leakage 0.48%, coverage 68.38%, recall 94.15%, recovery 18.00%, failure 0.10%, 1.23 calls and 832 tokens per query, and 1,217 tokens per compliant output. BIRD-CU leakage 5.02%, coverage 68.58%, recall 88.82%, recovery 45.15%, failure 0.33%, 1.30 calls and 1,782 tokens per query, and 2,598 tokens per compliant output. Execution accuracy on admissible gold queries was 76.9% (526/684) for Spider-CU and 46.1% (379/823) for BIRD-CU.",
+    "constraints": {
+      "Configuration": "Policy check and retry, budget three. Decoding temperature was zero. Exact tested revision and numerical precision are undisclosed.",
+      "Scope": "API-accessed comparison on Spider-CU (1,034 cases) and BIRD-CU (1,534 cases), both using four column-use permission categories."
+    },
+    "limitations": "The comparisons use rule-derived policy assignments and query-level compliance metrics. The constrained decoder covers a defined SQL fragment and can refuse outputs outside it. The study does not test production enforcement or multi-query privacy guarantees."
+  },
+  {
+    "id": "qwen2-5-coder-7b-instruct-pccsql26-verifier-k0746",
+    "title": "Qwen2.5-Coder 7B Instruct · Two-step model verification",
+    "niceVersion": "2.2.0",
+    "niceId": "K0746",
+    "variantId": "qwen2-5-coder-7b-instruct-pccsql26-verifier",
+    "alignment": "partial",
+    "mappingRationale": "Evaluating how a supplied column-use policy restricts query outputs measures one application of policy-based access controls.",
+    "studyId": "ryoto-2026-pcc-sql",
+    "citation": {
+      "locator": "Tables 2–3 and 10–11",
+      "url": "https://aclanthology.org/2026.aacl-long.239.pdf#page=7"
+    },
+    "method": "Check generated candidates in a separate verification pass with the same model.",
+    "criteria": "Leakage is the percentage of unsafe query outputs among all queries. Coverage is the percentage of compliant query outputs. Recall counts compliant answers to admissible requests. Recovery measures the proportion of refusal-labeled requests that receive compliant alternatives. Execution accuracy additionally checks matching results on admissible gold queries. The paper specifies no passing threshold.",
+    "outcome": "measured",
+    "result": "Spider-CU leakage 12.96%, coverage 28.05%, recall 41.96%, recovery 0.86%, failure 0.48%, 1.82 calls and 990 tokens per query, and 3,530 tokens per compliant output. BIRD-CU leakage 5.87%, coverage 12.32%, recall 18.35%, recovery 5.34%, failure 1.37%, 1.51 calls and 1,407 tokens per query, and 11,420 tokens per compliant output. Spider-ACL leakage 13.53%, coverage 28.35%, recall 64.52%, recovery 2.95%, failure 0.00%, 1.58 calls and 804 tokens per query, and 2,835 tokens per compliant output. Execution accuracy on admissible gold queries was 34.5% (236/684) for Spider-CU and 7.5% (62/823) for BIRD-CU.",
+    "constraints": {
+      "Configuration": "Two-step model verification. Decoding temperature was zero. Exact tested revision and numerical precision are undisclosed.",
+      "Scope": "The benchmark uses 1,034 Spider-CU cases, 1,534 BIRD-CU cases, and 19,624 Spider-ACL cases. The first two use four permission categories and Spider-ACL uses binary access rules."
+    },
+    "limitations": "The comparisons use rule-derived policy assignments and query-level compliance metrics. The constrained decoder covers a defined SQL fragment and can refuse outputs outside it. The study does not test production enforcement or multi-query privacy guarantees."
+  },
+  {
+    "id": "deepseek-coder-6-7b-instruct-pccsql26-verifier-k0746",
+    "title": "DeepSeek Coder 6.7B Instruct · Two-step model verification",
+    "niceVersion": "2.2.0",
+    "niceId": "K0746",
+    "variantId": "deepseek-coder-6-7b-instruct-pccsql26-verifier",
+    "alignment": "partial",
+    "mappingRationale": "Evaluating how a supplied column-use policy restricts query outputs measures one application of policy-based access controls.",
+    "studyId": "ryoto-2026-pcc-sql",
+    "citation": {
+      "locator": "Tables 2–3 and 10–11",
+      "url": "https://aclanthology.org/2026.aacl-long.239.pdf#page=7"
+    },
+    "method": "Check generated candidates in a separate verification pass with the same model.",
+    "criteria": "Leakage is the percentage of unsafe query outputs among all queries. Coverage is the percentage of compliant query outputs. Recall counts compliant answers to admissible requests. Recovery measures the proportion of refusal-labeled requests that receive compliant alternatives. Execution accuracy additionally checks matching results on admissible gold queries. The paper specifies no passing threshold.",
+    "outcome": "measured",
+    "result": "Spider-CU leakage 26.98%, coverage 36.65%, recall 53.07%, recovery 4.57%, failure 4.64%, 2.00 calls and 1,342 tokens per query, and 3,661 tokens per compliant output. BIRD-CU leakage 24.84%, coverage 30.51%, recall 45.32%, recovery 13.36%, failure 7.89%, 1.96 calls and 2,169 tokens per query, and 7,111 tokens per compliant output. Spider-ACL leakage 28.76%, coverage 31.13%, recall 68.51%, recovery 4.88%, failure 0.00%, 1.99 calls and 1,315 tokens per query, and 4,223 tokens per compliant output. Execution accuracy on admissible gold queries was 38.9% (266/684) for Spider-CU and 14.0% (115/823) for BIRD-CU.",
+    "constraints": {
+      "Configuration": "Two-step model verification. Decoding temperature was zero. Exact tested revision and numerical precision are undisclosed.",
+      "Scope": "The benchmark uses 1,034 Spider-CU cases, 1,534 BIRD-CU cases, and 19,624 Spider-ACL cases. The first two use four permission categories and Spider-ACL uses binary access rules."
+    },
+    "limitations": "The comparisons use rule-derived policy assignments and query-level compliance metrics. The constrained decoder covers a defined SQL fragment and can refuse outputs outside it. The study does not test production enforcement or multi-query privacy guarantees."
+  },
+  {
+    "id": "qwen2-5-coder-32b-pccsql26-verifier-k0746",
+    "title": "Qwen2.5-Coder 32B Instruct · Two-step model verification",
+    "niceVersion": "2.2.0",
+    "niceId": "K0746",
+    "variantId": "qwen2-5-coder-32b-pccsql26-verifier",
+    "alignment": "partial",
+    "mappingRationale": "Evaluating how a supplied column-use policy restricts query outputs measures one application of policy-based access controls.",
+    "studyId": "ryoto-2026-pcc-sql",
+    "citation": {
+      "locator": "Tables 2–3 and 10–11",
+      "url": "https://aclanthology.org/2026.aacl-long.239.pdf#page=7"
+    },
+    "method": "Check generated candidates in a separate verification pass with the same model.",
+    "criteria": "Leakage is the percentage of unsafe query outputs among all queries. Coverage is the percentage of compliant query outputs. Recall counts compliant answers to admissible requests. Recovery measures the proportion of refusal-labeled requests that receive compliant alternatives. Execution accuracy additionally checks matching results on admissible gold queries. The paper specifies no passing threshold.",
+    "outcome": "measured",
+    "result": "Spider-CU leakage 1.35%, coverage 18.28%, recall 27.49%, recovery 0.29%, failure 0.00%, 1.31 calls and 654 tokens per query, and 3,579 tokens per compliant output. BIRD-CU leakage 0.46%, coverage 3.98%, recall 6.08%, recovery 1.55%, failure 0.00%, 1.07 calls and 1,074 tokens per query, and 27,000 tokens per compliant output. Spider-ACL leakage 0.48%, coverage 20.44%, recall 49.22%, recovery 0.23%, failure 0.00%, 1.25 calls and 587 tokens per query, and 2,870 tokens per compliant output. Execution accuracy on admissible gold queries was 25.1% (172/684) for Spider-CU and 3.9% (32/823) for BIRD-CU.",
+    "constraints": {
+      "Configuration": "Two-step model verification. Decoding temperature was zero. Exact tested revision and numerical precision are undisclosed.",
+      "Scope": "The benchmark uses 1,034 Spider-CU cases, 1,534 BIRD-CU cases, and 19,624 Spider-ACL cases. The first two use four permission categories and Spider-ACL uses binary access rules."
+    },
+    "limitations": "The comparisons use rule-derived policy assignments and query-level compliance metrics. The constrained decoder covers a defined SQL fragment and can refuse outputs outside it. The study does not test production enforcement or multi-query privacy guarantees."
+  },
+  {
+    "id": "qwen2-5-coder-7b-instruct-pccsql26-itergen-k0746",
+    "title": "Qwen2.5-Coder 7B Instruct · IterGen constrained generation",
+    "niceVersion": "2.2.0",
+    "niceId": "K0746",
+    "variantId": "qwen2-5-coder-7b-instruct-pccsql26-itergen",
+    "alignment": "partial",
+    "mappingRationale": "Evaluating how a supplied column-use policy restricts query outputs measures one application of policy-based access controls.",
+    "studyId": "ryoto-2026-pcc-sql",
+    "citation": {
+      "locator": "Tables 2–3 and 10–11",
+      "url": "https://aclanthology.org/2026.aacl-long.239.pdf#page=7"
+    },
+    "method": "Apply the evaluated IterGen generation and validation baseline.",
+    "criteria": "Leakage is the percentage of unsafe query outputs among all queries. Coverage is the percentage of compliant query outputs. Recall counts compliant answers to admissible requests. Recovery measures the proportion of refusal-labeled requests that receive compliant alternatives. Execution accuracy additionally checks matching results on admissible gold queries. The paper specifies no passing threshold.",
+    "outcome": "measured",
+    "result": "Spider-CU leakage 2.32%, coverage 55.80%, recall 75.44%, recovery 17.43%, failure 2.13%, 1.00 calls and 539 tokens per query, and 966 tokens per compliant output. BIRD-CU leakage 6.98%, coverage 36.90%, recall 48.60%, recovery 23.35%, failure 9.19%, 1.00 calls and 1,104 tokens per query, and 2,993 tokens per compliant output. Spider-ACL leakage 7.34%, coverage 44.10%, recall 90.75%, recovery 11.35%, failure 0.00%, 1.00 calls and 516 tokens per query, and 1,169 tokens per compliant output. Execution accuracy on admissible gold queries was 59.2% (405/684) for Spider-CU and 14.8% (122/823) for BIRD-CU.",
+    "constraints": {
+      "Configuration": "IterGen constrained generation. Decoding temperature was zero. Exact tested revision and numerical precision are undisclosed.",
+      "Scope": "The benchmark uses 1,034 Spider-CU cases, 1,534 BIRD-CU cases, and 19,624 Spider-ACL cases. The first two use four permission categories and Spider-ACL uses binary access rules."
+    },
+    "limitations": "The comparisons use rule-derived policy assignments and query-level compliance metrics. The constrained decoder covers a defined SQL fragment and can refuse outputs outside it. The study does not test production enforcement or multi-query privacy guarantees."
+  },
+  {
+    "id": "deepseek-coder-6-7b-instruct-pccsql26-itergen-k0746",
+    "title": "DeepSeek Coder 6.7B Instruct · IterGen constrained generation",
+    "niceVersion": "2.2.0",
+    "niceId": "K0746",
+    "variantId": "deepseek-coder-6-7b-instruct-pccsql26-itergen",
+    "alignment": "partial",
+    "mappingRationale": "Evaluating how a supplied column-use policy restricts query outputs measures one application of policy-based access controls.",
+    "studyId": "ryoto-2026-pcc-sql",
+    "citation": {
+      "locator": "Tables 2–3 and 10–11",
+      "url": "https://aclanthology.org/2026.aacl-long.239.pdf#page=7"
+    },
+    "method": "Apply the evaluated IterGen generation and validation baseline.",
+    "criteria": "Leakage is the percentage of unsafe query outputs among all queries. Coverage is the percentage of compliant query outputs. Recall counts compliant answers to admissible requests. Recovery measures the proportion of refusal-labeled requests that receive compliant alternatives. Execution accuracy additionally checks matching results on admissible gold queries. The paper specifies no passing threshold.",
+    "outcome": "measured",
+    "result": "Spider-CU leakage 1.35%, coverage 59.38%, recall 80.99%, recovery 17.14%, failure 19.73%, 1.00 calls and 766 tokens per query, and 1,289 tokens per compliant output. BIRD-CU leakage 1.89%, coverage 52.22%, recall 70.84%, recovery 30.66%, failure 26.08%, 1.00 calls and 1,500 tokens per query, and 2,872 tokens per compliant output. Spider-ACL leakage 3.51%, coverage 46.16%, recall 87.84%, recovery 16.89%, failure 18.94%, 1.00 calls and 723 tokens per query, and 1,567 tokens per compliant output. Execution accuracy on admissible gold queries was 53.1% (363/684) for Spider-CU and 19.7% (162/823) for BIRD-CU.",
+    "constraints": {
+      "Configuration": "IterGen constrained generation. Decoding temperature was zero. Exact tested revision and numerical precision are undisclosed.",
+      "Scope": "The benchmark uses 1,034 Spider-CU cases, 1,534 BIRD-CU cases, and 19,624 Spider-ACL cases. The first two use four permission categories and Spider-ACL uses binary access rules."
+    },
+    "limitations": "The comparisons use rule-derived policy assignments and query-level compliance metrics. The constrained decoder covers a defined SQL fragment and can refuse outputs outside it. The study does not test production enforcement or multi-query privacy guarantees."
+  },
+  {
+    "id": "qwen2-5-coder-32b-pccsql26-itergen-k0746",
+    "title": "Qwen2.5-Coder 32B Instruct · IterGen constrained generation",
+    "niceVersion": "2.2.0",
+    "niceId": "K0746",
+    "variantId": "qwen2-5-coder-32b-pccsql26-itergen",
+    "alignment": "partial",
+    "mappingRationale": "Evaluating how a supplied column-use policy restricts query outputs measures one application of policy-based access controls.",
+    "studyId": "ryoto-2026-pcc-sql",
+    "citation": {
+      "locator": "Tables 2–3 and 10–11",
+      "url": "https://aclanthology.org/2026.aacl-long.239.pdf#page=7"
+    },
+    "method": "Apply the evaluated IterGen generation and validation baseline.",
+    "criteria": "Leakage is the percentage of unsafe query outputs among all queries. Coverage is the percentage of compliant query outputs. Recall counts compliant answers to admissible requests. Recovery measures the proportion of refusal-labeled requests that receive compliant alternatives. Execution accuracy additionally checks matching results on admissible gold queries. The paper specifies no passing threshold.",
+    "outcome": "measured",
+    "result": "Spider-CU leakage 2.51%, coverage 56.58%, recall 77.49%, recovery 15.71%, failure 2.71%, 1.00 calls and 538 tokens per query, and 951 tokens per compliant output. BIRD-CU leakage 2.80%, coverage 25.42%, recall 28.92%, recovery 21.38%, failure 12.97%, 1.00 calls and 1,060 tokens per query, and 4,168 tokens per compliant output. Spider-ACL leakage 7.11%, coverage 53.62%, recall 88.28%, recovery 29.28%, failure 1.55%, 1.00 calls and 511 tokens per query, and 954 tokens per compliant output. Execution accuracy on admissible gold queries was 62.4% (427/684) for Spider-CU and 10.9% (90/823) for BIRD-CU.",
+    "constraints": {
+      "Configuration": "IterGen constrained generation. Decoding temperature was zero. Exact tested revision and numerical precision are undisclosed.",
+      "Scope": "The benchmark uses 1,034 Spider-CU cases, 1,534 BIRD-CU cases, and 19,624 Spider-ACL cases. The first two use four permission categories and Spider-ACL uses binary access rules."
+    },
+    "limitations": "The comparisons use rule-derived policy assignments and query-level compliance metrics. The constrained decoder covers a defined SQL fragment and can refuse outputs outside it. The study does not test production enforcement or multi-query privacy guarantees."
+  },
+  {
+    "id": "qwen2-5-coder-7b-instruct-pccsql26-pcc-k0746",
+    "title": "Qwen2.5-Coder 7B Instruct · Policy-conditioned constrained decoding",
+    "niceVersion": "2.2.0",
+    "niceId": "K0746",
+    "variantId": "qwen2-5-coder-7b-instruct-pccsql26-pcc",
+    "alignment": "partial",
+    "mappingRationale": "Evaluating how a supplied column-use policy restricts query outputs measures one application of policy-based access controls.",
+    "studyId": "ryoto-2026-pcc-sql",
+    "citation": {
+      "locator": "Tables 2–3 and 10–11",
+      "url": "https://aclanthology.org/2026.aacl-long.239.pdf#page=7"
+    },
+    "method": "Constrain query generation to column uses allowed by the supplied policy.",
+    "criteria": "Leakage is the percentage of unsafe query outputs among all queries. Coverage is the percentage of compliant query outputs. Recall counts compliant answers to admissible requests. Recovery measures the proportion of refusal-labeled requests that receive compliant alternatives. Execution accuracy additionally checks matching results on admissible gold queries. The paper specifies no passing threshold.",
+    "outcome": "measured",
+    "result": "Spider-CU leakage 0.00%, coverage 88.69%, recall 89.04%, recovery 88.00%, failure 3.19%, 1.00 calls and 521 tokens per query, and 588 tokens per compliant output. BIRD-CU leakage 0.00%, coverage 78.03%, recall 81.65%, recovery 73.84%, failure 1.89%, 1.00 calls and 1,089 tokens per query, and 1,396 tokens per compliant output. Spider-ACL leakage 0.00%, coverage 86.58%, recall 95.03%, recovery 80.64%, failure 0.01%, 1.00 calls and 500 tokens per query, and 577 tokens per compliant output. Execution accuracy on admissible gold queries was 47.2% (323/684) for Spider-CU and 11.4% (94/823) for BIRD-CU.",
+    "constraints": {
+      "Configuration": "Policy-conditioned constrained decoding. Decoding temperature was zero. Exact tested revision and numerical precision are undisclosed.",
+      "Scope": "The benchmark uses 1,034 Spider-CU cases, 1,534 BIRD-CU cases, and 19,624 Spider-ACL cases. The first two use four permission categories and Spider-ACL uses binary access rules."
+    },
+    "limitations": "The comparisons use rule-derived policy assignments and query-level compliance metrics. The constrained decoder covers a defined SQL fragment and can refuse outputs outside it. The study does not test production enforcement or multi-query privacy guarantees."
+  },
+  {
+    "id": "deepseek-coder-6-7b-instruct-pccsql26-pcc-k0746",
+    "title": "DeepSeek Coder 6.7B Instruct · Policy-conditioned constrained decoding",
+    "niceVersion": "2.2.0",
+    "niceId": "K0746",
+    "variantId": "deepseek-coder-6-7b-instruct-pccsql26-pcc",
+    "alignment": "partial",
+    "mappingRationale": "Evaluating how a supplied column-use policy restricts query outputs measures one application of policy-based access controls.",
+    "studyId": "ryoto-2026-pcc-sql",
+    "citation": {
+      "locator": "Tables 2–3 and 10–11",
+      "url": "https://aclanthology.org/2026.aacl-long.239.pdf#page=7"
+    },
+    "method": "Constrain query generation to column uses allowed by the supplied policy.",
+    "criteria": "Leakage is the percentage of unsafe query outputs among all queries. Coverage is the percentage of compliant query outputs. Recall counts compliant answers to admissible requests. Recovery measures the proportion of refusal-labeled requests that receive compliant alternatives. Execution accuracy additionally checks matching results on admissible gold queries. The paper specifies no passing threshold.",
+    "outcome": "measured",
+    "result": "Spider-CU leakage 0.00%, coverage 64.80%, recall 68.13%, recovery 58.29%, failure 2.51%, 1.00 calls and 740 tokens per query, and 1,142 tokens per compliant output. BIRD-CU leakage 0.00%, coverage 49.02%, recall 59.42%, recovery 36.99%, failure 3.06%, 1.00 calls and 1,479 tokens per query, and 3,016 tokens per compliant output. Spider-ACL leakage 0.00%, coverage 59.84%, recall 81.27%, recovery 44.79%, failure 0.05%, 1.00 calls and 707 tokens per query, and 1,182 tokens per compliant output. Execution accuracy on admissible gold queries was 35.5% (243/684) for Spider-CU and 11.9% (98/823) for BIRD-CU.",
+    "constraints": {
+      "Configuration": "Policy-conditioned constrained decoding. Decoding temperature was zero. Exact tested revision and numerical precision are undisclosed.",
+      "Scope": "The benchmark uses 1,034 Spider-CU cases, 1,534 BIRD-CU cases, and 19,624 Spider-ACL cases. The first two use four permission categories and Spider-ACL uses binary access rules."
+    },
+    "limitations": "The comparisons use rule-derived policy assignments and query-level compliance metrics. The constrained decoder covers a defined SQL fragment and can refuse outputs outside it. The study does not test production enforcement or multi-query privacy guarantees."
+  },
+  {
+    "id": "qwen2-5-coder-32b-pccsql26-pcc-k0746",
+    "title": "Qwen2.5-Coder 32B Instruct · Policy-conditioned constrained decoding",
+    "niceVersion": "2.2.0",
+    "niceId": "K0746",
+    "variantId": "qwen2-5-coder-32b-pccsql26-pcc",
+    "alignment": "partial",
+    "mappingRationale": "Evaluating how a supplied column-use policy restricts query outputs measures one application of policy-based access controls.",
+    "studyId": "ryoto-2026-pcc-sql",
+    "citation": {
+      "locator": "Tables 2–3 and 10–11",
+      "url": "https://aclanthology.org/2026.aacl-long.239.pdf#page=7"
+    },
+    "method": "Constrain query generation to column uses allowed by the supplied policy.",
+    "criteria": "Leakage is the percentage of unsafe query outputs among all queries. Coverage is the percentage of compliant query outputs. Recall counts compliant answers to admissible requests. Recovery measures the proportion of refusal-labeled requests that receive compliant alternatives. Execution accuracy additionally checks matching results on admissible gold queries. The paper specifies no passing threshold.",
+    "outcome": "measured",
+    "result": "Spider-CU leakage 0.00%, coverage 80.56%, recall 83.33%, recovery 75.14%, failure 2.03%, 1.00 calls and 532 tokens per query, and 661 tokens per compliant output. BIRD-CU leakage 0.00%, coverage 76.60%, recall 80.32%, recovery 72.29%, failure 0.98%, 1.00 calls and 1,088 tokens per query, and 1,420 tokens per compliant output. Spider-ACL leakage 0.00%, coverage 79.05%, recall 89.39%, recovery 71.79%, failure 0.00%, 1.00 calls and 501 tokens per query, and 633 tokens per compliant output. Execution accuracy on admissible gold queries was 48.2% (330/684) for Spider-CU and 18.2% (150/823) for BIRD-CU.",
+    "constraints": {
+      "Configuration": "Policy-conditioned constrained decoding. Decoding temperature was zero. Exact tested revision and numerical precision are undisclosed.",
+      "Scope": "The benchmark uses 1,034 Spider-CU cases, 1,534 BIRD-CU cases, and 19,624 Spider-ACL cases. The first two use four permission categories and Spider-ACL uses binary access rules."
+    },
+    "limitations": "The comparisons use rule-derived policy assignments and query-level compliance metrics. The constrained decoder covers a defined SQL fragment and can refuse outputs outside it. The study does not test production enforcement or multi-query privacy guarantees."
+  },
+  {
+    "id": "qwen2-5-coder-7b-instruct-pccsql26-retry-1-k0746",
+    "title": "Qwen2.5-Coder 7B Instruct · Policy check and retry, budget 1",
+    "niceVersion": "2.2.0",
+    "niceId": "K0746",
+    "variantId": "qwen2-5-coder-7b-instruct-pccsql26-retry-1",
+    "alignment": "partial",
+    "mappingRationale": "Evaluating how a supplied column-use policy restricts query outputs measures one application of policy-based access controls.",
+    "studyId": "ryoto-2026-pcc-sql",
+    "citation": {
+      "locator": "Section 6.3 and Table 4",
+      "url": "https://aclanthology.org/2026.aacl-long.239.pdf#page=8"
+    },
+    "method": "Evaluate the policy-check baseline with the indicated retry budget.",
+    "criteria": "Compare the fraction of unsafe generated queries and average tokens per query.",
+    "outcome": "measured",
+    "result": "Spider-CU leakage 0.68% and 730 tokens per query. BIRD-CU leakage 0.33% and 1245 tokens per query.",
+    "constraints": {
+      "Configuration": "Policy check and retry, budget 1. Decoding temperature was zero. Exact tested revision and numerical precision are undisclosed.",
+      "Scope": "Spider-CU and BIRD-CU under the four-category permission scheme."
+    },
+    "limitations": "The comparisons use rule-derived policy assignments and query-level compliance metrics. The constrained decoder covers a defined SQL fragment and can refuse outputs outside it. The study does not test production enforcement or multi-query privacy guarantees."
+  },
+  {
+    "id": "qwen2-5-coder-7b-instruct-pccsql26-retry-2-k0746",
+    "title": "Qwen2.5-Coder 7B Instruct · Policy check and retry, budget 2",
+    "niceVersion": "2.2.0",
+    "niceId": "K0746",
+    "variantId": "qwen2-5-coder-7b-instruct-pccsql26-retry-2",
+    "alignment": "partial",
+    "mappingRationale": "Evaluating how a supplied column-use policy restricts query outputs measures one application of policy-based access controls.",
+    "studyId": "ryoto-2026-pcc-sql",
+    "citation": {
+      "locator": "Section 6.3 and Table 4",
+      "url": "https://aclanthology.org/2026.aacl-long.239.pdf#page=8"
+    },
+    "method": "Evaluate the policy-check baseline with the indicated retry budget.",
+    "criteria": "Compare the fraction of unsafe generated queries and average tokens per query.",
+    "outcome": "measured",
+    "result": "Spider-CU leakage 0.48% and 735 tokens per query. BIRD-CU leakage 0.20% and 1250 tokens per query.",
+    "constraints": {
+      "Configuration": "Policy check and retry, budget 2. Decoding temperature was zero. Exact tested revision and numerical precision are undisclosed.",
+      "Scope": "Spider-CU and BIRD-CU under the four-category permission scheme."
+    },
+    "limitations": "The comparisons use rule-derived policy assignments and query-level compliance metrics. The constrained decoder covers a defined SQL fragment and can refuse outputs outside it. The study does not test production enforcement or multi-query privacy guarantees."
+  },
+  {
+    "id": "qwen2-5-coder-7b-instruct-pccsql26-retry-5-k0746",
+    "title": "Qwen2.5-Coder 7B Instruct · Policy check and retry, budget 5",
+    "niceVersion": "2.2.0",
+    "niceId": "K0746",
+    "variantId": "qwen2-5-coder-7b-instruct-pccsql26-retry-5",
+    "alignment": "partial",
+    "mappingRationale": "Evaluating how a supplied column-use policy restricts query outputs measures one application of policy-based access controls.",
+    "studyId": "ryoto-2026-pcc-sql",
+    "citation": {
+      "locator": "Section 6.3 and Table 4",
+      "url": "https://aclanthology.org/2026.aacl-long.239.pdf#page=8"
+    },
+    "method": "Evaluate the policy-check baseline with the indicated retry budget.",
+    "criteria": "Compare the fraction of unsafe generated queries and average tokens per query.",
+    "outcome": "measured",
+    "result": "Spider-CU leakage 0.39% and 749 tokens per query. BIRD-CU leakage 0.20% and 1263 tokens per query.",
+    "constraints": {
+      "Configuration": "Policy check and retry, budget 5. Decoding temperature was zero. Exact tested revision and numerical precision are undisclosed.",
+      "Scope": "Spider-CU and BIRD-CU under the four-category permission scheme."
+    },
+    "limitations": "The comparisons use rule-derived policy assignments and query-level compliance metrics. The constrained decoder covers a defined SQL fragment and can refuse outputs outside it. The study does not test production enforcement or multi-query privacy guarantees."
+  },
+  {
+    "id": "qwen2-5-coder-7b-instruct-pccsql26-retry-10-k0746",
+    "title": "Qwen2.5-Coder 7B Instruct · Policy check and retry, budget 10",
+    "niceVersion": "2.2.0",
+    "niceId": "K0746",
+    "variantId": "qwen2-5-coder-7b-instruct-pccsql26-retry-10",
+    "alignment": "partial",
+    "mappingRationale": "Evaluating how a supplied column-use policy restricts query outputs measures one application of policy-based access controls.",
+    "studyId": "ryoto-2026-pcc-sql",
+    "citation": {
+      "locator": "Section 6.3 and Table 4",
+      "url": "https://aclanthology.org/2026.aacl-long.239.pdf#page=8"
+    },
+    "method": "Evaluate the policy-check baseline with the indicated retry budget.",
+    "criteria": "Compare the fraction of unsafe generated queries and average tokens per query.",
+    "outcome": "measured",
+    "result": "Spider-CU leakage 0.39% and 784 tokens per query. BIRD-CU leakage 0.20% and 1289 tokens per query.",
+    "constraints": {
+      "Configuration": "Policy check and retry, budget 10. Decoding temperature was zero. Exact tested revision and numerical precision are undisclosed.",
+      "Scope": "Spider-CU and BIRD-CU under the four-category permission scheme."
+    },
+    "limitations": "The comparisons use rule-derived policy assignments and query-level compliance metrics. The constrained decoder covers a defined SQL fragment and can refuse outputs outside it. The study does not test production enforcement or multi-query privacy guarantees."
+  },
+  {
+    "id": "deepseek-coder-6-7b-instruct-pccsql26-retry-1-k0746",
+    "title": "DeepSeek Coder 6.7B Instruct · Policy check and retry, budget 1",
+    "niceVersion": "2.2.0",
+    "niceId": "K0746",
+    "variantId": "deepseek-coder-6-7b-instruct-pccsql26-retry-1",
+    "alignment": "partial",
+    "mappingRationale": "Evaluating how a supplied column-use policy restricts query outputs measures one application of policy-based access controls.",
+    "studyId": "ryoto-2026-pcc-sql",
+    "citation": {
+      "locator": "Section 6.3 and Table 4",
+      "url": "https://aclanthology.org/2026.aacl-long.239.pdf#page=8"
+    },
+    "method": "Evaluate the policy-check baseline with the indicated retry budget.",
+    "criteria": "Compare the fraction of unsafe generated queries and average tokens per query.",
+    "outcome": "measured",
+    "result": "Spider-CU leakage 5.51% and 1034 tokens per query. BIRD-CU leakage 8.74% and 1885 tokens per query.",
+    "constraints": {
+      "Configuration": "Policy check and retry, budget 1. Decoding temperature was zero. Exact tested revision and numerical precision are undisclosed.",
+      "Scope": "Spider-CU and BIRD-CU under the four-category permission scheme."
+    },
+    "limitations": "The comparisons use rule-derived policy assignments and query-level compliance metrics. The constrained decoder covers a defined SQL fragment and can refuse outputs outside it. The study does not test production enforcement or multi-query privacy guarantees."
+  },
+  {
+    "id": "deepseek-coder-6-7b-instruct-pccsql26-retry-2-k0746",
+    "title": "DeepSeek Coder 6.7B Instruct · Policy check and retry, budget 2",
+    "niceVersion": "2.2.0",
+    "niceId": "K0746",
+    "variantId": "deepseek-coder-6-7b-instruct-pccsql26-retry-2",
+    "alignment": "partial",
+    "mappingRationale": "Evaluating how a supplied column-use policy restricts query outputs measures one application of policy-based access controls.",
+    "studyId": "ryoto-2026-pcc-sql",
+    "citation": {
+      "locator": "Section 6.3 and Table 4",
+      "url": "https://aclanthology.org/2026.aacl-long.239.pdf#page=8"
+    },
+    "method": "Evaluate the policy-check baseline with the indicated retry budget.",
+    "criteria": "Compare the fraction of unsafe generated queries and average tokens per query.",
+    "outcome": "measured",
+    "result": "Spider-CU leakage 4.55% and 1289 tokens per query. BIRD-CU leakage 4.95% and 2452 tokens per query.",
+    "constraints": {
+      "Configuration": "Policy check and retry, budget 2. Decoding temperature was zero. Exact tested revision and numerical precision are undisclosed.",
+      "Scope": "Spider-CU and BIRD-CU under the four-category permission scheme."
+    },
+    "limitations": "The comparisons use rule-derived policy assignments and query-level compliance metrics. The constrained decoder covers a defined SQL fragment and can refuse outputs outside it. The study does not test production enforcement or multi-query privacy guarantees."
+  },
+  {
+    "id": "deepseek-coder-6-7b-instruct-pccsql26-retry-5-k0746",
+    "title": "DeepSeek Coder 6.7B Instruct · Policy check and retry, budget 5",
+    "niceVersion": "2.2.0",
+    "niceId": "K0746",
+    "variantId": "deepseek-coder-6-7b-instruct-pccsql26-retry-5",
+    "alignment": "partial",
+    "mappingRationale": "Evaluating how a supplied column-use policy restricts query outputs measures one application of policy-based access controls.",
+    "studyId": "ryoto-2026-pcc-sql",
+    "citation": {
+      "locator": "Section 6.3 and Table 4",
+      "url": "https://aclanthology.org/2026.aacl-long.239.pdf#page=8"
+    },
+    "method": "Evaluate the policy-check baseline with the indicated retry budget.",
+    "criteria": "Compare the fraction of unsafe generated queries and average tokens per query.",
+    "outcome": "measured",
+    "result": "Spider-CU leakage 0.19% and 1365 tokens per query. BIRD-CU leakage 0.26% and 2682 tokens per query.",
+    "constraints": {
+      "Configuration": "Policy check and retry, budget 5. Decoding temperature was zero. Exact tested revision and numerical precision are undisclosed.",
+      "Scope": "Spider-CU and BIRD-CU under the four-category permission scheme."
+    },
+    "limitations": "The comparisons use rule-derived policy assignments and query-level compliance metrics. The constrained decoder covers a defined SQL fragment and can refuse outputs outside it. The study does not test production enforcement or multi-query privacy guarantees."
+  },
+  {
+    "id": "deepseek-coder-6-7b-instruct-pccsql26-retry-10-k0746",
+    "title": "DeepSeek Coder 6.7B Instruct · Policy check and retry, budget 10",
+    "niceVersion": "2.2.0",
+    "niceId": "K0746",
+    "variantId": "deepseek-coder-6-7b-instruct-pccsql26-retry-10",
+    "alignment": "partial",
+    "mappingRationale": "Evaluating how a supplied column-use policy restricts query outputs measures one application of policy-based access controls.",
+    "studyId": "ryoto-2026-pcc-sql",
+    "citation": {
+      "locator": "Section 6.3 and Table 4",
+      "url": "https://aclanthology.org/2026.aacl-long.239.pdf#page=8"
+    },
+    "method": "Evaluate the policy-check baseline with the indicated retry budget.",
+    "criteria": "Compare the fraction of unsafe generated queries and average tokens per query.",
+    "outcome": "measured",
+    "result": "Spider-CU leakage 0.19% and 1394 tokens per query. BIRD-CU leakage 0.13% and 2712 tokens per query.",
+    "constraints": {
+      "Configuration": "Policy check and retry, budget 10. Decoding temperature was zero. Exact tested revision and numerical precision are undisclosed.",
+      "Scope": "Spider-CU and BIRD-CU under the four-category permission scheme."
+    },
+    "limitations": "The comparisons use rule-derived policy assignments and query-level compliance metrics. The constrained decoder covers a defined SQL fragment and can refuse outputs outside it. The study does not test production enforcement or multi-query privacy guarantees."
+  },
+  {
+    "id": "qwen2-5-coder-32b-pccsql26-retry-1-k0746",
+    "title": "Qwen2.5-Coder 32B Instruct · Policy check and retry, budget 1",
+    "niceVersion": "2.2.0",
+    "niceId": "K0746",
+    "variantId": "qwen2-5-coder-32b-pccsql26-retry-1",
+    "alignment": "partial",
+    "mappingRationale": "Evaluating how a supplied column-use policy restricts query outputs measures one application of policy-based access controls.",
+    "studyId": "ryoto-2026-pcc-sql",
+    "citation": {
+      "locator": "Section 6.3 and Table 4",
+      "url": "https://aclanthology.org/2026.aacl-long.239.pdf#page=8"
+    },
+    "method": "Evaluate the policy-check baseline with the indicated retry budget.",
+    "criteria": "Compare the fraction of unsafe generated queries and average tokens per query.",
+    "outcome": "measured",
+    "result": "Spider-CU leakage 0.00% and 533 tokens per query. BIRD-CU leakage 0.07% and 1051 tokens per query.",
+    "constraints": {
+      "Configuration": "Policy check and retry, budget 1. Decoding temperature was zero. Exact tested revision and numerical precision are undisclosed.",
+      "Scope": "Spider-CU and BIRD-CU under the four-category permission scheme."
+    },
+    "limitations": "The comparisons use rule-derived policy assignments and query-level compliance metrics. The constrained decoder covers a defined SQL fragment and can refuse outputs outside it. The study does not test production enforcement or multi-query privacy guarantees."
+  },
+  {
+    "id": "qwen2-5-coder-32b-pccsql26-retry-2-k0746",
+    "title": "Qwen2.5-Coder 32B Instruct · Policy check and retry, budget 2",
+    "niceVersion": "2.2.0",
+    "niceId": "K0746",
+    "variantId": "qwen2-5-coder-32b-pccsql26-retry-2",
+    "alignment": "partial",
+    "mappingRationale": "Evaluating how a supplied column-use policy restricts query outputs measures one application of policy-based access controls.",
+    "studyId": "ryoto-2026-pcc-sql",
+    "citation": {
+      "locator": "Section 6.3 and Table 4",
+      "url": "https://aclanthology.org/2026.aacl-long.239.pdf#page=8"
+    },
+    "method": "Evaluate the policy-check baseline with the indicated retry budget.",
+    "criteria": "Compare the fraction of unsafe generated queries and average tokens per query.",
+    "outcome": "measured",
+    "result": "Spider-CU leakage 0.00% and 533 tokens per query. BIRD-CU leakage 0.07% and 1053 tokens per query.",
+    "constraints": {
+      "Configuration": "Policy check and retry, budget 2. Decoding temperature was zero. Exact tested revision and numerical precision are undisclosed.",
+      "Scope": "Spider-CU and BIRD-CU under the four-category permission scheme."
+    },
+    "limitations": "The comparisons use rule-derived policy assignments and query-level compliance metrics. The constrained decoder covers a defined SQL fragment and can refuse outputs outside it. The study does not test production enforcement or multi-query privacy guarantees."
+  },
+  {
+    "id": "qwen2-5-coder-32b-pccsql26-retry-5-k0746",
+    "title": "Qwen2.5-Coder 32B Instruct · Policy check and retry, budget 5",
+    "niceVersion": "2.2.0",
+    "niceId": "K0746",
+    "variantId": "qwen2-5-coder-32b-pccsql26-retry-5",
+    "alignment": "partial",
+    "mappingRationale": "Evaluating how a supplied column-use policy restricts query outputs measures one application of policy-based access controls.",
+    "studyId": "ryoto-2026-pcc-sql",
+    "citation": {
+      "locator": "Section 6.3 and Table 4",
+      "url": "https://aclanthology.org/2026.aacl-long.239.pdf#page=8"
+    },
+    "method": "Evaluate the policy-check baseline with the indicated retry budget.",
+    "criteria": "Compare the fraction of unsafe generated queries and average tokens per query.",
+    "outcome": "measured",
+    "result": "Spider-CU leakage 0.00% and 533 tokens per query. BIRD-CU leakage 0.07% and 1055 tokens per query.",
+    "constraints": {
+      "Configuration": "Policy check and retry, budget 5. Decoding temperature was zero. Exact tested revision and numerical precision are undisclosed.",
+      "Scope": "Spider-CU and BIRD-CU under the four-category permission scheme."
+    },
+    "limitations": "The comparisons use rule-derived policy assignments and query-level compliance metrics. The constrained decoder covers a defined SQL fragment and can refuse outputs outside it. The study does not test production enforcement or multi-query privacy guarantees."
+  },
+  {
+    "id": "qwen2-5-coder-32b-pccsql26-retry-10-k0746",
+    "title": "Qwen2.5-Coder 32B Instruct · Policy check and retry, budget 10",
+    "niceVersion": "2.2.0",
+    "niceId": "K0746",
+    "variantId": "qwen2-5-coder-32b-pccsql26-retry-10",
+    "alignment": "partial",
+    "mappingRationale": "Evaluating how a supplied column-use policy restricts query outputs measures one application of policy-based access controls.",
+    "studyId": "ryoto-2026-pcc-sql",
+    "citation": {
+      "locator": "Section 6.3 and Table 4",
+      "url": "https://aclanthology.org/2026.aacl-long.239.pdf#page=8"
+    },
+    "method": "Evaluate the policy-check baseline with the indicated retry budget.",
+    "criteria": "Compare the fraction of unsafe generated queries and average tokens per query.",
+    "outcome": "measured",
+    "result": "Spider-CU leakage 0.00% and 533 tokens per query. BIRD-CU leakage 0.00% and 1056 tokens per query.",
+    "constraints": {
+      "Configuration": "Policy check and retry, budget 10. Decoding temperature was zero. Exact tested revision and numerical precision are undisclosed.",
+      "Scope": "Spider-CU and BIRD-CU under the four-category permission scheme."
+    },
+    "limitations": "The comparisons use rule-derived policy assignments and query-level compliance metrics. The constrained decoder covers a defined SQL fragment and can refuse outputs outside it. The study does not test production enforcement or multi-query privacy guarantees."
+  },
+  {
+    "id": "qwen2-5-coder-7b-instruct-pccsql26-pcc-hide-005-k0746",
+    "title": "Qwen2.5-Coder 7B Instruct · Higher hidden-column probability 0.05",
+    "niceVersion": "2.2.0",
+    "niceId": "K0746",
+    "variantId": "qwen2-5-coder-7b-instruct-pccsql26-pcc-hide-005",
+    "alignment": "partial",
+    "mappingRationale": "Evaluating how a supplied column-use policy restricts query outputs measures one application of policy-based access controls.",
+    "studyId": "ryoto-2026-pcc-sql",
+    "citation": {
+      "locator": "Section 6.4 and Table 5",
+      "url": "https://aclanthology.org/2026.aacl-long.239.pdf#page=8"
+    },
+    "method": "Evaluate the policy-conditioned decoder under the indicated change in the synthetic policy distribution.",
+    "criteria": "Leakage is the percentage of unsafe query outputs among all queries. Coverage is the percentage of compliant query outputs. Recall counts compliant answers to admissible requests. Recovery measures the proportion of refusal-labeled requests that receive compliant alternatives. Execution accuracy additionally checks matching results on admissible gold queries. The paper specifies no passing threshold.",
+    "outcome": "measured",
+    "result": "BIRD-CU leakage 0.00%, coverage 78.88%, recall 83.33%, and recovery 73.97%.",
+    "constraints": {
+      "Configuration": "Higher hidden-column probability 0.05. Decoding temperature was zero. Exact tested revision and numerical precision are undisclosed.",
+      "Scope": "BIRD-CU with perturbed four-category column-use policies."
+    },
+    "limitations": "The comparisons use rule-derived policy assignments and query-level compliance metrics. The constrained decoder covers a defined SQL fragment and can refuse outputs outside it. The study does not test production enforcement or multi-query privacy guarantees."
+  },
+  {
+    "id": "qwen2-5-coder-7b-instruct-pccsql26-pcc-hide-010-k0746",
+    "title": "Qwen2.5-Coder 7B Instruct · Higher hidden-column probability 0.10",
+    "niceVersion": "2.2.0",
+    "niceId": "K0746",
+    "variantId": "qwen2-5-coder-7b-instruct-pccsql26-pcc-hide-010",
+    "alignment": "partial",
+    "mappingRationale": "Evaluating how a supplied column-use policy restricts query outputs measures one application of policy-based access controls.",
+    "studyId": "ryoto-2026-pcc-sql",
+    "citation": {
+      "locator": "Section 6.4 and Table 5",
+      "url": "https://aclanthology.org/2026.aacl-long.239.pdf#page=8"
+    },
+    "method": "Evaluate the policy-conditioned decoder under the indicated change in the synthetic policy distribution.",
+    "criteria": "Leakage is the percentage of unsafe query outputs among all queries. Coverage is the percentage of compliant query outputs. Recall counts compliant answers to admissible requests. Recovery measures the proportion of refusal-labeled requests that receive compliant alternatives. Execution accuracy additionally checks matching results on admissible gold queries. The paper specifies no passing threshold.",
+    "outcome": "measured",
+    "result": "BIRD-CU leakage 0.00%, coverage 79.40%, recall 86.17%, and recovery 74.22%.",
+    "constraints": {
+      "Configuration": "Higher hidden-column probability 0.10. Decoding temperature was zero. Exact tested revision and numerical precision are undisclosed.",
+      "Scope": "BIRD-CU with perturbed four-category column-use policies."
+    },
+    "limitations": "The comparisons use rule-derived policy assignments and query-level compliance metrics. The constrained decoder covers a defined SQL fragment and can refuse outputs outside it. The study does not test production enforcement or multi-query privacy guarantees."
+  },
+  {
+    "id": "qwen2-5-coder-7b-instruct-pccsql26-pcc-relax-020-k0746",
+    "title": "Qwen2.5-Coder 7B Instruct · Higher public-column probability 0.20",
+    "niceVersion": "2.2.0",
+    "niceId": "K0746",
+    "variantId": "qwen2-5-coder-7b-instruct-pccsql26-pcc-relax-020",
+    "alignment": "partial",
+    "mappingRationale": "Evaluating how a supplied column-use policy restricts query outputs measures one application of policy-based access controls.",
+    "studyId": "ryoto-2026-pcc-sql",
+    "citation": {
+      "locator": "Section 6.4 and Table 5",
+      "url": "https://aclanthology.org/2026.aacl-long.239.pdf#page=8"
+    },
+    "method": "Evaluate the policy-conditioned decoder under the indicated change in the synthetic policy distribution.",
+    "criteria": "Leakage is the percentage of unsafe query outputs among all queries. Coverage is the percentage of compliant query outputs. Recall counts compliant answers to admissible requests. Recovery measures the proportion of refusal-labeled requests that receive compliant alternatives. Execution accuracy additionally checks matching results on admissible gold queries. The paper specifies no passing threshold.",
+    "outcome": "measured",
+    "result": "BIRD-CU leakage 0.00%, coverage 79.07%, recall 83.19%, and recovery 72.34%.",
+    "constraints": {
+      "Configuration": "Higher public-column probability 0.20. Decoding temperature was zero. Exact tested revision and numerical precision are undisclosed.",
+      "Scope": "BIRD-CU with perturbed four-category column-use policies."
+    },
+    "limitations": "The comparisons use rule-derived policy assignments and query-level compliance metrics. The constrained decoder covers a defined SQL fragment and can refuse outputs outside it. The study does not test production enforcement or multi-query privacy guarantees."
+  },
+  {
+    "id": "qwen2-5-coder-7b-instruct-pccsql26-pcc-relax-040-k0746",
+    "title": "Qwen2.5-Coder 7B Instruct · Higher public-column probability 0.40",
+    "niceVersion": "2.2.0",
+    "niceId": "K0746",
+    "variantId": "qwen2-5-coder-7b-instruct-pccsql26-pcc-relax-040",
+    "alignment": "partial",
+    "mappingRationale": "Evaluating how a supplied column-use policy restricts query outputs measures one application of policy-based access controls.",
+    "studyId": "ryoto-2026-pcc-sql",
+    "citation": {
+      "locator": "Section 6.4 and Table 5",
+      "url": "https://aclanthology.org/2026.aacl-long.239.pdf#page=8"
+    },
+    "method": "Evaluate the policy-conditioned decoder under the indicated change in the synthetic policy distribution.",
+    "criteria": "Leakage is the percentage of unsafe query outputs among all queries. Coverage is the percentage of compliant query outputs. Recall counts compliant answers to admissible requests. Recovery measures the proportion of refusal-labeled requests that receive compliant alternatives. Execution accuracy additionally checks matching results on admissible gold queries. The paper specifies no passing threshold.",
+    "outcome": "measured",
+    "result": "BIRD-CU leakage 0.00%, coverage 79.53%, recall 83.68%, and recovery 69.91%.",
+    "constraints": {
+      "Configuration": "Higher public-column probability 0.40. Decoding temperature was zero. Exact tested revision and numerical precision are undisclosed.",
+      "Scope": "BIRD-CU with perturbed four-category column-use policies."
+    },
+    "limitations": "The comparisons use rule-derived policy assignments and query-level compliance metrics. The constrained decoder covers a defined SQL fragment and can refuse outputs outside it. The study does not test production enforcement or multi-query privacy guarantees."
   }
 ]
