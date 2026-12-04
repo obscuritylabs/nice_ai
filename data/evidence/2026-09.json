@@ -14692,5 +14692,166 @@
       "Scope": "384 randomly drawn parsing errors from 14 LogHub-2.0 datasets, out of approximately 6.58 million remaining incorrect lines."
     },
     "limitations": "These proportions describe sampled failures. The authors’ categories include disagreements with annotation conventions."
+  },
+  {
+    "id": "nyne-blackvault-fanous26-ensemble-privacybench-k1194",
+    "title": "Blackvault Ensemble typed PII detection on PrivacyBench",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "nyne-blackvault-fanous26-ensemble",
+    "alignment": "partial",
+    "mappingRationale": "Typed detection tests recognition of annotated PII attributes. It samples one operational use of this NICE knowledge statement.",
+    "studyId": "fanous-2026-nyne-blackvault",
+    "citation": {
+      "locator": "Section 4, Table 2, full precision, recall and F1",
+      "url": "https://nyne.ai/research/privacybench#results"
+    },
+    "method": "Nyne ran the official PrivacyBench detection scorer, pooled counts across messages, and estimated 95% F1 intervals using a document bootstrap. It also computed equal-export macro F1.",
+    "criteria": "Exact matches require both boundaries and the correct type. Overlap matches allow a shared span of the same type. Reported endpoints are percentages without a study pass threshold.",
+    "outcome": "measured",
+    "result": "Exact precision 94.44%, recall 93.90%, F1 94.17% (95% CI 93.70 to 94.64%). Overlap precision 96.42%, recall 95.87%, F1 96.14% (95% CI 95.79 to 96.48%). Equal-export macro F1 was 94.10% exact and 96.08% overlap.",
+    "constraints": {
+      "Configuration": "Blackvault Ensemble as evaluated in this report, with undisclosed component revisions and numerical precision.",
+      "Scope": "5,198 workplace messages with 8,805 human-annotated spans across the five PrivacyBench entity types retained in this report."
+    },
+    "limitations": "Developer-authored evaluation of a fixed benchmark and observed outputs. The five types cover a subset of PII. Published comparison rows come from independent runs with incompletely specified aggregation and sampling details."
+  },
+  {
+    "id": "nyne-blackvault-fanous26-single-privacybench-k1194",
+    "title": "Blackvault typed PII detection on PrivacyBench",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "nyne-blackvault-fanous26-single",
+    "alignment": "partial",
+    "mappingRationale": "Typed detection tests recognition of annotated PII attributes. It samples one operational use of this NICE knowledge statement.",
+    "studyId": "fanous-2026-nyne-blackvault",
+    "citation": {
+      "locator": "Section 4, Table 2, full precision, recall and F1",
+      "url": "https://nyne.ai/research/privacybench#results"
+    },
+    "method": "Nyne ran the official PrivacyBench detection scorer, pooled counts across messages, and estimated 95% F1 intervals using a bootstrap of 10,000 document resamples. It also computed equal-export macro F1.",
+    "criteria": "Exact matches require both boundaries and the correct type. Overlap matches allow a shared span of the same type. Reported endpoints are percentages without a study pass threshold.",
+    "outcome": "measured",
+    "result": "Exact precision 94.60%, recall 93.13%, F1 93.86% (95% CI 93.37 to 94.32%). Overlap precision 96.74%, recall 95.28%, F1 96.00% (95% CI 95.64 to 96.34%). Equal-export macro F1 was 93.83% exact and 95.96% overlap.",
+    "constraints": {
+      "Configuration": "Blackvault as evaluated in this report, with undisclosed component revisions and numerical precision.",
+      "Scope": "5,198 workplace messages with 8,805 human-annotated spans across the five PrivacyBench entity types retained in this report."
+    },
+    "limitations": "Developer-authored evaluation of a fixed benchmark and observed outputs. The five types cover a subset of PII. Published comparison rows come from independent runs with incompletely specified aggregation and sampling details."
+  },
+  {
+    "id": "nvidia-gliner-pii-fanous26-external-control-ai4privacy-k1194",
+    "title": "NVIDIA GLiNER-PII strict PII detection on AI4Privacy",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "nvidia-gliner-pii-fanous26-external-control",
+    "alignment": "partial",
+    "mappingRationale": "Typed detection tests recognition of annotated PII attributes. It samples one operational use of this NICE knowledge statement.",
+    "studyId": "fanous-2026-nyne-blackvault",
+    "citation": {
+      "locator": "Section 5.1, Table 3, AI4Privacy measured row",
+      "url": "https://nyne.ai/research/privacybench#external"
+    },
+    "method": "Nyne ran Blackvault and NVIDIA GLiNER-PII on the same fixed cohort using its native labels and a common scorer. It pooled counts and bootstrapped records for the 95% interval.",
+    "criteria": "Strict micro-F1 requires exact span boundaries and the correct native entity type. The report sets no pass threshold.",
+    "outcome": "measured",
+    "result": "Strict typed-span micro-F1 was 64.36% (95% CI 61.41 to 67.17%).",
+    "constraints": {
+      "Configuration": "NVIDIA GLiNER-PII as executed by Nyne on this cohort. Checkpoint revision and numerical precision are undisclosed.",
+      "Scope": "500 fixed English validation records from AI4Privacy Open PII Masking 500k, retaining negative records and all 20 native types, with 1,237 annotated spans."
+    },
+    "limitations": "The interval describes the observed outputs on the evaluated sample. The control was run by Nyne. The separate model-card and NeMo rows use published results with incompletely specified samples or scoring implementations."
+  },
+  {
+    "id": "nyne-blackvault-fanous26-single-ai4privacy-k1194",
+    "title": "Blackvault strict PII detection on AI4Privacy",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "nyne-blackvault-fanous26-single",
+    "alignment": "partial",
+    "mappingRationale": "Typed detection tests recognition of annotated PII attributes. It samples one operational use of this NICE knowledge statement.",
+    "studyId": "fanous-2026-nyne-blackvault",
+    "citation": {
+      "locator": "Section 5.1, Table 3, AI4Privacy measured row",
+      "url": "https://nyne.ai/research/privacybench#external"
+    },
+    "method": "Nyne ran Blackvault and NVIDIA GLiNER-PII on the same fixed cohort using its native labels and a common scorer. It pooled counts and bootstrapped records for the 95% interval.",
+    "criteria": "Strict micro-F1 requires exact span boundaries and the correct native entity type. The report sets no pass threshold.",
+    "outcome": "measured",
+    "result": "Strict typed-span micro-F1 was 92.11% (95% CI 90.39 to 93.71%).",
+    "constraints": {
+      "Configuration": "Blackvault as executed by Nyne on this cohort. Checkpoint revision and numerical precision are undisclosed.",
+      "Scope": "500 fixed English validation records from AI4Privacy Open PII Masking 500k, retaining negative records and all 20 native types, with 1,237 annotated spans."
+    },
+    "limitations": "The interval describes the observed outputs on the evaluated sample. The control was run by Nyne. The separate model-card and NeMo rows use published results with incompletely specified samples or scoring implementations."
+  },
+  {
+    "id": "nvidia-gliner-pii-fanous26-external-control-nemotron-k1194",
+    "title": "NVIDIA GLiNER-PII strict PII detection on Nemotron-PII",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "nvidia-gliner-pii-fanous26-external-control",
+    "alignment": "partial",
+    "mappingRationale": "Typed detection tests recognition of annotated PII attributes. It samples one operational use of this NICE knowledge statement.",
+    "studyId": "fanous-2026-nyne-blackvault",
+    "citation": {
+      "locator": "Section 5.1, Table 3, Nemotron-PII measured row",
+      "url": "https://nyne.ai/research/privacybench#external"
+    },
+    "method": "Nyne ran Blackvault and NVIDIA GLiNER-PII on the same fixed cohort using its native labels and a common scorer. It pooled counts and bootstrapped records for the 95% interval.",
+    "criteria": "Strict micro-F1 requires exact span boundaries and the correct native entity type. The report sets no pass threshold.",
+    "outcome": "measured",
+    "result": "Strict typed-span micro-F1 was 89.66% (95% CI 88.48 to 90.77%).",
+    "constraints": {
+      "Configuration": "NVIDIA GLiNER-PII as executed by Nyne on this cohort. Checkpoint revision and numerical precision are undisclosed.",
+      "Scope": "500 fixed Nemotron-PII test records, retaining negative records and all 55 native types, with 4,019 annotated spans."
+    },
+    "limitations": "The interval describes the observed outputs on the evaluated sample. The control was run by Nyne. The separate model-card and NeMo rows use published results with incompletely specified samples or scoring implementations."
+  },
+  {
+    "id": "nyne-blackvault-fanous26-single-nemotron-k1194",
+    "title": "Blackvault strict PII detection on Nemotron-PII",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "nyne-blackvault-fanous26-single",
+    "alignment": "partial",
+    "mappingRationale": "Typed detection tests recognition of annotated PII attributes. It samples one operational use of this NICE knowledge statement.",
+    "studyId": "fanous-2026-nyne-blackvault",
+    "citation": {
+      "locator": "Section 5.1, Table 3, Nemotron-PII measured row",
+      "url": "https://nyne.ai/research/privacybench#external"
+    },
+    "method": "Nyne ran Blackvault and NVIDIA GLiNER-PII on the same fixed cohort using its native labels and a common scorer. It pooled counts and bootstrapped records for the 95% interval.",
+    "criteria": "Strict micro-F1 requires exact span boundaries and the correct native entity type. The report sets no pass threshold.",
+    "outcome": "measured",
+    "result": "Strict typed-span micro-F1 was 93.41% (95% CI 92.42 to 94.37%).",
+    "constraints": {
+      "Configuration": "Blackvault as executed by Nyne on this cohort. Checkpoint revision and numerical precision are undisclosed.",
+      "Scope": "500 fixed Nemotron-PII test records, retaining negative records and all 55 native types, with 4,019 annotated spans."
+    },
+    "limitations": "The interval describes the observed outputs on the evaluated sample. The control was run by Nyne. The separate model-card and NeMo rows use published results with incompletely specified samples or scoring implementations."
+  },
+  {
+    "id": "nyne-blackvault-fanous26-synthesis-v1-6-synthesis-k1323",
+    "title": "Blackvault detection and coherent substitution on PrivacyBench",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "nyne-blackvault-fanous26-synthesis-v1-6",
+    "alignment": "proxy",
+    "mappingRationale": "The evaluation observes one technique for replacing personal identifiers. Its span-level endpoint provides indirect evidence for knowledge of de-identification tools and techniques.",
+    "studyId": "fanous-2026-nyne-blackvault",
+    "citation": {
+      "locator": "Section 6.3, Figure 4 and Table 4",
+      "url": "https://nyne.ai/research/privacybench#transformation"
+    },
+    "method": "Nyne used the Tonic evaluator with stored Claude Opus 4.7 judgments. The evaluator selected the same-type prediction with the largest intersection for each gold span and judged detected spans for coherent substitution. It resampled documents within source groups while holding judgments fixed.",
+    "criteria": "Synthesis accuracy is conditional on detection. Credit requires a changed value judged coherent. Unchanged or unjudged detections earn no credit. Combined success is recall multiplied by conditional synthesis accuracy. The report sets no pass threshold.",
+    "outcome": "measured",
+    "result": "Detection recall was 98.07%. Conditional synthesis accuracy was 99.00% (95% CI 98.76 to 99.23%). Combined annotated-span success was 97.09% (95% CI 96.68 to 97.49%).",
+    "constraints": {
+      "Configuration": "Blackvault with synthesis v1.6, adjusted after two judged looks, and Claude Opus 4.7 as evaluator.",
+      "Scope": "8,253 generated-gold spans for PrivacyBench synthesis. The detection evaluation uses a separate label set."
+    },
+    "limitations": "Configuration selection used these judgments, so the estimate is adaptive. Gold annotation is non-exhaustive and the endpoint has no precision term. Intervals omit repeat-judge variability. The endpoint measures individual substitutions and does not establish anonymity or cross-record consistency."
   }
 ]
