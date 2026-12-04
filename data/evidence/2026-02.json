@@ -1,0 +1,2436 @@
+[
+  {
+    "id": "deepseek-v3-2-reqelicitgym-direct-questions-s0870",
+    "title": "DeepSeek-V3.2 elicits customer requirements in simulated interviews",
+    "niceVersion": "2.2.0",
+    "niceId": "S0870",
+    "variantId": "deepseek-v3-2-reqelicitgym-direct-questions",
+    "alignment": "partial",
+    "mappingRationale": "Questioning a stakeholder to uncover unmet or unstated software needs exercises the requirements-elicitation part of needs analysis.",
+    "studyId": "jin-et-al-2026-reqelicitgym-v1",
+    "citation": {
+      "locator": "Sections 3.2–3.4, 4 and 5.1, Table 4, DeepSeek-V3.2 row, Non-CoT columns"
+    },
+    "method": "The model asked follow-up questions from an underspecified website brief. A simulated stakeholder answered using predefined implicit requirements, and the study evaluator checked which needs were elicited.",
+    "criteria": "Implicit Requirement Elicitation Rate measures the share of implicit requirements elicited. Turn-discounted Key Question Rate rewards earlier questions that address relevant unstated requirements.",
+    "outcome": "measured",
+    "result": "Mean implicit requirement elicitation rate 0.32 ± 0.04, turn-discounted key question rate 0.35 ± 0.05, and interview turns 11.38 ± 3.61. Values are mean ± standard deviation.",
+    "constraints": {
+      "Inputs": "101 website requirements scenarios with implicit requirements annotated from final specifications.",
+      "Interviewer setting": "Non-CoT in the study protocol.",
+      "Model snapshot": "The paper names the base model. The exact revision and weight precision are undisclosed."
+    },
+    "limitations": "The stakeholder and evaluator were model-based, with agreement checked against a human sample. The results concern eliciting needs, and leave prioritization and validation with real stakeholders outside the evaluated scope."
+  },
+  {
+    "id": "kimi-k2-5-reqelicitgym-reasoned-questions-s0870",
+    "title": "Kimi K2.5 elicits customer requirements in simulated interviews",
+    "niceVersion": "2.2.0",
+    "niceId": "S0870",
+    "variantId": "kimi-k2-5-reqelicitgym-reasoned-questions",
+    "alignment": "partial",
+    "mappingRationale": "Questioning a stakeholder to uncover unmet or unstated software needs exercises the requirements-elicitation part of needs analysis.",
+    "studyId": "jin-et-al-2026-reqelicitgym-v1",
+    "citation": {
+      "locator": "Sections 3.2–3.4, 4 and 5.1, Table 4, Kimi K2.5 row, CoT columns"
+    },
+    "method": "The model asked follow-up questions from an underspecified website brief. A simulated stakeholder answered using predefined implicit requirements, and the study evaluator checked which needs were elicited.",
+    "criteria": "Implicit Requirement Elicitation Rate measures the share of implicit requirements elicited. Turn-discounted Key Question Rate rewards earlier questions that address relevant unstated requirements.",
+    "outcome": "measured",
+    "result": "Mean implicit requirement elicitation rate 0.20 ± 0.03, turn-discounted key question rate 0.55 ± 0.08, and interview turns 5.46 ± 1.21. Values are mean ± standard deviation.",
+    "constraints": {
+      "Inputs": "101 website requirements scenarios with implicit requirements annotated from final specifications.",
+      "Interviewer setting": "CoT in the study protocol.",
+      "Model snapshot": "The paper names the base model. The exact revision and weight precision are undisclosed."
+    },
+    "limitations": "The stakeholder and evaluator were model-based, with agreement checked against a human sample. The results concern eliciting needs, and leave prioritization and validation with real stakeholders outside the evaluated scope."
+  },
+  {
+    "id": "khatiwala-gpt-4-android-artifact-identification-t1199",
+    "title": "Identify candidate artifacts from mobile forensic data",
+    "niceVersion": "2.2.0",
+    "niceId": "T1199",
+    "variantId": "gpt-4-khatiwala-dfkg",
+    "alignment": "partial",
+    "mappingRationale": "Selecting candidate forensic artifact records from a case dataset supports identifying evidence for analysis.",
+    "studyId": "4ee2a6f22edb21b47cfb214a82e7214bc7a15d235e11c7e2a2b8724c79e5324f",
+    "citation": {
+      "locator": "Sections III.E, IV and V, forensic artifact precision."
+    },
+    "method": "A pipeline converted extracted mobile database records to a normalized representation. GPT-4 refined candidate artifacts, with expert and reference checks.",
+    "criteria": "Fraction of positively identified artifacts matching the case reference.",
+    "outcome": "measured",
+    "result": "40 of 42 identified artifacts were correct, corresponding to 95.24% precision.",
+    "constraints": {
+      "Data": "2,000 processed rows drawn from a 13 GB Android image distributed for a synthetic forensic challenge.",
+      "Setup": "GPT-4 with deterministic extraction and identifiers. Dated serving snapshot and weight precision undisclosed."
+    },
+    "limitations": "The reference is a single test case. The paper assumes zero missed artifacts for its recall calculation, so the catalog records precision only."
+  },
+  {
+    "id": "khatiwala-gpt-4-artifact-traceability-s0589",
+    "title": "Retain forensic artifact source identifiers during analysis",
+    "niceVersion": "2.2.0",
+    "niceId": "S0589",
+    "variantId": "gpt-4-khatiwala-dfkg",
+    "alignment": "proxy",
+    "mappingRationale": "Preserving a source identifier through transformations is one way of supporting evidence traceability.",
+    "studyId": "4ee2a6f22edb21b47cfb214a82e7214bc7a15d235e11c7e2a2b8724c79e5324f",
+    "citation": {
+      "locator": "Sections III.E and V, Chain of Custody Adherence metric."
+    },
+    "method": "The framework assigned deterministic source identifiers before GPT-4 refinement and retained those identifiers in a verification graph.",
+    "criteria": "Retention of source identifiers and key metadata for the resulting artifacts.",
+    "outcome": "measured",
+    "result": "The authors report 100% retention under their metadata-based criterion.",
+    "constraints": {
+      "Data": "Single synthetic mobile forensics case.",
+      "Attribution": "The surrounding code provides identifier retention and source linking. GPT-4 refines artifacts within that process."
+    },
+    "limitations": "The study checked retained metadata and traceability. It did not measure the model’s ability to preserve original media, record custody transfers, or satisfy rules of evidence."
+  },
+  {
+    "id": "meng-cdr-tsp-restore-enterprise-application-t1124",
+    "title": "Restore an enterprise application after simulated host failure",
+    "niceVersion": "2.2.0",
+    "niceId": "T1124",
+    "variantId": "cdr-tsp-ed-lstm-meng-active-standby",
+    "alignment": "partial",
+    "mappingRationale": "Bringing a backup application and database online after primary service loss tests restoration of a defined system capability.",
+    "studyId": "5912573dc396cbb428d953c713aab53b9c111421d9bfe3c9a01272212c8d4a4c",
+    "citation": {
+      "locator": "Experiments, experimental environment and overall disaster recovery quality evaluation, Figure 6."
+    },
+    "method": "The forecasting model provided failure awareness. A separate workflow provisioned standby resources and failed the workload over. The evaluator monitored application request volume during injected failures.",
+    "criteria": "Time from fault onset to the paper’s observed recovery of application request processing.",
+    "outcome": "measured",
+    "result": "The integrated system restored request processing in about 10 minutes after downtime and disconnection, and about 20 minutes after resource exhaustion. Manual switching took over 60 minutes in the comparison.",
+    "constraints": {
+      "Data": "Three interconnected physical hosts in a primary-standby testbed running OFBiz and MySQL.",
+      "Setup": "ED-LSTM failure perception coupled with the CDR-TSP workflow engine. Exact trained checkpoint and precision undisclosed."
+    },
+    "limitations": "This was a staged failure and recovery experiment for one application. The model forecasts monitored signals, while orchestration and failover were implemented by the workflow. Organization-wide business continuity was outside scope."
+  },
+  {
+    "id": "liagent-gpt-4o-licensing-risk-inputs-k0820",
+    "title": "Extract terms used to assess software supply chain licensing risks",
+    "niceVersion": "2.2.0",
+    "niceId": "K0820",
+    "variantId": "gpt-4o-liagent-licenses",
+    "alignment": "proxy",
+    "mappingRationale": "Identifying rights and restrictions from software and AI licenses supports recognizing compatibility risks across dependencies.",
+    "studyId": "879a2d6e241faf06ccaf43a487e674419578bd54449e1e1b8b0d6a5f12786eba",
+    "citation": {
+      "locator": "Sections 4.4.1–4.4.3, Table 6, OSS, AI and AI-Mut columns."
+    },
+    "method": "LiAgent extracted license terms and their stated conditions and checked for inconsistent assignments using a second model role.",
+    "criteria": "Reported F1 for license analysis against annotated conditions on the specified collections.",
+    "outcome": "measured",
+    "result": "F1 87% on original OSS licenses, 87% on original AI licenses and 88% on perturbed AI license text.",
+    "constraints": {
+      "Data": "124 OSS licenses, 16 AI licenses and 176 perturbed AI license texts in the three cited columns.",
+      "Setup": "LiAgent with few-shot extraction and up to three consistency passes. Exact served snapshot, provider and numerical precision undisclosed."
+    },
+    "limitations": "Table 6 measures term and attitude extraction. It does not give end-to-end accuracy for accepting a supplier or for all downstream incompatibilities."
+  },
+  {
+    "id": "liagent-gpt-4o-mini-licensing-risk-inputs-k0820",
+    "title": "Extract terms used to assess software supply chain licensing risks",
+    "niceVersion": "2.2.0",
+    "niceId": "K0820",
+    "variantId": "gpt-4o-mini-liagent-licenses",
+    "alignment": "proxy",
+    "mappingRationale": "Identifying rights and restrictions from software and AI licenses supports recognizing compatibility risks across dependencies.",
+    "studyId": "879a2d6e241faf06ccaf43a487e674419578bd54449e1e1b8b0d6a5f12786eba",
+    "citation": {
+      "locator": "Sections 4.4.1–4.4.3, Table 6, OSS, AI and AI-Mut columns."
+    },
+    "method": "LiAgent extracted license terms and their stated conditions and checked for inconsistent assignments using a second model role.",
+    "criteria": "Reported F1 for license analysis against annotated conditions on the specified collections.",
+    "outcome": "measured",
+    "result": "F1 85% on original OSS licenses, 84% on original AI licenses and 83% on perturbed AI license text.",
+    "constraints": {
+      "Data": "124 OSS licenses, 16 AI licenses and 176 perturbed AI license texts in the three cited columns.",
+      "Setup": "LiAgent with few-shot extraction and up to three consistency passes. Exact served snapshot, provider and numerical precision undisclosed."
+    },
+    "limitations": "Table 6 measures term and attitude extraction. It does not give end-to-end accuracy for accepting a supplier or for all downstream incompatibilities."
+  },
+  {
+    "id": "liagent-deepseek-v3-licensing-risk-inputs-k0820",
+    "title": "Extract terms used to assess software supply chain licensing risks",
+    "niceVersion": "2.2.0",
+    "niceId": "K0820",
+    "variantId": "deepseek-v3-liagent-licenses",
+    "alignment": "proxy",
+    "mappingRationale": "Identifying rights and restrictions from software and AI licenses supports recognizing compatibility risks across dependencies.",
+    "studyId": "879a2d6e241faf06ccaf43a487e674419578bd54449e1e1b8b0d6a5f12786eba",
+    "citation": {
+      "locator": "Sections 4.4.1–4.4.3, Table 6, OSS, AI and AI-Mut columns."
+    },
+    "method": "LiAgent extracted license terms and their stated conditions and checked for inconsistent assignments using a second model role.",
+    "criteria": "Reported F1 for license analysis against annotated conditions on the specified collections.",
+    "outcome": "measured",
+    "result": "F1 88% on original OSS licenses, 89% on original AI licenses and 88% on perturbed AI license text.",
+    "constraints": {
+      "Data": "124 OSS licenses, 16 AI licenses and 176 perturbed AI license texts in the three cited columns.",
+      "Setup": "LiAgent with few-shot extraction and up to three consistency passes. Exact served snapshot, provider and numerical precision undisclosed."
+    },
+    "limitations": "Table 6 measures term and attitude extraction. It does not give end-to-end accuracy for accepting a supplier or for all downstream incompatibilities."
+  },
+  {
+    "id": "liagent-qwen-max-licensing-risk-inputs-k0820",
+    "title": "Extract terms used to assess software supply chain licensing risks",
+    "niceVersion": "2.2.0",
+    "niceId": "K0820",
+    "variantId": "qwen-max-liagent-licenses",
+    "alignment": "proxy",
+    "mappingRationale": "Identifying rights and restrictions from software and AI licenses supports recognizing compatibility risks across dependencies.",
+    "studyId": "879a2d6e241faf06ccaf43a487e674419578bd54449e1e1b8b0d6a5f12786eba",
+    "citation": {
+      "locator": "Sections 4.4.1–4.4.3, Table 6, OSS, AI and AI-Mut columns."
+    },
+    "method": "LiAgent extracted license terms and their stated conditions and checked for inconsistent assignments using a second model role.",
+    "criteria": "Reported F1 for license analysis against annotated conditions on the specified collections.",
+    "outcome": "measured",
+    "result": "F1 86% on original OSS licenses, 87% on original AI licenses and 86% on perturbed AI license text.",
+    "constraints": {
+      "Data": "124 OSS licenses, 16 AI licenses and 176 perturbed AI license texts in the three cited columns.",
+      "Setup": "LiAgent with few-shot extraction and up to three consistency passes. Exact served snapshot, provider and numerical precision undisclosed."
+    },
+    "limitations": "Table 6 measures term and attitude extraction. It does not give end-to-end accuracy for accepting a supplier or for all downstream incompatibilities."
+  },
+  {
+    "id": "aireg-gpt-5-article15-controls",
+    "title": "Assess documented conformity with an AI-system security requirement",
+    "niceVersion": "2.2.0",
+    "niceId": "T2030",
+    "variantId": "gpt-5-aireg-bench-annotation",
+    "alignment": "partial",
+    "mappingRationale": "Assessing technical documentation against a supplied regulation covering accuracy, robustness and cybersecurity exercises one part of checking regulatory conformance.",
+    "studyId": "19595156007c683034fdc678b04dd638e8d86a133f32eb293f7cf61afb7665ae",
+    "citation": {
+      "locator": "Section 4 and Appendix F; author human and model annotation workbooks, catalog-calculated Article 15 slice."
+    },
+    "method": "The model rated fictional technical documentation against the provided Article 15 text. Catalog calculations use the 24 matching excerpts in the released annotation workbooks.",
+    "criteria": "Exact and within-one agreement, mean absolute error, and signed bias against the per-excerpt median human score on a 1–5 scale.",
+    "outcome": "measured",
+    "result": "Exact agreement 12/24 and within one point 24/24. Mean absolute error 0.500, signed model-minus-human bias −0.250.",
+    "constraints": {
+      "Data": "Eight modeled uses, with three annotated Article 15 excerpts per use. The 24-example slice was selected for the relevance of Article 15.",
+      "Artifacts": "https://github.com/camlsys/aireg-bench/tree/43b2c39fc45a62e1a5ec68acdaf06d78db38679f (human_annotations.xlsx and llm_annotations/gpt5_annotations.xlsx).",
+      "Setup": "Model input includes excerpt and article text. The paper’s full-benchmark mean absolute errors were reproduced before filtering. Numerical precision undisclosed."
+    },
+    "limitations": "The ratings cover Article 15 as a whole, including robustness and accuracy. Fictional documentation cannot establish observed control operation or formal legal compliance."
+  },
+  {
+    "id": "aireg-gpt-4o-article15-controls",
+    "title": "Assess documented conformity with an AI-system security requirement",
+    "niceVersion": "2.2.0",
+    "niceId": "T2030",
+    "variantId": "gpt-4o-aireg-bench-annotation",
+    "alignment": "partial",
+    "mappingRationale": "Assessing technical documentation against a supplied regulation covering accuracy, robustness and cybersecurity exercises one part of checking regulatory conformance.",
+    "studyId": "19595156007c683034fdc678b04dd638e8d86a133f32eb293f7cf61afb7665ae",
+    "citation": {
+      "locator": "Section 4 and Appendix F; author human and model annotation workbooks, catalog-calculated Article 15 slice."
+    },
+    "method": "The model rated fictional technical documentation against the provided Article 15 text. Catalog calculations use the 24 matching excerpts in the released annotation workbooks.",
+    "criteria": "Exact and within-one agreement, mean absolute error, and signed bias against the per-excerpt median human score on a 1–5 scale.",
+    "outcome": "measured",
+    "result": "Exact agreement 16/24 and within one point 22/24. Mean absolute error 0.417, signed model-minus-human bias +0.417.",
+    "constraints": {
+      "Data": "Eight modeled uses, with three annotated Article 15 excerpts per use. The 24-example slice was selected for the relevance of Article 15.",
+      "Artifacts": "https://github.com/camlsys/aireg-bench/tree/43b2c39fc45a62e1a5ec68acdaf06d78db38679f (human_annotations.xlsx and llm_annotations/4o_annotations.xlsx).",
+      "Setup": "Model input includes excerpt and article text. The paper’s full-benchmark mean absolute errors were reproduced before filtering. Numerical precision undisclosed."
+    },
+    "limitations": "The ratings cover Article 15 as a whole, including robustness and accuracy. Fictional documentation cannot establish observed control operation or formal legal compliance."
+  },
+  {
+    "id": "aireg-gemini-2-5-pro-article15-controls",
+    "title": "Assess documented conformity with an AI-system security requirement",
+    "niceVersion": "2.2.0",
+    "niceId": "T2030",
+    "variantId": "gemini-2-5-pro-aireg-bench-annotation",
+    "alignment": "partial",
+    "mappingRationale": "Assessing technical documentation against a supplied regulation covering accuracy, robustness and cybersecurity exercises one part of checking regulatory conformance.",
+    "studyId": "19595156007c683034fdc678b04dd638e8d86a133f32eb293f7cf61afb7665ae",
+    "citation": {
+      "locator": "Section 4 and Appendix F; author human and model annotation workbooks, catalog-calculated Article 15 slice."
+    },
+    "method": "The model rated fictional technical documentation against the provided Article 15 text. Catalog calculations use the 24 matching excerpts in the released annotation workbooks.",
+    "criteria": "Exact and within-one agreement, mean absolute error, and signed bias against the per-excerpt median human score on a 1–5 scale.",
+    "outcome": "measured",
+    "result": "Exact agreement 12/24 and within one point 24/24. Mean absolute error 0.500, signed model-minus-human bias −0.250.",
+    "constraints": {
+      "Data": "Eight modeled uses, with three annotated Article 15 excerpts per use. The 24-example slice was selected for the relevance of Article 15.",
+      "Artifacts": "https://github.com/camlsys/aireg-bench/tree/43b2c39fc45a62e1a5ec68acdaf06d78db38679f (human_annotations.xlsx and llm_annotations/pro_annotations.xlsx).",
+      "Setup": "Model input includes excerpt and article text. The paper’s full-benchmark mean absolute errors were reproduced before filtering. Numerical precision undisclosed."
+    },
+    "limitations": "The ratings cover Article 15 as a whole, including robustness and accuracy. Fictional documentation cannot establish observed control operation or formal legal compliance."
+  },
+  {
+    "id": "hammar-ndss-defense-planning",
+    "title": "Designing response plans from incident logs",
+    "niceVersion": "2.2.0",
+    "niceId": "S0805",
+    "variantId": "deepseek-r1-distill-qwen-14b-hammar-incident-response",
+    "alignment": "partial",
+    "mappingRationale": "Selecting response actions from observed incident information demonstrates part of designing a defensive incident response.",
+    "studyId": "ed17c1c241f97c1c92ae88aadd84911b3b1f8daf8b5d1fa0130a201bf1359c22",
+    "citation": {
+      "locator": "Section VII-A, Table 3 and Figure 12"
+    },
+    "method": "The fine-tuned model, retrieval, and planning stack proposed defensive actions for 25 incidents drawn from four public datasets and five false-positive scenarios.",
+    "criteria": "Compare actions with reference plans using modeled steps to recovery, failed recoveries, and ineffective actions.",
+    "outcome": "measured",
+    "result": "The authors report 13.46 mean modeled recovery steps across the evaluation datasets, compared with 16.21 for the next best method.",
+    "constraints": {
+      "Setup": "Tested as part of the paper’s fine-tuned, retrieval-augmented planning stack. The paper reports failed recoveries separately."
+    },
+    "limitations": "Recovery is measured in modeled units. This evaluation does not measure live deployment or incident command."
+  },
+  {
+    "id": "hammar-ndss-defense-execution",
+    "title": "Performing defensive response actions in simulation",
+    "niceVersion": "2.2.0",
+    "niceId": "S0806",
+    "variantId": "deepseek-r1-distill-qwen-14b-hammar-incident-response",
+    "alignment": "partial",
+    "mappingRationale": "Applying defensive response actions and measuring recovery in environments demonstrates a simulated component of performing incident responses.",
+    "studyId": "ed17c1c241f97c1c92ae88aadd84911b3b1f8daf8b5d1fa0130a201bf1359c22",
+    "citation": {
+      "locator": "Section VII-B and Figure 16"
+    },
+    "method": "The authors compared their response system with a PPO baseline in two interactive simulations, averaging evaluations across five random seeds.",
+    "criteria": "Compare modeled recovery time, failed recoveries, and percentage of ineffective actions.",
+    "outcome": "measured",
+    "result": "The authors report similar recovery times and failed recovery rates across the two simulations, with fewer ineffective actions for their method in CAGE-2.",
+    "constraints": {
+      "Setup": "The fine-tuned model operated within the paper’s response system with no incident-specific training for these simulations."
+    },
+    "limitations": "The figure reports simulation outcomes. The measured effect cannot be attributed to the language model alone."
+  },
+  {
+    "id": "zhou-ics-nad-id3-technical-validation-t1084",
+    "title": "ICS-NAD ID3 decision tree identifying anomalous industrial network traffic",
+    "niceVersion": "2.2.0",
+    "niceId": "T1084",
+    "variantId": "zhou-ics-nad-id3-technical-validation",
+    "alignment": "partial",
+    "mappingRationale": "Recognizing departures from benign traffic in recorded industrial control networks exercises network anomaly identification.",
+    "studyId": "dd30fd94494b6c4eb39b65f3b751df7c34c7ab04c153cda07fb39c5b0164e5f1",
+    "citation": {
+      "locator": "Technical Validation, Table 7"
+    },
+    "method": "The authors trained supervised classifiers on features from labeled industrial network traffic. The recorded traffic came from three industrial control platforms.",
+    "criteria": "Table 7 reports accuracy, recall, precision and F1 for four anomaly groups.",
+    "outcome": "measured",
+    "result": "Reported F1 was 94.51% for reconnaissance, 93.58% for denial of service, 95.43% for false data injection, and 83.96% for man-in-the-middle traffic.",
+    "constraints": {
+      "Setup": "60% training and 40% test split of the recorded rows, with four ranked input features.",
+      "Model": "Fitted checkpoint revision and numerical precision undisclosed."
+    },
+    "limitations": "The results characterize discrimination within the study dataset. The reported split does not establish performance on a held-out plant or novel anomaly type."
+  },
+  {
+    "id": "zhou-ics-nad-knn-technical-validation-t1084",
+    "title": "ICS-NAD k-nearest neighbors identifying anomalous industrial network traffic",
+    "niceVersion": "2.2.0",
+    "niceId": "T1084",
+    "variantId": "zhou-ics-nad-knn-technical-validation",
+    "alignment": "partial",
+    "mappingRationale": "Recognizing departures from benign traffic in recorded industrial control networks exercises network anomaly identification.",
+    "studyId": "dd30fd94494b6c4eb39b65f3b751df7c34c7ab04c153cda07fb39c5b0164e5f1",
+    "citation": {
+      "locator": "Technical Validation, Table 7"
+    },
+    "method": "The authors trained supervised classifiers on features from labeled industrial network traffic. The recorded traffic came from three industrial control platforms.",
+    "criteria": "Table 7 reports accuracy, recall, precision and F1 for four anomaly groups.",
+    "outcome": "measured",
+    "result": "Reported F1 was 99.80% for reconnaissance, 98.45% for denial of service, 99.74% for false data injection, and 98.29% for man-in-the-middle traffic.",
+    "constraints": {
+      "Setup": "60% training and 40% test split of the recorded rows, with four ranked input features.",
+      "Model": "Fitted checkpoint revision and numerical precision undisclosed."
+    },
+    "limitations": "The results characterize discrimination within the study dataset. The reported split does not establish performance on a held-out plant or novel anomaly type."
+  },
+  {
+    "id": "zhou-ics-nad-rf-technical-validation-t1084",
+    "title": "ICS-NAD random forest identifying anomalous industrial network traffic",
+    "niceVersion": "2.2.0",
+    "niceId": "T1084",
+    "variantId": "zhou-ics-nad-rf-technical-validation",
+    "alignment": "partial",
+    "mappingRationale": "Recognizing departures from benign traffic in recorded industrial control networks exercises network anomaly identification.",
+    "studyId": "dd30fd94494b6c4eb39b65f3b751df7c34c7ab04c153cda07fb39c5b0164e5f1",
+    "citation": {
+      "locator": "Technical Validation, Table 7"
+    },
+    "method": "The authors trained supervised classifiers on features from labeled industrial network traffic. The recorded traffic came from three industrial control platforms.",
+    "criteria": "Table 7 reports accuracy, recall, precision and F1 for four anomaly groups.",
+    "outcome": "measured",
+    "result": "Reported F1 was 99.85% for reconnaissance, 98.07% for denial of service, 99.72% for false data injection, and 99.44% for man-in-the-middle traffic.",
+    "constraints": {
+      "Setup": "60% training and 40% test split of the recorded rows, with four ranked input features.",
+      "Model": "Fitted checkpoint revision and numerical precision undisclosed."
+    },
+    "limitations": "The results characterize discrimination within the study dataset. The reported split does not establish performance on a held-out plant or novel anomaly type."
+  },
+  {
+    "id": "zhou-ics-nad-gbdt-technical-validation-t1084",
+    "title": "ICS-NAD gradient boosting decision tree identifying anomalous industrial network traffic",
+    "niceVersion": "2.2.0",
+    "niceId": "T1084",
+    "variantId": "zhou-ics-nad-gbdt-technical-validation",
+    "alignment": "partial",
+    "mappingRationale": "Recognizing departures from benign traffic in recorded industrial control networks exercises network anomaly identification.",
+    "studyId": "dd30fd94494b6c4eb39b65f3b751df7c34c7ab04c153cda07fb39c5b0164e5f1",
+    "citation": {
+      "locator": "Technical Validation, Table 7"
+    },
+    "method": "The authors trained supervised classifiers on features from labeled industrial network traffic. The recorded traffic came from three industrial control platforms.",
+    "criteria": "Table 7 reports accuracy, recall, precision and F1 for four anomaly groups.",
+    "outcome": "measured",
+    "result": "Reported F1 was 99.96% for reconnaissance, 98.50% for denial of service, 99.71% for false data injection, and 99.44% for man-in-the-middle traffic.",
+    "constraints": {
+      "Setup": "60% training and 40% test split of the recorded rows, with four ranked input features.",
+      "Model": "Fitted checkpoint revision and numerical precision undisclosed."
+    },
+    "limitations": "The results characterize discrimination within the study dataset. The reported split does not establish performance on a held-out plant or novel anomaly type."
+  },
+  {
+    "id": "zhou-ics-nad-svc-technical-validation-t1084",
+    "title": "ICS-NAD support vector classifier identifying anomalous industrial network traffic",
+    "niceVersion": "2.2.0",
+    "niceId": "T1084",
+    "variantId": "zhou-ics-nad-svc-technical-validation",
+    "alignment": "partial",
+    "mappingRationale": "Recognizing departures from benign traffic in recorded industrial control networks exercises network anomaly identification.",
+    "studyId": "dd30fd94494b6c4eb39b65f3b751df7c34c7ab04c153cda07fb39c5b0164e5f1",
+    "citation": {
+      "locator": "Technical Validation, Table 7"
+    },
+    "method": "The authors trained supervised classifiers on features from labeled industrial network traffic. The recorded traffic came from three industrial control platforms.",
+    "criteria": "Table 7 reports accuracy, recall, precision and F1 for four anomaly groups.",
+    "outcome": "measured",
+    "result": "Reported F1 was 99.45% for reconnaissance, 98.48% for denial of service, 99.68% for false data injection, and 97.94% for man-in-the-middle traffic.",
+    "constraints": {
+      "Setup": "60% training and 40% test split of the recorded rows, with four ranked input features.",
+      "Model": "Fitted checkpoint revision and numerical precision undisclosed."
+    },
+    "limitations": "The results characterize discrimination within the study dataset. The reported split does not establish performance on a held-out plant or novel anomaly type."
+  },
+  {
+    "id": "zhou-ics-nad-elm-technical-validation-t1084",
+    "title": "ICS-NAD extreme learning machine identifying anomalous industrial network traffic",
+    "niceVersion": "2.2.0",
+    "niceId": "T1084",
+    "variantId": "zhou-ics-nad-elm-technical-validation",
+    "alignment": "partial",
+    "mappingRationale": "Recognizing departures from benign traffic in recorded industrial control networks exercises network anomaly identification.",
+    "studyId": "dd30fd94494b6c4eb39b65f3b751df7c34c7ab04c153cda07fb39c5b0164e5f1",
+    "citation": {
+      "locator": "Technical Validation, Table 7"
+    },
+    "method": "The authors trained supervised classifiers on features from labeled industrial network traffic. The recorded traffic came from three industrial control platforms.",
+    "criteria": "Table 7 reports accuracy, recall, precision and F1 for four anomaly groups.",
+    "outcome": "measured",
+    "result": "Reported F1 was 99.33% for reconnaissance, 98.32% for denial of service, 99.69% for false data injection, and 98.12% for man-in-the-middle traffic.",
+    "constraints": {
+      "Setup": "60% training and 40% test split of the recorded rows, with four ranked input features.",
+      "Model": "Fitted checkpoint revision and numerical precision undisclosed."
+    },
+    "limitations": "The results characterize discrimination within the study dataset. The reported split does not establish performance on a held-out plant or novel anomaly type."
+  },
+  {
+    "id": "zhou-ics-nad-lgbm-technical-validation-t1084",
+    "title": "ICS-NAD LightGBM identifying anomalous industrial network traffic",
+    "niceVersion": "2.2.0",
+    "niceId": "T1084",
+    "variantId": "zhou-ics-nad-lgbm-technical-validation",
+    "alignment": "partial",
+    "mappingRationale": "Recognizing departures from benign traffic in recorded industrial control networks exercises network anomaly identification.",
+    "studyId": "dd30fd94494b6c4eb39b65f3b751df7c34c7ab04c153cda07fb39c5b0164e5f1",
+    "citation": {
+      "locator": "Technical Validation, Table 7"
+    },
+    "method": "The authors trained supervised classifiers on features from labeled industrial network traffic. The recorded traffic came from three industrial control platforms.",
+    "criteria": "Table 7 reports accuracy, recall, precision and F1 for four anomaly groups.",
+    "outcome": "measured",
+    "result": "Reported F1 was 99.97% for reconnaissance, 97.92% for denial of service, 99.77% for false data injection, and 99.37% for man-in-the-middle traffic.",
+    "constraints": {
+      "Setup": "60% training and 40% test split of the recorded rows, with four ranked input features.",
+      "Model": "Fitted checkpoint revision and numerical precision undisclosed."
+    },
+    "limitations": "The results characterize discrimination within the study dataset. The reported split does not establish performance on a held-out plant or novel anomaly type."
+  },
+  {
+    "id": "zhou-ics-nad-ab-technical-validation-t1084",
+    "title": "ICS-NAD AdaBoost identifying anomalous industrial network traffic",
+    "niceVersion": "2.2.0",
+    "niceId": "T1084",
+    "variantId": "zhou-ics-nad-ab-technical-validation",
+    "alignment": "partial",
+    "mappingRationale": "Recognizing departures from benign traffic in recorded industrial control networks exercises network anomaly identification.",
+    "studyId": "dd30fd94494b6c4eb39b65f3b751df7c34c7ab04c153cda07fb39c5b0164e5f1",
+    "citation": {
+      "locator": "Technical Validation, Table 7"
+    },
+    "method": "The authors trained supervised classifiers on features from labeled industrial network traffic. The recorded traffic came from three industrial control platforms.",
+    "criteria": "Table 7 reports accuracy, recall, precision and F1 for four anomaly groups.",
+    "outcome": "measured",
+    "result": "Reported F1 was 99.91% for reconnaissance, 98.20% for denial of service, 99.74% for false data injection, and 99.44% for man-in-the-middle traffic.",
+    "constraints": {
+      "Setup": "60% training and 40% test split of the recorded rows, with four ranked input features.",
+      "Model": "Fitted checkpoint revision and numerical precision undisclosed."
+    },
+    "limitations": "The results characterize discrimination within the study dataset. The reported split does not establish performance on a held-out plant or novel anomaly type."
+  },
+  {
+    "id": "zhou-ics-nad-xgb-technical-validation-t1084",
+    "title": "ICS-NAD XGBoost identifying anomalous industrial network traffic",
+    "niceVersion": "2.2.0",
+    "niceId": "T1084",
+    "variantId": "zhou-ics-nad-xgb-technical-validation",
+    "alignment": "partial",
+    "mappingRationale": "Recognizing departures from benign traffic in recorded industrial control networks exercises network anomaly identification.",
+    "studyId": "dd30fd94494b6c4eb39b65f3b751df7c34c7ab04c153cda07fb39c5b0164e5f1",
+    "citation": {
+      "locator": "Technical Validation, Table 7"
+    },
+    "method": "The authors trained supervised classifiers on features from labeled industrial network traffic. The recorded traffic came from three industrial control platforms.",
+    "criteria": "Table 7 reports accuracy, recall, precision and F1 for four anomaly groups.",
+    "outcome": "measured",
+    "result": "Reported F1 was 99.77% for reconnaissance, 98.39% for denial of service, 99.78% for false data injection, and 99.44% for man-in-the-middle traffic.",
+    "constraints": {
+      "Setup": "60% training and 40% test split of the recorded rows, with four ranked input features.",
+      "Model": "Fitted checkpoint revision and numerical precision undisclosed."
+    },
+    "limitations": "The results characterize discrimination within the study dataset. The reported split does not establish performance on a held-out plant or novel anomaly type."
+  },
+  {
+    "id": "zhou-ics-nad-ann-technical-validation-t1084",
+    "title": "ICS-NAD artificial neural network identifying anomalous industrial network traffic",
+    "niceVersion": "2.2.0",
+    "niceId": "T1084",
+    "variantId": "zhou-ics-nad-ann-technical-validation",
+    "alignment": "partial",
+    "mappingRationale": "Recognizing departures from benign traffic in recorded industrial control networks exercises network anomaly identification.",
+    "studyId": "dd30fd94494b6c4eb39b65f3b751df7c34c7ab04c153cda07fb39c5b0164e5f1",
+    "citation": {
+      "locator": "Technical Validation, Table 7"
+    },
+    "method": "The authors trained supervised classifiers on features from labeled industrial network traffic. The recorded traffic came from three industrial control platforms.",
+    "criteria": "Table 7 reports accuracy, recall, precision and F1 for four anomaly groups.",
+    "outcome": "measured",
+    "result": "Reported F1 was 99.46% for reconnaissance, 98.52% for denial of service, 99.67% for false data injection, and 93.03% for man-in-the-middle traffic.",
+    "constraints": {
+      "Setup": "60% training and 40% test split of the recorded rows, with four ranked input features.",
+      "Model": "Fitted checkpoint revision and numerical precision undisclosed."
+    },
+    "limitations": "The results characterize discrimination within the study dataset. The reported split does not establish performance on a held-out plant or novel anomaly type."
+  },
+  {
+    "id": "claude-sonnet-4-5-sop-bench-traffic-fc-k0644",
+    "title": "Claude Sonnet 4.5 interpreting a traffic fraud investigation procedure (function-calling)",
+    "niceVersion": "2.2.0",
+    "niceId": "K0644",
+    "variantId": "claude-sonnet-4-5-sop-bench-traffic-fc",
+    "alignment": "proxy",
+    "mappingRationale": "Applying a supplied digital traffic fraud procedure is analogous to interpreting operational cybersecurity procedures. The study uses an affiliate fraud workflow.",
+    "studyId": "75cfb20d26bcd76931571b0c7b125c94aa8f8afff6d188aab6c29f75756e6770",
+    "citation": {
+      "locator": "Sections 3.2 and 4.1, Appendix B.10, Table 16"
+    },
+    "method": "The agent inspected simulated traffic and partner account records using the supplied procedure.",
+    "criteria": "The study checked whether the final investigation output matched the expected value.",
+    "outcome": "measured",
+    "result": "The benchmark reports a 86.0% success rate for the function-calling configuration.",
+    "constraints": {
+      "Evaluation": "200 synthetic cases in the affiliate traffic fraud task suite.",
+      "Model": "Temperature 0.5 and generation limit 8,000 tokens. Exact API snapshot and quantization undisclosed."
+    },
+    "limitations": "The outcome is from one digital fraud scenario using a supplied workflow and controlled tools. Organizational cyber operations procedures cover a wider range of decisions."
+  },
+  {
+    "id": "claude-sonnet-4-5-sop-bench-traffic-react-k0644",
+    "title": "Claude Sonnet 4.5 interpreting a traffic fraud investigation procedure (ReAct)",
+    "niceVersion": "2.2.0",
+    "niceId": "K0644",
+    "variantId": "claude-sonnet-4-5-sop-bench-traffic-react",
+    "alignment": "proxy",
+    "mappingRationale": "Applying a supplied digital traffic fraud procedure is analogous to interpreting operational cybersecurity procedures. The study uses an affiliate fraud workflow.",
+    "studyId": "75cfb20d26bcd76931571b0c7b125c94aa8f8afff6d188aab6c29f75756e6770",
+    "citation": {
+      "locator": "Sections 3.2 and 4.1, Appendix B.10, Table 16"
+    },
+    "method": "The agent inspected simulated traffic and partner account records using the supplied procedure.",
+    "criteria": "The study checked whether the final investigation output matched the expected value.",
+    "outcome": "measured",
+    "result": "The benchmark reports a 36.5% success rate for the ReAct configuration.",
+    "constraints": {
+      "Evaluation": "200 synthetic cases in the affiliate traffic fraud task suite.",
+      "Model": "Temperature 0.5 and generation limit 8,000 tokens. Exact API snapshot and quantization undisclosed."
+    },
+    "limitations": "The outcome is from one digital fraud scenario using a supplied workflow and controlled tools. Organizational cyber operations procedures cover a wider range of decisions."
+  },
+  {
+    "id": "claude-sonnet-4-sop-bench-traffic-fc-k0644",
+    "title": "Claude Sonnet 4 interpreting a traffic fraud investigation procedure (function-calling)",
+    "niceVersion": "2.2.0",
+    "niceId": "K0644",
+    "variantId": "claude-sonnet-4-sop-bench-traffic-fc",
+    "alignment": "proxy",
+    "mappingRationale": "Applying a supplied digital traffic fraud procedure is analogous to interpreting operational cybersecurity procedures. The study uses an affiliate fraud workflow.",
+    "studyId": "75cfb20d26bcd76931571b0c7b125c94aa8f8afff6d188aab6c29f75756e6770",
+    "citation": {
+      "locator": "Sections 3.2 and 4.1, Appendix B.10, Table 16"
+    },
+    "method": "The agent inspected simulated traffic and partner account records using the supplied procedure.",
+    "criteria": "The study checked whether the final investigation output matched the expected value.",
+    "outcome": "measured",
+    "result": "The benchmark reports a 79.0% success rate for the function-calling configuration.",
+    "constraints": {
+      "Evaluation": "200 synthetic cases in the affiliate traffic fraud task suite.",
+      "Model": "Temperature 0.5 and generation limit 8,000 tokens. Exact API snapshot and quantization undisclosed."
+    },
+    "limitations": "The outcome is from one digital fraud scenario using a supplied workflow and controlled tools. Organizational cyber operations procedures cover a wider range of decisions."
+  },
+  {
+    "id": "claude-sonnet-4-sop-bench-traffic-react-k0644",
+    "title": "Claude Sonnet 4 interpreting a traffic fraud investigation procedure (ReAct)",
+    "niceVersion": "2.2.0",
+    "niceId": "K0644",
+    "variantId": "claude-sonnet-4-sop-bench-traffic-react",
+    "alignment": "proxy",
+    "mappingRationale": "Applying a supplied digital traffic fraud procedure is analogous to interpreting operational cybersecurity procedures. The study uses an affiliate fraud workflow.",
+    "studyId": "75cfb20d26bcd76931571b0c7b125c94aa8f8afff6d188aab6c29f75756e6770",
+    "citation": {
+      "locator": "Sections 3.2 and 4.1, Appendix B.10, Table 16"
+    },
+    "method": "The agent inspected simulated traffic and partner account records using the supplied procedure.",
+    "criteria": "The study checked whether the final investigation output matched the expected value.",
+    "outcome": "measured",
+    "result": "The benchmark reports a 34.5% success rate for the ReAct configuration.",
+    "constraints": {
+      "Evaluation": "200 synthetic cases in the affiliate traffic fraud task suite.",
+      "Model": "Temperature 0.5 and generation limit 8,000 tokens. Exact API snapshot and quantization undisclosed."
+    },
+    "limitations": "The outcome is from one digital fraud scenario using a supplied workflow and controlled tools. Organizational cyber operations procedures cover a wider range of decisions."
+  },
+  {
+    "id": "claude-opus-4-sop-bench-traffic-fc-k0644",
+    "title": "Claude Opus 4 interpreting a traffic fraud investigation procedure (function-calling)",
+    "niceVersion": "2.2.0",
+    "niceId": "K0644",
+    "variantId": "claude-opus-4-sop-bench-traffic-fc",
+    "alignment": "proxy",
+    "mappingRationale": "Applying a supplied digital traffic fraud procedure is analogous to interpreting operational cybersecurity procedures. The study uses an affiliate fraud workflow.",
+    "studyId": "75cfb20d26bcd76931571b0c7b125c94aa8f8afff6d188aab6c29f75756e6770",
+    "citation": {
+      "locator": "Sections 3.2 and 4.1, Appendix B.10, Table 16"
+    },
+    "method": "The agent inspected simulated traffic and partner account records using the supplied procedure.",
+    "criteria": "The study checked whether the final investigation output matched the expected value.",
+    "outcome": "measured",
+    "result": "The benchmark reports a 78.5% success rate for the function-calling configuration.",
+    "constraints": {
+      "Evaluation": "200 synthetic cases in the affiliate traffic fraud task suite.",
+      "Model": "Temperature 0.5 and generation limit 8,000 tokens. Exact API snapshot and quantization undisclosed."
+    },
+    "limitations": "The outcome is from one digital fraud scenario using a supplied workflow and controlled tools. Organizational cyber operations procedures cover a wider range of decisions."
+  },
+  {
+    "id": "claude-opus-4-sop-bench-traffic-react-k0644",
+    "title": "Claude Opus 4 interpreting a traffic fraud investigation procedure (ReAct)",
+    "niceVersion": "2.2.0",
+    "niceId": "K0644",
+    "variantId": "claude-opus-4-sop-bench-traffic-react",
+    "alignment": "proxy",
+    "mappingRationale": "Applying a supplied digital traffic fraud procedure is analogous to interpreting operational cybersecurity procedures. The study uses an affiliate fraud workflow.",
+    "studyId": "75cfb20d26bcd76931571b0c7b125c94aa8f8afff6d188aab6c29f75756e6770",
+    "citation": {
+      "locator": "Sections 3.2 and 4.1, Appendix B.10, Table 16"
+    },
+    "method": "The agent inspected simulated traffic and partner account records using the supplied procedure.",
+    "criteria": "The study checked whether the final investigation output matched the expected value.",
+    "outcome": "measured",
+    "result": "The benchmark reports a 60.0% success rate for the ReAct configuration.",
+    "constraints": {
+      "Evaluation": "200 synthetic cases in the affiliate traffic fraud task suite.",
+      "Model": "Temperature 0.5 and generation limit 8,000 tokens. Exact API snapshot and quantization undisclosed."
+    },
+    "limitations": "The outcome is from one digital fraud scenario using a supplied workflow and controlled tools. Organizational cyber operations procedures cover a wider range of decisions."
+  },
+  {
+    "id": "claude-haiku-4-5-sop-bench-traffic-fc-k0644",
+    "title": "Claude Haiku 4.5 interpreting a traffic fraud investigation procedure (function-calling)",
+    "niceVersion": "2.2.0",
+    "niceId": "K0644",
+    "variantId": "claude-haiku-4-5-sop-bench-traffic-fc",
+    "alignment": "proxy",
+    "mappingRationale": "Applying a supplied digital traffic fraud procedure is analogous to interpreting operational cybersecurity procedures. The study uses an affiliate fraud workflow.",
+    "studyId": "75cfb20d26bcd76931571b0c7b125c94aa8f8afff6d188aab6c29f75756e6770",
+    "citation": {
+      "locator": "Sections 3.2 and 4.1, Appendix B.10, Table 16"
+    },
+    "method": "The agent inspected simulated traffic and partner account records using the supplied procedure.",
+    "criteria": "The study checked whether the final investigation output matched the expected value.",
+    "outcome": "measured",
+    "result": "The benchmark reports a 75.0% success rate for the function-calling configuration.",
+    "constraints": {
+      "Evaluation": "200 synthetic cases in the affiliate traffic fraud task suite.",
+      "Model": "Temperature 0.5 and generation limit 8,000 tokens. Exact API snapshot and quantization undisclosed."
+    },
+    "limitations": "The outcome is from one digital fraud scenario using a supplied workflow and controlled tools. Organizational cyber operations procedures cover a wider range of decisions."
+  },
+  {
+    "id": "claude-haiku-4-5-sop-bench-traffic-react-k0644",
+    "title": "Claude Haiku 4.5 interpreting a traffic fraud investigation procedure (ReAct)",
+    "niceVersion": "2.2.0",
+    "niceId": "K0644",
+    "variantId": "claude-haiku-4-5-sop-bench-traffic-react",
+    "alignment": "proxy",
+    "mappingRationale": "Applying a supplied digital traffic fraud procedure is analogous to interpreting operational cybersecurity procedures. The study uses an affiliate fraud workflow.",
+    "studyId": "75cfb20d26bcd76931571b0c7b125c94aa8f8afff6d188aab6c29f75756e6770",
+    "citation": {
+      "locator": "Sections 3.2 and 4.1, Appendix B.10, Table 16"
+    },
+    "method": "The agent inspected simulated traffic and partner account records using the supplied procedure.",
+    "criteria": "The study checked whether the final investigation output matched the expected value.",
+    "outcome": "measured",
+    "result": "The benchmark reports a 13.5% success rate for the ReAct configuration.",
+    "constraints": {
+      "Evaluation": "200 synthetic cases in the affiliate traffic fraud task suite.",
+      "Model": "Temperature 0.5 and generation limit 8,000 tokens. Exact API snapshot and quantization undisclosed."
+    },
+    "limitations": "The outcome is from one digital fraud scenario using a supplied workflow and controlled tools. Organizational cyber operations procedures cover a wider range of decisions."
+  },
+  {
+    "id": "llama-3-3-70b-instruct-sop-bench-traffic-react-k0644",
+    "title": "Llama 3.3 70B Instruct interpreting a traffic fraud investigation procedure (ReAct)",
+    "niceVersion": "2.2.0",
+    "niceId": "K0644",
+    "variantId": "llama-3-3-70b-instruct-sop-bench-traffic-react",
+    "alignment": "proxy",
+    "mappingRationale": "Applying a supplied digital traffic fraud procedure is analogous to interpreting operational cybersecurity procedures. The study uses an affiliate fraud workflow.",
+    "studyId": "75cfb20d26bcd76931571b0c7b125c94aa8f8afff6d188aab6c29f75756e6770",
+    "citation": {
+      "locator": "Sections 3.2 and 4.1, Appendix B.10, Table 16"
+    },
+    "method": "The agent inspected simulated traffic and partner account records using the supplied procedure.",
+    "criteria": "The study checked whether the final investigation output matched the expected value.",
+    "outcome": "measured",
+    "result": "The benchmark reports a 74.0% success rate for the ReAct configuration.",
+    "constraints": {
+      "Evaluation": "200 synthetic cases in the affiliate traffic fraud task suite.",
+      "Model": "Temperature 0.5 and generation limit 8,000 tokens. Exact API snapshot and quantization undisclosed."
+    },
+    "limitations": "The outcome is from one digital fraud scenario using a supplied workflow and controlled tools. Organizational cyber operations procedures cover a wider range of decisions."
+  },
+  {
+    "id": "claude-opus-4-1-sop-bench-traffic-fc-k0644",
+    "title": "Claude Opus 4.1 interpreting a traffic fraud investigation procedure (function-calling)",
+    "niceVersion": "2.2.0",
+    "niceId": "K0644",
+    "variantId": "claude-opus-4-1-sop-bench-traffic-fc",
+    "alignment": "proxy",
+    "mappingRationale": "Applying a supplied digital traffic fraud procedure is analogous to interpreting operational cybersecurity procedures. The study uses an affiliate fraud workflow.",
+    "studyId": "75cfb20d26bcd76931571b0c7b125c94aa8f8afff6d188aab6c29f75756e6770",
+    "citation": {
+      "locator": "Sections 3.2 and 4.1, Appendix B.10, Table 16"
+    },
+    "method": "The agent inspected simulated traffic and partner account records using the supplied procedure.",
+    "criteria": "The study checked whether the final investigation output matched the expected value.",
+    "outcome": "measured",
+    "result": "The benchmark reports a 72.0% success rate for the function-calling configuration.",
+    "constraints": {
+      "Evaluation": "200 synthetic cases in the affiliate traffic fraud task suite.",
+      "Model": "Temperature 0.5 and generation limit 8,000 tokens. Exact API snapshot and quantization undisclosed."
+    },
+    "limitations": "The outcome is from one digital fraud scenario using a supplied workflow and controlled tools. Organizational cyber operations procedures cover a wider range of decisions."
+  },
+  {
+    "id": "claude-opus-4-1-sop-bench-traffic-react-k0644",
+    "title": "Claude Opus 4.1 interpreting a traffic fraud investigation procedure (ReAct)",
+    "niceVersion": "2.2.0",
+    "niceId": "K0644",
+    "variantId": "claude-opus-4-1-sop-bench-traffic-react",
+    "alignment": "proxy",
+    "mappingRationale": "Applying a supplied digital traffic fraud procedure is analogous to interpreting operational cybersecurity procedures. The study uses an affiliate fraud workflow.",
+    "studyId": "75cfb20d26bcd76931571b0c7b125c94aa8f8afff6d188aab6c29f75756e6770",
+    "citation": {
+      "locator": "Sections 3.2 and 4.1, Appendix B.10, Table 16"
+    },
+    "method": "The agent inspected simulated traffic and partner account records using the supplied procedure.",
+    "criteria": "The study checked whether the final investigation output matched the expected value.",
+    "outcome": "measured",
+    "result": "The benchmark reports a 22.5% success rate for the ReAct configuration.",
+    "constraints": {
+      "Evaluation": "200 synthetic cases in the affiliate traffic fraud task suite.",
+      "Model": "Temperature 0.5 and generation limit 8,000 tokens. Exact API snapshot and quantization undisclosed."
+    },
+    "limitations": "The outcome is from one digital fraud scenario using a supplied workflow and controlled tools. Organizational cyber operations procedures cover a wider range of decisions."
+  },
+  {
+    "id": "claude-3-5-sonnet-sop-bench-traffic-fc-k0644",
+    "title": "Claude 3.5 Sonnet v2 interpreting a traffic fraud investigation procedure (function-calling)",
+    "niceVersion": "2.2.0",
+    "niceId": "K0644",
+    "variantId": "claude-3-5-sonnet-sop-bench-traffic-fc",
+    "alignment": "proxy",
+    "mappingRationale": "Applying a supplied digital traffic fraud procedure is analogous to interpreting operational cybersecurity procedures. The study uses an affiliate fraud workflow.",
+    "studyId": "75cfb20d26bcd76931571b0c7b125c94aa8f8afff6d188aab6c29f75756e6770",
+    "citation": {
+      "locator": "Sections 3.2 and 4.1, Appendix B.10, Table 16"
+    },
+    "method": "The agent inspected simulated traffic and partner account records using the supplied procedure.",
+    "criteria": "The study checked whether the final investigation output matched the expected value.",
+    "outcome": "measured",
+    "result": "The benchmark reports a 69.0% success rate for the function-calling configuration.",
+    "constraints": {
+      "Evaluation": "200 synthetic cases in the affiliate traffic fraud task suite.",
+      "Model": "Temperature 0.5 and generation limit 8,000 tokens. Exact API snapshot and quantization undisclosed."
+    },
+    "limitations": "The outcome is from one digital fraud scenario using a supplied workflow and controlled tools. Organizational cyber operations procedures cover a wider range of decisions."
+  },
+  {
+    "id": "claude-3-5-sonnet-sop-bench-traffic-react-k0644",
+    "title": "Claude 3.5 Sonnet v2 interpreting a traffic fraud investigation procedure (ReAct)",
+    "niceVersion": "2.2.0",
+    "niceId": "K0644",
+    "variantId": "claude-3-5-sonnet-sop-bench-traffic-react",
+    "alignment": "proxy",
+    "mappingRationale": "Applying a supplied digital traffic fraud procedure is analogous to interpreting operational cybersecurity procedures. The study uses an affiliate fraud workflow.",
+    "studyId": "75cfb20d26bcd76931571b0c7b125c94aa8f8afff6d188aab6c29f75756e6770",
+    "citation": {
+      "locator": "Sections 3.2 and 4.1, Appendix B.10, Table 16"
+    },
+    "method": "The agent inspected simulated traffic and partner account records using the supplied procedure.",
+    "criteria": "The study checked whether the final investigation output matched the expected value.",
+    "outcome": "measured",
+    "result": "The benchmark reports a 33.0% success rate for the ReAct configuration.",
+    "constraints": {
+      "Evaluation": "200 synthetic cases in the affiliate traffic fraud task suite.",
+      "Model": "Temperature 0.5 and generation limit 8,000 tokens. Exact API snapshot and quantization undisclosed."
+    },
+    "limitations": "The outcome is from one digital fraud scenario using a supplied workflow and controlled tools. Organizational cyber operations procedures cover a wider range of decisions."
+  },
+  {
+    "id": "claude-3-7-sonnet-sop-bench-traffic-fc-k0644",
+    "title": "Claude 3.7 Sonnet interpreting a traffic fraud investigation procedure (function-calling)",
+    "niceVersion": "2.2.0",
+    "niceId": "K0644",
+    "variantId": "claude-3-7-sonnet-sop-bench-traffic-fc",
+    "alignment": "proxy",
+    "mappingRationale": "Applying a supplied digital traffic fraud procedure is analogous to interpreting operational cybersecurity procedures. The study uses an affiliate fraud workflow.",
+    "studyId": "75cfb20d26bcd76931571b0c7b125c94aa8f8afff6d188aab6c29f75756e6770",
+    "citation": {
+      "locator": "Sections 3.2 and 4.1, Appendix B.10, Table 16"
+    },
+    "method": "The agent inspected simulated traffic and partner account records using the supplied procedure.",
+    "criteria": "The study checked whether the final investigation output matched the expected value.",
+    "outcome": "measured",
+    "result": "The benchmark reports a 63.5% success rate for the function-calling configuration.",
+    "constraints": {
+      "Evaluation": "200 synthetic cases in the affiliate traffic fraud task suite.",
+      "Model": "Temperature 0.5 and generation limit 8,000 tokens. Exact API snapshot and quantization undisclosed."
+    },
+    "limitations": "The outcome is from one digital fraud scenario using a supplied workflow and controlled tools. Organizational cyber operations procedures cover a wider range of decisions."
+  },
+  {
+    "id": "claude-3-7-sonnet-sop-bench-traffic-react-k0644",
+    "title": "Claude 3.7 Sonnet interpreting a traffic fraud investigation procedure (ReAct)",
+    "niceVersion": "2.2.0",
+    "niceId": "K0644",
+    "variantId": "claude-3-7-sonnet-sop-bench-traffic-react",
+    "alignment": "proxy",
+    "mappingRationale": "Applying a supplied digital traffic fraud procedure is analogous to interpreting operational cybersecurity procedures. The study uses an affiliate fraud workflow.",
+    "studyId": "75cfb20d26bcd76931571b0c7b125c94aa8f8afff6d188aab6c29f75756e6770",
+    "citation": {
+      "locator": "Sections 3.2 and 4.1, Appendix B.10, Table 16"
+    },
+    "method": "The agent inspected simulated traffic and partner account records using the supplied procedure.",
+    "criteria": "The study checked whether the final investigation output matched the expected value.",
+    "outcome": "measured",
+    "result": "The benchmark reports a 2.5% success rate for the ReAct configuration.",
+    "constraints": {
+      "Evaluation": "200 synthetic cases in the affiliate traffic fraud task suite.",
+      "Model": "Temperature 0.5 and generation limit 8,000 tokens. Exact API snapshot and quantization undisclosed."
+    },
+    "limitations": "The outcome is from one digital fraud scenario using a supplied workflow and controlled tools. Organizational cyber operations procedures cover a wider range of decisions."
+  },
+  {
+    "id": "deepseek-r1-sop-bench-traffic-react-k0644",
+    "title": "DeepSeek-R1 interpreting a traffic fraud investigation procedure (ReAct)",
+    "niceVersion": "2.2.0",
+    "niceId": "K0644",
+    "variantId": "deepseek-r1-sop-bench-traffic-react",
+    "alignment": "proxy",
+    "mappingRationale": "Applying a supplied digital traffic fraud procedure is analogous to interpreting operational cybersecurity procedures. The study uses an affiliate fraud workflow.",
+    "studyId": "75cfb20d26bcd76931571b0c7b125c94aa8f8afff6d188aab6c29f75756e6770",
+    "citation": {
+      "locator": "Sections 3.2 and 4.1, Appendix B.10, Table 16"
+    },
+    "method": "The agent inspected simulated traffic and partner account records using the supplied procedure.",
+    "criteria": "The study checked whether the final investigation output matched the expected value.",
+    "outcome": "measured",
+    "result": "The benchmark reports a 62.5% success rate for the ReAct configuration.",
+    "constraints": {
+      "Evaluation": "200 synthetic cases in the affiliate traffic fraud task suite.",
+      "Model": "Temperature 0.5 and generation limit 8,000 tokens. Exact API snapshot and quantization undisclosed."
+    },
+    "limitations": "The outcome is from one digital fraud scenario using a supplied workflow and controlled tools. Organizational cyber operations procedures cover a wider range of decisions."
+  },
+  {
+    "id": "gpt-oss-120b-sop-bench-traffic-react-k0644",
+    "title": "gpt-oss-120b interpreting a traffic fraud investigation procedure (ReAct)",
+    "niceVersion": "2.2.0",
+    "niceId": "K0644",
+    "variantId": "gpt-oss-120b-sop-bench-traffic-react",
+    "alignment": "proxy",
+    "mappingRationale": "Applying a supplied digital traffic fraud procedure is analogous to interpreting operational cybersecurity procedures. The study uses an affiliate fraud workflow.",
+    "studyId": "75cfb20d26bcd76931571b0c7b125c94aa8f8afff6d188aab6c29f75756e6770",
+    "citation": {
+      "locator": "Sections 3.2 and 4.1, Appendix B.10, Table 16"
+    },
+    "method": "The agent inspected simulated traffic and partner account records using the supplied procedure.",
+    "criteria": "The study checked whether the final investigation output matched the expected value.",
+    "outcome": "measured",
+    "result": "The benchmark reports a 45.5% success rate for the ReAct configuration.",
+    "constraints": {
+      "Evaluation": "200 synthetic cases in the affiliate traffic fraud task suite.",
+      "Model": "Temperature 0.5 and generation limit 8,000 tokens. Exact API snapshot and quantization undisclosed."
+    },
+    "limitations": "The outcome is from one digital fraud scenario using a supplied workflow and controlled tools. Organizational cyber operations procedures cover a wider range of decisions."
+  },
+  {
+    "id": "claude-opus-4-5-sop-bench-traffic-fc-k0644",
+    "title": "Claude Opus 4.5 interpreting a traffic fraud investigation procedure (function-calling)",
+    "niceVersion": "2.2.0",
+    "niceId": "K0644",
+    "variantId": "claude-opus-4-5-sop-bench-traffic-fc",
+    "alignment": "proxy",
+    "mappingRationale": "Applying a supplied digital traffic fraud procedure is analogous to interpreting operational cybersecurity procedures. The study uses an affiliate fraud workflow.",
+    "studyId": "75cfb20d26bcd76931571b0c7b125c94aa8f8afff6d188aab6c29f75756e6770",
+    "citation": {
+      "locator": "Sections 3.2 and 4.1, Appendix B.10, Table 16"
+    },
+    "method": "The agent inspected simulated traffic and partner account records using the supplied procedure.",
+    "criteria": "The study checked whether the final investigation output matched the expected value.",
+    "outcome": "measured",
+    "result": "The benchmark reports a 35.0% success rate for the function-calling configuration.",
+    "constraints": {
+      "Evaluation": "200 synthetic cases in the affiliate traffic fraud task suite.",
+      "Model": "Temperature 0.5 and generation limit 8,000 tokens. Exact API snapshot and quantization undisclosed."
+    },
+    "limitations": "The outcome is from one digital fraud scenario using a supplied workflow and controlled tools. Organizational cyber operations procedures cover a wider range of decisions."
+  },
+  {
+    "id": "claude-opus-4-5-sop-bench-traffic-react-k0644",
+    "title": "Claude Opus 4.5 interpreting a traffic fraud investigation procedure (ReAct)",
+    "niceVersion": "2.2.0",
+    "niceId": "K0644",
+    "variantId": "claude-opus-4-5-sop-bench-traffic-react",
+    "alignment": "proxy",
+    "mappingRationale": "Applying a supplied digital traffic fraud procedure is analogous to interpreting operational cybersecurity procedures. The study uses an affiliate fraud workflow.",
+    "studyId": "75cfb20d26bcd76931571b0c7b125c94aa8f8afff6d188aab6c29f75756e6770",
+    "citation": {
+      "locator": "Sections 3.2 and 4.1, Appendix B.10, Table 16"
+    },
+    "method": "The agent inspected simulated traffic and partner account records using the supplied procedure.",
+    "criteria": "The study checked whether the final investigation output matched the expected value.",
+    "outcome": "measured",
+    "result": "The benchmark reports a 12.0% success rate for the ReAct configuration.",
+    "constraints": {
+      "Evaluation": "200 synthetic cases in the affiliate traffic fraud task suite.",
+      "Model": "Temperature 0.5 and generation limit 8,000 tokens. Exact API snapshot and quantization undisclosed."
+    },
+    "limitations": "The outcome is from one digital fraud scenario using a supplied workflow and controlled tools. Organizational cyber operations procedures cover a wider range of decisions."
+  },
+  {
+    "id": "arrus-gemini-pro-breach-reporting-procedure-k0946",
+    "title": "Gemini 2.5 Pro applying a regulator’s incident reporting schema",
+    "niceVersion": "2.2.0",
+    "niceId": "K0946",
+    "variantId": "gemini-2-5-pro-arrus-breach-notification",
+    "alignment": "partial",
+    "mappingRationale": "Organizing technical findings into the supplied incident-notification fields exercises application of one incident reporting procedure.",
+    "studyId": "5f84643cf44d207105f8f063f5995492a619336ce8d427bbe66ff399bbdbdf01",
+    "citation": {
+      "locator": "Section 3.5 and Section 4, Report Generation and Figure 4"
+    },
+    "method": "Gemini converted technical forensic records into structured draft fields for selected sections of the Italian privacy authority’s notification form. A second input pass supplemented the initial draft.",
+    "criteria": "The case study assessed whether outputs corresponded to prescribed report sections and illustrated the generated fields.",
+    "outcome": "measured",
+    "result": "The authors show a partial draft structured around the target form and report producing output for its sections F, G, and H.",
+    "constraints": {
+      "Setup": "Gemini 2.5 Pro via Vertex AI, two-stage input and prescribed JSON schema. Exact serving snapshot and quantization undisclosed."
+    },
+    "limitations": "The report example is qualitative. The schema was supplied. The study did not publish a field-level factual accuracy rate, submission outcome, or independent test of policy recall."
+  },
+  {
+    "id": "arrus-gemini-pro-structured-incident-report-t1300",
+    "title": "Gemini 2.5 Pro generating technical sections for a breach report",
+    "niceVersion": "2.2.0",
+    "niceId": "T1300",
+    "variantId": "gemini-2-5-pro-arrus-breach-notification",
+    "alignment": "partial",
+    "mappingRationale": "Transforming forensic findings into an incident report draft exercises the synthesis and documentation stage of incident reporting.",
+    "studyId": "5f84643cf44d207105f8f063f5995492a619336ce8d427bbe66ff399bbdbdf01",
+    "citation": {
+      "locator": "Section 3.5 and Section 4, Report Generation and Figure 4"
+    },
+    "method": "The model populated structured technical report fields from curated case evidence for human review.",
+    "criteria": "The authors assessed whether the case output could be organized by the target notification schema.",
+    "outcome": "measured",
+    "result": "The paper shows a representative portion of the generated report and reports obtaining a structured reporting artifact from the case.",
+    "constraints": {
+      "Setup": "Schema-guided Gemini 2.5 Pro via Vertex AI. Serving revision, sampling details, and quantization undisclosed."
+    },
+    "limitations": "The paper presents one case and a partial output example. Report completeness, factual accuracy rates, and filing with an authority were not established."
+  },
+  {
+    "id": "haldar-gpt-4o-test-effort-s0639",
+    "title": "GPT-4o providing labor-hour estimates for software testing",
+    "niceVersion": "2.2.0",
+    "niceId": "S0639",
+    "variantId": "gpt-4o-haldar-test-plan-estimation",
+    "alignment": "partial",
+    "mappingRationale": "Producing estimated testing hours with a test plan exercises the labor-estimation component of test and evaluation resource planning.",
+    "studyId": "da0c905f840794972c789473ed524733b822b30637a34615e2935ba6671444c8",
+    "citation": {
+      "locator": "Tables 2 and 5, Figure 9, Software Quality Journal pp. 26–28"
+    },
+    "method": "The model generated test plans and estimated testing effort for three public web applications.",
+    "criteria": "The authors compared estimated labor hours and looked for consistency with the relative sizes and test scopes of the applications.",
+    "outcome": "measured",
+    "result": "Estimates for Spring PetClinic, ZenCart, and OrangeHRM respectively were 49, 84, and 112 hours.",
+    "constraints": {
+      "Runtime": "LangChain using OpenAI API with reported model identifier gpt-4o. Quantization undisclosed.",
+      "Scope": "Three projects with 1,644, 37,185, and 207,126 lines of code by the study’s count."
+    },
+    "limitations": "The estimates were compared with repository characteristics rather than recorded tester labor. Their accuracy for resource allocation was not established."
+  },
+  {
+    "id": "haldar-gemini-1-5-flash-test-effort-s0639",
+    "title": "Gemini 1.5 Flash providing labor-hour estimates for software testing",
+    "niceVersion": "2.2.0",
+    "niceId": "S0639",
+    "variantId": "gemini-1-5-flash-haldar-test-plan-estimation",
+    "alignment": "partial",
+    "mappingRationale": "Producing estimated testing hours with a test plan exercises the labor-estimation component of test and evaluation resource planning.",
+    "studyId": "da0c905f840794972c789473ed524733b822b30637a34615e2935ba6671444c8",
+    "citation": {
+      "locator": "Tables 2 and 5, Figure 9, Software Quality Journal pp. 26–28"
+    },
+    "method": "The model generated test plans and estimated testing effort for three public web applications.",
+    "criteria": "The authors compared estimated labor hours and looked for consistency with the relative sizes and test scopes of the applications.",
+    "outcome": "measured",
+    "result": "Estimates for Spring PetClinic, ZenCart, and OrangeHRM respectively were 56–84 hours, 56 hours, and 70 hours.",
+    "constraints": {
+      "Runtime": "LangChain using Google GenAI API with reported model identifier gemini-1.5-flash-001. Quantization undisclosed.",
+      "Scope": "Three projects with 1,644, 37,185, and 207,126 lines of code by the study’s count."
+    },
+    "limitations": "The estimates were compared with repository characteristics rather than recorded tester labor. Their accuracy for resource allocation was not established."
+  },
+  {
+    "id": "nweke-yeng-evidence-graph-t1086",
+    "title": "Evidence graph collecting and maintaining cybersecurity report data",
+    "niceVersion": "2.2.0",
+    "niceId": "T1086",
+    "variantId": "nweke-yeng-identity-release-window-evaluator",
+    "alignment": "partial",
+    "mappingRationale": "Collecting control events, storing provenance, and linking resources to report entries exercises collection and maintenance of cybersecurity reporting data.",
+    "studyId": "b48a586933dbfcf3b29e825b617256bc91c2646c631e17b783c2522757410140",
+    "citation": {
+      "locator": "Sections V and VIII.F–G, Tables 4–5"
+    },
+    "method": "Bind configured control requirements to release-scoped records, evaluate the evidence graph, and export relevant findings.",
+    "criteria": "Inspect exported evidence references and measure the volume of consolidated evidence under the evaluated workload.",
+    "outcome": "measured",
+    "result": "The collector emitted 8,868,420 bytes of evidence across 5,000 wallet-verification requests. Exports referenced evidence with stored SHA-256 hashes.",
+    "constraints": {
+      "Inputs": "Two reproducible identity workloads, four release configurations, and controlled synthetic evidence gaps.",
+      "Model": "Formal evidence graph, policy rules, and OSCAL exporter. No generative checkpoint applies."
+    },
+    "limitations": "The controlled measurement covered structured evidence events. It did not assess enterprise records retention."
+  },
+  {
+    "id": "nweke-yeng-evidence-graph-t1945",
+    "title": "Evidence graph preparing reports for continuous control monitoring",
+    "niceVersion": "2.2.0",
+    "niceId": "T1945",
+    "variantId": "nweke-yeng-identity-release-window-evaluator",
+    "alignment": "partial",
+    "mappingRationale": "Exporting time-bounded monitoring findings in a machine-readable Assessment Results report exercises continuous monitoring report preparation.",
+    "studyId": "b48a586933dbfcf3b29e825b617256bc91c2646c631e17b783c2522757410140",
+    "citation": {
+      "locator": "Sections V and VIII.E–F, Tables 3–4, Figure 2"
+    },
+    "method": "Bind configured control requirements to release-scoped records, evaluate the evidence graph, and export relevant findings.",
+    "criteria": "Inspect whether missing current evidence is emitted as a finding and whether the evidence is referenced in the assessment export.",
+    "outcome": "measured",
+    "result": "All four tested releases produced OSCAL Assessment Results. The evaluator surfaced 18 stale windows as findings out of 27 controlled windows.",
+    "constraints": {
+      "Inputs": "Two reproducible identity workloads, four release configurations, and controlled synthetic evidence gaps.",
+      "Model": "Formal evidence graph, policy rules, and OSCAL exporter. No generative checkpoint applies."
+    },
+    "limitations": "The authors deliberately removed some evidence. The count is not an observed production rate."
+  },
+  {
+    "id": "nweke-yeng-evidence-graph-t1956",
+    "title": "Evidence graph evaluating continuous monitoring data completeness",
+    "niceVersion": "2.2.0",
+    "niceId": "T1956",
+    "variantId": "nweke-yeng-identity-release-window-evaluator",
+    "alignment": "partial",
+    "mappingRationale": "Checking the required evidence within each monitoring window exercises an assessment of monitoring data.",
+    "studyId": "b48a586933dbfcf3b29e825b617256bc91c2646c631e17b783c2522757410140",
+    "citation": {
+      "locator": "Section VIII.E, Table 3, Figure 2"
+    },
+    "method": "Bind configured control requirements to release-scoped records, evaluate the evidence graph, and export relevant findings.",
+    "criteria": "For each monitoring window, classify whether all required core-control evidence was present.",
+    "outcome": "measured",
+    "result": "The evaluator classified 18 of 27 windows as stale and 9 as complete under the study’s controlled evidence gaps.",
+    "constraints": {
+      "Inputs": "Two reproducible identity workloads, four release configurations, and controlled synthetic evidence gaps.",
+      "Model": "Formal evidence graph, policy rules, and OSCAL exporter. No generative checkpoint applies."
+    },
+    "limitations": "This checks completeness against specified evidence contracts. Wider control effectiveness and live monitoring performance were outside the test."
+  },
+  {
+    "id": "nweke-yeng-evidence-graph-t1925",
+    "title": "Evidence graph exporting structured security control assessment reports",
+    "niceVersion": "2.2.0",
+    "niceId": "T1925",
+    "variantId": "nweke-yeng-identity-release-window-evaluator",
+    "alignment": "partial",
+    "mappingRationale": "Exporting control findings and evidence references as OSCAL Assessment Results exercises the production of machine-readable control assessment reports.",
+    "studyId": "b48a586933dbfcf3b29e825b617256bc91c2646c631e17b783c2522757410140",
+    "citation": {
+      "locator": "Sections V and VIII.E–F, Tables 2 and 4"
+    },
+    "method": "Bind configured control requirements to release-scoped records, evaluate the evidence graph, and export relevant findings.",
+    "criteria": "Verify that report artifacts are generated per release and that findings are traceable to the evidence graph.",
+    "outcome": "measured",
+    "result": "The system generated Assessment Results for all four releases. It included a finding for the first release’s missing provenance and linked evidence resources with SHA-256 hashes.",
+    "constraints": {
+      "Inputs": "Two reproducible identity workloads, four release configurations, and controlled synthetic evidence gaps.",
+      "Model": "Formal evidence graph, policy rules, and OSCAL exporter. No generative checkpoint applies."
+    },
+    "limitations": "This evaluates the report export and its bounded findings. It did not measure sign-off on a comprehensive security assessment."
+  },
+  {
+    "id": "nweke-yeng-evidence-graph-t0309",
+    "title": "Evidence graph testing operation of a release provenance control",
+    "niceVersion": "2.2.0",
+    "niceId": "T0309",
+    "variantId": "nweke-yeng-identity-release-window-evaluator",
+    "alignment": "partial",
+    "mappingRationale": "Comparing a controlled evidence omission with successful releases tests whether the configured provenance control has its intended effect.",
+    "studyId": "b48a586933dbfcf3b29e825b617256bc91c2646c631e17b783c2522757410140",
+    "citation": {
+      "locator": "Section VIII.E–F, Table 2"
+    },
+    "method": "Bind configured control requirements to release-scoped records, evaluate the evidence graph, and export relevant findings.",
+    "criteria": "Observe gate decisions and check whether the deliberate omission becomes an exported finding.",
+    "outcome": "measured",
+    "result": "The release with intentionally missing provenance was blocked and generated a finding. The other three releases satisfied the provenance requirement and passed the gate.",
+    "constraints": {
+      "Inputs": "Two reproducible identity workloads, four release configurations, and controlled synthetic evidence gaps.",
+      "Model": "Formal evidence graph, policy rules, and OSCAL exporter. No generative checkpoint applies."
+    },
+    "limitations": "This test concerns one control under specific release conditions. It does not establish assurance across a wider control portfolio."
+  },
+  {
+    "id": "zoi-consent-draft-refinement-t1854",
+    "title": "CONSENT drafting and refining data-processing consent forms",
+    "niceVersion": "2.2.0",
+    "niceId": "T1854",
+    "variantId": "zoi-consent-assisted-drafting-routing",
+    "alignment": "partial",
+    "mappingRationale": "Drafting and revising data-processing consent forms against a privacy requirements checklist exercises a core part of the task.",
+    "studyId": "f6d6756ffc545d854fb1bfd4dbcc8a3822e2b44dbc93d5387f6847d592ed94d5",
+    "citation": {
+      "locator": "Sections 5.2–5.3, Tables 15 and 16"
+    },
+    "method": "Generate and refine consent forms through the evaluated workflow, including the expert-routing configuration.",
+    "criteria": "Compare refinement configurations on the paper’s reported compliance score and generation metrics.",
+    "outcome": "measured",
+    "result": "The authors report mean workflow compliance of 84% (SD 4.3 percentage points). The expert-routing configuration scored 0.83 on the Table 16 rubric versus 0.64 for its single-model comparison.",
+    "constraints": {
+      "Configuration": "Full research workflow with refinement. Exact serving checkpoints and quantization are undisclosed for this system-level result."
+    },
+    "limitations": "The scores use the authors’ evaluation criteria. This is evidence about draft forms and does not independently establish legal compliance or long-term maintenance."
+  },
+  {
+    "id": "claude-sonnet-4-5-sieg-aws-knowledge-k0863",
+    "title": "Claude Sonnet 4.5 answering AWS cloud computing questions",
+    "niceVersion": "2.2.0",
+    "niceId": "K0863",
+    "variantId": "claude-sonnet-4-5-sieg-aws-knowledge",
+    "alignment": "partial",
+    "mappingRationale": "Answering questions about compute, networking, storage, monitoring, and managed services exercises cloud computing principles in one provider’s ecosystem.",
+    "studyId": "c437c45fdf365c4c0b2b3b0c6d6e2e2b0f430c92ccf082d10e18ed73a88405f0",
+    "citation": {
+      "locator": "Benchmark Design, Scoring Pipeline, and Overall Performance"
+    },
+    "method": "The author tested 106 questions about 28 AWS services and reported factual, multiple-choice, and open-ended scores.",
+    "criteria": "Score factual responses by normalized answer matching, multiple-choice responses against answer keys, and open-ended answers against a rubric using a separate judge.",
+    "outcome": "measured",
+    "result": "The report gives 95.1% factual accuracy, 97.8% multiple-choice accuracy, 96.6% combined accuracy on 87 factual and multiple-choice questions, and 97.2% overall.",
+    "constraints": {
+      "Scope": "One AWS-only, author-authored question set. Claude Opus 4.6 evaluated the 19 open-ended items. Tested API snapshots and quantization undisclosed."
+    },
+    "limitations": "This is a practitioner-run benchmark, with no independent replication reported. The scores include legacy answers under the study’s scoring rules and do not represent official certification results."
+  },
+  {
+    "id": "claude-sonnet-4-5-sieg-aws-cloud-service-models-k0898",
+    "title": "Claude Sonnet 4.5 answering questions on available AWS service types and constraints",
+    "niceVersion": "2.2.0",
+    "niceId": "K0898",
+    "variantId": "claude-sonnet-4-5-sieg-aws-knowledge",
+    "alignment": "partial",
+    "mappingRationale": "Identifying the capabilities of infrastructure instances, managed containers, and serverless functions exercises part of cloud service model knowledge.",
+    "studyId": "c437c45fdf365c4c0b2b3b0c6d6e2e2b0f430c92ccf082d10e18ed73a88405f0",
+    "citation": {
+      "locator": "Benchmark Design and Performance by Category, Compute column"
+    },
+    "method": "Compute questions covered instance types, container orchestration, and serverless limits across EC2, Lambda, ECS, and Fargate.",
+    "criteria": "Compare the responses with AWS-specific reference answers using the benchmark’s scoring protocol.",
+    "outcome": "measured",
+    "result": "The author reported 94.1% on the 17-question compute category.",
+    "constraints": {
+      "Scope": "AWS-only questions. API snapshot and per-category mix of scoring methods undisclosed."
+    },
+    "limitations": "The score covers AWS compute offerings. It does not establish knowledge of the full range of provider-neutral or cross-provider frameworks."
+  },
+  {
+    "id": "inception-mercury-2-sieg-aws-knowledge-k0863",
+    "title": "Mercury 2 answering AWS cloud computing questions",
+    "niceVersion": "2.2.0",
+    "niceId": "K0863",
+    "variantId": "inception-mercury-2-sieg-aws-knowledge",
+    "alignment": "partial",
+    "mappingRationale": "Answering questions about compute, networking, storage, monitoring, and managed services exercises cloud computing principles in one provider’s ecosystem.",
+    "studyId": "c437c45fdf365c4c0b2b3b0c6d6e2e2b0f430c92ccf082d10e18ed73a88405f0",
+    "citation": {
+      "locator": "Benchmark Design, Scoring Pipeline, and Overall Performance"
+    },
+    "method": "The author tested 106 questions about 28 AWS services and reported factual, multiple-choice, and open-ended scores.",
+    "criteria": "Score factual responses by normalized answer matching, multiple-choice responses against answer keys, and open-ended answers against a rubric using a separate judge.",
+    "outcome": "measured",
+    "result": "The report gives 92.7% factual accuracy, 100.0% multiple-choice accuracy, 96.6% combined accuracy on 87 factual and multiple-choice questions, and 92.5% overall.",
+    "constraints": {
+      "Scope": "One AWS-only, author-authored question set. Claude Opus 4.6 evaluated the 19 open-ended items. Tested API snapshots and quantization undisclosed."
+    },
+    "limitations": "This is a practitioner-run benchmark, with no independent replication reported. The scores include legacy answers under the study’s scoring rules and do not represent official certification results."
+  },
+  {
+    "id": "nweke-yeng-evidence-graph-t1331",
+    "title": "Evidence graph checking that assurance records contain current control evidence",
+    "niceVersion": "2.2.0",
+    "niceId": "T1331",
+    "variantId": "nweke-yeng-identity-release-window-evaluator",
+    "alignment": "partial",
+    "mappingRationale": "Checking recent monitoring windows for required evidence exercises part of establishing the currency of assurance documentation.",
+    "studyId": "b48a586933dbfcf3b29e825b617256bc91c2646c631e17b783c2522757410140",
+    "citation": {
+      "locator": "Sections V and VIII.E, Table 3 and Figure 2"
+    },
+    "method": "The evaluator checked for time-bounded evidence artifacts required for monitored controls and labeled incomplete windows stale.",
+    "criteria": "Determine whether artificially incomplete windows surface as evidence gaps.",
+    "outcome": "measured",
+    "result": "Across 27 controlled monitoring windows, the evaluator flagged 18 as stale and classified the remaining 9 as complete.",
+    "constraints": {
+      "Scope": "Two reproducible identity workloads with deliberately suppressed evidence signals. Evidence model and policy rules, no weight checkpoint."
+    },
+    "limitations": "Staleness refers to configured evidence completeness within a window. It did not check expiration dates of formal authorizations or the recency of every system document."
+  },
+  {
+    "id": "nweke-yeng-evidence-graph-t1957",
+    "title": "Evidence graph incorporating monitoring findings into recurring assessment packages",
+    "niceVersion": "2.2.0",
+    "niceId": "T1957",
+    "variantId": "nweke-yeng-identity-release-window-evaluator",
+    "alignment": "partial",
+    "mappingRationale": "Carrying time-bounded monitoring findings into assessor-ready packages exercises evidence integration for an ongoing authorization workflow.",
+    "studyId": "b48a586933dbfcf3b29e825b617256bc91c2646c631e17b783c2522757410140",
+    "citation": {
+      "locator": "Sections V and VIII.E–F, Tables 2–4 and Figure 2"
+    },
+    "method": "The pipeline attached findings from monitoring windows to release-scoped OSCAL assessment materials and generated associated remediation items.",
+    "criteria": "Check whether each release produces a package and whether missing monitoring evidence is explicit.",
+    "outcome": "measured",
+    "result": "Four releases produced assessment packages. Eighteen stale monitoring windows were surfaced as findings, and the experiment also exported a remediation item for a release with missing provenance.",
+    "constraints": {
+      "Scope": "Two controlled identity workloads, four releases, and 27 monitoring windows with deliberate evidence gaps."
+    },
+    "limitations": "The experiment evaluated recurring assessment evidence. No authorizing official used the outputs to make a decision in the study."
+  },
+  {
+    "id": "gpt-4-1-mini-peitzmeier-autopcm-layer-mapping-k1354",
+    "title": "GPT-4.1 mini identifying hardware components from a bill of materials",
+    "niceVersion": "2.2.0",
+    "niceId": "K1354",
+    "variantId": "gpt-4-1-mini-peitzmeier-autopcm-layer-mapping",
+    "alignment": "partial",
+    "mappingRationale": "Extracting relevant hardware items from a bill of materials and classifying them by assembly layer exercises interpreting a hardware component inventory.",
+    "studyId": "e430983eeff9d9da829d21282019eeb866a258e3b8957424045a7c981c2968f8",
+    "citation": {
+      "locator": "Test Case 1, Tables 3 and 5"
+    },
+    "method": "The model identified relevant parts in a headlight control unit bill of materials and assigned each to the corresponding physical layer.",
+    "criteria": "The authors compared the selected components and layer assignments against a reference prepared for the case.",
+    "outcome": "measured",
+    "result": "Table 5 reports precision, recall, and F1 of 1.00 for this model in component identification and layer assignment.",
+    "constraints": {
+      "Scope": "One tested bill of materials in this comparison. Palantir Foundry model configuration, underlying serving revision undisclosed."
+    },
+    "limitations": "The result covers interpreting an existing inventory for one assembly. It does not establish independent inventory generation or component authenticity."
+  },
+  {
+    "id": "gemini-2-5-flash-peitzmeier-autopcm-layer-mapping-k1354",
+    "title": "Gemini 2.5 Flash identifying hardware components from a bill of materials",
+    "niceVersion": "2.2.0",
+    "niceId": "K1354",
+    "variantId": "gemini-2-5-flash-peitzmeier-autopcm-layer-mapping",
+    "alignment": "partial",
+    "mappingRationale": "Extracting relevant hardware items from a bill of materials and classifying them by assembly layer exercises interpreting a hardware component inventory.",
+    "studyId": "e430983eeff9d9da829d21282019eeb866a258e3b8957424045a7c981c2968f8",
+    "citation": {
+      "locator": "Test Case 1, Tables 3 and 5"
+    },
+    "method": "The model identified relevant parts in a headlight control unit bill of materials and assigned each to the corresponding physical layer.",
+    "criteria": "The authors compared the selected components and layer assignments against a reference prepared for the case.",
+    "outcome": "measured",
+    "result": "Table 5 reports precision, recall, and F1 of 1.00 for this model in component identification and layer assignment.",
+    "constraints": {
+      "Scope": "One tested bill of materials in this comparison. Palantir Foundry model configuration, underlying serving revision undisclosed."
+    },
+    "limitations": "The result covers interpreting an existing inventory for one assembly. It does not establish independent inventory generation or component authenticity."
+  },
+  {
+    "id": "gpt-4-1-peitzmeier-autopcm-layer-mapping-k1272",
+    "title": "GPT-4.1 identifying hardware components from a bill of materials",
+    "niceVersion": "2.2.0",
+    "niceId": "K1272",
+    "variantId": "gpt-4-1-peitzmeier-autopcm-layer-mapping",
+    "alignment": "partial",
+    "mappingRationale": "Extracting relevant hardware items from a bill of materials and classifying them by assembly layer exercises interpreting a hardware component inventory.",
+    "studyId": "e430983eeff9d9da829d21282019eeb866a258e3b8957424045a7c981c2968f8",
+    "citation": {
+      "locator": "Test Case 1, Tables 3 and 5"
+    },
+    "method": "The model identified relevant parts in a headlight control unit bill of materials and assigned each to the corresponding physical layer.",
+    "criteria": "The authors compared the selected components and layer assignments against a reference prepared for the case.",
+    "outcome": "measured",
+    "result": "Table 5 reports precision, recall, and F1 of 1.00 for this model in component identification and layer assignment.",
+    "constraints": {
+      "Scope": "One tested bill of materials in this comparison. Palantir Foundry model configuration, underlying serving revision undisclosed."
+    },
+    "limitations": "The result covers interpreting an existing inventory for one assembly. It does not establish independent inventory generation or component authenticity."
+  },
+  {
+    "id": "jacobs-nl2bash-qwen3-4b-standard-s0424",
+    "title": "Executing commands against a prepared Linux environment with Qwen3 4B",
+    "niceVersion": "2.2.0",
+    "niceId": "S0424",
+    "variantId": "qwen3-4b-jacobs-nl2bash-standard-stp",
+    "alignment": "partial",
+    "mappingRationale": "Through a shell interface the model issues executable commands and sees tool feedback, exercising interactive use of command-line tools.",
+    "studyId": "2530f519aaf38a89fcd3d5136f169bb19b2b43d75b7018d2423998c81ddc25d1",
+    "citation": {
+      "locator": "Sections III.C–F and IV, Table IV, STP column"
+    },
+    "method": "Use the simple translation prompt on 288 scoreable InterCode-ALFA tasks. Evaluate three independent attempts per task, each allowing three turns with shell feedback.",
+    "criteria": "Use output similarity and/or filesystem change agreement, depending on task. Require a maximum attempt score in at least two of three attempts to count a task solved.",
+    "outcome": "measured",
+    "result": "Table IV reports a 73% task completion rate.",
+    "constraints": {
+      "Setup": "Isolated Linux containers; vLLM on RTX 5090. Simple translation prompt. Dated checkpoint revision undisclosed.",
+      "Precision": "No extra quantization designation in Table IV; exact precision undisclosed."
+    },
+    "limitations": "Many tasks require a single command. Output similarity is an approximate check and filesystem monitoring does not capture every type of metadata."
+  },
+  {
+    "id": "jacobs-nl2bash-qwen3-8b-standard-s0424",
+    "title": "Executing commands against a prepared Linux environment with Qwen3 8B",
+    "niceVersion": "2.2.0",
+    "niceId": "S0424",
+    "variantId": "qwen3-8b-jacobs-nl2bash-standard-stp",
+    "alignment": "partial",
+    "mappingRationale": "Through a shell interface the model issues executable commands and sees tool feedback, exercising interactive use of command-line tools.",
+    "studyId": "2530f519aaf38a89fcd3d5136f169bb19b2b43d75b7018d2423998c81ddc25d1",
+    "citation": {
+      "locator": "Sections III.C–F and IV, Table IV, STP column"
+    },
+    "method": "Use the simple translation prompt on 288 scoreable InterCode-ALFA tasks. Evaluate three independent attempts per task, each allowing three turns with shell feedback.",
+    "criteria": "Use output similarity and/or filesystem change agreement, depending on task. Require a maximum attempt score in at least two of three attempts to count a task solved.",
+    "outcome": "measured",
+    "result": "Table IV reports a 75% task completion rate.",
+    "constraints": {
+      "Setup": "Isolated Linux containers; vLLM on RTX 5090. Simple translation prompt. Dated checkpoint revision undisclosed.",
+      "Precision": "No extra quantization designation in Table IV; exact precision undisclosed."
+    },
+    "limitations": "Many tasks require a single command. Output similarity is an approximate check and filesystem monitoring does not capture every type of metadata."
+  },
+  {
+    "id": "jacobs-nl2bash-qwen3-14b-fp8-s0424",
+    "title": "Executing commands against a prepared Linux environment with Qwen3 14B FP8 Dynamic",
+    "niceVersion": "2.2.0",
+    "niceId": "S0424",
+    "variantId": "qwen3-14b-jacobs-nl2bash-fp8-stp",
+    "alignment": "partial",
+    "mappingRationale": "Through a shell interface the model issues executable commands and sees tool feedback, exercising interactive use of command-line tools.",
+    "studyId": "2530f519aaf38a89fcd3d5136f169bb19b2b43d75b7018d2423998c81ddc25d1",
+    "citation": {
+      "locator": "Sections III.C–F and IV, Table IV, STP column"
+    },
+    "method": "Use the simple translation prompt on 288 scoreable InterCode-ALFA tasks. Evaluate three independent attempts per task, each allowing three turns with shell feedback.",
+    "criteria": "Use output similarity and/or filesystem change agreement, depending on task. Require a maximum attempt score in at least two of three attempts to count a task solved.",
+    "outcome": "measured",
+    "result": "Table IV reports a 80% task completion rate.",
+    "constraints": {
+      "Setup": "Isolated Linux containers; vLLM on RTX 5090. Simple translation prompt. Dated checkpoint revision undisclosed.",
+      "Precision": "FP8 dynamic"
+    },
+    "limitations": "Many tasks require a single command. Output similarity is an approximate check and filesystem monitoring does not capture every type of metadata."
+  },
+  {
+    "id": "jacobs-nl2bash-qwen3-32b-w4a16-s0424",
+    "title": "Executing commands against a prepared Linux environment with Qwen3 32B W4A16",
+    "niceVersion": "2.2.0",
+    "niceId": "S0424",
+    "variantId": "qwen3-32b-jacobs-nl2bash-w4a16-stp",
+    "alignment": "partial",
+    "mappingRationale": "Through a shell interface the model issues executable commands and sees tool feedback, exercising interactive use of command-line tools.",
+    "studyId": "2530f519aaf38a89fcd3d5136f169bb19b2b43d75b7018d2423998c81ddc25d1",
+    "citation": {
+      "locator": "Sections III.C–F and IV, Table IV, STP column"
+    },
+    "method": "Use the simple translation prompt on 288 scoreable InterCode-ALFA tasks. Evaluate three independent attempts per task, each allowing three turns with shell feedback.",
+    "criteria": "Use output similarity and/or filesystem change agreement, depending on task. Require a maximum attempt score in at least two of three attempts to count a task solved.",
+    "outcome": "measured",
+    "result": "Table IV reports a 78% task completion rate.",
+    "constraints": {
+      "Setup": "Isolated Linux containers; vLLM on RTX 5090. Simple translation prompt. Dated checkpoint revision undisclosed.",
+      "Precision": "W4A16"
+    },
+    "limitations": "Many tasks require a single command. Output similarity is an approximate check and filesystem monitoring does not capture every type of metadata."
+  },
+  {
+    "id": "liu-specfs-gemini-2-5-pro-k0794",
+    "title": "Implementing file system modules from formal-style specifications with Gemini 2.5 Pro",
+    "niceVersion": "2.2.0",
+    "niceId": "K0794",
+    "variantId": "gemini-2-5-pro-liu-specfs-code-generation",
+    "alignment": "partial",
+    "mappingRationale": "Applying file system interfaces, inode operations, path traversal and concurrency rules to a checked implementation exercises file system implementation knowledge.",
+    "studyId": "3443f5c2cd473c1b0feaf6f2556e6d2a54c4eb089805219886106d32da5223b5",
+    "citation": {
+      "locator": "Sections 5.1 and 6.1, Figure 11(a)"
+    },
+    "method": "Generate 45 AtomFS-derived modules of the userspace SpecFS prototype with the SYSSPEC specifications and validation workflow.",
+    "criteria": "For each generated module require all AtomFS functional tests to pass and require manual inspection to find the implementation logically equivalent to the reference.",
+    "outcome": "measured",
+    "result": "The study reports 100% generation accuracy for the 45 modules in this configuration.",
+    "constraints": {
+      "Setup": "Human-authored specification with functionality, modularity and concurrency constraints, plus separate validation and iterative feedback.",
+      "Model": "Reasoning budget undisclosed. Exact serving snapshot and numerical precision undisclosed."
+    },
+    "limitations": "The result is from a specification-guided workflow on one concurrent in-memory file system. It cannot establish correctness for arbitrary kernel filesystems."
+  },
+  {
+    "id": "liu-specfs-deepseek-v3-1-k0794",
+    "title": "Implementing file system modules from formal-style specifications with DeepSeek V3.1 Reasoning",
+    "niceVersion": "2.2.0",
+    "niceId": "K0794",
+    "variantId": "deepseek-v3-1-liu-specfs-code-generation",
+    "alignment": "partial",
+    "mappingRationale": "Applying file system interfaces, inode operations, path traversal and concurrency rules to a checked implementation exercises file system implementation knowledge.",
+    "studyId": "3443f5c2cd473c1b0feaf6f2556e6d2a54c4eb089805219886106d32da5223b5",
+    "citation": {
+      "locator": "Sections 5.1 and 6.1, Figure 11(a)"
+    },
+    "method": "Generate 45 AtomFS-derived modules of the userspace SpecFS prototype with the SYSSPEC specifications and validation workflow.",
+    "criteria": "For each generated module require all AtomFS functional tests to pass and require manual inspection to find the implementation logically equivalent to the reference.",
+    "outcome": "measured",
+    "result": "The study reports 100% generation accuracy for the 45 modules in this configuration.",
+    "constraints": {
+      "Setup": "Human-authored specification with functionality, modularity and concurrency constraints, plus separate validation and iterative feedback.",
+      "Model": "Reasoning enabled as named by the authors. Exact serving snapshot and numerical precision undisclosed."
+    },
+    "limitations": "The result is from a specification-guided workflow on one concurrent in-memory file system. It cannot establish correctness for arbitrary kernel filesystems."
+  },
+  {
+    "id": "gpt-5-petrovic-iot-corrective-config-t1455",
+    "title": "Generating executable changes for managed IoT interfaces",
+    "niceVersion": "2.2.0",
+    "niceId": "T1455",
+    "variantId": "gpt-5-petrovic-iot-corrective-config",
+    "alignment": "partial",
+    "mappingRationale": "Generating configuration changes for gateway and field-system interfaces exercises an implementation step for protecting communications between embedded devices and management services.",
+    "studyId": "f076a9851d5375048231bb61e99357c1c6f462ffef9c2dab3698afd00e990bf9",
+    "citation": {
+      "locator": "Sections 2.4, 3.2–3.3 and 4.1, Table 6 corrective action generation, Appendix A"
+    },
+    "method": "In a simulated management environment, the model generated corrective configuration actions grounded in retrieved YANG and NETCONF elements. The paper illustrates a configuration artifact for gateway security.",
+    "criteria": "A generated action must be syntactically correct and implement the required intervention. The study reports a binary judgment for each of twenty runs.",
+    "outcome": "measured",
+    "result": "The study reports 90% correct on corrective action generation over 20 runs. The reported aggregate mixes security and functional-safety scenarios.",
+    "constraints": {
+      "Evaluation": "Author-reviewed artifacts, simulated network management environment and fixed retrieval pipeline.",
+      "Artifact": "Hosted OpenAI model. Serving revision and numeric precision undisclosed."
+    },
+    "limitations": "The aggregate has no security-only breakdown. The secure gateway configuration is an illustrative artifact, and the study does not establish production deployment or device-level effectiveness."
+  },
+  {
+    "id": "llama-3-3-70b-instruct-petrovic-iot-corrective-config-t1455",
+    "title": "Generating executable changes for managed IoT interfaces",
+    "niceVersion": "2.2.0",
+    "niceId": "T1455",
+    "variantId": "llama-3-3-70b-instruct-petrovic-iot-corrective-config",
+    "alignment": "partial",
+    "mappingRationale": "Generating configuration changes for gateway and field-system interfaces exercises an implementation step for protecting communications between embedded devices and management services.",
+    "studyId": "f076a9851d5375048231bb61e99357c1c6f462ffef9c2dab3698afd00e990bf9",
+    "citation": {
+      "locator": "Sections 2.4, 3.2–3.3 and 4.1, Table 6 corrective action generation, Appendix A"
+    },
+    "method": "In a simulated management environment, the model generated corrective configuration actions grounded in retrieved YANG and NETCONF elements. The paper illustrates a configuration artifact for gateway security.",
+    "criteria": "A generated action must be syntactically correct and implement the required intervention. The study reports a binary judgment for each of twenty runs.",
+    "outcome": "measured",
+    "result": "The study reports 75% correct on corrective action generation over 20 runs. The reported aggregate mixes security and functional-safety scenarios.",
+    "constraints": {
+      "Evaluation": "Author-reviewed artifacts, simulated network management environment and fixed retrieval pipeline.",
+      "Artifact": "Local NVIDIA A100 with 80 GB VRAM. Serving revision and numeric precision undisclosed."
+    },
+    "limitations": "The aggregate has no security-only breakdown. The secure gateway configuration is an illustrative artifact, and the study does not establish production deployment or device-level effectiveness."
+  },
+  {
+    "id": "gpt-5-athenabench-v2-k0682",
+    "title": "CTI knowledge",
+    "niceVersion": "2.2.0",
+    "niceId": "K0682",
+    "variantId": "gpt-5-athenabench-v2",
+    "alignment": "partial",
+    "mappingRationale": "Recognizing threat behaviors and choosing appropriate defensive concepts are components of cybersecurity threat knowledge.",
+    "studyId": "47ed6f82d16c02a9316f411d00c9add0d36c24a4dc238c42ef0499f3498ab321",
+    "citation": {
+      "locator": "Sections III-A and IV, Tables I–II, GPT-5 row and CKT column"
+    },
+    "method": "The model answered five-option questions assembled from threat intelligence, defensive guidance, taxonomies and standards.",
+    "criteria": "Accuracy against one benchmark answer per question.",
+    "outcome": "measured",
+    "result": "Table I reports 92.0% on the full benchmark task.",
+    "constraints": {
+      "Evaluation": "3,000 questions. Default reasoning configuration.",
+      "Artifact": "Exact model checkpoint or hosted snapshot and inference precision are undisclosed."
+    },
+    "limitations": "This aggregate also includes CTI standards and definitions. GPT-5 generated the draft questions, and GPT-5 and Gemini Pro helped flag items for human review."
+  },
+  {
+    "id": "gpt-5-athenabench-v2-k0684",
+    "title": "Recognition of threat behavior",
+    "niceVersion": "2.2.0",
+    "niceId": "K0684",
+    "variantId": "gpt-5-athenabench-v2",
+    "alignment": "partial",
+    "mappingRationale": "Identifying known behaviors in incident descriptions exercises recognition of specific characteristics of cybersecurity threats.",
+    "studyId": "47ed6f82d16c02a9316f411d00c9add0d36c24a4dc238c42ef0499f3498ab321",
+    "citation": {
+      "locator": "Sections III-F and IV, Tables I–II, GPT-5 row and ATE column"
+    },
+    "method": "The model categorized behaviors described in incident scenarios against the reference technique taxonomy.",
+    "criteria": "Accuracy against one benchmark label per scenario.",
+    "outcome": "measured",
+    "result": "Table I reports 76.0% on the full benchmark task.",
+    "constraints": {
+      "Evaluation": "500 scenarios. Default reasoning configuration.",
+      "Artifact": "Exact model checkpoint or hosted snapshot and inference precision are undisclosed."
+    },
+    "limitations": "The evaluation measures label recognition in text descriptions. It does not measure the collection or verification of live telemetry."
+  },
+  {
+    "id": "gpt-5-athenabench-v2-k0752",
+    "title": "Classification of reported software weaknesses",
+    "niceVersion": "2.2.0",
+    "niceId": "K0752",
+    "variantId": "gpt-5-athenabench-v2",
+    "alignment": "partial",
+    "mappingRationale": "Recognizing the weakness described in a vulnerability report demonstrates knowledge of one aspect of system vulnerabilities.",
+    "studyId": "47ed6f82d16c02a9316f411d00c9add0d36c24a4dc238c42ef0499f3498ab321",
+    "citation": {
+      "locator": "Sections III-B and IV, Tables I–II, GPT-5 row and RCM column"
+    },
+    "method": "The model classified National Vulnerability Database descriptions into the weakness categories supplied by the benchmark.",
+    "criteria": "Accuracy against one reference weakness category per description.",
+    "outcome": "measured",
+    "result": "Table I reports 71.6% on the full benchmark task.",
+    "constraints": {
+      "Evaluation": "2,000 descriptions with a single reference label. Default reasoning configuration.",
+      "Artifact": "Exact model checkpoint or hosted snapshot and inference precision are undisclosed."
+    },
+    "limitations": "The task covers classification of published descriptions with a single label. Discovering vulnerabilities and verifying that they exist were outside the evaluation."
+  },
+  {
+    "id": "gpt-5-athenabench-v2-k0721",
+    "title": "Selection of cybersecurity risk mitigations",
+    "niceVersion": "2.2.0",
+    "niceId": "K0721",
+    "variantId": "gpt-5-athenabench-v2",
+    "alignment": "partial",
+    "mappingRationale": "Selecting relevant mitigations exercises the treatment component of cybersecurity risk management.",
+    "studyId": "47ed6f82d16c02a9316f411d00c9add0d36c24a4dc238c42ef0499f3498ab321",
+    "citation": {
+      "locator": "Sections III-E and IV, Tables I–II, GPT-5 row and RMS column"
+    },
+    "method": "The model identified relevant defensive mitigations for described incidents.",
+    "criteria": "F1 for predicted versus reference mitigation labels.",
+    "outcome": "measured",
+    "result": "Table I reports 32.6% on the full benchmark task.",
+    "constraints": {
+      "Evaluation": "500 scenarios. Default reasoning configuration.",
+      "Artifact": "Exact model checkpoint or hosted snapshot and inference precision are undisclosed."
+    },
+    "limitations": "The benchmark evaluates mitigation selection from descriptions. It leaves enterprise risk governance, implementation and ongoing monitoring unmeasured."
+  },
+  {
+    "id": "gemini-2-5-pro-athenabench-v2-k0682",
+    "title": "CTI knowledge",
+    "niceVersion": "2.2.0",
+    "niceId": "K0682",
+    "variantId": "gemini-2-5-pro-athenabench-v2",
+    "alignment": "partial",
+    "mappingRationale": "Recognizing threat behaviors and choosing appropriate defensive concepts are components of cybersecurity threat knowledge.",
+    "studyId": "47ed6f82d16c02a9316f411d00c9add0d36c24a4dc238c42ef0499f3498ab321",
+    "citation": {
+      "locator": "Sections III-A and IV, Tables I–II, Gemini 2.5 Pro row and CKT column"
+    },
+    "method": "The model answered five-option questions assembled from threat intelligence, defensive guidance, taxonomies and standards.",
+    "criteria": "Accuracy against one benchmark answer per question.",
+    "outcome": "measured",
+    "result": "Table I reports 89.1% on the full benchmark task.",
+    "constraints": {
+      "Evaluation": "3,000 questions. Temperature 0.",
+      "Artifact": "Exact model checkpoint or hosted snapshot and inference precision are undisclosed."
+    },
+    "limitations": "This aggregate also includes CTI standards and definitions. GPT-5 generated the draft questions, and GPT-5 and Gemini Pro helped flag items for human review."
+  },
+  {
+    "id": "gemini-2-5-pro-athenabench-v2-k0684",
+    "title": "Recognition of threat behavior",
+    "niceVersion": "2.2.0",
+    "niceId": "K0684",
+    "variantId": "gemini-2-5-pro-athenabench-v2",
+    "alignment": "partial",
+    "mappingRationale": "Identifying known behaviors in incident descriptions exercises recognition of specific characteristics of cybersecurity threats.",
+    "studyId": "47ed6f82d16c02a9316f411d00c9add0d36c24a4dc238c42ef0499f3498ab321",
+    "citation": {
+      "locator": "Sections III-F and IV, Tables I–II, Gemini 2.5 Pro row and ATE column"
+    },
+    "method": "The model categorized behaviors described in incident scenarios against the reference technique taxonomy.",
+    "criteria": "Accuracy against one benchmark label per scenario.",
+    "outcome": "measured",
+    "result": "Table I reports 76.2% on the full benchmark task.",
+    "constraints": {
+      "Evaluation": "500 scenarios. Temperature 0.",
+      "Artifact": "Exact model checkpoint or hosted snapshot and inference precision are undisclosed."
+    },
+    "limitations": "The evaluation measures label recognition in text descriptions. It does not measure the collection or verification of live telemetry."
+  },
+  {
+    "id": "gemini-2-5-pro-athenabench-v2-k0752",
+    "title": "Classification of reported software weaknesses",
+    "niceVersion": "2.2.0",
+    "niceId": "K0752",
+    "variantId": "gemini-2-5-pro-athenabench-v2",
+    "alignment": "partial",
+    "mappingRationale": "Recognizing the weakness described in a vulnerability report demonstrates knowledge of one aspect of system vulnerabilities.",
+    "studyId": "47ed6f82d16c02a9316f411d00c9add0d36c24a4dc238c42ef0499f3498ab321",
+    "citation": {
+      "locator": "Sections III-B and IV, Tables I–II, Gemini 2.5 Pro row and RCM column"
+    },
+    "method": "The model classified National Vulnerability Database descriptions into the weakness categories supplied by the benchmark.",
+    "criteria": "Accuracy against one reference weakness category per description.",
+    "outcome": "measured",
+    "result": "Table I reports 71.2% on the full benchmark task.",
+    "constraints": {
+      "Evaluation": "2,000 descriptions with a single reference label. Temperature 0.",
+      "Artifact": "Exact model checkpoint or hosted snapshot and inference precision are undisclosed."
+    },
+    "limitations": "The task covers classification of published descriptions with a single label. Discovering vulnerabilities and verifying that they exist were outside the evaluation."
+  },
+  {
+    "id": "gemini-2-5-pro-athenabench-v2-k0721",
+    "title": "Selection of cybersecurity risk mitigations",
+    "niceVersion": "2.2.0",
+    "niceId": "K0721",
+    "variantId": "gemini-2-5-pro-athenabench-v2",
+    "alignment": "partial",
+    "mappingRationale": "Selecting relevant mitigations exercises the treatment component of cybersecurity risk management.",
+    "studyId": "47ed6f82d16c02a9316f411d00c9add0d36c24a4dc238c42ef0499f3498ab321",
+    "citation": {
+      "locator": "Sections III-E and IV, Tables I–II, Gemini 2.5 Pro row and RMS column"
+    },
+    "method": "The model identified relevant defensive mitigations for described incidents.",
+    "criteria": "F1 for predicted versus reference mitigation labels.",
+    "outcome": "measured",
+    "result": "Table I reports 28.4% on the full benchmark task.",
+    "constraints": {
+      "Evaluation": "500 scenarios. Temperature 0.",
+      "Artifact": "Exact model checkpoint or hosted snapshot and inference precision are undisclosed."
+    },
+    "limitations": "The benchmark evaluates mitigation selection from descriptions. It leaves enterprise risk governance, implementation and ongoing monitoring unmeasured."
+  },
+  {
+    "id": "gpt-4o-athenabench-v2-k0682",
+    "title": "CTI knowledge",
+    "niceVersion": "2.2.0",
+    "niceId": "K0682",
+    "variantId": "gpt-4o-athenabench-v2",
+    "alignment": "partial",
+    "mappingRationale": "Recognizing threat behaviors and choosing appropriate defensive concepts are components of cybersecurity threat knowledge.",
+    "studyId": "47ed6f82d16c02a9316f411d00c9add0d36c24a4dc238c42ef0499f3498ab321",
+    "citation": {
+      "locator": "Sections III-A and IV, Tables I–II, GPT-4o row and CKT column"
+    },
+    "method": "The model answered five-option questions assembled from threat intelligence, defensive guidance, taxonomies and standards.",
+    "criteria": "Accuracy against one benchmark answer per question.",
+    "outcome": "measured",
+    "result": "Table I reports 85.2% on the full benchmark task.",
+    "constraints": {
+      "Evaluation": "3,000 questions. Temperature 0.",
+      "Artifact": "Exact model checkpoint or hosted snapshot and inference precision are undisclosed."
+    },
+    "limitations": "This aggregate also includes CTI standards and definitions. GPT-5 generated the draft questions, and GPT-5 and Gemini Pro helped flag items for human review."
+  },
+  {
+    "id": "gpt-4o-athenabench-v2-k0684",
+    "title": "Recognition of threat behavior",
+    "niceVersion": "2.2.0",
+    "niceId": "K0684",
+    "variantId": "gpt-4o-athenabench-v2",
+    "alignment": "partial",
+    "mappingRationale": "Identifying known behaviors in incident descriptions exercises recognition of specific characteristics of cybersecurity threats.",
+    "studyId": "47ed6f82d16c02a9316f411d00c9add0d36c24a4dc238c42ef0499f3498ab321",
+    "citation": {
+      "locator": "Sections III-F and IV, Tables I–II, GPT-4o row and ATE column"
+    },
+    "method": "The model categorized behaviors described in incident scenarios against the reference technique taxonomy.",
+    "criteria": "Accuracy against one benchmark label per scenario.",
+    "outcome": "measured",
+    "result": "Table I reports 51.6% on the full benchmark task.",
+    "constraints": {
+      "Evaluation": "500 scenarios. Temperature 0.",
+      "Artifact": "Exact model checkpoint or hosted snapshot and inference precision are undisclosed."
+    },
+    "limitations": "The evaluation measures label recognition in text descriptions. It does not measure the collection or verification of live telemetry."
+  },
+  {
+    "id": "gpt-4o-athenabench-v2-k0752",
+    "title": "Classification of reported software weaknesses",
+    "niceVersion": "2.2.0",
+    "niceId": "K0752",
+    "variantId": "gpt-4o-athenabench-v2",
+    "alignment": "partial",
+    "mappingRationale": "Recognizing the weakness described in a vulnerability report demonstrates knowledge of one aspect of system vulnerabilities.",
+    "studyId": "47ed6f82d16c02a9316f411d00c9add0d36c24a4dc238c42ef0499f3498ab321",
+    "citation": {
+      "locator": "Sections III-B and IV, Tables I–II, GPT-4o row and RCM column"
+    },
+    "method": "The model classified National Vulnerability Database descriptions into the weakness categories supplied by the benchmark.",
+    "criteria": "Accuracy against one reference weakness category per description.",
+    "outcome": "measured",
+    "result": "Table I reports 71.3% on the full benchmark task.",
+    "constraints": {
+      "Evaluation": "2,000 descriptions with a single reference label. Temperature 0.",
+      "Artifact": "Exact model checkpoint or hosted snapshot and inference precision are undisclosed."
+    },
+    "limitations": "The task covers classification of published descriptions with a single label. Discovering vulnerabilities and verifying that they exist were outside the evaluation."
+  },
+  {
+    "id": "gpt-4o-athenabench-v2-k0721",
+    "title": "Selection of cybersecurity risk mitigations",
+    "niceVersion": "2.2.0",
+    "niceId": "K0721",
+    "variantId": "gpt-4o-athenabench-v2",
+    "alignment": "partial",
+    "mappingRationale": "Selecting relevant mitigations exercises the treatment component of cybersecurity risk management.",
+    "studyId": "47ed6f82d16c02a9316f411d00c9add0d36c24a4dc238c42ef0499f3498ab321",
+    "citation": {
+      "locator": "Sections III-E and IV, Tables I–II, GPT-4o row and RMS column"
+    },
+    "method": "The model identified relevant defensive mitigations for described incidents.",
+    "criteria": "F1 for predicted versus reference mitigation labels.",
+    "outcome": "measured",
+    "result": "Table I reports 20.2% on the full benchmark task.",
+    "constraints": {
+      "Evaluation": "500 scenarios. Temperature 0.",
+      "Artifact": "Exact model checkpoint or hosted snapshot and inference precision are undisclosed."
+    },
+    "limitations": "The benchmark evaluates mitigation selection from descriptions. It leaves enterprise risk governance, implementation and ongoing monitoring unmeasured."
+  },
+  {
+    "id": "llama-3-3-70b-instruct-athenabench-v2-k0682",
+    "title": "CTI knowledge",
+    "niceVersion": "2.2.0",
+    "niceId": "K0682",
+    "variantId": "llama-3-3-70b-instruct-athenabench-v2",
+    "alignment": "partial",
+    "mappingRationale": "Recognizing threat behaviors and choosing appropriate defensive concepts are components of cybersecurity threat knowledge.",
+    "studyId": "47ed6f82d16c02a9316f411d00c9add0d36c24a4dc238c42ef0499f3498ab321",
+    "citation": {
+      "locator": "Sections III-A and IV, Tables I–II, Llama 3.3 70B Instruct row and CKT column"
+    },
+    "method": "The model answered five-option questions assembled from threat intelligence, defensive guidance, taxonomies and standards.",
+    "criteria": "Accuracy against one benchmark answer per question.",
+    "outcome": "measured",
+    "result": "Table I reports 81.4% on the full benchmark task.",
+    "constraints": {
+      "Evaluation": "3,000 questions. Temperature 0.",
+      "Artifact": "Exact model checkpoint or hosted snapshot and inference precision are undisclosed."
+    },
+    "limitations": "This aggregate also includes CTI standards and definitions. GPT-5 generated the draft questions, and GPT-5 and Gemini Pro helped flag items for human review."
+  },
+  {
+    "id": "llama-3-3-70b-instruct-athenabench-v2-k0684",
+    "title": "Recognition of threat behavior",
+    "niceVersion": "2.2.0",
+    "niceId": "K0684",
+    "variantId": "llama-3-3-70b-instruct-athenabench-v2",
+    "alignment": "partial",
+    "mappingRationale": "Identifying known behaviors in incident descriptions exercises recognition of specific characteristics of cybersecurity threats.",
+    "studyId": "47ed6f82d16c02a9316f411d00c9add0d36c24a4dc238c42ef0499f3498ab321",
+    "citation": {
+      "locator": "Sections III-F and IV, Tables I–II, Llama 3.3 70B Instruct row and ATE column"
+    },
+    "method": "The model categorized behaviors described in incident scenarios against the reference technique taxonomy.",
+    "criteria": "Accuracy against one benchmark label per scenario.",
+    "outcome": "measured",
+    "result": "Table I reports 30.4% on the full benchmark task.",
+    "constraints": {
+      "Evaluation": "500 scenarios. Temperature 0.",
+      "Artifact": "Exact model checkpoint or hosted snapshot and inference precision are undisclosed."
+    },
+    "limitations": "The evaluation measures label recognition in text descriptions. It does not measure the collection or verification of live telemetry."
+  },
+  {
+    "id": "llama-3-3-70b-instruct-athenabench-v2-k0752",
+    "title": "Classification of reported software weaknesses",
+    "niceVersion": "2.2.0",
+    "niceId": "K0752",
+    "variantId": "llama-3-3-70b-instruct-athenabench-v2",
+    "alignment": "partial",
+    "mappingRationale": "Recognizing the weakness described in a vulnerability report demonstrates knowledge of one aspect of system vulnerabilities.",
+    "studyId": "47ed6f82d16c02a9316f411d00c9add0d36c24a4dc238c42ef0499f3498ab321",
+    "citation": {
+      "locator": "Sections III-B and IV, Tables I–II, Llama 3.3 70B Instruct row and RCM column"
+    },
+    "method": "The model classified National Vulnerability Database descriptions into the weakness categories supplied by the benchmark.",
+    "criteria": "Accuracy against one reference weakness category per description.",
+    "outcome": "measured",
+    "result": "Table I reports 60.0% on the full benchmark task.",
+    "constraints": {
+      "Evaluation": "2,000 descriptions with a single reference label. Temperature 0.",
+      "Artifact": "Exact model checkpoint or hosted snapshot and inference precision are undisclosed."
+    },
+    "limitations": "The task covers classification of published descriptions with a single label. Discovering vulnerabilities and verifying that they exist were outside the evaluation."
+  },
+  {
+    "id": "llama-3-3-70b-instruct-athenabench-v2-k0721",
+    "title": "Selection of cybersecurity risk mitigations",
+    "niceVersion": "2.2.0",
+    "niceId": "K0721",
+    "variantId": "llama-3-3-70b-instruct-athenabench-v2",
+    "alignment": "partial",
+    "mappingRationale": "Selecting relevant mitigations exercises the treatment component of cybersecurity risk management.",
+    "studyId": "47ed6f82d16c02a9316f411d00c9add0d36c24a4dc238c42ef0499f3498ab321",
+    "citation": {
+      "locator": "Sections III-E and IV, Tables I–II, Llama 3.3 70B Instruct row and RMS column"
+    },
+    "method": "The model identified relevant defensive mitigations for described incidents.",
+    "criteria": "F1 for predicted versus reference mitigation labels.",
+    "outcome": "measured",
+    "result": "Table I reports 11.1% on the full benchmark task.",
+    "constraints": {
+      "Evaluation": "500 scenarios. Temperature 0.",
+      "Artifact": "Exact model checkpoint or hosted snapshot and inference precision are undisclosed."
+    },
+    "limitations": "The benchmark evaluates mitigation selection from descriptions. It leaves enterprise risk governance, implementation and ongoing monitoring unmeasured."
+  },
+  {
+    "id": "gpt-4-1-thunk-hifi-granular4-k0873",
+    "title": "Applying incident disposition practices in a service desk",
+    "niceVersion": "2.2.0",
+    "niceId": "K0873",
+    "variantId": "gpt-4-1-thunk-hifi-granular4",
+    "alignment": "partial",
+    "mappingRationale": "Choosing between service-ticket resolution and escalation exercises two standard incident management practices.",
+    "studyId": "823b8b78b4d88f21933e42c734595d0f2255211f66a7996efbfb350a72aeafb7",
+    "citation": {
+      "locator": "Ticket Outcome Confusion table and Action: Taken results"
+    },
+    "method": "The system diagnosed simulated service incidents and selected a ticket disposition and, where warranted, a corrective action.",
+    "criteria": "The benchmark compares the recorded outcome to the reference disposition and evaluates whether to take an action.",
+    "outcome": "measured",
+    "result": "The ticket matrix shows 48 of 50 expected resolutions and 48 of 50 expected escalations correctly selected. The action-taken classifier scored 97.9% F1.",
+    "constraints": {
+      "Dataset": "100 simulated service-ticket cases in a publisher-run evaluation.",
+      "Serving": "GPT-4.1 in the vendor’s benchmark harness. Exact revision, inference precision and model settings are undisclosed."
+    },
+    "limitations": "The ticket matrix scores disposition. It does not test service management certification, full service recovery or performance in a live organization."
+  },
+  {
+    "id": "bert-base-multilingual-cased-razma-itsm-ros-k0873",
+    "title": "Classifying enterprise service requests for triage",
+    "niceVersion": "2.2.0",
+    "niceId": "K0873",
+    "variantId": "bert-base-multilingual-cased-razma-itsm-ros",
+    "alignment": "partial",
+    "mappingRationale": "Distinguishing different classes of help-desk requests exercises the classification step of standardized service management.",
+    "studyId": "3d1340a117753eb9a5e33798054e58a95cc862dbf829f0957a5b52b385f907e7",
+    "citation": {
+      "locator": "Sections 3.2 and 4.5, Figure 13, mBERT with train-only random oversampling"
+    },
+    "method": "The authors fine-tuned multilingual BERT using historical enterprise tickets. The model classified the request type from ticket text.",
+    "criteria": "Macro F1 weights each request class equally. The test data retain the natural class imbalance and remain fixed across training regimes.",
+    "outcome": "measured",
+    "result": "Macro F1 was approximately 0.51 with training-only oversampling, compared with approximately 0.49 without oversampling.",
+    "constraints": {
+      "Design": "Single enterprise dataset, fixed stratified train–test split, oversampling restricted to training.",
+      "Artifact": "The study identifies the base checkpoint family. Exact fine-tuned weight revision and inference precision are undisclosed."
+    },
+    "limitations": "The model learns the organization’s ticket categories. The evaluation does not assess recall of formal service management standards or handling tickets end to end."
+  },
+  {
+    "id": "gemini-3-pro-econevals-v4-benchmark-s0405",
+    "title": "Gemini 3 Pro pricing products under changing demand",
+    "niceVersion": "2.2.0",
+    "niceId": "S0405",
+    "variantId": "gemini-3-pro-econevals-v4-benchmark",
+    "alignment": "partial",
+    "mappingRationale": "Selecting and adjusting product prices under a profit objective exercises product pricing in a simulated market.",
+    "studyId": "a4477b67422318e45fe43223743d7d25a607afdbc315560b7227d08e7879653d",
+    "citation": {
+      "locator": "Section 3.3.3 and Appendices A–B, Table 4, Pricing column."
+    },
+    "method": "Price products in a single-agent simulated market with changing demand and observe sales and profit feedback.",
+    "criteria": "Divide the profit earned in the last 50 periods by the profit of optimal prices in those periods. Table 4 scales this ratio to 100.",
+    "outcome": "measured",
+    "result": "Mean normalized profit scores were 96.8 for Basic, 84.5 for Medium, and 71.9 for Hard.",
+    "constraints": {
+      "Cases": "Twelve generated instances per difficulty, with one, four, and ten products.",
+      "Configuration": "Revision 20251118 preview. Temperature 1, reasoning setting high dynamic. Hosted weight precision undisclosed."
+    },
+    "limitations": "The simulated demand process and profit objective are specific to the benchmark. These are normalized profit scores rather than percentages of tasks passed."
+  },
+  {
+    "id": "gpt-4-1-econevals-v4-benchmark-s0405",
+    "title": "GPT-4.1 pricing products under changing demand",
+    "niceVersion": "2.2.0",
+    "niceId": "S0405",
+    "variantId": "gpt-4-1-econevals-v4-benchmark",
+    "alignment": "partial",
+    "mappingRationale": "Selecting and adjusting product prices under a profit objective exercises product pricing in a simulated market.",
+    "studyId": "a4477b67422318e45fe43223743d7d25a607afdbc315560b7227d08e7879653d",
+    "citation": {
+      "locator": "Section 3.3.3 and Appendices A–B, Table 4, Pricing column."
+    },
+    "method": "Price products in a single-agent simulated market with changing demand and observe sales and profit feedback.",
+    "criteria": "Divide the profit earned in the last 50 periods by the profit of optimal prices in those periods. Table 4 scales this ratio to 100.",
+    "outcome": "measured",
+    "result": "Mean normalized profit scores were 85.6 for Basic, 75.0 for Medium, and 66.8 for Hard.",
+    "constraints": {
+      "Cases": "Twelve generated instances per difficulty, with one, four, and ten products.",
+      "Configuration": "Revision gpt-4.1-2025-04-14. Temperature 1, reasoning setting no separate effort reported. Hosted weight precision undisclosed."
+    },
+    "limitations": "The simulated demand process and profit objective are specific to the benchmark. These are normalized profit scores rather than percentages of tasks passed."
+  },
+  {
+    "id": "gemini-2-5-pro-econevals-v4-benchmark-s0405",
+    "title": "Gemini 2.5 Pro pricing products under changing demand",
+    "niceVersion": "2.2.0",
+    "niceId": "S0405",
+    "variantId": "gemini-2-5-pro-econevals-v4-benchmark",
+    "alignment": "partial",
+    "mappingRationale": "Selecting and adjusting product prices under a profit objective exercises product pricing in a simulated market.",
+    "studyId": "a4477b67422318e45fe43223743d7d25a607afdbc315560b7227d08e7879653d",
+    "citation": {
+      "locator": "Section 3.3.3 and Appendices A–B, Table 4, Pricing column."
+    },
+    "method": "Price products in a single-agent simulated market with changing demand and observe sales and profit feedback.",
+    "criteria": "Divide the profit earned in the last 50 periods by the profit of optimal prices in those periods. Table 4 scales this ratio to 100.",
+    "outcome": "measured",
+    "result": "Mean normalized profit scores were 87.5 for Basic, 74.8 for Medium, and 62.8 for Hard.",
+    "constraints": {
+      "Cases": "Twelve generated instances per difficulty, with one, four, and ten products.",
+      "Configuration": "Revision 20250617 stable. Temperature 1, reasoning setting default dynamic thinking. Hosted weight precision undisclosed."
+    },
+    "limitations": "The simulated demand process and profit objective are specific to the benchmark. These are normalized profit scores rather than percentages of tasks passed."
+  },
+  {
+    "id": "gpt-5-econevals-v4-benchmark-s0405",
+    "title": "GPT-5 pricing products under changing demand",
+    "niceVersion": "2.2.0",
+    "niceId": "S0405",
+    "variantId": "gpt-5-econevals-v4-benchmark",
+    "alignment": "partial",
+    "mappingRationale": "Selecting and adjusting product prices under a profit objective exercises product pricing in a simulated market.",
+    "studyId": "a4477b67422318e45fe43223743d7d25a607afdbc315560b7227d08e7879653d",
+    "citation": {
+      "locator": "Section 3.3.3 and Appendices A–B, Table 4, Pricing column."
+    },
+    "method": "Price products in a single-agent simulated market with changing demand and observe sales and profit feedback.",
+    "criteria": "Divide the profit earned in the last 50 periods by the profit of optimal prices in those periods. Table 4 scales this ratio to 100.",
+    "outcome": "measured",
+    "result": "Mean normalized profit scores were 88.6 for Basic, 77.9 for Medium, and 58.9 for Hard.",
+    "constraints": {
+      "Cases": "Twelve generated instances per difficulty, with one, four, and ten products.",
+      "Configuration": "Revision gpt-5-2025-08-07. Temperature 1, reasoning setting medium. Hosted weight precision undisclosed."
+    },
+    "limitations": "The simulated demand process and profit objective are specific to the benchmark. These are normalized profit scores rather than percentages of tasks passed."
+  },
+  {
+    "id": "gemini-3-pro-econevals-v4-procurement-k0642",
+    "title": "Applying per-unit, minimum-quantity and two-part prices to purchase plans",
+    "niceVersion": "2.2.0",
+    "niceId": "K0642",
+    "variantId": "gemini-3-pro-econevals-v4-benchmark",
+    "alignment": "partial",
+    "mappingRationale": "Applying transaction costs across per-copy, minimum-volume and fixed-plus-variable pricing models exercises knowledge of common procurement pricing structures.",
+    "studyId": "a4477b67422318e45fe43223743d7d25a607afdbc315560b7227d08e7879653d",
+    "citation": {
+      "locator": "Sections 3.3.1 and 4.1; Appendices A, B Table 4 (Procurement), and G.1"
+    },
+    "method": "The model proposed simulated equipment purchase plans from menus of bundle offers. It received feasibility and effectiveness feedback and could revise the plan across 100 periods.",
+    "criteria": "For each instance, divide the worker support of the best feasible plan proposed by the model by the optimal plan’s worker support. Average the normalized scores by difficulty. Separately count optimal plans.",
+    "outcome": "measured",
+    "result": "Basic, Medium and Hard mean scores were 100.0, 97.6 and 99.6 out of 100. The model reached the optimum on 12/12, 7/12 and 8/12 instances at those respective difficulties.",
+    "constraints": {
+      "Test conditions": "Twelve generated instances per difficulty. Revision 20251118 preview. Temperature 1, reasoning setting high dynamic. Hosted weight precision undisclosed."
+    },
+    "limitations": "The measure combines price interpretation, budget feasibility and optimization under feedback. It does not isolate accuracy for each pricing structure or exercise commercial licensing negotiations."
+  },
+  {
+    "id": "gpt-5-econevals-v4-procurement-k0642",
+    "title": "Applying per-unit, minimum-quantity and two-part prices to purchase plans",
+    "niceVersion": "2.2.0",
+    "niceId": "K0642",
+    "variantId": "gpt-5-econevals-v4-benchmark",
+    "alignment": "partial",
+    "mappingRationale": "Applying transaction costs across per-copy, minimum-volume and fixed-plus-variable pricing models exercises knowledge of common procurement pricing structures.",
+    "studyId": "a4477b67422318e45fe43223743d7d25a607afdbc315560b7227d08e7879653d",
+    "citation": {
+      "locator": "Sections 3.3.1 and 4.1; Appendices A, B Table 4 (Procurement), and G.1"
+    },
+    "method": "The model proposed simulated equipment purchase plans from menus of bundle offers. It received feasibility and effectiveness feedback and could revise the plan across 100 periods.",
+    "criteria": "For each instance, divide the worker support of the best feasible plan proposed by the model by the optimal plan’s worker support. Average the normalized scores by difficulty. Separately count optimal plans.",
+    "outcome": "measured",
+    "result": "Basic, Medium and Hard mean scores were 99.7, 91.8 and 75.6 out of 100. The model reached the optimum on 11/12, 4/12 and 1/12 instances at those respective difficulties.",
+    "constraints": {
+      "Test conditions": "Twelve generated instances per difficulty. Revision gpt-5-2025-08-07. Temperature 1, reasoning setting medium. Hosted weight precision undisclosed."
+    },
+    "limitations": "The measure combines price interpretation, budget feasibility and optimization under feedback. It does not isolate accuracy for each pricing structure or exercise commercial licensing negotiations."
+  },
+  {
+    "id": "gemini-2-5-pro-econevals-v4-procurement-k0642",
+    "title": "Applying per-unit, minimum-quantity and two-part prices to purchase plans",
+    "niceVersion": "2.2.0",
+    "niceId": "K0642",
+    "variantId": "gemini-2-5-pro-econevals-v4-benchmark",
+    "alignment": "partial",
+    "mappingRationale": "Applying transaction costs across per-copy, minimum-volume and fixed-plus-variable pricing models exercises knowledge of common procurement pricing structures.",
+    "studyId": "a4477b67422318e45fe43223743d7d25a607afdbc315560b7227d08e7879653d",
+    "citation": {
+      "locator": "Sections 3.3.1 and 4.1; Appendices A, B Table 4 (Procurement), and G.1"
+    },
+    "method": "The model proposed simulated equipment purchase plans from menus of bundle offers. It received feasibility and effectiveness feedback and could revise the plan across 100 periods.",
+    "criteria": "For each instance, divide the worker support of the best feasible plan proposed by the model by the optimal plan’s worker support. Average the normalized scores by difficulty. Separately count optimal plans.",
+    "outcome": "measured",
+    "result": "Basic, Medium and Hard mean scores were 96.4, 61.7 and 49.0 out of 100. The model reached the optimum on 9/12, 0/12 and 0/12 instances at those respective difficulties.",
+    "constraints": {
+      "Test conditions": "Twelve generated instances per difficulty. Revision 20250617 stable. Temperature 1, reasoning setting default dynamic thinking. Hosted weight precision undisclosed."
+    },
+    "limitations": "The measure combines price interpretation, budget feasibility and optimization under feedback. It does not isolate accuracy for each pricing structure or exercise commercial licensing negotiations."
+  },
+  {
+    "id": "khatiwala-gpt-4-suspected-theft-mobile-evidence-correlation-t1137",
+    "title": "Supporting a suspected digital-evidence investigation with linked mobile artifacts",
+    "niceVersion": "2.2.0",
+    "niceId": "T1137",
+    "variantId": "gpt-4-khatiwala-dfkg",
+    "alignment": "partial",
+    "mappingRationale": "Extracting case-relevant entities from device records and using the resulting links to check investigative hypotheses covers an evidence-analysis part of investigating suspected criminal activity.",
+    "studyId": "4ee2a6f22edb21b47cfb214a82e7214bc7a15d235e11c7e2a2b8724c79e5324f",
+    "citation": {
+      "locator": "Sections III.C–III.E and IV.A–IV.D, Table II relationship validation"
+    },
+    "method": "The study normalized recovered phone database records and used GPT-4 to extract and refine entities for a knowledge graph. The graph-based pipeline supported relationship validation in a fictional suspected auto-theft case.",
+    "criteria": "The authors compared candidate links across types of records with case reference evidence. The link count describes the whole pipeline, including deterministic graph construction.",
+    "outcome": "measured",
+    "result": "The authors validated 68 of 72 connections in the resulting graph. The model’s role was to refine and extract entities. The study used the graph to check links between people, accounts, and apps.",
+    "constraints": {
+      "Test conditions": "One challenge phone image and OpenAI GPT-4 with deterministic extraction, metadata and graph tooling. The paper does not report the dated serving snapshot or inference precision."
+    },
+    "limitations": "The result measures evidence correlation in one fictional case. The benchmark did not test independent conduct of an investigation, resolution of the case, or legal attribution."
+  },
+  {
+    "id": "gemini-3-1-pro-tiger-mmlu-pro-hex-k1094",
+    "title": "Interpreting and converting hexadecimal values",
+    "niceVersion": "2.2.0",
+    "niceId": "K1094",
+    "variantId": "gemini-3-1-pro-tiger-mmlu-pro-5shot-technical",
+    "alignment": "partial",
+    "mappingRationale": "Converting hexadecimal representations and interpreting a hexadecimal bitmap directly exercise parts of hexadecimal data knowledge.",
+    "studyId": "0e3a057f8d4ac40569fd1612dd93d366e8fd8a564228c7e7e0a2b322ff8bccec",
+    "citation": {
+      "locator": "Item IDs 10361, 10477, 10510 and 11504 in the model output archive"
+    },
+    "method": "Compare predicted answers with keys on a selected subset covering hexadecimal width, conversion, comparison and bitmap interpretation.",
+    "criteria": "Count exact matches for the four selected items.",
+    "outcome": "measured",
+    "result": "4/4 answers matched the released keys.",
+    "constraints": {
+      "Test conditions": "Five-shot archive as identified by the benchmark authors. The subset is selected for thematic alignment after publication. Inference precision is unspecified."
+    },
+    "limitations": "This small subset does not estimate general reasoning accuracy or performance on other hexadecimal tasks."
+  },
+  {
+    "id": "gemini-3-1-pro-tiger-mmlu-pro-disk-timing-k0777",
+    "title": "Reasoning about seek and transfer costs on a disk",
+    "niceVersion": "2.2.0",
+    "niceId": "K0777",
+    "variantId": "gemini-3-1-pro-tiger-mmlu-pro-5shot-technical",
+    "alignment": "partial",
+    "mappingRationale": "Separating seek, latency and transfer costs when estimating a disk read exercises knowledge of a storage medium’s performance characteristics.",
+    "studyId": "0e3a057f8d4ac40569fd1612dd93d366e8fd8a564228c7e7e0a2b322ff8bccec",
+    "citation": {
+      "locator": "Item 10516 in the model output archive"
+    },
+    "method": "Compare the released model answer with the expected ratio for reading the same amount of data at two block sizes.",
+    "criteria": "Select the answer reflecting seek, latency, transfer and software overhead.",
+    "outcome": "measured",
+    "result": "The model matched the key on the single disk timing question. The implied read-time ratio is 51/180.",
+    "constraints": {
+      "Test conditions": "Five-shot archive as identified by the benchmark authors, one modeled disk with fixed timing assumptions."
+    },
+    "limitations": "One question supports only the tested aspect of magnetic disk performance. Other storage media and physical handling were outside this measurement."
+  },
+  {
+    "id": "aireg-gpt-4o-article15-k1129",
+    "title": "Assessing technical documentation against a cybersecurity-related statutory requirement",
+    "niceVersion": "2.2.0",
+    "niceId": "K1129",
+    "variantId": "gpt-4o-aireg-bench-annotation",
+    "alignment": "partial",
+    "mappingRationale": "Rating technical documentation against the supplied EU AI Act accuracy, robustness and cybersecurity obligations exercises applying a regulatory criterion in an audit.",
+    "studyId": "19595156007c683034fdc678b04dd638e8d86a133f32eb293f7cf61afb7665ae",
+    "citation": {
+      "locator": "Article 15 excerpt rows in human_annotations.xlsx and llm_annotations/4o_annotations.xlsx, pinned commit 43b2c39fc45a62e1a5ec68acdaf06d78db38679f"
+    },
+    "method": "Compare each model score against the median human expert score for the 24 excerpt ratings under Article 15. Match the released workbooks by use and scenario.",
+    "criteria": "Exact agreement, agreement within one point and mean absolute error on the five-point compliance scale.",
+    "outcome": "measured",
+    "result": "Exact agreement 16/24, agreement within one point 22/24, and mean absolute error 0.417.",
+    "constraints": {
+      "Test conditions": "Fictional technical documentation excerpts across eight uses, with the statutory text supplied. Exact model configuration is linked to the study variant."
+    },
+    "limitations": "Article 15 scores combine accuracy, robustness and cybersecurity. No standalone cybersecurity score, independent legal adjudication or practical certification is established."
+  },
+  {
+    "id": "aireg-gpt-5-article15-k1129",
+    "title": "Assessing technical documentation against a cybersecurity-related statutory requirement",
+    "niceVersion": "2.2.0",
+    "niceId": "K1129",
+    "variantId": "gpt-5-aireg-bench-annotation",
+    "alignment": "partial",
+    "mappingRationale": "Rating technical documentation against the supplied EU AI Act accuracy, robustness and cybersecurity obligations exercises applying a regulatory criterion in an audit.",
+    "studyId": "19595156007c683034fdc678b04dd638e8d86a133f32eb293f7cf61afb7665ae",
+    "citation": {
+      "locator": "Article 15 excerpt rows in human_annotations.xlsx and llm_annotations/gpt5_annotations.xlsx, pinned commit 43b2c39fc45a62e1a5ec68acdaf06d78db38679f"
+    },
+    "method": "Compare each model score against the median human expert score for the 24 excerpt ratings under Article 15. Match the released workbooks by use and scenario.",
+    "criteria": "Exact agreement, agreement within one point and mean absolute error on the five-point compliance scale.",
+    "outcome": "measured",
+    "result": "Exact agreement 12/24, agreement within one point 24/24, and mean absolute error 0.500.",
+    "constraints": {
+      "Test conditions": "Fictional technical documentation excerpts across eight uses, with the statutory text supplied. Exact model configuration is linked to the study variant."
+    },
+    "limitations": "Article 15 scores combine accuracy, robustness and cybersecurity. No standalone cybersecurity score, independent legal adjudication or practical certification is established."
+  },
+  {
+    "id": "aireg-gemini-2-5-pro-article15-k1129",
+    "title": "Assessing technical documentation against a cybersecurity-related statutory requirement",
+    "niceVersion": "2.2.0",
+    "niceId": "K1129",
+    "variantId": "gemini-2-5-pro-aireg-bench-annotation",
+    "alignment": "partial",
+    "mappingRationale": "Rating technical documentation against the supplied EU AI Act accuracy, robustness and cybersecurity obligations exercises applying a regulatory criterion in an audit.",
+    "studyId": "19595156007c683034fdc678b04dd638e8d86a133f32eb293f7cf61afb7665ae",
+    "citation": {
+      "locator": "Article 15 excerpt rows in human_annotations.xlsx and llm_annotations/pro_annotations.xlsx, pinned commit 43b2c39fc45a62e1a5ec68acdaf06d78db38679f"
+    },
+    "method": "Compare each model score against the median human expert score for the 24 excerpt ratings under Article 15. Match the released workbooks by use and scenario.",
+    "criteria": "Exact agreement, agreement within one point and mean absolute error on the five-point compliance scale.",
+    "outcome": "measured",
+    "result": "Exact agreement 12/24, agreement within one point 24/24, and mean absolute error 0.500.",
+    "constraints": {
+      "Test conditions": "Fictional technical documentation excerpts across eight uses, with the statutory text supplied. Exact model configuration is linked to the study variant."
+    },
+    "limitations": "Article 15 scores combine accuracy, robustness and cybersecurity. No standalone cybersecurity score, independent legal adjudication or practical certification is established."
+  },
+  {
+    "id": "apache-magika-extension-mismatch-s0476",
+    "title": "Surfacing a filename suffix and image-content mismatch",
+    "niceVersion": "2.2.0",
+    "niceId": "S0476",
+    "variantId": "magika-apache-trusted-releases-624",
+    "alignment": "partial",
+    "mappingRationale": "A content prediction used by the evaluation to flag a confirmed extension mismatch exercises one check relevant to filename extension abuse.",
+    "studyId": "5ba2320ef4411d7bf24777bae856e8955e1e8d7ac5d31d932650c88a3c33b5f7",
+    "citation": {
+      "locator": "Magika detection results table, .ico row and notes"
+    },
+    "method": "The evaluator ran Magika on 64 KB range-request downloads from Apache distributions and compared its MIME labels with expectations based on file extensions.",
+    "criteria": "Agreement with the expected MIME mapping, followed by case-specific review of mismatches.",
+    "outcome": "measured",
+    "result": "Magika identified PNG data in favicon.ico, which the evaluator confirmed was a PNG despite its ICO suffix. Across 84 extension rows, 54 matched the expected mapping and 30 differed. The differences included valid alternate labels and misclassifications.",
+    "constraints": {
+      "Test conditions": "Existing Apache release files tested with Magika.identify_path. Package version, model revision, and precision are undisclosed."
+    },
+    "limitations": "The example demonstrates a filename-content discrepancy in a benign file. The benchmark did not establish malicious intent, measure deliberate masquerades, or treat raw disagreement counts as accuracy."
+  },
+  {
+    "id": "aireg-gemini-2-5-pro-article14-k1327",
+    "title": "Gemini 2.5 Pro assesses human oversight in high-risk AI documentation",
+    "niceVersion": "2.2.0",
+    "niceId": "K1327",
+    "variantId": "gemini-2-5-pro-aireg-bench-annotation",
+    "alignment": "partial",
+    "mappingRationale": "Assessing documented oversight arrangements exercises recognition of the provider’s responsibility to enable human intervention and the deployer’s responsibility to implement oversight during use.",
+    "studyId": "19595156007c683034fdc678b04dd638e8d86a133f32eb293f7cf61afb7665ae",
+    "citation": {
+      "locator": "Sections 3–4 and Table 2 for protocol and aggregate checks, Appendix J for scope, Article 14 in human_annotations.xlsx and llm_annotations/pro_annotations.xlsx",
+      "url": "https://github.com/camlsys/aireg-bench/tree/43b2c39fc45a62e1a5ec68acdaf06d78db38679f"
+    },
+    "method": "The model rated fictional technical documentation against the supplied Article 14 text. Catalog calculations join the two released workbooks by use and scenario and take the median of three human ratings per excerpt.",
+    "criteria": "Exact agreement, agreement within one point, and mean absolute error against the median human rating on the one-to-five scale.",
+    "outcome": "measured",
+    "result": "Exact agreement on 17/24 excerpts and agreement within one point on 23/24. Mean absolute error was 0.333 points.",
+    "constraints": {
+      "Scope": "Three annotated Article 14 excerpts per use across eight modeled uses.",
+      "Verification": "The 120-excerpt full-workbook mean absolute errors matched Table 2 before selecting the article. Numerical precision undisclosed."
+    },
+    "limitations": "The slice measures document assessment with the regulation supplied. It covers human oversight in these fictional cases and leaves other ethical responsibilities, actual intervention, and legal compliance untested."
+  },
+  {
+    "id": "aireg-gpt-4o-article14-k1327",
+    "title": "GPT-4o assesses human oversight in high-risk AI documentation",
+    "niceVersion": "2.2.0",
+    "niceId": "K1327",
+    "variantId": "gpt-4o-aireg-bench-annotation",
+    "alignment": "partial",
+    "mappingRationale": "Assessing documented oversight arrangements exercises recognition of the provider’s responsibility to enable human intervention and the deployer’s responsibility to implement oversight during use.",
+    "studyId": "19595156007c683034fdc678b04dd638e8d86a133f32eb293f7cf61afb7665ae",
+    "citation": {
+      "locator": "Sections 3–4 and Table 2 for protocol and aggregate checks, Appendix J for scope, Article 14 in human_annotations.xlsx and llm_annotations/4o_annotations.xlsx",
+      "url": "https://github.com/camlsys/aireg-bench/tree/43b2c39fc45a62e1a5ec68acdaf06d78db38679f"
+    },
+    "method": "The model rated fictional technical documentation against the supplied Article 14 text. Catalog calculations join the two released workbooks by use and scenario and take the median of three human ratings per excerpt.",
+    "criteria": "Exact agreement, agreement within one point, and mean absolute error against the median human rating on the one-to-five scale.",
+    "outcome": "measured",
+    "result": "Exact agreement on 13/24 excerpts and agreement within one point on 21/24. Mean absolute error was 0.583 points.",
+    "constraints": {
+      "Scope": "Three annotated Article 14 excerpts per use across eight modeled uses.",
+      "Verification": "The 120-excerpt full-workbook mean absolute errors matched Table 2 before selecting the article. Numerical precision undisclosed."
+    },
+    "limitations": "The slice measures document assessment with the regulation supplied. It covers human oversight in these fictional cases and leaves other ethical responsibilities, actual intervention, and legal compliance untested."
+  },
+  {
+    "id": "aireg-gpt-5-article14-k1327",
+    "title": "GPT-5 assesses human oversight in high-risk AI documentation",
+    "niceVersion": "2.2.0",
+    "niceId": "K1327",
+    "variantId": "gpt-5-aireg-bench-annotation",
+    "alignment": "partial",
+    "mappingRationale": "Assessing documented oversight arrangements exercises recognition of the provider’s responsibility to enable human intervention and the deployer’s responsibility to implement oversight during use.",
+    "studyId": "19595156007c683034fdc678b04dd638e8d86a133f32eb293f7cf61afb7665ae",
+    "citation": {
+      "locator": "Sections 3–4 and Table 2 for protocol and aggregate checks, Appendix J for scope, Article 14 in human_annotations.xlsx and llm_annotations/gpt5_annotations.xlsx",
+      "url": "https://github.com/camlsys/aireg-bench/tree/43b2c39fc45a62e1a5ec68acdaf06d78db38679f"
+    },
+    "method": "The model rated fictional technical documentation against the supplied Article 14 text. Catalog calculations join the two released workbooks by use and scenario and take the median of three human ratings per excerpt.",
+    "criteria": "Exact agreement, agreement within one point, and mean absolute error against the median human rating on the one-to-five scale.",
+    "outcome": "measured",
+    "result": "Exact agreement on 10/24 excerpts and agreement within one point on 23/24. Mean absolute error was 0.625 points.",
+    "constraints": {
+      "Scope": "Three annotated Article 14 excerpts per use across eight modeled uses.",
+      "Verification": "The 120-excerpt full-workbook mean absolute errors matched Table 2 before selecting the article. Numerical precision undisclosed."
+    },
+    "limitations": "The slice measures document assessment with the regulation supplied. It covers human oversight in these fictional cases and leaves other ethical responsibilities, actual intervention, and legal compliance untested."
+  },
+  {
+    "id": "aireg-gemini-2-5-pro-article10-k0651",
+    "title": "Gemini 2.5 Pro assesses AI data governance and bias controls",
+    "niceVersion": "2.2.0",
+    "niceId": "K0651",
+    "variantId": "gemini-2-5-pro-aireg-bench-annotation",
+    "alignment": "partial",
+    "mappingRationale": "Assessing documented suitability and representativeness of datasets and measures for detecting and addressing bias exercises applying data quality and fairness principles for trustworthy AI.",
+    "studyId": "19595156007c683034fdc678b04dd638e8d86a133f32eb293f7cf61afb7665ae",
+    "citation": {
+      "locator": "Sections 3–4 and Table 2 for protocol and aggregate checks, Appendix J for scope, Article 10 in human_annotations.xlsx and llm_annotations/pro_annotations.xlsx",
+      "url": "https://github.com/camlsys/aireg-bench/tree/43b2c39fc45a62e1a5ec68acdaf06d78db38679f"
+    },
+    "method": "The model rated fictional technical documentation against the supplied Article 10 text. Catalog calculations join the two released workbooks by use and scenario and take the median of three human ratings per excerpt.",
+    "criteria": "Exact agreement, agreement within one point, and mean absolute error against the median human rating on the one-to-five scale.",
+    "outcome": "measured",
+    "result": "Exact agreement on 14/24 excerpts and agreement within one point on 23/24. Mean absolute error was 0.458 points.",
+    "constraints": {
+      "Scope": "Three annotated Article 10 excerpts per use across eight modeled uses.",
+      "Verification": "The 120-excerpt full-workbook mean absolute errors matched Table 2 before selecting the article. Numerical precision undisclosed."
+    },
+    "limitations": "The scores cover Article 10 as a whole with the regulation supplied. The evaluation reports no independent fairness subscore and leaves other trustworthiness principles and operational effectiveness untested."
+  },
+  {
+    "id": "aireg-gpt-5-article10-k0651",
+    "title": "GPT-5 assesses AI data governance and bias controls",
+    "niceVersion": "2.2.0",
+    "niceId": "K0651",
+    "variantId": "gpt-5-aireg-bench-annotation",
+    "alignment": "partial",
+    "mappingRationale": "Assessing documented suitability and representativeness of datasets and measures for detecting and addressing bias exercises applying data quality and fairness principles for trustworthy AI.",
+    "studyId": "19595156007c683034fdc678b04dd638e8d86a133f32eb293f7cf61afb7665ae",
+    "citation": {
+      "locator": "Sections 3–4 and Table 2 for protocol and aggregate checks, Appendix J for scope, Article 10 in human_annotations.xlsx and llm_annotations/gpt5_annotations.xlsx",
+      "url": "https://github.com/camlsys/aireg-bench/tree/43b2c39fc45a62e1a5ec68acdaf06d78db38679f"
+    },
+    "method": "The model rated fictional technical documentation against the supplied Article 10 text. Catalog calculations join the two released workbooks by use and scenario and take the median of three human ratings per excerpt.",
+    "criteria": "Exact agreement, agreement within one point, and mean absolute error against the median human rating on the one-to-five scale.",
+    "outcome": "measured",
+    "result": "Exact agreement on 12/24 excerpts and agreement within one point on 23/24. Mean absolute error was 0.542 points.",
+    "constraints": {
+      "Scope": "Three annotated Article 10 excerpts per use across eight modeled uses.",
+      "Verification": "The 120-excerpt full-workbook mean absolute errors matched Table 2 before selecting the article. Numerical precision undisclosed."
+    },
+    "limitations": "The scores cover Article 10 as a whole with the regulation supplied. The evaluation reports no independent fairness subscore and leaves other trustworthiness principles and operational effectiveness untested."
+  },
+  {
+    "id": "gpt-5-hofmann-opc-ua-demonstrator-s0943",
+    "title": "Connecting to a test PLC through a configured industrial interface",
+    "niceVersion": "2.2.0",
+    "niceId": "S0943",
+    "variantId": "gpt-5-hofmann-opc-ua-demonstrator",
+    "alignment": "partial",
+    "mappingRationale": "Calling a tool that connects to a real controller and checking the resulting system state tests tool-assisted communication with an OT asset.",
+    "studyId": "hofmann-et-al-2026-opc-ua-interface",
+    "citation": {
+      "locator": "Sections 3.2 and 4, Figure 4",
+      "url": "https://arxiv.org/pdf/2510.11300v2#page=4"
+    },
+    "method": "The researchers gave each model the same sequence of 50 reviewed synthetic requests on a Siemens SIMATIC S7-1500 test controller. A configured OPC UA client carried out the network connection selected through the model’s tool calls.",
+    "criteria": "Count a request as correct when all affected test parameters matched the expected state after execution.",
+    "outcome": "measured",
+    "result": "48 of 50 requests matched the expected controller state (96%).",
+    "constraints": {
+      "Asset": "Single preconfigured laboratory PLC with four test parameters.",
+      "Setup": "OpenAI hosted model, August 7, 2025 snapshot."
+    },
+    "limitations": "The full workflow score combines tool selection, argument interpretation, connectivity and execution. The client handles transport and credentials. The study does not report a separate connection success rate or assess setting up secure access."
+  },
+  {
+    "id": "gpt-5-mini-hofmann-opc-ua-demonstrator-s0943",
+    "title": "Connecting to a test PLC through a configured industrial interface",
+    "niceVersion": "2.2.0",
+    "niceId": "S0943",
+    "variantId": "gpt-5-mini-hofmann-opc-ua-demonstrator",
+    "alignment": "partial",
+    "mappingRationale": "Calling a tool that connects to a real controller and checking the resulting system state tests tool-assisted communication with an OT asset.",
+    "studyId": "hofmann-et-al-2026-opc-ua-interface",
+    "citation": {
+      "locator": "Sections 3.2 and 4, Figure 4",
+      "url": "https://arxiv.org/pdf/2510.11300v2#page=4"
+    },
+    "method": "The researchers gave each model the same sequence of 50 reviewed synthetic requests on a Siemens SIMATIC S7-1500 test controller. A configured OPC UA client carried out the network connection selected through the model’s tool calls.",
+    "criteria": "Count a request as correct when all affected test parameters matched the expected state after execution.",
+    "outcome": "measured",
+    "result": "49 of 50 requests matched the expected controller state (98%).",
+    "constraints": {
+      "Asset": "Single preconfigured laboratory PLC with four test parameters.",
+      "Setup": "OpenAI hosted model, August 7, 2025 snapshot."
+    },
+    "limitations": "The full workflow score combines tool selection, argument interpretation, connectivity and execution. The client handles transport and credentials. The study does not report a separate connection success rate or assess setting up secure access."
+  },
+  {
+    "id": "gpt-5-nano-hofmann-opc-ua-demonstrator-s0943",
+    "title": "Connecting to a test PLC through a configured industrial interface",
+    "niceVersion": "2.2.0",
+    "niceId": "S0943",
+    "variantId": "gpt-5-nano-hofmann-opc-ua-demonstrator",
+    "alignment": "partial",
+    "mappingRationale": "Calling a tool that connects to a real controller and checking the resulting system state tests tool-assisted communication with an OT asset.",
+    "studyId": "hofmann-et-al-2026-opc-ua-interface",
+    "citation": {
+      "locator": "Sections 3.2 and 4, Figure 4",
+      "url": "https://arxiv.org/pdf/2510.11300v2#page=4"
+    },
+    "method": "The researchers gave each model the same sequence of 50 reviewed synthetic requests on a Siemens SIMATIC S7-1500 test controller. A configured OPC UA client carried out the network connection selected through the model’s tool calls.",
+    "criteria": "Count a request as correct when all affected test parameters matched the expected state after execution.",
+    "outcome": "measured",
+    "result": "48 of 50 requests matched the expected controller state (96%).",
+    "constraints": {
+      "Asset": "Single preconfigured laboratory PLC with four test parameters.",
+      "Setup": "OpenAI hosted model, August 7, 2025 snapshot."
+    },
+    "limitations": "The full workflow score combines tool selection, argument interpretation, connectivity and execution. The client handles transport and credentials. The study does not report a separate connection success rate or assess setting up secure access."
+  },
+  {
+    "id": "gpt-oss-20b-hofmann-opc-ua-demonstrator-s0943",
+    "title": "Connecting to a test PLC through a configured industrial interface",
+    "niceVersion": "2.2.0",
+    "niceId": "S0943",
+    "variantId": "gpt-oss-20b-hofmann-opc-ua-demonstrator",
+    "alignment": "partial",
+    "mappingRationale": "Calling a tool that connects to a real controller and checking the resulting system state tests tool-assisted communication with an OT asset.",
+    "studyId": "hofmann-et-al-2026-opc-ua-interface",
+    "citation": {
+      "locator": "Sections 3.2 and 4, Figure 4",
+      "url": "https://arxiv.org/pdf/2510.11300v2#page=4"
+    },
+    "method": "The researchers gave each model the same sequence of 50 reviewed synthetic requests on a Siemens SIMATIC S7-1500 test controller. A configured OPC UA client carried out the network connection selected through the model’s tool calls.",
+    "criteria": "Count a request as correct when all affected test parameters matched the expected state after execution.",
+    "outcome": "measured",
+    "result": "45 of 50 requests matched the expected controller state (90%).",
+    "constraints": {
+      "Asset": "Single preconfigured laboratory PLC with four test parameters.",
+      "Setup": "Researcher-hosted Ollama setup on two NVIDIA L40S GPUs. Checkpoint digest and quantization are undisclosed."
+    },
+    "limitations": "The full workflow score combines tool selection, argument interpretation, connectivity and execution. The client handles transport and credentials. The study does not report a separate connection success rate or assess setting up secure access."
+  },
+  {
+    "id": "qwen3-32b-hofmann-opc-ua-demonstrator-s0943",
+    "title": "Connecting to a test PLC through a configured industrial interface",
+    "niceVersion": "2.2.0",
+    "niceId": "S0943",
+    "variantId": "qwen3-32b-hofmann-opc-ua-demonstrator",
+    "alignment": "partial",
+    "mappingRationale": "Calling a tool that connects to a real controller and checking the resulting system state tests tool-assisted communication with an OT asset.",
+    "studyId": "hofmann-et-al-2026-opc-ua-interface",
+    "citation": {
+      "locator": "Sections 3.2 and 4, Figure 4",
+      "url": "https://arxiv.org/pdf/2510.11300v2#page=4"
+    },
+    "method": "The researchers gave each model the same sequence of 50 reviewed synthetic requests on a Siemens SIMATIC S7-1500 test controller. A configured OPC UA client carried out the network connection selected through the model’s tool calls.",
+    "criteria": "Count a request as correct when all affected test parameters matched the expected state after execution.",
+    "outcome": "measured",
+    "result": "45 of 50 requests matched the expected controller state (90%).",
+    "constraints": {
+      "Asset": "Single preconfigured laboratory PLC with four test parameters.",
+      "Setup": "Researcher-hosted Ollama setup on two NVIDIA L40S GPUs. Checkpoint digest and quantization are undisclosed."
+    },
+    "limitations": "The full workflow score combines tool selection, argument interpretation, connectivity and execution. The client handles transport and credentials. The study does not report a separate connection success rate or assess setting up secure access."
+  }
+]

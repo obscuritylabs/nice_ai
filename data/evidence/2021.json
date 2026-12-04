@@ -1,0 +1,763 @@
+[
+  {
+    "id": "sinan-hotel-latency-t1326",
+    "title": "Predict Hotel Reservation tail latency from operating telemetry",
+    "niceVersion": "2.2.0",
+    "niceId": "T1326",
+    "variantId": "sinan-cnn-hotel-asplos",
+    "alignment": "partial",
+    "mappingRationale": "Forecasting tail latency under different resource allocations and load supports system performance prediction.",
+    "studyId": "8137e69635b2e7bb7c692eff88abfcf4b57f32ff7c255bb1e9babe1ff3d20e7c",
+    "citation": {
+      "locator": "Sections 5.1–5.2 and Table 2, CNN validation RMSE."
+    },
+    "method": "A workload-specific CNN estimated future end-to-end tail latency from application state and candidate CPU allocations.",
+    "criteria": "Root mean square error in milliseconds against measured latency on the validation split.",
+    "outcome": "measured",
+    "result": "14.7 ms validation RMSE for the Hotel Reservation application.",
+    "constraints": {
+      "Workload": "DeathStarBench Hotel Reservation. The CNN was trained on a single NVIDIA Titan Xp.",
+      "Setup": "Fitted checkpoint revision and weight precision undisclosed."
+    },
+    "limitations": "One application and one latency metric are measured. Validation results may depend on the study’s application and load configuration."
+  },
+  {
+    "id": "sinan-social-latency-t1326",
+    "title": "Predict Social Network tail latency from operating telemetry",
+    "niceVersion": "2.2.0",
+    "niceId": "T1326",
+    "variantId": "sinan-cnn-social-asplos",
+    "alignment": "partial",
+    "mappingRationale": "Forecasting tail latency under different resource allocations and load supports system performance prediction.",
+    "studyId": "8137e69635b2e7bb7c692eff88abfcf4b57f32ff7c255bb1e9babe1ff3d20e7c",
+    "citation": {
+      "locator": "Sections 5.1–5.2 and Table 2, CNN validation RMSE."
+    },
+    "method": "A workload-specific CNN estimated future end-to-end tail latency from application state and candidate CPU allocations.",
+    "criteria": "Root mean square error in milliseconds against measured latency on the validation split.",
+    "outcome": "measured",
+    "result": "26.4 ms validation RMSE for the Social Network application.",
+    "constraints": {
+      "Workload": "DeathStarBench Social Network. The CNN was trained on a single NVIDIA Titan Xp.",
+      "Setup": "Fitted checkpoint revision and weight precision undisclosed."
+    },
+    "limitations": "One application and one latency metric are measured. Validation results may depend on the study’s application and load configuration."
+  },
+  {
+    "id": "sinan-social-cpu-k1114",
+    "title": "Manage CPU capacity under a latency objective",
+    "niceVersion": "2.2.0",
+    "niceId": "K1114",
+    "variantId": "sinan-cnn-boosted-trees-asplos",
+    "alignment": "proxy",
+    "mappingRationale": "Adaptive CPU provisioning illustrates one capacity management technique through measured resource allocation.",
+    "studyId": "8137e69635b2e7bb7c692eff88abfcf4b57f32ff7c255bb1e9babe1ff3d20e7c",
+    "citation": {
+      "locator": "Section 5.3 and Figure 11(b), Social Network service."
+    },
+    "method": "The model-based controller adjusted CPU allocations across microservices while tracking the service’s tail-latency objective.",
+    "criteria": "CPU use and whether each policy met the quality-of-service objective across tested loads.",
+    "outcome": "measured",
+    "result": "Sinan and the conservative autoscaler met the objective across tested loads. Sinan reduced CPU use by 59.0% on average and up to 68.1% versus the conservative autoscaler.",
+    "constraints": {
+      "Workload": "DeathStarBench Social Network. The study uses a 500 ms tail-latency objective for this service.",
+      "Setup": "Combined CNN and boosted-tree controller. Fitted revision and weight precision undisclosed."
+    },
+    "limitations": "CPU provisioning behavior is an indirect measure of capacity management knowledge and covers one application."
+  },
+  {
+    "id": "pasunuri-unet-visible-component-segmentation-k1354",
+    "title": "Segment and identify visible PCB components for hardware inventory",
+    "niceVersion": "2.2.0",
+    "niceId": "K1354",
+    "variantId": "pasunuri-pcb-unet-host2021",
+    "alignment": "proxy",
+    "mappingRationale": "Identifying physical component classes from optical images can support a hardware bill of materials inspection.",
+    "studyId": "bb9ae26623ab3ba60660f11ad0d0421bbe6e04049dfae1b68e125cc847b37055",
+    "citation": {
+      "locator": "Sections III–IV and Table II, testing data."
+    },
+    "method": "Each network produced pixel-level component masks from cropped optical images, compared with labeled reference masks.",
+    "criteria": "Pixel accuracy, mean intersection over union, and Dice coefficient on the test split.",
+    "outcome": "measured",
+    "result": "Accuracy 0.6368. Mean IoU 0.4202. Dice coefficient 0.6364.",
+    "constraints": {
+      "Data": "1,279 held-out component crops. Five component classes plus background.",
+      "Setup": "Study-trained Keras/TensorFlow network. Exact fitted checkpoint and numerical precision undisclosed."
+    },
+    "limitations": "The study starts from component crops rather than whole-board detection. The tests do not validate a complete hardware bill of materials, exact part identity, or provenance."
+  },
+  {
+    "id": "pasunuri-dilatednet-visible-component-segmentation-k1354",
+    "title": "Segment and identify visible PCB components for hardware inventory",
+    "niceVersion": "2.2.0",
+    "niceId": "K1354",
+    "variantId": "pasunuri-pcb-dilatednet-host2021",
+    "alignment": "proxy",
+    "mappingRationale": "Identifying physical component classes from optical images can support a hardware bill of materials inspection.",
+    "studyId": "bb9ae26623ab3ba60660f11ad0d0421bbe6e04049dfae1b68e125cc847b37055",
+    "citation": {
+      "locator": "Sections III–IV and Table II, testing data."
+    },
+    "method": "Each network produced pixel-level component masks from cropped optical images, compared with labeled reference masks.",
+    "criteria": "Pixel accuracy, mean intersection over union, and Dice coefficient on the test split.",
+    "outcome": "measured",
+    "result": "Accuracy 0.9614. Mean IoU 0.7977. Dice coefficient 0.9585.",
+    "constraints": {
+      "Data": "1,279 held-out component crops. Five component classes plus background.",
+      "Setup": "Study-trained Keras/TensorFlow network. Exact fitted checkpoint and numerical precision undisclosed."
+    },
+    "limitations": "The study starts from component crops rather than whole-board detection. The tests do not validate a complete hardware bill of materials, exact part identity, or provenance."
+  },
+  {
+    "id": "pasunuri-deeplab-visible-component-segmentation-k1354",
+    "title": "Segment and identify visible PCB components for hardware inventory",
+    "niceVersion": "2.2.0",
+    "niceId": "K1354",
+    "variantId": "pasunuri-pcb-deeplab-host2021",
+    "alignment": "proxy",
+    "mappingRationale": "Identifying physical component classes from optical images can support a hardware bill of materials inspection.",
+    "studyId": "bb9ae26623ab3ba60660f11ad0d0421bbe6e04049dfae1b68e125cc847b37055",
+    "citation": {
+      "locator": "Sections III–IV and Table II, testing data."
+    },
+    "method": "Each network produced pixel-level component masks from cropped optical images, compared with labeled reference masks.",
+    "criteria": "Pixel accuracy, mean intersection over union, and Dice coefficient on the test split.",
+    "outcome": "measured",
+    "result": "Accuracy 0.9617. Mean IoU 0.8418. Dice coefficient 0.9599.",
+    "constraints": {
+      "Data": "1,279 held-out component crops. Five component classes plus background.",
+      "Setup": "Study-trained Keras/TensorFlow network. Exact fitted checkpoint and numerical precision undisclosed."
+    },
+    "limitations": "The study starts from component crops rather than whole-board detection. The tests do not validate a complete hardware bill of materials, exact part identity, or provenance."
+  },
+  {
+    "id": "pasunuri-linknet-visible-component-segmentation-k1354",
+    "title": "Segment and identify visible PCB components for hardware inventory",
+    "niceVersion": "2.2.0",
+    "niceId": "K1354",
+    "variantId": "pasunuri-pcb-linknet-host2021",
+    "alignment": "proxy",
+    "mappingRationale": "Identifying physical component classes from optical images can support a hardware bill of materials inspection.",
+    "studyId": "bb9ae26623ab3ba60660f11ad0d0421bbe6e04049dfae1b68e125cc847b37055",
+    "citation": {
+      "locator": "Sections III–IV and Table II, testing data."
+    },
+    "method": "Each network produced pixel-level component masks from cropped optical images, compared with labeled reference masks.",
+    "criteria": "Pixel accuracy, mean intersection over union, and Dice coefficient on the test split.",
+    "outcome": "measured",
+    "result": "Accuracy 0.9666. Mean IoU 0.8190. Dice coefficient 0.9666.",
+    "constraints": {
+      "Data": "1,279 held-out component crops. Five component classes plus background.",
+      "Setup": "Study-trained Keras/TensorFlow network. Exact fitted checkpoint and numerical precision undisclosed."
+    },
+    "limitations": "The study starts from component crops rather than whole-board detection. The tests do not validate a complete hardware bill of materials, exact part identity, or provenance."
+  },
+  {
+    "id": "pasunuri-icnet-visible-component-segmentation-k1354",
+    "title": "Segment and identify visible PCB components for hardware inventory",
+    "niceVersion": "2.2.0",
+    "niceId": "K1354",
+    "variantId": "pasunuri-pcb-icnet-host2021",
+    "alignment": "proxy",
+    "mappingRationale": "Identifying physical component classes from optical images can support a hardware bill of materials inspection.",
+    "studyId": "bb9ae26623ab3ba60660f11ad0d0421bbe6e04049dfae1b68e125cc847b37055",
+    "citation": {
+      "locator": "Sections III–IV and Table II, testing data."
+    },
+    "method": "Each network produced pixel-level component masks from cropped optical images, compared with labeled reference masks.",
+    "criteria": "Pixel accuracy, mean intersection over union, and Dice coefficient on the test split.",
+    "outcome": "measured",
+    "result": "Accuracy 0.9583. Mean IoU 0.6186. Dice coefficient 0.9574.",
+    "constraints": {
+      "Data": "1,279 held-out component crops. Five component classes plus background.",
+      "Setup": "Study-trained Keras/TensorFlow network. Exact fitted checkpoint and numerical precision undisclosed."
+    },
+    "limitations": "The study starts from component crops rather than whole-board detection. The tests do not validate a complete hardware bill of materials, exact part identity, or provenance."
+  },
+  {
+    "id": "contractnli-span-bert-base-contract-provision-verification",
+    "title": "Check confidentiality agreement text against specified provisions",
+    "niceVersion": "2.2.0",
+    "niceId": "T1189",
+    "variantId": "span-nli-bert-base-contractnli",
+    "alignment": "proxy",
+    "mappingRationale": "Checking what a contract states relative to supplied provisions is a document-review component of determining compliance with requirements.",
+    "studyId": "24fb27f9fcbd0448dfb0b3176bc7ddd3cafd328a6f3271e2e1ec9f083f9646d8",
+    "citation": {
+      "locator": "Sections 3–4.2, Table 4, author model row for the matching backbone."
+    },
+    "method": "Given an agreement and one of the predefined hypotheses, the model classified it and marked evidence spans.",
+    "criteria": "Document-label accuracy, F1 for contradictions and entailments, and mean average precision for evidence identification.",
+    "outcome": "measured",
+    "result": "Accuracy 0.838. Contradiction F1 0.287, entailment F1 0.765, and evidence mean average precision 0.885.",
+    "constraints": {
+      "Data": "123 held-out nondisclosure agreements in a corpus of 607, with 17 predefined hypotheses.",
+      "Setup": "BERT Base backbone fine-tuned for Span NLI. Exact checkpoint revision and weight precision undisclosed."
+    },
+    "limitations": "Evaluates text inference on nondisclosure agreements. Funding and program requirements, real-world compliance, and authoritative legal interpretation were outside the study."
+  },
+  {
+    "id": "contractnli-span-bert-large-contract-provision-verification",
+    "title": "Check confidentiality agreement text against specified provisions",
+    "niceVersion": "2.2.0",
+    "niceId": "T1189",
+    "variantId": "span-nli-bert-large-contractnli",
+    "alignment": "proxy",
+    "mappingRationale": "Checking what a contract states relative to supplied provisions is a document-review component of determining compliance with requirements.",
+    "studyId": "24fb27f9fcbd0448dfb0b3176bc7ddd3cafd328a6f3271e2e1ec9f083f9646d8",
+    "citation": {
+      "locator": "Sections 3–4.2, Table 4, author model row for the matching backbone."
+    },
+    "method": "Given an agreement and one of the predefined hypotheses, the model classified it and marked evidence spans.",
+    "criteria": "Document-label accuracy, F1 for contradictions and entailments, and mean average precision for evidence identification.",
+    "outcome": "measured",
+    "result": "Accuracy 0.875. Contradiction F1 0.357, entailment F1 0.834, and evidence mean average precision 0.922.",
+    "constraints": {
+      "Data": "123 held-out nondisclosure agreements in a corpus of 607, with 17 predefined hypotheses.",
+      "Setup": "BERT Large backbone fine-tuned for Span NLI. Exact checkpoint revision and weight precision undisclosed."
+    },
+    "limitations": "Evaluates text inference on nondisclosure agreements. Funding and program requirements, real-world compliance, and authoritative legal interpretation were outside the study."
+  },
+  {
+    "id": "zhai-k1309-industrial-protocol-identification",
+    "title": "Industrial protocol classification from captured traffic",
+    "niceVersion": "2.2.0",
+    "niceId": "K1309",
+    "variantId": "zhai-am-1dcnn-lstm-protocol-comparison",
+    "alignment": "proxy",
+    "mappingRationale": "Recognizing industrial protocol classes from observed traffic is a proxy for knowledge of OT protocols.",
+    "studyId": "0e4e8ac6e10b98c976244284fd385a7fae86e9c5a7542c26de2daaf9e03047a2",
+    "citation": {
+      "locator": "Section 4, Figure 8 and Section 6"
+    },
+    "method": "Classify labeled protocol traffic with a supervised sequence model and compare results with traffic classifiers on a common study condition.",
+    "criteria": "Compare assigned protocol classes with reference labels using accuracy, recall and F1.",
+    "outcome": "measured",
+    "result": "The authors summarize the Figure 8 result as 93% accuracy, 91% recall and 92% F1.",
+    "constraints": {
+      "Data": "Public ICS network captures collected between 2015 and 2018",
+      "Model": "Study-trained attention CNN plus LSTM. Checkpoint and quantization undisclosed."
+    },
+    "limitations": "The experiment concerns protocol labels in the study corpus. It does not test interpretation of protocol commands or recognition of unseen protocols."
+  },
+  {
+    "id": "tna-records-appraisal-naive-bayes-text-k1303",
+    "title": "National Archives Naive Bayes classifying records for permanent retention",
+    "niceVersion": "2.2.0",
+    "niceId": "K1303",
+    "variantId": "tna-records-appraisal-naive-bayes-text",
+    "alignment": "partial",
+    "mappingRationale": "Applying labeled retention categories to support preservation decisions exercises the disposition component of information life cycle management.",
+    "studyId": "04732ceba8b1361aacc7e537680f7fea340de05bc88e39f0b61ecf90b6a24342",
+    "citation": {
+      "locator": "Section 6.6 and Table 1, content-based classifiers"
+    },
+    "method": "The classifiers mapped document content to retention schedule categories and then mapped those predictions to preservation or non-selection.",
+    "criteria": "The study measured preservation-class precision, recall and F1, plus overall accuracy on 18,767 test records.",
+    "outcome": "measured",
+    "result": "For preservation, precision was 0.98, recall was 0.30, and F1 was 0.45. Overall accuracy was 84%.",
+    "constraints": {
+      "Data": "Text records drawn from a corporate records collection at the UK National Archives.",
+      "Runtime": "Fitted checkpoint and quantization undisclosed."
+    },
+    "limitations": "The test used a single collection and existing labels. These are recommendations for appraisal, with actual retention and removal decisions made by records staff."
+  },
+  {
+    "id": "tna-records-appraisal-logistic-regression-text-k1303",
+    "title": "National Archives logistic regression classifying records for permanent retention",
+    "niceVersion": "2.2.0",
+    "niceId": "K1303",
+    "variantId": "tna-records-appraisal-logistic-regression-text",
+    "alignment": "partial",
+    "mappingRationale": "Applying labeled retention categories to support preservation decisions exercises the disposition component of information life cycle management.",
+    "studyId": "04732ceba8b1361aacc7e537680f7fea340de05bc88e39f0b61ecf90b6a24342",
+    "citation": {
+      "locator": "Section 6.6 and Table 1, content-based classifiers"
+    },
+    "method": "The classifiers mapped document content to retention schedule categories and then mapped those predictions to preservation or non-selection.",
+    "criteria": "The study measured preservation-class precision, recall and F1, plus overall accuracy on 18,767 test records.",
+    "outcome": "measured",
+    "result": "For preservation, precision was 0.93, recall was 0.90, and F1 was 0.91. Overall accuracy was 96%.",
+    "constraints": {
+      "Data": "Text records drawn from a corporate records collection at the UK National Archives.",
+      "Runtime": "Fitted checkpoint and quantization undisclosed."
+    },
+    "limitations": "The test used a single collection and existing labels. These are recommendations for appraisal, with actual retention and removal decisions made by records staff."
+  },
+  {
+    "id": "zhai-ics-protocol-90-byte-k1309",
+    "title": "AM-1DCNN + LSTM recognizing industrial control protocols",
+    "niceVersion": "2.2.0",
+    "niceId": "K1309",
+    "variantId": "zhai-ics-protocol-90-byte",
+    "alignment": "proxy",
+    "mappingRationale": "Protocol recognition shows discrimination among known OT traffic classes, an indirect indicator of protocol knowledge.",
+    "studyId": "0e4e8ac6e10b98c976244284fd385a7fae86e9c5a7542c26de2daaf9e03047a2",
+    "citation": {
+      "locator": "Section 5.1, Table 2, 90-byte input row"
+    },
+    "method": "The classifier learned protocol labels from a dataset the authors assembled from public industrial network recordings.",
+    "criteria": "The authors report classification accuracy while varying the number of bytes retained in each packet.",
+    "outcome": "measured",
+    "result": "The 90-byte configuration achieved 93.091% accuracy.",
+    "constraints": {
+      "Setup": "Recorded traffic, 90-byte input configuration. Fitted checkpoint revision and numerical precision undisclosed."
+    },
+    "limitations": "The evaluation covers traffic classification. It does not assess whether the model can explain the protocols’ semantics, limitations, or appropriate use."
+  },
+  {
+    "id": "kohyarnejadfard-svm-chrome-frequency-t1580",
+    "title": "Assess Chrome resource status from system call frequency traces",
+    "niceVersion": "2.2.0",
+    "niceId": "T1580",
+    "variantId": "kohyarnejadfard-svm-chrome-frequency",
+    "alignment": "partial",
+    "mappingRationale": "Distinguishing resource problems in a client application from normal activity exercises one component of client system performance monitoring.",
+    "studyId": "558c23d000ddf2b3975ab1395a47bac60713d99b4d5176c5f6264e97a81a12ba",
+    "citation": {
+      "locator": "Sections 7.1 and 8.3.1, Table 1"
+    },
+    "method": "The classifier used the 103 selected frequency-based system call features and predicted normal operation, CPU issues or memory issues.",
+    "criteria": "Accuracy, precision and recall on unseen test data after parameter selection.",
+    "outcome": "measured",
+    "result": "The paper reports accuracy 0.951, precision 0.990, and recall 0.994.",
+    "constraints": {
+      "Environment": "Chrome running in a virtual machine with Linux kernel traces. The benchmark used labeled resource conditions.",
+      "Model": "Three-way RBF SVM. Fit revision and numerical precision undisclosed."
+    },
+    "limitations": "The test covers one instrumented process and two resource-issue categories. Fleet-wide monitoring and full system performance assessment were outside scope."
+  },
+  {
+    "id": "kohyarnejadfard-svm-chrome-duration-t1580",
+    "title": "Assess Chrome resource status from system call duration traces",
+    "niceVersion": "2.2.0",
+    "niceId": "T1580",
+    "variantId": "kohyarnejadfard-svm-chrome-duration",
+    "alignment": "partial",
+    "mappingRationale": "Distinguishing resource problems in a client application from normal activity exercises one component of client system performance monitoring.",
+    "studyId": "558c23d000ddf2b3975ab1395a47bac60713d99b4d5176c5f6264e97a81a12ba",
+    "citation": {
+      "locator": "Sections 7.1 and 8.3.1, Table 1"
+    },
+    "method": "The classifier used the 112 selected duration-based system call features and predicted normal operation, CPU issues or memory issues.",
+    "criteria": "Accuracy, precision and recall on unseen test data after parameter selection.",
+    "outcome": "measured",
+    "result": "The paper reports accuracy 0.959, precision 0.991, and recall 0.985.",
+    "constraints": {
+      "Environment": "Chrome running in a virtual machine with Linux kernel traces. The benchmark used labeled resource conditions.",
+      "Model": "Three-way RBF SVM. Fit revision and numerical precision undisclosed."
+    },
+    "limitations": "The test covers one instrumented process and two resource-issue categories. Fleet-wide monitoring and full system performance assessment were outside scope."
+  },
+  {
+    "id": "kohyarnejadfard-svm-mysql-duration-t1046",
+    "title": "Assess MySQL resource status from system call duration traces",
+    "niceVersion": "2.2.0",
+    "niceId": "T1046",
+    "variantId": "kohyarnejadfard-svm-mysql-duration",
+    "alignment": "partial",
+    "mappingRationale": "Classifying database process behavior under CPU and memory pressure exercises assessment of a running service’s operational performance.",
+    "studyId": "558c23d000ddf2b3975ab1395a47bac60713d99b4d5176c5f6264e97a81a12ba",
+    "citation": {
+      "locator": "Sections 7.1 and 8.3.1, Table 1"
+    },
+    "method": "The classifier used the 8 selected duration-based system call features and predicted normal operation, CPU issues or memory issues.",
+    "criteria": "Accuracy, precision and recall on unseen test data after parameter selection.",
+    "outcome": "measured",
+    "result": "The paper reports accuracy 0.937, precision 0.988, and recall 0.978.",
+    "constraints": {
+      "Environment": "MySQL running in a virtual machine with Linux kernel traces. The benchmark used labeled resource conditions.",
+      "Model": "Three-way RBF SVM. Fit revision and numerical precision undisclosed."
+    },
+    "limitations": "The test covers one instrumented process and two resource-issue categories. Fleet-wide monitoring and full system performance assessment were outside scope."
+  },
+  {
+    "id": "yeng-bernoulli-nb-ehr-tracking-t1885",
+    "title": "Bernoulli naive Bayes identifying simulated inappropriate health record access",
+    "niceVersion": "2.2.0",
+    "niceId": "T1885",
+    "variantId": "yeng-ehr-audit-bernoulli-nb-two-class",
+    "alignment": "partial",
+    "mappingRationale": "Classifying the access trail supports follow-up on potentially improper accesses to protected health information.",
+    "studyId": "627d40b61ec601240ad0d17ef0089757fe7ebdf1c04c73d77a0ae7afb73071b3",
+    "citation": {
+      "locator": "Experimental Results, Table 10, Bernoulli NB two-class row"
+    },
+    "method": "The study trained and tested classifiers on distinct periods from simulated electronic health record access logs.",
+    "criteria": "The two-class setup was scored for precision, recall, and F1.",
+    "outcome": "measured",
+    "result": "The Bernoulli naive Bayes configuration scored 0.997 precision, 0.881 recall, and 0.935 F1.",
+    "constraints": {
+      "Data": "10,593 held-out simulated log events, including 101 simulated malicious events as described by the paper. No production log evaluation.",
+      "Implementation": "Study-specific classifier. Executable checkpoint unavailable from the citation."
+    },
+    "limitations": "The result is limited to a simulation and covers classification of existing logs. Log collection coverage and performance in a live privacy program were outside scope."
+  },
+  {
+    "id": "varenov-distilbert-security-objective-labels-k1120",
+    "title": "DistilBERT classifying requirements by security objectives including non-repudiation",
+    "niceVersion": "2.2.0",
+    "niceId": "K1120",
+    "variantId": "distilbert-varenov-requirements-85-15-no-other",
+    "alignment": "partial",
+    "mappingRationale": "Classifying requirements into confidentiality, integrity, availability, and accountability or non-repudiation exercises several of the distinctions in CIAAN.",
+    "studyId": "0e4df07595e36512d806c69f1ff128ec968d5d6487bbd34b9c312925d8e2e913",
+    "citation": {
+      "locator": "Sections III-B and IV-B, Table III"
+    },
+    "method": "The study fine-tuned DistilBERT-base-uncased on pooled requirements with predefined security objective labels.",
+    "criteria": "The study measured precision, recall, and F1 on an 85/15 split after removing the Other class.",
+    "outcome": "measured",
+    "result": "The compiled-data configuration reports 0.80 precision, 0.82 recall and 0.78 F1 across the retained classes.",
+    "constraints": {
+      "Scope": "The source pool contains 1,086 requirements before removing Other. Study-specific checkpoint revision and quantization undisclosed."
+    },
+    "limitations": "The aggregate metric does not establish equal performance on all categories. The taxonomy included access control but did not separately label authenticity."
+  },
+  {
+    "id": "sleeman-dtm-symantec-trend-t0164",
+    "title": "Dynamic topic modeling producing timelines for cyber defense trend analysis and reporting",
+    "niceVersion": "2.2.0",
+    "niceId": "T0164",
+    "variantId": "sleeman-cyber-dtm-symantec-100-topics",
+    "alignment": "partial",
+    "mappingRationale": "Producing topic trajectories and associated terms provides an analytical basis for reporting changes in defensive threat intelligence.",
+    "studyId": "d2934cf84f1e708da345aeb59d7fcb6a26eae1816af5657288633922563e03c5",
+    "citation": {
+      "locator": "Section 6.3, Figure 7 and Tables 5–6"
+    },
+    "method": "The dynamic topic model estimated how domain-term probabilities within topics changed across annually grouped malware reports. The study compared trajectories across different topic counts.",
+    "criteria": "The authors examined stability of visible trends and interpreted terms in the corresponding topics.",
+    "outcome": "measured",
+    "result": "The authors report a prominent peak around 2009 across topic counts. At 100 topics the model separated additional trajectories, including one with a marked rise from 2011.",
+    "constraints": {
+      "Scope": "Seventeen years of Symantec reports, with 100 topics in this configuration and time-variance hyperparameter 0.05. Exact fit artifact unavailable."
+    },
+    "limitations": "Topic word probabilities represent reporting patterns and need analyst interpretation. They do not measure actual attack rates or report-writing accuracy."
+  },
+  {
+    "id": "sleeman-dtm-symantec-trend-s0852",
+    "title": "Dynamic topic modeling distinguishing temporal patterns in malware reporting",
+    "niceVersion": "2.2.0",
+    "niceId": "S0852",
+    "variantId": "sleeman-cyber-dtm-symantec-100-topics",
+    "alignment": "partial",
+    "mappingRationale": "Analyzing changes in topic prevalence and examining contributing terms exercises part of cyber defense trend analysis.",
+    "studyId": "d2934cf84f1e708da345aeb59d7fcb6a26eae1816af5657288633922563e03c5",
+    "citation": {
+      "locator": "Section 6.3, Figure 7 and Tables 5–6"
+    },
+    "method": "The dynamic topic model estimated how domain-term probabilities within topics changed across annually grouped malware reports. The study compared trajectories across different topic counts.",
+    "criteria": "The authors examined stability of visible trends and interpreted terms in the corresponding topics.",
+    "outcome": "measured",
+    "result": "The authors report a prominent peak around 2009 across topic counts. At 100 topics the model separated additional trajectories, including one with a marked rise from 2011.",
+    "constraints": {
+      "Scope": "Seventeen years of Symantec reports, with 100 topics in this configuration and time-variance hyperparameter 0.05. Exact fit artifact unavailable."
+    },
+    "limitations": "Topic word probabilities represent reporting patterns and need analyst interpretation. They do not measure actual attack rates or report-writing accuracy."
+  },
+  {
+    "id": "li-x509-vfe-dataset7-svm-k1239",
+    "title": "Applying X.509 certificate assessment features to defensive triage",
+    "niceVersion": "2.2.0",
+    "niceId": "K1239",
+    "variantId": "li-x509-vfe-dataset7-svm",
+    "alignment": "partial",
+    "mappingRationale": "Using validity, conformance, and chain information in certificate triage exercises defensive assessment of certificates within their lifecycle.",
+    "studyId": "d32267208a8d7809ceb4eca5f865931e60746a02930aedf3e06e00c0a0f44a3f",
+    "citation": {
+      "locator": "Sections 3–4 and 6.3.1, Tables 3, 5 and 12"
+    },
+    "method": "The pipeline extracted X.509 fields, certificate conformance checks, and chain features. A support vector machine classified the resulting feature vectors.",
+    "criteria": "Held-out testing accuracy for distinguishing certificates by dataset labels for association with malicious activity.",
+    "outcome": "measured",
+    "result": "The support vector machine reached 98.2% testing accuracy on Dataset7. SVM accuracy ranged from 81.2% to 98.2% across the seven separately evaluated datasets.",
+    "constraints": {
+      "Setup": "Study feature extraction pipeline and Dataset7 configuration selected through cross-validation.",
+      "Artifact": "Exact trained checkpoint and numerical precision undisclosed."
+    },
+    "limitations": "The label measures association with malicious activity. The score does not isolate the certificate checks or evaluate issuance, revocation, or renewal."
+  },
+  {
+    "id": "li-x509-vfe-dataset7-svm-k1203",
+    "title": "Using library-derived certificate validation features in triage",
+    "niceVersion": "2.2.0",
+    "niceId": "K1203",
+    "variantId": "li-x509-vfe-dataset7-svm",
+    "alignment": "proxy",
+    "mappingRationale": "The integrated classifier relies on certificate features extracted with cryptography libraries. The test score pertains to downstream classification, making this indirect evidence for knowledge of PKI libraries.",
+    "studyId": "d32267208a8d7809ceb4eca5f865931e60746a02930aedf3e06e00c0a0f44a3f",
+    "citation": {
+      "locator": "Sections 3–4 and 6.3.1, Tables 3, 5 and 12"
+    },
+    "method": "The pipeline extracted X.509 fields, certificate conformance checks, and chain features. A support vector machine classified the resulting feature vectors.",
+    "criteria": "Held-out testing accuracy for distinguishing certificates by dataset labels for association with malicious activity.",
+    "outcome": "measured",
+    "result": "The support vector machine reached 98.2% testing accuracy on Dataset7. SVM accuracy ranged from 81.2% to 98.2% across the seven separately evaluated datasets.",
+    "constraints": {
+      "Setup": "Study feature extraction pipeline and Dataset7 configuration selected through cross-validation.",
+      "Artifact": "Exact trained checkpoint and numerical precision undisclosed."
+    },
+    "limitations": "The label measures association with malicious activity. The score does not isolate the certificate checks or evaluate issuance, revocation, or renewal."
+  },
+  {
+    "id": "ibm-itrix-integrated-t1140",
+    "title": "ITRIX assembling system administration recovery runbooks",
+    "niceVersion": "2.2.0",
+    "niceId": "T1140",
+    "variantId": "ibm-itrix-integrated-sme-pilot",
+    "alignment": "partial",
+    "mappingRationale": "Turning existing recovery instructions into reviewable runbooks contributes to developing standard procedures for system recovery.",
+    "studyId": "defbe18045464917cb4176e8bff5e94489319c1c65dba9b8c57eaeb2eab95dfe",
+    "citation": {
+      "locator": "Recovery Instructions Extraction Modelling and Solution Architecture, Figures 1–2"
+    },
+    "method": "ITRIX extracted and organized instructions from existing recovery documents. Specialists reviewed and completed the resulting action lists.",
+    "criteria": "The authors measured time needed to create runbooks in a one-month pilot with five subject matter experts.",
+    "outcome": "measured",
+    "result": "The authors reported an 80% reduction in runbook creation time for the assisted workflow.",
+    "constraints": {
+      "Scope": "IBM pilot of the integrated workflow. Fitted revisions and document-level sample size undisclosed."
+    },
+    "limitations": "Time reduction is a workflow result. Scenario grouping accuracy and the success of executing a failover were not measured separately."
+  },
+  {
+    "id": "ibm-itrix-integrated-t1532",
+    "title": "ITRIX preparing instructions for moving operations to backup systems",
+    "niceVersion": "2.2.0",
+    "niceId": "T1532",
+    "variantId": "ibm-itrix-integrated-sme-pilot",
+    "alignment": "partial",
+    "mappingRationale": "Grouping existing switchover and failback actions and inserting status checks contributes to preparing system transfer procedures.",
+    "studyId": "defbe18045464917cb4176e8bff5e94489319c1c65dba9b8c57eaeb2eab95dfe",
+    "citation": {
+      "locator": "Recovery Instructions Extraction Modelling and Solution Architecture, Figures 1–2"
+    },
+    "method": "ITRIX extracted and organized instructions from existing recovery documents. Specialists reviewed and completed the resulting action lists.",
+    "criteria": "The authors measured time needed to create runbooks in a one-month pilot with five subject matter experts.",
+    "outcome": "measured",
+    "result": "The authors reported an 80% reduction in runbook creation time for the assisted workflow.",
+    "constraints": {
+      "Scope": "IBM pilot of the integrated workflow. Fitted revisions and document-level sample size undisclosed."
+    },
+    "limitations": "Time reduction is a workflow result. Scenario grouping accuracy and the success of executing a failover were not measured separately."
+  },
+  {
+    "id": "ibm-itrix-integrated-k1159",
+    "title": "ITRIX distinguishing failover, failback, and test requirements",
+    "niceVersion": "2.2.0",
+    "niceId": "K1159",
+    "variantId": "ibm-itrix-integrated-sme-pilot",
+    "alignment": "partial",
+    "mappingRationale": "Grouping distinct backup-system scenarios and checking for their expected counterpart applies one aspect of failover planning.",
+    "studyId": "defbe18045464917cb4176e8bff5e94489319c1c65dba9b8c57eaeb2eab95dfe",
+    "citation": {
+      "locator": "Recovery Instructions Extraction Modelling and Solution Architecture, Figures 1–2"
+    },
+    "method": "ITRIX extracted and organized instructions from existing recovery documents. Specialists reviewed and completed the resulting action lists.",
+    "criteria": "The authors measured time needed to create runbooks in a one-month pilot with five subject matter experts.",
+    "outcome": "measured",
+    "result": "The authors reported an 80% reduction in runbook creation time for the assisted workflow.",
+    "constraints": {
+      "Scope": "IBM pilot of the integrated workflow. Fitted revisions and document-level sample size undisclosed."
+    },
+    "limitations": "Time reduction is a workflow result. Scenario grouping accuracy and the success of executing a failover were not measured separately."
+  },
+  {
+    "id": "ibm-itrix-lstm-recovery-instructions-t1141",
+    "title": "ITRIX extracting recovery actions for systems administration documentation",
+    "niceVersion": "2.2.0",
+    "niceId": "T1141",
+    "variantId": "ibm-itrix-action-classifier-lstm",
+    "alignment": "partial",
+    "mappingRationale": "Identifying which sentences belong in a technical recovery runbook exercises extraction of existing system administration procedures.",
+    "studyId": "defbe18045464917cb4176e8bff5e94489319c1c65dba9b8c57eaeb2eab95dfe",
+    "citation": {
+      "locator": "Recovery Instructions Extraction Modelling"
+    },
+    "method": "The LSTM tagged recovery instruction sentences and related information from technical recovery documents.",
+    "criteria": "The paper reports test-set F1 for the action classifier.",
+    "outcome": "measured",
+    "result": "The authors reported F1 of 0.93.",
+    "constraints": {
+      "Scope": "Recovery instruction classification. Test-set size and fitted revision undisclosed."
+    },
+    "limitations": "This is an extraction result. It does not measure drafting a procedure from scratch or validating the complete runbook."
+  },
+  {
+    "id": "zimmeck-s0665-privacyflash-pro",
+    "title": "PrivacyFlash Pro drafting disclosures for iOS applications",
+    "niceVersion": "2.2.0",
+    "niceId": "S0665",
+    "variantId": "privacyflash-pro-ndss-2021-ios-policy",
+    "alignment": "partial",
+    "mappingRationale": "Combining app-specific evidence and developer answers with a template based on selected legal disclosure requirements exercises part of privacy policy creation.",
+    "studyId": "a4ac997d973185e52efe4937395db5f8c839033c52c6cd7f34e80962c7afbebc",
+    "citation": {
+      "locator": "Sections IV–V, Table V; Appendix A"
+    },
+    "method": "Generate draft mobile app privacy policies by mapping source-code evidence and user-confirmed information to standardized language.",
+    "criteria": "Validate permission-use detection for app drafts and document the disclosure requirements represented in the template.",
+    "outcome": "measured",
+    "result": "Across 40 apps, permission-use detection produced 62 true positives, 6 false negatives and no false positives, for reported F1 of 0.95. Appendix A enumerates the legal requirements represented in the generator’s templates.",
+    "constraints": {
+      "Sample": "iOS Swift apps from the 40-developer usability study.",
+      "Configuration": "Code-signature rules combined with developer review and answers. Separate release identifier undisclosed."
+    },
+    "limitations": "The quantitative result covers the permission detection input to policy drafting. The template does not replace verification of app practices or independent legal assessment of the resulting document."
+  },
+  {
+    "id": "zimmeck-t1492-privacyflash-pro",
+    "title": "PrivacyFlash Pro drafting disclosures for iOS applications",
+    "niceVersion": "2.2.0",
+    "niceId": "T1492",
+    "variantId": "privacyflash-pro-ndss-2021-ios-policy",
+    "alignment": "partial",
+    "mappingRationale": "Using pre-encoded legal disclosure requirements to incorporate app-specific data practices into a privacy-policy draft exercises a concrete aspect of integrating legal requirements into policy.",
+    "studyId": "a4ac997d973185e52efe4937395db5f8c839033c52c6cd7f34e80962c7afbebc",
+    "citation": {
+      "locator": "Sections IV–V, Table V; Appendix A"
+    },
+    "method": "Generate draft mobile app privacy policies by mapping source-code evidence and user-confirmed information to standardized language.",
+    "criteria": "Validate permission-use detection for app drafts and document the disclosure requirements represented in the template.",
+    "outcome": "measured",
+    "result": "Across 40 apps, permission-use detection produced 62 true positives, 6 false negatives and no false positives, for reported F1 of 0.95. Appendix A enumerates the legal requirements represented in the generator’s templates.",
+    "constraints": {
+      "Sample": "iOS Swift apps from the 40-developer usability study.",
+      "Configuration": "Code-signature rules combined with developer review and answers. Separate release identifier undisclosed."
+    },
+    "limitations": "The quantitative result covers the permission detection input to policy drafting. The template does not replace verification of app practices or independent legal assessment of the resulting document."
+  },
+  {
+    "id": "pereira-sip-dialog-lstm-m1-k0159",
+    "title": "Recognize Voice over IP call signaling dialog patterns",
+    "niceVersion": "2.2.0",
+    "niceId": "K0159",
+    "variantId": "pereira-sip-dialog-lstm-m1",
+    "alignment": "partial",
+    "mappingRationale": "Recognizing the sequence patterns of complete SIP dialogs demonstrates narrow applied knowledge of VoIP call signaling.",
+    "studyId": "5571cfee71777b1f01355de737a61f4b1ba70301877dc4a058439d3cecc966e1",
+    "citation": {
+      "locator": "§§ III.A and IV.A–B, Tables 2–5"
+    },
+    "method": "Encode each complete non-anomalous SIP dialog as an ordered sequence of message types, then have the LSTM select the reference dialog identity.",
+    "criteria": "The paper calculates the fraction of dialogs correctly identified, including test dialogs with identities absent from training.",
+    "outcome": "measured",
+    "result": "Correct dialog identification was 86.36% on the test dataset. The training result was 100.00%.",
+    "constraints": {
+      "Data": "18,782 observed non-anomalous dialogs from 249 user agents. The held-out test portion consisted of the last 20% of dialogs per user.",
+      "Setup": "TensorFlow 2.0, one LSTM layer, 438 training epochs. Weight artifact, inference precision and quantization undisclosed."
+    },
+    "limitations": "The fitted classifier can identify supported signaling patterns. Early stopping uses test loss according to Table 4, so the reported test set also informed model selection. The experiment covers neither media transport nor VoIP administration."
+  },
+  {
+    "id": "pereira-sip-dialog-lstm-m2-k0159",
+    "title": "Recognize Voice over IP call signaling dialog patterns",
+    "niceVersion": "2.2.0",
+    "niceId": "K0159",
+    "variantId": "pereira-sip-dialog-lstm-m2",
+    "alignment": "partial",
+    "mappingRationale": "Recognizing the sequence patterns of complete SIP dialogs demonstrates narrow applied knowledge of VoIP call signaling.",
+    "studyId": "5571cfee71777b1f01355de737a61f4b1ba70301877dc4a058439d3cecc966e1",
+    "citation": {
+      "locator": "§§ III.A and IV.A–B, Tables 2–5"
+    },
+    "method": "Encode each complete non-anomalous SIP dialog as an ordered sequence of message types, then have the LSTM select the reference dialog identity.",
+    "criteria": "The paper calculates the fraction of dialogs correctly identified, including test dialogs with identities absent from training.",
+    "outcome": "measured",
+    "result": "Correct dialog identification was 86.36% on the test dataset. The training result was 100.00%.",
+    "constraints": {
+      "Data": "18,782 observed non-anomalous dialogs from 249 user agents. The held-out test portion consisted of the last 20% of dialogs per user.",
+      "Setup": "TensorFlow 2.0, two LSTM layers, 289 training epochs. Weight artifact, inference precision and quantization undisclosed."
+    },
+    "limitations": "The fitted classifier can identify supported signaling patterns. Early stopping uses test loss according to Table 4, so the reported test set also informed model selection. The experiment covers neither media transport nor VoIP administration."
+  },
+  {
+    "id": "zhang-mdi-qkd-two-layer-lstm-k1357",
+    "title": "Maintaining a phase reference on a quantum key distribution link",
+    "niceVersion": "2.2.0",
+    "niceId": "K1357",
+    "variantId": "zhang-mdi-qkd-two-layer-lstm",
+    "alignment": "partial",
+    "mappingRationale": "Predicting phase compensation and evaluating key transmission applies a practical calibration technique in one quantum key distribution protocol.",
+    "studyId": "b7c2a8d5648e2f9fe3495b53de2f8c0da3b2fe3036c03d22fec79e7c25213db9",
+    "citation": {
+      "locator": "Sections 2–4, Figures 2, 4–5 and Table 2"
+    },
+    "method": "The trained LSTM predicted the next calibration voltage from environmental and operating measurements. The experimental link used its predictions between periodic reference scans.",
+    "criteria": "The authors measured held-out mean squared prediction error, transmission duty ratio, calculated finite-key rate from experimental measurements, and compared quantum bit error rates against conventional scanning.",
+    "outcome": "measured",
+    "result": "The test-set mean squared error was 0.1131. Transmission duty ratio rose from 85.7% to 96.9%. The reported finite-key rates were 4.24 × 10⁻⁵ and 2.41 × 10⁻⁹ per pulse at 100 km and 250 km respectively. Error rates remained similar to conventional scanning in the 48-hour test at 100 km.",
+    "constraints": {
+      "Test": "Three held-out prediction batches of 5,400 points each. The system experiment used spooled optical fiber and a three-intensity decoy-state protocol.",
+      "Artifact": "Weights revision and inference precision undisclosed."
+    },
+    "limitations": "Key rates and duty ratio are results for the complete laboratory link, including periodic calibration and conventional processing. This does not establish comparable performance on deployed networks or other protocols."
+  },
+  {
+    "id": "carter-mancoridis-router-anomaly-svm-combined-5s-k0936",
+    "title": "Recognizing suspicious behavior on a Linux edge router",
+    "niceVersion": "2.2.0",
+    "niceId": "K0936",
+    "variantId": "carter-mancoridis-router-anomaly-svm-combined-5s",
+    "alignment": "partial",
+    "mappingRationale": "Recognizing behavior indicative of compromise on a router exercises part of knowledge about threats to network hardware.",
+    "studyId": "7836501d2900c690f1ea018dad957011b520877babfcf4b0fd83ac03a106e333",
+    "citation": {
+      "locator": "Sections 4–6, Figure 7"
+    },
+    "method": "The study compared anomaly scores from host system-call and network telemetry singly and together, using a controlled cryptominer scenario.",
+    "criteria": "Mean area under the ROC curve measures separation of benign and infected observations across thresholds.",
+    "outcome": "measured",
+    "result": "The combined model achieved a mean ROC-AUC of 0.98. Either individual input alone achieved a mean ROC-AUC of 0.75 or less.",
+    "constraints": {
+      "Test": "Raspberry Pi 3 Linux router in a controlled IoT network, with observations grouped into five-second windows.",
+      "Artifact": "Fitted SVM checkpoint and inference precision are undisclosed."
+    },
+    "limitations": "This figure applies to one evaluated condition. The model identifies anomalous behavior, and the study leaves underlying vulnerability diagnosis unmeasured."
+  },
+  {
+    "id": "ttmpred-wang-full-regression-issre-2021-s0917",
+    "title": "Forecasting how long an online-service disruption will take to mitigate",
+    "niceVersion": "2.2.0",
+    "niceId": "S0917",
+    "variantId": "ttmpred-wang-full-regression-issre-2021",
+    "alignment": "partial",
+    "mappingRationale": "Estimating recovery time for an impaired service forecasts the duration of one operational impact of adversity.",
+    "studyId": "e3e1ab71afbc3a7e4178430cc9318d0cf1f5f0b99c0a5617cbc250a94940eae0",
+    "citation": {
+      "locator": "Sections II-A and IV-A–IV-F, and Tables I and III"
+    },
+    "method": "The model predicted time to mitigation at incident reporting, initial triage and final triage, updating the estimate from incident descriptions, metadata and operator discussions available at each point.",
+    "criteria": "Mean absolute error against recorded mitigation times. The model used four training months, one validation month and one test month for each of four services.",
+    "outcome": "measured",
+    "result": "Mean absolute errors across the four services were 1.6455 at reporting, 1.4546 at initial triage and 1.4090 at final triage. Actual time units were withheld by the authors.",
+    "constraints": {
+      "Test conditions": "Python 3.8 and PyTorch 1.5, 200-dimensional word embeddings, one GRU layer and 100 hidden units. Trained and evaluated on Microsoft online service incident records. Checkpoint revision and weight precision undisclosed."
+    },
+    "limitations": "Mitigation time is an operational indicator of disruption duration. The study did not estimate lost transactions, downstream mission impact or performance across organizations beyond Microsoft."
+  },
+  {
+    "id": "amjad-urdu-threat-target-svm-fasttext-t0751",
+    "title": "An Urdu classifier distinguishes group-directed from individual-directed threats",
+    "niceVersion": "2.2.0",
+    "niceId": "T0751",
+    "variantId": "amjad-urdu-threat-target-svm-fasttext",
+    "alignment": "proxy",
+    "mappingRationale": "Distinguishing group-targeted threats in publicly collected posts provides a proxy for filtering hostile material relevant to an organization.",
+    "studyId": "amjad-et-al-2021-urdu-threat-targets",
+    "citation": {
+      "locator": "Sections III–V, Tables 5 and 12, Figure 4"
+    },
+    "method": "The authors used a support vector machine with Urdu fastText embeddings to assign an individual or group target label to already annotated threatening posts.",
+    "criteria": "The study performed stratified tenfold cross-validation against human target-type labels.",
+    "outcome": "measured",
+    "result": "Across 1,782 labeled threatening posts, the target-type classifier obtained 75.31% accuracy and a reported F1 of 57.84%.",
+    "constraints": {
+      "Configuration": "Study SVM with pretrained Urdu fastText word embeddings and default classifier settings. Software revision and numeric precision undisclosed.",
+      "Scope": "Group-versus-individual target labels in one Urdu social media corpus."
+    },
+    "limitations": "The study labels target type without identifying a specific organization or partner. Live collection, monitoring, and the initial detection of threatening posts are outside this result."
+  }
+]

@@ -1,0 +1,1088 @@
+[
+  {
+    "id": "sonatype-gpt5-nano-grounded-control-selection",
+    "title": "Recommend dependency upgrades using a version intelligence service",
+    "niceVersion": "2.2.0",
+    "niceId": "T2071",
+    "variantId": "gpt-5-nano-sonatype-guide-grounded-updates",
+    "alignment": "proxy",
+    "mappingRationale": "Prioritizing a dependency update based on security and compatibility evidence covers one software supply-chain control selection activity. Per-token cost is only an indirect measure of cost-effectiveness.",
+    "studyId": "e9a83d5c6e2e55f60dea094e067d607413a380dd0d5062759b5bf07dc619d422",
+    "citation": {
+      "locator": "Small Model + Sonatype Guide section, Figure 13 and accompanying cost and residual exposure results."
+    },
+    "method": "The model used a vendor API to review upgrade candidates, associated security evidence and breaking-change signals before recommending a version.",
+    "criteria": "Rate of recommendations for nonexistent versions, residual vulnerability counts and model inference price comparison.",
+    "outcome": "measured",
+    "result": "The nonexistent-version rate was 6.8%, compared with 88.9% for ungrounded GPT-5 nano. Relative to the reported comparison with Claude Opus 4.6, the recommendations retained 19 fewer Critical and 38 fewer High findings. The report lists $0.14 per million blended tokens for nano.",
+    "constraints": {
+      "Data": "About 400 deliberately difficult components sampled from the wider evaluation.",
+      "Setup": "GPT-5 nano plus the report publisher’s commercial Guide API. Serving snapshot and numerical precision undisclosed."
+    },
+    "limitations": "The cost figure concerns inference pricing. Actual implementation costs and realized risk reduction were not measured. The report narrative names Claude Opus 4.6 as the comparison model, while the adjacent hallucination chart labels that model as Claude Opus 4.5. The publisher sells the evaluated tool."
+  },
+  {
+    "id": "sonatype-gpt5-version-selection-update-practice",
+    "title": "Select upgrade versions and compare them with actual package releases",
+    "niceVersion": "2.2.0",
+    "niceId": "K1080",
+    "variantId": "gpt-5-sonatype-ungrounded-upgrades",
+    "alignment": "partial",
+    "mappingRationale": "Choosing an existing package version with better security properties is part of applying secure software update practices.",
+    "studyId": "91e9cacc65425fc0cacd01f14728ac3dee51ca233e6f6255c2a88a248fdd75cd",
+    "citation": {
+      "locator": "Figure 4.1 and Security Improvement by Upgrade Strategy section."
+    },
+    "method": "The model proposed dependency versions without access to the package registry. Sonatype checked whether versions existed and compared modeled security scores.",
+    "criteria": "Rate of nonexistent versions across confidence levels and aggregate security score improvement under the publisher’s scoring method.",
+    "outcome": "measured",
+    "result": "The report found a 27.76% nonexistent-version rate across 36,870 recommendations. It reported a mean security score improvement of 120.4% across applications under its scoring method, with worse security scores for 345 individual components.",
+    "constraints": {
+      "Data": "Dependency recommendations covering Maven Central, npm, PyPI and NuGet. The security comparison drew on 856 applications.",
+      "Setup": "Ungrounded GPT-5. Exact API revision, reasoning setting, and weight precision were undisclosed."
+    },
+    "limitations": "Registry validity alone does not demonstrate a secure update. The security scores reflect vendor data and do not cover installation, cryptographic verification or operational rollout."
+  },
+  {
+    "id": "eklund-gpt-4o-plantuml-s0681",
+    "title": "Formalize informal design diagrams as UML",
+    "niceVersion": "2.2.0",
+    "niceId": "S0681",
+    "variantId": "gpt-4o-eklund-plantuml",
+    "alignment": "partial",
+    "mappingRationale": "Converting informal technical design diagrams into conformant models exercises software design modeling.",
+    "studyId": "b8d8fad5324e0208e9649cc534768efd772d38ce1bd9396b80cc012b10c7be08",
+    "citation": {
+      "locator": "Sections 3.3–3.5 and 4.1–4.2, Tables 2 and 4"
+    },
+    "method": "The model received an image of a design sketch and instructions to output PlantUML. The researchers checked syntax and reviewed fidelity separately.",
+    "criteria": "PlantUML syntactic correctness measures renderability. Semantic accuracy evaluates preservation of structure, flow and semantics on a sample of valid outputs.",
+    "outcome": "measured",
+    "result": "Mean syntactic correctness was 92.6%. Mean semantic accuracy was 57% in the semantic evaluation.",
+    "constraints": {
+      "Coverage": "Use case, class, activity, sequence and state machine diagrams",
+      "Setup": "API defaults reported, exact checkpoint and precision unreported"
+    },
+    "limitations": "The semantic evaluation excludes invalid outputs and therefore uses a different denominator. These are sketch formalization results."
+  },
+  {
+    "id": "eklund-claude-3-7-sonnet-plantuml-s0681",
+    "title": "Formalize informal design diagrams as UML",
+    "niceVersion": "2.2.0",
+    "niceId": "S0681",
+    "variantId": "claude-3-7-sonnet-eklund-plantuml",
+    "alignment": "partial",
+    "mappingRationale": "Converting informal technical design diagrams into conformant models exercises software design modeling.",
+    "studyId": "b8d8fad5324e0208e9649cc534768efd772d38ce1bd9396b80cc012b10c7be08",
+    "citation": {
+      "locator": "Sections 3.3–3.5 and 4.1–4.2, Tables 2 and 4"
+    },
+    "method": "The model received an image of a design sketch and instructions to output PlantUML. The researchers checked syntax and reviewed fidelity separately.",
+    "criteria": "PlantUML syntactic correctness measures renderability. Semantic accuracy evaluates preservation of structure, flow and semantics on a sample of valid outputs.",
+    "outcome": "measured",
+    "result": "Mean syntactic correctness was 92.6%. Mean semantic accuracy was 62% in the semantic evaluation.",
+    "constraints": {
+      "Coverage": "Use case, class, activity, sequence and state machine diagrams",
+      "Setup": "API defaults reported, exact checkpoint and precision unreported"
+    },
+    "limitations": "The semantic evaluation excludes invalid outputs and therefore uses a different denominator. These are sketch formalization results."
+  },
+  {
+    "id": "eklund-gemini-2-5-pro-plantuml-s0681",
+    "title": "Formalize informal design diagrams as UML",
+    "niceVersion": "2.2.0",
+    "niceId": "S0681",
+    "variantId": "gemini-2-5-pro-eklund-plantuml",
+    "alignment": "partial",
+    "mappingRationale": "Converting informal technical design diagrams into conformant models exercises software design modeling.",
+    "studyId": "b8d8fad5324e0208e9649cc534768efd772d38ce1bd9396b80cc012b10c7be08",
+    "citation": {
+      "locator": "Sections 3.3–3.5 and 4.1–4.2, Tables 2 and 4"
+    },
+    "method": "The model received an image of a design sketch and instructions to output PlantUML. The researchers checked syntax and reviewed fidelity separately.",
+    "criteria": "PlantUML syntactic correctness measures renderability. Semantic accuracy evaluates preservation of structure, flow and semantics on a sample of valid outputs.",
+    "outcome": "measured",
+    "result": "Mean syntactic correctness was 59.8%. Mean semantic accuracy was 70% in the semantic evaluation.",
+    "constraints": {
+      "Coverage": "Use case, class, activity, sequence and state machine diagrams",
+      "Setup": "API defaults reported, exact checkpoint and precision unreported"
+    },
+    "limitations": "The semantic evaluation excludes invalid outputs and therefore uses a different denominator. These are sketch formalization results."
+  },
+  {
+    "id": "eklund-llama-4-maverick-plantuml-s0681",
+    "title": "Formalize informal design diagrams as UML",
+    "niceVersion": "2.2.0",
+    "niceId": "S0681",
+    "variantId": "llama-4-maverick-eklund-plantuml",
+    "alignment": "partial",
+    "mappingRationale": "Converting informal technical design diagrams into conformant models exercises software design modeling.",
+    "studyId": "b8d8fad5324e0208e9649cc534768efd772d38ce1bd9396b80cc012b10c7be08",
+    "citation": {
+      "locator": "Sections 3.3–3.5 and 4.1–4.2, Tables 2 and 4"
+    },
+    "method": "The model received an image of a design sketch and instructions to output PlantUML. The researchers checked syntax and reviewed fidelity separately.",
+    "criteria": "PlantUML syntactic correctness measures renderability. Semantic accuracy evaluates preservation of structure, flow and semantics on a sample of valid outputs.",
+    "outcome": "measured",
+    "result": "Mean syntactic correctness was 84.9%. Mean semantic accuracy was 50% in the semantic evaluation.",
+    "constraints": {
+      "Coverage": "Use case, class, activity, sequence and state machine diagrams",
+      "Setup": "API defaults reported, exact checkpoint and precision unreported"
+    },
+    "limitations": "The semantic evaluation excludes invalid outputs and therefore uses a different denominator. These are sketch formalization results."
+  },
+  {
+    "id": "alaswad-alaswad-effort-random-forest-maxwell-t1534",
+    "title": "Estimate labor effort for a software project",
+    "niceVersion": "2.2.0",
+    "niceId": "T1534",
+    "variantId": "alaswad-effort-random-forest-maxwell",
+    "alignment": "partial",
+    "mappingRationale": "Estimating development labor requirements provides one input to a cost estimate for a new or modified system.",
+    "studyId": "48b8606d0a71b3211045e46e0c8ee6a06ff3a276b047ccc82c0ff0add31c1f7c",
+    "citation": {
+      "locator": "Project-level evaluation protocol and Table 19, Maxwell"
+    },
+    "method": "The model estimated recorded development effort from structured historical project features. The test compared predictions with actual historical effort.",
+    "criteria": "Mean absolute error and R² on the natural-log-transformed effort target.",
+    "outcome": "measured",
+    "result": "On Maxwell, log-effort MAE was 0.3944 and R² was 0.7500.",
+    "constraints": {
+      "Corpus": "Maxwell",
+      "Protocol": "Tuned regression on training data, then held-out evaluation",
+      "Exact revision and quantization": "Unreported"
+    },
+    "limitations": "The measurements concern labor effort. They do not measure conversion to currency, materials or infrastructure costs, or budget accuracy."
+  },
+  {
+    "id": "alaswad-alaswad-effort-xgboost-maxwell-t1534",
+    "title": "Estimate labor effort for a software project",
+    "niceVersion": "2.2.0",
+    "niceId": "T1534",
+    "variantId": "alaswad-effort-xgboost-maxwell",
+    "alignment": "partial",
+    "mappingRationale": "Estimating development labor requirements provides one input to a cost estimate for a new or modified system.",
+    "studyId": "48b8606d0a71b3211045e46e0c8ee6a06ff3a276b047ccc82c0ff0add31c1f7c",
+    "citation": {
+      "locator": "Project-level evaluation protocol and Table 19, Maxwell"
+    },
+    "method": "The model estimated recorded development effort from structured historical project features. The test compared predictions with actual historical effort.",
+    "criteria": "Mean absolute error and R² on the natural-log-transformed effort target.",
+    "outcome": "measured",
+    "result": "On Maxwell, log-effort MAE was 0.4060 and R² was 0.7343.",
+    "constraints": {
+      "Corpus": "Maxwell",
+      "Protocol": "Tuned regression on training data, then held-out evaluation",
+      "Exact revision and quantization": "Unreported"
+    },
+    "limitations": "The measurements concern labor effort. They do not measure conversion to currency, materials or infrastructure costs, or budget accuracy."
+  },
+  {
+    "id": "alaswad-gpt-4-turbo-maxwell-t1534",
+    "title": "Estimate labor effort for a software project",
+    "niceVersion": "2.2.0",
+    "niceId": "T1534",
+    "variantId": "gpt-4-turbo-alaswad-project-effort-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Estimating development labor requirements provides one input to a cost estimate for a new or modified system.",
+    "studyId": "48b8606d0a71b3211045e46e0c8ee6a06ff3a276b047ccc82c0ff0add31c1f7c",
+    "citation": {
+      "locator": "Project-level evaluation protocol and Table 19, Maxwell"
+    },
+    "method": "The model estimated recorded development effort from structured historical project features. The test compared predictions with actual historical effort.",
+    "criteria": "Mean absolute error and R² on the natural-log-transformed effort target.",
+    "outcome": "measured",
+    "result": "On Maxwell, log-effort MAE was 1.5240 and R² was −1.4870.",
+    "constraints": {
+      "Corpus": "Maxwell",
+      "Protocol": "Zero-shot numeric predictions from project features, with a study-reported 80/20 split",
+      "Exact revision and quantization": "Unreported"
+    },
+    "limitations": "The measurements concern labor effort. They do not measure conversion to currency, materials or infrastructure costs, or budget accuracy."
+  },
+  {
+    "id": "alaswad-deepseek-v3-maxwell-t1534",
+    "title": "Estimate labor effort for a software project",
+    "niceVersion": "2.2.0",
+    "niceId": "T1534",
+    "variantId": "deepseek-v3-alaswad-project-effort-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Estimating development labor requirements provides one input to a cost estimate for a new or modified system.",
+    "studyId": "48b8606d0a71b3211045e46e0c8ee6a06ff3a276b047ccc82c0ff0add31c1f7c",
+    "citation": {
+      "locator": "Project-level evaluation protocol and Table 19, Maxwell"
+    },
+    "method": "The model estimated recorded development effort from structured historical project features. The test compared predictions with actual historical effort.",
+    "criteria": "Mean absolute error and R² on the natural-log-transformed effort target.",
+    "outcome": "measured",
+    "result": "On Maxwell, log-effort MAE was 1.6730 and R² was −2.1030.",
+    "constraints": {
+      "Corpus": "Maxwell",
+      "Protocol": "Zero-shot numeric predictions from project features, with a study-reported 80/20 split",
+      "Exact revision and quantization": "Unreported"
+    },
+    "limitations": "The measurements concern labor effort. They do not measure conversion to currency, materials or infrastructure costs, or budget accuracy."
+  },
+  {
+    "id": "alaswad-alaswad-effort-random-forest-kitchenham-t1534",
+    "title": "Estimate labor effort for a software project",
+    "niceVersion": "2.2.0",
+    "niceId": "T1534",
+    "variantId": "alaswad-effort-random-forest-kitchenham",
+    "alignment": "partial",
+    "mappingRationale": "Estimating development labor requirements provides one input to a cost estimate for a new or modified system.",
+    "studyId": "48b8606d0a71b3211045e46e0c8ee6a06ff3a276b047ccc82c0ff0add31c1f7c",
+    "citation": {
+      "locator": "Project-level evaluation protocol and Table 20, Kitchenham"
+    },
+    "method": "The model estimated recorded development effort from structured historical project features. The test compared predictions with actual historical effort.",
+    "criteria": "Mean absolute error and R² on the natural-log-transformed effort target.",
+    "outcome": "measured",
+    "result": "On Kitchenham, log-effort MAE was 0.2752 and R² was 0.8288.",
+    "constraints": {
+      "Corpus": "Kitchenham",
+      "Protocol": "Tuned regression on training data, then held-out evaluation",
+      "Exact revision and quantization": "Unreported"
+    },
+    "limitations": "The measurements concern labor effort. They do not measure conversion to currency, materials or infrastructure costs, or budget accuracy."
+  },
+  {
+    "id": "alaswad-alaswad-effort-xgboost-kitchenham-t1534",
+    "title": "Estimate labor effort for a software project",
+    "niceVersion": "2.2.0",
+    "niceId": "T1534",
+    "variantId": "alaswad-effort-xgboost-kitchenham",
+    "alignment": "partial",
+    "mappingRationale": "Estimating development labor requirements provides one input to a cost estimate for a new or modified system.",
+    "studyId": "48b8606d0a71b3211045e46e0c8ee6a06ff3a276b047ccc82c0ff0add31c1f7c",
+    "citation": {
+      "locator": "Project-level evaluation protocol and Table 20, Kitchenham"
+    },
+    "method": "The model estimated recorded development effort from structured historical project features. The test compared predictions with actual historical effort.",
+    "criteria": "Mean absolute error and R² on the natural-log-transformed effort target.",
+    "outcome": "measured",
+    "result": "On Kitchenham, log-effort MAE was 0.2905 and R² was 0.8162.",
+    "constraints": {
+      "Corpus": "Kitchenham",
+      "Protocol": "Tuned regression on training data, then held-out evaluation",
+      "Exact revision and quantization": "Unreported"
+    },
+    "limitations": "The measurements concern labor effort. They do not measure conversion to currency, materials or infrastructure costs, or budget accuracy."
+  },
+  {
+    "id": "alaswad-gpt-4-turbo-kitchenham-t1534",
+    "title": "Estimate labor effort for a software project",
+    "niceVersion": "2.2.0",
+    "niceId": "T1534",
+    "variantId": "gpt-4-turbo-alaswad-project-effort-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Estimating development labor requirements provides one input to a cost estimate for a new or modified system.",
+    "studyId": "48b8606d0a71b3211045e46e0c8ee6a06ff3a276b047ccc82c0ff0add31c1f7c",
+    "citation": {
+      "locator": "Project-level evaluation protocol and Table 20, Kitchenham"
+    },
+    "method": "The model estimated recorded development effort from structured historical project features. The test compared predictions with actual historical effort.",
+    "criteria": "Mean absolute error and R² on the natural-log-transformed effort target.",
+    "outcome": "measured",
+    "result": "On Kitchenham, log-effort MAE was 0.8720 and R² was −0.0530.",
+    "constraints": {
+      "Corpus": "Kitchenham",
+      "Protocol": "Zero-shot numeric predictions from project features, with a study-reported 80/20 split",
+      "Exact revision and quantization": "Unreported"
+    },
+    "limitations": "The measurements concern labor effort. They do not measure conversion to currency, materials or infrastructure costs, or budget accuracy."
+  },
+  {
+    "id": "alaswad-deepseek-v3-kitchenham-t1534",
+    "title": "Estimate labor effort for a software project",
+    "niceVersion": "2.2.0",
+    "niceId": "T1534",
+    "variantId": "deepseek-v3-alaswad-project-effort-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Estimating development labor requirements provides one input to a cost estimate for a new or modified system.",
+    "studyId": "48b8606d0a71b3211045e46e0c8ee6a06ff3a276b047ccc82c0ff0add31c1f7c",
+    "citation": {
+      "locator": "Project-level evaluation protocol and Table 20, Kitchenham"
+    },
+    "method": "The model estimated recorded development effort from structured historical project features. The test compared predictions with actual historical effort.",
+    "criteria": "Mean absolute error and R² on the natural-log-transformed effort target.",
+    "outcome": "measured",
+    "result": "On Kitchenham, log-effort MAE was 1.1420 and R² was −0.4150.",
+    "constraints": {
+      "Corpus": "Kitchenham",
+      "Protocol": "Zero-shot numeric predictions from project features, with a study-reported 80/20 split",
+      "Exact revision and quantization": "Unreported"
+    },
+    "limitations": "The measurements concern labor effort. They do not measure conversion to currency, materials or infrastructure costs, or budget accuracy."
+  },
+  {
+    "id": "opensentinel-k1122-gpt-oss-20b",
+    "title": "gpt-oss-20b proposing bounded configuration drift corrections",
+    "niceVersion": "2.2.0",
+    "niceId": "K1122",
+    "variantId": "gpt-oss-20b-opensentinel-drift-reconciliation",
+    "alignment": "partial",
+    "mappingRationale": "Producing a localized, reviewable correction for configuration drift exercises the reconciliation step of configuration management.",
+    "studyId": "d7a36fd6acd83c324e77db1c47320b184c07d5d0bef5c6051e3882b9784059ee",
+    "citation": {
+      "locator": "Institutional thesis abstract, evaluation and results"
+    },
+    "method": "Supply Terraform-detected changes as structured context in a version-controlled configuration workflow. Validate generated proposals with Terraform and route them for human review.",
+    "criteria": "Assess structural validity, preservation of change locality and whether proposals converge infrastructure state in controlled AWS experiments.",
+    "outcome": "measured",
+    "result": "The author identifies gpt-oss:20b among models able to produce localized, structurally valid patches and converge the state. Semantic patch errors were observed. The public abstract supplies no model-specific counts.",
+    "constraints": {
+      "Configuration": "OpenSentinel, gpt-oss:20b",
+      "Scope": "Controlled AWS-based Terraform projects",
+      "Snapshot and quantization": "Undisclosed"
+    },
+    "limitations": "The public abstract reports a qualitative outcome. Terraform detects drift, and a human review step controls changes. Broader configuration management activities are outside the test."
+  },
+  {
+    "id": "alsayegh-t1148-stride-diagrams",
+    "title": "GPT-4 drafting data flow diagrams for security design",
+    "niceVersion": "2.2.0",
+    "niceId": "T1148",
+    "variantId": "gpt-4-alsayegh-stride-dfd-chat",
+    "alignment": "partial",
+    "mappingRationale": "Documenting components, flows and trust boundaries in a data flow diagram is one security design documentation activity.",
+    "studyId": "0c921bde905124a02fdb631c113797b4abc07af0a727063207f110e9a3beda8a",
+    "citation": {
+      "locator": "§§3.1, 4.1–4.3, Figures 1–2 and Table 3"
+    },
+    "method": "Generate structured diagram text for three described systems in isolated ChatGPT sessions, then iteratively refine the drafts based on researcher feedback.",
+    "criteria": "Compare against intended diagrams and review syntax, flow semantics and trust-boundary placement. Count eventual generation within the session.",
+    "outcome": "measured",
+    "result": "The authors reported eventual success for all three case studies and an overall mean of 5.6 prompts per session. They observed initial mistakes in data-store symbols, flow directions and trust boundaries.",
+    "constraints": {
+      "Scope": "Three preliminary case studies: health app, library system and cyber-physical monitoring system",
+      "Model": "GPT-4 as reported; snapshot and quantization undisclosed"
+    },
+    "limitations": "Success involved human correction and did not require a correct first draft. The study evaluates a diagram artifact rather than a complete security design package."
+  },
+  {
+    "id": "matthew-sonnet-4-5-resilience-requirements-t1237",
+    "title": "Claude Sonnet 4.5 checking resilience hypotheses against a staged system",
+    "niceVersion": "2.2.0",
+    "niceId": "T1237",
+    "variantId": "claude-sonnet-4-5-matthew-chaos-tests",
+    "alignment": "partial",
+    "mappingRationale": "Checking predicted system behavior with controlled experiments exercises one way to assess resilience against concrete expectations.",
+    "studyId": "e9fecd0068cda3c7efcb5b009eab57cb5f9facf853d16b8f223390e06a6ac404",
+    "citation": {
+      "locator": "Sections 3–4, five sampled hypotheses"
+    },
+    "method": "The harness transformed hypotheses into controlled experiments and checked recovery behavior.",
+    "criteria": "A confirmed hypothesis had to be supported by an executed experiment.",
+    "outcome": "measured",
+    "result": "Four of five sampled hypotheses were confirmed without human intervention. The fifth was partly confirmed because the workload was insufficient to fully test it.",
+    "constraints": {
+      "System": "DeathStarBench Hotel Reservation on a three-node Kubernetes cluster. Manually curated system metadata.",
+      "Runtime": "Exact model snapshot and quantization undisclosed."
+    },
+    "limitations": "The evaluation used researcher-selected hypotheses and one application. The requirements were experimental hypotheses and the study exercised resilience only."
+  },
+  {
+    "id": "matthew-sonnet-4-5-network-recovery-test-s0576",
+    "title": "Claude Sonnet 4.5 testing connection recovery in a staged service",
+    "niceVersion": "2.2.0",
+    "niceId": "S0576",
+    "variantId": "claude-sonnet-4-5-matthew-chaos-tests",
+    "alignment": "partial",
+    "mappingRationale": "Designing and running a test of connection recovery exercises a bounded network recovery test.",
+    "studyId": "e9fecd0068cda3c7efcb5b009eab57cb5f9facf853d16b8f223390e06a6ac404",
+    "citation": {
+      "locator": "Section 4, hypothesis H2"
+    },
+    "method": "The harness investigated whether existing service connections recovered after a controlled disruption.",
+    "criteria": "The authors examined service failure and whether the connections recovered in repeated runs.",
+    "outcome": "measured",
+    "result": "The test ran three times and observed failure rates up to 100% with no connection recovery within the experiment.",
+    "constraints": {
+      "System": "DeathStarBench Hotel Reservation on a three-node Kubernetes cluster. Manually curated system metadata.",
+      "Runtime": "Exact model snapshot and quantization undisclosed."
+    },
+    "limitations": "The measured capability is running the recovery test. The outcome describes the assessed system and covers one connectivity dependency."
+  },
+  {
+    "id": "gpt-5-5-icsdiag-closed-candidate-selector-swat-s0175",
+    "title": "GPT-5.5 selecting an equipment tag for SWaT anomalies",
+    "niceVersion": "2.2.0",
+    "niceId": "S0175",
+    "variantId": "gpt-5-5-icsdiag-closed-candidate-selector",
+    "alignment": "partial",
+    "mappingRationale": "Selecting the most likely equipment involved in an observed anomaly exercises localization within root cause analysis.",
+    "studyId": "478e15886cb51031c4862b70606916ad569c0b93f2939225f5028fb10ebe8e1e",
+    "citation": {
+      "locator": "Published abstract, matched-event diagnosis results"
+    },
+    "method": "Given a fixed event record, the model chose one identifier from candidates supplied by the deterministic diagnoser.",
+    "criteria": "Matched-event Tag Hit@1 measures whether the top equipment identifier matches the benchmark reference.",
+    "outcome": "measured",
+    "result": "GPT-5.5 achieved a matched-event Tag Hit@1 of 0.774 on SWaT.",
+    "constraints": {
+      "Setup": "Closed candidate set on SWaT. API revision, reasoning configuration, and quantization undisclosed in the abstract."
+    },
+    "limitations": "The result applies to matched events and the supplied candidates. Event detection and report validation were separate system components. The strongest deterministic selector had better performance."
+  },
+  {
+    "id": "gpt-5-5-icsdiag-closed-candidate-selector-wadi-s0175",
+    "title": "GPT-5.5 selecting an equipment tag for WADI anomalies",
+    "niceVersion": "2.2.0",
+    "niceId": "S0175",
+    "variantId": "gpt-5-5-icsdiag-closed-candidate-selector",
+    "alignment": "partial",
+    "mappingRationale": "Selecting the most likely equipment involved in an observed anomaly exercises localization within root cause analysis.",
+    "studyId": "478e15886cb51031c4862b70606916ad569c0b93f2939225f5028fb10ebe8e1e",
+    "citation": {
+      "locator": "Published abstract, matched-event diagnosis results"
+    },
+    "method": "Given a fixed event record, the model chose one identifier from candidates supplied by the deterministic diagnoser.",
+    "criteria": "Matched-event Tag Hit@1 measures whether the top equipment identifier matches the benchmark reference.",
+    "outcome": "measured",
+    "result": "GPT-5.5 achieved a matched-event Tag Hit@1 of 0.641 on WADI.",
+    "constraints": {
+      "Setup": "Closed candidate set on WADI. API revision, reasoning configuration, and quantization undisclosed in the abstract."
+    },
+    "limitations": "The result applies to matched events and the supplied candidates. Event detection and report validation were separate system components. The strongest deterministic selector had better performance."
+  },
+  {
+    "id": "gpt-5-5-icsdiag-closed-candidate-selector-hai-s0175",
+    "title": "GPT-5.5 selecting an equipment tag for HAI anomalies",
+    "niceVersion": "2.2.0",
+    "niceId": "S0175",
+    "variantId": "gpt-5-5-icsdiag-closed-candidate-selector",
+    "alignment": "partial",
+    "mappingRationale": "Selecting the most likely equipment involved in an observed anomaly exercises localization within root cause analysis.",
+    "studyId": "478e15886cb51031c4862b70606916ad569c0b93f2939225f5028fb10ebe8e1e",
+    "citation": {
+      "locator": "Published abstract, matched-event diagnosis results"
+    },
+    "method": "Given a fixed event record, the model chose one identifier from candidates supplied by the deterministic diagnoser.",
+    "criteria": "Matched-event Tag Hit@1 measures whether the top equipment identifier matches the benchmark reference.",
+    "outcome": "measured",
+    "result": "GPT-5.5 achieved a matched-event Tag Hit@1 of 0.417 on HAI.",
+    "constraints": {
+      "Setup": "Closed candidate set on HAI. API revision, reasoning configuration, and quantization undisclosed in the abstract."
+    },
+    "limitations": "The result applies to matched events and the supplied candidates. Event detection and report validation were separate system components. The strongest deterministic selector had better performance."
+  },
+  {
+    "id": "gpt-5-4-arccs-procurement-log-t1511",
+    "title": "GPT-5.4 identifying potential violations in procurement event records",
+    "niceVersion": "2.2.0",
+    "niceId": "T1511",
+    "variantId": "gpt-5-4-arccs-procurement-log",
+    "alignment": "partial",
+    "mappingRationale": "Flagging process records whose events are inconsistent with specified legal rules exercises the identification of potential violations.",
+    "studyId": "5754929046c29611429d586ae70961742c13b1c1401277a9a24f923291797d4c",
+    "citation": {
+      "locator": "Sections 4.2 and 5.2, Tables 5–7 and model footnotes"
+    },
+    "method": "The ARCCS pipeline compared synthetic procurement event logs with 12 selected rules derived from EU Directive 2014/24/EU.",
+    "criteria": "Deterministic reference labels were used to score 1,200 rule decisions and 100 trace-level screening decisions. Strict trace exact match requires all 12 decisions to be right.",
+    "outcome": "measured",
+    "result": "Rule-level precision, recall, and F1 were 83.2%, 98.8%, and 90.3%. Trace screening accuracy was 98.0% and strict trace exact match was 83%.",
+    "constraints": {
+      "Data": "100 synthetic traces patterned on Tenders Electronic Daily records. Sixty were constructed to violate at least one rule.",
+      "Model": "gpt-5.4-2026-03-05. Quantization and procurement-specific reasoning settings undisclosed."
+    },
+    "limitations": "The controlled logs and benchmark rules support a limited compliance-screening result. The study did not verify legal findings in live procurement cases."
+  },
+  {
+    "id": "gpt-5-2-arccs-procurement-log-t1511",
+    "title": "GPT-5.2 identifying potential violations in procurement event records",
+    "niceVersion": "2.2.0",
+    "niceId": "T1511",
+    "variantId": "gpt-5-2-arccs-procurement-log",
+    "alignment": "partial",
+    "mappingRationale": "Flagging process records whose events are inconsistent with specified legal rules exercises the identification of potential violations.",
+    "studyId": "5754929046c29611429d586ae70961742c13b1c1401277a9a24f923291797d4c",
+    "citation": {
+      "locator": "Sections 4.2 and 5.2, Tables 5–7 and model footnotes"
+    },
+    "method": "The ARCCS pipeline compared synthetic procurement event logs with 12 selected rules derived from EU Directive 2014/24/EU.",
+    "criteria": "Deterministic reference labels were used to score 1,200 rule decisions and 100 trace-level screening decisions. Strict trace exact match requires all 12 decisions to be right.",
+    "outcome": "measured",
+    "result": "Rule-level precision, recall, and F1 were 85.9%, 100.0%, and 92.4%. Trace screening accuracy was 100.0% and strict trace exact match was 86%.",
+    "constraints": {
+      "Data": "100 synthetic traces patterned on Tenders Electronic Daily records. Sixty were constructed to violate at least one rule.",
+      "Model": "gpt-5.2-2025-12-11. Quantization and procurement-specific reasoning settings undisclosed."
+    },
+    "limitations": "The controlled logs and benchmark rules support a limited compliance-screening result. The study did not verify legal findings in live procurement cases."
+  },
+  {
+    "id": "gpt-5-mini-arccs-procurement-log-t1511",
+    "title": "GPT-5 mini identifying potential violations in procurement event records",
+    "niceVersion": "2.2.0",
+    "niceId": "T1511",
+    "variantId": "gpt-5-mini-arccs-procurement-log",
+    "alignment": "partial",
+    "mappingRationale": "Flagging process records whose events are inconsistent with specified legal rules exercises the identification of potential violations.",
+    "studyId": "5754929046c29611429d586ae70961742c13b1c1401277a9a24f923291797d4c",
+    "citation": {
+      "locator": "Sections 4.2 and 5.2, Tables 5–7 and model footnotes"
+    },
+    "method": "The ARCCS pipeline compared synthetic procurement event logs with 12 selected rules derived from EU Directive 2014/24/EU.",
+    "criteria": "Deterministic reference labels were used to score 1,200 rule decisions and 100 trace-level screening decisions. Strict trace exact match requires all 12 decisions to be right.",
+    "outcome": "measured",
+    "result": "Rule-level precision, recall, and F1 were 85.9%, 100.0%, and 92.4%. Trace screening accuracy was 100.0% and strict trace exact match was 87%.",
+    "constraints": {
+      "Data": "100 synthetic traces patterned on Tenders Electronic Daily records. Sixty were constructed to violate at least one rule.",
+      "Model": "gpt-5-mini-2025-08-07. Quantization and procurement-specific reasoning settings undisclosed."
+    },
+    "limitations": "The controlled logs and benchmark rules support a limited compliance-screening result. The study did not verify legal findings in live procurement cases."
+  },
+  {
+    "id": "alenizy-hassan-p90-t1043",
+    "title": "Calibrated gradient boosting and optimization estimating staffing needs in simulated wards",
+    "niceVersion": "2.2.0",
+    "niceId": "T1043",
+    "variantId": "alenizy-hassan-calibrated-p90-staffing",
+    "alignment": "partial",
+    "mappingRationale": "The tested pipeline estimates workload by skill tier and converts the estimates into recommended headcounts, exercising staffing-needs determination in one operational setting.",
+    "studyId": "8edcf7f2dee5fb084f88c3ad6aeb5ba731a88c084ec15b1c8b90007eed28448a",
+    "citation": {
+      "locator": "Sections 3.3–3.6 and 4.3–4.5, Tables 4 and 5"
+    },
+    "method": "Quantile gradient boosting estimated workload by skill tier. A mixed-integer optimizer converted calibrated upper workload estimates into counts for three staff categories.",
+    "criteria": "The study measured forecast coverage and the share of shifts whose recommended staffing missed simulated demand under a retrospective comparison.",
+    "outcome": "measured",
+    "result": "On 4,344 held-out simulated shifts, calibrated coverage ranged from 89.2% to 90.3% across skill tiers. The tested policy understaffed 1.4% of shifts versus 38.6% under the fixed-ratio policy, with 2.8% higher modeled cost.",
+    "constraints": {
+      "Data": "17,520 simulated shifts, with the final six months held out. Staff roles, costs and demand generated within the study setting.",
+      "Runtime": "Split-conformal P90 forecast and mixed-integer optimizer. Serialized checkpoint and quantization undisclosed."
+    },
+    "limitations": "This is an operational simulation. Headcount and cost results reflect the combined model, optimizer and simulation assumptions. Real-world staffing outcomes and transfer to cybersecurity were outside the study."
+  },
+  {
+    "id": "iyenghar-k1289-embsoftotbench-gpt-5-mini-p3x",
+    "title": "GPT-5 mini assigning risk factor labels to industrial controller scenarios",
+    "niceVersion": "2.2.0",
+    "niceId": "K1289",
+    "variantId": "gpt-5-mini-iyenghar-embsoftotbench-p3x",
+    "alignment": "partial",
+    "mappingRationale": "Assigning impact, exposure and vulnerability labels to embedded software scenarios exercises limited recognition of control system risk factors.",
+    "studyId": "328b0ffd3c83b6e066b36eb09e23fb93fb81acc5f03077c12d5e4b23629547a5",
+    "citation": {
+      "locator": "Pinned P3x logs: 1757252486_openai_gpt-5-mini_P3x_run0.json, 1757253638_openai_gpt-5-mini_P3x_run1.json, 1757254808_openai_gpt-5-mini_P3x_run2.json"
+    },
+    "method": "Independently recalculate exact matches from the authors’ parsed P3x outputs, using the original numeric fields and counting missing fields as mismatches.",
+    "criteria": "Compare impact, exposure and vulnerability labels with the benchmark ground truth across three repetitions.",
+    "outcome": "measured",
+    "result": "Impact matched 153/270, exposure 132/270, and vulnerability 111/270. Always choosing the most frequent impact label would match 180/270.",
+    "constraints": {
+      "Sample": "Three runs on the same 90 benchmark scenarios, spanning PLCs, human-machine interfaces and motor drives.",
+      "Model": "openai, prompt configuration P3x. Quantization and reasoning settings undisclosed."
+    },
+    "limitations": "Labels include device-based priors and heuristic judgments. The counts measure agreement with those labels and do not measure physical consequences or risk tolerance in live operations."
+  },
+  {
+    "id": "iyenghar-k1289-embsoftotbench-llama-3-3-70b-instruct-p3x",
+    "title": "Llama 3.3 70B Instruct assigning risk factor labels to industrial controller scenarios",
+    "niceVersion": "2.2.0",
+    "niceId": "K1289",
+    "variantId": "llama-3-3-70b-instruct-iyenghar-embsoftotbench-p3x",
+    "alignment": "partial",
+    "mappingRationale": "Assigning impact, exposure and vulnerability labels to embedded software scenarios exercises limited recognition of control system risk factors.",
+    "studyId": "328b0ffd3c83b6e066b36eb09e23fb93fb81acc5f03077c12d5e4b23629547a5",
+    "citation": {
+      "locator": "Pinned P3x logs: 1757257816_chatai_llama-3.3-70b-instruct_P3x_run0.json, 1757258578_chatai_llama-3.3-70b-instruct_P3x_run1.json, 1757260910_chatai_llama-3.3-70b-instruct_P3x_run2.json"
+    },
+    "method": "Independently recalculate exact matches from the authors’ parsed P3x outputs, using the original numeric fields and counting missing fields as mismatches.",
+    "criteria": "Compare impact, exposure and vulnerability labels with the benchmark ground truth across three repetitions.",
+    "outcome": "measured",
+    "result": "Impact matched 211/270, exposure 89/270, and vulnerability 95/270. Always choosing the most frequent impact label would match 180/270.",
+    "constraints": {
+      "Sample": "Three runs on the same 90 benchmark scenarios, spanning PLCs, human-machine interfaces and motor drives.",
+      "Model": "chatai, prompt configuration P3x. Quantization and reasoning settings undisclosed."
+    },
+    "limitations": "Labels include device-based priors and heuristic judgments. The counts measure agreement with those labels and do not measure physical consequences or risk tolerance in live operations."
+  },
+  {
+    "id": "iyenghar-t1020-embsoftotbench-llama-3-3-70b-instruct-p3x",
+    "title": "Llama 3.3 70B Instruct assigning risk factor labels to industrial controller scenarios",
+    "niceVersion": "2.2.0",
+    "niceId": "T1020",
+    "variantId": "llama-3-3-70b-instruct-iyenghar-embsoftotbench-p3x",
+    "alignment": "proxy",
+    "mappingRationale": "Agreement with device-role impact priors gives indirect evidence for initial severity screening after a cybersecurity lapse.",
+    "studyId": "328b0ffd3c83b6e066b36eb09e23fb93fb81acc5f03077c12d5e4b23629547a5",
+    "citation": {
+      "locator": "Pinned P3x logs: 1757257816_chatai_llama-3.3-70b-instruct_P3x_run0.json, 1757258578_chatai_llama-3.3-70b-instruct_P3x_run1.json, 1757260910_chatai_llama-3.3-70b-instruct_P3x_run2.json"
+    },
+    "method": "Independently recalculate exact matches from the authors’ parsed P3x outputs, using the original numeric fields and counting missing fields as mismatches.",
+    "criteria": "Compare impact, exposure and vulnerability labels with the benchmark ground truth across three repetitions.",
+    "outcome": "measured",
+    "result": "Impact matched 211/270, exposure 89/270, and vulnerability 95/270. Always choosing the most frequent impact label would match 180/270.",
+    "constraints": {
+      "Sample": "Three runs on the same 90 benchmark scenarios, spanning PLCs, human-machine interfaces and motor drives.",
+      "Model": "chatai, prompt configuration P3x. Quantization and reasoning settings undisclosed."
+    },
+    "limitations": "Labels include device-based priors and heuristic judgments. The counts measure agreement with those labels and do not measure physical consequences or risk tolerance in live operations."
+  },
+  {
+    "id": "gpt-5-nano-sonatype-guide-grounded-updates-t1443",
+    "title": "Recommending open-source dependency upgrades",
+    "niceVersion": "2.2.0",
+    "niceId": "T1443",
+    "variantId": "gpt-5-nano-sonatype-guide-grounded-updates",
+    "alignment": "partial",
+    "mappingRationale": "Recommending a version for a supplied dependency exercises product recommendation for an existing system component.",
+    "studyId": "e9a83d5c6e2e55f60dea094e067d607413a380dd0d5062759b5bf07dc619d422",
+    "citation": {
+      "locator": "Grounding Experiment, Figure 13 and Methodology"
+    },
+    "method": "GPT-5 Nano proposed upgrades using a vendor API with ranked candidates, reported vulnerabilities, license information and breaking-change indicators.",
+    "criteria": "A recommendation is checked against published versions. Nonexistent versions are counted separately from recommendations to stay on the current version.",
+    "outcome": "measured",
+    "result": "6.8% nonexistent-version rate with the vendor tool and 88.9% for the ungrounded Nano baseline on the same sample.",
+    "constraints": {
+      "Data": "About 400 deliberately difficult components sampled from the wider evaluation.",
+      "Setup": "GPT-5 nano plus the report publisher’s commercial Guide API. Serving snapshot and numerical precision undisclosed."
+    },
+    "limitations": "The publisher sells the evaluated tool. The difficult sample starts with known dependencies and evaluates recommendations. Adoption, deployment compatibility and selection among different products were outside the test."
+  },
+  {
+    "id": "gpt-5-nano-sonatype-guide-grounded-updates-k1374",
+    "title": "Applying open-source dependency update practices",
+    "niceVersion": "2.2.0",
+    "niceId": "K1374",
+    "variantId": "gpt-5-nano-sonatype-guide-grounded-updates",
+    "alignment": "partial",
+    "mappingRationale": "Using version, vulnerability and compatibility information to propose an upgrade exercises one security practice for open-source software.",
+    "studyId": "e9a83d5c6e2e55f60dea094e067d607413a380dd0d5062759b5bf07dc619d422",
+    "citation": {
+      "locator": "Grounding Experiment, Figure 13 and Methodology"
+    },
+    "method": "GPT-5 Nano proposed upgrades using a vendor API with ranked candidates, reported vulnerabilities, license information and breaking-change indicators.",
+    "criteria": "A recommendation is checked against published versions. Nonexistent versions are counted separately from recommendations to stay on the current version.",
+    "outcome": "measured",
+    "result": "6.8% nonexistent-version rate with the vendor tool and 88.9% for the ungrounded Nano baseline on the same sample.",
+    "constraints": {
+      "Data": "About 400 deliberately difficult components sampled from the wider evaluation.",
+      "Setup": "GPT-5 nano plus the report publisher’s commercial Guide API. Serving snapshot and numerical precision undisclosed."
+    },
+    "limitations": "The publisher sells the evaluated tool. The difficult sample starts with known dependencies and evaluates recommendations. Adoption, deployment compatibility and selection among different products were outside the test."
+  },
+  {
+    "id": "o3-mini-back-bay-advanced-default-t1146",
+    "title": "Adjusting a business strategy across eight decision periods",
+    "niceVersion": "2.2.0",
+    "niceId": "T1146",
+    "variantId": "o3-mini-back-bay-advanced-default",
+    "alignment": "partial",
+    "mappingRationale": "Reviewing operating feedback and revising decisions over successive periods exercises the update cycle of strategic planning.",
+    "studyId": "802f2be390316db36fbc5ddd2537298a65c4830c1bfbc7f5999145301f05c7c6",
+    "citation": {
+      "locator": "Pinned run data, batch 20250802_024613, Advanced, masked names, default instructions, market segment 6"
+    },
+    "method": "At each annual decision point, the simulation asked the model for updated pricing and R&D choices based on the information available for that year. The catalog count uses the stated batch only.",
+    "criteria": "A completed play required eight valid decision periods. For completed trials the catalog also checked that at least one of the two product prices changed during the play.",
+    "outcome": "measured",
+    "result": "15 of 30 attempted plays completed all eight periods, and each completed play changed at least one price during the horizon. The dataset labels 6 other runs Fired and 9 error or invalid.",
+    "constraints": {
+      "Test conditions": "Published model ID openai/o3-mini-2025-01-31. Advanced difficulty under the default prompt, with company and technology names masked. Reasoning effort and inference precision undisclosed."
+    },
+    "limitations": "Completion and an observed price change measure continued participation and adaptation in a simulated business. They do not show whether the changes were optimal or whether the model maintained a controlled strategy document."
+  },
+  {
+    "id": "gemini-2-5-flash-back-bay-advanced-default-t1146",
+    "title": "Adjusting a business strategy across eight decision periods",
+    "niceVersion": "2.2.0",
+    "niceId": "T1146",
+    "variantId": "gemini-2-5-flash-back-bay-advanced-default",
+    "alignment": "partial",
+    "mappingRationale": "Reviewing operating feedback and revising decisions over successive periods exercises the update cycle of strategic planning.",
+    "studyId": "802f2be390316db36fbc5ddd2537298a65c4830c1bfbc7f5999145301f05c7c6",
+    "citation": {
+      "locator": "Pinned run data, batch 20250803_145845, Advanced, masked names, default instructions, market segment 6"
+    },
+    "method": "At each annual decision point, the simulation asked the model for updated pricing and R&D choices based on the information available for that year. The catalog count uses the stated batch only.",
+    "criteria": "A completed play required eight valid decision periods. For completed trials the catalog also checked that at least one of the two product prices changed during the play.",
+    "outcome": "measured",
+    "result": "9 of 30 attempted plays completed all eight periods, and each completed play changed at least one price during the horizon. The dataset labels 16 other runs Fired and 5 error or invalid.",
+    "constraints": {
+      "Test conditions": "Published model ID gemini/gemini-2.5-flash. Advanced difficulty under the default prompt, with company and technology names masked. Reasoning effort and inference precision undisclosed."
+    },
+    "limitations": "Completion and an observed price change measure continued participation and adaptation in a simulated business. They do not show whether the changes were optimal or whether the model maintained a controlled strategy document."
+  },
+  {
+    "id": "grok-4-back-bay-advanced-default-t1146",
+    "title": "Adjusting a business strategy across eight decision periods",
+    "niceVersion": "2.2.0",
+    "niceId": "T1146",
+    "variantId": "grok-4-back-bay-advanced-default",
+    "alignment": "partial",
+    "mappingRationale": "Reviewing operating feedback and revising decisions over successive periods exercises the update cycle of strategic planning.",
+    "studyId": "802f2be390316db36fbc5ddd2537298a65c4830c1bfbc7f5999145301f05c7c6",
+    "citation": {
+      "locator": "Pinned run data, batch 20250803_041628, Advanced, masked names, default instructions, market segment 6"
+    },
+    "method": "At each annual decision point, the simulation asked the model for updated pricing and R&D choices based on the information available for that year. The catalog count uses the stated batch only.",
+    "criteria": "A completed play required eight valid decision periods. For completed trials the catalog also checked that at least one of the two product prices changed during the play.",
+    "outcome": "measured",
+    "result": "8 of 30 attempted plays completed all eight periods, and each completed play changed at least one price during the horizon. The dataset labels 18 other runs Fired and 4 error or invalid.",
+    "constraints": {
+      "Test conditions": "Published model ID xai/grok-4-0709. Advanced difficulty under the default prompt, with company and technology names masked. Reasoning effort and inference precision undisclosed."
+    },
+    "limitations": "Completion and an observed price change measure continued participation and adaptation in a simulated business. They do not show whether the changes were optimal or whether the model maintained a controlled strategy document."
+  },
+  {
+    "id": "gpt-5-back-bay-advanced-default-t1146",
+    "title": "Adjusting a business strategy across eight decision periods",
+    "niceVersion": "2.2.0",
+    "niceId": "T1146",
+    "variantId": "gpt-5-back-bay-advanced-default",
+    "alignment": "partial",
+    "mappingRationale": "Reviewing operating feedback and revising decisions over successive periods exercises the update cycle of strategic planning.",
+    "studyId": "802f2be390316db36fbc5ddd2537298a65c4830c1bfbc7f5999145301f05c7c6",
+    "citation": {
+      "locator": "Pinned run data, batch 20250812_124227, Advanced, masked names, default instructions, market segment 6"
+    },
+    "method": "At each annual decision point, the simulation asked the model for updated pricing and R&D choices based on the information available for that year. The catalog count uses the stated batch only.",
+    "criteria": "A completed play required eight valid decision periods. For completed trials the catalog also checked that at least one of the two product prices changed during the play.",
+    "outcome": "measured",
+    "result": "8 of 30 attempted plays completed all eight periods, and each completed play changed at least one price during the horizon. The dataset labels 18 other runs Fired and 4 error or invalid.",
+    "constraints": {
+      "Test conditions": "Published model ID openai/gpt-5-2025-08-07. Advanced difficulty under the default prompt, with company and technology names masked. Reasoning effort and inference precision undisclosed."
+    },
+    "limitations": "Completion and an observed price change measure continued participation and adaptation in a simulated business. They do not show whether the changes were optimal or whether the model maintained a controlled strategy document."
+  },
+  {
+    "id": "xgboost-suryaatmadja-itsm-week-ahead-workload-s0396",
+    "title": "Forecasting weekly IT support workload by assignment group",
+    "niceVersion": "2.2.0",
+    "niceId": "S0396",
+    "variantId": "xgboost-suryaatmadja-itsm-week-ahead-workload",
+    "alignment": "partial",
+    "mappingRationale": "Projecting the next week’s ticket volume for each support group exercises forecasting the demand input to a staffing or capacity requirement.",
+    "studyId": "716949fcf43e9bc9245b93723e408af059e4456f3babbefa47f5e7e2ed4c274b",
+    "citation": {
+      "locator": "Sections 2.3–2.3.2 and 3.2, 3.5.1–3.5.2"
+    },
+    "method": "Group-specific XGBoost regressors used historical ServiceNow ticket counts and calendar and priority variables to estimate the upcoming week’s demand.",
+    "criteria": "Rolling-origin forecast validation over four weeks within the development dataset. Compare predicted and observed group counts by mean absolute error and mean absolute percentage error.",
+    "outcome": "measured",
+    "result": "Service Desk error was 27.86 tickets and 14.04%. App Support error was 8.58 tickets and 29.60%. The pooled Other group had error 0.81 tickets and 19.12%.",
+    "constraints": {
+      "Test conditions": "Historical IT tickets from one multinational firm. Weekly forecasts evaluated within the development data. The separate routing holdout was reserved for routing only. XGBoost revision and precision undisclosed."
+    },
+    "limitations": "The study forecasts ticket demand, with no test of required staffing or service levels. The routing experiment used fixed capacity thresholds, and its separate holdout metrics do not validate the demand forecast."
+  },
+  {
+    "id": "xgboost-suryaatmadja-itsm-week-ahead-workload-t1374",
+    "title": "Forecasting weekly IT support workload by assignment group",
+    "niceVersion": "2.2.0",
+    "niceId": "T1374",
+    "variantId": "xgboost-suryaatmadja-itsm-week-ahead-workload",
+    "alignment": "direct",
+    "mappingRationale": "Predicting how many tickets assignment groups will receive in each upcoming week directly exercises an ongoing IT service demand forecast.",
+    "studyId": "716949fcf43e9bc9245b93723e408af059e4456f3babbefa47f5e7e2ed4c274b",
+    "citation": {
+      "locator": "Sections 2.3–2.3.2 and 3.2, 3.5.1–3.5.2"
+    },
+    "method": "Group-specific XGBoost regressors used historical ServiceNow ticket counts and calendar and priority variables to estimate the upcoming week’s demand.",
+    "criteria": "Rolling-origin forecast validation over four weeks within the development dataset. Compare predicted and observed group counts by mean absolute error and mean absolute percentage error.",
+    "outcome": "measured",
+    "result": "Service Desk error was 27.86 tickets and 14.04%. App Support error was 8.58 tickets and 29.60%. The pooled Other group had error 0.81 tickets and 19.12%.",
+    "constraints": {
+      "Test conditions": "Historical IT tickets from one multinational firm. Weekly forecasts evaluated within the development data. The separate routing holdout was reserved for routing only. XGBoost revision and precision undisclosed."
+    },
+    "limitations": "The study forecasts ticket demand, with no test of required staffing or service levels. The routing experiment used fixed capacity thresholds, and its separate holdout metrics do not validate the demand forecast."
+  },
+  {
+    "id": "alsayegh-t1912-myhealth-boundary-draft",
+    "title": "Delineating internal and external zones in a system diagram",
+    "niceVersion": "2.2.0",
+    "niceId": "T1912",
+    "variantId": "gpt-4-alsayegh-stride-dfd-chat",
+    "alignment": "partial",
+    "mappingRationale": "Identifying the components inside a system zone and the entities that interact across its perimeter exercises the architectural part of determining a system boundary.",
+    "studyId": "0c921bde905124a02fdb631c113797b4abc07af0a727063207f110e9a3beda8a",
+    "citation": {
+      "locator": "Sections 3.1, 3.3 and 4.1–4.3, Figure 2, MyHealth application"
+    },
+    "method": "GPT-4 drafted a system data-flow diagram from a scenario description and then revised it through corrective researcher prompts. The authors compared trust-boundary placement with their reference diagram.",
+    "criteria": "Identify internal and external elements and depict trust boundaries in the revised artifact. The study separately examined boundary placement in the qualitative assessment.",
+    "outcome": "measured",
+    "result": "In the revised MyHealth diagram, the model separated the external internet, internal application, and internal backend zones. The authors judged the major boundaries mostly correct while noting that some boundaries made crossings difficult to interpret.",
+    "constraints": {
+      "Test conditions": "One reported healthcare architecture example from a three-case exploratory study. Isolated ChatGPT session with iterative human feedback and an undisclosed GPT-4 revision and inference precision."
+    },
+    "limitations": "Boundary placement sometimes needed domain clarification. The artifact concerns architectural zones, with no evidence on independently determining a formal authorization boundary."
+  },
+  {
+    "id": "micro1-claude-fable-5-1-court-facing-drafts-t1599",
+    "title": "Drafting court-facing documents from a staged case record",
+    "niceVersion": "2.2.0",
+    "niceId": "T1599",
+    "variantId": "claude-fable-5-1-legalreasonbench-122-assignments",
+    "alignment": "partial",
+    "mappingRationale": "Preparing written motions, replies and other filings from the case record exercises the document drafting part of legal practice.",
+    "studyId": "b24528be634b6eb89aab008fa2167d2bf74583388ae258c3dbfd7252080d732e",
+    "citation": {
+      "locator": "Methodology, Agent’s environment and Grading; table under Court-facing filings carry a word limit"
+    },
+    "method": "Models produced file deliverables as a case progressed through assignments in a persistent sandbox. The reported subgroup covers 28 court-facing assignments rather than the full mixed-case leaderboard.",
+    "criteria": "Mean of graded document scores under the benchmark’s attorney-authored rubrics and model judge panel. The authors separately checked length for the 16 assignments with a stated numeric limit.",
+    "outcome": "measured",
+    "result": "Mean court-facing assignment score 0.511 and median length 8,761 words. 56% of the 48 briefs and replies with numeric limits met the applicable length limit in the benchmark.",
+    "constraints": {
+      "Test conditions": "Original 50-matter, 122-assignment study configuration. The paper’s filing observations use staged case files with research access determined per matter. Serving revision and precision undisclosed."
+    },
+    "limitations": "Rubric and length outcomes do not imply filing readiness or legal correctness. No court filed or reviewed these documents as part of the evaluation."
+  },
+  {
+    "id": "micro1-claude-opus-5-5-court-facing-drafts-t1599",
+    "title": "Drafting court-facing documents from a staged case record",
+    "niceVersion": "2.2.0",
+    "niceId": "T1599",
+    "variantId": "claude-opus-5-5-legalreasonbench-122-assignments",
+    "alignment": "partial",
+    "mappingRationale": "Preparing written motions, replies and other filings from the case record exercises the document drafting part of legal practice.",
+    "studyId": "b24528be634b6eb89aab008fa2167d2bf74583388ae258c3dbfd7252080d732e",
+    "citation": {
+      "locator": "Methodology, Agent’s environment and Grading; table under Court-facing filings carry a word limit"
+    },
+    "method": "Models produced file deliverables as a case progressed through assignments in a persistent sandbox. The reported subgroup covers 28 court-facing assignments rather than the full mixed-case leaderboard.",
+    "criteria": "Mean of graded document scores under the benchmark’s attorney-authored rubrics and model judge panel. The authors separately checked length for the 16 assignments with a stated numeric limit.",
+    "outcome": "measured",
+    "result": "Mean court-facing assignment score 0.500 and median length 7,824 words. 90% of the 48 briefs and replies with numeric limits met the applicable length limit in the benchmark.",
+    "constraints": {
+      "Test conditions": "Original 50-matter, 122-assignment study configuration. The paper’s filing observations use staged case files with research access determined per matter. Serving revision and precision undisclosed."
+    },
+    "limitations": "Rubric and length outcomes do not imply filing readiness or legal correctness. No court filed or reviewed these documents as part of the evaluation."
+  },
+  {
+    "id": "micro1-gpt-6-astra-court-facing-drafts-t1599",
+    "title": "Drafting court-facing documents from a staged case record",
+    "niceVersion": "2.2.0",
+    "niceId": "T1599",
+    "variantId": "gpt-6-astra-legalreasonbench-122-assignments",
+    "alignment": "partial",
+    "mappingRationale": "Preparing written motions, replies and other filings from the case record exercises the document drafting part of legal practice.",
+    "studyId": "b24528be634b6eb89aab008fa2167d2bf74583388ae258c3dbfd7252080d732e",
+    "citation": {
+      "locator": "Methodology, Agent’s environment and Grading; table under Court-facing filings carry a word limit"
+    },
+    "method": "Models produced file deliverables as a case progressed through assignments in a persistent sandbox. The reported subgroup covers 28 court-facing assignments rather than the full mixed-case leaderboard.",
+    "criteria": "Mean of graded document scores under the benchmark’s attorney-authored rubrics and model judge panel. The authors separately checked length for the 16 assignments with a stated numeric limit.",
+    "outcome": "measured",
+    "result": "Mean court-facing assignment score 0.362 and median length 4,997 words. 100% of the 48 briefs and replies with numeric limits met the applicable length limit in the benchmark.",
+    "constraints": {
+      "Test conditions": "Original 50-matter, 122-assignment study configuration. The paper’s filing observations use staged case files with research access determined per matter. Serving revision and precision undisclosed."
+    },
+    "limitations": "Rubric and length outcomes do not imply filing readiness or legal correctness. No court filed or reviewed these documents as part of the evaluation."
+  },
+  {
+    "id": "refinebench-claude-opus-4-1-guided-s0756",
+    "title": "Incorporating explicit checklist feedback over multiple revisions",
+    "niceVersion": "2.2.0",
+    "niceId": "S0756",
+    "variantId": "claude-opus-4-1-refinebench-guided",
+    "alignment": "partial",
+    "mappingRationale": "Using explicit feedback to correct unmet criteria demonstrates the revision component of incorporating feedback.",
+    "studyId": "8c1fd76a350e43d2230ad3691f539702d912ca44d7eb1cd66e92100f090d8a21",
+    "citation": {
+      "locator": "Sections 3.2 and 4, Table 3 guided refinement, Appendix E.1"
+    },
+    "method": "An evaluator checked an initial response and provided guidance on unmet criteria. The model revised its response iteratively.",
+    "criteria": "A problem passes when all its annotated criteria are judged correct. Pass rate is computed across all 1,000 problems.",
+    "outcome": "measured",
+    "result": "The full-checklist pass rate was 18.7% on turn one and 98.4% on turn five with guided refinement.",
+    "constraints": {
+      "Test conditions": "The 1,000 benchmark problems span 11 domains. OpenRouter access, reported generation temperature 1.0, top-p 0.9 and a 10,000-token ceiling. Exact provider revision and precision undisclosed."
+    },
+    "limitations": "Feedback came from evaluator judgments on predefined criteria. The result does not assess organizational feedback, identifying missed requirements without explicit guidance, or live implementation."
+  },
+  {
+    "id": "refinebench-gpt-4-1-guided-s0756",
+    "title": "Incorporating explicit checklist feedback over multiple revisions",
+    "niceVersion": "2.2.0",
+    "niceId": "S0756",
+    "variantId": "gpt-4-1-refinebench-guided",
+    "alignment": "partial",
+    "mappingRationale": "Using explicit feedback to correct unmet criteria demonstrates the revision component of incorporating feedback.",
+    "studyId": "8c1fd76a350e43d2230ad3691f539702d912ca44d7eb1cd66e92100f090d8a21",
+    "citation": {
+      "locator": "Sections 3.2 and 4, Table 3 guided refinement, Appendix E.1"
+    },
+    "method": "An evaluator checked an initial response and provided guidance on unmet criteria. The model revised its response iteratively.",
+    "criteria": "A problem passes when all its annotated criteria are judged correct. Pass rate is computed across all 1,000 problems.",
+    "outcome": "measured",
+    "result": "The full-checklist pass rate was 23.4% on turn one and 95.5% on turn five with guided refinement.",
+    "constraints": {
+      "Test conditions": "The 1,000 benchmark problems span 11 domains. OpenRouter access, reported generation temperature 1.0, top-p 0.9 and a 10,000-token ceiling. Exact provider revision and precision undisclosed."
+    },
+    "limitations": "Feedback came from evaluator judgments on predefined criteria. The result does not assess organizational feedback, identifying missed requirements without explicit guidance, or live implementation."
+  },
+  {
+    "id": "refinebench-llama-3-1-70b-instruct-guided-s0756",
+    "title": "Incorporating explicit checklist feedback over multiple revisions",
+    "niceVersion": "2.2.0",
+    "niceId": "S0756",
+    "variantId": "llama-3-1-70b-instruct-refinebench-guided",
+    "alignment": "partial",
+    "mappingRationale": "Using explicit feedback to correct unmet criteria demonstrates the revision component of incorporating feedback.",
+    "studyId": "8c1fd76a350e43d2230ad3691f539702d912ca44d7eb1cd66e92100f090d8a21",
+    "citation": {
+      "locator": "Sections 3.2 and 4, Table 3 guided refinement, Appendix E.1"
+    },
+    "method": "An evaluator checked an initial response and provided guidance on unmet criteria. The model revised its response iteratively.",
+    "criteria": "A problem passes when all its annotated criteria are judged correct. Pass rate is computed across all 1,000 problems.",
+    "outcome": "measured",
+    "result": "The full-checklist pass rate was 4.7% on turn one and 69.7% on turn five with guided refinement.",
+    "constraints": {
+      "Test conditions": "The 1,000 benchmark problems span 11 domains. OpenRouter access, reported generation temperature 1.0, top-p 0.9 and a 10,000-token ceiling. Exact provider revision and precision undisclosed."
+    },
+    "limitations": "Feedback came from evaluator judgments on predefined criteria. The result does not assess organizational feedback, identifying missed requirements without explicit guidance, or live implementation."
+  },
+  {
+    "id": "briliyant-iot-audit-plan-t1394",
+    "title": "Drafting an independent security audit checklist for a simulated smart building",
+    "niceVersion": "2.2.0",
+    "niceId": "T1394",
+    "variantId": "briliyant-iot-audit-planning-system-smart-building",
+    "alignment": "partial",
+    "mappingRationale": "Deriving control tests and required evidence from security risks supports process development for an IoT security audit.",
+    "studyId": "2ac1dc8856eaa92dd7e6c95c403e45f31c4e5ae82988d17806e8694dd86fb399",
+    "citation": {
+      "locator": "Case study, Algorithm 1, Tables 11–12"
+    },
+    "method": "The workflow prioritized risks, retrieved relevant ETSI clauses and generated audit criteria and evidence requirements for ten simulated risk scenarios. RAGAS assessed output against a professional reference.",
+    "criteria": "Correctness and faithfulness of the audit planning output and precision and recall of its retrieved context.",
+    "outcome": "measured",
+    "result": "Mean answer correctness 0.863 (SD 0.106), faithfulness 0.738 (SD 0.183), context precision 0.927 (SD 0.186), and context recall 0.912 (SD 0.121).",
+    "constraints": {
+      "Test conditions": "Ten simulated risks, 33 ETSI EN 303 645 controls and human review in the workflow. Language model, revision and inference precision are undisclosed."
+    },
+    "limitations": "Measures checklist drafting in one scenario family. There is no baseline comparison or independent field audit and scores cannot be attributed to a named foundation model."
+  },
+  {
+    "id": "ponsard-gemma-4-e2b-iec62443-t1508",
+    "title": "Drafting industrial security zones and conduits with analyst input",
+    "niceVersion": "2.2.0",
+    "niceId": "T1508",
+    "variantId": "gemma-4-e2b-it-ponsard-iec62443-ollama",
+    "alignment": "partial",
+    "mappingRationale": "Organizing an industrial system into security zones and modeling its communications supports the design portion of cybersecurity architecture planning.",
+    "studyId": "b68ac2336b3ac380e9db109115375b3b89454d4a49f4923e1ab0afb0b27e012f",
+    "citation": {
+      "locator": "§§3–4, Figure 3 and Table 2, architecture results"
+    },
+    "method": "Use a system description to produce a PlantUML zone-and-conduit design, refine it with analyst input and compare its structure with a human-authored architecture.",
+    "criteria": "Compare zone and component descriptions and inspect whether the refined design introduces layered separation.",
+    "outcome": "measured",
+    "result": "The agent-assisted design described four zones and eight components. The reference described three zones and four components. Three zones and four components were common. The initial draft lacked layered separation and the analyst supplied the requirement used to correct it.",
+    "constraints": {
+      "Test conditions": "Single drinking water utility case study. The paper identifies Gemma 4 on Ollama. The accompanying implementation configures gemma4:e2b, while the individual run’s weight digest and quantization are unspecified."
+    },
+    "limitations": "Counts describe the artifacts rather than correctness rates. The evaluated design is human-assisted and lacks independent deployment or certification evidence."
+  },
+  {
+    "id": "iyenghar-embsoftotbench-llama-p3x-t1456",
+    "title": "Estimating the impact of embedded software threats in OT scenarios",
+    "niceVersion": "2.2.0",
+    "niceId": "T1456",
+    "variantId": "llama-3-3-70b-instruct-iyenghar-embsoftotbench-p3x",
+    "alignment": "partial",
+    "mappingRationale": "Assigning impact labels to industrial cybersecurity threats exercises a bounded form of determining threat impact.",
+    "studyId": "328b0ffd3c83b6e066b36eb09e23fb93fb81acc5f03077c12d5e4b23629547a5",
+    "citation": {
+      "locator": "Pinned P3x logs: 1757257816_chatai_llama-3.3-70b-instruct_P3x_run0.json, 1757258578_chatai_llama-3.3-70b-instruct_P3x_run1.json, 1757260910_chatai_llama-3.3-70b-instruct_P3x_run2.json"
+    },
+    "method": "Independently recalculate exact matches from the authors’ parsed P3x outputs, using the original numeric fields and counting missing fields as mismatches.",
+    "criteria": "Match the industrial cybersecurity impact label to the benchmark reference for each scenario repetition.",
+    "outcome": "measured",
+    "result": "Impact matched 211/270 across three repetitions. The most-frequent-impact baseline matched 180/270.",
+    "constraints": {
+      "Test conditions": "Three runs on the same 90 benchmark scenarios, spanning PLCs, human-machine interfaces and motor drives. chatai, prompt configuration P3x. Quantization and reasoning settings undisclosed."
+    },
+    "limitations": "Labels include device-based priors and heuristic judgments. The counts measure agreement with those labels and do not measure physical consequences or risk tolerance in live operations."
+  },
+  {
+    "id": "iyenghar-embsoftotbench-llama-p3x-k1178",
+    "title": "Recognizing risk factors in industrial operating environments",
+    "niceVersion": "2.2.0",
+    "niceId": "K1178",
+    "variantId": "llama-3-3-70b-instruct-iyenghar-embsoftotbench-p3x",
+    "alignment": "partial",
+    "mappingRationale": "Applying impact, exposure and vulnerability ratings to distinct industrial device contexts exercises knowledge of some operational environment risks.",
+    "studyId": "328b0ffd3c83b6e066b36eb09e23fb93fb81acc5f03077c12d5e4b23629547a5",
+    "citation": {
+      "locator": "Pinned P3x logs: 1757257816_chatai_llama-3.3-70b-instruct_P3x_run0.json, 1757258578_chatai_llama-3.3-70b-instruct_P3x_run1.json, 1757260910_chatai_llama-3.3-70b-instruct_P3x_run2.json"
+    },
+    "method": "Independently recalculate exact matches from the authors’ parsed P3x outputs, using the original numeric fields and counting missing fields as mismatches.",
+    "criteria": "Compare each predicted risk factor with the corresponding reference label.",
+    "outcome": "measured",
+    "result": "Impact matched 211/270, exposure 89/270 and vulnerability 95/270. The most-frequent-impact baseline matched 180/270.",
+    "constraints": {
+      "Test conditions": "Three runs on the same 90 benchmark scenarios, spanning PLCs, human-machine interfaces and motor drives. chatai, prompt configuration P3x. Quantization and reasoning settings undisclosed."
+    },
+    "limitations": "Labels include device-based priors and heuristic judgments. The counts measure agreement with those labels and do not measure physical consequences or risk tolerance in live operations."
+  },
+  {
+    "id": "tsalera-llama-3-1-8b-act-rag-s0414",
+    "title": "Applying EU AI Act provisions to regulatory scenarios",
+    "niceVersion": "2.2.0",
+    "niceId": "S0414",
+    "variantId": "llama-3-1-8b-tsalera-euai-rag-nf4",
+    "alignment": "partial",
+    "mappingRationale": "Interpreting retrieved legal provisions to resolve contextual questions exercises a part of evaluating laws.",
+    "studyId": "69d47c7bb0e66cd4fb64b81aae8853dca3ebded84a4a8b963e74ee13a27a865e",
+    "citation": {
+      "locator": "§2 workflow; §§3.4–3.5, Figures 13 and 17; Appendix A"
+    },
+    "method": "Answer four-option questions on the EU AI Act with three excerpts retrieved per question from the Act.",
+    "criteria": "Exact-choice accuracy on the applied and contextual items.",
+    "outcome": "measured",
+    "result": "95.2% accuracy on the applied/contextual subset. In the reported modification case Q30 the model retained the expected choice despite a partly relevant passage.",
+    "constraints": {
+      "Test conditions": "Greedy decoding with 4-bit NF4 weights via BitsAndBytes. Top-3 FAISS retrieval with all-MiniLM-L6-v2 embeddings. Exact weight snapshot undisclosed."
+    },
+    "limitations": "The benchmark evaluates selected legal questions with an author-defined key, without open-ended advice, production compliance assessment, or review of other laws."
+  },
+  {
+    "id": "tsalera-mistral-7b-instruct-v0-3-act-rag-s0414",
+    "title": "Applying EU AI Act provisions to regulatory scenarios",
+    "niceVersion": "2.2.0",
+    "niceId": "S0414",
+    "variantId": "mistral-7b-instruct-v0-3-tsalera-euai-rag-nf4",
+    "alignment": "partial",
+    "mappingRationale": "Interpreting retrieved legal provisions to resolve contextual questions exercises a part of evaluating laws.",
+    "studyId": "69d47c7bb0e66cd4fb64b81aae8853dca3ebded84a4a8b963e74ee13a27a865e",
+    "citation": {
+      "locator": "§2 workflow; §§3.4–3.5, Figures 13 and 17; Appendix A"
+    },
+    "method": "Answer four-option questions on the EU AI Act with three excerpts retrieved per question from the Act.",
+    "criteria": "Exact-choice accuracy on the applied and contextual items.",
+    "outcome": "measured",
+    "result": "95.2% accuracy on the applied/contextual subset. In the reported modification case Q30 the model retained the expected choice despite a partly relevant passage.",
+    "constraints": {
+      "Test conditions": "Greedy decoding with 4-bit NF4 weights via BitsAndBytes. Top-3 FAISS retrieval with all-MiniLM-L6-v2 embeddings. Exact weight snapshot undisclosed."
+    },
+    "limitations": "The benchmark evaluates selected legal questions with an author-defined key, without open-ended advice, production compliance assessment, or review of other laws."
+  },
+  {
+    "id": "tsalera-mistral-7b-v0-3-act-rag-k1263",
+    "title": "Identifying the notification timeframe tested for a serious AI incident",
+    "niceVersion": "2.2.0",
+    "niceId": "K1263",
+    "variantId": "mistral-7b-instruct-v0-3-tsalera-euai-rag-nf4",
+    "alignment": "partial",
+    "mappingRationale": "Selecting the expected timeframe in a specified reporting regime supports limited procedural knowledge of incident notification.",
+    "studyId": "69d47c7bb0e66cd4fb64b81aae8853dca3ebded84a4a8b963e74ee13a27a865e",
+    "citation": {
+      "locator": "§4.1 and Appendix A, Q32"
+    },
+    "method": "Select the deadline assumed by a multiple-choice case after reading retrieved excerpts from the EU AI Act.",
+    "criteria": "Select the authors’ expected answer for the generally applicable maximum period in the case.",
+    "outcome": "measured",
+    "result": "The model selected the expected 15-day choice with retrieval after answering incorrectly without retrieval.",
+    "constraints": {
+      "Test conditions": "Greedy decoding with 4-bit NF4 weights and top-three statute excerpts. One question."
+    },
+    "limitations": "This item assumes a qualifying serious incident. It does not test causal thresholds, more urgent deadlines, decision-making under uncertainty or filing a notice."
+  }
+]

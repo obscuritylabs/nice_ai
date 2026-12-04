@@ -1,0 +1,24 @@
+[
+  {
+    "id": "conti-binmap-3nn-1024-s0626",
+    "title": "Distinguishing Base64 from uuencoded data fragments",
+    "niceVersion": "2.2.0",
+    "niceId": "S0626",
+    "variantId": "conti-binmap-3nn-1024",
+    "alignment": "partial",
+    "mappingRationale": "Distinguishing two binary-to-text representations from unlabeled bytes directly exercises identification of the tested encodings.",
+    "studyId": "800be4b94bd32ffe8c56304bb15cd86c186b74b56757a67e946ee610289a1967",
+    "citation": {
+      "locator": "Sections 4–5, Table 2"
+    },
+    "method": "A three-nearest-neighbor classifier used normalized byte mean, entropy, chi-square statistic, and Hamming weight to label each fragment against the remaining corpus.",
+    "criteria": "The confusion matrix records agreement with the known source class for each 1,024-byte fragment.",
+    "outcome": "measured",
+    "result": "The reported Base64 and uuencoded rows each reached 100% correct classification in this corpus.",
+    "constraints": {
+      "Test": "14,000 fragments in 14 classes. The encoded examples were generated from archived Project Gutenberg material. Prediction excluded the query fragment from its neighbors.",
+      "Artifact": "Exact runnable revision and numeric precision undisclosed."
+    },
+    "limitations": "The evaluation excludes one fragment at a time and does not establish separation by source document. Accuracy on shorter, mixed, or differently generated encodings is unknown."
+  }
+]

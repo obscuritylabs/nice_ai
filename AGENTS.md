@@ -53,8 +53,11 @@ and the blocker or pending check.
 ## Curate evidence
 
 - Curate pretty-printed JSON in `data/models.json`, `data/studies.json`, and
-  `data/evidence.json`. Cite a source for each model and variant and keep stable IDs for quantization,
-  revision, and reasoning configurations. Mark undisclosed details as unknown.
+  `data/evidence/`. Place new findings by resolved publication date and append
+  their IDs to `data/evidence/order.json`. Follow the [README](README.md#curate-the-catalog)
+  for date corrections and splitting annual files. Cite a source for each model
+  and variant and keep stable IDs for quantization, revision, and reasoning
+  configurations. Mark undisclosed details as unknown.
 - Link each evidence record to an exact variant and one Task, Knowledge, or
   Skill in the pinned NICE release. Use a stable `studyId` and curate shared publication
   metadata once in `data/studies.json`. See README.md for URL overrides and

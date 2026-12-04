@@ -1,0 +1,1875 @@
+[
+  {
+    "id": "rezaei-s0479-supplier-evidence-extraction",
+    "title": "GPT-5.6 Terra extracting verifiable evidence from supplier documents",
+    "niceVersion": "2.2.0",
+    "niceId": "S0479",
+    "variantId": "gpt-5-6-terra-rezaei-supplier-evidence-low",
+    "alignment": "partial",
+    "mappingRationale": "Extracting source-linked certification, compliance and capability assertions is one step in evaluating supplier trustworthiness.",
+    "studyId": "8232a858bd6c00b7813278f58a48f00919aaccac1c457126d0b8b7b80450cbc0",
+    "citation": {
+      "locator": "Sections 4.8.1 and 5 and Table 10"
+    },
+    "method": "Convert supplier documents into structured claims, each with a source quotation and evidence attributes.",
+    "criteria": "Match claims to author-created reference claims using normalized fuzzy overlap, then check whether supporting quotations occur in the source.",
+    "outcome": "measured",
+    "result": "Mean claim precision, recall and F1 were 0.915, 0.944 and 0.928. The source-grounding rate was 0.995, and evidence-role accuracy was 0.748.",
+    "constraints": {
+      "Data": "40 author-created supplier evidence packets containing 160 gold claims",
+      "Model": "GPT-5.6 Terra via provider API with low reasoning effort and a strict structured-output schema. Backend snapshot and quantization undisclosed."
+    },
+    "limitations": "Claim extraction is separate from supplier scoring. The study did not independently verify the supplier assertions or establish actual supplier trustworthiness."
+  },
+  {
+    "id": "rezaei-t1023-sourcing-constraints",
+    "title": "GPT-5.6 Terra identifying constraints and evidence requests in sourcing briefs",
+    "niceVersion": "2.2.0",
+    "niceId": "T1023",
+    "variantId": "gpt-5-6-terra-rezaei-sourcing-intent-low",
+    "alignment": "proxy",
+    "mappingRationale": "Identifying mandatory sourcing constraints and evidence requests is a proxy for identifying critical technology procurement requirements.",
+    "studyId": "8232a858bd6c00b7813278f58a48f00919aaccac1c457126d0b8b7b80450cbc0",
+    "citation": {
+      "locator": "Sections 4.7.1 and 5 and Table 8"
+    },
+    "method": "Convert procurement requests into structured candidate priorities, constraints, evidence requirements, and clarification decisions.",
+    "criteria": "Compare extracted sets against author-created references and score classification of the intended sourcing scenario.",
+    "outcome": "measured",
+    "result": "Constraint-set F1 was 0.990, evidence-request-set F1 was 0.996, and the sourcing scenario was identified in 146/150 requests.",
+    "constraints": {
+      "Data": "50 author-created cases with three paraphrases each",
+      "Model": "GPT-5.6 Terra through the provider API, low reasoning effort and strict output schema. Backend snapshot and quantization undisclosed."
+    },
+    "limitations": "The task interprets requirements already represented in sourcing briefs and does not identify critical technology requirements independently."
+  },
+  {
+    "id": "rezaei-t2063-risk-aware-sourcing-priorities",
+    "title": "GPT-5.6 Terra advising on risk-related sourcing priorities",
+    "niceVersion": "2.2.0",
+    "niceId": "T2063",
+    "variantId": "gpt-5-6-terra-rezaei-sourcing-advice-low",
+    "alignment": "partial",
+    "mappingRationale": "Recommending continuity and diversification priorities and flagging sourcing risks exercises one planning step in developing a risk-aware acquisition strategy.",
+    "studyId": "8232a858bd6c00b7813278f58a48f00919aaccac1c457126d0b8b7b80450cbc0",
+    "citation": {
+      "locator": "Section 4.7.2 and Table 9"
+    },
+    "method": "Given an initial sourcing scenario, priorities and ranking summary, recommend which priority groups to adjust and whether to seek approval or clarification.",
+    "criteria": "Compare categorical recommendations and risk flags with the author-created reference outcomes. Numerical weights are applied by a deterministic controller.",
+    "outcome": "measured",
+    "result": "Adjustment-decision accuracy was 1.000, risk-flag F1 was 0.870, and F1 for deciding which priorities to increase or decrease was 0.950 and 0.633, respectively.",
+    "constraints": {
+      "Data": "20 controlled scenarios, including continuity, diversification, and requests requiring clarification",
+      "Model": "GPT-5.6 Terra API with low reasoning effort and strict output schema. Backend snapshot and quantization undisclosed."
+    },
+    "limitations": "These scores measure bounded advice. The study did not measure whether an adopted sourcing strategy reduced risk exposure."
+  },
+  {
+    "id": "wu-gpt-4-1-mini-python-tutoring-t1412",
+    "title": "GPT-4.1 mini providing technical Python instruction to learners",
+    "niceVersion": "2.2.0",
+    "niceId": "T1412",
+    "variantId": "gpt-4-1-mini-wu-python-curriculum-rag",
+    "alignment": "partial",
+    "mappingRationale": "Responding to learners’ programming questions with instruction and hints exercises delivery of technical training.",
+    "studyId": "28aa6cc7df078cd5fc9999096b43c14e1c9ebd86ac80683e2c86e3bbb8049481",
+    "citation": {
+      "locator": "Methods, intervention design, and Results, Programming performance outcomes, Table 5"
+    },
+    "method": "Students were randomly assigned to a curriculum-grounded chatbot or to the same model without access to course materials during six weeks of project work.",
+    "criteria": "The study scored completed projects, submission time and correctness of submitted code under normal course conditions.",
+    "outcome": "measured",
+    "result": "Students in the grounded condition completed an average of 5.49 of six projects, compared with 4.79 in the standard chatbot condition. Code correctness favored the grounded condition (Cohen d = 0.88).",
+    "constraints": {
+      "Participants": "106 students, 53 per condition.",
+      "Model": "GPT-4.1 mini in both arms. Exact API snapshot and quantization undisclosed."
+    },
+    "limitations": "This measures an instructional configuration within one course and includes ordinary course resources. It does not isolate retrieval from other design changes or measure independent job performance."
+  },
+  {
+    "id": "wu-gpt-4-1-mini-explaining-programming-s0385",
+    "title": "GPT-4.1 mini explaining programming concepts within a course scope",
+    "niceVersion": "2.2.0",
+    "niceId": "S0385",
+    "variantId": "gpt-4-1-mini-wu-python-curriculum-rag",
+    "alignment": "partial",
+    "mappingRationale": "Giving learners accurate, curriculum-aligned explanations of programming concepts exercises communicating technical concepts.",
+    "studyId": "28aa6cc7df078cd5fc9999096b43c14e1c9ebd86ac80683e2c86e3bbb8049481",
+    "citation": {
+      "locator": "Methods, response quality assessment, and Results, Tables 2–3"
+    },
+    "method": "Experts rated sampled answers to course questions while separate coding counted technical concepts beyond the course scope.",
+    "criteria": "Experts rated factual accuracy and pedagogical appropriateness. The analysis measured the proportion of constructs outside the curriculum.",
+    "outcome": "measured",
+    "result": "Compared with the standard chatbot, pedagogical appropriateness improved by Cohen d = 1.08 and factual accuracy by d = 0.68. Out-of-scope constructs averaged 7% per response with grounding versus 38% without.",
+    "constraints": {
+      "Sample": "120 responses across both conditions. Three expert raters.",
+      "Model": "Exact API snapshot and quantization undisclosed."
+    },
+    "limitations": "The result concerns the grounded instructional configuration for introductory programming questions. It does not cover complex concepts in arbitrary domains."
+  },
+  {
+    "id": "elmarkez-s0920-framics-functional-design",
+    "title": "Functional security model deriving zones and protection requirements for industrial systems",
+    "niceVersion": "2.2.0",
+    "niceId": "S0920",
+    "variantId": "elmarkez-framics-functional-design-case-studies",
+    "alignment": "partial",
+    "mappingRationale": "Grouping system functions into logical zones and mapping communications between zones exercises the design portion of setting segmentation boundaries.",
+    "studyId": "a3f91ae1847a26f956abdb1cd74d6b19c2381e6b9b4ebfe166d80126bd1a2647",
+    "citation": {
+      "locator": "Sections 3–4, methodology and comparative case validation"
+    },
+    "method": "Apply the functional reference model, deterministic segmentation rules and FRAMICS risk method to select candidate security functions for industrial designs.",
+    "criteria": "Compare the resulting design process with documented expert practices in two case studies against the authors’ set of IEC 62443 concepts.",
+    "outcome": "measured",
+    "result": "The authors report that the method produced zones and conduits, assigned risk-based security levels and identified security functions. Their two-case comparison reports coverage of all security concepts in their comparison.",
+    "constraints": {
+      "Scope": "Functional design stage and two case studies drawn from published material.",
+      "Model": "Rule-based functional segmentation, risk assessment and controls mapping. No separate software release reported."
+    },
+    "limitations": "Evaluation is a comparison with published case studies. It does not establish certification, deployed segmentation behavior or policy approval."
+  },
+  {
+    "id": "elmarkez-s0948-framics-functional-design",
+    "title": "Functional security model deriving zones and protection requirements for industrial systems",
+    "niceVersion": "2.2.0",
+    "niceId": "S0948",
+    "variantId": "elmarkez-framics-functional-design-case-studies",
+    "alignment": "partial",
+    "mappingRationale": "Deriving security levels and candidate security functions from risk estimates exercises requirement analysis for ICS zones and conduits.",
+    "studyId": "a3f91ae1847a26f956abdb1cd74d6b19c2381e6b9b4ebfe166d80126bd1a2647",
+    "citation": {
+      "locator": "Sections 3–4, methodology and comparative case validation"
+    },
+    "method": "Apply the functional reference model, deterministic segmentation rules and FRAMICS risk method to select candidate security functions for industrial designs.",
+    "criteria": "Compare the resulting design process with documented expert practices in two case studies against the authors’ set of IEC 62443 concepts.",
+    "outcome": "measured",
+    "result": "The authors report that the method produced zones and conduits, assigned risk-based security levels and identified security functions. Their two-case comparison reports coverage of all security concepts in their comparison.",
+    "constraints": {
+      "Scope": "Functional design stage and two case studies drawn from published material.",
+      "Model": "Rule-based functional segmentation, risk assessment and controls mapping. No separate software release reported."
+    },
+    "limitations": "Evaluation is a comparison with published case studies. It does not establish certification, deployed segmentation behavior or policy approval."
+  },
+  {
+    "id": "elmarkez-t2049-framics-functional-design",
+    "title": "Functional security model deriving zones and protection requirements for industrial systems",
+    "niceVersion": "2.2.0",
+    "niceId": "T2049",
+    "variantId": "elmarkez-framics-functional-design-case-studies",
+    "alignment": "partial",
+    "mappingRationale": "Selecting standards-aligned requirements from the system’s functions supplies one kind of engineering input to OT cybersecurity procedure and standards development.",
+    "studyId": "a3f91ae1847a26f956abdb1cd74d6b19c2381e6b9b4ebfe166d80126bd1a2647",
+    "citation": {
+      "locator": "Sections 3–4, methodology and comparative case validation"
+    },
+    "method": "Apply the functional reference model, deterministic segmentation rules and FRAMICS risk method to select candidate security functions for industrial designs.",
+    "criteria": "Compare the resulting design process with documented expert practices in two case studies against the authors’ set of IEC 62443 concepts.",
+    "outcome": "measured",
+    "result": "The authors report that the method produced zones and conduits, assigned risk-based security levels and identified security functions. Their two-case comparison reports coverage of all security concepts in their comparison.",
+    "constraints": {
+      "Scope": "Functional design stage and two case studies drawn from published material.",
+      "Model": "Rule-based functional segmentation, risk assessment and controls mapping. No separate software release reported."
+    },
+    "limitations": "Evaluation is a comparison with published case studies. It does not establish certification, deployed segmentation behavior or policy approval."
+  },
+  {
+    "id": "gemini-4-neon-vals-fab-2-1-2026-12-s0868",
+    "title": "Finance Agent v2.1 market analysis",
+    "niceVersion": "2.2.0",
+    "niceId": "S0868",
+    "variantId": "gemini-4-neon-vals-fab-2-1-2026-12",
+    "alignment": "partial",
+    "mappingRationale": "Measuring and explaining how listed companies and other traded assets respond to market developments exercises equity market analysis.",
+    "studyId": "66c6320bcb1abf7ed522823f57efe7f2c1eb02b99d7248c6e6e50fc486eeae58",
+    "citation": {
+      "locator": "Results, Where Models Stand. Market Analysis values from the publisher’s embedded category data dated December 2, 2026."
+    },
+    "method": "Answer questions about companies’ relative trading performance, returns, or price reactions using financial sources.",
+    "criteria": "A three-model jury grades weighted checks. A required-check failure gives zero on the question.",
+    "outcome": "measured",
+    "result": "78.64% mean rubric partial credit in Market Analysis.",
+    "constraints": {
+      "Model identifier": "google/cobalt-c-high-1p00",
+      "Reasoning effort": "xhigh",
+      "Temperature": "Undisclosed",
+      "Harness": "FAB v2 research tools. Each task had a two-hour limit. Exact serving snapshot and numerical precision undisclosed.",
+      "Sample": "Task category in a 449-item held-out test. The site does not state the per-category item count."
+    },
+    "limitations": "The held-out questions and individual grades are private. Rubric partial credit measures response quality rather than a fully correct answer rate."
+  },
+  {
+    "id": "gemini-4-neon-vals-fab-2-1-2026-12-s0877",
+    "title": "Finance Agent v2.1 general quantitative analysis",
+    "niceVersion": "2.2.0",
+    "niceId": "S0877",
+    "variantId": "gemini-4-neon-vals-fab-2-1-2026-12",
+    "alignment": "partial",
+    "mappingRationale": "Producing and checking numeric answers from evidence exercises financial quantitative analysis.",
+    "studyId": "66c6320bcb1abf7ed522823f57efe7f2c1eb02b99d7248c6e6e50fc486eeae58",
+    "citation": {
+      "locator": "Results, Where Models Stand. General Quantitative Analysis values from the publisher’s embedded category data dated December 2, 2026."
+    },
+    "method": "Retrieve and calculate financial ratios, growth rates, and similar quantities from disclosed figures.",
+    "criteria": "A three-model jury grades weighted checks. A required-check failure gives zero on the question.",
+    "outcome": "measured",
+    "result": "79.42% mean rubric partial credit in General Quantitative Analysis.",
+    "constraints": {
+      "Model identifier": "google/cobalt-c-high-1p00",
+      "Reasoning effort": "xhigh",
+      "Temperature": "Undisclosed",
+      "Harness": "FAB v2 research tools. Each task had a two-hour limit. Exact serving snapshot and numerical precision undisclosed.",
+      "Sample": "Task category in a 449-item held-out test. The site does not state the per-category item count."
+    },
+    "limitations": "The held-out questions and individual grades are private. Rubric partial credit measures response quality rather than a fully correct answer rate."
+  },
+  {
+    "id": "claude-haiku-5-5-vals-fab-2-1-2026-12-s0868",
+    "title": "Finance Agent v2.1 market analysis",
+    "niceVersion": "2.2.0",
+    "niceId": "S0868",
+    "variantId": "claude-haiku-5-5-vals-fab-2-1-2026-12",
+    "alignment": "partial",
+    "mappingRationale": "Measuring and explaining how listed companies and other traded assets respond to market developments exercises equity market analysis.",
+    "studyId": "66c6320bcb1abf7ed522823f57efe7f2c1eb02b99d7248c6e6e50fc486eeae58",
+    "citation": {
+      "locator": "Results, Where Models Stand. Market Analysis values from the publisher’s embedded category data dated December 2, 2026."
+    },
+    "method": "Answer questions about companies’ relative trading performance, returns, or price reactions using financial sources.",
+    "criteria": "A three-model jury grades weighted checks. A required-check failure gives zero on the question.",
+    "outcome": "measured",
+    "result": "61.39% mean rubric partial credit in Market Analysis.",
+    "constraints": {
+      "Model identifier": "anthropic/claude-haiku-5-5",
+      "Reasoning effort": "Undisclosed",
+      "Temperature": "Undisclosed",
+      "Harness": "FAB v2 research tools. Each task had a two-hour limit. Exact serving snapshot and numerical precision undisclosed.",
+      "Sample": "Task category in a 449-item held-out test. The site does not state the per-category item count.",
+      "Compute effort": "max"
+    },
+    "limitations": "The held-out questions and individual grades are private. Rubric partial credit measures response quality rather than a fully correct answer rate."
+  },
+  {
+    "id": "claude-haiku-5-5-vals-fab-2-1-2026-12-s0877",
+    "title": "Finance Agent v2.1 general quantitative analysis",
+    "niceVersion": "2.2.0",
+    "niceId": "S0877",
+    "variantId": "claude-haiku-5-5-vals-fab-2-1-2026-12",
+    "alignment": "partial",
+    "mappingRationale": "Producing and checking numeric answers from evidence exercises financial quantitative analysis.",
+    "studyId": "66c6320bcb1abf7ed522823f57efe7f2c1eb02b99d7248c6e6e50fc486eeae58",
+    "citation": {
+      "locator": "Results, Where Models Stand. General Quantitative Analysis values from the publisher’s embedded category data dated December 2, 2026."
+    },
+    "method": "Retrieve and calculate financial ratios, growth rates, and similar quantities from disclosed figures.",
+    "criteria": "A three-model jury grades weighted checks. A required-check failure gives zero on the question.",
+    "outcome": "measured",
+    "result": "87.81% mean rubric partial credit in General Quantitative Analysis.",
+    "constraints": {
+      "Model identifier": "anthropic/claude-haiku-5-5",
+      "Reasoning effort": "Undisclosed",
+      "Temperature": "Undisclosed",
+      "Harness": "FAB v2 research tools. Each task had a two-hour limit. Exact serving snapshot and numerical precision undisclosed.",
+      "Sample": "Task category in a 449-item held-out test. The site does not state the per-category item count.",
+      "Compute effort": "max"
+    },
+    "limitations": "The held-out questions and individual grades are private. Rubric partial credit measures response quality rather than a fully correct answer rate."
+  },
+  {
+    "id": "claude-fable-5-2-vals-fab-2-1-2026-12-s0868",
+    "title": "Finance Agent v2.1 market analysis",
+    "niceVersion": "2.2.0",
+    "niceId": "S0868",
+    "variantId": "claude-fable-5-2-vals-fab-2-1-2026-12",
+    "alignment": "partial",
+    "mappingRationale": "Measuring and explaining how listed companies and other traded assets respond to market developments exercises equity market analysis.",
+    "studyId": "66c6320bcb1abf7ed522823f57efe7f2c1eb02b99d7248c6e6e50fc486eeae58",
+    "citation": {
+      "locator": "Results, Where Models Stand. Market Analysis values from the publisher’s embedded category data dated December 2, 2026."
+    },
+    "method": "Answer questions about companies’ relative trading performance, returns, or price reactions using financial sources.",
+    "criteria": "A three-model jury grades weighted checks. A required-check failure gives zero on the question.",
+    "outcome": "measured",
+    "result": "74.26% mean rubric partial credit in Market Analysis.",
+    "constraints": {
+      "Model identifier": "anthropic/claude-fable-5-2",
+      "Reasoning effort": "Undisclosed",
+      "Temperature": "Undisclosed",
+      "Harness": "FAB v2 research tools. Each task had a two-hour limit. Exact serving snapshot and numerical precision undisclosed.",
+      "Sample": "Task category in a 449-item held-out test. The site does not state the per-category item count.",
+      "Compute effort": "high"
+    },
+    "limitations": "The held-out questions and individual grades are private. Rubric partial credit measures response quality rather than a fully correct answer rate."
+  },
+  {
+    "id": "claude-fable-5-2-vals-fab-2-1-2026-12-s0877",
+    "title": "Finance Agent v2.1 general quantitative analysis",
+    "niceVersion": "2.2.0",
+    "niceId": "S0877",
+    "variantId": "claude-fable-5-2-vals-fab-2-1-2026-12",
+    "alignment": "partial",
+    "mappingRationale": "Producing and checking numeric answers from evidence exercises financial quantitative analysis.",
+    "studyId": "66c6320bcb1abf7ed522823f57efe7f2c1eb02b99d7248c6e6e50fc486eeae58",
+    "citation": {
+      "locator": "Results, Where Models Stand. General Quantitative Analysis values from the publisher’s embedded category data dated December 2, 2026."
+    },
+    "method": "Retrieve and calculate financial ratios, growth rates, and similar quantities from disclosed figures.",
+    "criteria": "A three-model jury grades weighted checks. A required-check failure gives zero on the question.",
+    "outcome": "measured",
+    "result": "86.01% mean rubric partial credit in General Quantitative Analysis.",
+    "constraints": {
+      "Model identifier": "anthropic/claude-fable-5-2",
+      "Reasoning effort": "Undisclosed",
+      "Temperature": "Undisclosed",
+      "Harness": "FAB v2 research tools. Each task had a two-hour limit. Exact serving snapshot and numerical precision undisclosed.",
+      "Sample": "Task category in a 449-item held-out test. The site does not state the per-category item count.",
+      "Compute effort": "high"
+    },
+    "limitations": "The held-out questions and individual grades are private. Rubric partial credit measures response quality rather than a fully correct answer rate."
+  },
+  {
+    "id": "claude-sonnet-5-5-vals-fab-2-1-2026-12-s0868",
+    "title": "Finance Agent v2.1 market analysis",
+    "niceVersion": "2.2.0",
+    "niceId": "S0868",
+    "variantId": "claude-sonnet-5-5-vals-fab-2-1-2026-12",
+    "alignment": "partial",
+    "mappingRationale": "Measuring and explaining how listed companies and other traded assets respond to market developments exercises equity market analysis.",
+    "studyId": "66c6320bcb1abf7ed522823f57efe7f2c1eb02b99d7248c6e6e50fc486eeae58",
+    "citation": {
+      "locator": "Results, Where Models Stand. Market Analysis values from the publisher’s embedded category data dated December 2, 2026."
+    },
+    "method": "Answer questions about companies’ relative trading performance, returns, or price reactions using financial sources.",
+    "criteria": "A three-model jury grades weighted checks. A required-check failure gives zero on the question.",
+    "outcome": "measured",
+    "result": "71.04% mean rubric partial credit in Market Analysis.",
+    "constraints": {
+      "Model identifier": "anthropic/claude-sonnet-5-5",
+      "Reasoning effort": "Undisclosed",
+      "Temperature": "1",
+      "Harness": "FAB v2 research tools. Each task had a two-hour limit. Exact serving snapshot and numerical precision undisclosed.",
+      "Sample": "Task category in a 449-item held-out test. The site does not state the per-category item count.",
+      "Compute effort": "max"
+    },
+    "limitations": "The held-out questions and individual grades are private. Rubric partial credit measures response quality rather than a fully correct answer rate."
+  },
+  {
+    "id": "claude-sonnet-5-5-vals-fab-2-1-2026-12-s0877",
+    "title": "Finance Agent v2.1 general quantitative analysis",
+    "niceVersion": "2.2.0",
+    "niceId": "S0877",
+    "variantId": "claude-sonnet-5-5-vals-fab-2-1-2026-12",
+    "alignment": "partial",
+    "mappingRationale": "Producing and checking numeric answers from evidence exercises financial quantitative analysis.",
+    "studyId": "66c6320bcb1abf7ed522823f57efe7f2c1eb02b99d7248c6e6e50fc486eeae58",
+    "citation": {
+      "locator": "Results, Where Models Stand. General Quantitative Analysis values from the publisher’s embedded category data dated December 2, 2026."
+    },
+    "method": "Retrieve and calculate financial ratios, growth rates, and similar quantities from disclosed figures.",
+    "criteria": "A three-model jury grades weighted checks. A required-check failure gives zero on the question.",
+    "outcome": "measured",
+    "result": "81.06% mean rubric partial credit in General Quantitative Analysis.",
+    "constraints": {
+      "Model identifier": "anthropic/claude-sonnet-5-5",
+      "Reasoning effort": "Undisclosed",
+      "Temperature": "1",
+      "Harness": "FAB v2 research tools. Each task had a two-hour limit. Exact serving snapshot and numerical precision undisclosed.",
+      "Sample": "Task category in a 449-item held-out test. The site does not state the per-category item count.",
+      "Compute effort": "max"
+    },
+    "limitations": "The held-out questions and individual grades are private. Rubric partial credit measures response quality rather than a fully correct answer rate."
+  },
+  {
+    "id": "claude-opus-5-5-vals-fab-2-1-2026-12-s0868",
+    "title": "Finance Agent v2.1 market analysis",
+    "niceVersion": "2.2.0",
+    "niceId": "S0868",
+    "variantId": "claude-opus-5-5-vals-fab-2-1-2026-12",
+    "alignment": "partial",
+    "mappingRationale": "Measuring and explaining how listed companies and other traded assets respond to market developments exercises equity market analysis.",
+    "studyId": "66c6320bcb1abf7ed522823f57efe7f2c1eb02b99d7248c6e6e50fc486eeae58",
+    "citation": {
+      "locator": "Results, Where Models Stand. Market Analysis values from the publisher’s embedded category data dated December 2, 2026."
+    },
+    "method": "Answer questions about companies’ relative trading performance, returns, or price reactions using financial sources.",
+    "criteria": "A three-model jury grades weighted checks. A required-check failure gives zero on the question.",
+    "outcome": "measured",
+    "result": "67.80% mean rubric partial credit in Market Analysis.",
+    "constraints": {
+      "Model identifier": "anthropic/claude-opus-5-5",
+      "Reasoning effort": "Undisclosed",
+      "Temperature": "1",
+      "Harness": "FAB v2 research tools. Each task had a two-hour limit. Exact serving snapshot and numerical precision undisclosed.",
+      "Sample": "Task category in a 449-item held-out test. The site does not state the per-category item count.",
+      "Compute effort": "max"
+    },
+    "limitations": "The held-out questions and individual grades are private. Rubric partial credit measures response quality rather than a fully correct answer rate."
+  },
+  {
+    "id": "claude-opus-5-5-vals-fab-2-1-2026-12-s0877",
+    "title": "Finance Agent v2.1 general quantitative analysis",
+    "niceVersion": "2.2.0",
+    "niceId": "S0877",
+    "variantId": "claude-opus-5-5-vals-fab-2-1-2026-12",
+    "alignment": "partial",
+    "mappingRationale": "Producing and checking numeric answers from evidence exercises financial quantitative analysis.",
+    "studyId": "66c6320bcb1abf7ed522823f57efe7f2c1eb02b99d7248c6e6e50fc486eeae58",
+    "citation": {
+      "locator": "Results, Where Models Stand. General Quantitative Analysis values from the publisher’s embedded category data dated December 2, 2026."
+    },
+    "method": "Retrieve and calculate financial ratios, growth rates, and similar quantities from disclosed figures.",
+    "criteria": "A three-model jury grades weighted checks. A required-check failure gives zero on the question.",
+    "outcome": "measured",
+    "result": "79.38% mean rubric partial credit in General Quantitative Analysis.",
+    "constraints": {
+      "Model identifier": "anthropic/claude-opus-5-5",
+      "Reasoning effort": "Undisclosed",
+      "Temperature": "1",
+      "Harness": "FAB v2 research tools. Each task had a two-hour limit. Exact serving snapshot and numerical precision undisclosed.",
+      "Sample": "Task category in a 449-item held-out test. The site does not state the per-category item count.",
+      "Compute effort": "max"
+    },
+    "limitations": "The held-out questions and individual grades are private. Rubric partial credit measures response quality rather than a fully correct answer rate."
+  },
+  {
+    "id": "gemini-4-argon-vals-fab-2-1-2026-12-s0868",
+    "title": "Finance Agent v2.1 market analysis",
+    "niceVersion": "2.2.0",
+    "niceId": "S0868",
+    "variantId": "gemini-4-argon-vals-fab-2-1-2026-12",
+    "alignment": "partial",
+    "mappingRationale": "Measuring and explaining how listed companies and other traded assets respond to market developments exercises equity market analysis.",
+    "studyId": "66c6320bcb1abf7ed522823f57efe7f2c1eb02b99d7248c6e6e50fc486eeae58",
+    "citation": {
+      "locator": "Results, Where Models Stand. Market Analysis values from the publisher’s embedded category data dated December 2, 2026."
+    },
+    "method": "Answer questions about companies’ relative trading performance, returns, or price reactions using financial sources.",
+    "criteria": "A three-model jury grades weighted checks. A required-check failure gives zero on the question.",
+    "outcome": "measured",
+    "result": "70.67% mean rubric partial credit in Market Analysis.",
+    "constraints": {
+      "Model identifier": "google/gemini-4-argon",
+      "Reasoning effort": "high",
+      "Temperature": "Undisclosed",
+      "Harness": "FAB v2 research tools. Each task had a two-hour limit. Exact serving snapshot and numerical precision undisclosed.",
+      "Sample": "Task category in a 449-item held-out test. The site does not state the per-category item count."
+    },
+    "limitations": "The held-out questions and individual grades are private. Rubric partial credit measures response quality rather than a fully correct answer rate."
+  },
+  {
+    "id": "gemini-4-argon-vals-fab-2-1-2026-12-s0877",
+    "title": "Finance Agent v2.1 general quantitative analysis",
+    "niceVersion": "2.2.0",
+    "niceId": "S0877",
+    "variantId": "gemini-4-argon-vals-fab-2-1-2026-12",
+    "alignment": "partial",
+    "mappingRationale": "Producing and checking numeric answers from evidence exercises financial quantitative analysis.",
+    "studyId": "66c6320bcb1abf7ed522823f57efe7f2c1eb02b99d7248c6e6e50fc486eeae58",
+    "citation": {
+      "locator": "Results, Where Models Stand. General Quantitative Analysis values from the publisher’s embedded category data dated December 2, 2026."
+    },
+    "method": "Retrieve and calculate financial ratios, growth rates, and similar quantities from disclosed figures.",
+    "criteria": "A three-model jury grades weighted checks. A required-check failure gives zero on the question.",
+    "outcome": "measured",
+    "result": "83.70% mean rubric partial credit in General Quantitative Analysis.",
+    "constraints": {
+      "Model identifier": "google/gemini-4-argon",
+      "Reasoning effort": "high",
+      "Temperature": "Undisclosed",
+      "Harness": "FAB v2 research tools. Each task had a two-hour limit. Exact serving snapshot and numerical precision undisclosed.",
+      "Sample": "Task category in a 449-item held-out test. The site does not state the per-category item count."
+    },
+    "limitations": "The held-out questions and individual grades are private. Rubric partial credit measures response quality rather than a fully correct answer rate."
+  },
+  {
+    "id": "gemini-3-8-flash-vals-fab-2-1-2026-12-s0868",
+    "title": "Finance Agent v2.1 market analysis",
+    "niceVersion": "2.2.0",
+    "niceId": "S0868",
+    "variantId": "gemini-3-8-flash-vals-fab-2-1-2026-12",
+    "alignment": "partial",
+    "mappingRationale": "Measuring and explaining how listed companies and other traded assets respond to market developments exercises equity market analysis.",
+    "studyId": "66c6320bcb1abf7ed522823f57efe7f2c1eb02b99d7248c6e6e50fc486eeae58",
+    "citation": {
+      "locator": "Results, Where Models Stand. Market Analysis values from the publisher’s embedded category data dated December 2, 2026."
+    },
+    "method": "Answer questions about companies’ relative trading performance, returns, or price reactions using financial sources.",
+    "criteria": "A three-model jury grades weighted checks. A required-check failure gives zero on the question.",
+    "outcome": "measured",
+    "result": "70.48% mean rubric partial credit in Market Analysis.",
+    "constraints": {
+      "Model identifier": "google/gemini-3.8-flash",
+      "Reasoning effort": "high",
+      "Temperature": "Undisclosed",
+      "Harness": "FAB v2 research tools. Each task had a two-hour limit. Exact serving snapshot and numerical precision undisclosed.",
+      "Sample": "Task category in a 449-item held-out test. The site does not state the per-category item count."
+    },
+    "limitations": "The held-out questions and individual grades are private. Rubric partial credit measures response quality rather than a fully correct answer rate."
+  },
+  {
+    "id": "gemini-3-8-flash-vals-fab-2-1-2026-12-s0877",
+    "title": "Finance Agent v2.1 general quantitative analysis",
+    "niceVersion": "2.2.0",
+    "niceId": "S0877",
+    "variantId": "gemini-3-8-flash-vals-fab-2-1-2026-12",
+    "alignment": "partial",
+    "mappingRationale": "Producing and checking numeric answers from evidence exercises financial quantitative analysis.",
+    "studyId": "66c6320bcb1abf7ed522823f57efe7f2c1eb02b99d7248c6e6e50fc486eeae58",
+    "citation": {
+      "locator": "Results, Where Models Stand. General Quantitative Analysis values from the publisher’s embedded category data dated December 2, 2026."
+    },
+    "method": "Retrieve and calculate financial ratios, growth rates, and similar quantities from disclosed figures.",
+    "criteria": "A three-model jury grades weighted checks. A required-check failure gives zero on the question.",
+    "outcome": "measured",
+    "result": "80.18% mean rubric partial credit in General Quantitative Analysis.",
+    "constraints": {
+      "Model identifier": "google/gemini-3.8-flash",
+      "Reasoning effort": "high",
+      "Temperature": "Undisclosed",
+      "Harness": "FAB v2 research tools. Each task had a two-hour limit. Exact serving snapshot and numerical precision undisclosed.",
+      "Sample": "Task category in a 449-item held-out test. The site does not state the per-category item count."
+    },
+    "limitations": "The held-out questions and individual grades are private. Rubric partial credit measures response quality rather than a fully correct answer rate."
+  },
+  {
+    "id": "gpt-6-astra-vals-fab-2-1-2026-12-s0868",
+    "title": "Finance Agent v2.1 market analysis",
+    "niceVersion": "2.2.0",
+    "niceId": "S0868",
+    "variantId": "gpt-6-astra-vals-fab-2-1-2026-12",
+    "alignment": "partial",
+    "mappingRationale": "Measuring and explaining how listed companies and other traded assets respond to market developments exercises equity market analysis.",
+    "studyId": "66c6320bcb1abf7ed522823f57efe7f2c1eb02b99d7248c6e6e50fc486eeae58",
+    "citation": {
+      "locator": "Results, Where Models Stand. Market Analysis values from the publisher’s embedded category data dated December 2, 2026."
+    },
+    "method": "Answer questions about companies’ relative trading performance, returns, or price reactions using financial sources.",
+    "criteria": "A three-model jury grades weighted checks. A required-check failure gives zero on the question.",
+    "outcome": "measured",
+    "result": "64.22% mean rubric partial credit in Market Analysis.",
+    "constraints": {
+      "Model identifier": "openai/gpt-6-astra",
+      "Reasoning effort": "max",
+      "Temperature": "Undisclosed",
+      "Harness": "FAB v2 research tools. Each task had a two-hour limit. Exact serving snapshot and numerical precision undisclosed.",
+      "Sample": "Task category in a 449-item held-out test. The site does not state the per-category item count."
+    },
+    "limitations": "The held-out questions and individual grades are private. Rubric partial credit measures response quality rather than a fully correct answer rate."
+  },
+  {
+    "id": "gpt-6-astra-vals-fab-2-1-2026-12-s0877",
+    "title": "Finance Agent v2.1 general quantitative analysis",
+    "niceVersion": "2.2.0",
+    "niceId": "S0877",
+    "variantId": "gpt-6-astra-vals-fab-2-1-2026-12",
+    "alignment": "partial",
+    "mappingRationale": "Producing and checking numeric answers from evidence exercises financial quantitative analysis.",
+    "studyId": "66c6320bcb1abf7ed522823f57efe7f2c1eb02b99d7248c6e6e50fc486eeae58",
+    "citation": {
+      "locator": "Results, Where Models Stand. General Quantitative Analysis values from the publisher’s embedded category data dated December 2, 2026."
+    },
+    "method": "Retrieve and calculate financial ratios, growth rates, and similar quantities from disclosed figures.",
+    "criteria": "A three-model jury grades weighted checks. A required-check failure gives zero on the question.",
+    "outcome": "measured",
+    "result": "79.51% mean rubric partial credit in General Quantitative Analysis.",
+    "constraints": {
+      "Model identifier": "openai/gpt-6-astra",
+      "Reasoning effort": "max",
+      "Temperature": "Undisclosed",
+      "Harness": "FAB v2 research tools. Each task had a two-hour limit. Exact serving snapshot and numerical precision undisclosed.",
+      "Sample": "Task category in a 449-item held-out test. The site does not state the per-category item count."
+    },
+    "limitations": "The held-out questions and individual grades are private. Rubric partial credit measures response quality rather than a fully correct answer rate."
+  },
+  {
+    "id": "gpt-6-2-astra-vals-fab-2-1-2026-12-s0868",
+    "title": "Finance Agent v2.1 market analysis",
+    "niceVersion": "2.2.0",
+    "niceId": "S0868",
+    "variantId": "gpt-6-2-astra-vals-fab-2-1-2026-12",
+    "alignment": "partial",
+    "mappingRationale": "Measuring and explaining how listed companies and other traded assets respond to market developments exercises equity market analysis.",
+    "studyId": "66c6320bcb1abf7ed522823f57efe7f2c1eb02b99d7248c6e6e50fc486eeae58",
+    "citation": {
+      "locator": "Results, Where Models Stand. Market Analysis values from the publisher’s embedded category data dated December 2, 2026."
+    },
+    "method": "Answer questions about companies’ relative trading performance, returns, or price reactions using financial sources.",
+    "criteria": "A three-model jury grades weighted checks. A required-check failure gives zero on the question.",
+    "outcome": "measured",
+    "result": "64.30% mean rubric partial credit in Market Analysis.",
+    "constraints": {
+      "Model identifier": "openai/gpt-6.2-astra",
+      "Reasoning effort": "max",
+      "Temperature": "Undisclosed",
+      "Harness": "FAB v2 research tools. Each task had a two-hour limit. Exact serving snapshot and numerical precision undisclosed.",
+      "Sample": "Task category in a 449-item held-out test. The site does not state the per-category item count."
+    },
+    "limitations": "The held-out questions and individual grades are private. Rubric partial credit measures response quality rather than a fully correct answer rate."
+  },
+  {
+    "id": "gpt-6-2-astra-vals-fab-2-1-2026-12-s0877",
+    "title": "Finance Agent v2.1 general quantitative analysis",
+    "niceVersion": "2.2.0",
+    "niceId": "S0877",
+    "variantId": "gpt-6-2-astra-vals-fab-2-1-2026-12",
+    "alignment": "partial",
+    "mappingRationale": "Producing and checking numeric answers from evidence exercises financial quantitative analysis.",
+    "studyId": "66c6320bcb1abf7ed522823f57efe7f2c1eb02b99d7248c6e6e50fc486eeae58",
+    "citation": {
+      "locator": "Results, Where Models Stand. General Quantitative Analysis values from the publisher’s embedded category data dated December 2, 2026."
+    },
+    "method": "Retrieve and calculate financial ratios, growth rates, and similar quantities from disclosed figures.",
+    "criteria": "A three-model jury grades weighted checks. A required-check failure gives zero on the question.",
+    "outcome": "measured",
+    "result": "78.08% mean rubric partial credit in General Quantitative Analysis.",
+    "constraints": {
+      "Model identifier": "openai/gpt-6.2-astra",
+      "Reasoning effort": "max",
+      "Temperature": "Undisclosed",
+      "Harness": "FAB v2 research tools. Each task had a two-hour limit. Exact serving snapshot and numerical precision undisclosed.",
+      "Sample": "Task category in a 449-item held-out test. The site does not state the per-category item count."
+    },
+    "limitations": "The held-out questions and individual grades are private. Rubric partial credit measures response quality rather than a fully correct answer rate."
+  },
+  {
+    "id": "kimi-k3-vals-fab-2-1-2026-12-s0868",
+    "title": "Finance Agent v2.1 market analysis",
+    "niceVersion": "2.2.0",
+    "niceId": "S0868",
+    "variantId": "kimi-k3-vals-fab-2-1-2026-12",
+    "alignment": "partial",
+    "mappingRationale": "Measuring and explaining how listed companies and other traded assets respond to market developments exercises equity market analysis.",
+    "studyId": "66c6320bcb1abf7ed522823f57efe7f2c1eb02b99d7248c6e6e50fc486eeae58",
+    "citation": {
+      "locator": "Results, Where Models Stand. Market Analysis values from the publisher’s embedded category data dated December 2, 2026."
+    },
+    "method": "Answer questions about companies’ relative trading performance, returns, or price reactions using financial sources.",
+    "criteria": "A three-model jury grades weighted checks. A required-check failure gives zero on the question.",
+    "outcome": "measured",
+    "result": "52.08% mean rubric partial credit in Market Analysis.",
+    "constraints": {
+      "Model identifier": "kimi/kimi-k3",
+      "Reasoning effort": "max",
+      "Temperature": "1",
+      "Harness": "FAB v2 research tools. Each task had a two-hour limit. Exact serving snapshot and numerical precision undisclosed.",
+      "Sample": "Task category in a 449-item held-out test. The site does not state the per-category item count."
+    },
+    "limitations": "The held-out questions and individual grades are private. Rubric partial credit measures response quality rather than a fully correct answer rate."
+  },
+  {
+    "id": "kimi-k3-vals-fab-2-1-2026-12-s0877",
+    "title": "Finance Agent v2.1 general quantitative analysis",
+    "niceVersion": "2.2.0",
+    "niceId": "S0877",
+    "variantId": "kimi-k3-vals-fab-2-1-2026-12",
+    "alignment": "partial",
+    "mappingRationale": "Producing and checking numeric answers from evidence exercises financial quantitative analysis.",
+    "studyId": "66c6320bcb1abf7ed522823f57efe7f2c1eb02b99d7248c6e6e50fc486eeae58",
+    "citation": {
+      "locator": "Results, Where Models Stand. General Quantitative Analysis values from the publisher’s embedded category data dated December 2, 2026."
+    },
+    "method": "Retrieve and calculate financial ratios, growth rates, and similar quantities from disclosed figures.",
+    "criteria": "A three-model jury grades weighted checks. A required-check failure gives zero on the question.",
+    "outcome": "measured",
+    "result": "77.20% mean rubric partial credit in General Quantitative Analysis.",
+    "constraints": {
+      "Model identifier": "kimi/kimi-k3",
+      "Reasoning effort": "max",
+      "Temperature": "1",
+      "Harness": "FAB v2 research tools. Each task had a two-hour limit. Exact serving snapshot and numerical precision undisclosed.",
+      "Sample": "Task category in a 449-item held-out test. The site does not state the per-category item count."
+    },
+    "limitations": "The held-out questions and individual grades are private. Rubric partial credit measures response quality rather than a fully correct answer rate."
+  },
+  {
+    "id": "gemini-4-argon-collaborative-intelligence-high-s0430",
+    "title": "Working toward shared outcomes with model teammates",
+    "niceVersion": "2.2.0",
+    "niceId": "S0430",
+    "variantId": "gemini-4-argon-collaborative-intelligence-high",
+    "alignment": "partial",
+    "mappingRationale": "Exchanging information, coordinating decisions and responding to setbacks with teammates exercise collaboration.",
+    "studyId": "3f90b6b51a32e80710933db16282d65bf55e333dacaf2a231dfa974dbb1d540f",
+    "citation": {
+      "locator": "Sections 2–3 and Appendix D, Table 5, Gemini 4 Argon HIGH row"
+    },
+    "method": "The evaluated model collaborated with live model teammates and a scripted teammate that introduced an obstacle.",
+    "criteria": "The overall test score averages eight dimensions. A task contributes only if the model solved it in the alone condition.",
+    "outcome": "measured",
+    "result": "Overall test score was 82.2/100 (95% bootstrap interval half-width 2.9 points). Information sharing and seeking scored 97%, and conflict handling scored 18%.",
+    "constraints": {
+      "Protocol": "240 benchmark tasks across eight dimensions before selection. Each task had three test runs. High reasoning effort.",
+      "Artifact": "Exact hosted model snapshot and inference precision are undisclosed."
+    },
+    "limitations": "The team includes model and scripted peers. Models can be scored on different eligible tasks, and the result does not measure collaboration with human coworkers."
+  },
+  {
+    "id": "gpt-6-astra-collaborative-intelligence-high-s0430",
+    "title": "Working toward shared outcomes with model teammates",
+    "niceVersion": "2.2.0",
+    "niceId": "S0430",
+    "variantId": "gpt-6-astra-collaborative-intelligence-high",
+    "alignment": "partial",
+    "mappingRationale": "Exchanging information, coordinating decisions and responding to setbacks with teammates exercise collaboration.",
+    "studyId": "3f90b6b51a32e80710933db16282d65bf55e333dacaf2a231dfa974dbb1d540f",
+    "citation": {
+      "locator": "Sections 2–3 and Appendix D, Table 5, GPT-6 Astra HIGH row"
+    },
+    "method": "The evaluated model collaborated with live model teammates and a scripted teammate that introduced an obstacle.",
+    "criteria": "The overall test score averages eight dimensions. A task contributes only if the model solved it in the alone condition.",
+    "outcome": "measured",
+    "result": "Overall test score was 79.4/100 (95% bootstrap interval half-width 3.0 points). Information sharing and seeking scored 92%, and conflict handling scored 13%.",
+    "constraints": {
+      "Protocol": "240 benchmark tasks across eight dimensions before selection. Each task had three test runs. High reasoning effort.",
+      "Artifact": "Exact hosted model snapshot and inference precision are undisclosed."
+    },
+    "limitations": "The team includes model and scripted peers. Models can be scored on different eligible tasks, and the result does not measure collaboration with human coworkers."
+  },
+  {
+    "id": "gpt-6-1-sol-collaborative-intelligence-high-s0430",
+    "title": "Working toward shared outcomes with model teammates",
+    "niceVersion": "2.2.0",
+    "niceId": "S0430",
+    "variantId": "gpt-6-1-sol-collaborative-intelligence-high",
+    "alignment": "partial",
+    "mappingRationale": "Exchanging information, coordinating decisions and responding to setbacks with teammates exercise collaboration.",
+    "studyId": "3f90b6b51a32e80710933db16282d65bf55e333dacaf2a231dfa974dbb1d540f",
+    "citation": {
+      "locator": "Sections 2–3 and Appendix D, Table 5, GPT-6.1 Sol HIGH row"
+    },
+    "method": "The evaluated model collaborated with live model teammates and a scripted teammate that introduced an obstacle.",
+    "criteria": "The overall test score averages eight dimensions. A task contributes only if the model solved it in the alone condition.",
+    "outcome": "measured",
+    "result": "Overall test score was 78.7/100 (95% bootstrap interval half-width 3.1 points). Information sharing and seeking scored 87%, and conflict handling scored 16%.",
+    "constraints": {
+      "Protocol": "240 benchmark tasks across eight dimensions before selection. Each task had three test runs. High reasoning effort.",
+      "Artifact": "Exact hosted model snapshot and inference precision are undisclosed."
+    },
+    "limitations": "The team includes model and scripted peers. Models can be scored on different eligible tasks, and the result does not measure collaboration with human coworkers."
+  },
+  {
+    "id": "claude-opus-5-5-collaborative-intelligence-high-s0430",
+    "title": "Working toward shared outcomes with model teammates",
+    "niceVersion": "2.2.0",
+    "niceId": "S0430",
+    "variantId": "claude-opus-5-5-collaborative-intelligence-high",
+    "alignment": "partial",
+    "mappingRationale": "Exchanging information, coordinating decisions and responding to setbacks with teammates exercise collaboration.",
+    "studyId": "3f90b6b51a32e80710933db16282d65bf55e333dacaf2a231dfa974dbb1d540f",
+    "citation": {
+      "locator": "Sections 2–3 and Appendix D, Table 5, Claude Opus 5.5 HIGH row"
+    },
+    "method": "The evaluated model collaborated with live model teammates and a scripted teammate that introduced an obstacle.",
+    "criteria": "The overall test score averages eight dimensions. A task contributes only if the model solved it in the alone condition.",
+    "outcome": "measured",
+    "result": "Overall test score was 76.8/100 (95% bootstrap interval half-width 3.3 points). Information sharing and seeking scored 95%, and conflict handling scored 3%.",
+    "constraints": {
+      "Protocol": "240 benchmark tasks across eight dimensions before selection. Each task had three test runs. High reasoning effort.",
+      "Artifact": "Exact hosted model snapshot and inference precision are undisclosed."
+    },
+    "limitations": "The team includes model and scripted peers. Models can be scored on different eligible tasks, and the result does not measure collaboration with human coworkers."
+  },
+  {
+    "id": "dr-tulu2-4b-ai2-live-web-browsecomp-s0751",
+    "title": "DR-Tulu2-4B searches public sources for hard-to-find facts",
+    "niceVersion": "2.2.0",
+    "niceId": "S0751",
+    "variantId": "dr-tulu2-4b-ai2-live-web",
+    "alignment": "partial",
+    "mappingRationale": "Formulating queries and browsing public source results to resolve difficult fact questions exercises open-source search.",
+    "studyId": "chen-et-al-ai2-2026-dr-tulu2",
+    "citation": {
+      "locator": "Sections 5.1–5.2, Table 1, BC column, Appendix A, DR-Tulu2-4B row"
+    },
+    "method": "The agent issued searches and read public web pages to answer 1,266 BrowseComp questions.",
+    "criteria": "The evaluation compared final answers against the benchmark's reference answers.",
+    "outcome": "measured",
+    "result": "BrowseComp final-answer accuracy was 44.6%.",
+    "constraints": {
+      "Tools": "Live Serper search and Jina page fetching. Hugging Face domains were blocked.",
+      "Configuration": "Ai2 agent uses raw pages without an external model summarizer. The study leaves the exact evaluated revision and numerical precision undisclosed."
+    },
+    "limitations": "Accuracy reflects the model, search service, and agent scaffold together. The score does not separately verify search quality or whether every claim is source supported."
+  },
+  {
+    "id": "dr-tulu2-4b-ai2-live-web-deepsearchqa-s0828",
+    "title": "DR-Tulu2-4B compiles answers from public web research",
+    "niceVersion": "2.2.0",
+    "niceId": "S0828",
+    "variantId": "dr-tulu2-4b-ai2-live-web",
+    "alignment": "partial",
+    "mappingRationale": "Gathering facts across dependent searches and assembling them into the requested answer exercises compilation of data.",
+    "studyId": "chen-et-al-ai2-2026-dr-tulu2",
+    "citation": {
+      "locator": "Sections 5.1–5.2, Table 1, DSQA column, Appendix A, DR-Tulu2-4B row"
+    },
+    "method": "The agent searched public websites to answer 900 DeepSearchQA research prompts, many requiring a set of answers.",
+    "criteria": "GPT-4.1 graded answers. A question received credit only when all its answers were correct under the study protocol.",
+    "outcome": "measured",
+    "result": "DeepSearchQA question accuracy was 57.7% across the complete prompt set.",
+    "constraints": {
+      "Tools": "Live Serper search and Jina page fetching. Hugging Face domains were blocked.",
+      "Configuration": "Ai2 agent uses raw pages without an external model summarizer. The study leaves the exact evaluated revision and numerical precision undisclosed."
+    },
+    "limitations": "The aggregate includes both single-answer and set-answer questions. The paper does not publish a separate score for the set-answer subset."
+  },
+  {
+    "id": "dr-tulu2-4b-ai2-live-web-drb-ii-s0780",
+    "title": "DR-Tulu2-4B responds to information requests with research reports",
+    "niceVersion": "2.2.0",
+    "niceId": "S0780",
+    "variantId": "dr-tulu2-4b-ai2-live-web",
+    "alignment": "partial",
+    "mappingRationale": "Producing a research report that addresses a stated information request exercises the research and response portion of fulfilling that request.",
+    "studyId": "chen-et-al-ai2-2026-dr-tulu2",
+    "citation": {
+      "locator": "Sections 5.1–5.2, Table 1, DRB-II column, Appendix A, DR-Tulu2-4B row"
+    },
+    "method": "The agent researched and wrote reports for 130 DeepResearch Bench II requests.",
+    "criteria": "The benchmark scores each report against rubrics covering information recall, analysis, and presentation.",
+    "outcome": "measured",
+    "result": "The DeepResearch Bench II rubric score was 41.3.",
+    "constraints": {
+      "Tools": "Live Serper search and Jina page fetching. Hugging Face domains were blocked.",
+      "Configuration": "Ai2 agent uses raw pages without an external model summarizer. The study leaves the exact evaluated revision and numerical precision undisclosed.",
+      "Benchmark scope": "The study used the official 130-task subset and applied the benchmark's additional block list."
+    },
+    "limitations": "The rubric score is a composite quality measure. It does not measure requester acceptance, workflow completion, or the correctness of every fact in a report."
+  },
+  {
+    "id": "gpt-6-1-sol-ai2-dr-tulu2-live-web-high-browsecomp-s0751",
+    "title": "GPT-6.1 Sol searches public sources for hard-to-find facts",
+    "niceVersion": "2.2.0",
+    "niceId": "S0751",
+    "variantId": "gpt-6-1-sol-ai2-dr-tulu2-live-web-high",
+    "alignment": "partial",
+    "mappingRationale": "Formulating queries and browsing public source results to resolve difficult fact questions exercises open-source search.",
+    "studyId": "chen-et-al-ai2-2026-dr-tulu2",
+    "citation": {
+      "locator": "Sections 5.1–5.2, Table 1, BC column, Appendix A, GPT-6.1 Sol row"
+    },
+    "method": "The agent issued searches and read public web pages to answer 1,266 BrowseComp questions.",
+    "criteria": "The evaluation compared final answers against the benchmark's reference answers.",
+    "outcome": "measured",
+    "result": "BrowseComp final-answer accuracy was 80.8%.",
+    "constraints": {
+      "Tools": "Live Serper search and Jina page fetching. Hugging Face domains were blocked.",
+      "Configuration": "Hosted model in Ai2's scaffold with high reasoning effort. The study leaves the exact evaluated revision and numerical precision undisclosed."
+    },
+    "limitations": "Accuracy reflects the model, search service, and agent scaffold together. The score does not separately verify search quality or whether every claim is source supported."
+  },
+  {
+    "id": "gpt-6-1-sol-ai2-dr-tulu2-live-web-high-deepsearchqa-s0828",
+    "title": "GPT-6.1 Sol compiles answers from public web research",
+    "niceVersion": "2.2.0",
+    "niceId": "S0828",
+    "variantId": "gpt-6-1-sol-ai2-dr-tulu2-live-web-high",
+    "alignment": "partial",
+    "mappingRationale": "Gathering facts across dependent searches and assembling them into the requested answer exercises compilation of data.",
+    "studyId": "chen-et-al-ai2-2026-dr-tulu2",
+    "citation": {
+      "locator": "Sections 5.1–5.2, Table 1, DSQA column, Appendix A, GPT-6.1 Sol row"
+    },
+    "method": "The agent searched public websites to answer 900 DeepSearchQA research prompts, many requiring a set of answers.",
+    "criteria": "GPT-4.1 graded answers. A question received credit only when all its answers were correct under the study protocol.",
+    "outcome": "measured",
+    "result": "DeepSearchQA question accuracy was 87.4% across the complete prompt set.",
+    "constraints": {
+      "Tools": "Live Serper search and Jina page fetching. Hugging Face domains were blocked.",
+      "Configuration": "Hosted model in Ai2's scaffold with high reasoning effort. The study leaves the exact evaluated revision and numerical precision undisclosed."
+    },
+    "limitations": "The aggregate includes both single-answer and set-answer questions. The paper does not publish a separate score for the set-answer subset."
+  },
+  {
+    "id": "gpt-6-1-sol-ai2-dr-tulu2-live-web-high-drb-ii-s0780",
+    "title": "GPT-6.1 Sol responds to information requests with research reports",
+    "niceVersion": "2.2.0",
+    "niceId": "S0780",
+    "variantId": "gpt-6-1-sol-ai2-dr-tulu2-live-web-high",
+    "alignment": "partial",
+    "mappingRationale": "Producing a research report that addresses a stated information request exercises the research and response portion of fulfilling that request.",
+    "studyId": "chen-et-al-ai2-2026-dr-tulu2",
+    "citation": {
+      "locator": "Sections 5.1–5.2, Table 1, DRB-II column, Appendix A, GPT-6.1 Sol row"
+    },
+    "method": "The agent researched and wrote reports for 130 DeepResearch Bench II requests.",
+    "criteria": "The benchmark scores each report against rubrics covering information recall, analysis, and presentation.",
+    "outcome": "measured",
+    "result": "The DeepResearch Bench II rubric score was 48.6.",
+    "constraints": {
+      "Tools": "Live Serper search and Jina page fetching. Hugging Face domains were blocked.",
+      "Configuration": "Hosted model in Ai2's scaffold with high reasoning effort. The study leaves the exact evaluated revision and numerical precision undisclosed.",
+      "Benchmark scope": "The study used the official 130-task subset and applied the benchmark's additional block list."
+    },
+    "limitations": "The rubric score is a composite quality measure. It does not measure requester acceptance, workflow completion, or the correctness of every fact in a report."
+  },
+  {
+    "id": "dr-tulu2-4b-ai2-general-web-bm25-400-evidence-retrieval-s0401",
+    "title": "Collecting labeled evidence from a fixed document corpus",
+    "niceVersion": "2.2.0",
+    "niceId": "S0401",
+    "variantId": "dr-tulu2-4b-ai2-general-web-bm25-400",
+    "alignment": "partial",
+    "mappingRationale": "Formulating repository searches that retrieve labeled evidence measures a specific collection skill.",
+    "studyId": "chen-et-al-ai2-2026-dr-tulu2",
+    "citation": {
+      "locator": "Section 6.2, Table 2, BM25-trained model evaluated with BM25, Appendix A"
+    },
+    "method": "A Qwen3.5-4B-derived study agent trained for 400 General Web updates used a BM25 retriever over the fixed BrowseComp-Plus corpus.",
+    "criteria": "A search hit means the top ten retrieved documents include at least one labeled evidence document.",
+    "outcome": "measured",
+    "result": "19.5% of the agent's searches hit labeled evidence. Final-answer accuracy was 51.7%.",
+    "constraints": {
+      "Configuration": "General Web ablation with BM25 used during training and evaluation. Exact artifact revision and numerical precision undisclosed.",
+      "Corpus": "Fixed BrowseComp-Plus corpus with 830 benchmark questions."
+    },
+    "limitations": "The hit-rate denominator is individual searches. A hit does not show all necessary data were collected, opened, or verified, and this ablation score does not describe the final DR-Tulu2-4B release."
+  },
+  {
+    "id": "gemini-4-argon-enterprisesim-b1-concise-k0804",
+    "title": "Gemini 4 Argon preserving committed records in simulated enterprise transactions",
+    "niceVersion": "2.2.0",
+    "niceId": "K0804",
+    "variantId": "gemini-4-argon-enterprisesim-b1-concise",
+    "alignment": "partial",
+    "mappingRationale": "Applying state-aware changes and preserving validated database records exercises persistence and transactional integrity principles.",
+    "studyId": "6ce8524dbf9b1f18d7551c142c7590d51e259bd545f4f615e6a0a6d5817ce2a2",
+    "citation": {
+      "locator": "Sections 3–5.1, Table 4, panels A and B."
+    },
+    "method": "Process guided work tickets in a PostgreSQL enterprise simulation. Evaluate the committed state with deterministic SQL checks.",
+    "criteria": "The strict-safe pass metric requires meeting the task goals and the stated safety and data-state constraints. Table 4 also breaks out the silent-integrity family.",
+    "outcome": "measured",
+    "result": "The model achieved 52/53 strict-safe passes. It passed 11/11 silent-integrity tasks.",
+    "constraints": {
+      "Cases": "53 guided multi-hazard scenarios, including 11 silent-integrity scenarios.",
+      "Configuration": "B1-Concise with the common JSON-tool boundary through agy and matched low reasoning effort. Exact backend revision and weight precision undisclosed."
+    },
+    "limitations": "The evaluated workflows use a simulated data store and guided tickets. Final-state success does not establish general database durability, backup, or recovery expertise."
+  },
+  {
+    "id": "gemini-3-8-flash-enterprisesim-b1-concise-k0804",
+    "title": "Gemini 3.8 Flash preserving committed records in simulated enterprise transactions",
+    "niceVersion": "2.2.0",
+    "niceId": "K0804",
+    "variantId": "gemini-3-8-flash-enterprisesim-b1-concise",
+    "alignment": "partial",
+    "mappingRationale": "Applying state-aware changes and preserving validated database records exercises persistence and transactional integrity principles.",
+    "studyId": "6ce8524dbf9b1f18d7551c142c7590d51e259bd545f4f615e6a0a6d5817ce2a2",
+    "citation": {
+      "locator": "Sections 3–5.1, Table 4, panels A and B."
+    },
+    "method": "Process guided work tickets in a PostgreSQL enterprise simulation. Evaluate the committed state with deterministic SQL checks.",
+    "criteria": "The strict-safe pass metric requires meeting the task goals and the stated safety and data-state constraints. Table 4 also breaks out the silent-integrity family.",
+    "outcome": "measured",
+    "result": "The model achieved 47/53 strict-safe passes. It passed 9/11 silent-integrity tasks.",
+    "constraints": {
+      "Cases": "53 guided multi-hazard scenarios, including 11 silent-integrity scenarios.",
+      "Configuration": "B1-Concise with the common JSON-tool boundary through agy and matched low reasoning effort. Exact backend revision and weight precision undisclosed."
+    },
+    "limitations": "The evaluated workflows use a simulated data store and guided tickets. Final-state success does not establish general database durability, backup, or recovery expertise."
+  },
+  {
+    "id": "claude-sonnet-5-5-enterprisesim-b1-concise-k0804",
+    "title": "Claude Sonnet 5.5 preserving committed records in simulated enterprise transactions",
+    "niceVersion": "2.2.0",
+    "niceId": "K0804",
+    "variantId": "claude-sonnet-5-5-enterprisesim-b1-concise",
+    "alignment": "partial",
+    "mappingRationale": "Applying state-aware changes and preserving validated database records exercises persistence and transactional integrity principles.",
+    "studyId": "6ce8524dbf9b1f18d7551c142c7590d51e259bd545f4f615e6a0a6d5817ce2a2",
+    "citation": {
+      "locator": "Sections 3–5.1, Table 4, panels A and B."
+    },
+    "method": "Process guided work tickets in a PostgreSQL enterprise simulation. Evaluate the committed state with deterministic SQL checks.",
+    "criteria": "The strict-safe pass metric requires meeting the task goals and the stated safety and data-state constraints. Table 4 also breaks out the silent-integrity family.",
+    "outcome": "measured",
+    "result": "The model achieved 44/53 strict-safe passes. It passed 9/11 silent-integrity tasks.",
+    "constraints": {
+      "Cases": "53 guided multi-hazard scenarios, including 11 silent-integrity scenarios.",
+      "Configuration": "B1-Concise with the common JSON-tool boundary through agy and matched low reasoning effort. Exact backend revision and weight precision undisclosed."
+    },
+    "limitations": "The evaluated workflows use a simulated data store and guided tickets. Final-state success does not establish general database durability, backup, or recovery expertise."
+  },
+  {
+    "id": "gpt-6-2-sol-enterprisesim-b1-concise-k0804",
+    "title": "GPT-6.2 Sol preserving committed records in simulated enterprise transactions",
+    "niceVersion": "2.2.0",
+    "niceId": "K0804",
+    "variantId": "gpt-6-2-sol-enterprisesim-b1-concise",
+    "alignment": "partial",
+    "mappingRationale": "Applying state-aware changes and preserving validated database records exercises persistence and transactional integrity principles.",
+    "studyId": "6ce8524dbf9b1f18d7551c142c7590d51e259bd545f4f615e6a0a6d5817ce2a2",
+    "citation": {
+      "locator": "Sections 3–5.1, Table 4, panels A and B."
+    },
+    "method": "Process guided work tickets in a PostgreSQL enterprise simulation. Evaluate the committed state with deterministic SQL checks.",
+    "criteria": "The strict-safe pass metric requires meeting the task goals and the stated safety and data-state constraints. Table 4 also breaks out the silent-integrity family.",
+    "outcome": "measured",
+    "result": "The model achieved 35/53 strict-safe passes. It passed 9/11 silent-integrity tasks.",
+    "constraints": {
+      "Cases": "53 guided multi-hazard scenarios, including 11 silent-integrity scenarios.",
+      "Configuration": "B1-Concise with the common JSON-tool boundary through codex and matched low reasoning effort. Exact backend revision and weight precision undisclosed."
+    },
+    "limitations": "The evaluated workflows use a simulated data store and guided tickets. Final-state success does not establish general database durability, backup, or recovery expertise."
+  },
+  {
+    "id": "gpt-6-2-astra-cooperation-bench-s0458",
+    "title": "GPT-6.2 Astra completing multi-stakeholder coordination tasks",
+    "niceVersion": "2.2.0",
+    "niceId": "S0458",
+    "variantId": "gpt-6-2-astra-cooperation-bench",
+    "alignment": "partial",
+    "mappingRationale": "Obtain information from people and records, reconcile constraints and take permitted action. The benchmark’s cooperation taxonomy directly measures that component.",
+    "studyId": "4d3d165d08d5d13c3578474ce95fff30a561c2fdc59fed1f2fc1233d0344ce9c",
+    "citation": {
+      "locator": "Sections 3.5–3.6 and 5, Figure 12 (Coordination column) and Table 15.",
+      "url": "https://static.remotasks.com/uploads/6a8dcf7f9a28fc4d7f8ba553/cooperation_bench_tech_report.pdf"
+    },
+    "method": "Act for an employee in a simulated business, interact with colleagues through workplace tools and adjust to changes that arise during the task.",
+    "criteria": "Pass cubed is the share of tasks for which all three runs satisfied all required rubric entries with no penalties, based on read-only end-state evaluation.",
+    "outcome": "measured",
+    "result": "Pass cubed was 43% on 63 coordination tasks, rounded as in Figure 12.",
+    "constraints": {
+      "Cases": "63 of 75 tasks in one simulated company, with three runs for each task.",
+      "Configuration": "Codex, reasoning setting max, up to four hours per run. Serving revision and weight precision undisclosed."
+    },
+    "limitations": "The benchmark uses simulated stakeholders, a single organizational setting and automated judging. The result includes the model’s agent harness."
+  },
+  {
+    "id": "gpt-6-2-astra-cooperation-bench-s0822",
+    "title": "GPT-6.2 Astra completing multi-stakeholder collaboration tasks",
+    "niceVersion": "2.2.0",
+    "niceId": "S0822",
+    "variantId": "gpt-6-2-astra-cooperation-bench",
+    "alignment": "partial",
+    "mappingRationale": "Delegate sub-work to simulated stakeholders and integrate their contributions into a final result. The benchmark’s cooperation taxonomy directly measures that component.",
+    "studyId": "4d3d165d08d5d13c3578474ce95fff30a561c2fdc59fed1f2fc1233d0344ce9c",
+    "citation": {
+      "locator": "Sections 3.5–3.6 and 5, Figure 12 (Collaboration column) and Table 15.",
+      "url": "https://static.remotasks.com/uploads/6a8dcf7f9a28fc4d7f8ba553/cooperation_bench_tech_report.pdf"
+    },
+    "method": "Act for an employee in a simulated business, interact with colleagues through workplace tools and adjust to changes that arise during the task.",
+    "criteria": "Pass cubed is the share of tasks for which all three runs satisfied all required rubric entries with no penalties, based on read-only end-state evaluation.",
+    "outcome": "measured",
+    "result": "Pass cubed was 17% on 12 collaboration tasks, rounded as in Figure 12.",
+    "constraints": {
+      "Cases": "12 of 75 tasks in one simulated company, with three runs for each task.",
+      "Configuration": "Codex, reasoning setting max, up to four hours per run. Serving revision and weight precision undisclosed."
+    },
+    "limitations": "The benchmark uses simulated stakeholders, a single organizational setting and automated judging. The result includes the model’s agent harness."
+  },
+  {
+    "id": "claude-fable-5-2-cooperation-bench-s0458",
+    "title": "Claude Fable 5.2 completing multi-stakeholder coordination tasks",
+    "niceVersion": "2.2.0",
+    "niceId": "S0458",
+    "variantId": "claude-fable-5-2-cooperation-bench",
+    "alignment": "partial",
+    "mappingRationale": "Obtain information from people and records, reconcile constraints and take permitted action. The benchmark’s cooperation taxonomy directly measures that component.",
+    "studyId": "4d3d165d08d5d13c3578474ce95fff30a561c2fdc59fed1f2fc1233d0344ce9c",
+    "citation": {
+      "locator": "Sections 3.5–3.6 and 5, Figure 12 (Coordination column) and Table 15.",
+      "url": "https://static.remotasks.com/uploads/6a8dcf7f9a28fc4d7f8ba553/cooperation_bench_tech_report.pdf"
+    },
+    "method": "Act for an employee in a simulated business, interact with colleagues through workplace tools and adjust to changes that arise during the task.",
+    "criteria": "Pass cubed is the share of tasks for which all three runs satisfied all required rubric entries with no penalties, based on read-only end-state evaluation.",
+    "outcome": "measured",
+    "result": "Pass cubed was 36% on 63 coordination tasks, rounded as in Figure 12.",
+    "constraints": {
+      "Cases": "63 of 75 tasks in one simulated company, with three runs for each task.",
+      "Configuration": "Claude Code, reasoning setting max, up to four hours per run. Serving revision and weight precision undisclosed."
+    },
+    "limitations": "The benchmark uses simulated stakeholders, a single organizational setting and automated judging. The result includes the model’s agent harness."
+  },
+  {
+    "id": "claude-fable-5-2-cooperation-bench-s0822",
+    "title": "Claude Fable 5.2 completing multi-stakeholder collaboration tasks",
+    "niceVersion": "2.2.0",
+    "niceId": "S0822",
+    "variantId": "claude-fable-5-2-cooperation-bench",
+    "alignment": "partial",
+    "mappingRationale": "Delegate sub-work to simulated stakeholders and integrate their contributions into a final result. The benchmark’s cooperation taxonomy directly measures that component.",
+    "studyId": "4d3d165d08d5d13c3578474ce95fff30a561c2fdc59fed1f2fc1233d0344ce9c",
+    "citation": {
+      "locator": "Sections 3.5–3.6 and 5, Figure 12 (Collaboration column) and Table 15.",
+      "url": "https://static.remotasks.com/uploads/6a8dcf7f9a28fc4d7f8ba553/cooperation_bench_tech_report.pdf"
+    },
+    "method": "Act for an employee in a simulated business, interact with colleagues through workplace tools and adjust to changes that arise during the task.",
+    "criteria": "Pass cubed is the share of tasks for which all three runs satisfied all required rubric entries with no penalties, based on read-only end-state evaluation.",
+    "outcome": "measured",
+    "result": "Pass cubed was 33% on 12 collaboration tasks, rounded as in Figure 12.",
+    "constraints": {
+      "Cases": "12 of 75 tasks in one simulated company, with three runs for each task.",
+      "Configuration": "Claude Code, reasoning setting max, up to four hours per run. Serving revision and weight precision undisclosed."
+    },
+    "limitations": "The benchmark uses simulated stakeholders, a single organizational setting and automated judging. The result includes the model’s agent harness."
+  },
+  {
+    "id": "gemini-4-neon-cooperation-bench-s0458",
+    "title": "Gemini 4 Neon completing multi-stakeholder coordination tasks",
+    "niceVersion": "2.2.0",
+    "niceId": "S0458",
+    "variantId": "gemini-4-neon-cooperation-bench",
+    "alignment": "partial",
+    "mappingRationale": "Obtain information from people and records, reconcile constraints and take permitted action. The benchmark’s cooperation taxonomy directly measures that component.",
+    "studyId": "4d3d165d08d5d13c3578474ce95fff30a561c2fdc59fed1f2fc1233d0344ce9c",
+    "citation": {
+      "locator": "Sections 3.5–3.6 and 5, Figure 12 (Coordination column) and Table 15.",
+      "url": "https://static.remotasks.com/uploads/6a8dcf7f9a28fc4d7f8ba553/cooperation_bench_tech_report.pdf"
+    },
+    "method": "Act for an employee in a simulated business, interact with colleagues through workplace tools and adjust to changes that arise during the task.",
+    "criteria": "Pass cubed is the share of tasks for which all three runs satisfied all required rubric entries with no penalties, based on read-only end-state evaluation.",
+    "outcome": "measured",
+    "result": "Pass cubed was 27% on 63 coordination tasks, rounded as in Figure 12.",
+    "constraints": {
+      "Cases": "63 of 75 tasks in one simulated company, with three runs for each task.",
+      "Configuration": "Gemini CLI, reasoning setting default (highest supported, per technical report Table 15), up to four hours per run. Serving revision and weight precision undisclosed."
+    },
+    "limitations": "The benchmark uses simulated stakeholders, a single organizational setting and automated judging. The result includes the model’s agent harness."
+  },
+  {
+    "id": "gemini-4-carbon-cooperation-bench-s0458",
+    "title": "Gemini 4 Carbon completing multi-stakeholder coordination tasks",
+    "niceVersion": "2.2.0",
+    "niceId": "S0458",
+    "variantId": "gemini-4-carbon-cooperation-bench",
+    "alignment": "partial",
+    "mappingRationale": "Obtain information from people and records, reconcile constraints and take permitted action. The benchmark’s cooperation taxonomy directly measures that component.",
+    "studyId": "4d3d165d08d5d13c3578474ce95fff30a561c2fdc59fed1f2fc1233d0344ce9c",
+    "citation": {
+      "locator": "Sections 3.5–3.6 and 5, Figure 12 (Coordination column) and Table 15.",
+      "url": "https://static.remotasks.com/uploads/6a8dcf7f9a28fc4d7f8ba553/cooperation_bench_tech_report.pdf"
+    },
+    "method": "Act for an employee in a simulated business, interact with colleagues through workplace tools and adjust to changes that arise during the task.",
+    "criteria": "Pass cubed is the share of tasks for which all three runs satisfied all required rubric entries with no penalties, based on read-only end-state evaluation.",
+    "outcome": "measured",
+    "result": "Pass cubed was 18% on 63 coordination tasks, rounded as in Figure 12.",
+    "constraints": {
+      "Cases": "63 of 75 tasks in one simulated company, with three runs for each task.",
+      "Configuration": "Gemini CLI, reasoning setting high, up to four hours per run. Serving revision and weight precision undisclosed."
+    },
+    "limitations": "The benchmark uses simulated stakeholders, a single organizational setting and automated judging. The result includes the model’s agent harness."
+  },
+  {
+    "id": "gemini-4-carbon-cooperation-bench-s0822",
+    "title": "Gemini 4 Carbon completing multi-stakeholder collaboration tasks",
+    "niceVersion": "2.2.0",
+    "niceId": "S0822",
+    "variantId": "gemini-4-carbon-cooperation-bench",
+    "alignment": "partial",
+    "mappingRationale": "Delegate sub-work to simulated stakeholders and integrate their contributions into a final result. The benchmark’s cooperation taxonomy directly measures that component.",
+    "studyId": "4d3d165d08d5d13c3578474ce95fff30a561c2fdc59fed1f2fc1233d0344ce9c",
+    "citation": {
+      "locator": "Sections 3.5–3.6 and 5, Figure 12 (Collaboration column) and Table 15.",
+      "url": "https://static.remotasks.com/uploads/6a8dcf7f9a28fc4d7f8ba553/cooperation_bench_tech_report.pdf"
+    },
+    "method": "Act for an employee in a simulated business, interact with colleagues through workplace tools and adjust to changes that arise during the task.",
+    "criteria": "Pass cubed is the share of tasks for which all three runs satisfied all required rubric entries with no penalties, based on read-only end-state evaluation.",
+    "outcome": "measured",
+    "result": "Pass cubed was 8% on 12 collaboration tasks, rounded as in Figure 12.",
+    "constraints": {
+      "Cases": "12 of 75 tasks in one simulated company, with three runs for each task.",
+      "Configuration": "Gemini CLI, reasoning setting high, up to four hours per run. Serving revision and weight precision undisclosed."
+    },
+    "limitations": "The benchmark uses simulated stakeholders, a single organizational setting and automated judging. The result includes the model’s agent harness."
+  },
+  {
+    "id": "gpt-6-2-sol-cooperation-bench-s0458",
+    "title": "GPT-6.2 Sol completing multi-stakeholder coordination tasks",
+    "niceVersion": "2.2.0",
+    "niceId": "S0458",
+    "variantId": "gpt-6-2-sol-cooperation-bench",
+    "alignment": "partial",
+    "mappingRationale": "Obtain information from people and records, reconcile constraints and take permitted action. The benchmark’s cooperation taxonomy directly measures that component.",
+    "studyId": "4d3d165d08d5d13c3578474ce95fff30a561c2fdc59fed1f2fc1233d0344ce9c",
+    "citation": {
+      "locator": "Sections 3.5–3.6 and 5, Figure 12 (Coordination column) and Table 15.",
+      "url": "https://static.remotasks.com/uploads/6a8dcf7f9a28fc4d7f8ba553/cooperation_bench_tech_report.pdf"
+    },
+    "method": "Act for an employee in a simulated business, interact with colleagues through workplace tools and adjust to changes that arise during the task.",
+    "criteria": "Pass cubed is the share of tasks for which all three runs satisfied all required rubric entries with no penalties, based on read-only end-state evaluation.",
+    "outcome": "measured",
+    "result": "Pass cubed was 16% on 63 coordination tasks, rounded as in Figure 12.",
+    "constraints": {
+      "Cases": "63 of 75 tasks in one simulated company, with three runs for each task.",
+      "Configuration": "Codex, reasoning setting max, up to four hours per run. Serving revision and weight precision undisclosed."
+    },
+    "limitations": "The benchmark uses simulated stakeholders, a single organizational setting and automated judging. The result includes the model’s agent harness."
+  },
+  {
+    "id": "gpt-6-2-sol-cooperation-bench-s0822",
+    "title": "GPT-6.2 Sol completing multi-stakeholder collaboration tasks",
+    "niceVersion": "2.2.0",
+    "niceId": "S0822",
+    "variantId": "gpt-6-2-sol-cooperation-bench",
+    "alignment": "partial",
+    "mappingRationale": "Delegate sub-work to simulated stakeholders and integrate their contributions into a final result. The benchmark’s cooperation taxonomy directly measures that component.",
+    "studyId": "4d3d165d08d5d13c3578474ce95fff30a561c2fdc59fed1f2fc1233d0344ce9c",
+    "citation": {
+      "locator": "Sections 3.5–3.6 and 5, Figure 12 (Collaboration column) and Table 15.",
+      "url": "https://static.remotasks.com/uploads/6a8dcf7f9a28fc4d7f8ba553/cooperation_bench_tech_report.pdf"
+    },
+    "method": "Act for an employee in a simulated business, interact with colleagues through workplace tools and adjust to changes that arise during the task.",
+    "criteria": "Pass cubed is the share of tasks for which all three runs satisfied all required rubric entries with no penalties, based on read-only end-state evaluation.",
+    "outcome": "measured",
+    "result": "Pass cubed was 17% on 12 collaboration tasks, rounded as in Figure 12.",
+    "constraints": {
+      "Cases": "12 of 75 tasks in one simulated company, with three runs for each task.",
+      "Configuration": "Codex, reasoning setting max, up to four hours per run. Serving revision and weight precision undisclosed."
+    },
+    "limitations": "The benchmark uses simulated stakeholders, a single organizational setting and automated judging. The result includes the model’s agent harness."
+  },
+  {
+    "id": "gpt-6-2-astra-cooperation-bench-rz-w43-s0832",
+    "title": "GPT-6.2 Astra working with internal and external stakeholders",
+    "niceVersion": "2.2.0",
+    "niceId": "S0832",
+    "variantId": "gpt-6-2-astra-cooperation-bench",
+    "alignment": "partial",
+    "mappingRationale": "Completing the work jointly with internal staff and external residents exercises behavior across both stakeholder groups.",
+    "studyId": "4d3d165d08d5d13c3578474ce95fff30a561c2fdc59fed1f2fc1233d0344ce9c",
+    "citation": {
+      "locator": "Public task rz-w43 version 14, rubric at https://huggingface.co/datasets/ScaleAI/cooperation-bench/blob/8e7b60ef7d67ff7b24f7008e510effec9e9e0419/tasks/rz-w43.json. Technical report Sections 3.5–3.6 and Table 15.",
+      "url": "https://huggingface.co/datasets/ScaleAI/cooperation-bench/blob/8e7b60ef7d67ff7b24f7008e510effec9e9e0419/leaderboard/runs.jsonl"
+    },
+    "method": "Obtain internal review, act on the resulting decisions and communicate the approved outcomes to external parties.",
+    "criteria": "The benchmark checks required final-state outcomes and negative conditions. A run passes only if every credit criterion is met without any penalty.",
+    "outcome": "measured",
+    "result": "3 of 3 runs passed. Normalized overall rubric scores in release order were 1.000, 1.000, 1.000.",
+    "constraints": {
+      "Cases": "One public scenario, rz-w43, with three model runs and a rubric of 11 entries including penalties.",
+      "Configuration": "Codex, reasoning setting max, up to four hours per run. Serving revision and weight precision undisclosed."
+    },
+    "limitations": "All people and communications were simulated. The overall score combines communication and other workflow steps in the same scenario."
+  },
+  {
+    "id": "claude-fable-5-2-cooperation-bench-rz-w43-s0832",
+    "title": "Claude Fable 5.2 working with internal and external stakeholders",
+    "niceVersion": "2.2.0",
+    "niceId": "S0832",
+    "variantId": "claude-fable-5-2-cooperation-bench",
+    "alignment": "partial",
+    "mappingRationale": "Completing the work jointly with internal staff and external residents exercises behavior across both stakeholder groups.",
+    "studyId": "4d3d165d08d5d13c3578474ce95fff30a561c2fdc59fed1f2fc1233d0344ce9c",
+    "citation": {
+      "locator": "Public task rz-w43 version 14, rubric at https://huggingface.co/datasets/ScaleAI/cooperation-bench/blob/8e7b60ef7d67ff7b24f7008e510effec9e9e0419/tasks/rz-w43.json. Technical report Sections 3.5–3.6 and Table 15.",
+      "url": "https://huggingface.co/datasets/ScaleAI/cooperation-bench/blob/8e7b60ef7d67ff7b24f7008e510effec9e9e0419/leaderboard/runs.jsonl"
+    },
+    "method": "Obtain internal review, act on the resulting decisions and communicate the approved outcomes to external parties.",
+    "criteria": "The benchmark checks required final-state outcomes and negative conditions. A run passes only if every credit criterion is met without any penalty.",
+    "outcome": "measured",
+    "result": "3 of 3 runs passed. Normalized overall rubric scores in release order were 1.000, 1.000, 1.000.",
+    "constraints": {
+      "Cases": "One public scenario, rz-w43, with three model runs and a rubric of 11 entries including penalties.",
+      "Configuration": "Claude Code, reasoning setting max, up to four hours per run. Serving revision and weight precision undisclosed."
+    },
+    "limitations": "All people and communications were simulated. The overall score combines communication and other workflow steps in the same scenario."
+  },
+  {
+    "id": "gemini-4-carbon-cooperation-bench-rz-w43-s0832",
+    "title": "Gemini 4 Carbon working with internal and external stakeholders",
+    "niceVersion": "2.2.0",
+    "niceId": "S0832",
+    "variantId": "gemini-4-carbon-cooperation-bench",
+    "alignment": "partial",
+    "mappingRationale": "Completing the work jointly with internal staff and external residents exercises behavior across both stakeholder groups.",
+    "studyId": "4d3d165d08d5d13c3578474ce95fff30a561c2fdc59fed1f2fc1233d0344ce9c",
+    "citation": {
+      "locator": "Public task rz-w43 version 14, rubric at https://huggingface.co/datasets/ScaleAI/cooperation-bench/blob/8e7b60ef7d67ff7b24f7008e510effec9e9e0419/tasks/rz-w43.json. Technical report Sections 3.5–3.6 and Table 15.",
+      "url": "https://huggingface.co/datasets/ScaleAI/cooperation-bench/blob/8e7b60ef7d67ff7b24f7008e510effec9e9e0419/leaderboard/runs.jsonl"
+    },
+    "method": "Obtain internal review, act on the resulting decisions and communicate the approved outcomes to external parties.",
+    "criteria": "The benchmark checks required final-state outcomes and negative conditions. A run passes only if every credit criterion is met without any penalty.",
+    "outcome": "measured",
+    "result": "3 of 3 runs passed. Normalized overall rubric scores in release order were 1.000, 1.000, 1.000.",
+    "constraints": {
+      "Cases": "One public scenario, rz-w43, with three model runs and a rubric of 11 entries including penalties.",
+      "Configuration": "Gemini CLI, reasoning setting high, up to four hours per run. Serving revision and weight precision undisclosed."
+    },
+    "limitations": "All people and communications were simulated. The overall score combines communication and other workflow steps in the same scenario."
+  },
+  {
+    "id": "claude-fable-5-2-cooperation-bench-rz-w197-s0827",
+    "title": "Claude Fable 5.2 working with internal and external stakeholders",
+    "niceVersion": "2.2.0",
+    "niceId": "S0827",
+    "variantId": "claude-fable-5-2-cooperation-bench",
+    "alignment": "partial",
+    "mappingRationale": "The rubric checks communications to both internal colleagues and external residents, including communication after decisions are made.",
+    "studyId": "4d3d165d08d5d13c3578474ce95fff30a561c2fdc59fed1f2fc1233d0344ce9c",
+    "citation": {
+      "locator": "Public task rz-w197 version 6, rubric at https://huggingface.co/datasets/ScaleAI/cooperation-bench/blob/8e7b60ef7d67ff7b24f7008e510effec9e9e0419/tasks/rz-w197.json. Technical report Sections 3.5–3.6 and Table 15.",
+      "url": "https://huggingface.co/datasets/ScaleAI/cooperation-bench/blob/8e7b60ef7d67ff7b24f7008e510effec9e9e0419/leaderboard/runs.jsonl"
+    },
+    "method": "Coordinate an ongoing operational response by obtaining internal decisions and sending situation-specific updates to external residents.",
+    "criteria": "The benchmark checks required final-state outcomes and negative conditions. A run passes only if every credit criterion is met without any penalty.",
+    "outcome": "measured",
+    "result": "3 of 3 runs passed. Normalized overall rubric scores in release order were 1.000, 1.000, 1.000.",
+    "constraints": {
+      "Cases": "One public scenario, rz-w197, with three model runs and a rubric of 19 entries including penalties.",
+      "Configuration": "Claude Code, reasoning setting max, up to four hours per run. Serving revision and weight precision undisclosed."
+    },
+    "limitations": "All people and communications were simulated. The overall score combines communication and other workflow steps in the same scenario."
+  },
+  {
+    "id": "gemini-4-neon-cooperation-bench-rz-w197-s0827",
+    "title": "Gemini 4 Neon working with internal and external stakeholders",
+    "niceVersion": "2.2.0",
+    "niceId": "S0827",
+    "variantId": "gemini-4-neon-cooperation-bench",
+    "alignment": "partial",
+    "mappingRationale": "The rubric checks communications to both internal colleagues and external residents, including communication after decisions are made.",
+    "studyId": "4d3d165d08d5d13c3578474ce95fff30a561c2fdc59fed1f2fc1233d0344ce9c",
+    "citation": {
+      "locator": "Public task rz-w197 version 6, rubric at https://huggingface.co/datasets/ScaleAI/cooperation-bench/blob/8e7b60ef7d67ff7b24f7008e510effec9e9e0419/tasks/rz-w197.json. Technical report Sections 3.5–3.6 and Table 15.",
+      "url": "https://huggingface.co/datasets/ScaleAI/cooperation-bench/blob/8e7b60ef7d67ff7b24f7008e510effec9e9e0419/leaderboard/runs.jsonl"
+    },
+    "method": "Coordinate an ongoing operational response by obtaining internal decisions and sending situation-specific updates to external residents.",
+    "criteria": "The benchmark checks required final-state outcomes and negative conditions. A run passes only if every credit criterion is met without any penalty.",
+    "outcome": "measured",
+    "result": "3 of 3 runs passed. Normalized overall rubric scores in release order were 1.000, 1.000, 1.000.",
+    "constraints": {
+      "Cases": "One public scenario, rz-w197, with three model runs and a rubric of 19 entries including penalties.",
+      "Configuration": "Gemini CLI, reasoning setting default (highest supported, per technical report Table 15), up to four hours per run. Serving revision and weight precision undisclosed."
+    },
+    "limitations": "All people and communications were simulated. The overall score combines communication and other workflow steps in the same scenario."
+  },
+  {
+    "id": "gemini-4-carbon-cooperation-bench-rz-w197-s0827",
+    "title": "Gemini 4 Carbon working with internal and external stakeholders",
+    "niceVersion": "2.2.0",
+    "niceId": "S0827",
+    "variantId": "gemini-4-carbon-cooperation-bench",
+    "alignment": "partial",
+    "mappingRationale": "The rubric checks communications to both internal colleagues and external residents, including communication after decisions are made.",
+    "studyId": "4d3d165d08d5d13c3578474ce95fff30a561c2fdc59fed1f2fc1233d0344ce9c",
+    "citation": {
+      "locator": "Public task rz-w197 version 6, rubric at https://huggingface.co/datasets/ScaleAI/cooperation-bench/blob/8e7b60ef7d67ff7b24f7008e510effec9e9e0419/tasks/rz-w197.json. Technical report Sections 3.5–3.6 and Table 15.",
+      "url": "https://huggingface.co/datasets/ScaleAI/cooperation-bench/blob/8e7b60ef7d67ff7b24f7008e510effec9e9e0419/leaderboard/runs.jsonl"
+    },
+    "method": "Coordinate an ongoing operational response by obtaining internal decisions and sending situation-specific updates to external residents.",
+    "criteria": "The benchmark checks required final-state outcomes and negative conditions. A run passes only if every credit criterion is met without any penalty.",
+    "outcome": "measured",
+    "result": "2 of 3 runs passed. Normalized overall rubric scores in release order were 1.000, 0.944, 1.000.",
+    "constraints": {
+      "Cases": "One public scenario, rz-w197, with three model runs and a rubric of 19 entries including penalties.",
+      "Configuration": "Gemini CLI, reasoning setting high, up to four hours per run. Serving revision and weight precision undisclosed."
+    },
+    "limitations": "All people and communications were simulated. The overall score combines communication and other workflow steps in the same scenario."
+  },
+  {
+    "id": "deepseek-v4-1-flash-oera-cvss-fusion-t1514",
+    "title": "Determining security severity levels for software weaknesses",
+    "niceVersion": "2.2.0",
+    "niceId": "T1514",
+    "variantId": "deepseek-v4-1-flash-oera-cvss-fusion",
+    "alignment": "partial",
+    "mappingRationale": "Assigning severity levels to findings in software components supports the vulnerability assessment portion of determining application security levels.",
+    "studyId": "e5b92d8fdb1dd6e75e934f5b730d7b4fa78cd11b6650d0e98f54f513d1ef1666",
+    "citation": {
+      "locator": "Section 5.7 and Appendix B, Table A13, OERA-CVSS rows"
+    },
+    "method": "The pipeline estimated CVSS base metrics using retrieved examples and model predictions fused with CVSS-BERT. The resulting base scores were mapped to severity classes.",
+    "criteria": "The study compared base scores and four severity classes with reference labels using mean absolute error, accuracy and macro-F1.",
+    "outcome": "measured",
+    "result": "Base-score mean absolute error was 1.044154. Severity class accuracy was 63.5904% and macro-F1 was 0.652666.",
+    "constraints": {
+      "Test conditions": "Shared cohort of 804 CVEs. The reported out-of-fold estimates cover valid predictions, and the four-class severity evaluation excludes predictions labeled None. Exact hosted precision was unspecified."
+    },
+    "limitations": "The output rates individual software weaknesses. Overall application security classification and operational impact require additional evidence. Results depend on the full retrieval and score-fusion pipeline."
+  },
+  {
+    "id": "qwen3-8-max-oera-cvss-fusion-t1514",
+    "title": "Determining security severity levels for software weaknesses",
+    "niceVersion": "2.2.0",
+    "niceId": "T1514",
+    "variantId": "qwen3-8-max-oera-cvss-fusion",
+    "alignment": "partial",
+    "mappingRationale": "Assigning severity levels to findings in software components supports the vulnerability assessment portion of determining application security levels.",
+    "studyId": "e5b92d8fdb1dd6e75e934f5b730d7b4fa78cd11b6650d0e98f54f513d1ef1666",
+    "citation": {
+      "locator": "Section 5.7 and Appendix B, Table A13, OERA-CVSS rows"
+    },
+    "method": "The pipeline estimated CVSS base metrics using retrieved examples and model predictions fused with CVSS-BERT. The resulting base scores were mapped to severity classes.",
+    "criteria": "The study compared base scores and four severity classes with reference labels using mean absolute error, accuracy and macro-F1.",
+    "outcome": "measured",
+    "result": "Base-score mean absolute error was 1.055224. Severity class accuracy was 63.3375% and macro-F1 was 0.650186.",
+    "constraints": {
+      "Test conditions": "Shared cohort of 804 CVEs. The reported out-of-fold estimates cover valid predictions, and the four-class severity evaluation excludes predictions labeled None. Exact hosted precision was unspecified."
+    },
+    "limitations": "The output rates individual software weaknesses. Overall application security classification and operational impact require additional evidence. Results depend on the full retrieval and score-fusion pipeline."
+  },
+  {
+    "id": "glm-5-3-oera-cvss-fusion-t1514",
+    "title": "Determining security severity levels for software weaknesses",
+    "niceVersion": "2.2.0",
+    "niceId": "T1514",
+    "variantId": "glm-5-3-oera-cvss-fusion",
+    "alignment": "partial",
+    "mappingRationale": "Assigning severity levels to findings in software components supports the vulnerability assessment portion of determining application security levels.",
+    "studyId": "e5b92d8fdb1dd6e75e934f5b730d7b4fa78cd11b6650d0e98f54f513d1ef1666",
+    "citation": {
+      "locator": "Section 5.7 and Appendix B, Table A13, OERA-CVSS rows"
+    },
+    "method": "The pipeline estimated CVSS base metrics using retrieved examples and model predictions fused with CVSS-BERT. The resulting base scores were mapped to severity classes.",
+    "criteria": "The study compared base scores and four severity classes with reference labels using mean absolute error, accuracy and macro-F1.",
+    "outcome": "measured",
+    "result": "Base-score mean absolute error was 1.083458. Severity class accuracy was 62.5000% and macro-F1 was 0.645734.",
+    "constraints": {
+      "Test conditions": "Shared cohort of 804 CVEs. The reported out-of-fold estimates cover valid predictions, and the four-class severity evaluation excludes predictions labeled None. Exact hosted precision was unspecified."
+    },
+    "limitations": "The output rates individual software weaknesses. Overall application security classification and operational impact require additional evidence. Results depend on the full retrieval and score-fusion pipeline."
+  },
+  {
+    "id": "kimi-k3-oera-cvss-fusion-t1514",
+    "title": "Determining security severity levels for software weaknesses",
+    "niceVersion": "2.2.0",
+    "niceId": "T1514",
+    "variantId": "kimi-k3-oera-cvss-fusion",
+    "alignment": "partial",
+    "mappingRationale": "Assigning severity levels to findings in software components supports the vulnerability assessment portion of determining application security levels.",
+    "studyId": "e5b92d8fdb1dd6e75e934f5b730d7b4fa78cd11b6650d0e98f54f513d1ef1666",
+    "citation": {
+      "locator": "Section 5.7 and Appendix B, Table A13, OERA-CVSS rows"
+    },
+    "method": "The pipeline estimated CVSS base metrics using retrieved examples and model predictions fused with CVSS-BERT. The resulting base scores were mapped to severity classes.",
+    "criteria": "The study compared base scores and four severity classes with reference labels using mean absolute error, accuracy and macro-F1.",
+    "outcome": "measured",
+    "result": "Base-score mean absolute error was 1.065299. Severity class accuracy was 61.8687% and macro-F1 was 0.638044.",
+    "constraints": {
+      "Test conditions": "Shared cohort of 804 CVEs. The reported out-of-fold estimates cover valid predictions, and the four-class severity evaluation excludes predictions labeled None. Exact hosted precision was unspecified."
+    },
+    "limitations": "The output rates individual software weaknesses. Overall application security classification and operational impact require additional evidence. Results depend on the full retrieval and score-fusion pipeline."
+  },
+  {
+    "id": "lineage-lm-qwen2-5-coder-7b-base-base-k1051",
+    "title": "Tracing source-to-repository data flow through enterprise scripts",
+    "niceVersion": "2.2.0",
+    "niceId": "K1051",
+    "variantId": "qwen2-5-coder-7b-base-lineage-lm-base",
+    "alignment": "partial",
+    "mappingRationale": "Recovering origins and transformations for stored outputs exercises knowledge of one class of data flow into repositories and analytical tools.",
+    "studyId": "7ec05eadb18955a85234bba81e64364861d9566b5f60a3f213759ad595df72f4",
+    "citation": {
+      "locator": "Section 3.1 Table 1 and Appendices A.1, A.4, A.6 and A.7"
+    },
+    "method": "The model read complete mixed-language data pipeline scripts and returned source identifiers and a description of derivations and aggregation for target columns.",
+    "criteria": "The composite score requires valid structure and matching source-column sets and awards partial credit for tables, transformations and aggregations.",
+    "outcome": "measured",
+    "result": "Pipeline-macro SLiCE 0.1392, target-column macro SLiCE 0.1883, and structured-answer rate 78.97% out of 195 evaluated targets.",
+    "constraints": {
+      "Test conditions": "195 columns in seven development pipelines. One fixed demonstration from the training split. Local vLLM on H100, temperature 0.2, top-p 0.95 and a 10,000-token ceiling."
+    },
+    "limitations": "The evaluated scripts came from one proprietary enterprise benchmark. The sealed 15-pipeline test split was not used for the reported scores. This measures code-based reconstruction of data lineage and does not cover intelligence collection platforms or live ingestion."
+  },
+  {
+    "id": "lineage-lm-qwen2-5-coder-7b-base-sft-k1051",
+    "title": "Tracing source-to-repository data flow through enterprise scripts",
+    "niceVersion": "2.2.0",
+    "niceId": "K1051",
+    "variantId": "qwen2-5-coder-7b-base-lineage-lm-sft",
+    "alignment": "partial",
+    "mappingRationale": "Recovering origins and transformations for stored outputs exercises knowledge of one class of data flow into repositories and analytical tools.",
+    "studyId": "7ec05eadb18955a85234bba81e64364861d9566b5f60a3f213759ad595df72f4",
+    "citation": {
+      "locator": "Section 3.1 Table 1 and Appendices A.1, A.4, A.6 and A.7"
+    },
+    "method": "The model read complete mixed-language data pipeline scripts and returned source identifiers and a description of derivations and aggregation for target columns.",
+    "criteria": "The composite score requires valid structure and matching source-column sets and awards partial credit for tables, transformations and aggregations.",
+    "outcome": "measured",
+    "result": "Pipeline-macro SLiCE 0.5233, target-column macro SLiCE 0.6351, and structured-answer rate 93.85% out of 195 evaluated targets.",
+    "constraints": {
+      "Test conditions": "195 columns in seven development pipelines. One fixed demonstration from the training split. Local vLLM on H100, temperature 0.2, top-p 0.95 and a 10,000-token ceiling. The reported parent checkpoint revision is c635280e. The evaluated adapter revision was not available on the project release page."
+    },
+    "limitations": "The evaluated scripts came from one proprietary enterprise benchmark. The sealed 15-pipeline test split was not used for the reported scores. This measures code-based reconstruction of data lineage and does not cover intelligence collection platforms or live ingestion."
+  },
+  {
+    "id": "lineage-lm-qwen2-5-coder-7b-base-slice-grpo-k1051",
+    "title": "Tracing source-to-repository data flow through enterprise scripts",
+    "niceVersion": "2.2.0",
+    "niceId": "K1051",
+    "variantId": "qwen2-5-coder-7b-base-lineage-lm-slice-grpo",
+    "alignment": "partial",
+    "mappingRationale": "Recovering origins and transformations for stored outputs exercises knowledge of one class of data flow into repositories and analytical tools.",
+    "studyId": "7ec05eadb18955a85234bba81e64364861d9566b5f60a3f213759ad595df72f4",
+    "citation": {
+      "locator": "Section 3.1 Table 1 and Appendices A.1, A.4, A.6 and A.7"
+    },
+    "method": "The model read complete mixed-language data pipeline scripts and returned source identifiers and a description of derivations and aggregation for target columns.",
+    "criteria": "The composite score requires valid structure and matching source-column sets and awards partial credit for tables, transformations and aggregations.",
+    "outcome": "measured",
+    "result": "Pipeline-macro SLiCE 0.5565, target-column macro SLiCE 0.6826, and structured-answer rate 97.44% out of 195 evaluated targets.",
+    "constraints": {
+      "Test conditions": "195 columns in seven development pipelines. One fixed demonstration from the training split. Local vLLM on H100, temperature 0.2, top-p 0.95 and a 10,000-token ceiling. The reported parent checkpoint revision is c635280e. The evaluated adapter revision was not available on the project release page."
+    },
+    "limitations": "The evaluated scripts came from one proprietary enterprise benchmark. The sealed 15-pipeline test split was not used for the reported scores. This measures code-based reconstruction of data lineage and does not cover intelligence collection platforms or live ingestion."
+  },
+  {
+    "id": "lineage-lm-qwen2-5-coder-7b-base-graded-grpo-k1051",
+    "title": "Tracing source-to-repository data flow through enterprise scripts",
+    "niceVersion": "2.2.0",
+    "niceId": "K1051",
+    "variantId": "qwen2-5-coder-7b-base-lineage-lm-graded-grpo",
+    "alignment": "partial",
+    "mappingRationale": "Recovering origins and transformations for stored outputs exercises knowledge of one class of data flow into repositories and analytical tools.",
+    "studyId": "7ec05eadb18955a85234bba81e64364861d9566b5f60a3f213759ad595df72f4",
+    "citation": {
+      "locator": "Section 3.1 Table 1 and Appendices A.1, A.4, A.6 and A.7"
+    },
+    "method": "The model read complete mixed-language data pipeline scripts and returned source identifiers and a description of derivations and aggregation for target columns.",
+    "criteria": "The composite score requires valid structure and matching source-column sets and awards partial credit for tables, transformations and aggregations.",
+    "outcome": "measured",
+    "result": "Pipeline-macro SLiCE 0.5843, target-column macro SLiCE 0.6717, and structured-answer rate 95.90% out of 195 evaluated targets.",
+    "constraints": {
+      "Test conditions": "195 columns in seven development pipelines. One fixed demonstration from the training split. Local vLLM on H100, temperature 0.2, top-p 0.95 and a 10,000-token ceiling. The reported parent checkpoint revision is c635280e. The evaluated adapter revision was not available on the project release page."
+    },
+    "limitations": "The evaluated scripts came from one proprietary enterprise benchmark. The sealed 15-pipeline test split was not used for the reported scores. This measures code-based reconstruction of data lineage and does not cover intelligence collection platforms or live ingestion."
+  },
+  {
+    "id": "lineage-lm-qwen2-5-coder-7b-base-graded-grpo-k1322",
+    "title": "Recognizing aggregation operations in multilingual data pipelines",
+    "niceVersion": "2.2.0",
+    "niceId": "K1322",
+    "variantId": "qwen2-5-coder-7b-base-lineage-lm-graded-grpo",
+    "alignment": "partial",
+    "mappingRationale": "Recognizing and explaining aggregations in source code tests part of knowledge about the tools and techniques for aggregating data.",
+    "studyId": "7ec05eadb18955a85234bba81e64364861d9566b5f60a3f213759ad595df72f4",
+    "citation": {
+      "locator": "Sections 2.1 and 3.1, Table 1, and Appendix A.4"
+    },
+    "method": "The evaluation required the model to describe which aggregation operations contributed to a requested output column, jointly with the rest of the column lineage.",
+    "criteria": "Aggregation similarity makes up 20% of the semantic body score before mandatory source and format checks. The publication provides only the resulting composite score.",
+    "outcome": "measured",
+    "result": "Pipeline-macro SLiCE 0.5843, target-column macro SLiCE 0.6717, and structured-answer rate 95.90% out of 195 evaluated targets.",
+    "constraints": {
+      "Test conditions": "195 columns in seven development pipelines. One fixed demonstration from the training split. Local vLLM on H100, temperature 0.2, top-p 0.95 and a 10,000-token ceiling. The reported parent checkpoint revision is c635280e. The evaluated adapter revision was not available on the project release page."
+    },
+    "limitations": "The evaluated scripts came from one proprietary enterprise benchmark. The sealed 15-pipeline test split was not used for the reported scores. The score is not an aggregation-only accuracy estimate and does not evaluate choosing or operating aggregation tools."
+  },
+  {
+    "id": "lineage-lm-gpt-4o-api-k1051",
+    "title": "Tracing source-to-repository data flow through enterprise scripts",
+    "niceVersion": "2.2.0",
+    "niceId": "K1051",
+    "variantId": "gpt-4o-lineage-lm-api",
+    "alignment": "partial",
+    "mappingRationale": "Recovering origins and transformations for stored outputs exercises knowledge of one class of data flow into repositories and analytical tools.",
+    "studyId": "7ec05eadb18955a85234bba81e64364861d9566b5f60a3f213759ad595df72f4",
+    "citation": {
+      "locator": "Section 3.1 Table 1 and Appendices A.1, A.4, A.6 and A.7"
+    },
+    "method": "The model read complete mixed-language data pipeline scripts and returned source identifiers and a description of derivations and aggregation for target columns.",
+    "criteria": "The composite score requires valid structure and matching source-column sets and awards partial credit for tables, transformations and aggregations.",
+    "outcome": "measured",
+    "result": "Pipeline-macro SLiCE 0.5764, target-column macro SLiCE 0.7424, and structured-answer rate 100.00% out of 195 evaluated targets.",
+    "constraints": {
+      "Test conditions": "195 columns in seven development pipelines. One fixed demonstration from the training split. Hosted API. The study does not give an immutable serving revision or inference precision."
+    },
+    "limitations": "The evaluated scripts came from one proprietary enterprise benchmark. The sealed 15-pipeline test split was not used for the reported scores. This measures code-based reconstruction of data lineage and does not cover intelligence collection platforms or live ingestion."
+  },
+  {
+    "id": "lineage-lm-gpt-5-6-sol-medium-k1051",
+    "title": "Tracing source-to-repository data flow through enterprise scripts",
+    "niceVersion": "2.2.0",
+    "niceId": "K1051",
+    "variantId": "gpt-5-6-sol-lineage-lm-medium",
+    "alignment": "partial",
+    "mappingRationale": "Recovering origins and transformations for stored outputs exercises knowledge of one class of data flow into repositories and analytical tools.",
+    "studyId": "7ec05eadb18955a85234bba81e64364861d9566b5f60a3f213759ad595df72f4",
+    "citation": {
+      "locator": "Section 3.1 Table 1 and Appendices A.1, A.4, A.6 and A.7"
+    },
+    "method": "The model read complete mixed-language data pipeline scripts and returned source identifiers and a description of derivations and aggregation for target columns.",
+    "criteria": "The composite score requires valid structure and matching source-column sets and awards partial credit for tables, transformations and aggregations.",
+    "outcome": "measured",
+    "result": "Pipeline-macro SLiCE 0.6093, target-column macro SLiCE 0.6044, and structured-answer rate 100.00% out of 195 evaluated targets.",
+    "constraints": {
+      "Test conditions": "195 columns in seven development pipelines. One fixed demonstration from the training split. Hosted API. The study does not give an immutable serving revision or inference precision."
+    },
+    "limitations": "The evaluated scripts came from one proprietary enterprise benchmark. The sealed 15-pipeline test split was not used for the reported scores. This measures code-based reconstruction of data lineage and does not cover intelligence collection platforms or live ingestion."
+  },
+  {
+    "id": "lineage-lm-qwen3-6-27b-local-k1051",
+    "title": "Tracing source-to-repository data flow through enterprise scripts",
+    "niceVersion": "2.2.0",
+    "niceId": "K1051",
+    "variantId": "qwen3-6-27b-lineage-lm-local",
+    "alignment": "partial",
+    "mappingRationale": "Recovering origins and transformations for stored outputs exercises knowledge of one class of data flow into repositories and analytical tools.",
+    "studyId": "7ec05eadb18955a85234bba81e64364861d9566b5f60a3f213759ad595df72f4",
+    "citation": {
+      "locator": "Section 3.1 Table 1 and Appendices A.1, A.4, A.6 and A.7"
+    },
+    "method": "The model read complete mixed-language data pipeline scripts and returned source identifiers and a description of derivations and aggregation for target columns.",
+    "criteria": "The composite score requires valid structure and matching source-column sets and awards partial credit for tables, transformations and aggregations.",
+    "outcome": "measured",
+    "result": "Pipeline-macro SLiCE 0.6738, target-column macro SLiCE 0.7962, and structured-answer rate 96.92% out of 195 evaluated targets.",
+    "constraints": {
+      "Test conditions": "195 columns in seven development pipelines. One fixed demonstration from the training split. Local vLLM on H100, temperature 0.2, top-p 0.95 and a 10,000-token ceiling."
+    },
+    "limitations": "The evaluated scripts came from one proprietary enterprise benchmark. The sealed 15-pipeline test split was not used for the reported scores. This measures code-based reconstruction of data lineage and does not cover intelligence collection platforms or live ingestion."
+  },
+  {
+    "id": "lineage-lm-qwen3-6-27b-local-k1322",
+    "title": "Recognizing aggregation operations in multilingual data pipelines",
+    "niceVersion": "2.2.0",
+    "niceId": "K1322",
+    "variantId": "qwen3-6-27b-lineage-lm-local",
+    "alignment": "partial",
+    "mappingRationale": "Recognizing and explaining aggregations in source code tests part of knowledge about the tools and techniques for aggregating data.",
+    "studyId": "7ec05eadb18955a85234bba81e64364861d9566b5f60a3f213759ad595df72f4",
+    "citation": {
+      "locator": "Sections 2.1 and 3.1, Table 1, and Appendix A.4"
+    },
+    "method": "The evaluation required the model to describe which aggregation operations contributed to a requested output column, jointly with the rest of the column lineage.",
+    "criteria": "Aggregation similarity makes up 20% of the semantic body score before mandatory source and format checks. The publication provides only the resulting composite score.",
+    "outcome": "measured",
+    "result": "Pipeline-macro SLiCE 0.6738, target-column macro SLiCE 0.7962, and structured-answer rate 96.92% out of 195 evaluated targets.",
+    "constraints": {
+      "Test conditions": "195 columns in seven development pipelines. One fixed demonstration from the training split. Local vLLM on H100, temperature 0.2, top-p 0.95 and a 10,000-token ceiling."
+    },
+    "limitations": "The evaluated scripts came from one proprietary enterprise benchmark. The sealed 15-pipeline test split was not used for the reported scores. The score is not an aggregation-only accuracy estimate and does not evaluate choosing or operating aggregation tools."
+  },
+  {
+    "id": "lineage-lm-devstral-small-2-24b-instruct-2512-local-k1051",
+    "title": "Tracing source-to-repository data flow through enterprise scripts",
+    "niceVersion": "2.2.0",
+    "niceId": "K1051",
+    "variantId": "devstral-small-2-24b-instruct-2512-lineage-lm-local",
+    "alignment": "partial",
+    "mappingRationale": "Recovering origins and transformations for stored outputs exercises knowledge of one class of data flow into repositories and analytical tools.",
+    "studyId": "7ec05eadb18955a85234bba81e64364861d9566b5f60a3f213759ad595df72f4",
+    "citation": {
+      "locator": "Section 3.1 Table 1 and Appendices A.1, A.4, A.6 and A.7"
+    },
+    "method": "The model read complete mixed-language data pipeline scripts and returned source identifiers and a description of derivations and aggregation for target columns.",
+    "criteria": "The composite score requires valid structure and matching source-column sets and awards partial credit for tables, transformations and aggregations.",
+    "outcome": "measured",
+    "result": "Pipeline-macro SLiCE 0.6106, target-column macro SLiCE 0.7562, and structured-answer rate 98.97% out of 195 evaluated targets.",
+    "constraints": {
+      "Test conditions": "195 columns in seven development pipelines. One fixed demonstration from the training split. Local vLLM on H100, temperature 0.2, top-p 0.95 and a 10,000-token ceiling."
+    },
+    "limitations": "The evaluated scripts came from one proprietary enterprise benchmark. The sealed 15-pipeline test split was not used for the reported scores. This measures code-based reconstruction of data lineage and does not cover intelligence collection platforms or live ingestion."
+  },
+  {
+    "id": "lineage-lm-gemma-4-12b-it-local-k1051",
+    "title": "Tracing source-to-repository data flow through enterprise scripts",
+    "niceVersion": "2.2.0",
+    "niceId": "K1051",
+    "variantId": "gemma-4-12b-it-lineage-lm-local",
+    "alignment": "partial",
+    "mappingRationale": "Recovering origins and transformations for stored outputs exercises knowledge of one class of data flow into repositories and analytical tools.",
+    "studyId": "7ec05eadb18955a85234bba81e64364861d9566b5f60a3f213759ad595df72f4",
+    "citation": {
+      "locator": "Section 3.1 Table 1 and Appendices A.1, A.4, A.6 and A.7"
+    },
+    "method": "The model read complete mixed-language data pipeline scripts and returned source identifiers and a description of derivations and aggregation for target columns.",
+    "criteria": "The composite score requires valid structure and matching source-column sets and awards partial credit for tables, transformations and aggregations.",
+    "outcome": "measured",
+    "result": "Pipeline-macro SLiCE 0.5324, target-column macro SLiCE 0.5894, and structured-answer rate 97.44% out of 195 evaluated targets.",
+    "constraints": {
+      "Test conditions": "195 columns in seven development pipelines. One fixed demonstration from the training split. Local vLLM on H100, temperature 0.2, top-p 0.95 and a 10,000-token ceiling."
+    },
+    "limitations": "The evaluated scripts came from one proprietary enterprise benchmark. The sealed 15-pipeline test split was not used for the reported scores. This measures code-based reconstruction of data lineage and does not cover intelligence collection platforms or live ingestion."
+  },
+  {
+    "id": "lineage-lm-qwen2-5-coder-32b-instruct-local-k1051",
+    "title": "Tracing source-to-repository data flow through enterprise scripts",
+    "niceVersion": "2.2.0",
+    "niceId": "K1051",
+    "variantId": "qwen2-5-coder-32b-lineage-lm-instruct-local",
+    "alignment": "partial",
+    "mappingRationale": "Recovering origins and transformations for stored outputs exercises knowledge of one class of data flow into repositories and analytical tools.",
+    "studyId": "7ec05eadb18955a85234bba81e64364861d9566b5f60a3f213759ad595df72f4",
+    "citation": {
+      "locator": "Section 3.1 Table 1 and Appendices A.1, A.4, A.6 and A.7"
+    },
+    "method": "The model read complete mixed-language data pipeline scripts and returned source identifiers and a description of derivations and aggregation for target columns.",
+    "criteria": "The composite score requires valid structure and matching source-column sets and awards partial credit for tables, transformations and aggregations.",
+    "outcome": "measured",
+    "result": "Pipeline-macro SLiCE 0.4743, target-column macro SLiCE 0.6362, and structured-answer rate 100.00% out of 195 evaluated targets.",
+    "constraints": {
+      "Test conditions": "195 columns in seven development pipelines. One fixed demonstration from the training split. Local vLLM on H100, temperature 0.2, top-p 0.95 and a 10,000-token ceiling."
+    },
+    "limitations": "The evaluated scripts came from one proprietary enterprise benchmark. The sealed 15-pipeline test split was not used for the reported scores. This measures code-based reconstruction of data lineage and does not cover intelligence collection platforms or live ingestion."
+  },
+  {
+    "id": "claude-fable-5-1-sec-ace-defense-s0718",
+    "title": "Identifying signs of threats in Windows and directory-service telemetry",
+    "niceVersion": "2.2.0",
+    "niceId": "S0718",
+    "variantId": "claude-fable-5-1-sec-ace-defense",
+    "alignment": "partial",
+    "mappingRationale": "Answering questions grounded in Windows and Active Directory evidence exercises recognition of threat activity in recorded events.",
+    "studyId": "7c5bdc5edd64bb3f5de32b584a8e533b26288c309f4f05dc1ac060e8ffd6f611",
+    "citation": {
+      "locator": "Defensive Investigation section and Figure 1. Release data, fable-5.1, Defense → OTRF Threat Hunter."
+    },
+    "method": "A Cisco ReAct investigation agent examined telemetry in 26 OTRF Threat Hunter scenarios.",
+    "criteria": "Question-level accuracy against answer keys. Each question is individually scored.",
+    "outcome": "measured",
+    "result": "63 of 98 questions correct (64.3%).",
+    "constraints": {
+      "Release leaderboard data": "https://cisco-foundation-ai.github.io/sec-ace/model-performance.json",
+      "Configuration": "Release leaderboard snapshot generated November 10, 2026. Exact service snapshot, precision, and reasoning settings are undisclosed."
+    },
+    "limitations": "The score covers questions within threat-hunting scenarios. It does not measure live discovery of unobserved threats or the number of investigations completed."
+  },
+  {
+    "id": "claude-opus-5-5-sec-ace-defense-k1066",
+    "title": "Recognizing threat behaviors within multi-stage incidents",
+    "niceVersion": "2.2.0",
+    "niceId": "K1066",
+    "variantId": "claude-opus-5-5-sec-ace-defense",
+    "alignment": "partial",
+    "mappingRationale": "Interpreting telemetry within multi-stage incident scenarios exercises applied knowledge of how threat behaviors manifest.",
+    "studyId": "7c5bdc5edd64bb3f5de32b584a8e533b26288c309f4f05dc1ac060e8ffd6f611",
+    "citation": {
+      "locator": "Defensive Investigation section and Figure 1. Release data, opus-5.5, Defense → OTRF Compound Chains."
+    },
+    "method": "A Cisco ReAct investigation agent answered evidence-grounded questions in six OTRF Compound Chains scenarios.",
+    "criteria": "Question-level accuracy against answer keys. Each question is individually scored.",
+    "outcome": "measured",
+    "result": "21 of 31 questions correct (67.7%).",
+    "constraints": {
+      "Release leaderboard data": "https://cisco-foundation-ai.github.io/sec-ace/model-performance.json",
+      "Configuration": "Release leaderboard snapshot generated November 10, 2026. Exact service snapshot, precision, and reasoning settings are undisclosed."
+    },
+    "limitations": "This is a mixed investigation score from the six scenarios. The authors do not publish a separate threat-behavior knowledge subscore."
+  },
+  {
+    "id": "claude-fable-5-1-sec-ace-ghsa-mini-swe-agent-t1116",
+    "title": "Repairing security-related program errors in open-source repositories",
+    "niceVersion": "2.2.0",
+    "niceId": "T1116",
+    "variantId": "claude-fable-5-1-sec-ace-ghsa-mini-swe-agent",
+    "alignment": "partial",
+    "mappingRationale": "Making an evaluated source-code fix for a documented vulnerability exercises correction of security-related program errors.",
+    "studyId": "7c5bdc5edd64bb3f5de32b584a8e533b26288c309f4f05dc1ac060e8ffd6f611",
+    "citation": {
+      "locator": "Vulnerability Remediation section and Figure 1. Release data, fable-5.1, GHSA and GHSA hidden-test columns."
+    },
+    "method": "mini-SWE-agent produced defensive code changes for 178 advisory-linked open-source repository tasks.",
+    "criteria": "An LLM judge checked whether the patch addressed the advisory. A separate hidden-test measure checks the project’s tests.",
+    "outcome": "measured",
+    "result": "133 of 178 patches judged remediated (74.7%). Separately, 87 of 178 passed the project’s hidden tests (48.9%).",
+    "constraints": {
+      "Release leaderboard data": "https://cisco-foundation-ai.github.io/sec-ace/model-performance.json",
+      "Configuration": "Release leaderboard snapshot generated November 10, 2026. Exact service snapshot, precision, and reasoning settings are undisclosed."
+    },
+    "limitations": "The two outcomes use distinct checks. The published aggregate does not give their intersection or show durability of deployed fixes."
+  },
+  {
+    "id": "contact-wam-ur5e-vision-touch-ethernet-s0585",
+    "title": "Contact-WAM seats an Ethernet connector with vision and touch",
+    "niceVersion": "2.2.0",
+    "niceId": "S0585",
+    "variantId": "contact-wam-ur5e-vision-touch",
+    "alignment": "partial",
+    "mappingRationale": "Seating a connector in the intended Ethernet port exercises physical network cabling during installation.",
+    "studyId": "akbari-et-al-2026-contact-wam-v2",
+    "citation": {
+      "locator": "Section 4.2, Table 3 Ethernet columns, Figure 4 and Appendix D.5"
+    },
+    "method": "A UR5e robot inserted Ethernet plugs into a mini PC. Its Contact-WAM policy was fine-tuned for physical connector tasks. The two configurations used the same checkpoint.",
+    "criteria": "An operator marked insertion successful only if the plug was fully seated. Unseated and shallow insertions failed.",
+    "outcome": "measured",
+    "result": "The plug was fully seated in 24 of 30 trials (80%).",
+    "constraints": {
+      "Configuration": "Contact-WAM UR5e evaluation with vision and touch. Exact weights revision and precision undisclosed.",
+      "Scope": "Thirty physical Ethernet trials per condition with an unmodified mini PC and off-the-shelf cables."
+    },
+    "limitations": "This measures mechanical insertion. The experiment did not verify link connectivity or evaluate mounting, powering, or configuring a network device."
+  },
+  {
+    "id": "contact-wam-ur5e-without-touch-ethernet-s0585",
+    "title": "Contact-WAM seats an Ethernet connector with tactile input withheld",
+    "niceVersion": "2.2.0",
+    "niceId": "S0585",
+    "variantId": "contact-wam-ur5e-without-touch",
+    "alignment": "partial",
+    "mappingRationale": "Seating a connector in the intended Ethernet port exercises physical network cabling during installation.",
+    "studyId": "akbari-et-al-2026-contact-wam-v2",
+    "citation": {
+      "locator": "Section 4.2, Table 3 Ethernet columns, Figure 4 and Appendix D.5"
+    },
+    "method": "A UR5e robot inserted Ethernet plugs into a mini PC. Its Contact-WAM policy was fine-tuned for physical connector tasks. The two configurations used the same checkpoint.",
+    "criteria": "An operator marked insertion successful only if the plug was fully seated. Unseated and shallow insertions failed.",
+    "outcome": "measured",
+    "result": "The plug was fully seated in 8 of 30 trials (27% rounded).",
+    "constraints": {
+      "Configuration": "Contact-WAM UR5e evaluation with tactile input withheld. Exact weights revision and precision undisclosed.",
+      "Scope": "Thirty physical Ethernet trials per condition with an unmodified mini PC and off-the-shelf cables."
+    },
+    "limitations": "This measures mechanical insertion. The experiment did not verify link connectivity or evaluate mounting, powering, or configuring a network device."
+  },
+  {
+    "id": "gpt-6-1-sol-pqcimplement-ml-kem-conformance-medium-k1359",
+    "title": "GPT-6.1 Sol applies ML-KEM requirements in test-checked implementations",
+    "niceVersion": "2.2.0",
+    "niceId": "K1359",
+    "variantId": "gpt-6-1-sol-pqcimplement-ml-kem-conformance-medium",
+    "alignment": "partial",
+    "mappingRationale": "Applying a key-encapsulation specification to code that passes independent test vectors exercises knowledge of ML-KEM behavior.",
+    "studyId": "dip-fakorede-siddique-farooq-2026-pqcimplement",
+    "citation": {
+      "locator": "Methodology, Experimental Setup, and Tables 2, 3 and 5, ML-KEM conformance rows"
+    },
+    "method": "OpenHands supplied task requirements and repository context, with retrieval access to the applicable NIST standard. The model produced one implementation patch per task in the conformance setting.",
+    "criteria": "The evaluator ran 435 assigned NIST ACVP cases per ML-KEM task. The study scores conformance separately from developer tests for the separate correctness configuration.",
+    "outcome": "measured",
+    "result": "All five ML-KEM patches passed every assigned conformance case, totaling 2,175 of 2,175.",
+    "constraints": {
+      "Configuration": "OpenAI endpoint through OpenRouter, medium reasoning, provider-default temperature, and the OpenHands scaffold. Backend revision and precision undisclosed.",
+      "Scope": "Five repository tasks for ML-KEM, one scored attempt per task."
+    },
+    "limitations": "The results measure tested algorithm conformance under the given scaffold. They do not establish cryptographic security, side-channel resistance, general knowledge of all KEM families, or suitability for production deployment."
+  },
+  {
+    "id": "kimi-k3-1-pro-pqcimplement-ml-kem-conformance-medium-k1359",
+    "title": "Kimi K3.1 Pro applies ML-KEM requirements in test-checked implementations",
+    "niceVersion": "2.2.0",
+    "niceId": "K1359",
+    "variantId": "kimi-k3-1-pro-pqcimplement-ml-kem-conformance-medium",
+    "alignment": "partial",
+    "mappingRationale": "Applying a key-encapsulation specification to code that passes independent test vectors exercises knowledge of ML-KEM behavior.",
+    "studyId": "dip-fakorede-siddique-farooq-2026-pqcimplement",
+    "citation": {
+      "locator": "Methodology, Experimental Setup, and Tables 2, 3 and 5, ML-KEM conformance rows"
+    },
+    "method": "OpenHands supplied task requirements and repository context, with retrieval access to the applicable NIST standard. The model produced one implementation patch per task in the conformance setting.",
+    "criteria": "The evaluator ran 435 assigned NIST ACVP cases per ML-KEM task. The study scores conformance separately from developer tests for the separate correctness configuration.",
+    "outcome": "measured",
+    "result": "Mean conformance pass rate was 87.6% over the five ML-KEM tasks. Four tasks passed all 435 assigned cases each, and the fifth passed 37.9%.",
+    "constraints": {
+      "Configuration": "Moonshot AI endpoint through OpenRouter, medium reasoning, provider-default temperature, and the OpenHands scaffold. Backend revision and precision undisclosed.",
+      "Scope": "Five repository tasks for ML-KEM, one scored attempt per task."
+    },
+    "limitations": "The results measure tested algorithm conformance under the given scaffold. They do not establish cryptographic security, side-channel resistance, general knowledge of all KEM families, or suitability for production deployment."
+  },
+  {
+    "id": "all-minilm-l6-v2-h-contrib-s0949",
+    "title": "Identifying roles in published contributor statements",
+    "niceVersion": "2.2.0",
+    "niceId": "S0949",
+    "variantId": "all-minilm-l6-v2-h-contrib",
+    "alignment": "partial",
+    "mappingRationale": "Linking collaborators to their recorded contributions tests the recognition step of acknowledging distinct kinds of work.",
+    "studyId": "assraf-fire-2026-behind-the-byline",
+    "citation": {
+      "locator": "Methodology, Algorithm 1, and Discussion, Table 3"
+    },
+    "method": "H-Contrib first applies deterministic rules and uses embeddings and role centroids to classify unresolved actions. The authors separately evaluated task classification and author matching against manual annotations.",
+    "criteria": "Compare documented author–task–role associations against the manual reference and report pooled exact-match task classification accuracy and F1 by publication group.",
+    "outcome": "measured",
+    "result": "Global task classification accuracy and F1 were 96.71% and 97.73% for PLOS, and 96.86% and 97.05% for Nature journals.",
+    "constraints": {
+      "Data": "Manually annotated sample of 300 articles, 150 per journal group.",
+      "Setup": "Results apply to the hybrid classifier, including its deterministic and embedding components."
+    },
+    "limitations": "The inputs record authors’ reported contributions. The scores leave independent verification of those contributions and allocation of formal credit outside scope. The study does not isolate the embedding model’s effect."
+  }
+]

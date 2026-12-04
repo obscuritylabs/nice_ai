@@ -26,15 +26,20 @@ URL fragment to run the standalone browser checks.
 | `data/alignments.json` | Workbook alignments with work role, source cell, and unresolved entries |
 | `data/models.json` | Model families and exact variant metadata |
 | `data/studies.json` | Publication metadata keyed by stable study ID |
-| `data/evidence.json` | Cited findings, conditions, outcomes, and mapping rationale |
+| `data/evidence/` | Date-sharded findings and their append order in `order.json` |
 
-The loader also accepts a sharded `data/evidence/` directory when
-`data/evidence.json` is absent. Store findings in JSON arrays named `YYYY.json`
-for annual buckets or `YYYY-MM.json` for monthly buckets. If a year uses monthly
-buckets, put its year-only findings in `YYYY-unknown-month.json`. Use
-the resolved citation's publication date in `YYYY`, `YYYY-MM`, or `YYYY-MM-DD`
-format. Use `undated.json` when the date has none of these forms. List every
-finding ID exactly once in `order.json`, in the original append order.
+Place each new finding at the end of the JSON array for its resolved citation's
+publication date. Use `YYYY.json` for annual files. For a year already split
+into months, such as 2026, use `YYYY-MM.json` or `YYYY-unknown-month.json` for
+a year-only date. Use `undated.json` when the date is missing or is outside
+the `YYYY`, `YYYY-MM`, and `YYYY-MM-DD` formats. Append the finding's ID once to
+the end of `data/evidence/order.json`.
+
+When correcting a publication date, move each affected finding to the file
+for its corrected date and keep its ID in the same position in `order.json`.
+When an annual file approaches 2 MiB, split its records into monthly files
+and the year-only file as applicable. Replace the annual file with those
+files in the same change and keep `order.json` as-is.
 
 For each finding, set `studyId` to an existing study ID or add a study with
 a permanent unique ID, authors, title, publisher, date, and DOI when available.

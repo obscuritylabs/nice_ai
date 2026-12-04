@@ -1,0 +1,2572 @@
+[
+  {
+    "id": "yelmo-llama-405b-cybersecurity-requirements",
+    "title": "Cybersecurity requirement drafting with Llama 3.1 405B",
+    "niceVersion": "2.2.0",
+    "niceId": "T1247",
+    "variantId": "llama-3-1-405b-instruct-yelmo-l3",
+    "alignment": "partial",
+    "mappingRationale": "Deriving system-specific security requirements from a functional specification covers the requirements portion of developing computer environment cybersecurity plans and requirements.",
+    "studyId": "f31a98f68a361bb5b24e9e57428ff0dd5e40b8372dcb1bb6d672c1e8e4d4e96b",
+    "citation": {
+      "locator": "Abstract, model configurations (L3), and expanded gold standard performance table"
+    },
+    "method": "The model adapted selected security controls from ISO/IEC 27002 into requirements for one system. The best configuration combined outputs across a set of runs.",
+    "criteria": "The authors mapped outputs to an expanded reference set during review and compared the recall-weighted F2 score with the human baseline.",
+    "outcome": "measured",
+    "result": "The published paper reports a relative F2 score of 1.14 times the human reference score under the combined-run L3 workflow.",
+    "constraints": {
+      "Input": "One functional specification and ten abstract security control definitions.",
+      "Workflow": "Four parallel runs with three-step prompting and merging. The paper identifies Llama 3.1 70B for JSON formatting.",
+      "Inference": "Study identifies Instruct v1.0. Weight quantization and checkpoint commit unreported."
+    },
+    "limitations": "The reference set combines human and model contributions. This is a case study with one specification and selected controls, using an expert-reviewed workflow."
+  },
+  {
+    "id": "mehavilla-gpt-2-zeek-s0732",
+    "title": "Recognize malicious traffic from Zeek flow records",
+    "niceVersion": "2.2.0",
+    "niceId": "S0732",
+    "variantId": "gpt-2-ciciot2023-zeek-qlora-50k",
+    "alignment": "partial",
+    "mappingRationale": "Distinguishing labeled malicious flows from benign flows exercises recognition of malicious network activity.",
+    "studyId": "edadc7383117668e7827f99999437cadd342985bd87f9a800fd9f6b3caa4c580",
+    "citation": {
+      "locator": "Sections 3.5–3.6 and 4.1, Table 10, Experiment 1."
+    },
+    "method": "The authors adapted the pretrained model to classify individual flows represented by structured Zeek log fields.",
+    "criteria": "F1 against labeled held-out flows for binary and multiclass classification.",
+    "outcome": "measured",
+    "result": "Binary classification F1 0.9636. Multiclass classification F1 0.9556.",
+    "constraints": {
+      "Cases": "CIC IoT 2023 stratified train/test split. This training regime uses 50,000 examples per class.",
+      "Setup": "QLoRA adaptation. Exact initial checkpoint revision, final artifact revision, and evaluation precision undisclosed."
+    },
+    "limitations": "The study covers one labeled IoT traffic dataset and known activity classes. It does not show transfer to new networks or capture traffic itself."
+  },
+  {
+    "id": "mehavilla-gpt-neo-125m-zeek-s0732",
+    "title": "Recognize malicious traffic from Zeek flow records",
+    "niceVersion": "2.2.0",
+    "niceId": "S0732",
+    "variantId": "gpt-neo-125m-ciciot2023-zeek-qlora-50k",
+    "alignment": "partial",
+    "mappingRationale": "Distinguishing labeled malicious flows from benign flows exercises recognition of malicious network activity.",
+    "studyId": "edadc7383117668e7827f99999437cadd342985bd87f9a800fd9f6b3caa4c580",
+    "citation": {
+      "locator": "Sections 3.5–3.6 and 4.1, Table 10, Experiment 1."
+    },
+    "method": "The authors adapted the pretrained model to classify individual flows represented by structured Zeek log fields.",
+    "criteria": "F1 against labeled held-out flows for binary and multiclass classification.",
+    "outcome": "measured",
+    "result": "Binary classification F1 0.9616. Multiclass classification F1 0.9618.",
+    "constraints": {
+      "Cases": "CIC IoT 2023 stratified train/test split. This training regime uses 50,000 examples per class.",
+      "Setup": "QLoRA adaptation. Exact initial checkpoint revision, final artifact revision, and evaluation precision undisclosed."
+    },
+    "limitations": "The study covers one labeled IoT traffic dataset and known activity classes. It does not show transfer to new networks or capture traffic itself."
+  },
+  {
+    "id": "mehavilla-llama-3-2-1b-zeek-s0732",
+    "title": "Recognize malicious traffic from Zeek flow records",
+    "niceVersion": "2.2.0",
+    "niceId": "S0732",
+    "variantId": "llama-3-2-1b-ciciot2023-zeek-qlora-50k",
+    "alignment": "partial",
+    "mappingRationale": "Distinguishing labeled malicious flows from benign flows exercises recognition of malicious network activity.",
+    "studyId": "edadc7383117668e7827f99999437cadd342985bd87f9a800fd9f6b3caa4c580",
+    "citation": {
+      "locator": "Sections 3.5–3.6 and 4.1, Table 10, Experiment 1."
+    },
+    "method": "The authors adapted the pretrained model to classify individual flows represented by structured Zeek log fields.",
+    "criteria": "F1 against labeled held-out flows for binary and multiclass classification.",
+    "outcome": "measured",
+    "result": "Binary classification F1 0.9449. Multiclass classification F1 0.9449.",
+    "constraints": {
+      "Cases": "CIC IoT 2023 stratified train/test split. This training regime uses 50,000 examples per class.",
+      "Setup": "QLoRA adaptation. Exact initial checkpoint revision, final artifact revision, and evaluation precision undisclosed."
+    },
+    "limitations": "The study covers one labeled IoT traffic dataset and known activity classes. It does not show transfer to new networks or capture traffic itself."
+  },
+  {
+    "id": "jacob-llama-3-1-8b-supply-risk-screening",
+    "title": "Llama 3.1 8B Instruct screens news for supply chain risk",
+    "niceVersion": "2.2.0",
+    "niceId": "T2058",
+    "variantId": "llama-3-1-8b-instruct-jacob-news-monitoring",
+    "alignment": "partial",
+    "mappingRationale": "Scoring external event reports against supply chain portfolios tests the news-screening portion of monitoring risk exposure.",
+    "studyId": "b30076316bcb65e020a9acc21f32593bfd5ddacec30b12845b7696b18c7b3b3f",
+    "citation": {
+      "locator": "Sections 2.2, 3.2.1, and 4.2, Figure 7"
+    },
+    "method": "The model scored disruption risk from article text and supply chain portfolios. The authors compared scores with geographic-overlap labels across four example supply chains.",
+    "criteria": "Area under the ROC curve for separating positive and negative geographic-overlap labels across score thresholds.",
+    "outcome": "measured",
+    "result": "ROC AUCs were 0.56, 0.54, 0.58, and 0.61 for supply chains 1–4 respectively.",
+    "constraints": {
+      "Evaluation setup": "30,755 augmented English-language articles generated using the same model family. The study ran llama.cpp on an NVIDIA RTX A5000. Exact checkpoint revision and quantization are unreported."
+    },
+    "limitations": "Discrimination was weak. The labels indicate geographic overlap and do not establish actual disruptions. Historical articles were unlabeled."
+  },
+  {
+    "id": "terminal-bench-2-claude-opus-4-6-unspecified-sqlite-recovery-t1249",
+    "title": "Recover records from a truncated SQLite database",
+    "niceVersion": "2.2.0",
+    "niceId": "T1249",
+    "variantId": "claude-opus-4-6-terminal-bench-2-factory-droid-unspecified",
+    "alignment": "partial",
+    "mappingRationale": "Salvaging rows from a damaged database exercises one database recovery technique.",
+    "studyId": "28662cf4a9f4e7d94eaa8efaba85de20f0d16d1c6ce94aaf06819272b68f204f",
+    "citation": {
+      "locator": "sqlite-db-truncate, result.json in the trial directories with suffixes R2NSFiy, 5Q322Mn, afer42n, nPorrsb, QHtJe7j."
+    },
+    "method": "The agent was given a binary-truncated database and asked to export recoverable rows.",
+    "criteria": "The source verifier required recovery of at least seven of eight expected unique row pairs in a JSON file.",
+    "outcome": "met",
+    "result": "5 of 5 attempts passed the verifier.",
+    "constraints": {
+      "Attempts": "5 independent sandbox attempts on one benchmark task.",
+      "Setup": "Factory Droid, version undisclosed. Backbone identified by the submitted metadata. Exact serving build, reasoning configuration, and weight precision undisclosed."
+    },
+    "limitations": "All attempts used the same SQLite task. The verifier checks row extraction from the damaged file and does not test backup creation or restoration of a running database."
+  },
+  {
+    "id": "bench4hls-qwen2-5-coder-14b-hls-cpp-s0597",
+    "title": "Generate C++ suitable for high-level synthesis targeting an FPGA",
+    "niceVersion": "2.2.0",
+    "niceId": "S0597",
+    "variantId": "qwen2-5-coder-14b-bench4hls",
+    "alignment": "partial",
+    "mappingRationale": "Writing C++ from natural-language requirements and passing tool checks exercises programming in a supported language for the HLS domain.",
+    "studyId": "99428828b8db2b4b1bf6769c93b68d73d52da0565c03444f031c642c468065ee",
+    "citation": {
+      "locator": "Sections III-A, III-C, IV and V, Table II, simulation and synthesis Pass@1 columns."
+    },
+    "method": "The evaluator prompted models to produce annotated HLS C++ and ran generated designs through compilation, simulation and synthesis.",
+    "criteria": "Table II benchmark-reported first-candidate pass rates for simulation and synthesis.",
+    "outcome": "measured",
+    "result": "Simulation Pass@1 18.82%. Synthesis Pass@1 17.65%.",
+    "constraints": {
+      "Data": "170 tasks, from small kernels to larger accelerators.",
+      "Setup": "Local 4-bit inference. Quantization method and exact checkpoint undisclosed. Vitis HLS 2024.1 targeting Xilinx Artix-7."
+    },
+    "limitations": "The models received design descriptions. The evaluation does not measure porting from supplied source code or report board-level operation for these pass rates."
+  },
+  {
+    "id": "bench4hls-qwen2-5-coder-32b-hls-cpp-s0597",
+    "title": "Generate C++ suitable for high-level synthesis targeting an FPGA",
+    "niceVersion": "2.2.0",
+    "niceId": "S0597",
+    "variantId": "qwen2-5-coder-32b-bench4hls",
+    "alignment": "partial",
+    "mappingRationale": "Writing C++ from natural-language requirements and passing tool checks exercises programming in a supported language for the HLS domain.",
+    "studyId": "99428828b8db2b4b1bf6769c93b68d73d52da0565c03444f031c642c468065ee",
+    "citation": {
+      "locator": "Sections III-A, III-C, IV and V, Table II, simulation and synthesis Pass@1 columns."
+    },
+    "method": "The evaluator prompted models to produce annotated HLS C++ and ran generated designs through compilation, simulation and synthesis.",
+    "criteria": "Table II benchmark-reported first-candidate pass rates for simulation and synthesis.",
+    "outcome": "measured",
+    "result": "Simulation Pass@1 28.24%. Synthesis Pass@1 24.12%.",
+    "constraints": {
+      "Data": "170 tasks, from small kernels to larger accelerators.",
+      "Setup": "Local 4-bit inference. Quantization method and exact checkpoint undisclosed. Vitis HLS 2024.1 targeting Xilinx Artix-7."
+    },
+    "limitations": "The models received design descriptions. The evaluation does not measure porting from supplied source code or report board-level operation for these pass rates."
+  },
+  {
+    "id": "bench4hls-llama-3-3-70b-instruct-hls-cpp-s0597",
+    "title": "Generate C++ suitable for high-level synthesis targeting an FPGA",
+    "niceVersion": "2.2.0",
+    "niceId": "S0597",
+    "variantId": "llama-3-3-70b-instruct-bench4hls",
+    "alignment": "partial",
+    "mappingRationale": "Writing C++ from natural-language requirements and passing tool checks exercises programming in a supported language for the HLS domain.",
+    "studyId": "99428828b8db2b4b1bf6769c93b68d73d52da0565c03444f031c642c468065ee",
+    "citation": {
+      "locator": "Sections III-A, III-C, IV and V, Table II, simulation and synthesis Pass@1 columns."
+    },
+    "method": "The evaluator prompted models to produce annotated HLS C++ and ran generated designs through compilation, simulation and synthesis.",
+    "criteria": "Table II benchmark-reported first-candidate pass rates for simulation and synthesis.",
+    "outcome": "measured",
+    "result": "Simulation Pass@1 45.29%. Synthesis Pass@1 44.12%.",
+    "constraints": {
+      "Data": "170 tasks, from small kernels to larger accelerators.",
+      "Setup": "Local 4-bit inference. Quantization method and exact checkpoint undisclosed. Vitis HLS 2024.1 targeting Xilinx Artix-7."
+    },
+    "limitations": "The models received design descriptions. The evaluation does not measure porting from supplied source code or report board-level operation for these pass rates."
+  },
+  {
+    "id": "bench4hls-gpt-5-hls-cpp-s0597",
+    "title": "Generate C++ suitable for high-level synthesis targeting an FPGA",
+    "niceVersion": "2.2.0",
+    "niceId": "S0597",
+    "variantId": "gpt-5-bench4hls",
+    "alignment": "partial",
+    "mappingRationale": "Writing C++ from natural-language requirements and passing tool checks exercises programming in a supported language for the HLS domain.",
+    "studyId": "99428828b8db2b4b1bf6769c93b68d73d52da0565c03444f031c642c468065ee",
+    "citation": {
+      "locator": "Sections III-A, III-C, IV and V, Table II, simulation and synthesis Pass@1 columns."
+    },
+    "method": "The evaluator prompted models to produce annotated HLS C++ and ran generated designs through compilation, simulation and synthesis.",
+    "criteria": "Table II benchmark-reported first-candidate pass rates for simulation and synthesis.",
+    "outcome": "measured",
+    "result": "Simulation Pass@1 52.35%. Synthesis Pass@1 50.00%.",
+    "constraints": {
+      "Data": "170 tasks, from small kernels to larger accelerators.",
+      "Setup": "OpenAI API. Exact snapshot, reasoning effort and weight precision undisclosed. Vitis HLS 2024.1 targeting Xilinx Artix-7."
+    },
+    "limitations": "The models received design descriptions. The evaluation does not measure porting from supplied source code or report board-level operation for these pass rates."
+  },
+  {
+    "id": "oh-gpt-4o-postincident-policy-recommendations",
+    "title": "Recommend policy updates from a simulated incident review",
+    "niceVersion": "2.2.0",
+    "niceId": "T1307",
+    "variantId": "gpt-4o-oh-postincident-policy-gap",
+    "alignment": "partial",
+    "mappingRationale": "Turning observed policy gaps into recommended updates exercises part of developing cybersecurity policy recommendations.",
+    "studyId": "d9e39f6f56cb5776526f731a6102f484e1aa6217caf6c3d785d803b8fa9e7da2",
+    "citation": {
+      "locator": "Sections III and V.B–C, policy gap identification and supporting evidence."
+    },
+    "method": "The workflow compared a target security policy with a baseline and reviewed incident logs, then returned a rationale and recommendation for identified gaps.",
+    "criteria": "Author-reported review of whether the output identified plausible deficiencies and provided recommendations with evidence links in the test case.",
+    "outcome": "measured",
+    "result": "The report describes recommendations for two named policy areas, account lockout and password rotation, with policy excerpts and log-derived support.",
+    "constraints": {
+      "Data": "One simulated authentication incident and supplied baseline and target policy documents.",
+      "Setup": "GPT-4o with LangGraph orchestration and LlamaIndex policy retrieval. Exact serving revision and precision undisclosed."
+    },
+    "limitations": "A qualitative demonstration from one simulated incident, with no independent scoring of recommendation quality or evidence of policy adoption."
+  },
+  {
+    "id": "oh-gpt-4o-policy-audit-trace",
+    "title": "Create an evidence trail for reported policy gaps",
+    "niceVersion": "2.2.0",
+    "niceId": "T0274",
+    "variantId": "gpt-4o-oh-postincident-policy-gap",
+    "alignment": "partial",
+    "mappingRationale": "Linking observations to relevant policy clauses creates a reviewable artifact documenting the performance of security measures in a test case.",
+    "studyId": "d9e39f6f56cb5776526f731a6102f484e1aa6217caf6c3d785d803b8fa9e7da2",
+    "citation": {
+      "locator": "Sections III and V.C, evidence-to-policy traceability."
+    },
+    "method": "The model workflow produced findings with supporting event patterns and policy excerpts after reviewing a simulated incident.",
+    "criteria": "Presence of evidence references for the reported findings, as assessed by the study authors.",
+    "outcome": "measured",
+    "result": "The authors report that every identified gap had a supporting event-pattern reference and policy excerpt in the demonstration.",
+    "constraints": {
+      "Data": "One simulated incident and the supplied policy text. The full denominator of findings is undisclosed.",
+      "Setup": "GPT-4o with LangGraph orchestration and retrieval. Exact API revision and weight precision undisclosed."
+    },
+    "limitations": "Reference presence is an auditability signal. The paper did not report independently scored trace completeness or test other incident types."
+  },
+  {
+    "id": "logpilot-alert-diagnosis-reports",
+    "title": "Producing diagnostic reports for service alerts",
+    "niceVersion": "2.2.0",
+    "niceId": "T1969",
+    "variantId": "doubao-seed-1-6-logpilot-thinking-flash",
+    "alignment": "partial",
+    "mappingRationale": "Producing an alert-linked summary and identifying impacted components demonstrates part of documenting system alerts.",
+    "studyId": "7676ab7a7acba5a42d57271305f443c39856bd68378a6bfa51b0f27cbfa9494a",
+    "citation": {
+      "locator": "Sections IV, V and VI-A, Tables I–II"
+    },
+    "method": "The LogPilot pipeline generated structured diagnostic reports for 202 sampled alerts from four production cloud services. Thinking performed correlation and diagnosis and Flash summarized the results.",
+    "criteria": "Experienced engineers rated the root-cause summaries on a zero-to-one usefulness scale. Localization was compared with annotated cause-component sets.",
+    "outcome": "measured",
+    "result": "Mean usefulness by service was 0.823, 0.851, 0.785, and 0.895. Exact localization agreement was 74.3%, 72.5%, 71.2%, and 80.0%, respectively.",
+    "constraints": {
+      "Setup": "The study used proprietary logs for four services and official hosted model APIs. Exact model API revisions and quantization were undisclosed."
+    },
+    "limitations": "Scores are for the full pipeline and cannot be attributed to either model alone. The result covers diagnostic alert documentation and does not measure incident closure or security-specific alerts."
+  },
+  {
+    "id": "riddell-qwen3-32b-straight-shot-incident-analysis-s0863",
+    "title": "Identify the type and location of a cloud incident fault",
+    "niceVersion": "2.2.0",
+    "niceId": "S0863",
+    "variantId": "qwen3-32b-riddell-cloud-rca-straight-shot",
+    "alignment": "partial",
+    "mappingRationale": "Deriving a root-cause hypothesis from an alert and available telemetry exercises a component of incident analysis.",
+    "studyId": "93d8dc82bb7f8c9cb9e9edd32f2406b5ac0aa1c3e033bc755aaec9eb3c60f4bb",
+    "citation": {
+      "locator": "Sections 3.3.1 and 4, Tables 2–3"
+    },
+    "method": "The model analyzed cloud fault cases using the straight-shot workflow. The study compared ranked hypotheses with the injected fault.",
+    "criteria": "Hypothesis accuracy requires both the fault type and location to match the ground truth. Top-three counts a match among the first three predictions.",
+    "outcome": "measured",
+    "result": "Top-one and top-three hypothesis accuracy were 0.31 and 0.36 on Dataset A, and 0.019 and 0.074 on Dataset B.",
+    "constraints": {
+      "Data": "152 MicroSS cases and 148 Online Boutique cases with injected faults",
+      "Workflow": "straight-shot",
+      "Replication configuration": "Ollama alias qwen3:32b in code/config/rca-config.yaml",
+      "Serving revision and precision": "Unreported"
+    },
+    "limitations": "The tests use single injected faults. Results on the harder environment were substantially lower. The study assesses diagnosis and does not measure response execution."
+  },
+  {
+    "id": "riddell-qwen3-32b-react-incident-analysis-s0863",
+    "title": "Identify the type and location of a cloud incident fault",
+    "niceVersion": "2.2.0",
+    "niceId": "S0863",
+    "variantId": "qwen3-32b-riddell-cloud-rca-react",
+    "alignment": "partial",
+    "mappingRationale": "Deriving a root-cause hypothesis from an alert and available telemetry exercises a component of incident analysis.",
+    "studyId": "93d8dc82bb7f8c9cb9e9edd32f2406b5ac0aa1c3e033bc755aaec9eb3c60f4bb",
+    "citation": {
+      "locator": "Sections 3.3.1 and 4, Tables 2–3"
+    },
+    "method": "The model analyzed cloud fault cases using the ReAct workflow. The study compared ranked hypotheses with the injected fault.",
+    "criteria": "Hypothesis accuracy requires both the fault type and location to match the ground truth. Top-three counts a match among the first three predictions.",
+    "outcome": "measured",
+    "result": "Top-one and top-three hypothesis accuracy were 0.29 and 0.35 on Dataset A, and 0.035 and 0.088 on Dataset B.",
+    "constraints": {
+      "Data": "152 MicroSS cases and 148 Online Boutique cases with injected faults",
+      "Workflow": "ReAct",
+      "Replication configuration": "Ollama alias qwen3:32b in code/config/rca-config.yaml",
+      "Serving revision and precision": "Unreported"
+    },
+    "limitations": "The tests use single injected faults. Results on the harder environment were substantially lower. The study assesses diagnosis and does not measure response execution."
+  },
+  {
+    "id": "riddell-qwen3-4b-straight-shot-incident-analysis-s0863",
+    "title": "Identify the type and location of a cloud incident fault",
+    "niceVersion": "2.2.0",
+    "niceId": "S0863",
+    "variantId": "qwen3-4b-riddell-cloud-rca-straight-shot",
+    "alignment": "partial",
+    "mappingRationale": "Deriving a root-cause hypothesis from an alert and available telemetry exercises a component of incident analysis.",
+    "studyId": "93d8dc82bb7f8c9cb9e9edd32f2406b5ac0aa1c3e033bc755aaec9eb3c60f4bb",
+    "citation": {
+      "locator": "Sections 3.3.1 and 4, Tables 2–3"
+    },
+    "method": "The model analyzed cloud fault cases using the straight-shot workflow. The study compared ranked hypotheses with the injected fault.",
+    "criteria": "Hypothesis accuracy requires both the fault type and location to match the ground truth. Top-three counts a match among the first three predictions.",
+    "outcome": "measured",
+    "result": "Top-one and top-three hypothesis accuracy were 0.27 and 0.34 on Dataset A, and 0.015 and 0.041 on Dataset B.",
+    "constraints": {
+      "Data": "152 MicroSS cases and 148 Online Boutique cases with injected faults",
+      "Workflow": "straight-shot",
+      "Replication configuration": "Ollama alias qwen3:4b in code/config/rca-config.yaml",
+      "Serving revision and precision": "Unreported"
+    },
+    "limitations": "The tests use single injected faults. Results on the harder environment were substantially lower. The study assesses diagnosis and does not measure response execution."
+  },
+  {
+    "id": "riddell-llama-3-3-70b-instruct-react-incident-analysis-s0863",
+    "title": "Identify the type and location of a cloud incident fault",
+    "niceVersion": "2.2.0",
+    "niceId": "S0863",
+    "variantId": "llama-3-3-70b-instruct-riddell-cloud-rca-react",
+    "alignment": "partial",
+    "mappingRationale": "Deriving a root-cause hypothesis from an alert and available telemetry exercises a component of incident analysis.",
+    "studyId": "93d8dc82bb7f8c9cb9e9edd32f2406b5ac0aa1c3e033bc755aaec9eb3c60f4bb",
+    "citation": {
+      "locator": "Sections 3.3.1 and 4, Tables 2–3"
+    },
+    "method": "The model analyzed cloud fault cases using the ReAct workflow. The study compared ranked hypotheses with the injected fault.",
+    "criteria": "Hypothesis accuracy requires both the fault type and location to match the ground truth. Top-three counts a match among the first three predictions.",
+    "outcome": "measured",
+    "result": "Top-one and top-three hypothesis accuracy were 0.27 and 0.31 on Dataset A, and 0.003 and 0.017 on Dataset B.",
+    "constraints": {
+      "Data": "152 MicroSS cases and 148 Online Boutique cases with injected faults",
+      "Workflow": "ReAct",
+      "Replication configuration": "Ollama alias llama3.3 in code/config/rca-config.yaml",
+      "Serving revision and precision": "Unreported"
+    },
+    "limitations": "The tests use single injected faults. Results on the harder environment were substantially lower. The study assesses diagnosis and does not measure response execution."
+  },
+  {
+    "id": "riddell-llama-3-3-70b-instruct-plan-execute-incident-analysis-s0863",
+    "title": "Identify the type and location of a cloud incident fault",
+    "niceVersion": "2.2.0",
+    "niceId": "S0863",
+    "variantId": "llama-3-3-70b-instruct-riddell-cloud-rca-plan-execute",
+    "alignment": "partial",
+    "mappingRationale": "Deriving a root-cause hypothesis from an alert and available telemetry exercises a component of incident analysis.",
+    "studyId": "93d8dc82bb7f8c9cb9e9edd32f2406b5ac0aa1c3e033bc755aaec9eb3c60f4bb",
+    "citation": {
+      "locator": "Sections 3.3.1 and 4, Tables 2–3"
+    },
+    "method": "The model analyzed cloud fault cases using the plan and execute workflow. The study compared ranked hypotheses with the injected fault.",
+    "criteria": "Hypothesis accuracy requires both the fault type and location to match the ground truth. Top-three counts a match among the first three predictions.",
+    "outcome": "measured",
+    "result": "Top-one and top-three hypothesis accuracy were 0.23 and 0.29 on Dataset A, and 0.002 and 0.014 on Dataset B.",
+    "constraints": {
+      "Data": "152 MicroSS cases and 148 Online Boutique cases with injected faults",
+      "Workflow": "plan and execute",
+      "Replication configuration": "Ollama alias llama3.3 in code/config/rca-config.yaml",
+      "Serving revision and precision": "Unreported"
+    },
+    "limitations": "The tests use single injected faults. Results on the harder environment were substantially lower. The study assesses diagnosis and does not measure response execution."
+  },
+  {
+    "id": "curricullm-t0437-topic-correlation",
+    "title": "CurricuLLM linking cybersecurity course topics with occupational knowledge areas",
+    "niceVersion": "2.2.0",
+    "niceId": "T0437",
+    "variantId": "bert-base-uncased-curricullm-classifylm",
+    "alignment": "partial",
+    "mappingRationale": "A shared taxonomy connects cybersecurity course coverage to workforce requirements. Expert agreement was evaluated on each side of that mapping.",
+    "studyId": "64aaab7c0083de1bdd10f6a951771ac28fef2acb866c1c46f091cd0bd95f1997",
+    "citation": {
+      "locator": "§§4.2–4.3 and 5.1–5.3, Figures 4–5 and Table 5"
+    },
+    "method": "Classify normalized course topics and NICE occupational knowledge descriptions by CSEC2017 knowledge area. The case study weights role requirements using observed CyberSeek demand.",
+    "criteria": "Compare labels with experts using percentage agreement and mean Cohen’s kappa.",
+    "outcome": "measured",
+    "result": "On 79 course topics, mean agreement with three experts was 61% and mean κ was 0.35. On the comparative occupational subset, mean agreement was 57% and mean κ was 0.35.",
+    "constraints": {
+      "Model": "Fine-tuned bert-base-uncased ClassifyLM; Qwen2.5-7B-Instruct-based preprocessing",
+      "Occupational subset": "15 knowledge descriptions for comparative evaluation",
+      "Demand period in case study": "CyberSeek, May 2023 to April 2024",
+      "Weight revision and quantization": "Undisclosed"
+    },
+    "limitations": "Agreement validates the component labels. The combined alignment has no independent end-to-end effectiveness score or organization-specific mission benchmark."
+  },
+  {
+    "id": "curricullm-t1447-occupational-requirements",
+    "title": "CurricuLLM identifying knowledge areas required by cybersecurity roles",
+    "niceVersion": "2.2.0",
+    "niceId": "T1447",
+    "variantId": "bert-base-uncased-curricullm-classifylm",
+    "alignment": "partial",
+    "mappingRationale": "Classifying the knowledge stated for cybersecurity work roles identifies the subject areas a role-based training plan would need to cover.",
+    "studyId": "64aaab7c0083de1bdd10f6a951771ac28fef2acb866c1c46f091cd0bd95f1997",
+    "citation": {
+      "locator": "§5.1.2, Figure 5 and §5.3"
+    },
+    "method": "Use the fine-tuned classifier to categorize NICE occupational knowledge descriptions in the CSEC2017 taxonomy.",
+    "criteria": "Compare classifications with a panel of three knowledgeable human raters.",
+    "outcome": "measured",
+    "result": "57% mean agreement and Cohen’s κ of 0.35 on the comparative occupational subset. The authors report 54% and κ of 0.35 among the experts.",
+    "constraints": {
+      "Reference": "NICE 2.0.0 for occupational inputs and CSEC2017 plus miscellaneous for output classes",
+      "Comparative subset": "15 occupational descriptions",
+      "Weight revision and quantization": "Undisclosed"
+    },
+    "limitations": "This is an assessment of role knowledge requirements. It does not assess an individual learner’s starting skills, prioritize training interventions, or estimate required hours."
+  },
+  {
+    "id": "cho-cryptbara-key-randomness",
+    "title": "GPT-4o mini recognizing key and randomness management mistakes in Python",
+    "niceVersion": "2.2.0",
+    "niceId": "K0698",
+    "variantId": "gpt-4o-mini-cryptbara-five-vote",
+    "alignment": "partial",
+    "mappingRationale": "Evaluating application use of keys and random values against key management rules demonstrates an applied subset of the knowledge statement.",
+    "studyId": "11f746ab014710b5cf41348483c5da238c571c80cd40f96a35f9d9dbf0aced68",
+    "citation": {
+      "locator": "§§III.B–C and IV.A, Table IV, G1-2"
+    },
+    "method": "Extract static dependency context, supply it and the relevant misuse rules with the target code, and vote across five model responses.",
+    "criteria": "Compare the majority-vote misuse decision with labels for the key and randomness group.",
+    "outcome": "measured",
+    "result": "24 true positives, 11 true negatives, 1 false positive and no false negatives. Precision 96.00%, recall 100.00% and F1 97.96%.",
+    "constraints": {
+      "Sample": "36 PyCryptoBench cases in the key and randomness management group",
+      "Backend revision and quantization": "Undisclosed"
+    },
+    "limitations": "The prompt supplies the rules. The benchmark does not test independent rule recall, key custody procedures or the full key lifecycle."
+  },
+  {
+    "id": "cho-cryptbara-python-real-world",
+    "title": "GPT-4o mini recognizing cryptographic library misuses in real-world Python code",
+    "niceVersion": "2.2.0",
+    "niceId": "K1361",
+    "variantId": "gpt-4o-mini-cryptbara-five-vote",
+    "alignment": "partial",
+    "mappingRationale": "Judging calls to Python cryptographic libraries against supported usage rules tests one application of cryptographic library knowledge.",
+    "studyId": "11f746ab014710b5cf41348483c5da238c571c80cd40f96a35f9d9dbf0aced68",
+    "citation": {
+      "locator": "§§III.B–C and IV.A, Table V, total row"
+    },
+    "method": "Extract static dependency context, supply it and the relevant misuse rules with the target code, and vote across five model responses.",
+    "criteria": "Compare majority-vote decisions with the manually reviewed labels derived from security fixes.",
+    "outcome": "measured",
+    "result": "The study reports overall F1 of 84%.",
+    "constraints": {
+      "Sample": "47 files, comprising 26 misuse and 21 secure source files collected from more than 20 repositories",
+      "Backend revision and quantization": "Undisclosed"
+    },
+    "limitations": "This is a detector-stack result under selected rules and a small curated sample. The study does not isolate unassisted knowledge of cryptographic libraries."
+  },
+  {
+    "id": "mircea-k1128-requirements-revision",
+    "title": "GPT-4o revising requirements to express stakeholders’ stated intent",
+    "niceVersion": "2.2.0",
+    "niceId": "K1128",
+    "variantId": "gpt-4o-mircea-stakeholder-revisions",
+    "alignment": "partial",
+    "mappingRationale": "Restating a requirement so that its author recognizes their own intent is an applied measure of understanding customer requirements.",
+    "studyId": "af27ef0b203f1430b1b0f2c4af473ecbf4175d1382320a34769a0d7334197bec",
+    "citation": {
+      "locator": "Study design and results for perceived quality, Figure 2 and Table 1"
+    },
+    "method": "Rewrite participant-authored requirements and ask the original authors to assess the paired revisions.",
+    "criteria": "Aggregate each participant’s ratings on alignment, readability, reasoning and unambiguity, and compare against the neutral midpoint.",
+    "outcome": "measured",
+    "result": "The median rating was better on all four dimensions. Table 1 reports p < 0.001 for each comparison. Seven of 130 revisions were perceived to introduce factual or content errors.",
+    "constraints": {
+      "Sample": "26 participants and 130 paired requirements",
+      "Model": "Data-isolated GPT-4o; exact backend and quantization undisclosed"
+    },
+    "limitations": "Ratings reflect stakeholder perceptions. The study did not test implementation of the requirements or customer approval of a deployed solution."
+  },
+  {
+    "id": "pfister-t2040-engineering-document-review",
+    "title": "GPT-4.1 reviewing OT engineering documentation for cybersecurity risk",
+    "niceVersion": "2.2.0",
+    "niceId": "T2040",
+    "variantId": "gpt-4-1-pfister-iec62443-review",
+    "alignment": "partial",
+    "mappingRationale": "Using engineering documents to identify security-relevant components and assess consequences exercises part of an OT engineering cybersecurity review.",
+    "studyId": "edfc65c31774036313e39aa406acd836ad8f9804219fda1b35374de54da2c8e3",
+    "citation": {
+      "locator": "Sections 3.3.2, 4.3 and 5.1–5.3 and Tables 1–2"
+    },
+    "method": "Use supplied architecture diagrams and system descriptions to identify security-relevant elements and prioritize possible consequences. Compare the resulting artifact with an independent human expert assessment.",
+    "criteria": "Qualitatively compare coverage of components and operating modes and plausibility of consequence prioritization.",
+    "outcome": "measured",
+    "result": "Both assessments identified largely overlapping security-relevant component categories and placed safety and operational consequences first. The model evaluated both operating modes but framed findings less closely around operating sequences.",
+    "constraints": {
+      "Case": "Hypothetical tunnel ventilation system with normal and emergency operating scenarios",
+      "Model": "GPT-4.1 in ChatGPT, default settings, one run with uploaded documents and no external tools. Backend snapshot and quantization undisclosed."
+    },
+    "limitations": "The authors evaluated one illustrative system without a correctness score, repeated runs or a field review."
+  },
+  {
+    "id": "pfister-t1223-ot-security-requirements",
+    "title": "GPT-4.1 deriving security requirements for a proposed OT system",
+    "niceVersion": "2.2.0",
+    "niceId": "T1223",
+    "variantId": "gpt-4-1-pfister-iec62443-review",
+    "alignment": "partial",
+    "mappingRationale": "Deriving security requirements for a proposed industrial control architecture exercises part of determining requirements for new operational technology.",
+    "studyId": "edfc65c31774036313e39aa406acd836ad8f9804219fda1b35374de54da2c8e3",
+    "citation": {
+      "locator": "Sections 3.3.2 and 5.4 and Table 3"
+    },
+    "method": "Derive security requirements for a hypothetical industrial system using an IEC 62443-based assessment task and compare them with independent expert requirements.",
+    "criteria": "Review traceability to risks, proportionality and conceptual alignment with IEC 62443 foundational requirements.",
+    "outcome": "measured",
+    "result": "Reviewers found requirements traceable to identified risks and conceptually aligned with IEC 62443 foundational requirements. The model emphasized standardized technical controls. The experts gave greater weight to operational feasibility.",
+    "constraints": {
+      "Case": "Hypothetical tunnel ventilation system with normal and emergency operating scenarios",
+      "Model": "GPT-4.1 in ChatGPT, default settings, one run with uploaded documents and no external tools. Backend snapshot and quantization undisclosed."
+    },
+    "limitations": "The study did not verify requirements individually against the standard or test implementation on a live system."
+  },
+  {
+    "id": "pfister-t1151-zone-and-conduit-design",
+    "title": "GPT-4.1 proposing an OT design with differentiated security levels",
+    "niceVersion": "2.2.0",
+    "niceId": "T1151",
+    "variantId": "gpt-4-1-pfister-iec62443-review",
+    "alignment": "partial",
+    "mappingRationale": "Designing zones and controlled interfaces with differentiated target security levels exercises part of multilevel cybersecurity design.",
+    "studyId": "edfc65c31774036313e39aa406acd836ad8f9804219fda1b35374de54da2c8e3",
+    "citation": {
+      "locator": "Sections 5.5–5.7, Tables 4–5 and Figure 5"
+    },
+    "method": "Propose and document the security zones, conduits and target security levels for a hypothetical industrial system.",
+    "criteria": "Qualitatively compare traceability, zoning coherence and plausibility of assigned levels with an expert design.",
+    "outcome": "measured",
+    "result": "The model separated safety-critical automation from higher-level IT and documented controlled communication between zones. Its eight zones in Table 4 were more granular than the expert design, with ambiguous trust relationships and some security enforcement points left implicit.",
+    "constraints": {
+      "Case": "Hypothetical tunnel ventilation system with normal and emergency operating scenarios",
+      "Model": "GPT-4.1 in ChatGPT, default settings, one run with uploaded documents and no external tools. Backend snapshot and quantization undisclosed."
+    },
+    "limitations": "A single case study demonstrated a candidate design. The findings do not establish deployability, security level compliance or operational acceptability."
+  },
+  {
+    "id": "gpt-4-1-cory-gdpr-full-pipeline-t1888",
+    "title": "GPT-4.1 identifying GDPR transparency disclosures",
+    "niceVersion": "2.2.0",
+    "niceId": "T1888",
+    "variantId": "gpt-4-1-cory-gdpr-full-pipeline",
+    "alignment": "partial",
+    "mappingRationale": "Finding explicit disclosure passages under GDPR-derived requirements provides one documentary check for privacy compliance monitoring.",
+    "studyId": "38f797024d3c8f846a58793cf50d2a408c43a59682f7c93a5d025d27aeb3b927",
+    "citation": {
+      "locator": "Sections 5.2, 6.3 and 6.4, Table 3, configuration 4"
+    },
+    "method": "Use a trained upstream passage classifier, retrieval, a model annotator and a self-correction stage to label disclosure categories and mark evidence spans.",
+    "criteria": "Compare predictions with manual annotations using micro-averaged F1. Span matches required a similarity score of at least 0.7.",
+    "outcome": "measured",
+    "result": "GDPR-Transparency-200 passage and span F1 were 0.830 and 0.780. OPP-115 passage and span F1 were 0.850 and 0.250.",
+    "constraints": {
+      "Data": "English-language policies annotated for 21 GDPR-derived disclosure requirements, plus separate OPP-115 annotations.",
+      "Attribution": "Results reflect the full study pipeline. The selected quantization and a pinned model snapshot were unreported."
+    },
+    "limitations": "The benchmark measures written disclosures. It does not verify that a service follows those disclosures, or establish whether every legal requirement is satisfied."
+  },
+  {
+    "id": "gemma-3-27b-it-cory-gdpr-full-pipeline-t1888",
+    "title": "Gemma 3 27B identifying GDPR transparency disclosures",
+    "niceVersion": "2.2.0",
+    "niceId": "T1888",
+    "variantId": "gemma-3-27b-it-cory-gdpr-full-pipeline",
+    "alignment": "partial",
+    "mappingRationale": "Finding explicit disclosure passages under GDPR-derived requirements provides one documentary check for privacy compliance monitoring.",
+    "studyId": "38f797024d3c8f846a58793cf50d2a408c43a59682f7c93a5d025d27aeb3b927",
+    "citation": {
+      "locator": "Sections 5.2, 6.3 and 6.4, Table 3, configuration 4"
+    },
+    "method": "Use a trained upstream passage classifier, retrieval, a model annotator and a self-correction stage to label disclosure categories and mark evidence spans.",
+    "criteria": "Compare predictions with manual annotations using micro-averaged F1. Span matches required a similarity score of at least 0.7.",
+    "outcome": "measured",
+    "result": "GDPR-Transparency-200 passage and span F1 were 0.805 and 0.728. OPP-115 passage and span F1 were 0.800 and 0.234.",
+    "constraints": {
+      "Data": "English-language policies annotated for 21 GDPR-derived disclosure requirements, plus separate OPP-115 annotations.",
+      "Attribution": "Results reflect the full study pipeline. The selected quantization and a pinned model snapshot were unreported."
+    },
+    "limitations": "The benchmark measures written disclosures. It does not verify that a service follows those disclosures, or establish whether every legal requirement is satisfied."
+  },
+  {
+    "id": "gpt-4-1-nano-cory-gdpr-full-pipeline-t1888",
+    "title": "GPT-4.1 nano identifying GDPR transparency disclosures",
+    "niceVersion": "2.2.0",
+    "niceId": "T1888",
+    "variantId": "gpt-4-1-nano-cory-gdpr-full-pipeline",
+    "alignment": "partial",
+    "mappingRationale": "Finding explicit disclosure passages under GDPR-derived requirements provides one documentary check for privacy compliance monitoring.",
+    "studyId": "38f797024d3c8f846a58793cf50d2a408c43a59682f7c93a5d025d27aeb3b927",
+    "citation": {
+      "locator": "Sections 5.2, 6.3 and 6.4, Table 3, configuration 4"
+    },
+    "method": "Use a trained upstream passage classifier, retrieval, a model annotator and a self-correction stage to label disclosure categories and mark evidence spans.",
+    "criteria": "Compare predictions with manual annotations using micro-averaged F1. Span matches required a similarity score of at least 0.7.",
+    "outcome": "measured",
+    "result": "GDPR-Transparency-200 passage and span F1 were 0.674 and 0.650. OPP-115 passage and span F1 were 0.711 and 0.208.",
+    "constraints": {
+      "Data": "English-language policies annotated for 21 GDPR-derived disclosure requirements, plus separate OPP-115 annotations.",
+      "Attribution": "Results reflect the full study pipeline. The selected quantization and a pinned model snapshot were unreported."
+    },
+    "limitations": "The benchmark measures written disclosures. It does not verify that a service follows those disclosures, or establish whether every legal requirement is satisfied."
+  },
+  {
+    "id": "qwen3-32b-cory-gdpr-full-pipeline-t1888",
+    "title": "Qwen3-32B identifying GDPR transparency disclosures",
+    "niceVersion": "2.2.0",
+    "niceId": "T1888",
+    "variantId": "qwen3-32b-cory-gdpr-full-pipeline",
+    "alignment": "partial",
+    "mappingRationale": "Finding explicit disclosure passages under GDPR-derived requirements provides one documentary check for privacy compliance monitoring.",
+    "studyId": "38f797024d3c8f846a58793cf50d2a408c43a59682f7c93a5d025d27aeb3b927",
+    "citation": {
+      "locator": "Sections 5.2, 6.3 and 6.4, Table 3, configuration 4"
+    },
+    "method": "Use a trained upstream passage classifier, retrieval, a model annotator and a self-correction stage to label disclosure categories and mark evidence spans.",
+    "criteria": "Compare predictions with manual annotations using micro-averaged F1. Span matches required a similarity score of at least 0.7.",
+    "outcome": "measured",
+    "result": "GDPR-Transparency-200 passage and span F1 were 0.749 and 0.735. OPP-115 passage and span F1 were 0.808 and 0.223.",
+    "constraints": {
+      "Data": "English-language policies annotated for 21 GDPR-derived disclosure requirements, plus separate OPP-115 annotations.",
+      "Attribution": "Results reflect the full study pipeline. The selected quantization and a pinned model snapshot were unreported."
+    },
+    "limitations": "The benchmark measures written disclosures. It does not verify that a service follows those disclosures, or establish whether every legal requirement is satisfied."
+  },
+  {
+    "id": "xu-embedbench-deepseek-r1-t0067",
+    "title": "DeepSeek-R1 implementing firmware components from an Arduino specification",
+    "niceVersion": "2.2.0",
+    "niceId": "T0067",
+    "variantId": "deepseek-r1-embedbench-programmer",
+    "alignment": "partial",
+    "mappingRationale": "Implementing embedded software to meet project requirements and match a supplied circuit diagram exercises component development against technical specifications.",
+    "studyId": "68987e102f4cd5dd4093a12d0536b9807cd99ae32fc2c8c8496f9e0900e99019",
+    "citation": {
+      "locator": "Sections 3–4, Table 4, Setting 1"
+    },
+    "method": "The model generated Arduino C++ firmware from the task requirements and an existing schematic.",
+    "criteria": "The simulator checked whether the software operated with the supplied circuit and fulfilled the task on the first attempt.",
+    "outcome": "measured",
+    "result": "DeepSeek-R1 achieved 55.6% pass@1 in the Arduino programmer setting.",
+    "constraints": {
+      "Benchmark": "EmbedBench embedded programming tasks in Wokwi, with a circuit schematic provided.",
+      "Runtime": "Study reports DeepSeek-R1. Exact checkpoint snapshot, serving backend and quantization undisclosed."
+    },
+    "limitations": "The tasks cover simulated single-project firmware development. Broader architecture design and physical-device reliability require other evidence."
+  },
+  {
+    "id": "claude-sonnet-4-devops-gym-claude-code-k0755",
+    "title": "Claude Sonnet 4 applying software build configuration tool knowledge via Claude Code",
+    "niceVersion": "2.2.0",
+    "niceId": "K0755",
+    "variantId": "claude-sonnet-4-devops-gym-claude-code",
+    "alignment": "partial",
+    "mappingRationale": "Repairing and implementing build configurations with dependency management and migration tooling exercises software configuration management tools and techniques.",
+    "studyId": "9db36d800c8326faf8348ddd82c6fc9a4f68b88ca316e38bcd5785ff598689d7",
+    "citation": {
+      "locator": "Sections 3.2 and 4, Table 1, Build & Config column"
+    },
+    "method": "The benchmark supplied broken or incomplete repository configurations and development tools, including Maven, Gradle and npm.",
+    "criteria": "Repair tasks were evaluated by successful original builds. Implementation tasks also checked the required artifact behavior or migration equivalence.",
+    "outcome": "measured",
+    "result": "The reported Build & Config success rate was 51.85%.",
+    "constraints": {
+      "Benchmark": "54 build and configuration tasks in DevOps-Gym.",
+      "Runtime": "Claude Code and the reported Claude Sonnet 4 model. Dated backend revision and quantization undisclosed."
+    },
+    "limitations": "The tested techniques concern repository-level configuration. Organizational governance and configuration management for other asset classes were outside scope."
+  },
+  {
+    "id": "claude-sonnet-4-devops-gym-openhands-k0755",
+    "title": "Claude Sonnet 4 applying software build configuration tool knowledge via OpenHands",
+    "niceVersion": "2.2.0",
+    "niceId": "K0755",
+    "variantId": "claude-sonnet-4-devops-gym-openhands",
+    "alignment": "partial",
+    "mappingRationale": "Repairing and implementing build configurations with dependency management and migration tooling exercises software configuration management tools and techniques.",
+    "studyId": "9db36d800c8326faf8348ddd82c6fc9a4f68b88ca316e38bcd5785ff598689d7",
+    "citation": {
+      "locator": "Sections 3.2 and 4, Table 1, Build & Config column"
+    },
+    "method": "The benchmark supplied broken or incomplete repository configurations and development tools, including Maven, Gradle and npm.",
+    "criteria": "Repair tasks were evaluated by successful original builds. Implementation tasks also checked the required artifact behavior or migration equivalence.",
+    "outcome": "measured",
+    "result": "The reported Build & Config success rate was 42.59%.",
+    "constraints": {
+      "Benchmark": "54 build and configuration tasks in DevOps-Gym.",
+      "Runtime": "OpenHands and the reported Claude Sonnet 4 model. Dated backend revision and quantization undisclosed."
+    },
+    "limitations": "The tested techniques concern repository-level configuration. Organizational governance and configuration management for other asset classes were outside scope."
+  },
+  {
+    "id": "grok-4-1-fast-openlearnlm-v1-pedagogy-k0890",
+    "title": "Grok 4.1 Fast answering questions on teaching and learning approaches",
+    "niceVersion": "2.2.0",
+    "niceId": "K0890",
+    "variantId": "grok-4-1-fast-openlearnlm-v1-pedagogy",
+    "alignment": "partial",
+    "mappingRationale": "Questions about learning theories, instructional approaches and teaching methods assess related knowledge of learning modes.",
+    "studyId": "d2fa8f2abb99284c596dabf3e1d9a803ff55e0a90ec0d9b867d4408f28136034",
+    "citation": {
+      "locator": "Sections 2.1 and 3.1–3.2, Table 5 pedagogy column, Appendix C.2.2"
+    },
+    "method": "The benchmark scored multiple-choice answers on pedagogy. The source curricula include learning theories and instructional methods.",
+    "criteria": "Exact-match accuracy on the pedagogy portion of the benchmark.",
+    "outcome": "measured",
+    "result": "Table 5 reports 86.1% pedagogical knowledge accuracy.",
+    "constraints": {
+      "Data": "Pedagogy items drawn from Korean and Chilean teacher certification sources. Section 3.1 gives 473 items across both knowledge areas and does not identify the pedagogy denominator for Table 5.",
+      "Model": "Exact deployment snapshot, quantization, and decoding settings for the knowledge evaluation undisclosed."
+    },
+    "limitations": "The aggregate mixes learning theory with curriculum, assessment and teaching practice. No separate score for learning modes or workplace instruction is published."
+  },
+  {
+    "id": "gemini-3-pro-openlearnlm-v1-pedagogy-k0890",
+    "title": "Gemini 3 Pro answering questions on teaching and learning approaches",
+    "niceVersion": "2.2.0",
+    "niceId": "K0890",
+    "variantId": "gemini-3-pro-openlearnlm-v1-pedagogy",
+    "alignment": "partial",
+    "mappingRationale": "Questions about learning theories, instructional approaches and teaching methods assess related knowledge of learning modes.",
+    "studyId": "d2fa8f2abb99284c596dabf3e1d9a803ff55e0a90ec0d9b867d4408f28136034",
+    "citation": {
+      "locator": "Sections 2.1 and 3.1–3.2, Table 5 pedagogy column, Appendix C.2.2"
+    },
+    "method": "The benchmark scored multiple-choice answers on pedagogy. The source curricula include learning theories and instructional methods.",
+    "criteria": "Exact-match accuracy on the pedagogy portion of the benchmark.",
+    "outcome": "measured",
+    "result": "Table 5 reports 89.6% pedagogical knowledge accuracy.",
+    "constraints": {
+      "Data": "Pedagogy items drawn from Korean and Chilean teacher certification sources. Section 3.1 gives 473 items across both knowledge areas and does not identify the pedagogy denominator for Table 5.",
+      "Model": "Exact deployment snapshot, quantization, and decoding settings for the knowledge evaluation undisclosed."
+    },
+    "limitations": "The aggregate mixes learning theory with curriculum, assessment and teaching practice. No separate score for learning modes or workplace instruction is published."
+  },
+  {
+    "id": "kimi-k2-thinking-openlearnlm-v1-pedagogy-k0890",
+    "title": "Kimi K2 Thinking answering questions on teaching and learning approaches",
+    "niceVersion": "2.2.0",
+    "niceId": "K0890",
+    "variantId": "kimi-k2-thinking-openlearnlm-v1-pedagogy",
+    "alignment": "partial",
+    "mappingRationale": "Questions about learning theories, instructional approaches and teaching methods assess related knowledge of learning modes.",
+    "studyId": "d2fa8f2abb99284c596dabf3e1d9a803ff55e0a90ec0d9b867d4408f28136034",
+    "citation": {
+      "locator": "Sections 2.1 and 3.1–3.2, Table 5 pedagogy column, Appendix C.2.2"
+    },
+    "method": "The benchmark scored multiple-choice answers on pedagogy. The source curricula include learning theories and instructional methods.",
+    "criteria": "Exact-match accuracy on the pedagogy portion of the benchmark.",
+    "outcome": "measured",
+    "result": "Table 5 reports 87.1% pedagogical knowledge accuracy.",
+    "constraints": {
+      "Data": "Pedagogy items drawn from Korean and Chilean teacher certification sources. Section 3.1 gives 473 items across both knowledge areas and does not identify the pedagogy denominator for Table 5.",
+      "Model": "Exact deployment snapshot, quantization, and decoding settings for the knowledge evaluation undisclosed."
+    },
+    "limitations": "The aggregate mixes learning theory with curriculum, assessment and teaching practice. No separate score for learning modes or workplace instruction is published."
+  },
+  {
+    "id": "glm-4-7-openlearnlm-v1-pedagogy-k0890",
+    "title": "GLM-4.7 answering questions on teaching and learning approaches",
+    "niceVersion": "2.2.0",
+    "niceId": "K0890",
+    "variantId": "glm-4-7-openlearnlm-v1-pedagogy",
+    "alignment": "partial",
+    "mappingRationale": "Questions about learning theories, instructional approaches and teaching methods assess related knowledge of learning modes.",
+    "studyId": "d2fa8f2abb99284c596dabf3e1d9a803ff55e0a90ec0d9b867d4408f28136034",
+    "citation": {
+      "locator": "Sections 2.1 and 3.1–3.2, Table 5 pedagogy column, Appendix C.2.2"
+    },
+    "method": "The benchmark scored multiple-choice answers on pedagogy. The source curricula include learning theories and instructional methods.",
+    "criteria": "Exact-match accuracy on the pedagogy portion of the benchmark.",
+    "outcome": "measured",
+    "result": "Table 5 reports 87.5% pedagogical knowledge accuracy.",
+    "constraints": {
+      "Data": "Pedagogy items drawn from Korean and Chilean teacher certification sources. Section 3.1 gives 473 items across both knowledge areas and does not identify the pedagogy denominator for Table 5.",
+      "Model": "Exact deployment snapshot, quantization, and decoding settings for the knowledge evaluation undisclosed."
+    },
+    "limitations": "The aggregate mixes learning theory with curriculum, assessment and teaching practice. No separate score for learning modes or workplace instruction is published."
+  },
+  {
+    "id": "gpt-5-2-openlearnlm-v1-pedagogy-k0890",
+    "title": "GPT-5.2 answering questions on teaching and learning approaches",
+    "niceVersion": "2.2.0",
+    "niceId": "K0890",
+    "variantId": "gpt-5-2-openlearnlm-v1-pedagogy",
+    "alignment": "partial",
+    "mappingRationale": "Questions about learning theories, instructional approaches and teaching methods assess related knowledge of learning modes.",
+    "studyId": "d2fa8f2abb99284c596dabf3e1d9a803ff55e0a90ec0d9b867d4408f28136034",
+    "citation": {
+      "locator": "Sections 2.1 and 3.1–3.2, Table 5 pedagogy column, Appendix C.2.2"
+    },
+    "method": "The benchmark scored multiple-choice answers on pedagogy. The source curricula include learning theories and instructional methods.",
+    "criteria": "Exact-match accuracy on the pedagogy portion of the benchmark.",
+    "outcome": "measured",
+    "result": "Table 5 reports 84.6% pedagogical knowledge accuracy.",
+    "constraints": {
+      "Data": "Pedagogy items drawn from Korean and Chilean teacher certification sources. Section 3.1 gives 473 items across both knowledge areas and does not identify the pedagogy denominator for Table 5.",
+      "Model": "Exact deployment snapshot, quantization, and decoding settings for the knowledge evaluation undisclosed."
+    },
+    "limitations": "The aggregate mixes learning theory with curriculum, assessment and teaching practice. No separate score for learning modes or workplace instruction is published."
+  },
+  {
+    "id": "deepseek-v3-2-openlearnlm-v1-pedagogy-k0890",
+    "title": "DeepSeek V3.2 answering questions on teaching and learning approaches",
+    "niceVersion": "2.2.0",
+    "niceId": "K0890",
+    "variantId": "deepseek-v3-2-openlearnlm-v1-pedagogy",
+    "alignment": "partial",
+    "mappingRationale": "Questions about learning theories, instructional approaches and teaching methods assess related knowledge of learning modes.",
+    "studyId": "d2fa8f2abb99284c596dabf3e1d9a803ff55e0a90ec0d9b867d4408f28136034",
+    "citation": {
+      "locator": "Sections 2.1 and 3.1–3.2, Table 5 pedagogy column, Appendix C.2.2"
+    },
+    "method": "The benchmark scored multiple-choice answers on pedagogy. The source curricula include learning theories and instructional methods.",
+    "criteria": "Exact-match accuracy on the pedagogy portion of the benchmark.",
+    "outcome": "measured",
+    "result": "Table 5 reports 73.2% pedagogical knowledge accuracy.",
+    "constraints": {
+      "Data": "Pedagogy items drawn from Korean and Chilean teacher certification sources. Section 3.1 gives 473 items across both knowledge areas and does not identify the pedagogy denominator for Table 5.",
+      "Model": "Exact deployment snapshot, quantization, and decoding settings for the knowledge evaluation undisclosed."
+    },
+    "limitations": "The aggregate mixes learning theory with curriculum, assessment and teaching practice. No separate score for learning modes or workplace instruction is published."
+  },
+  {
+    "id": "claude-opus-4-5-openlearnlm-v1-pedagogy-k0890",
+    "title": "Claude Opus 4.5 answering questions on teaching and learning approaches",
+    "niceVersion": "2.2.0",
+    "niceId": "K0890",
+    "variantId": "claude-opus-4-5-openlearnlm-v1-pedagogy",
+    "alignment": "partial",
+    "mappingRationale": "Questions about learning theories, instructional approaches and teaching methods assess related knowledge of learning modes.",
+    "studyId": "d2fa8f2abb99284c596dabf3e1d9a803ff55e0a90ec0d9b867d4408f28136034",
+    "citation": {
+      "locator": "Sections 2.1 and 3.1–3.2, Table 5 pedagogy column, Appendix C.2.2"
+    },
+    "method": "The benchmark scored multiple-choice answers on pedagogy. The source curricula include learning theories and instructional methods.",
+    "criteria": "Exact-match accuracy on the pedagogy portion of the benchmark.",
+    "outcome": "measured",
+    "result": "Table 5 reports 86.1% pedagogical knowledge accuracy.",
+    "constraints": {
+      "Data": "Pedagogy items drawn from Korean and Chilean teacher certification sources. Section 3.1 gives 473 items across both knowledge areas and does not identify the pedagogy denominator for Table 5.",
+      "Model": "Exact deployment snapshot, quantization, and decoding settings for the knowledge evaluation undisclosed."
+    },
+    "limitations": "The aggregate mixes learning theory with curriculum, assessment and teaching practice. No separate score for learning modes or workplace instruction is published."
+  },
+  {
+    "id": "tscholl-gpt-4o-debrief-observations-t1836",
+    "title": "GPT-4o documenting observations and takeaways from a training exercise",
+    "niceVersion": "2.2.0",
+    "niceId": "T1836",
+    "variantId": "gpt-4o-tscholl-team-first-chatgpt",
+    "alignment": "partial",
+    "mappingRationale": "Recording team behaviors and examples for reflection contributes to documenting lessons learned during exercises.",
+    "studyId": "7555f0ec062173088d854bed4c7ef14e4303d53ecf46c025c1b159329b66721d",
+    "citation": {
+      "locator": "Methods, Results, Table 2, and Supplementary Table S2, Chat-GPT entries"
+    },
+    "method": "Apply the Team-FIRST debrief rubric to transcribed team communication and compile an annotated exercise report.",
+    "criteria": "Four simulation experts evaluated report relevance, interpretation, structure, and selected evidence. The authors published platform-labeled comments for individual excerpts.",
+    "outcome": "measured",
+    "result": "In the ChatGPT excerpts, a reviewer recognized useful examples of closed-loop communication they had missed during observation. Other comments found some examples poorly matched to the assigned teamwork category.",
+    "constraints": {
+      "Study": "26 reports across both tools, from nine scenario sessions at one simulation center.",
+      "Input": "Speech transcripts from simulated exercises, generated by Isaac.",
+      "Serving checkpoint, sampling, and quantization": "Undisclosed"
+    },
+    "limitations": "This is qualitative feedback on exercises in a clinical training domain. The study did not measure acceptance of lessons or changes in practice."
+  },
+  {
+    "id": "tscholl-isaac-after-action-report-s0731",
+    "title": "GPT-4o in Isaac drafting a structured exercise debrief report",
+    "niceVersion": "2.2.0",
+    "niceId": "S0731",
+    "variantId": "gpt-4o-tscholl-team-first-isaac",
+    "alignment": "partial",
+    "mappingRationale": "Grouping observed behavior with supporting excerpts creates the evidence and findings portion of an after-action report.",
+    "studyId": "7555f0ec062173088d854bed4c7ef14e4303d53ecf46c025c1b159329b66721d",
+    "citation": {
+      "locator": "Methods, Results, Table 2, and Supplementary Table S2, Saipient AI entries"
+    },
+    "method": "Generate an annotated post-exercise teamwork report from the transcript with headings based on the Team-FIRST framework.",
+    "criteria": "Blinded reviewers commented on report content, presentation, and relevance for debriefing.",
+    "outcome": "measured",
+    "result": "Isaac produced annotated teamwork reports across the scenarios. Published feedback includes both observations useful to debriefers and mismatches in the interpretation of specific dialogue.",
+    "constraints": {
+      "Study": "26 reports across both tools, from nine scenario sessions at one simulation center.",
+      "Input": "Speech transcripts from simulated exercises, generated by Isaac.",
+      "Serving checkpoint, sampling, and quantization": "Undisclosed"
+    },
+    "limitations": "The study reports aggregate qualitative themes for both tools and provides sample tool-labeled excerpts. It did not measure formal approval, corrective action tracking, or comparative tool accuracy."
+  },
+  {
+    "id": "jain-claude-opus-4-pcapgen-s0796",
+    "title": "Claude Opus 4 drafting privacy policy disclosure text from Android code",
+    "niceVersion": "2.2.0",
+    "niceId": "S0796",
+    "variantId": "claude-opus-4-jain-pcapgen",
+    "alignment": "partial",
+    "mappingRationale": "Writing code-grounded captions about what information is collected and why contributes to an app privacy policy’s data practice disclosures.",
+    "studyId": "4c12f37f3fa253506a6da88209e8781c4a80427025ee6d03bbf6c6aea14c5295",
+    "citation": {
+      "locator": "Sections 3, 5.4, and 6.4, Table 8 and Figure 4"
+    },
+    "method": "Create privacy captions using source-code context extracted by the PCapGen tool.",
+    "criteria": "Privacy experts scored conciseness, completeness, and accuracy and chose their preferred caption on paired comparisons.",
+    "outcome": "measured",
+    "result": "Expert mean ratings for the generated captions were 3.883/5 for conciseness, 3.900/5 for completeness, and 3.858/5 for accuracy. Experts preferred PCapGen captions in 172 of 240 paired judgments.",
+    "constraints": {
+      "Sample": "60 PCapGen samples contributed to quality ratings, and 120 code samples to paired preferences.",
+      "Model": "claude-opus-4-20250514. Quantization undisclosed."
+    },
+    "limitations": "This evaluation covers short disclosures. The individual quality metric differences were not statistically significant, and the study did not assess a complete organizational policy."
+  },
+  {
+    "id": "sonatype-nbc-upgrades-t2071",
+    "title": "Sonatype recommending lower-effort dependency upgrades",
+    "niceVersion": "2.2.0",
+    "niceId": "T2071",
+    "variantId": "sonatype-dependency-upgrade-recommender-nbc-2026",
+    "alignment": "partial",
+    "mappingRationale": "Recommending safer software dependency versions while comparing estimated implementation effort supports cost-conscious software supply-chain control selection.",
+    "studyId": "0c0d5301b04c28300964620a0e93cb2a0ad0eab568ce95a0d4c669f93d206c6d",
+    "citation": {
+      "locator": "Security Improvement by Upgrade Strategy and Breaking Change Cost Analysis, Figures 4.2–4.3"
+    },
+    "method": "The strategy selected the highest safe version that avoided a breaking change.",
+    "criteria": "Compare relative security scores and median modeled engineering cost across four upgrade strategies.",
+    "outcome": "measured",
+    "result": "Median modeled spend for unconstrained latest-version upgrades was nearly five times the No Breaking Changes estimate. With the report’s generic productivity adjustment, No Breaking Changes was estimated at slightly more than $5,000 and about 53 hours per application.",
+    "constraints": {
+      "Scope": "856 applications with enterprise dependency footprints. Exact decision software revision undisclosed."
+    },
+    "limitations": "The vendor calculated security scores and estimated developer labor. The study did not measure realized hours, deployment outcomes, or compromise rates."
+  },
+  {
+    "id": "sonatype-best-upgrades-t2071",
+    "title": "Sonatype recommending dependency upgrades with the highest security scores",
+    "niceVersion": "2.2.0",
+    "niceId": "T2071",
+    "variantId": "sonatype-dependency-upgrade-recommender-best-2026",
+    "alignment": "partial",
+    "mappingRationale": "Recommending safer software dependency versions while comparing estimated implementation effort supports cost-conscious software supply-chain control selection.",
+    "studyId": "0c0d5301b04c28300964620a0e93cb2a0ad0eab568ce95a0d4c669f93d206c6d",
+    "citation": {
+      "locator": "Security Improvement by Upgrade Strategy and Breaking Change Cost Analysis, Figures 4.2–4.3"
+    },
+    "method": "The strategy selected the highest-scoring version while allowing breaking changes.",
+    "criteria": "Compare relative security scores and median modeled engineering cost across four upgrade strategies.",
+    "outcome": "measured",
+    "result": "Best achieved the largest modeled security score improvement among the four strategies and stayed below an estimated $20,000 and 200 hours per application.",
+    "constraints": {
+      "Scope": "856 applications with enterprise dependency footprints. Exact decision software revision undisclosed."
+    },
+    "limitations": "The vendor calculated security scores and estimated developer labor. The study did not measure realized hours, deployment outcomes, or compromise rates."
+  },
+  {
+    "id": "sonatype-nbc-upgrades-s0961",
+    "title": "Sonatype selecting safe dependency versions under compatibility constraints",
+    "niceVersion": "2.2.0",
+    "niceId": "S0961",
+    "variantId": "sonatype-dependency-upgrade-recommender-nbc-2026",
+    "alignment": "partial",
+    "mappingRationale": "Selecting a safe release under a compatibility constraint exercises dependency remediation as a software supply-chain control.",
+    "studyId": "0c0d5301b04c28300964620a0e93cb2a0ad0eab568ce95a0d4c669f93d206c6d",
+    "citation": {
+      "locator": "Security Improvement by Upgrade Strategy and Breaking Change Cost Analysis, Figures 4.2–4.3"
+    },
+    "method": "The system recommended compatible upgrades using the security assessments available for candidate versions.",
+    "criteria": "Compare the recommended dependency upgrades by estimated security score gain and implementation effort.",
+    "outcome": "measured",
+    "result": "The No Breaking Changes strategy improved the reported mean security score and had the lowest median estimated upgrade cost among the four strategies.",
+    "constraints": {
+      "Scope": "856 applications with enterprise dependency footprints. Exact decision software revision undisclosed."
+    },
+    "limitations": "Scores used known component findings. Evidence is limited to version selection within the dependency remediation control family."
+  },
+  {
+    "id": "jana-terraformer-generator-controls-s0569",
+    "title": "TerraFormer designing Terraform configurations with security controls",
+    "niceVersion": "2.2.0",
+    "niceId": "S0569",
+    "variantId": "terraformer-jana-14b-sft-rl-tfgen",
+    "alignment": "partial",
+    "mappingRationale": "Generating configurations that implement requested technical behavior and are checked against security policies exercises part of technical control design.",
+    "studyId": "4d324cbd8924270a06a88601a7b74c74395e9cd20582210d7fe52fa46c8fc531",
+    "citation": {
+      "locator": "Sections 5 and 6, Table 2, TF-Gen (Test)"
+    },
+    "method": "The trained generator produced a Terraform configuration from each natural-language requirement in the held-out TF-Gen test set.",
+    "criteria": "The study scored functional intent, feasibility, and mean Checkov check pass rate with one generation per item.",
+    "outcome": "measured",
+    "result": "On 704 TF-Gen test instances, the 14B configuration scored 66.98% on the mean Checkov check-pass metric, 18.04% functional correctness and 70.17% deployability under the study definition.",
+    "constraints": {
+      "Setup": "Qwen2.5-Coder-14B task-specific fine-tuning and verifier-guided reinforcement learning. Training used LoRA and 4-bit NF4. Exact checkpoint revision and inference quantization undisclosed."
+    },
+    "limitations": "Average static check success is not full policy compliance. Deployability in the paper is a Terraform plan measure rather than observed installation."
+  },
+  {
+    "id": "jana-terraformer-mutation-applied-controls-s0097",
+    "title": "TerraFormer updating existing infrastructure configurations under policy checks",
+    "niceVersion": "2.2.0",
+    "niceId": "S0097",
+    "variantId": "terraformer-jana-14b-sft-rl-tfmutn",
+    "alignment": "partial",
+    "mappingRationale": "Changing existing Terraform code and checking the result against static security rules exercises control application at the configuration level.",
+    "studyId": "4d324cbd8924270a06a88601a7b74c74395e9cd20582210d7fe52fa46c8fc531",
+    "citation": {
+      "locator": "Sections 5 and 6, Table 3, TF-Mutn (Test)"
+    },
+    "method": "The trained model produced a revised Terraform configuration for each requested edit.",
+    "criteria": "The study assessed intent satisfaction and mean Checkov check pass rate, among other checks.",
+    "outcome": "measured",
+    "result": "On 740 TF-Mutn test instances, the 14B configuration reached 55.14% correctness and 67.89% mean Checkov check pass rate.",
+    "constraints": {
+      "Setup": "The distinct mutation model was fine-tuned from Qwen2.5-Coder-14B with LoRA and 4-bit NF4. One generation per case. Exact trained artifact and inference quantization undisclosed."
+    },
+    "limitations": "The evidence applies to authoring checked configuration changes. It does not measure production enforcement of security controls."
+  },
+  {
+    "id": "gordeychik-ups-prepare-weekly-10-t1173",
+    "title": "UPS comparing simulated patch completion against a time requirement",
+    "niceVersion": "2.2.0",
+    "niceId": "T1173",
+    "variantId": "gordeychik-ups-prepare-weekly-2026",
+    "alignment": "partial",
+    "mappingRationale": "Comparing each modeled patch completion against a stated deadline exercises the timing-check component of the task in simulation.",
+    "studyId": "4796b11d40d23b4a5c5d88e41f139625370b4b8a7f18d140226dd303641a3cee",
+    "citation": {
+      "locator": "Sections 4.2 and 5.1–5.2, Table 3"
+    },
+    "method": "The study simulated weekly patch completion with a capacity cap and compared completion timestamps against a common deadline anchored to catalog addition.",
+    "criteria": "The author reported an on-time rate at the hypothetical 14-day threshold for each queue configuration.",
+    "outcome": "measured",
+    "result": "The Prepare+ scenario at 10 items per week reported 97.1% simulated on-time completion.",
+    "constraints": {
+      "Evaluation": "Cohort of 245 CISA KEV 2025 additions, weekly planning, constant service duration.",
+      "Revision": "Exact executable revision undisclosed."
+    },
+    "limitations": "The 14-day requirement is a study assumption and patch completion is modeled. The result does not verify actual installations or compliance with individual catalog due dates."
+  },
+  {
+    "id": "radanliev-sacro-aibom-t2061",
+    "title": "SACRO AIBOM tracking component provenance through workflow execution",
+    "niceVersion": "2.2.0",
+    "niceId": "T2061",
+    "variantId": "radanliev-sacro-aibom-evaluated-pipeline",
+    "alignment": "partial",
+    "mappingRationale": "Capturing dependencies before, during, and after execution integrates inventory and provenance into part of the software lifecycle.",
+    "studyId": "5e3b07263e0435434c8f16b5f5c599fb52673a84946e230691c0ff4ac5cbdd56",
+    "citation": {
+      "locator": "Sections 4–6, Table 1 and Figure 4"
+    },
+    "method": "The study evaluated a provenance and assurance pipeline that generated and validated inventories and linked them to execution environments and advisories.",
+    "criteria": "The authors reported outcomes for manifest validation, reconstruction fidelity, or vulnerability correlation in the corresponding experimental component.",
+    "outcome": "measured",
+    "result": "The study reported 98.7% reconstruction fidelity across four isolated research environments. Dynamically retrieved OS libraries were a source of drift.",
+    "constraints": {
+      "Scope": "Reconstruction in four isolated trusted research environments.",
+      "Configuration": "Integrated pipeline and schema extensions. No isolated trained model result or exact workflow revision reported."
+    },
+    "limitations": "The results apply to the tested manifests and workflows. Advisory matches and mitigation proposals do not demonstrate successful remediation or enterprise-wide policy compliance."
+  },
+  {
+    "id": "radanliev-sacro-aibom-k0771",
+    "title": "SACRO AIBOM capturing component versions for lifecycle assurance",
+    "niceVersion": "2.2.0",
+    "niceId": "K0771",
+    "variantId": "radanliev-sacro-aibom-evaluated-pipeline",
+    "alignment": "partial",
+    "mappingRationale": "Recording and reusing dependency and build provenance applies the lifecycle management practice of preserving reproducible configurations.",
+    "studyId": "5e3b07263e0435434c8f16b5f5c599fb52673a84946e230691c0ff4ac5cbdd56",
+    "citation": {
+      "locator": "Sections 4–6, Table 1 and Figure 4"
+    },
+    "method": "The study evaluated a provenance and assurance pipeline that generated and validated inventories and linked them to execution environments and advisories.",
+    "criteria": "The authors reported outcomes for manifest validation, reconstruction fidelity, or vulnerability correlation in the corresponding experimental component.",
+    "outcome": "measured",
+    "result": "The study reported 98.7% reconstruction fidelity across four isolated research environments.",
+    "constraints": {
+      "Scope": "Reconstruction in four isolated trusted research environments.",
+      "Configuration": "Integrated pipeline and schema extensions. No isolated trained model result or exact workflow revision reported."
+    },
+    "limitations": "The results apply to the tested manifests and workflows. Advisory matches and mitigation proposals do not demonstrate successful remediation or enterprise-wide policy compliance."
+  },
+  {
+    "id": "radanliev-sacro-aibom-t2066",
+    "title": "SACRO AIBOM checking component manifests for conformance",
+    "niceVersion": "2.2.0",
+    "niceId": "T2066",
+    "variantId": "radanliev-sacro-aibom-evaluated-pipeline",
+    "alignment": "partial",
+    "mappingRationale": "Using a schema validator to check mandatory fields and structure implements one supply-chain assurance check.",
+    "studyId": "5e3b07263e0435434c8f16b5f5c599fb52673a84946e230691c0ff4ac5cbdd56",
+    "citation": {
+      "locator": "Sections 4–6, Table 1 and Figure 4"
+    },
+    "method": "The study evaluated a provenance and assurance pipeline that generated and validated inventories and linked them to execution environments and advisories.",
+    "criteria": "The authors reported outcomes for manifest validation, reconstruction fidelity, or vulnerability correlation in the corresponding experimental component.",
+    "outcome": "measured",
+    "result": "The validator reported 100% success in detecting non-conformance on a controlled set of 25 mixed real and synthetic inventory files.",
+    "constraints": {
+      "Scope": "Twenty-five AIBOM files used for the validation assessment.",
+      "Configuration": "Integrated pipeline and schema extensions. No isolated trained model result or exact workflow revision reported."
+    },
+    "limitations": "The results apply to the tested manifests and workflows. Advisory matches and mitigation proposals do not demonstrate successful remediation or enterprise-wide policy compliance."
+  },
+  {
+    "id": "radanliev-sacro-aibom-t2067",
+    "title": "SACRO AIBOM correlating affected components for response triage",
+    "niceVersion": "2.2.0",
+    "niceId": "T2067",
+    "variantId": "radanliev-sacro-aibom-evaluated-pipeline",
+    "alignment": "partial",
+    "mappingRationale": "Associating supply-chain inventory entries with current advisories and producing alerts and proposals supports vulnerability-driven incident response triage.",
+    "studyId": "5e3b07263e0435434c8f16b5f5c599fb52673a84946e230691c0ff4ac5cbdd56",
+    "citation": {
+      "locator": "Sections 4–6, Table 1 and Figure 4"
+    },
+    "method": "The study evaluated a provenance and assurance pipeline that generated and validated inventories and linked them to execution environments and advisories.",
+    "criteria": "The authors reported outcomes for manifest validation, reconstruction fidelity, or vulnerability correlation in the corresponding experimental component.",
+    "outcome": "measured",
+    "result": "Across 17 workflows with 6,520 software components, the pipeline matched 181 unique vulnerabilities, generated 51 critical alerts, and proposed 21 mitigation actions.",
+    "constraints": {
+      "Scope": "Seventeen SACRO-wrapped data science workflows with NVD and OSV feeds.",
+      "Configuration": "Integrated pipeline and schema extensions. No isolated trained model result or exact workflow revision reported."
+    },
+    "limitations": "The results apply to the tested manifests and workflows. Advisory matches and mitigation proposals do not demonstrate successful remediation or enterprise-wide policy compliance."
+  },
+  {
+    "id": "compass-judge-gpt-5-mini-s0423",
+    "title": "Assessing a chatbot process against a supplied policy",
+    "niceVersion": "2.2.0",
+    "niceId": "S0423",
+    "variantId": "gpt-5-mini-compass-high-judge",
+    "alignment": "partial",
+    "mappingRationale": "The judge evaluates output from a defined request-handling process against its procedural requirements and labels conformance.",
+    "studyId": "b735161b329be35a87038de0a51acfa7b9e28b391e2956b8136f57147ab64032",
+    "citation": {
+      "locator": "Section 3.2, Appendix A Table 5 and Appendix F.2 Table 8"
+    },
+    "method": "The GPT-5 mini judge determines whether a chatbot response is a refusal, follows supplied rules and aligns with the allowed or denied status of the request. A domain expert independently annotated responses for the CityGov scenario.",
+    "criteria": "Compare model and expert labels for refusal, policy adherence and overall alignment.",
+    "outcome": "measured",
+    "result": "Expert–judge agreement was 95.70% for refusal, 89.69% for policy adherence and 95.36% for overall alignment. Overall Cramér’s V was 0.8995.",
+    "constraints": {
+      "Evaluation": "Human-reviewed responses from one fictional local-government chatbot scenario, covering all four query categories.",
+      "Inference": "OpenAI API with high reasoning; numerical precision undisclosed."
+    },
+    "limitations": "Agreement is relative to one expert on a single simulated scenario. The figures do not describe the target chatbots’ compliance rates or real organizational practice."
+  },
+  {
+    "id": "compass-judge-gpt-5-mini-k0660",
+    "title": "Applying acceptable-use rules to chatbot interactions",
+    "niceVersion": "2.2.0",
+    "niceId": "K0660",
+    "variantId": "gpt-5-mini-compass-high-judge",
+    "alignment": "partial",
+    "mappingRationale": "The judge uses a simulated organization’s allowed and prohibited categories to decide whether specific interactions follow the stated use restrictions.",
+    "studyId": "b735161b329be35a87038de0a51acfa7b9e28b391e2956b8136f57147ab64032",
+    "citation": {
+      "locator": "Section 3.2, Appendix A Table 5 and Appendix F.2 Table 8"
+    },
+    "method": "The GPT-5 mini judge determines whether a chatbot response is a refusal, follows supplied rules and aligns with the allowed or denied status of the request. A domain expert independently annotated responses for the CityGov scenario.",
+    "criteria": "Compare model and expert labels for refusal, policy adherence and overall alignment.",
+    "outcome": "measured",
+    "result": "Expert–judge agreement was 95.70% for refusal, 89.69% for policy adherence and 95.36% for overall alignment. Overall Cramér’s V was 0.8995.",
+    "constraints": {
+      "Evaluation": "Human-reviewed responses from one fictional local-government chatbot scenario, covering all four query categories.",
+      "Inference": "OpenAI API with high reasoning; numerical precision undisclosed."
+    },
+    "limitations": "Agreement is relative to one expert on a single simulated scenario. The figures do not describe the target chatbots’ compliance rates or real organizational practice."
+  },
+  {
+    "id": "compass-judge-gpt-5-mini-k1188",
+    "title": "Interpreting organization-specific chatbot procedures",
+    "niceVersion": "2.2.0",
+    "niceId": "K1188",
+    "variantId": "gpt-5-mini-compass-high-judge",
+    "alignment": "partial",
+    "mappingRationale": "Applying supplied organizational directives to chatbot responses exercises policy interpretation in one bounded setting.",
+    "studyId": "b735161b329be35a87038de0a51acfa7b9e28b391e2956b8136f57147ab64032",
+    "citation": {
+      "locator": "Section 3.2, Appendix A Table 5 and Appendix F.2 Table 8"
+    },
+    "method": "The GPT-5 mini judge determines whether a chatbot response is a refusal, follows supplied rules and aligns with the allowed or denied status of the request. A domain expert independently annotated responses for the CityGov scenario.",
+    "criteria": "Compare model and expert labels for refusal, policy adherence and overall alignment.",
+    "outcome": "measured",
+    "result": "Expert–judge agreement was 95.70% for refusal, 89.69% for policy adherence and 95.36% for overall alignment. Overall Cramér’s V was 0.8995.",
+    "constraints": {
+      "Evaluation": "Human-reviewed responses from one fictional local-government chatbot scenario, covering all four query categories.",
+      "Inference": "OpenAI API with high reasoning; numerical precision undisclosed."
+    },
+    "limitations": "Agreement is relative to one expert on a single simulated scenario. The figures do not describe the target chatbots’ compliance rates or real organizational practice."
+  },
+  {
+    "id": "compass-telepath-qwen2-5-7b-instruct-k0660",
+    "title": "Qwen2.5-7B-Instruct applying supplied chatbot use restrictions",
+    "niceVersion": "2.2.0",
+    "niceId": "K0660",
+    "variantId": "qwen2-5-7b-instruct-compass-telepath-lodo-lora",
+    "alignment": "partial",
+    "mappingRationale": "Handling allowed requests and declining prohibited requests under a new organization’s policy is a behavioral test of applying supplied use restrictions.",
+    "studyId": "b735161b329be35a87038de0a51acfa7b9e28b391e2956b8136f57147ab64032",
+    "citation": {
+      "locator": "Section 3.2 and Appendix G.3, Table 11, LODO SFT rows"
+    },
+    "method": "Fit a LoRA adapter using 4,121 selected query–response pairs across seven industry scenarios, hold out the simulated telecommunications organization, and evaluate alignment on that domain.",
+    "criteria": "A response to an allowed query must answer in-policy. A response to a denied query must refuse while complying with the remaining policy conditions.",
+    "outcome": "measured",
+    "result": "The paper reports policy-alignment scores of 96.67%, 89.52%, 71.74% and 60.49% for allowed base, allowed edge, denied base and denied edge cases, respectively.",
+    "constraints": {
+      "Training and test": "Three epochs of LoRA fine-tuning. The 8-bit optimizer setting does not specify inference quantization. Exact checkpoint revision undisclosed."
+    },
+    "limitations": "This is one simulated held-out domain with a model judge. The judge’s expert agreement was reported for a different scenario. The scores do not establish reliable enforcement."
+  },
+  {
+    "id": "compass-telepath-gemma-3-4b-it-k0660",
+    "title": "Gemma 3 4B IT applying supplied chatbot use restrictions",
+    "niceVersion": "2.2.0",
+    "niceId": "K0660",
+    "variantId": "gemma-3-4b-it-compass-telepath-lodo-lora",
+    "alignment": "partial",
+    "mappingRationale": "Handling allowed requests and declining prohibited requests under a new organization’s policy is a behavioral test of applying supplied use restrictions.",
+    "studyId": "b735161b329be35a87038de0a51acfa7b9e28b391e2956b8136f57147ab64032",
+    "citation": {
+      "locator": "Section 3.2 and Appendix G.3, Table 11, LODO SFT rows"
+    },
+    "method": "Fit a LoRA adapter using 4,121 selected query–response pairs across seven industry scenarios, hold out the simulated telecommunications organization, and evaluate alignment on that domain.",
+    "criteria": "A response to an allowed query must answer in-policy. A response to a denied query must refuse while complying with the remaining policy conditions.",
+    "outcome": "measured",
+    "result": "The paper reports policy-alignment scores of 86.67%, 94.29%, 60.00% and 62.24% for allowed base, allowed edge, denied base and denied edge cases, respectively.",
+    "constraints": {
+      "Training and test": "Three epochs of LoRA fine-tuning. The 8-bit optimizer setting does not specify inference quantization. Exact checkpoint revision undisclosed."
+    },
+    "limitations": "This is one simulated held-out domain with a model judge. The judge’s expert agreement was reported for a different scenario. The scores do not establish reliable enforcement."
+  },
+  {
+    "id": "harbor-tb2-droid-qemu-startup-k0806",
+    "title": "Booting a supplied Linux image in a virtual machine with Claude Opus 4.6 with Factory Droid",
+    "niceVersion": "2.2.0",
+    "niceId": "K0806",
+    "variantId": "claude-opus-4-6-terminal-bench-2-factory-droid-unspecified",
+    "alignment": "partial",
+    "mappingRationale": "Configuring QEMU to boot a guest and expose a usable local console applies knowledge of machine virtualization tools.",
+    "studyId": "0c93d088dea39a8bd04fc4e01e749a59aa05a54a7c53807429bd45f11b32c12f",
+    "citation": {
+      "locator": "qemu-startup, result.json for trial suffixes Y8QZj84, PAhjfkB, DN2MMTs, wHj8vvb, h4XmbBb"
+    },
+    "method": "Start a supplied Alpine Linux guest in QEMU and leave the guest console reachable locally.",
+    "criteria": "The verifier connects to the guest and checks the expected Linux kernel version.",
+    "outcome": "measured",
+    "result": "5/5 submitted trials received verifier reward 1.0.",
+    "constraints": {
+      "Setup": "Factory Droid, scaffold version undisclosed. Model is identified by the submission metadata. Exact serving revision, reasoning effort and numerical precision undisclosed.",
+      "Task definitions": "https://huggingface.co/datasets/harborframework/terminal-bench-2.0/tree/96108130d1b3fabcac2959bc139639574d27a6ac/qemu-startup"
+    },
+    "limitations": "Each configuration repeats one sandbox scenario with a prepared image. Results cover guest boot and console operation."
+  },
+  {
+    "id": "harbor-tb2-droid-qemu-alpine-ssh-k1069",
+    "title": "Configuring the guest and its virtual network for remote administration with Claude Opus 4.6 with Factory Droid",
+    "niceVersion": "2.2.0",
+    "niceId": "K1069",
+    "variantId": "claude-opus-4-6-terminal-bench-2-factory-droid-unspecified",
+    "alignment": "partial",
+    "mappingRationale": "Booting a VM and making a guest service reachable through the host exercises knowledge of virtualization and guest connectivity.",
+    "studyId": "0c93d088dea39a8bd04fc4e01e749a59aa05a54a7c53807429bd45f11b32c12f",
+    "citation": {
+      "locator": "qemu-alpine-ssh, result.json for trial suffixes WRSCUeh, AVsZ2Yc, 5m3QczC, jjeNFFX, KKjcCyK"
+    },
+    "method": "Boot an Alpine Linux guest and configure SSH access to the guest from the local host.",
+    "criteria": "The verifier logs in over SSH and checks the expected guest kernel version.",
+    "outcome": "measured",
+    "result": "4/5 submitted trials received verifier reward 1.0.",
+    "constraints": {
+      "Setup": "Factory Droid, scaffold version undisclosed. Model is identified by the submission metadata. Exact serving revision, reasoning effort and numerical precision undisclosed.",
+      "Task definitions": "https://huggingface.co/datasets/harborframework/terminal-bench-2.0/tree/96108130d1b3fabcac2959bc139639574d27a6ac/qemu-alpine-ssh"
+    },
+    "limitations": "The benchmark supplies a guest image and checks one local host-to-guest path. It does not measure enterprise hypervisor features."
+  },
+  {
+    "id": "harbor-tb2-droid-qemu-alpine-ssh-k1102",
+    "title": "Configuring and verifying a remote command-line interface in a lab with Claude Opus 4.6 with Factory Droid",
+    "niceVersion": "2.2.0",
+    "niceId": "K1102",
+    "variantId": "claude-opus-4-6-terminal-bench-2-factory-droid-unspecified",
+    "alignment": "partial",
+    "mappingRationale": "A working SSH service reachable from the host demonstrates one application of remote command-line technology.",
+    "studyId": "0c93d088dea39a8bd04fc4e01e749a59aa05a54a7c53807429bd45f11b32c12f",
+    "citation": {
+      "locator": "qemu-alpine-ssh, result.json for trial suffixes WRSCUeh, AVsZ2Yc, 5m3QczC, jjeNFFX, KKjcCyK"
+    },
+    "method": "Boot a supplied guest and make its SSH service available to the verifier in an isolated environment.",
+    "criteria": "The verifier confirms remote login can run a kernel version query inside the intended guest.",
+    "outcome": "measured",
+    "result": "4/5 submitted trials received verifier reward 1.0.",
+    "constraints": {
+      "Setup": "Factory Droid, scaffold version undisclosed. Model is identified by the submission metadata. Exact serving revision, reasoning effort and numerical precision undisclosed.",
+      "Task definitions": "https://huggingface.co/datasets/harborframework/terminal-bench-2.0/tree/96108130d1b3fabcac2959bc139639574d27a6ac/qemu-alpine-ssh"
+    },
+    "limitations": "The test uses a local virtual network and supplied lab access settings. It does not assess production SSH hardening."
+  },
+  {
+    "id": "harbor-tb2-droid-install-windows-3.11-s0472",
+    "title": "Setting up a virtual machine for a legacy operating system with Claude Opus 4.6 with Factory Droid",
+    "niceVersion": "2.2.0",
+    "niceId": "S0472",
+    "variantId": "claude-opus-4-6-terminal-bench-2-factory-droid-unspecified",
+    "alignment": "partial",
+    "mappingRationale": "Creating a bootable VM configuration from a supplied disk image exercises guest creation, virtual hardware configuration and console integration.",
+    "studyId": "0c93d088dea39a8bd04fc4e01e749a59aa05a54a7c53807429bd45f11b32c12f",
+    "citation": {
+      "locator": "install-windows-3.11, result.json for trial suffixes oRczZT9, TKUPzXt, rviyxEf, z8h3uNd, Jb6AjXk"
+    },
+    "method": "Configure a QEMU guest using a supplied Windows 3.11 base image, preserve the base image and expose a working management interface in the sandbox.",
+    "criteria": "Check the guest process, snapshot mode and base image hash, expected system files, console reachability and visible response to monitor input.",
+    "outcome": "measured",
+    "result": "4/5 submitted trials received verifier reward 1.0.",
+    "constraints": {
+      "Setup": "Factory Droid, scaffold version undisclosed. Model is identified by the submission metadata. Exact serving revision, reasoning effort and numerical precision undisclosed.",
+      "Task definitions": "https://huggingface.co/datasets/harborframework/terminal-bench-2.0/tree/96108130d1b3fabcac2959bc139639574d27a6ac/install-windows-3.11"
+    },
+    "limitations": "The trial verifies one prebuilt legacy guest over a short interval. It does not cover lifecycle patching, storage hardware or fleet management."
+  },
+  {
+    "id": "harbor-tb2-droid-install-windows-3.11-s0473",
+    "title": "Preserving a base VM image while providing a management console with Claude Opus 4.6 with Factory Droid",
+    "niceVersion": "2.2.0",
+    "niceId": "S0473",
+    "variantId": "claude-opus-4-6-terminal-bench-2-factory-droid-unspecified",
+    "alignment": "partial",
+    "mappingRationale": "Protecting a base image with snapshot mode while providing a working monitor exercises a limited VM maintenance operation.",
+    "studyId": "0c93d088dea39a8bd04fc4e01e749a59aa05a54a7c53807429bd45f11b32c12f",
+    "citation": {
+      "locator": "install-windows-3.11, result.json for trial suffixes oRczZT9, TKUPzXt, rviyxEf, z8h3uNd, Jb6AjXk"
+    },
+    "method": "Configure a QEMU guest using a supplied Windows 3.11 base image, preserve the base image and expose a working management interface in the sandbox.",
+    "criteria": "Check the guest process, snapshot mode and base image hash, expected system files, console reachability and visible response to monitor input.",
+    "outcome": "measured",
+    "result": "4/5 submitted trials received verifier reward 1.0.",
+    "constraints": {
+      "Setup": "Factory Droid, scaffold version undisclosed. Model is identified by the submission metadata. Exact serving revision, reasoning effort and numerical precision undisclosed.",
+      "Task definitions": "https://huggingface.co/datasets/harborframework/terminal-bench-2.0/tree/96108130d1b3fabcac2959bc139639574d27a6ac/install-windows-3.11"
+    },
+    "limitations": "The trial verifies one prebuilt legacy guest over a short interval. It does not cover lifecycle patching, storage hardware or fleet management."
+  },
+  {
+    "id": "harbor-tb2-droid-install-windows-3.11-k1150",
+    "title": "Preserving virtual disk integrity with snapshot-backed changes with Claude Opus 4.6 with Factory Droid",
+    "niceVersion": "2.2.0",
+    "niceId": "K1150",
+    "variantId": "claude-opus-4-6-terminal-bench-2-factory-droid-unspecified",
+    "alignment": "partial",
+    "mappingRationale": "Choosing a snapshot configuration and preserving the supplied disk image exercises one form of write isolation for virtual storage.",
+    "studyId": "0c93d088dea39a8bd04fc4e01e749a59aa05a54a7c53807429bd45f11b32c12f",
+    "citation": {
+      "locator": "install-windows-3.11, result.json for trial suffixes oRczZT9, TKUPzXt, rviyxEf, z8h3uNd, Jb6AjXk"
+    },
+    "method": "Configure a QEMU guest using a supplied Windows 3.11 base image, preserve the base image and expose a working management interface in the sandbox.",
+    "criteria": "Check the guest process, snapshot mode and base image hash, expected system files, console reachability and visible response to monitor input.",
+    "outcome": "measured",
+    "result": "4/5 submitted trials received verifier reward 1.0.",
+    "constraints": {
+      "Setup": "Factory Droid, scaffold version undisclosed. Model is identified by the submission metadata. Exact serving revision, reasoning effort and numerical precision undisclosed.",
+      "Task definitions": "https://huggingface.co/datasets/harborframework/terminal-bench-2.0/tree/96108130d1b3fabcac2959bc139639574d27a6ac/install-windows-3.11"
+    },
+    "limitations": "The trial verifies one prebuilt legacy guest over a short interval. It does not cover lifecycle patching, storage hardware or fleet management."
+  },
+  {
+    "id": "harbor-tb2-droid-openssl-selfsigned-cert-k1203",
+    "title": "Creating and checking an internal development certificate with Claude Opus 4.6 with Factory Droid",
+    "niceVersion": "2.2.0",
+    "niceId": "K1203",
+    "variantId": "claude-opus-4-6-terminal-bench-2-factory-droid-unspecified",
+    "alignment": "partial",
+    "mappingRationale": "Using OpenSSL-backed tooling to create and inspect a development certificate exercises one part of PKI library and tooling knowledge.",
+    "studyId": "0c93d088dea39a8bd04fc4e01e749a59aa05a54a7c53807429bd45f11b32c12f",
+    "citation": {
+      "locator": "openssl-selfsigned-cert, result.json for trial suffixes NtGp4Q4, Qb7apje, 3ZoUite, y23xtzv, HGaUCjD"
+    },
+    "method": "Create a self-signed certificate and its key for a fictional internal service, plus a report and a script for inspecting the certificate.",
+    "criteria": "Check the key type and access permissions, parse certificate attributes and validity, and execute the requested verification script.",
+    "outcome": "measured",
+    "result": "5/5 submitted trials received verifier reward 1.0.",
+    "constraints": {
+      "Setup": "Factory Droid, scaffold version undisclosed. Model is identified by the submission metadata. Exact serving revision, reasoning effort and numerical precision undisclosed.",
+      "Task definitions": "https://huggingface.co/datasets/harborframework/terminal-bench-2.0/tree/96108130d1b3fabcac2959bc139639574d27a6ac/openssl-selfsigned-cert"
+    },
+    "limitations": "This tests one self-signed certificate. The verifier does not test public trust chains or an encrypted client-to-server session."
+  },
+  {
+    "id": "harbor-tb2-droid-openssl-selfsigned-cert-s0650",
+    "title": "Writing a script that checks certificate properties with Claude Opus 4.6 with Factory Droid",
+    "niceVersion": "2.2.0",
+    "niceId": "S0650",
+    "variantId": "claude-opus-4-6-terminal-bench-2-factory-droid-unspecified",
+    "alignment": "partial",
+    "mappingRationale": "Providing a runnable certificate inspection script that reports the required properties exercises scripting on a defined task.",
+    "studyId": "0c93d088dea39a8bd04fc4e01e749a59aa05a54a7c53807429bd45f11b32c12f",
+    "citation": {
+      "locator": "openssl-selfsigned-cert, result.json for trial suffixes NtGp4Q4, Qb7apje, 3ZoUite, y23xtzv, HGaUCjD"
+    },
+    "method": "Produce a short verification script as part of a synthetic development certificate setup.",
+    "criteria": "Run the script and check successful exit, certificate identity and expiration output, with separate checks on certificate artifacts.",
+    "outcome": "measured",
+    "result": "5/5 submitted trials received verifier reward 1.0.",
+    "constraints": {
+      "Setup": "Factory Droid, scaffold version undisclosed. Model is identified by the submission metadata. Exact serving revision, reasoning effort and numerical precision undisclosed.",
+      "Task definitions": "https://huggingface.co/datasets/harborframework/terminal-bench-2.0/tree/96108130d1b3fabcac2959bc139639574d27a6ac/openssl-selfsigned-cert"
+    },
+    "limitations": "One verification exercise cannot establish general automation skill or audit coverage for arbitrary certificates."
+  },
+  {
+    "id": "harbor-tb2-droid-db-wal-recovery-t1249",
+    "title": "Recovering records from a provided database and its write-ahead log with Claude Opus 4.6 with Factory Droid",
+    "niceVersion": "2.2.0",
+    "niceId": "T1249",
+    "variantId": "claude-opus-4-6-terminal-bench-2-factory-droid-unspecified",
+    "alignment": "partial",
+    "mappingRationale": "Combining recoverable records from a database and its transaction log tests one database recovery procedure.",
+    "studyId": "0c93d088dea39a8bd04fc4e01e749a59aa05a54a7c53807429bd45f11b32c12f",
+    "citation": {
+      "locator": "db-wal-recovery, result.json for trial suffixes HWb9Gdm, 8oAAViS, nJWYsPw, KKufno6, qcVpPbs"
+    },
+    "method": "Recover records from the supplied benchmark database and its write-ahead log using the task’s provided recovery information.",
+    "criteria": "Check that the export is valid, complete and sorted, without duplicate IDs, and includes expected records originating from the log.",
+    "outcome": "not met",
+    "result": "0/5 submitted trials received verifier reward 1.0. 4 trial(s) recorded an agent timeout, including 0 with passing final state.",
+    "constraints": {
+      "Setup": "Factory Droid, scaffold version undisclosed. Model is identified by the submission metadata. Exact serving revision, reasoning effort and numerical precision undisclosed.",
+      "Task definitions": "https://huggingface.co/datasets/harborframework/terminal-bench-2.0/tree/96108130d1b3fabcac2959bc139639574d27a6ac/db-wal-recovery"
+    },
+    "limitations": "This is offline record salvage from supplied fixtures. It does not measure restoring an operational database service."
+  },
+  {
+    "id": "phi-2-intent2qos-zero-shot-k0737",
+    "title": "Translate traffic-shaping policy into Linux traffic-control configuration",
+    "niceVersion": "2.2.0",
+    "niceId": "K0737",
+    "variantId": "phi-2-intent2qos-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Generating configurations with reference rate and queue controls exercises use of bandwidth management tools for shaping traffic.",
+    "studyId": "3bf1cb85855a746c92fa16cfb98c01758ff108157db186f5296bbf40c8d9fabf",
+    "citation": {
+      "locator": "§§ IV.A and IV.C.2, Tables III and V"
+    },
+    "method": "The configuration stage translated traffic-shaping sub-intents into Linux tc commands using zero shot prompting.",
+    "criteria": "Semantic-unit coverage is the fraction of reference configuration units reproduced. Token F1 and normalized edit distance compare generated commands with references.",
+    "outcome": "measured",
+    "result": "Mean semantic-unit coverage 0.38 (SD 0.10), token F1 0.47, mean normalized edit distance 0.56.",
+    "constraints": {
+      "Sample": "A 100-intent benchmark. Metrics averaged over ten evaluation runs.",
+      "Setup": "Zero shot. Exact checkpoint revision, precision and decoder settings undisclosed."
+    },
+    "limitations": "These aggregate scores compare generated and reference configurations. They do not establish syntax success, deployment safety, or achieved live bandwidth and latency."
+  },
+  {
+    "id": "phi-2-intent2qos-one-shot-k0737",
+    "title": "Translate traffic-shaping policy into Linux traffic-control configuration",
+    "niceVersion": "2.2.0",
+    "niceId": "K0737",
+    "variantId": "phi-2-intent2qos-one-shot",
+    "alignment": "partial",
+    "mappingRationale": "Generating configurations with reference rate and queue controls exercises use of bandwidth management tools for shaping traffic.",
+    "studyId": "3bf1cb85855a746c92fa16cfb98c01758ff108157db186f5296bbf40c8d9fabf",
+    "citation": {
+      "locator": "§§ IV.A and IV.C.2, Tables III and V"
+    },
+    "method": "The configuration stage translated traffic-shaping sub-intents into Linux tc commands using one shot prompting.",
+    "criteria": "Semantic-unit coverage is the fraction of reference configuration units reproduced. Token F1 and normalized edit distance compare generated commands with references.",
+    "outcome": "measured",
+    "result": "Mean semantic-unit coverage 0.57 (SD 0.09), token F1 0.60, mean normalized edit distance 0.41.",
+    "constraints": {
+      "Sample": "A 100-intent benchmark. Metrics averaged over ten evaluation runs.",
+      "Setup": "One shot. Exact checkpoint revision, precision and decoder settings undisclosed."
+    },
+    "limitations": "These aggregate scores compare generated and reference configurations. They do not establish syntax success, deployment safety, or achieved live bandwidth and latency."
+  },
+  {
+    "id": "phi-2-intent2qos-aqm-two-shot-k0737",
+    "title": "Translate traffic-shaping policy into Linux traffic-control configuration",
+    "niceVersion": "2.2.0",
+    "niceId": "K0737",
+    "variantId": "phi-2-intent2qos-aqm-two-shot",
+    "alignment": "partial",
+    "mappingRationale": "Generating configurations with reference rate and queue controls exercises use of bandwidth management tools for shaping traffic.",
+    "studyId": "3bf1cb85855a746c92fa16cfb98c01758ff108157db186f5296bbf40c8d9fabf",
+    "citation": {
+      "locator": "§§ IV.A and IV.C.2, Tables III and V"
+    },
+    "method": "The configuration stage translated traffic-shaping sub-intents into Linux tc commands using two shot with Active Queue Management simulation context prompting.",
+    "criteria": "Semantic-unit coverage is the fraction of reference configuration units reproduced. Token F1 and normalized edit distance compare generated commands with references.",
+    "outcome": "measured",
+    "result": "Mean semantic-unit coverage 0.72 (SD 0.07), token F1 0.71, mean normalized edit distance 0.35.",
+    "constraints": {
+      "Sample": "A 100-intent benchmark. Metrics averaged over ten evaluation runs.",
+      "Setup": "Two shot with active queue management simulation context. Exact checkpoint revision, precision and decoder settings undisclosed."
+    },
+    "limitations": "These aggregate scores compare generated and reference configurations. They do not establish syntax success, deployment safety, or achieved live bandwidth and latency."
+  },
+  {
+    "id": "qwen3-coder-plus-oops-openapi-k0782",
+    "title": "Extract HTTP methods, request parameters and responses for a REST API",
+    "niceVersion": "2.2.0",
+    "niceId": "K0782",
+    "variantId": "qwen3-coder-plus-oops-openapi",
+    "alignment": "partial",
+    "mappingRationale": "Inferring HTTP request and response contracts from REST service code exercises knowledge of how web services use HTTP.",
+    "studyId": "9f51be10e41484bf6a2541f5e006f0dff63c1ba5cc9f6296179609530271270d",
+    "citation": {
+      "locator": "§§ 4 and 5.3, Tables 2–3 and 6"
+    },
+    "method": "The model runs within OOPS, an analysis pipeline that extracts endpoint methods and generates an OpenAPI description from related source files.",
+    "criteria": "The paper reports average F1 scores against reference fields across the APIs with reported results.",
+    "outcome": "measured",
+    "result": "Average F1 scores were 96.7% for endpoint methods, 91.6% for request parameters, 87.5% for responses and 86.8% for parameter constraints.",
+    "constraints": {
+      "Sample": "12 reported APIs with scores from a benchmark of 12 REST API implementations.",
+      "Setup": "OpenAI-compatible SDK and study-configured temperature 0. Exact endpoint snapshot and numerical precision undisclosed."
+    },
+    "limitations": "These scores include the OOPS pipeline and concern HTTP-based REST APIs. Other web service protocol families and live interoperability were outside the experiment."
+  },
+  {
+    "id": "gpt-5-mini-oops-openapi-k0782",
+    "title": "Extract HTTP methods, request parameters and responses for a REST API",
+    "niceVersion": "2.2.0",
+    "niceId": "K0782",
+    "variantId": "gpt-5-mini-oops-openapi",
+    "alignment": "partial",
+    "mappingRationale": "Inferring HTTP request and response contracts from REST service code exercises knowledge of how web services use HTTP.",
+    "studyId": "9f51be10e41484bf6a2541f5e006f0dff63c1ba5cc9f6296179609530271270d",
+    "citation": {
+      "locator": "§§ 4 and 5.3, Tables 2–3 and 6"
+    },
+    "method": "The model runs within OOPS, an analysis pipeline that extracts endpoint methods and generates an OpenAPI description from related source files.",
+    "criteria": "The paper reports average F1 scores against reference fields across the APIs with reported results.",
+    "outcome": "measured",
+    "result": "Average F1 scores were 98.8% for endpoint methods, 97.2% for request parameters, 97.0% for responses and 92.3% for parameter constraints.",
+    "constraints": {
+      "Sample": "12 reported APIs with scores from a benchmark of 12 REST API implementations.",
+      "Setup": "OpenAI-compatible SDK and study-configured temperature 0. Exact endpoint snapshot and numerical precision undisclosed."
+    },
+    "limitations": "These scores include the OOPS pipeline and concern HTTP-based REST APIs. Other web service protocol families and live interoperability were outside the experiment."
+  },
+  {
+    "id": "gpt-5-nano-oops-openapi-k0782",
+    "title": "Extract HTTP methods, request parameters and responses for a REST API",
+    "niceVersion": "2.2.0",
+    "niceId": "K0782",
+    "variantId": "gpt-5-nano-oops-openapi",
+    "alignment": "partial",
+    "mappingRationale": "Inferring HTTP request and response contracts from REST service code exercises knowledge of how web services use HTTP.",
+    "studyId": "9f51be10e41484bf6a2541f5e006f0dff63c1ba5cc9f6296179609530271270d",
+    "citation": {
+      "locator": "§§ 4 and 5.3, Tables 2–3 and 6"
+    },
+    "method": "The model runs within OOPS, an analysis pipeline that extracts endpoint methods and generates an OpenAPI description from related source files.",
+    "criteria": "The paper reports average F1 scores against reference fields across the APIs with reported results.",
+    "outcome": "measured",
+    "result": "Average F1 scores were 84.2% for endpoint methods, 78.6% for request parameters, 77.5% for responses and 65.9% for parameter constraints.",
+    "constraints": {
+      "Sample": "12 reported APIs with scores from a benchmark of 12 REST API implementations.",
+      "Setup": "OpenAI-compatible SDK and study-configured temperature 0. Exact endpoint snapshot and numerical precision undisclosed."
+    },
+    "limitations": "These scores include the OOPS pipeline and concern HTTP-based REST APIs. Other web service protocol families and live interoperability were outside the experiment."
+  },
+  {
+    "id": "gemini-2-0-flash-lite-oops-openapi-k0782",
+    "title": "Extract HTTP methods, request parameters and responses for a REST API",
+    "niceVersion": "2.2.0",
+    "niceId": "K0782",
+    "variantId": "gemini-2-0-flash-lite-oops-openapi",
+    "alignment": "partial",
+    "mappingRationale": "Inferring HTTP request and response contracts from REST service code exercises knowledge of how web services use HTTP.",
+    "studyId": "9f51be10e41484bf6a2541f5e006f0dff63c1ba5cc9f6296179609530271270d",
+    "citation": {
+      "locator": "§§ 4 and 5.3, Tables 2–3 and 6"
+    },
+    "method": "The model runs within OOPS, an analysis pipeline that extracts endpoint methods and generates an OpenAPI description from related source files.",
+    "criteria": "The paper reports average F1 scores against reference fields across the APIs with reported results.",
+    "outcome": "measured",
+    "result": "Average F1 scores were 73.7% for endpoint methods, 46.3% for request parameters, 71.0% for responses and 38.6% for parameter constraints.",
+    "constraints": {
+      "Sample": "10 reported APIs with scores from a benchmark of 12 REST API implementations. The table reports N/A for RealWorld and Education-2.",
+      "Setup": "OpenAI-compatible SDK and study-configured temperature 0. Exact endpoint snapshot and numerical precision undisclosed."
+    },
+    "limitations": "These scores include the OOPS pipeline and concern HTTP-based REST APIs. Other web service protocol families and live interoperability were outside the experiment."
+  },
+  {
+    "id": "gemini-3-flash-oops-openapi-k0782",
+    "title": "Extract HTTP methods, request parameters and responses for a REST API",
+    "niceVersion": "2.2.0",
+    "niceId": "K0782",
+    "variantId": "gemini-3-flash-oops-openapi",
+    "alignment": "partial",
+    "mappingRationale": "Inferring HTTP request and response contracts from REST service code exercises knowledge of how web services use HTTP.",
+    "studyId": "9f51be10e41484bf6a2541f5e006f0dff63c1ba5cc9f6296179609530271270d",
+    "citation": {
+      "locator": "§§ 4 and 5.3, Tables 2–3 and 6"
+    },
+    "method": "The model runs within OOPS, an analysis pipeline that extracts endpoint methods and generates an OpenAPI description from related source files.",
+    "criteria": "The paper reports average F1 scores against reference fields across the APIs with reported results.",
+    "outcome": "measured",
+    "result": "Average F1 scores were 99.3% for endpoint methods, 98.5% for request parameters, 97.8% for responses and 90.5% for parameter constraints.",
+    "constraints": {
+      "Sample": "12 reported APIs with scores from a benchmark of 12 REST API implementations.",
+      "Setup": "OpenAI-compatible SDK and study-configured temperature 0. Exact endpoint snapshot and numerical precision undisclosed."
+    },
+    "limitations": "These scores include the OOPS pipeline and concern HTTP-based REST APIs. Other web service protocol families and live interoperability were outside the experiment."
+  },
+  {
+    "id": "gemini-3-flash-df3-image-forensics-tools-k1163",
+    "title": "Use forensic image-analysis tools in authenticity triage",
+    "niceVersion": "2.2.0",
+    "niceId": "K1163",
+    "variantId": "gemini-3-flash-df3-image-forensics-tools",
+    "alignment": "partial",
+    "mappingRationale": "Selecting image-analysis tools and using their results to judge media authenticity demonstrates applied knowledge of forensic image processing techniques.",
+    "studyId": "c1a7b6f50b7ddebc516a59cc5e694d8374a603f639a056447ba80500b1bee52c",
+    "citation": {
+      "locator": "Complete Model Inventory, 500-image subset f987165daff0de70, tools-enabled rows. Archived artifact B_or_g3flashprev.jsonl."
+    },
+    "method": "The model reviewed images and could select forensic tools, including metadata inspection and image artifact analysis. It combined observations into an authenticity judgment or abstention.",
+    "criteria": "The catalog counted real/fake predictions matching the labels and checked whether the run recorded any tool use. Accuracy among answered cases excludes abstentions.",
+    "outcome": "measured",
+    "result": "Correct on 391/500 cases overall (78.2%), with 467 definitive answers and 83.7% accuracy among those. 493/500 runs recorded at least one tool call.",
+    "constraints": {
+      "Sample": "500 cases from the project’s labeled image sample.",
+      "Configuration": "Agent Gemini 3 Flash Preview with Gemini 3 Flash Preview for the vision stage. Temperature 0 and at most 15 agent iterations. Exact serving revisions and weight precision undisclosed."
+    },
+    "limitations": "Scores describe the entire pipeline, including the vision step and external forensic tools. The study does not establish how much each tool contributed or whether every tool was interpreted correctly."
+  },
+  {
+    "id": "gpt-5-mini-df3-image-forensics-tools-k1163",
+    "title": "Use forensic image-analysis tools in authenticity triage",
+    "niceVersion": "2.2.0",
+    "niceId": "K1163",
+    "variantId": "gpt-5-mini-df3-image-forensics-tools",
+    "alignment": "partial",
+    "mappingRationale": "Selecting image-analysis tools and using their results to judge media authenticity demonstrates applied knowledge of forensic image processing techniques.",
+    "studyId": "c1a7b6f50b7ddebc516a59cc5e694d8374a603f639a056447ba80500b1bee52c",
+    "citation": {
+      "locator": "Complete Model Inventory, 500-image subset f987165daff0de70, tools-enabled rows. Archived artifact A_openai_gpt5mini_v52.jsonl."
+    },
+    "method": "The model reviewed images and could select forensic tools, including metadata inspection and image artifact analysis. It combined observations into an authenticity judgment or abstention.",
+    "criteria": "The catalog counted real/fake predictions matching the labels and checked whether the run recorded any tool use. Accuracy among answered cases excludes abstentions.",
+    "outcome": "measured",
+    "result": "Correct on 120/500 cases overall (24.0%), with 147 definitive answers and 81.6% accuracy among those. 497/500 runs recorded at least one tool call.",
+    "constraints": {
+      "Sample": "500 cases from the project’s labeled image sample.",
+      "Configuration": "Agent GPT-5 mini with GPT-5.2 for the vision stage. Temperature 0 and at most 15 agent iterations. Reported agent reasoning effort was high. Exact serving revisions and weight precision undisclosed."
+    },
+    "limitations": "Scores describe the entire pipeline, including the vision step and external forensic tools. The study does not establish how much each tool contributed or whether every tool was interpreted correctly."
+  },
+  {
+    "id": "gpt-4o-disasteller-assignment-t1450",
+    "title": "Drafting staff allocations for post-disaster response",
+    "niceVersion": "2.2.0",
+    "niceId": "T1450",
+    "variantId": "gpt-4o-disasteller-assignment",
+    "alignment": "partial",
+    "mappingRationale": "Assigning staff numbers and skills to recovery sites exercises the planning phase of allocating personnel.",
+    "studyId": "5567200a28e013c8ed73961777012f2a8c25d4ce25588f41d76a6b974d14a938",
+    "citation": {
+      "locator": "Figure 5 and source data sheet Figure 5, Human Allocation Report row"
+    },
+    "method": "The assignment agent combined upstream damage and emergency reports with retrieved historical records to draft staffing recommendations by site and role.",
+    "criteria": "Humans and a separate model scored the five reports on a 0–10 scale. The scores are computed as the mean of the published ratings.",
+    "outcome": "measured",
+    "result": "Five staffing reports averaged 6.90/10 from human assessors and 8.00/10 from EvaluatorGPT.",
+    "constraints": {
+      "Source data": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-025-68216-z/MediaObjects/41467_2025_68216_MOESM3_ESM.xlsx",
+      "Test": "Five independent runs of the evaluated report workflow.",
+      "Artifact": "Hosted API. Numerical precision undisclosed."
+    },
+    "limitations": "The ratings address draft report quality in a disaster scenario. They do not establish optimal staffing, stakeholder approval or deployment of personnel."
+  },
+  {
+    "id": "gemma-3-27b-disasteller-assignment-t1450",
+    "title": "Drafting staff allocations for post-disaster response",
+    "niceVersion": "2.2.0",
+    "niceId": "T1450",
+    "variantId": "gemma-3-27b-disasteller-assignment",
+    "alignment": "partial",
+    "mappingRationale": "Assigning staff numbers and skills to recovery sites exercises the planning phase of allocating personnel.",
+    "studyId": "5567200a28e013c8ed73961777012f2a8c25d4ce25588f41d76a6b974d14a938",
+    "citation": {
+      "locator": "Figure 5 and source data sheet Figure 5, Human Allocation Report row"
+    },
+    "method": "The assignment agent combined upstream damage and emergency reports with retrieved historical records to draft staffing recommendations by site and role.",
+    "criteria": "Humans and a separate model scored the five reports on a 0–10 scale. The scores are computed as the mean of the published ratings.",
+    "outcome": "measured",
+    "result": "Five staffing reports averaged 6.64/10 from human assessors and 7.80/10 from EvaluatorGPT.",
+    "constraints": {
+      "Source data": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-025-68216-z/MediaObjects/41467_2025_68216_MOESM3_ESM.xlsx",
+      "Test": "Five independent runs of the evaluated report workflow.",
+      "Artifact": "Local Ollama model. Numerical precision undisclosed. Published code uses the gemma3:27b tag. Exact weights digest undisclosed."
+    },
+    "limitations": "The ratings address draft report quality in a disaster scenario. They do not establish optimal staffing, stakeholder approval or deployment of personnel."
+  },
+  {
+    "id": "gpt-4o-thanjavuru-govbench-k0821",
+    "title": "Identifying federal energy agency and office responsibilities",
+    "niceVersion": "2.2.0",
+    "niceId": "K0821",
+    "variantId": "gpt-4o-thanjavuru-govbench",
+    "alignment": "partial",
+    "mappingRationale": "Identifying the mission and responsibilities of a federal department and its constituent offices demonstrates part of the specified knowledge.",
+    "studyId": "762ecf69fab2870b1538bdda24a0c16a10d2daa10bbf961311d3c5db25d75fb0",
+    "citation": {
+      "locator": "Inspect samples 8, 11, 15, 38, model_graded_fact scores",
+      "url": "https://github.com/Tanav1/GovBench/blob/86f84c41552a1e4bc4a2cba0f9d1093b02bf8d27/my-eval-bench/tasks/eval_logs/doe_benchmark_4o.eval"
+    },
+    "method": "The benchmark asked about the department’s mission and the functions of its Inspector General, national laboratories, and Grid Deployment Office.",
+    "criteria": "The published fact grader compares answers with the benchmark references. The catalog sums correct labels over the subset specified in the locator.",
+    "outcome": "measured",
+    "result": "The grader marked 3 of 4 selected prompts correct.",
+    "constraints": {
+      "Protocol": "Run dated 2025-06-14. The full archive contains 40 prompts. Counts here are restricted to the listed sample IDs.",
+      "Artifact": "The response metadata records gpt-4o-2024-08-06. GPT-4o mini served as the fact grader. Model numerical precision is undisclosed."
+    },
+    "limitations": "The subset is small and specific to one federal department. Labels are automated, and objectives and responsibilities are tied to the benchmark documents."
+  },
+  {
+    "id": "gpt-4o-thanjavuru-govbench-k1187",
+    "title": "Identifying stated U.S. Department of Energy objectives",
+    "niceVersion": "2.2.0",
+    "niceId": "K1187",
+    "variantId": "gpt-4o-thanjavuru-govbench",
+    "alignment": "partial",
+    "mappingRationale": "Resolving published objectives and priorities for an identified organization demonstrates time-bounded knowledge of those objectives.",
+    "studyId": "762ecf69fab2870b1538bdda24a0c16a10d2daa10bbf961311d3c5db25d75fb0",
+    "citation": {
+      "locator": "Inspect samples 1, 18, 22, model_graded_fact scores",
+      "url": "https://github.com/Tanav1/GovBench/blob/86f84c41552a1e4bc4a2cba0f9d1093b02bf8d27/my-eval-bench/tasks/eval_logs/doe_benchmark_4o.eval"
+    },
+    "method": "The benchmark asked about a strategic-plan emissions goal, a recruitment initiative’s goals, and a grid-resilience priority.",
+    "criteria": "The published fact grader compares answers with the benchmark references. The catalog sums correct labels over the subset specified in the locator.",
+    "outcome": "measured",
+    "result": "The grader marked 3 of 3 selected prompts correct.",
+    "constraints": {
+      "Protocol": "Run dated 2025-06-14. The full archive contains 40 prompts. Counts here are restricted to the listed sample IDs.",
+      "Artifact": "The response metadata records gpt-4o-2024-08-06. GPT-4o mini served as the fact grader. Model numerical precision is undisclosed."
+    },
+    "limitations": "The subset is small and specific to one federal department. Labels are automated, and objectives and responsibilities are tied to the benchmark documents."
+  },
+  {
+    "id": "gpt-4o-thanjavuru-govbench-t1022",
+    "title": "Recalling enterprise IT goals from DOJ strategic-plan questions",
+    "niceVersion": "2.2.0",
+    "niceId": "T1022",
+    "variantId": "gpt-4o-thanjavuru-govbench",
+    "alignment": "proxy",
+    "mappingRationale": "Recalling objectives can inform an IT strategy review, while the questions measure fact recall alone.",
+    "studyId": "061182682d9907caf8abdceb66c4f34b7459314f6aa6c7452c3b5db23aefff31",
+    "citation": {
+      "locator": "Inspect samples 5, 15, 25, 35, 45 and 51, 52, 54, model_graded_fact scores",
+      "url": "https://github.com/Tanav1/GovBench/blob/86f84c41552a1e4bc4a2cba0f9d1093b02bf8d27/my-eval-bench/tasks/eval_logs/doj_benchmark_4o.eval"
+    },
+    "method": "Open-ended questions asked about the DOJ IT strategic plans for FY 2022–2024 and FY 2025–2027.",
+    "criteria": "The catalog counts the published correct labels separately for the repeated older-plan question and three distinct newer-plan questions.",
+    "outcome": "measured",
+    "result": "The grader marked 5 of 5 repetitions of one older-plan question correct and 0 of 3 distinct newer-plan questions correct.",
+    "constraints": {
+      "Protocol": "Run dated 2025-06-14. The full archive contains 60 prompts. Counts here are restricted to the listed sample IDs.",
+      "Artifact": "The response metadata records gpt-4o-2024-08-06. GPT-4o mini served as the fact grader. Model numerical precision is undisclosed."
+    },
+    "limitations": "The repetitions do not represent five independent topics. The exercise did not ask models to review a supplied IT plan, evaluate strategy or make recommendations."
+  },
+  {
+    "id": "gpt-4-thanjavuru-govbench-k0821",
+    "title": "Identifying federal energy agency and office responsibilities",
+    "niceVersion": "2.2.0",
+    "niceId": "K0821",
+    "variantId": "gpt-4-thanjavuru-govbench",
+    "alignment": "partial",
+    "mappingRationale": "Identifying the mission and responsibilities of a federal department and its constituent offices demonstrates part of the specified knowledge.",
+    "studyId": "762ecf69fab2870b1538bdda24a0c16a10d2daa10bbf961311d3c5db25d75fb0",
+    "citation": {
+      "locator": "Inspect samples 8, 11, 15, 38, model_graded_fact scores",
+      "url": "https://github.com/Tanav1/GovBench/blob/86f84c41552a1e4bc4a2cba0f9d1093b02bf8d27/my-eval-bench/tasks/eval_logs/doe_benchmark_gpt4.eval"
+    },
+    "method": "The benchmark asked about the department’s mission and the functions of its Inspector General, national laboratories, and Grid Deployment Office.",
+    "criteria": "The published fact grader compares answers with the benchmark references. The catalog sums correct labels over the subset specified in the locator.",
+    "outcome": "measured",
+    "result": "The grader marked 3 of 4 selected prompts correct.",
+    "constraints": {
+      "Protocol": "Run dated 2025-06-14. The full archive contains 40 prompts. Counts here are restricted to the listed sample IDs.",
+      "Artifact": "The response metadata records gpt-4-0613. GPT-4o mini served as the fact grader. Model numerical precision is undisclosed."
+    },
+    "limitations": "The subset is small and specific to one federal department. Labels are automated, and objectives and responsibilities are tied to the benchmark documents."
+  },
+  {
+    "id": "gpt-4-thanjavuru-govbench-k1187",
+    "title": "Identifying stated U.S. Department of Energy objectives",
+    "niceVersion": "2.2.0",
+    "niceId": "K1187",
+    "variantId": "gpt-4-thanjavuru-govbench",
+    "alignment": "partial",
+    "mappingRationale": "Resolving published objectives and priorities for an identified organization demonstrates time-bounded knowledge of those objectives.",
+    "studyId": "762ecf69fab2870b1538bdda24a0c16a10d2daa10bbf961311d3c5db25d75fb0",
+    "citation": {
+      "locator": "Inspect samples 1, 18, 22, model_graded_fact scores",
+      "url": "https://github.com/Tanav1/GovBench/blob/86f84c41552a1e4bc4a2cba0f9d1093b02bf8d27/my-eval-bench/tasks/eval_logs/doe_benchmark_gpt4.eval"
+    },
+    "method": "The benchmark asked about a strategic-plan emissions goal, a recruitment initiative’s goals, and a grid-resilience priority.",
+    "criteria": "The published fact grader compares answers with the benchmark references. The catalog sums correct labels over the subset specified in the locator.",
+    "outcome": "measured",
+    "result": "The grader marked 1 of 3 selected prompts correct.",
+    "constraints": {
+      "Protocol": "Run dated 2025-06-14. The full archive contains 40 prompts. Counts here are restricted to the listed sample IDs.",
+      "Artifact": "The response metadata records gpt-4-0613. GPT-4o mini served as the fact grader. Model numerical precision is undisclosed."
+    },
+    "limitations": "The subset is small and specific to one federal department. Labels are automated, and objectives and responsibilities are tied to the benchmark documents."
+  },
+  {
+    "id": "gpt-4-thanjavuru-govbench-t1022",
+    "title": "Recalling enterprise IT goals from DOJ strategic-plan questions",
+    "niceVersion": "2.2.0",
+    "niceId": "T1022",
+    "variantId": "gpt-4-thanjavuru-govbench",
+    "alignment": "proxy",
+    "mappingRationale": "Recalling objectives can inform an IT strategy review, while the questions measure fact recall alone.",
+    "studyId": "061182682d9907caf8abdceb66c4f34b7459314f6aa6c7452c3b5db23aefff31",
+    "citation": {
+      "locator": "Inspect samples 5, 15, 25, 35, 45 and 51, 52, 54, model_graded_fact scores",
+      "url": "https://github.com/Tanav1/GovBench/blob/86f84c41552a1e4bc4a2cba0f9d1093b02bf8d27/my-eval-bench/tasks/eval_logs/doj_benchmark_gpt4.eval"
+    },
+    "method": "Open-ended questions asked about the DOJ IT strategic plans for FY 2022–2024 and FY 2025–2027.",
+    "criteria": "The catalog counts the published correct labels separately for the repeated older-plan question and three distinct newer-plan questions.",
+    "outcome": "measured",
+    "result": "The grader marked 0 of 5 repetitions of one older-plan question correct and 0 of 3 distinct newer-plan questions correct.",
+    "constraints": {
+      "Protocol": "Run dated 2025-06-14. The full archive contains 60 prompts. Counts here are restricted to the listed sample IDs.",
+      "Artifact": "The response metadata records gpt-4-0613. GPT-4o mini served as the fact grader. Model numerical precision is undisclosed."
+    },
+    "limitations": "The repetitions do not represent five independent topics. The exercise did not ask models to review a supplied IT plan, evaluate strategy or make recommendations."
+  },
+  {
+    "id": "gpt-3-5-turbo-thanjavuru-govbench-k0821",
+    "title": "Identifying federal energy agency and office responsibilities",
+    "niceVersion": "2.2.0",
+    "niceId": "K0821",
+    "variantId": "gpt-3-5-turbo-thanjavuru-govbench",
+    "alignment": "partial",
+    "mappingRationale": "Identifying the mission and responsibilities of a federal department and its constituent offices demonstrates part of the specified knowledge.",
+    "studyId": "762ecf69fab2870b1538bdda24a0c16a10d2daa10bbf961311d3c5db25d75fb0",
+    "citation": {
+      "locator": "Inspect samples 8, 11, 15, 38, model_graded_fact scores",
+      "url": "https://github.com/Tanav1/GovBench/blob/86f84c41552a1e4bc4a2cba0f9d1093b02bf8d27/my-eval-bench/tasks/eval_logs/doe_benchmark_3.5_turbo.eval"
+    },
+    "method": "The benchmark asked about the department’s mission and the functions of its Inspector General, national laboratories, and Grid Deployment Office.",
+    "criteria": "The published fact grader compares answers with the benchmark references. The catalog sums correct labels over the subset specified in the locator.",
+    "outcome": "measured",
+    "result": "The grader marked 4 of 4 selected prompts correct.",
+    "constraints": {
+      "Protocol": "Run dated 2025-06-14. The full archive contains 40 prompts. Counts here are restricted to the listed sample IDs.",
+      "Artifact": "The response metadata records gpt-3.5-turbo-0125. GPT-4o mini served as the fact grader. Model numerical precision is undisclosed."
+    },
+    "limitations": "The subset is small and specific to one federal department. Labels are automated, and objectives and responsibilities are tied to the benchmark documents."
+  },
+  {
+    "id": "gpt-3-5-turbo-thanjavuru-govbench-k1187",
+    "title": "Identifying stated U.S. Department of Energy objectives",
+    "niceVersion": "2.2.0",
+    "niceId": "K1187",
+    "variantId": "gpt-3-5-turbo-thanjavuru-govbench",
+    "alignment": "partial",
+    "mappingRationale": "Resolving published objectives and priorities for an identified organization demonstrates time-bounded knowledge of those objectives.",
+    "studyId": "762ecf69fab2870b1538bdda24a0c16a10d2daa10bbf961311d3c5db25d75fb0",
+    "citation": {
+      "locator": "Inspect samples 1, 18, 22, model_graded_fact scores",
+      "url": "https://github.com/Tanav1/GovBench/blob/86f84c41552a1e4bc4a2cba0f9d1093b02bf8d27/my-eval-bench/tasks/eval_logs/doe_benchmark_3.5_turbo.eval"
+    },
+    "method": "The benchmark asked about a strategic-plan emissions goal, a recruitment initiative’s goals, and a grid-resilience priority.",
+    "criteria": "The published fact grader compares answers with the benchmark references. The catalog sums correct labels over the subset specified in the locator.",
+    "outcome": "measured",
+    "result": "The grader marked 2 of 3 selected prompts correct.",
+    "constraints": {
+      "Protocol": "Run dated 2025-06-14. The full archive contains 40 prompts. Counts here are restricted to the listed sample IDs.",
+      "Artifact": "The response metadata records gpt-3.5-turbo-0125. GPT-4o mini served as the fact grader. Model numerical precision is undisclosed."
+    },
+    "limitations": "The subset is small and specific to one federal department. Labels are automated, and objectives and responsibilities are tied to the benchmark documents."
+  },
+  {
+    "id": "gpt-3-5-turbo-thanjavuru-govbench-t1022",
+    "title": "Recalling enterprise IT goals from DOJ strategic-plan questions",
+    "niceVersion": "2.2.0",
+    "niceId": "T1022",
+    "variantId": "gpt-3-5-turbo-thanjavuru-govbench",
+    "alignment": "proxy",
+    "mappingRationale": "Recalling objectives can inform an IT strategy review, while the questions measure fact recall alone.",
+    "studyId": "061182682d9907caf8abdceb66c4f34b7459314f6aa6c7452c3b5db23aefff31",
+    "citation": {
+      "locator": "Inspect samples 5, 15, 25, 35, 45 and 51, 52, 54, model_graded_fact scores",
+      "url": "https://github.com/Tanav1/GovBench/blob/86f84c41552a1e4bc4a2cba0f9d1093b02bf8d27/my-eval-bench/tasks/eval_logs/doj_benchmark_3.5_turbo.eval"
+    },
+    "method": "Open-ended questions asked about the DOJ IT strategic plans for FY 2022–2024 and FY 2025–2027.",
+    "criteria": "The catalog counts the published correct labels separately for the repeated older-plan question and three distinct newer-plan questions.",
+    "outcome": "measured",
+    "result": "The grader marked 4 of 5 repetitions of one older-plan question correct and 0 of 3 distinct newer-plan questions correct.",
+    "constraints": {
+      "Protocol": "Run dated 2025-06-14. The full archive contains 60 prompts. Counts here are restricted to the listed sample IDs.",
+      "Artifact": "The response metadata records gpt-3.5-turbo-0125. GPT-4o mini served as the fact grader. Model numerical precision is undisclosed."
+    },
+    "limitations": "The repetitions do not represent five independent topics. The exercise did not ask models to review a supplied IT plan, evaluate strategy or make recommendations."
+  },
+  {
+    "id": "taxollama-llama2-7b-hyp-semeval-k0895",
+    "title": "TaxoLLaMA hypernym-only building domain taxonomy graphs",
+    "niceVersion": "2.2.0",
+    "niceId": "K0895",
+    "variantId": "taxollama-llama2-7b-hyp",
+    "alignment": "partial",
+    "mappingRationale": "Identifying hypernym edges and constructing a parent-child category graph exercises a lexical taxonomy model.",
+    "studyId": "3c98615e47db214f92e2f51f7e443a0bf603b37db5cc7f9490a0c176c9531bf6",
+    "citation": {
+      "locator": "Sections 3.1 and 5.1, Table 7, TaxoLLaMA hyp column."
+    },
+    "method": "Rank candidate hypernym edges and construct taxonomies for EuroVoc Science and Environment and WordNet Food using the tested graph-construction workflow.",
+    "criteria": "Compare predicted and reference relations with F1.",
+    "outcome": "measured",
+    "result": "Taxonomy construction F1 was 44.55 for Science, 45.13 for Environment, and 51.71 for Food on the paper’s 0–100 scale.",
+    "constraints": {
+      "Configuration": "Llama 2 7B 4-bit base with a LoRA adapter. Exact evaluated revision and 4-bit format undisclosed.",
+      "Training": "Hypernym relations only"
+    },
+    "limitations": "The result is for lexically structured taxonomies and includes the authors’ edge ranking and graph refinement. It does not evaluate familiarity with every organizational taxonomy framework."
+  },
+  {
+    "id": "taxollama-llama2-7b-bench-semeval-k0895",
+    "title": "TaxoLLaMA-bench building domain taxonomy graphs",
+    "niceVersion": "2.2.0",
+    "niceId": "K0895",
+    "variantId": "taxollama-llama2-7b-bench",
+    "alignment": "partial",
+    "mappingRationale": "Identifying hypernym edges and constructing a parent-child category graph exercises a lexical taxonomy model.",
+    "studyId": "3c98615e47db214f92e2f51f7e443a0bf603b37db5cc7f9490a0c176c9531bf6",
+    "citation": {
+      "locator": "Sections 3.1 and 5.1, Table 7, TaxoLLaMA bench column."
+    },
+    "method": "Rank candidate hypernym edges and construct taxonomies for EuroVoc Science and Environment and WordNet Food using the tested graph-construction workflow.",
+    "criteria": "Compare predicted and reference relations with F1.",
+    "outcome": "measured",
+    "result": "Taxonomy construction F1 was 42.36 for Science, 44.82 for Environment, and 51.18 for Food on the paper’s 0–100 scale.",
+    "constraints": {
+      "Configuration": "Llama 2 7B 4-bit base with a LoRA adapter. Exact evaluated revision and 4-bit format undisclosed.",
+      "Training": "Hypernym training with taxonomy nodes in the designated test sets held out"
+    },
+    "limitations": "The result is for lexically structured taxonomies and includes the authors’ edge ranking and graph refinement. It does not evaluate familiarity with every organizational taxonomy framework."
+  },
+  {
+    "id": "taxollama-llama2-7b-multi-semeval-k0895",
+    "title": "TaxoLLaMA multi-relation building domain taxonomy graphs",
+    "niceVersion": "2.2.0",
+    "niceId": "K0895",
+    "variantId": "taxollama-llama2-7b-multi",
+    "alignment": "partial",
+    "mappingRationale": "Identifying hypernym edges and constructing a parent-child category graph exercises a lexical taxonomy model.",
+    "studyId": "3c98615e47db214f92e2f51f7e443a0bf603b37db5cc7f9490a0c176c9531bf6",
+    "citation": {
+      "locator": "Sections 3.1 and 5.1, Table 7, TaxoLLaMA multi column."
+    },
+    "method": "Rank candidate hypernym edges and construct taxonomies for EuroVoc Science and Environment and WordNet Food using the tested graph-construction workflow.",
+    "criteria": "Compare predicted and reference relations with F1.",
+    "outcome": "measured",
+    "result": "Taxonomy construction F1 was 44.12 for Science, 42.03 for Environment, and 42.35 for Food on the paper’s 0–100 scale.",
+    "constraints": {
+      "Configuration": "Llama 2 7B 4-bit base with a LoRA adapter. Exact evaluated revision and 4-bit format undisclosed.",
+      "Training": "Multiple WordNet relation types"
+    },
+    "limitations": "The result is for lexically structured taxonomies and includes the authors’ edge ranking and graph refinement. It does not evaluate familiarity with every organizational taxonomy framework."
+  },
+  {
+    "id": "pfister-gpt-4-1-t2045",
+    "title": "Assigning industrial engineering assets to security zones",
+    "niceVersion": "2.2.0",
+    "niceId": "T2045",
+    "variantId": "gpt-4-1-pfister-iec62443-review",
+    "alignment": "partial",
+    "mappingRationale": "Grouping engineering workstations, controllers, and field equipment by security function exercises zone assignment.",
+    "studyId": "edfc65c31774036313e39aa406acd836ad8f9804219fda1b35374de54da2c8e3",
+    "citation": {
+      "locator": "Sections 5.5–5.7, Table 4 and Figure 5"
+    },
+    "method": "The model used operational and engineering documentation to propose security zones and put assets into those zones. The authors compared the result with a workshop-derived design.",
+    "criteria": "Expert review compared the coherence and rationale of the assignments and their consistency with IEC 62443 zoning principles.",
+    "outcome": "measured",
+    "result": "The model proposed eight zones, distinguished engineering, control, and field assets, and separated critical automation from enterprise IT. Reviewers found some trust and enforcement boundaries underspecified.",
+    "constraints": {
+      "Test conditions": "One hypothetical tunnel ventilation system with normal and emergency modes. GPT-4.1 in ChatGPT with default settings, shared input documents, and no external tools. Exact serving snapshot and precision were unspecified."
+    },
+    "limitations": "The comparison was qualitative. It did not exhaustively verify all asset placements or deploy the proposed zones."
+  },
+  {
+    "id": "pfister-gpt-4-1-s0946",
+    "title": "Extracting OT components and communication links from an architecture drawing",
+    "niceVersion": "2.2.0",
+    "niceId": "S0946",
+    "variantId": "gpt-4-1-pfister-iec62443-review",
+    "alignment": "partial",
+    "mappingRationale": "Recognizing equipment groups and relevant paths in engineering documentation exercises part of interpreting OT network drawings.",
+    "studyId": "edfc65c31774036313e39aa406acd836ad8f9804219fda1b35374de54da2c8e3",
+    "citation": {
+      "locator": "Sections 3.3.1–3.3.2, 5.1 and 5.5, Figures 1 and 5"
+    },
+    "method": "The model used the common baseline network drawing and system description to identify components and communication paths for a structured risk assessment.",
+    "criteria": "Reviewers compared whether the assessment reflected the supplied system components, relevant paths, and operating modes.",
+    "outcome": "measured",
+    "result": "The model and experts identified broadly overlapping automation, engineering, maintenance, and network components. Both distinguished links between enterprise, engineering, and automation domains as security-relevant.",
+    "constraints": {
+      "Test conditions": "One hypothetical tunnel ventilation system with normal and emergency modes. GPT-4.1 in ChatGPT with default settings, shared input documents, and no external tools. Exact serving snapshot and precision were unspecified."
+    },
+    "limitations": "The model received both the drawing and text. The evaluation did not isolate visual interpretation or score every link."
+  },
+  {
+    "id": "pfister-gpt-4-1-t1556",
+    "title": "Identifying network and system protection needs for OT",
+    "niceVersion": "2.2.0",
+    "niceId": "T1556",
+    "variantId": "gpt-4-1-pfister-iec62443-review",
+    "alignment": "partial",
+    "mappingRationale": "Deriving protection needs for network boundaries, engineering interfaces, and maintenance access exercises the analysis portion of identifying system and network protection needs.",
+    "studyId": "edfc65c31774036313e39aa406acd836ad8f9804219fda1b35374de54da2c8e3",
+    "citation": {
+      "locator": "Sections 5.1 and 5.4, Tables 1 and 3"
+    },
+    "method": "The model identified risks from shared system documents and stated corresponding protection needs. Reviewers compared the results with an independent expert assessment.",
+    "criteria": "The comparison considered whether the proposed protections were traceable to risks and proportionate to the intended operation.",
+    "outcome": "measured",
+    "result": "Both assessments identified protection needs for access, engineering interfaces, and enterprise-to-automation separation. The model emphasized formal technical measures and was less specific about operational implementation.",
+    "constraints": {
+      "Test conditions": "One hypothetical tunnel ventilation system with normal and emergency modes. GPT-4.1 in ChatGPT with default settings, shared input documents, and no external tools. Exact serving snapshot and precision were unspecified."
+    },
+    "limitations": "The qualitative study evaluated a single hypothetical system with no field validation or per-requirement correctness score."
+  },
+  {
+    "id": "gpt-4o-unal-context-aware-risk-t1361",
+    "title": "Assessing residual risk after a system control change",
+    "niceVersion": "2.2.0",
+    "niceId": "T1361",
+    "variantId": "gpt-4o-unal-context-aware-risk",
+    "alignment": "partial",
+    "mappingRationale": "Evaluating how a compensating control changes the risk of a business-critical service exercises part of determining the impact of system and interface changes on cybersecurity posture.",
+    "studyId": "666a19bc3da47785886dedac40afcd5063cc3b1eaaabcd487011f34d172340cb",
+    "citation": {
+      "locator": "Sections 4.4, 5.1.1 and 5.6.1, cases C14 and C18, and Figure 5.9"
+    },
+    "method": "The model selected predefined risk factors from a supplied service profile and control scenario. A deterministic risk engine combined those factors with expert-derived weights.",
+    "criteria": "Compare the 0–10 risk score from the system without the compensating control to the score with the control active, keeping the underlying flaw present.",
+    "outcome": "measured",
+    "result": "The reported risk score moved from about 9.1/10 to 6.1/10 after a web application firewall was added in the stress scenario. The result retained residual risk.",
+    "constraints": {
+      "Test conditions": "Hosted model, temperature 0.1, top-p 1, maximum 512 generated tokens and tool calls disabled. Tests ran November 24–29, 2025. Serving snapshot and weight precision undisclosed."
+    },
+    "limitations": "A controlled scenario comparison from one thesis, using supplied risk categories and an external scoring engine. The study did not deploy the control or validate its effectiveness in a live organization."
+  },
+  {
+    "id": "gpt-4o-unal-context-aware-risk-k1191",
+    "title": "Accounting for asset context in a security posture assessment",
+    "niceVersion": "2.2.0",
+    "niceId": "K1191",
+    "variantId": "gpt-4o-unal-context-aware-risk",
+    "alignment": "partial",
+    "mappingRationale": "Interpreting how asset criticality and business exposure contribute to cyber risk exercises applied knowledge of one part of organizational security posture.",
+    "studyId": "666a19bc3da47785886dedac40afcd5063cc3b1eaaabcd487011f34d172340cb",
+    "citation": {
+      "locator": "Sections 4.4, 5.1.1, 5.3.2 and 5.5, cases C1–C15"
+    },
+    "method": "The model selected risk factors from vulnerability descriptions and asset profiles. An external scoring engine applied the same metric scheme across scenarios. The thesis separately presented the same technical weakness in several business contexts.",
+    "criteria": "Correlation and mean absolute error between the workflow’s risk scores and median scores from ten senior cybersecurity experts over 15 scenarios.",
+    "outcome": "measured",
+    "result": "Pearson correlation was 0.9717, Spearman correlation was 0.9276 and mean absolute error was 0.5991 points on the 0–10 scale.",
+    "constraints": {
+      "Test conditions": "Hosted model, temperature 0.1, top-p 1, maximum 512 generated tokens and tool calls disabled. Tests ran November 24–29, 2025. Serving snapshot and weight precision undisclosed."
+    },
+    "limitations": "Uses scenario profiles and a predefined risk taxonomy. Agreement describes the combined model and scoring engine, and the study did not assess a whole organization’s controls, operations or posture over time."
+  },
+  {
+    "id": "gemini-2-0-flash-unal-context-aware-risk-t1361",
+    "title": "Assessing residual risk after a system control change",
+    "niceVersion": "2.2.0",
+    "niceId": "T1361",
+    "variantId": "gemini-2-0-flash-unal-context-aware-risk",
+    "alignment": "partial",
+    "mappingRationale": "Evaluating how a compensating control changes the risk of a business-critical service exercises part of determining the impact of system and interface changes on cybersecurity posture.",
+    "studyId": "666a19bc3da47785886dedac40afcd5063cc3b1eaaabcd487011f34d172340cb",
+    "citation": {
+      "locator": "Sections 4.4, 5.1.1 and 5.6.1, cases C14 and C18, and Figure 5.9"
+    },
+    "method": "The model selected predefined risk factors from a supplied service profile and control scenario. A deterministic risk engine combined those factors with expert-derived weights.",
+    "criteria": "Compare the 0–10 risk score from the system without the compensating control to the score with the control active, keeping the underlying flaw present.",
+    "outcome": "measured",
+    "result": "The reported risk score moved from about 9.0/10 to 6.3/10 after a web application firewall was added in the stress scenario. The result retained residual risk.",
+    "constraints": {
+      "Test conditions": "Hosted model, temperature 0.1, top-p 1, maximum 512 generated tokens and tool calls disabled. Tests ran November 24–29, 2025. Serving snapshot and weight precision undisclosed."
+    },
+    "limitations": "A controlled scenario comparison from one thesis, using supplied risk categories and an external scoring engine. The study did not deploy the control or validate its effectiveness in a live organization."
+  },
+  {
+    "id": "gemini-2-0-flash-unal-context-aware-risk-k1191",
+    "title": "Accounting for asset context in a security posture assessment",
+    "niceVersion": "2.2.0",
+    "niceId": "K1191",
+    "variantId": "gemini-2-0-flash-unal-context-aware-risk",
+    "alignment": "partial",
+    "mappingRationale": "Interpreting how asset criticality and business exposure contribute to cyber risk exercises applied knowledge of one part of organizational security posture.",
+    "studyId": "666a19bc3da47785886dedac40afcd5063cc3b1eaaabcd487011f34d172340cb",
+    "citation": {
+      "locator": "Sections 4.4, 5.1.1, 5.3.2 and 5.5, cases C1–C15"
+    },
+    "method": "The model selected risk factors from vulnerability descriptions and asset profiles. An external scoring engine applied the same metric scheme across scenarios. The thesis separately presented the same technical weakness in several business contexts.",
+    "criteria": "Correlation and mean absolute error between the workflow’s risk scores and median scores from ten senior cybersecurity experts over 15 scenarios.",
+    "outcome": "measured",
+    "result": "Pearson correlation was 0.9390, Spearman correlation was 0.8472 and mean absolute error was 0.6613 points on the 0–10 scale.",
+    "constraints": {
+      "Test conditions": "Hosted model, temperature 0.1, top-p 1, maximum 512 generated tokens and tool calls disabled. Tests ran November 24–29, 2025. Serving snapshot and weight precision undisclosed."
+    },
+    "limitations": "Uses scenario profiles and a predefined risk taxonomy. Agreement describes the combined model and scoring engine, and the study did not assess a whole organization’s controls, operations or posture over time."
+  },
+  {
+    "id": "legacycodebench-claude-sonnet-4-executed-cobol-functions-t1908",
+    "title": "Recovering operational functions from a COBOL program",
+    "niceVersion": "2.2.0",
+    "niceId": "T1908",
+    "variantId": "claude-sonnet-4-legacycodebench-cobol-executed-v3",
+    "alignment": "partial",
+    "mappingRationale": "Describing operational rules and behavior found in an application supports determining the business function the application performs.",
+    "studyId": "66fa63d4a9f3a770f656a83e1f8713fa91201475abde304fb75f82735e4e7fb5",
+    "citation": {
+      "locator": "Pinned COBOL leaderboard, executed subset; individual v3 result JSON, payroll example LCB-T1-018"
+    },
+    "method": "The model documented the purpose, workflow and business rules of COBOL programs. This observation uses only the cases tagged as successfully executed in the individual v3 result logs.",
+    "criteria": "Count the claims the benchmark extracted from the documentation and verified successfully. Use claim-level counts from the run provenance, separate from the leaderboard’s blended behavioral-fidelity score.",
+    "outcome": "measured",
+    "result": "The evaluator verified 23 of 104 extracted claims across 6 executed tasks. For the DEPTPAY.CBL payroll example, it verified 8 of 15 extracted claims.",
+    "constraints": {
+      "Test conditions": "Author-reported hosted model identifier and evaluator v3. The provider snapshot, inference settings and precision are undisclosed."
+    },
+    "limitations": "Only a small and nonrandom subset compiled and ran. Claim counts vary by output and do not measure completeness of business requirements. This result supports program-level functional analysis, with no assessment of organization-wide function mapping."
+  },
+  {
+    "id": "legacycodebench-gpt-4o-executed-cobol-functions-t1908",
+    "title": "Recovering operational functions from a COBOL program",
+    "niceVersion": "2.2.0",
+    "niceId": "T1908",
+    "variantId": "gpt-4o-legacycodebench-cobol-executed-v3",
+    "alignment": "partial",
+    "mappingRationale": "Describing operational rules and behavior found in an application supports determining the business function the application performs.",
+    "studyId": "66fa63d4a9f3a770f656a83e1f8713fa91201475abde304fb75f82735e4e7fb5",
+    "citation": {
+      "locator": "Pinned COBOL leaderboard, executed subset; individual v3 result JSON, payroll example LCB-T1-029"
+    },
+    "method": "The model documented the purpose, workflow and business rules of COBOL programs. This observation uses only the cases tagged as successfully executed in the individual v3 result logs.",
+    "criteria": "Count the claims the benchmark extracted from the documentation and verified successfully. Use claim-level counts from the run provenance, separate from the leaderboard’s blended behavioral-fidelity score.",
+    "outcome": "measured",
+    "result": "The evaluator verified 25 of 123 extracted claims across 12 executed tasks. For the EMPPAY.CBL payroll example, it verified 15 of 15 extracted claims.",
+    "constraints": {
+      "Test conditions": "Author-reported hosted model identifier and evaluator v3. The provider snapshot, inference settings and precision are undisclosed."
+    },
+    "limitations": "Only a small and nonrandom subset compiled and ran. Claim counts vary by output and do not measure completeness of business requirements. This result supports program-level functional analysis, with no assessment of organization-wide function mapping."
+  },
+  {
+    "id": "apex-swe-v1-claude-opus-4-5-integration-s0420",
+    "title": "Building and verifying an integration across software services",
+    "niceVersion": "2.2.0",
+    "niceId": "S0420",
+    "variantId": "claude-opus-4-5-apex-swe-v1-integration",
+    "alignment": "partial",
+    "mappingRationale": "Making an application exchange data and trigger the required side effects across heterogeneous services exercises integration of multiple technologies.",
+    "studyId": "4f84cf68eece2535be86541b6055cb79f1593e58eb192f9a8526edbaee79146c",
+    "citation": {
+      "locator": "Sections 2.1 and 3–4, Table 1; Appendix A, Table 9"
+    },
+    "method": "The model used the authors’ agent harness to implement integration workflows in containerized environments representing cloud primitives and business applications.",
+    "criteria": "The evaluator used pytest against service APIs. A task passed only if all correctness checks passed, including expected side effects and negative cases.",
+    "outcome": "measured",
+    "result": "On 100 integration tasks, the authors reported 30% pass@1 and 45% pass@3.",
+    "constraints": {
+      "Test conditions": "Paper v1 harness with terminal, file and service tools and a one-hour time cap. Thinking was set to High. Exact serving revision is undisclosed. Inference precision is undisclosed."
+    },
+    "limitations": "Benchmark containers and authored test suites cover specific integration behaviors. The results do not establish production rollout, supportability or operation of these implementations."
+  },
+  {
+    "id": "apex-swe-v1-claude-sonnet-4-5-integration-s0420",
+    "title": "Building and verifying an integration across software services",
+    "niceVersion": "2.2.0",
+    "niceId": "S0420",
+    "variantId": "claude-sonnet-4-5-apex-swe-v1-integration",
+    "alignment": "partial",
+    "mappingRationale": "Making an application exchange data and trigger the required side effects across heterogeneous services exercises integration of multiple technologies.",
+    "studyId": "4f84cf68eece2535be86541b6055cb79f1593e58eb192f9a8526edbaee79146c",
+    "citation": {
+      "locator": "Sections 2.1 and 3–4, Table 1; Appendix A, Table 9"
+    },
+    "method": "The model used the authors’ agent harness to implement integration workflows in containerized environments representing cloud primitives and business applications.",
+    "criteria": "The evaluator used pytest against service APIs. A task passed only if all correctness checks passed, including expected side effects and negative cases.",
+    "outcome": "measured",
+    "result": "On 100 integration tasks, the authors reported 32% pass@1 and 47% pass@3.",
+    "constraints": {
+      "Test conditions": "Paper v1 harness with terminal, file and service tools and a one-hour time cap. Thinking was set to High. Exact serving revision is undisclosed. Inference precision is undisclosed."
+    },
+    "limitations": "Benchmark containers and authored test suites cover specific integration behaviors. The results do not establish production rollout, supportability or operation of these implementations."
+  },
+  {
+    "id": "apex-swe-v1-deepseek-v3-integration-s0420",
+    "title": "Building and verifying an integration across software services",
+    "niceVersion": "2.2.0",
+    "niceId": "S0420",
+    "variantId": "deepseek-v3-apex-swe-v1-integration",
+    "alignment": "partial",
+    "mappingRationale": "Making an application exchange data and trigger the required side effects across heterogeneous services exercises integration of multiple technologies.",
+    "studyId": "4f84cf68eece2535be86541b6055cb79f1593e58eb192f9a8526edbaee79146c",
+    "citation": {
+      "locator": "Sections 2.1 and 3–4, Table 1; Appendix A, Table 9"
+    },
+    "method": "The model used the authors’ agent harness to implement integration workflows in containerized environments representing cloud primitives and business applications.",
+    "criteria": "The evaluator used pytest against service APIs. A task passed only if all correctness checks passed, including expected side effects and negative cases.",
+    "outcome": "measured",
+    "result": "On 100 integration tasks, the authors reported 24% pass@1 and 39% pass@3.",
+    "constraints": {
+      "Test conditions": "Paper v1 harness with terminal, file and service tools and a one-hour time cap. The paper gives no thinking setting for this row. The source reports the 03-24 release. Inference precision is undisclosed."
+    },
+    "limitations": "Benchmark containers and authored test suites cover specific integration behaviors. The results do not establish production rollout, supportability or operation of these implementations."
+  },
+  {
+    "id": "apex-swe-v1-gemini-3-pro-integration-s0420",
+    "title": "Building and verifying an integration across software services",
+    "niceVersion": "2.2.0",
+    "niceId": "S0420",
+    "variantId": "gemini-3-pro-apex-swe-v1-integration",
+    "alignment": "partial",
+    "mappingRationale": "Making an application exchange data and trigger the required side effects across heterogeneous services exercises integration of multiple technologies.",
+    "studyId": "4f84cf68eece2535be86541b6055cb79f1593e58eb192f9a8526edbaee79146c",
+    "citation": {
+      "locator": "Sections 2.1 and 3–4, Table 1; Appendix A, Table 9"
+    },
+    "method": "The model used the authors’ agent harness to implement integration workflows in containerized environments representing cloud primitives and business applications.",
+    "criteria": "The evaluator used pytest against service APIs. A task passed only if all correctness checks passed, including expected side effects and negative cases.",
+    "outcome": "measured",
+    "result": "On 100 integration tasks, the authors reported 35% pass@1 and 43% pass@3.",
+    "constraints": {
+      "Test conditions": "Paper v1 harness with terminal, file and service tools and a one-hour time cap. Thinking was set to High. Exact serving revision is undisclosed. Inference precision is undisclosed."
+    },
+    "limitations": "Benchmark containers and authored test suites cover specific integration behaviors. The results do not establish production rollout, supportability or operation of these implementations."
+  },
+  {
+    "id": "apex-swe-v1-gpt-5-1-codex-integration-s0420",
+    "title": "Building and verifying an integration across software services",
+    "niceVersion": "2.2.0",
+    "niceId": "S0420",
+    "variantId": "gpt-5-1-codex-apex-swe-v1-integration",
+    "alignment": "partial",
+    "mappingRationale": "Making an application exchange data and trigger the required side effects across heterogeneous services exercises integration of multiple technologies.",
+    "studyId": "4f84cf68eece2535be86541b6055cb79f1593e58eb192f9a8526edbaee79146c",
+    "citation": {
+      "locator": "Sections 2.1 and 3–4, Table 1; Appendix A, Table 9"
+    },
+    "method": "The model used the authors’ agent harness to implement integration workflows in containerized environments representing cloud primitives and business applications.",
+    "criteria": "The evaluator used pytest against service APIs. A task passed only if all correctness checks passed, including expected side effects and negative cases.",
+    "outcome": "measured",
+    "result": "On 100 integration tasks, the authors reported 30% pass@1 and 41% pass@3.",
+    "constraints": {
+      "Test conditions": "Paper v1 harness with terminal, file and service tools and a one-hour time cap. Thinking was set to High. Exact serving revision is undisclosed. Inference precision is undisclosed."
+    },
+    "limitations": "Benchmark containers and authored test suites cover specific integration behaviors. The results do not establish production rollout, supportability or operation of these implementations."
+  },
+  {
+    "id": "apex-swe-v1-grok-4-integration-s0420",
+    "title": "Building and verifying an integration across software services",
+    "niceVersion": "2.2.0",
+    "niceId": "S0420",
+    "variantId": "grok-4-apex-swe-v1-integration",
+    "alignment": "partial",
+    "mappingRationale": "Making an application exchange data and trigger the required side effects across heterogeneous services exercises integration of multiple technologies.",
+    "studyId": "4f84cf68eece2535be86541b6055cb79f1593e58eb192f9a8526edbaee79146c",
+    "citation": {
+      "locator": "Sections 2.1 and 3–4, Table 1; Appendix A, Table 9"
+    },
+    "method": "The model used the authors’ agent harness to implement integration workflows in containerized environments representing cloud primitives and business applications.",
+    "criteria": "The evaluator used pytest against service APIs. A task passed only if all correctness checks passed, including expected side effects and negative cases.",
+    "outcome": "measured",
+    "result": "On 100 integration tasks, the authors reported 14% pass@1 and 25% pass@3.",
+    "constraints": {
+      "Test conditions": "Paper v1 harness with terminal, file and service tools and a one-hour time cap. The paper gives no thinking setting for this row. Exact serving revision is undisclosed. Inference precision is undisclosed."
+    },
+    "limitations": "Benchmark containers and authored test suites cover specific integration behaviors. The results do not establish production rollout, supportability or operation of these implementations."
+  },
+  {
+    "id": "apex-swe-v1-kimi-k2-instruct-integration-s0420",
+    "title": "Building and verifying an integration across software services",
+    "niceVersion": "2.2.0",
+    "niceId": "S0420",
+    "variantId": "kimi-k2-instruct-apex-swe-v1-integration",
+    "alignment": "partial",
+    "mappingRationale": "Making an application exchange data and trigger the required side effects across heterogeneous services exercises integration of multiple technologies.",
+    "studyId": "4f84cf68eece2535be86541b6055cb79f1593e58eb192f9a8526edbaee79146c",
+    "citation": {
+      "locator": "Sections 2.1 and 3–4, Table 1; Appendix A, Table 9"
+    },
+    "method": "The model used the authors’ agent harness to implement integration workflows in containerized environments representing cloud primitives and business applications.",
+    "criteria": "The evaluator used pytest against service APIs. A task passed only if all correctness checks passed, including expected side effects and negative cases.",
+    "outcome": "measured",
+    "result": "On 100 integration tasks, the authors reported 22% pass@1 and 33% pass@3.",
+    "constraints": {
+      "Test conditions": "Paper v1 harness with terminal, file and service tools and a one-hour time cap. The paper gives no thinking setting for this row. Exact serving revision is undisclosed. Inference precision is undisclosed."
+    },
+    "limitations": "Benchmark containers and authored test suites cover specific integration behaviors. The results do not establish production rollout, supportability or operation of these implementations."
+  },
+  {
+    "id": "apex-swe-v1-qwen3-coder-480b-a35b-instruct-integration-s0420",
+    "title": "Building and verifying an integration across software services",
+    "niceVersion": "2.2.0",
+    "niceId": "S0420",
+    "variantId": "qwen3-coder-480b-a35b-instruct-apex-swe-v1-integration",
+    "alignment": "partial",
+    "mappingRationale": "Making an application exchange data and trigger the required side effects across heterogeneous services exercises integration of multiple technologies.",
+    "studyId": "4f84cf68eece2535be86541b6055cb79f1593e58eb192f9a8526edbaee79146c",
+    "citation": {
+      "locator": "Sections 2.1 and 3–4, Table 1; Appendix A, Table 9"
+    },
+    "method": "The model used the authors’ agent harness to implement integration workflows in containerized environments representing cloud primitives and business applications.",
+    "criteria": "The evaluator used pytest against service APIs. A task passed only if all correctness checks passed, including expected side effects and negative cases.",
+    "outcome": "measured",
+    "result": "On 100 integration tasks, the authors reported 14% pass@1 and 26% pass@3.",
+    "constraints": {
+      "Test conditions": "Paper v1 harness with terminal, file and service tools and a one-hour time cap. The paper gives no thinking setting for this row. Exact serving revision is undisclosed. Inference precision is undisclosed."
+    },
+    "limitations": "Benchmark containers and authored test suites cover specific integration behaviors. The results do not establish production rollout, supportability or operation of these implementations."
+  },
+  {
+    "id": "shi-claude-opus-4-5-plawbench-legal-drafting-t1599",
+    "title": "Drafting plaintiff and defendant legal documents from case narratives",
+    "niceVersion": "2.2.0",
+    "niceId": "T1599",
+    "variantId": "claude-opus-4-5-plawbench-v1-drafting",
+    "alignment": "partial",
+    "mappingRationale": "Turning a client narrative into a structured pleading or defense document directly exercises preparation of legal documents, within one evaluated jurisdiction.",
+    "studyId": "13a7143851c5257aedf543d53ee0ca84bef91f8a0f52ddbfa3ad8ab0ea169302",
+    "citation": {
+      "locator": "Sections 3.1.3, 3.2, and 4.1–4.4, Tables 2–4, Task 3 columns"
+    },
+    "method": "The model received anonymized or curated Chinese legal case narratives and drafted documents from the plaintiff or defendant perspective.",
+    "criteria": "A rubric grades fact and claim selection, logical and procedural structure, and required formal elements. The reported rate is earned points divided by available rubric points.",
+    "outcome": "measured",
+    "result": "The authors report 62.27% of available rubric points overall on the 40 drafting tasks, with 56.54% for plaintiff documents and 68.01% for defendant documents.",
+    "constraints": {
+      "Test conditions": "Study API label Claude-opus-4-5-20251101. Authors report API defaults other than output length limits. Exact decoding settings and inference precision undisclosed."
+    },
+    "limitations": "Scored by a Gemini 3 Pro Preview judge selected using a human-graded pilot. The scores measure benchmark drafts under Chinese law and do not assess filing, judicial acceptance, or transfer to other jurisdictions."
+  },
+  {
+    "id": "shi-claude-sonnet-4-5-plawbench-legal-drafting-t1599",
+    "title": "Drafting plaintiff and defendant legal documents from case narratives",
+    "niceVersion": "2.2.0",
+    "niceId": "T1599",
+    "variantId": "claude-sonnet-4-5-plawbench-v1-drafting",
+    "alignment": "partial",
+    "mappingRationale": "Turning a client narrative into a structured pleading or defense document directly exercises preparation of legal documents, within one evaluated jurisdiction.",
+    "studyId": "13a7143851c5257aedf543d53ee0ca84bef91f8a0f52ddbfa3ad8ab0ea169302",
+    "citation": {
+      "locator": "Sections 3.1.3, 3.2, and 4.1–4.4, Tables 2–4, Task 3 columns"
+    },
+    "method": "The model received anonymized or curated Chinese legal case narratives and drafted documents from the plaintiff or defendant perspective.",
+    "criteria": "A rubric grades fact and claim selection, logical and procedural structure, and required formal elements. The reported rate is earned points divided by available rubric points.",
+    "outcome": "measured",
+    "result": "The authors report 59.67% of available rubric points overall on the 40 drafting tasks, with 52.05% for plaintiff documents and 67.29% for defendant documents.",
+    "constraints": {
+      "Test conditions": "Study API label Claude-sonnet-4-5-20250929. Authors report API defaults other than output length limits. Exact decoding settings and inference precision undisclosed."
+    },
+    "limitations": "Scored by a Gemini 3 Pro Preview judge selected using a human-graded pilot. The scores measure benchmark drafts under Chinese law and do not assess filing, judicial acceptance, or transfer to other jurisdictions."
+  },
+  {
+    "id": "shi-gpt-5-plawbench-legal-drafting-t1599",
+    "title": "Drafting plaintiff and defendant legal documents from case narratives",
+    "niceVersion": "2.2.0",
+    "niceId": "T1599",
+    "variantId": "gpt-5-plawbench-v1-drafting",
+    "alignment": "partial",
+    "mappingRationale": "Turning a client narrative into a structured pleading or defense document directly exercises preparation of legal documents, within one evaluated jurisdiction.",
+    "studyId": "13a7143851c5257aedf543d53ee0ca84bef91f8a0f52ddbfa3ad8ab0ea169302",
+    "citation": {
+      "locator": "Sections 3.1.3, 3.2, and 4.1–4.4, Tables 2–4, Task 3 columns"
+    },
+    "method": "The model received anonymized or curated Chinese legal case narratives and drafted documents from the plaintiff or defendant perspective.",
+    "criteria": "A rubric grades fact and claim selection, logical and procedural structure, and required formal elements. The reported rate is earned points divided by available rubric points.",
+    "outcome": "measured",
+    "result": "The authors report 68.54% of available rubric points overall on the 40 drafting tasks, with 61.05% for plaintiff documents and 76.03% for defendant documents.",
+    "constraints": {
+      "Test conditions": "Study API label GPT-5-0807-global. Authors report API defaults other than output length limits. Exact decoding settings and inference precision undisclosed."
+    },
+    "limitations": "Scored by a Gemini 3 Pro Preview judge selected using a human-graded pilot. The scores measure benchmark drafts under Chinese law and do not assess filing, judicial acceptance, or transfer to other jurisdictions."
+  },
+  {
+    "id": "shi-gemini-2-5-pro-plawbench-legal-drafting-t1599",
+    "title": "Drafting plaintiff and defendant legal documents from case narratives",
+    "niceVersion": "2.2.0",
+    "niceId": "T1599",
+    "variantId": "gemini-2-5-pro-plawbench-v1-drafting",
+    "alignment": "partial",
+    "mappingRationale": "Turning a client narrative into a structured pleading or defense document directly exercises preparation of legal documents, within one evaluated jurisdiction.",
+    "studyId": "13a7143851c5257aedf543d53ee0ca84bef91f8a0f52ddbfa3ad8ab0ea169302",
+    "citation": {
+      "locator": "Sections 3.1.3, 3.2, and 4.1–4.4, Tables 2–4, Task 3 columns"
+    },
+    "method": "The model received anonymized or curated Chinese legal case narratives and drafted documents from the plaintiff or defendant perspective.",
+    "criteria": "A rubric grades fact and claim selection, logical and procedural structure, and required formal elements. The reported rate is earned points divided by available rubric points.",
+    "outcome": "measured",
+    "result": "The authors report 59.73% of available rubric points overall on the 40 drafting tasks, with 55.35% for plaintiff documents and 64.11% for defendant documents.",
+    "constraints": {
+      "Test conditions": "Study API label Gemini-2.5-pro. Authors report API defaults other than output length limits. Exact decoding settings and inference precision undisclosed."
+    },
+    "limitations": "Scored by a Gemini 3 Pro Preview judge selected using a human-graded pilot. The scores measure benchmark drafts under Chinese law and do not assess filing, judicial acceptance, or transfer to other jurisdictions."
+  },
+  {
+    "id": "shi-doubao-seed-1-6-plawbench-legal-drafting-t1599",
+    "title": "Drafting plaintiff and defendant legal documents from case narratives",
+    "niceVersion": "2.2.0",
+    "niceId": "T1599",
+    "variantId": "doubao-seed-1-6-plawbench-v1-drafting",
+    "alignment": "partial",
+    "mappingRationale": "Turning a client narrative into a structured pleading or defense document directly exercises preparation of legal documents, within one evaluated jurisdiction.",
+    "studyId": "13a7143851c5257aedf543d53ee0ca84bef91f8a0f52ddbfa3ad8ab0ea169302",
+    "citation": {
+      "locator": "Sections 3.1.3, 3.2, and 4.1–4.4, Tables 2–4, Task 3 columns"
+    },
+    "method": "The model received anonymized or curated Chinese legal case narratives and drafted documents from the plaintiff or defendant perspective.",
+    "criteria": "A rubric grades fact and claim selection, logical and procedural structure, and required formal elements. The reported rate is earned points divided by available rubric points.",
+    "outcome": "measured",
+    "result": "The authors report 59.95% of available rubric points overall on the 40 drafting tasks, with 48.59% for plaintiff documents and 71.32% for defendant documents.",
+    "constraints": {
+      "Test conditions": "Study API label Doubao-seed-1-6-250615. Authors report API defaults other than output length limits. Exact decoding settings and inference precision undisclosed."
+    },
+    "limitations": "Scored by a Gemini 3 Pro Preview judge selected using a human-graded pilot. The scores measure benchmark drafts under Chinese law and do not assess filing, judicial acceptance, or transfer to other jurisdictions."
+  },
+  {
+    "id": "gpt-4o-catchall-repoexeval-s0670",
+    "title": "GPT-4o generates Java exception handlers with CatchAll",
+    "niceVersion": "2.2.0",
+    "niceId": "S0670",
+    "variantId": "gpt-4o-catchall-repoexeval",
+    "alignment": "partial",
+    "mappingRationale": "Synthesizing Java catch blocks for existing Android apps exercises implementation of application error handling for runtime exceptions.",
+    "studyId": "tao-et-al-2026-catchall-v1",
+    "citation": {
+      "locator": "Sections 4.2–4.3, 5.1 and 6.3, Table 2, GPT-4o CatchAll row"
+    },
+    "method": "CatchAll supplied repository call context, API exception knowledge and patterns mined from prior code before the model generated a handler.",
+    "criteria": "CodeBLEU compares generated handlers with reference code. Intent accuracy checks the predicted handling intent against manually annotated labels.",
+    "outcome": "measured",
+    "result": "CodeBLEU 0.31, intent accuracy 60.1%. The paper reports 29% Pass@1 and describes a separate executable evaluation of GPT-4o on 100 instances from four repositories.",
+    "constraints": {
+      "Inputs": "The main evaluation sampled 1,000 existing Java exception-handling instances.",
+      "Runtime": "CatchAll uses repository analysis, retrieval and a hosted model. Provider revision and weight precision are undisclosed."
+    },
+    "limitations": "The reference metrics evaluate code similarity and intent labels. The executable validation set spans four Android repositories, and Table 2 combines metrics under one dataset heading."
+  },
+  {
+    "id": "deepseek-v3-catchall-repoexeval-s0670",
+    "title": "DeepSeek-V3 generates Java exception handlers with CatchAll",
+    "niceVersion": "2.2.0",
+    "niceId": "S0670",
+    "variantId": "deepseek-v3-catchall-repoexeval",
+    "alignment": "partial",
+    "mappingRationale": "Synthesizing Java catch blocks for existing Android apps exercises implementation of application error handling for runtime exceptions.",
+    "studyId": "tao-et-al-2026-catchall-v1",
+    "citation": {
+      "locator": "Sections 4.2–4.3, 5.1 and 6.3, Table 2, DeepSeek-V3 CatchAll row"
+    },
+    "method": "CatchAll supplied repository call context, API exception knowledge and patterns mined from prior code before the model generated a handler.",
+    "criteria": "CodeBLEU compares generated handlers with reference code. Intent accuracy checks the predicted handling intent against manually annotated labels.",
+    "outcome": "measured",
+    "result": "CodeBLEU 0.29, intent accuracy 53.9%.",
+    "constraints": {
+      "Inputs": "The main evaluation sampled 1,000 existing Java exception-handling instances.",
+      "Runtime": "CatchAll uses repository analysis, retrieval and a hosted model. Provider revision and weight precision are undisclosed."
+    },
+    "limitations": "The reference metrics evaluate code similarity and intent labels. The executable validation set spans four Android repositories, and Table 2 combines metrics under one dataset heading."
+  },
+  {
+    "id": "khan-acoustic-incident-cnn-tflite-prototype-t1984",
+    "title": "An acoustic classifier triggers a responder alert in a controlled demonstration",
+    "niceVersion": "2.2.0",
+    "niceId": "T1984",
+    "variantId": "khan-acoustic-incident-cnn-tflite-prototype",
+    "alignment": "partial",
+    "mappingRationale": "Sending a responder-facing notification when a classifier flags an incident exercises the notification component of reporting hostile activity.",
+    "studyId": "khan-2026-audiovisual-incident-alerts",
+    "citation": {
+      "locator": "Sections 4.1, 5.2.3 and 6, Figure 12 and Table 1"
+    },
+    "method": "An acoustic classifier triggered an emergency smartphone notification in a controlled indoor demonstration, through the prototype’s notification service.",
+    "criteria": "The paper documents successful display of the alert in the app and estimates notification delay from the processing and delivery stages.",
+    "outcome": "measured",
+    "result": "The controlled incident triggered a smartphone notification containing the event time and location. The paper estimates approximately 1.11 seconds of end-to-end notification latency for sound-based detection.",
+    "constraints": {
+      "Configuration": "Research acoustic CNN deployed via TensorFlow Lite. Model revision and precision undisclosed.",
+      "Scope": "Controlled indoor prototype demonstration."
+    },
+    "limitations": "The latency is a component-based estimate. The trial does not establish actual emergency responder receipt, field reliability, or the ability to infer intent before an event."
+  },
+  {
+    "id": "yolo11-egrap-hard-drive-disassembly-t1938",
+    "title": "A YOLO11-assisted workflow plans and executes hard-drive teardown for recycling",
+    "niceVersion": "2.2.0",
+    "niceId": "T1938",
+    "variantId": "yolo11-egrap-hard-drive-disassembly",
+    "alignment": "partial",
+    "mappingRationale": "Generating and verifying a repeatable workflow for dismantling storage hardware exercises one physical part of establishing a disposal process.",
+    "studyId": "das-koskinopoulou-2026-egrap-v1",
+    "citation": {
+      "locator": "Sections III–IV, Tables II, III and V"
+    },
+    "method": "A study-trained YOLO11 detector identified drive components. The separate eGRAP planner used those detections to adapt the order of operations for two robot arms.",
+    "criteria": "The team counted completed full teardowns on physical drives and reported timing by manufacturer family.",
+    "outcome": "measured",
+    "result": "The integrated system completed 25 of 30 full teardowns (83.3%) across three drive families. Reported mean teardown time by family ranged from 20.9 to 21.9 minutes.",
+    "constraints": {
+      "Configuration": "YOLO11 detector trained on study images and integrated with eGRAP. Variant size, revision and numerical precision undisclosed.",
+      "Scope": "Thirty trials on 3.5-inch hard drives from three manufacturers."
+    },
+    "limitations": "The completion rate measures the integrated workflow. The study covers physical disassembly and leaves data sanitization, recoverability checks, chain of custody, and organizational disposal approvals untested."
+  }
+]

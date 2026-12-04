@@ -1,0 +1,458 @@
+[
+  {
+    "id": "decima-tpch-job-performance-s0675",
+    "title": "Reduce Spark job completion time through scheduling",
+    "niceVersion": "2.2.0",
+    "niceId": "S0675",
+    "variantId": "decima-spark-tpch-sigcomm",
+    "alignment": "partial",
+    "mappingRationale": "Changing a scheduler’s decisions to reduce workload completion time exercises optimization of system performance.",
+    "studyId": "95dad5c03d413f4038bdddbe37af18c70cfd36e1cac45a8072b69432406b492f",
+    "citation": {
+      "locator": "Section 7.2 and Figure 9(a), batched-arrival experiment."
+    },
+    "method": "The learned scheduler assigned Spark executors across benchmark jobs and was compared with several heuristics.",
+    "criteria": "Mean job completion time compared with the best tested heuristic over 100 batched experiments.",
+    "outcome": "measured",
+    "result": "Average job completion time was 21% lower than with optimized weighted fair scheduling, the closest heuristic.",
+    "constraints": {
+      "Workload": "Batches of 20 previously unseen TPC-H jobs sampled across six input sizes on a 25-node Spark cluster.",
+      "Setup": "Workload-specific learned policy. Exact fitted checkpoint and numerical precision undisclosed."
+    },
+    "limitations": "The result covers one workload generator, one cluster setup, and completion time as the objective."
+  },
+  {
+    "id": "fifty-512-fragment-recognition-s0475",
+    "title": "Recognize file types from unlabeled forensic fragments",
+    "niceVersion": "2.2.0",
+    "niceId": "S0475",
+    "variantId": "fifty-fft75-s1-512",
+    "alignment": "partial",
+    "mappingRationale": "Recognizing the type of an isolated file fragment is part of recognizing potentially relevant forensic data.",
+    "studyId": "65829eef46ccb1fa9d604d9bfa0a64e21ede2a54718bdba1ba23d82ea943315a",
+    "citation": {
+      "locator": "Section IV and Table III, scenario 1, all 75 classes."
+    },
+    "method": "The convolutional classifier assigned one of the benchmark file-type labels using raw fragment bytes.",
+    "criteria": "Top-label accuracy on the held-out fragment classification split.",
+    "outcome": "measured",
+    "result": "Accuracy 65.6% for 512-byte fragments across 75 file types.",
+    "constraints": {
+      "Data": "FFT-75, with an 80/10/10 block split described by the authors.",
+      "Setup": "512-byte closed-set model. Exact fitted revision and precision undisclosed."
+    },
+    "limitations": "Known file classes were supplied by the benchmark. It does not measure whether a fragment is relevant to a case or reconstruct whole files."
+  },
+  {
+    "id": "fifty-4096-fragment-recognition-s0475",
+    "title": "Recognize file types from unlabeled forensic fragments",
+    "niceVersion": "2.2.0",
+    "niceId": "S0475",
+    "variantId": "fifty-fft75-s1-4096",
+    "alignment": "partial",
+    "mappingRationale": "Recognizing the type of an isolated file fragment is part of recognizing potentially relevant forensic data.",
+    "studyId": "65829eef46ccb1fa9d604d9bfa0a64e21ede2a54718bdba1ba23d82ea943315a",
+    "citation": {
+      "locator": "Section IV and Table III, scenario 1, all 75 classes."
+    },
+    "method": "The convolutional classifier assigned one of the benchmark file-type labels using raw fragment bytes.",
+    "criteria": "Top-label accuracy on the held-out fragment classification split.",
+    "outcome": "measured",
+    "result": "Accuracy 77.5% for 4,096-byte fragments across 75 file types.",
+    "constraints": {
+      "Data": "FFT-75, with an 80/10/10 block split described by the authors.",
+      "Setup": "4,096-byte closed-set model. Exact fitted revision and precision undisclosed."
+    },
+    "limitations": "Known file classes were supplied by the benchmark. It does not measure whether a fragment is relevant to a case or reconstruct whole files."
+  },
+  {
+    "id": "fifty-photo-video-classification-s0603",
+    "title": "Identify photo and video file fragments",
+    "niceVersion": "2.2.0",
+    "niceId": "S0603",
+    "variantId": "fifty-fft75-s3-4096",
+    "alignment": "partial",
+    "mappingRationale": "Classifying fragment types across image and video media supports identification of forensic data.",
+    "studyId": "65829eef46ccb1fa9d604d9bfa0a64e21ede2a54718bdba1ba23d82ea943315a",
+    "citation": {
+      "locator": "Section IV and Table III, scenario 3, media-carver categories."
+    },
+    "method": "The classifier distinguished bitmap, raw photo, and video formats, with a shared label for all remaining types.",
+    "criteria": "Top-label accuracy on the held-out split for the 25-class setting.",
+    "outcome": "measured",
+    "result": "Accuracy 94.6% for 4,096-byte fragments.",
+    "constraints": {
+      "Data": "FFT-75 photo and video grouping: 24 individually represented formats plus other.",
+      "Setup": "Media-carver configuration. Exact fitted revision and numerical precision undisclosed."
+    },
+    "limitations": "The grouped evaluation addresses type identification. It does not measure whole-file recovery or searching complete devices."
+  },
+  {
+    "id": "ali-rx-mykarve-fragmented-jpeg-recovery-t2021",
+    "title": "Recover fragmented JPEG content from forensic challenge data",
+    "niceVersion": "2.2.0",
+    "niceId": "T2021",
+    "variantId": "rx-mykarve-elm-matlab-2017a",
+    "alignment": "partial",
+    "mappingRationale": "Carving image files and thumbnails with absent file system metadata is a measured instance of recovering file content that cannot be retrieved through normal file access.",
+    "studyId": "309afb5e8d38f6f44497bca9f56e91b0d21daff9c35dda026ebb111c6d593671",
+    "citation": {
+      "locator": "Sections 4 and 5, Tables 3–4, identification and content-based results."
+    },
+    "method": "An extreme learning machine identified JPEG clusters. The pipeline then matched and reassembled existing fragments using a separate genetic algorithm and JPEG structure checks.",
+    "criteria": "Reported cluster classification accuracy and images or thumbnails judged completely recovered.",
+    "outcome": "measured",
+    "result": "Cluster classification accuracy was 93.46% on DFRWS 2006 and 90.15% on DFRWS 2007. Section 5 reports two fully recovered JPEG files and 16 thumbnails in the 2007 content-based results, with other files remaining incomplete.",
+    "constraints": {
+      "Data": "DFRWS 2006 and 2007 challenge data, with a focus on bifragmented JPEG images and 512-byte cluster boundaries.",
+      "Setup": "RX_myKarve in MATLAB 2017a. Exact trained classifier artifact and numerical precision undisclosed."
+    },
+    "limitations": "Classification accuracy and reassembly outcomes measure different stages. The complete recovery results are the combined pipeline’s and are limited to tested JPEG fragmentation patterns."
+  },
+  {
+    "id": "baryannis-unrestricted-supplier-delivery-analysis-s0812",
+    "title": "Analyze late-delivery risk across a multi-tier supply chain",
+    "niceVersion": "2.2.0",
+    "niceId": "S0812",
+    "variantId": "baryannis-delivery-tree-unrestricted",
+    "alignment": "partial",
+    "mappingRationale": "Predicting delayed deliveries from supplier and order data exercises quantitative supply chain risk analysis.",
+    "studyId": "b109119ec049db97026c09557582219e919c795d82603549ae20cc6f7e185a4d",
+    "citation": {
+      "locator": "Sections 4.4 and 5.3, Table 4, 26-feature row."
+    },
+    "method": "The classifier was trained on labeled delivery records and evaluated on supplier-stratified held-out records.",
+    "criteria": "Average precision, F1 and recall for the delayed-delivery class.",
+    "outcome": "measured",
+    "result": "Average precision 0.693. F1 0.816. Recall 0.806.",
+    "constraints": {
+      "Data": "Real manufacturing deliveries from tier-two suppliers to one tier-one organization, collected over six years.",
+      "Setup": "Unrestricted tree, 26 features. The paper reports a 20% holdout within each supplier and stratified five-fold training cross-validation. Fitted model artifact and numerical precision undisclosed."
+    },
+    "limitations": "The scope is late deliveries in one manufacturing supply chain. The held-out records do not establish performance for unseen suppliers or later deployment periods."
+  },
+  {
+    "id": "baryannis-depth-six-supplier-delivery-analysis-s0812",
+    "title": "Analyze late-delivery risk across a multi-tier supply chain",
+    "niceVersion": "2.2.0",
+    "niceId": "S0812",
+    "variantId": "baryannis-delivery-tree-depth-six",
+    "alignment": "partial",
+    "mappingRationale": "Predicting delayed deliveries from supplier and order data exercises quantitative supply chain risk analysis.",
+    "studyId": "b109119ec049db97026c09557582219e919c795d82603549ae20cc6f7e185a4d",
+    "citation": {
+      "locator": "Sections 4.4 and 5.3, Table 5, 26-feature row."
+    },
+    "method": "The classifier was trained on labeled delivery records and evaluated on supplier-stratified held-out records.",
+    "criteria": "Average precision, F1 and recall for the delayed-delivery class.",
+    "outcome": "measured",
+    "result": "Average precision 0.516. F1 0.683. Recall 0.651.",
+    "constraints": {
+      "Data": "Real manufacturing deliveries from tier-two suppliers to one tier-one organization, collected over six years.",
+      "Setup": "Tree depth 6, at most 13 leaves, 26 features. The paper reports a 20% holdout within each supplier and stratified five-fold training cross-validation. Fitted model artifact and numerical precision undisclosed."
+    },
+    "limitations": "The scope is late deliveries in one manufacturing supply chain. The held-out records do not establish performance for unseen suppliers or later deployment periods."
+  },
+  {
+    "id": "jay-aurora-icml-mininet-k0737",
+    "title": "Aurora adapting a sender’s rate to changing link capacity",
+    "niceVersion": "2.2.0",
+    "niceId": "K0737",
+    "variantId": "jay-aurora-icml-mininet",
+    "alignment": "proxy",
+    "mappingRationale": "The rate-control behavior demonstrates a specific bandwidth management technique under measured conditions.",
+    "studyId": "b45d64d7ed919f12b4d7a957b0cbed84a0b933626ef55fa778e378a235bda411",
+    "citation": {
+      "locator": "Section 4.1, dynamic links, Figure 7"
+    },
+    "method": "The authors compared learned and conventional congestion controllers as the available link capacity changed over time.",
+    "criteria": "Comparison used average throughput and latency across repeated two-minute trials.",
+    "outcome": "measured",
+    "result": "Aurora averaged 4.2% higher throughput and 16% higher latency than Copa. Compared with PCC Vivace it averaged higher throughput and lower latency.",
+    "constraints": {
+      "Link": "Capacity changed every five seconds between 16 and 32 Mbps. At least five trials per method.",
+      "Model": "Exact checkpoint revision and quantization undisclosed."
+    },
+    "limitations": "This is an emulation of sender congestion control. The study evaluates one bandwidth management technique."
+  },
+  {
+    "id": "du-scanlon-forensic-decision-tree-metadata-classifier-t1324",
+    "title": "Forensic decision tree processing artifacts for relevance review",
+    "niceVersion": "2.2.0",
+    "niceId": "T1324",
+    "variantId": "du-scanlon-forensic-decision-tree-metadata-classifier",
+    "alignment": "partial",
+    "mappingRationale": "Processing extracted file and event metadata to flag relevant artifacts is one stage of digital evidence processing.",
+    "studyId": "3e7fc76b03497004a02cc2e9205395047418c068ea344f6a30a8fc86034920fc",
+    "citation": {
+      "locator": "Sections 3–4 and Table 3, positive-class results"
+    },
+    "method": "A supervised classifier used file metadata and associated events to identify artifacts marked as relevant.",
+    "criteria": "The study compared predicted relevance with held-out labels and reported precision, recall and F1 for the positive class.",
+    "outcome": "measured",
+    "result": "Precision, recall and F1 were 0.99, 1.00, 0.99 on dataset 1 and 1.00, 1.00, 1.00 on dataset 2.",
+    "constraints": {
+      "Dataset": "Two generated datasets with 42,326 and 55,296 total records before training/test splits.",
+      "Model": "Study-trained model. No checkpoint identifier or numerical precision disclosed."
+    },
+    "limitations": "The study uses controlled datasets with different class balances. Classification guides prioritization and does not verify evidence authenticity."
+  },
+  {
+    "id": "du-scanlon-forensic-naive-bayes-metadata-classifier-t1324",
+    "title": "Forensic Gaussian naive Bayes processing artifacts for relevance review",
+    "niceVersion": "2.2.0",
+    "niceId": "T1324",
+    "variantId": "du-scanlon-forensic-naive-bayes-metadata-classifier",
+    "alignment": "partial",
+    "mappingRationale": "Processing extracted file and event metadata to flag relevant artifacts is one stage of digital evidence processing.",
+    "studyId": "3e7fc76b03497004a02cc2e9205395047418c068ea344f6a30a8fc86034920fc",
+    "citation": {
+      "locator": "Sections 3–4 and Table 3, positive-class results"
+    },
+    "method": "A supervised classifier used file metadata and associated events to identify artifacts marked as relevant.",
+    "criteria": "The study compared predicted relevance with held-out labels and reported precision, recall and F1 for the positive class.",
+    "outcome": "measured",
+    "result": "Precision, recall and F1 were 0.16, 0.97, 0.27 on dataset 1 and 0.99, 1.00, 0.99 on dataset 2.",
+    "constraints": {
+      "Dataset": "Two generated datasets with 42,326 and 55,296 total records before training/test splits.",
+      "Model": "Study-trained model. No checkpoint identifier or numerical precision disclosed."
+    },
+    "limitations": "The study uses controlled datasets with different class balances. Classification guides prioritization and does not verify evidence authenticity."
+  },
+  {
+    "id": "du-scanlon-forensic-knn-metadata-classifier-t1324",
+    "title": "Forensic k-nearest neighbors processing artifacts for relevance review",
+    "niceVersion": "2.2.0",
+    "niceId": "T1324",
+    "variantId": "du-scanlon-forensic-knn-metadata-classifier",
+    "alignment": "partial",
+    "mappingRationale": "Processing extracted file and event metadata to flag relevant artifacts is one stage of digital evidence processing.",
+    "studyId": "3e7fc76b03497004a02cc2e9205395047418c068ea344f6a30a8fc86034920fc",
+    "citation": {
+      "locator": "Sections 3–4 and Table 3, positive-class results"
+    },
+    "method": "A supervised classifier used file metadata and associated events to identify artifacts marked as relevant.",
+    "criteria": "The study compared predicted relevance with held-out labels and reported precision, recall and F1 for the positive class.",
+    "outcome": "measured",
+    "result": "Precision, recall and F1 were 0.79, 0.71, 0.75 on dataset 1 and 1.00, 1.00, 1.00 on dataset 2.",
+    "constraints": {
+      "Dataset": "Two generated datasets with 42,326 and 55,296 total records before training/test splits.",
+      "Model": "Study-trained model. No checkpoint identifier or numerical precision disclosed."
+    },
+    "limitations": "The study uses controlled datasets with different class balances. Classification guides prioritization and does not verify evidence authenticity."
+  },
+  {
+    "id": "du-scanlon-forensic-svm-metadata-classifier-t1324",
+    "title": "Forensic support vector machine processing artifacts for relevance review",
+    "niceVersion": "2.2.0",
+    "niceId": "T1324",
+    "variantId": "du-scanlon-forensic-svm-metadata-classifier",
+    "alignment": "partial",
+    "mappingRationale": "Processing extracted file and event metadata to flag relevant artifacts is one stage of digital evidence processing.",
+    "studyId": "3e7fc76b03497004a02cc2e9205395047418c068ea344f6a30a8fc86034920fc",
+    "citation": {
+      "locator": "Sections 3–4 and Table 3, positive-class results"
+    },
+    "method": "A supervised classifier used file metadata and associated events to identify artifacts marked as relevant.",
+    "criteria": "The study compared predicted relevance with held-out labels and reported precision, recall and F1 for the positive class.",
+    "outcome": "measured",
+    "result": "Precision, recall and F1 were 0.82, 0.52, 0.64 on dataset 1 and 1.00, 1.00, 1.00 on dataset 2.",
+    "constraints": {
+      "Dataset": "Two generated datasets with 42,326 and 55,296 total records before training/test splits.",
+      "Model": "Study-trained model. No checkpoint identifier or numerical precision disclosed."
+    },
+    "limitations": "The study uses controlled datasets with different class balances. Classification guides prioritization and does not verify evidence authenticity."
+  },
+  {
+    "id": "du-scanlon-forensic-logistic-metadata-classifier-t1324",
+    "title": "Forensic logistic regression processing artifacts for relevance review",
+    "niceVersion": "2.2.0",
+    "niceId": "T1324",
+    "variantId": "du-scanlon-forensic-logistic-metadata-classifier",
+    "alignment": "partial",
+    "mappingRationale": "Processing extracted file and event metadata to flag relevant artifacts is one stage of digital evidence processing.",
+    "studyId": "3e7fc76b03497004a02cc2e9205395047418c068ea344f6a30a8fc86034920fc",
+    "citation": {
+      "locator": "Sections 3–4 and Table 3, positive-class results"
+    },
+    "method": "A supervised classifier used file metadata and associated events to identify artifacts marked as relevant.",
+    "criteria": "The study compared predicted relevance with held-out labels and reported precision, recall and F1 for the positive class.",
+    "outcome": "measured",
+    "result": "Precision, recall and F1 were 0.71, 0.67, 0.69 on dataset 1 and 0.99, 1.00, 0.99 on dataset 2.",
+    "constraints": {
+      "Dataset": "Two generated datasets with 42,326 and 55,296 total records before training/test splits.",
+      "Model": "Study-trained model. No checkpoint identifier or numerical precision disclosed."
+    },
+    "limitations": "The study uses controlled datasets with different class balances. Classification guides prioritization and does not verify evidence authenticity."
+  },
+  {
+    "id": "kapassa-sla-terms-t1465",
+    "title": "Collaborative filtering recommending service-level agreement terms",
+    "niceVersion": "2.2.0",
+    "niceId": "T1465",
+    "variantId": "kapassa-sla-recommender-elastic-proxy",
+    "alignment": "partial",
+    "mappingRationale": "Recommending measurable terms and producing an initial machine-readable SLA covers agreement definition during service onboarding.",
+    "studyId": "b0d43d34a744392897d64379021c50a282d8936ea98e7c6cf2713e99e267ebef",
+    "citation": {
+      "locator": "Sections 4–6, Tables 1–3 and Figure 11"
+    },
+    "method": "The generator used related customers’ historical service agreements and quality-of-service parameters to recommend terms for a network service.",
+    "criteria": "Demonstrate recommendation of service targets and generation of the associated WS-Agreement descriptor in the pilot case.",
+    "outcome": "measured",
+    "result": "The recommended template included 99% availability and 15 ms jitter. The similarity model’s highest reported match among three prior profiles was 82%.",
+    "constraints": {
+      "Scope": "One 5GTANGO pilot elastic proxy service and three prior customer SLA profiles. Software revision undisclosed."
+    },
+    "limitations": "The study demonstrated one generated template. Optimality across services and acceptance in live negotiations were outside the comparison."
+  },
+  {
+    "id": "schatter-redriss-staffing-t1057",
+    "title": "ReDRiSS choosing locations and staffing to sustain critical retail operations",
+    "niceVersion": "2.2.0",
+    "niceId": "T1057",
+    "variantId": "schatter-redriss-continuity-retail-staffing",
+    "alignment": "partial",
+    "mappingRationale": "Recommending how to redistribute staff and keep operations open covers a resource allocation decision in enterprise continuity operations.",
+    "studyId": "02c7caebbdfbb89386fb70947890ec90aa86a688db823656c34872ab474d86ce",
+    "citation": {
+      "locator": "Section 4, Tasks 6–7 and Table 4"
+    },
+    "method": "The system evaluated 45 staffing alternatives across 100 forecast-based and 200 hypothetical scenarios, with staffing availability and service throughput constraints.",
+    "criteria": "Rank operational alternatives using normalized regret and the retailer’s stated preferences.",
+    "outcome": "measured",
+    "result": "The three top-ranked allocations all included opening the additional store, which required shifting at least 55 staff to it. The best-ranked allocation had a reported regret-based score of 0.558.",
+    "constraints": {
+      "Scope": "One Berlin food retailer case with simulated pandemic-related staffing shortfalls. Python prototype revision undisclosed."
+    },
+    "limitations": "This was a planning and response simulation for one disruption category. It did not measure outcomes from operating an enterprise continuity program."
+  },
+  {
+    "id": "kapassa-sla-availability-target-t1125",
+    "title": "Kapassa et al. recommender proposing an availability target for a network service",
+    "niceVersion": "2.2.0",
+    "niceId": "T1125",
+    "variantId": "kapassa-sla-recommender-elastic-proxy",
+    "alignment": "partial",
+    "mappingRationale": "Producing a numerical availability target for a specific service exercises one part of defining system availability levels.",
+    "studyId": "b0d43d34a744392897d64379021c50a282d8936ea98e7c6cf2713e99e267ebef",
+    "citation": {
+      "locator": "Sections 4–6, Tables 1–3 and Figure 11"
+    },
+    "method": "The system used related customers’ agreements and quality-of-service inputs to recommend a target for an elastic proxy service.",
+    "criteria": "Demonstrate that the system proposes measurable targets and produces a service-level agreement template.",
+    "outcome": "measured",
+    "result": "The recommended template specified 99% availability, alongside 15 ms jitter. The highest reported match with a previous customer profile was 82%.",
+    "constraints": {
+      "Scope": "One 5GTANGO pilot service, three historical customer profiles. Software revision undisclosed."
+    },
+    "limitations": "The figures are proposed service targets from one case. Observed availability, enterprise-wide availability policy, and the best target for other services were outside the study."
+  },
+  {
+    "id": "elhabbash-slo-ml-service-capability-s0495",
+    "title": "SLO-ML matching cloud service capabilities against availability and capacity constraints",
+    "niceVersion": "2.2.0",
+    "niceId": "S0495",
+    "variantId": "elhabbash-slo-ml-service-selection-solveengine",
+    "alignment": "partial",
+    "mappingRationale": "Comparing service options with availability, consistency, performance, and cost objectives exercises assessment of asset capabilities and limitations.",
+    "studyId": "6e3252d0c8436def57ef0240b9aba4d95189d98553bae4d161aaecfbd678d0d9",
+    "citation": {
+      "locator": "Sections 4 and 5.1–5.3, Table 1 and Figures 5 and 7"
+    },
+    "method": "Twenty participants used the utility model and a manual comparison to select cloud services for progressively more constrained cases.",
+    "criteria": "Compare the utility of selected services with the optimal value under the study’s stated objectives.",
+    "outcome": "measured",
+    "result": "The model-assisted approach reached the study’s optimal selection score in all three cases, including the case with per-component uptime and bandwidth constraints and application-level uptime and cost limits.",
+    "constraints": {
+      "Scope": "Three variants of one cloud application case. The 20 participants were assessed using a defined catalog of candidate services."
+    },
+    "limitations": "The method relied on declared service information and the authors’ utility function. It did not independently measure live capacity or uptime."
+  },
+  {
+    "id": "chatzimparmpas-bn-ar-jquery-t1072",
+    "title": "Bayesian maintenance model estimating jQuery release timing and maintainability",
+    "niceVersion": "2.2.0",
+    "niceId": "T1072",
+    "variantId": "chatzimparmpas-maintenance-bn-ar-jquery",
+    "alignment": "partial",
+    "mappingRationale": "Estimating maintainability and release intervals provides inputs to planning software maintenance over the life cycle.",
+    "studyId": "fc512b42853e99155343bbecf0a06ec2e9ff49d9d830308fd9da5a1e4a375ef9",
+    "citation": {
+      "locator": "Table 8, jQuery rows, and Table 2 evaluation procedure"
+    },
+    "method": "The model inferred maintainability and time between releases from project history and software metrics.",
+    "criteria": "The most recent 30% of releases were tested against project measures using classification accuracy and mean magnitude relative error.",
+    "outcome": "measured",
+    "result": "Maintainability accuracy was 97.2% with 7.23% mean magnitude relative error. Release interval accuracy was 70.4% with 20.90% mean magnitude relative error.",
+    "constraints": {
+      "Dataset": "A model fitted to jQuery. The study evaluated five open-source projects separately.",
+      "Revision": "Fitted artifact revision undisclosed."
+    },
+    "limitations": "Release intervals are measured in calendar time. The experiment did not validate staffing levels, maintenance hours, or organization-specific support requirements."
+  },
+  {
+    "id": "wang-lo-qkd-four-intensity-mdi-k1357",
+    "title": "Selecting parameters for a symmetric quantum key distribution protocol",
+    "niceVersion": "2.2.0",
+    "niceId": "K1357",
+    "variantId": "wang-lo-qkd-four-intensity-mdi",
+    "alignment": "partial",
+    "mappingRationale": "Learning how protocol settings depend on link characteristics and checking the resulting key rate exercises practical optimization for one QKD scheme.",
+    "studyId": "29e00fe24e2986a5794d04ad733c1e32e0031a385e7bbafadb66370189825835",
+    "citation": {
+      "locator": "Sections II.B and III, Figures 4(a) and 5(a), Table II"
+    },
+    "method": "A two-hidden-layer network estimated protocol settings from sampled link conditions. The researchers then used the protocol equations to calculate the expected secure key rate for those settings.",
+    "criteria": "Expected rates and parameter settings were compared with the conventional local-search solution.",
+    "outcome": "measured",
+    "result": "For the three 50 km relay-to-endpoint scenarios in Table II, the network-derived and local-search rates were (5.5385 vs 5.5390) × 10⁻⁵, (3.2559 vs 3.2559) × 10⁻⁶, and (2.7739 vs 2.7738) × 10⁻⁶ in the study’s reported rate units.",
+    "constraints": {
+      "Test": "Three parameter sets sampled for the four-intensity symmetric protocol, with a separate distance sweep for one set.",
+      "Artifact": "Weights revision and inference precision undisclosed."
+    },
+    "limitations": "Rates were computed numerically under the authors’ link and finite-size assumptions. The local search is a comparison solver, and the evaluation does not demonstrate generated keys on hardware."
+  },
+  {
+    "id": "boroumand-spatial-suni-04-t1516",
+    "title": "Detecting concealed data in a controlled grayscale image test",
+    "niceVersion": "2.2.0",
+    "niceId": "T1516",
+    "variantId": "srnet-spatial-suni-04",
+    "alignment": "partial",
+    "mappingRationale": "Classifying matched clean and steganographic images exercises detection of hidden data in a specified medium.",
+    "studyId": "ffc66fa4eaf159e2e21c02b7fa04b052a8c6c18ab68185985c835bd903a99cdf",
+    "citation": {
+      "locator": "§§III and IV-A, Table I, S-UNI SRNet row"
+    },
+    "method": "The authors trained a binary detector and evaluated it on 5,000 clean and 5,000 paired steganographic images held out from BOSSbase, after training on BOSSbase and BOWS2.",
+    "criteria": "Minimum average of false-alarm and missed-detection probabilities, with equal priors.",
+    "outcome": "measured",
+    "result": "The reported equal-prior minimum detection error was 10.23%.",
+    "constraints": {
+      "Test conditions": "The cited S-UNIWARD spatial-domain checkpoint was evaluated at the table’s 0.4 bits per pixel condition. The fitted checkpoint revision and inference precision are undisclosed."
+    },
+    "limitations": "Balanced grayscale test images from a single matched method. The result does not establish detection at a fixed operational threshold or on unfamiliar image sources."
+  },
+  {
+    "id": "boroumand-jpeg-juni-q75-04-t1516",
+    "title": "Detecting concealed data in a controlled grayscale image test",
+    "niceVersion": "2.2.0",
+    "niceId": "T1516",
+    "variantId": "srnet-jpeg-juni-q75-04",
+    "alignment": "partial",
+    "mappingRationale": "Classifying matched clean and steganographic images exercises detection of hidden data in a specified medium.",
+    "studyId": "ffc66fa4eaf159e2e21c02b7fa04b052a8c6c18ab68185985c835bd903a99cdf",
+    "citation": {
+      "locator": "§§III and V, Table V, J-UNI SRNet row"
+    },
+    "method": "The authors trained a binary detector and evaluated it on 5,000 clean and 5,000 paired steganographic images held out from BOSSbase, after training on BOSSbase and BOWS2.",
+    "criteria": "Minimum average of false-alarm and missed-detection probabilities, with equal priors.",
+    "outcome": "measured",
+    "result": "The reported equal-prior minimum detection error was 6.70%.",
+    "constraints": {
+      "Test conditions": "The cited J-UNIWARD JPEG checkpoint used quality factor 75 and the table’s 0.4 bits per nonzero AC coefficient condition. The fitted checkpoint revision and inference precision are undisclosed."
+    },
+    "limitations": "Balanced grayscale test images from a single matched method. The result does not establish detection at a fixed operational threshold or on unfamiliar image sources."
+  }
+]

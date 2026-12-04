@@ -1,0 +1,221 @@
+[
+  {
+    "id": "iot-sentinel-device-type-inventory",
+    "title": "IoT SENTINEL classifies newly connected consumer IoT devices",
+    "niceVersion": "2.2.0",
+    "niceId": "T1572",
+    "variantId": "iot-sentinel-device-type-cross-validation",
+    "alignment": "partial",
+    "mappingRationale": "Assigning a device type to a newly connected resource provides a field for a network equipment inventory.",
+    "studyId": "3c7b6cf5a4707aff7b25371d93f8d1cb54220667928ea732f671e8f5625f9dac",
+    "citation": {
+      "locator": "Sections IV-B and VI-A–B, Figure 5 and Table III",
+      "url": "https://arxiv.org/pdf/1611.04880"
+    },
+    "method": "Per-type random forests classified fingerprints derived from passively captured setup traffic. A second-stage distance comparison resolved competing labels.",
+    "criteria": "Correct device-type identification ratio across repeated stratified ten-fold cross-validation.",
+    "outcome": "measured",
+    "result": "Overall correct identification ratio was 0.815. Seventeen of the 27 tested types had accuracy above 0.95.",
+    "constraints": {
+      "Dataset": "540 fingerprints across 27 types of consumer IoT products from controlled setup runs.",
+      "Configuration": "Ten repetitions of stratified ten-fold cross-validation. No single fitted classifier revision was reported."
+    },
+    "limitations": "The evaluation uses known product types in a consumer setup environment. Similar products were often confused. Discovery coverage, unknown-model handling, and enterprise inventory maintenance were outside the measured result."
+  },
+  {
+    "id": "mahdisoltani-adaptive-hdd-scrub-t1512",
+    "title": "Adjust recurring disk maintenance using predicted sector errors",
+    "niceVersion": "2.2.0",
+    "niceId": "T1512",
+    "variantId": "sector-error-forest-hdd-adaptive-scrub",
+    "alignment": "partial",
+    "mappingRationale": "Adapting the timing of periodic disk integrity scans exercises a storage maintenance activity.",
+    "studyId": "4741841fbd42ebad13339ac06eff8687c122b7f326e9c0814b56934fd1469d3a",
+    "citation": {
+      "locator": "Sections 4.2–4.3 and Figure 5, HDD results."
+    },
+    "method": "The study simulated a scheduler that temporarily doubled media scrub speed when a random forest predicted a sector error.",
+    "criteria": "Factor improvement in mean time to detect errors relative to a fixed-rate scrubber.",
+    "outcome": "measured",
+    "result": "For hard disk drives, the adaptive scrubber detected errors 1.7–1.8 times as fast on average when accelerated operation was limited to 2% of the time.",
+    "constraints": {
+      "Environment": "Trace-driven simulation with device-specific models. The authors report the range for the tested HDD types.",
+      "Setup": "Exact fitted model revisions and numerical precision undisclosed."
+    },
+    "limitations": "The result measures error discovery in a maintenance simulation. Production maintenance cost and backup recovery were outside the result."
+  },
+  {
+    "id": "iot-sentinel-nac-device-identification",
+    "title": "Identify device types during network access control onboarding",
+    "niceVersion": "2.2.0",
+    "niceId": "K0717",
+    "variantId": "iot-sentinel-forest-cross-validation",
+    "alignment": "partial",
+    "mappingRationale": "Recognizing the joining device class supplies part of the admission and policy-selection workflow of a network access control system.",
+    "studyId": "3c7b6cf5a4707aff7b25371d93f8d1cb54220667928ea732f671e8f5625f9dac",
+    "citation": {
+      "locator": "Public author manuscript, Sections IV.B, V and VI.B, Figure 5 and Table III.",
+      "url": "https://research.aalto.fi/en/publications/iot-sentinel-automated-device-type-identification-for-security-en/"
+    },
+    "method": "One classifier per device type evaluated each onboarding fingerprint. A disambiguation step resolved multiple positive matches, and the device type informed the gateway policy category.",
+    "criteria": "Correct device-type identification on the study dataset under repeated stratified cross-validation.",
+    "outcome": "measured",
+    "result": "Overall device-type identification accuracy was 81.5%. Seventeen of the 27 types exceeded 95% accuracy.",
+    "constraints": {
+      "Data": "540 collected onboarding fingerprints for 27 device types, 10-fold cross-validation repeated ten times.",
+      "Setup": "Device-type random forests with deterministic disambiguation. Exact fitted trees and numerical precision undisclosed."
+    },
+    "limitations": "Device type is a screening signal. The experiment does not establish identification of unknown device models or correctness for production admission decisions."
+  },
+  {
+    "id": "tuor-activity-monitoring-cert",
+    "title": "Monitoring aggregated user log activity for analyst review",
+    "niceVersion": "2.2.0",
+    "niceId": "T2011",
+    "variantId": "tuor-insider-lstm-diag-same-time",
+    "alignment": "partial",
+    "mappingRationale": "Ranking anomalous user-days from user activity streams tests a component of monitoring user-activity tool output.",
+    "studyId": "0953af1dd86240b6aa652b15ca663d05ae12db245cdafafdc3ba52d62309ff26",
+    "citation": {
+      "locator": "Experiments and Analysis, Figure 5"
+    },
+    "method": "The study processed daily per-user features from synthetic CERT Insider Threat Dataset v6.2 event streams and ranked user-days for analyst review.",
+    "criteria": "Measure recall of labeled threat user-days across daily review budgets.",
+    "outcome": "measured",
+    "result": "Figure 5 and its accompanying text report 90% recall with a budget of 250 user-days per day and 100% recall at a budget of 425.",
+    "constraints": {
+      "Setup": "The reported variant is LSTM-Diag with same-time reconstruction. Users and activity are synthetic."
+    },
+    "limitations": "The experiment measured ranking of daily user-activity records from multiple sources. It did not test deployment with a commercial monitoring tool or validation by live analysts."
+  },
+  {
+    "id": "ottertune-gp-mysql-tpc-c-s0581",
+    "title": "OtterTune configuring MySQL for transaction performance",
+    "niceVersion": "2.2.0",
+    "niceId": "S0581",
+    "variantId": "ottertune-gp-mysql-tpc-c",
+    "alignment": "partial",
+    "mappingRationale": "Selecting and testing database settings for a target workload exercises one kind of performance-oriented configuration.",
+    "studyId": "d5772044926bcc31b1ebea890af14708cdf08ad183e643c75e876373351665e9",
+    "citation": {
+      "locator": "Section 7.6 and Figure 10"
+    },
+    "method": "The tuning system used metrics and previous workloads to recommend candidate settings. The authors deployed the resulting settings and measured performance under TPC-C.",
+    "criteria": "The authors compared measured throughput and 99th-percentile transaction latency across tuned and default configurations.",
+    "outcome": "measured",
+    "result": "The OtterTune configuration produced about 35% higher throughput and 60% lower tail latency than the tuning script configuration. The reported improvements over the Amazon RDS configuration were about 22% in throughput and 57% in tail latency.",
+    "constraints": {
+      "Workload": "TPC-C on a study instance in Amazon EC2.",
+      "Model": "Exact fitted model state and quantization undisclosed."
+    },
+    "limitations": "TPC-C scores describe the tested deployment and workload. Durability-affecting knobs were excluded from OtterTune’s search."
+  },
+  {
+    "id": "ottertune-gp-postgres-tpc-c-s0581",
+    "title": "OtterTune configuring Postgres for transaction performance",
+    "niceVersion": "2.2.0",
+    "niceId": "S0581",
+    "variantId": "ottertune-gp-postgres-tpc-c",
+    "alignment": "partial",
+    "mappingRationale": "Selecting and testing database settings for a target workload exercises one kind of performance-oriented configuration.",
+    "studyId": "d5772044926bcc31b1ebea890af14708cdf08ad183e643c75e876373351665e9",
+    "citation": {
+      "locator": "Section 7.6 and Figure 11"
+    },
+    "method": "The tuning system used metrics and previous workloads to recommend candidate settings. The authors deployed the resulting settings and measured performance under TPC-C.",
+    "criteria": "The authors compared measured throughput and 99th-percentile transaction latency across tuned and default configurations.",
+    "outcome": "measured",
+    "result": "The OtterTune configuration delivered about 12% higher throughput than the configuration from the administrator or tuning script, and about 32% higher throughput than the RDS configuration. Tail latency improvements over default were similar across these tuning methods.",
+    "constraints": {
+      "Workload": "TPC-C on a study instance in Amazon EC2.",
+      "Model": "Exact fitted model state and quantization undisclosed."
+    },
+    "limitations": "The tuned checkpoint setting traded recovery time for benchmark throughput, and the authors considered it impractical."
+  },
+  {
+    "id": "cortez-resource-central-p95-capacity-k1114",
+    "title": "Resource Central estimating virtual machine peak utilization for capacity decisions",
+    "niceVersion": "2.2.0",
+    "niceId": "K1114",
+    "variantId": "azure-resource-central-p95-cpu",
+    "alignment": "partial",
+    "mappingRationale": "Predicting peak usage from prior workloads supports sizing and tracking reserve compute capacity.",
+    "studyId": "7efd58af35c8038eacd6abbf445176e1f70a0f3ddb960d9b78c33bbbfed59e03",
+    "citation": {
+      "locator": "Section 6.1, Table 4"
+    },
+    "method": "The authors used two months of Azure workload history to predict a bucket for each virtual machine’s 95th-percentile CPU utilization in the third month.",
+    "criteria": "The study compared predicted utilization buckets with subsequent measurements.",
+    "outcome": "measured",
+    "result": "The P95 utilization predictor reached 83% accuracy across the four utilization buckets.",
+    "constraints": {
+      "Scope": "Historical Azure workload telemetry. A single held-out month. The paper does not identify the exact selected estimator or checkpoint for this prediction."
+    },
+    "limitations": "The experiment assesses a workload forecasting component. Application service levels and the broader organizational capacity process were outside scope."
+  },
+  {
+    "id": "cortez-resource-central-scheduling-capacity-k1114",
+    "title": "Resource Central making CPU capacity allocation decisions in trace replay",
+    "niceVersion": "2.2.0",
+    "niceId": "K1114",
+    "variantId": "azure-resource-central-informed-soft-cpu-scheduler",
+    "alignment": "partial",
+    "mappingRationale": "Using utilization predictions to place virtual machines within capacity and oversubscription constraints exercises capacity allocation and trade-off analysis.",
+    "studyId": "7efd58af35c8038eacd6abbf445176e1f70a0f3ddb960d9b78c33bbbfed59e03",
+    "citation": {
+      "locator": "Section 6.2, comparing schedulers and oversubscription sensitivity"
+    },
+    "method": "The simulator applied the soft-rule scheduler to 336,000 VM arrivals on 880 servers over one month.",
+    "criteria": "The study compared scheduling failures and sampled utilization above physical CPU capacity.",
+    "outcome": "measured",
+    "result": "The default configuration produced zero scheduling failures and 77 utilization readings above 100%. The non-oversubscribed baseline recorded 0.25% scheduling failures and no readings above 100%.",
+    "constraints": {
+      "Scope": "Historical workload trace replay with 125% allowable CPU oversubscription and 100% target maximum utilization. Production workloads were excluded from oversubscription."
+    },
+    "limitations": "The scheduler result is from replay on one cluster configuration. It does not establish measured application performance or safe capacity in other environments."
+  },
+  {
+    "id": "an-router-behavioral-anomaly-pca-sad-k0936",
+    "title": "Recognizing router botnet infections from device behavior",
+    "niceVersion": "2.2.0",
+    "niceId": "K0936",
+    "variantId": "an-router-behavioral-anomaly-pca-sad",
+    "alignment": "partial",
+    "mappingRationale": "Discriminating infected from clean router execution traces demonstrates recognition of indicators for a threat to network hardware.",
+    "studyId": "4f198cb1f7bbc52fec76e23bfb7a3aa5bea70df7b7b00944665f6ba4206179ca",
+    "citation": {
+      "locator": "Section VI.A, Figures 2 and 6"
+    },
+    "method": "The detector learned a baseline from clean router system-call traces and scored held-out clean and infected traces for abnormal behavior.",
+    "criteria": "The study reports the true-positive rate on infected traces at a selected operating point with zero reported false alarms, averaged over five folds.",
+    "outcome": "measured",
+    "result": "At the two longest evaluated observation lengths, the plotted true-positive rate is approximately 100% at the reported zero-false-alarm operating point.",
+    "constraints": {
+      "Test": "255 clean traces, divided into five folds, with recorded traces from four infection conditions in the evaluation.",
+      "Artifact": "Study-defined features and fitted model. Exact checkpoint revision and numeric precision undisclosed."
+    },
+    "limitations": "The result describes a retrospective operating point on this dataset. It leaves vulnerability identification, unseen routers and field false-alert rates unmeasured."
+  },
+  {
+    "id": "an-router-behavioral-anomaly-one-class-svm-k0936",
+    "title": "Recognizing router botnet infections from device behavior",
+    "niceVersion": "2.2.0",
+    "niceId": "K0936",
+    "variantId": "an-router-behavioral-anomaly-one-class-svm",
+    "alignment": "partial",
+    "mappingRationale": "Discriminating infected from clean router execution traces demonstrates recognition of indicators for a threat to network hardware.",
+    "studyId": "4f198cb1f7bbc52fec76e23bfb7a3aa5bea70df7b7b00944665f6ba4206179ca",
+    "citation": {
+      "locator": "Section VI.B and Figure 6"
+    },
+    "method": "The detector learned a baseline from clean router system-call traces and scored held-out clean and infected traces for abnormal behavior.",
+    "criteria": "The study reports the true-positive rate on infected traces at a selected operating point with zero reported false alarms, averaged over five folds.",
+    "outcome": "measured",
+    "result": "The plotted true-positive rate stays near 100% at the reported zero-false-alarm operating point across evaluated observation lengths.",
+    "constraints": {
+      "Test": "255 clean traces, divided into five folds, with recorded traces from four infection conditions in the evaluation.",
+      "Artifact": "Study-defined features and fitted model. Exact checkpoint revision and numeric precision undisclosed."
+    },
+    "limitations": "The result describes a retrospective operating point on this dataset. It leaves vulnerability identification, unseen routers and field false-alert rates unmeasured."
+  }
+]
