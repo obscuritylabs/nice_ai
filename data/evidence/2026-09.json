@@ -14140,5 +14140,557 @@
       "Scope": "20 Kubernetes-hosted incidents across three application systems, with 3 scheduled trials per incident for this configuration."
     },
     "limitations": "The benchmark uses a small set of controlled incidents, with related tasks in one application system. Scores depend on the agent setup and the benchmark’s repair and integrity checks. The published raw scores retain recorded outcomes, including trials flagged during quality review."
+  },
+  {
+    "id": "ael-log-parser-librelog25-ael-librelog26-template-metrics-s0866",
+    "title": "AEL template-level accuracy in the LibreLog journal comparison",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "ael-log-parser-librelog25-ael",
+    "alignment": "partial",
+    "mappingRationale": "Structuring messages into recurring event templates supports log file analysis as an input to subsequent interpretation.",
+    "studyId": "ma-et-al-2026-librelog-tosem",
+    "citation": {
+      "locator": "Table 1, Average row",
+      "url": "https://zeyang919.github.io/paper/LibreLog_extension.pdf#page=11"
+    },
+    "method": "The authors compared predicted template clusters and strings with labeled references, with each dataset contributing equally to the mean.",
+    "criteria": "FGA is the harmonic mean of precision and recall over exact template-group membership. FTA additionally requires the exact reference template text and variable boundaries. The study specified no passing cutoff.",
+    "outcome": "measured",
+    "result": "Mean template grouping F1 55.5% and template accuracy F1 25.2%.",
+    "constraints": {
+      "Configuration": "Syntax-based baseline with the study defaults.",
+      "Scope": "13 completed LogHub-2.0 systems with 34,341,503 messages. AEL timed out on Spark."
+    },
+    "limitations": "The study measures log template extraction on these systems. Timing is specific to the evaluation host."
+  },
+  {
+    "id": "drain-log-parser-librelog25-drain-librelog26-template-metrics-s0866",
+    "title": "Drain template-level accuracy in the LibreLog journal comparison",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "drain-log-parser-librelog25-drain",
+    "alignment": "partial",
+    "mappingRationale": "Structuring messages into recurring event templates supports log file analysis as an input to subsequent interpretation.",
+    "studyId": "ma-et-al-2026-librelog-tosem",
+    "citation": {
+      "locator": "Table 1, Average row",
+      "url": "https://zeyang919.github.io/paper/LibreLog_extension.pdf#page=11"
+    },
+    "method": "The authors compared predicted template clusters and strings with labeled references, with each dataset contributing equally to the mean.",
+    "criteria": "FGA is the harmonic mean of precision and recall over exact template-group membership. FTA additionally requires the exact reference template text and variable boundaries. The study specified no passing cutoff.",
+    "outcome": "measured",
+    "result": "Mean template grouping F1 55.4% and template accuracy F1 28.2%.",
+    "constraints": {
+      "Configuration": "Fixed-depth tree baseline with the study defaults.",
+      "Scope": "50,416,620 log messages from 14 open-source systems in LogHub-2.0."
+    },
+    "limitations": "The study measures log template extraction on these systems. Timing is specific to the evaluation host."
+  },
+  {
+    "id": "uniparser-log-parser-librelog26-uniparser-s0866",
+    "title": "UniParser template-level accuracy in the LibreLog journal comparison",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "uniparser-log-parser-librelog26-uniparser",
+    "alignment": "partial",
+    "mappingRationale": "Structuring messages into recurring event templates supports log file analysis as an input to subsequent interpretation.",
+    "studyId": "ma-et-al-2026-librelog-tosem",
+    "citation": {
+      "locator": "Tables 1–2, Average accuracy and Total runtime",
+      "url": "https://zeyang919.github.io/paper/LibreLog_extension.pdf#page=11"
+    },
+    "method": "The authors compared predicted template clusters and strings with labeled references, with each dataset contributing equally to the mean.",
+    "criteria": "GA scores exact message grouping. PA scores exact message templates. FGA is the harmonic mean of precision and recall over exact template-group membership. FTA additionally requires the exact reference template text and variable boundaries. The study specified no passing cutoff.",
+    "outcome": "measured",
+    "result": "Mean GA 71.6% and PA 72.9%. Mean template grouping F1 57.8% and template accuracy F1 31.7%. Total parsing time 8.92 hours.",
+    "constraints": {
+      "Configuration": "LSTM log parser trained on labeled log templates using the study baseline setup. The reported benchmark host used Ubuntu, an NVIDIA Tesla A100, AMD EPYC 7763 CPU and 256 GB RAM.",
+      "Scope": "50,416,620 log messages from 14 open-source systems in LogHub-2.0."
+    },
+    "limitations": "The study measures log template extraction on these systems. Timing is specific to the evaluation host. The exact implementation revision was unspecified."
+  },
+  {
+    "id": "llama-3-8b-instruct-librelog26-lunar-s0866",
+    "title": "LUNAR template-level accuracy in the LibreLog journal comparison",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "llama-3-8b-instruct-librelog26-lunar",
+    "alignment": "partial",
+    "mappingRationale": "Structuring messages into recurring event templates supports log file analysis as an input to subsequent interpretation.",
+    "studyId": "ma-et-al-2026-librelog-tosem",
+    "citation": {
+      "locator": "Tables 1–2, Average accuracy and Total runtime",
+      "url": "https://zeyang919.github.io/paper/LibreLog_extension.pdf#page=11"
+    },
+    "method": "The authors compared predicted template clusters and strings with labeled references, with each dataset contributing equally to the mean.",
+    "criteria": "GA scores exact message grouping. PA scores exact message templates. FGA is the harmonic mean of precision and recall over exact template-group membership. FTA additionally requires the exact reference template text and variable boundaries. The study specified no passing cutoff.",
+    "outcome": "measured",
+    "result": "Mean GA 87.2% and PA 73.2%. Mean template grouping F1 82.2% and template accuracy F1 60.9%. Total parsing time 10.61 hours.",
+    "constraints": {
+      "Configuration": "Unsupervised LUNAR parser using the same Llama 3 8B backbone as LibreLog. The authors adapted post-processing to the replacement model. The reported benchmark host used Ubuntu, an NVIDIA Tesla A100, AMD EPYC 7763 CPU and 256 GB RAM.",
+      "Scope": "50,416,620 log messages from 14 open-source systems in LogHub-2.0."
+    },
+    "limitations": "The study measures log template extraction on these systems. Timing is specific to the evaluation host. The exact implementation revision was unspecified."
+  },
+  {
+    "id": "llama-3-8b-instruct-librelog25-lilac-librelog26-template-metrics-s0866",
+    "title": "LILAC template-level accuracy in the LibreLog journal comparison",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "llama-3-8b-instruct-librelog25-lilac",
+    "alignment": "partial",
+    "mappingRationale": "Structuring messages into recurring event templates supports log file analysis as an input to subsequent interpretation.",
+    "studyId": "ma-et-al-2026-librelog-tosem",
+    "citation": {
+      "locator": "Table 1, Average row",
+      "url": "https://zeyang919.github.io/paper/LibreLog_extension.pdf#page=11"
+    },
+    "method": "The authors compared predicted template clusters and strings with labeled references, with each dataset contributing equally to the mean.",
+    "criteria": "FGA is the harmonic mean of precision and recall over exact template-group membership. FTA additionally requires the exact reference template text and variable boundaries. The study specified no passing cutoff.",
+    "outcome": "measured",
+    "result": "Mean template grouping F1 82.3% and template accuracy F1 60.5%.",
+    "constraints": {
+      "Configuration": "LILAC with Llama 3 8B Instruct and labeled in-context examples. The authors adapted post-processing for the replacement model.",
+      "Scope": "50,416,620 log messages from 14 open-source systems in LogHub-2.0."
+    },
+    "limitations": "The study measures log template extraction on these systems. Timing is specific to the evaluation host."
+  },
+  {
+    "id": "flan-t5-base-librelog25-llmparser-librelog26-template-metrics-s0866",
+    "title": "LLMParser with Flan-T5 Base template-level accuracy in the LibreLog journal comparison",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "flan-t5-base-librelog25-llmparser",
+    "alignment": "partial",
+    "mappingRationale": "Structuring messages into recurring event templates supports log file analysis as an input to subsequent interpretation.",
+    "studyId": "ma-et-al-2026-librelog-tosem",
+    "citation": {
+      "locator": "Table 1, Average row",
+      "url": "https://zeyang919.github.io/paper/LibreLog_extension.pdf#page=11"
+    },
+    "method": "The authors compared predicted template clusters and strings with labeled references, with each dataset contributing equally to the mean.",
+    "criteria": "FGA is the harmonic mean of precision and recall over exact template-group membership. FTA additionally requires the exact reference template text and variable boundaries. The study specified no passing cutoff.",
+    "outcome": "measured",
+    "result": "Mean template grouping F1 67.4% and template accuracy F1 25.4%.",
+    "constraints": {
+      "Configuration": "Few-shot fine-tuned Flan-T5 Base parser following the original LLMParser setup.",
+      "Scope": "50,416,620 log messages from 14 open-source systems in LogHub-2.0."
+    },
+    "limitations": "The study measures log template extraction on these systems. Timing is specific to the evaluation host."
+  },
+  {
+    "id": "llama-3-8b-instruct-librelog25-full-librelog26-template-metrics-s0866",
+    "title": "LibreLog template-level accuracy in the LibreLog journal comparison",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "llama-3-8b-instruct-librelog25-full",
+    "alignment": "partial",
+    "mappingRationale": "Structuring messages into recurring event templates supports log file analysis as an input to subsequent interpretation.",
+    "studyId": "ma-et-al-2026-librelog-tosem",
+    "citation": {
+      "locator": "Table 1, Average row",
+      "url": "https://zeyang919.github.io/paper/LibreLog_extension.pdf#page=11"
+    },
+    "method": "The authors compared predicted template clusters and strings with labeled references, with each dataset contributing equally to the mean.",
+    "criteria": "FGA is the harmonic mean of precision and recall over exact template-group membership. FTA additionally requires the exact reference template text and variable boundaries. The study specified no passing cutoff.",
+    "outcome": "measured",
+    "result": "Mean template grouping F1 82.3% and template accuracy F1 65.1%.",
+    "constraints": {
+      "Configuration": "LibreLog retains the original Llama 3 8B parsing backbone identified as Instruct in the shared author artifact. Fixed-depth grouping, three representative inputs, template refinement and caching.",
+      "Scope": "50,416,620 log messages from 14 open-source systems in LogHub-2.0."
+    },
+    "limitations": "The study measures log template extraction on these systems. Timing is specific to the evaluation host."
+  },
+  {
+    "id": "llama-3-8b-instruct-librelog25-cosine-librelog26-template-metrics-s0866",
+    "title": "LibreLog template accuracy with cosine log selection",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "llama-3-8b-instruct-librelog25-cosine",
+    "alignment": "partial",
+    "mappingRationale": "Structuring messages into recurring event templates supports log file analysis as an input to subsequent interpretation.",
+    "studyId": "ma-et-al-2026-librelog-tosem",
+    "citation": {
+      "locator": "Table 3, w/ cosine similarity row",
+      "url": "https://zeyang919.github.io/paper/LibreLog_extension.pdf#page=15"
+    },
+    "method": "The authors changed the named condition and scored exact template groups and template text against the reference.",
+    "criteria": "FGA is the harmonic mean of precision and recall over exact template-group membership. FTA additionally requires the exact reference template text and variable boundaries. The study specified no passing cutoff.",
+    "outcome": "measured",
+    "result": "Mean template grouping F1 80.2% and template accuracy F1 63.6%.",
+    "constraints": {
+      "Configuration": "Cosine similarity replaces Jaccard distance for representative log selection.",
+      "Scope": "50,416,620 log messages from 14 open-source systems in LogHub-2.0."
+    },
+    "limitations": "The study measures log template extraction on these systems. Timing is specific to the evaluation host."
+  },
+  {
+    "id": "llama-3-8b-instruct-librelog25-random-librelog26-template-metrics-s0866",
+    "title": "LibreLog template accuracy with random log selection",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "llama-3-8b-instruct-librelog25-random",
+    "alignment": "partial",
+    "mappingRationale": "Structuring messages into recurring event templates supports log file analysis as an input to subsequent interpretation.",
+    "studyId": "ma-et-al-2026-librelog-tosem",
+    "citation": {
+      "locator": "Table 3, w/ random sampling row",
+      "url": "https://zeyang919.github.io/paper/LibreLog_extension.pdf#page=15"
+    },
+    "method": "The authors changed the named condition and scored exact template groups and template text against the reference.",
+    "criteria": "FGA is the harmonic mean of precision and recall over exact template-group membership. FTA additionally requires the exact reference template text and variable boundaries. The study specified no passing cutoff.",
+    "outcome": "measured",
+    "result": "Mean template grouping F1 80.7% and template accuracy F1 64.7%.",
+    "constraints": {
+      "Configuration": "Random sampling replaces similarity-based log selection.",
+      "Scope": "50,416,620 log messages from 14 open-source systems in LogHub-2.0."
+    },
+    "limitations": "The study measures log template extraction on these systems. Timing is specific to the evaluation host."
+  },
+  {
+    "id": "llama-3-8b-instruct-librelog25-without-reflection-librelog26-template-metrics-s0866",
+    "title": "LibreLog template accuracy with self-reflection disabled",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "llama-3-8b-instruct-librelog25-without-reflection",
+    "alignment": "partial",
+    "mappingRationale": "Structuring messages into recurring event templates supports log file analysis as an input to subsequent interpretation.",
+    "studyId": "ma-et-al-2026-librelog-tosem",
+    "citation": {
+      "locator": "Table 3, w/o self-reflection row",
+      "url": "https://zeyang919.github.io/paper/LibreLog_extension.pdf#page=15"
+    },
+    "method": "The authors changed the named condition and scored exact template groups and template text against the reference.",
+    "criteria": "FGA is the harmonic mean of precision and recall over exact template-group membership. FTA additionally requires the exact reference template text and variable boundaries. The study specified no passing cutoff.",
+    "outcome": "measured",
+    "result": "Mean template grouping F1 78.6% and template accuracy F1 62.9%.",
+    "constraints": {
+      "Configuration": "The authors disabled the template refinement phase.",
+      "Scope": "50,416,620 log messages from 14 open-source systems in LogHub-2.0."
+    },
+    "limitations": "The study measures log template extraction on these systems. Timing is specific to the evaluation host."
+  },
+  {
+    "id": "mistral-7b-study-unspecified-librelog25-mistral-librelog26-template-metrics-s0866",
+    "title": "LibreLog template accuracy with Mistral 7B",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "mistral-7b-study-unspecified-librelog25-mistral",
+    "alignment": "partial",
+    "mappingRationale": "Structuring messages into recurring event templates supports log file analysis as an input to subsequent interpretation.",
+    "studyId": "ma-et-al-2026-librelog-tosem",
+    "citation": {
+      "locator": "Table 4, Mistral-7B row",
+      "url": "https://zeyang919.github.io/paper/LibreLog_extension.pdf#page=17"
+    },
+    "method": "The authors changed the named condition and scored exact template groups and template text against the reference.",
+    "criteria": "FGA is the harmonic mean of precision and recall over exact template-group membership. FTA additionally requires the exact reference template text and variable boundaries. The study specified no passing cutoff.",
+    "outcome": "measured",
+    "result": "Mean template grouping F1 85.1% and template accuracy F1 58.4%.",
+    "constraints": {
+      "Configuration": "The pretrained or instruction-tuned Mistral checkpoint was unspecified.",
+      "Scope": "50,416,620 log messages from 14 open-source systems in LogHub-2.0."
+    },
+    "limitations": "The study measures log template extraction on these systems. Timing is specific to the evaluation host."
+  },
+  {
+    "id": "codegemma-7b-study-unspecified-librelog25-codegemma-librelog26-template-metrics-s0866",
+    "title": "LibreLog template accuracy with CodeGemma 7B",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "codegemma-7b-study-unspecified-librelog25-codegemma",
+    "alignment": "partial",
+    "mappingRationale": "Structuring messages into recurring event templates supports log file analysis as an input to subsequent interpretation.",
+    "studyId": "ma-et-al-2026-librelog-tosem",
+    "citation": {
+      "locator": "Table 4, CodeGemma-7B row",
+      "url": "https://zeyang919.github.io/paper/LibreLog_extension.pdf#page=17"
+    },
+    "method": "The authors changed the named condition and scored exact template groups and template text against the reference.",
+    "criteria": "FGA is the harmonic mean of precision and recall over exact template-group membership. FTA additionally requires the exact reference template text and variable boundaries. The study specified no passing cutoff.",
+    "outcome": "measured",
+    "result": "Mean template grouping F1 82.7% and template accuracy F1 67.3%.",
+    "constraints": {
+      "Configuration": "The pretrained or instruction-tuned CodeGemma checkpoint was unspecified.",
+      "Scope": "50,416,620 log messages from 14 open-source systems in LogHub-2.0."
+    },
+    "limitations": "The study measures log template extraction on these systems. Timing is specific to the evaluation host."
+  },
+  {
+    "id": "chatglm3-6b-librelog25-chatglm3-librelog26-template-metrics-s0866",
+    "title": "LibreLog template accuracy with ChatGLM3-6B",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "chatglm3-6b-librelog25-chatglm3",
+    "alignment": "partial",
+    "mappingRationale": "Structuring messages into recurring event templates supports log file analysis as an input to subsequent interpretation.",
+    "studyId": "ma-et-al-2026-librelog-tosem",
+    "citation": {
+      "locator": "Table 4, ChatGLM3-6B row",
+      "url": "https://zeyang919.github.io/paper/LibreLog_extension.pdf#page=17"
+    },
+    "method": "The authors changed the named condition and scored exact template groups and template text against the reference.",
+    "criteria": "FGA is the harmonic mean of precision and recall over exact template-group membership. FTA additionally requires the exact reference template text and variable boundaries. The study specified no passing cutoff.",
+    "outcome": "measured",
+    "result": "Mean template grouping F1 79.7% and template accuracy F1 45.3%.",
+    "constraints": {
+      "Configuration": "The author evaluator identifies ChatGLM3-6B; its exact weights revision was unspecified.",
+      "Scope": "50,416,620 log messages from 14 open-source systems in LogHub-2.0."
+    },
+    "limitations": "The study measures log template extraction on these systems. Timing is specific to the evaluation host."
+  },
+  {
+    "id": "llama-3-8b-instruct-librelog26-grp-dbscan-s0866",
+    "title": "LibreLog with Gaussian random projection and DBSCAN",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "llama-3-8b-instruct-librelog26-grp-dbscan",
+    "alignment": "partial",
+    "mappingRationale": "Structuring messages into recurring event templates supports log file analysis as an input to subsequent interpretation.",
+    "studyId": "ma-et-al-2026-librelog-tosem",
+    "citation": {
+      "locator": "Table 5, named grouping row, and RQ5",
+      "url": "https://zeyang919.github.io/paper/LibreLog_extension.pdf#page=18"
+    },
+    "method": "The authors replaced the original grouping tree with density clustering of low-dimensional log representations, then ran the same parsing stages.",
+    "criteria": "GA scores exact message grouping. PA scores exact message templates. FGA is the harmonic mean of precision and recall over exact template-group membership. FTA additionally requires the exact reference template text and variable boundaries. The study specified no passing cutoff.",
+    "outcome": "measured",
+    "result": "Mean GA 50.9% and PA 64.0%. Mean template grouping F1 47.4% and template accuracy F1 49.1%. Parsing time 20.24 seconds per 10,000 messages.",
+    "constraints": {
+      "Configuration": "LibreLog retains the original Llama 3 8B parsing backbone identified as Instruct in the shared author artifact. Grouping uses Gaussian random projection and DBSCAN. The reported benchmark host used Ubuntu, an NVIDIA Tesla A100, AMD EPYC 7763 CPU and 256 GB RAM.",
+      "Scope": "50,416,620 log messages from 14 open-source systems in LogHub-2.0."
+    },
+    "limitations": "The study measures log template extraction on these systems. Timing is specific to the evaluation host."
+  },
+  {
+    "id": "llama-3-8b-instruct-librelog26-grp-hdbscan-s0866",
+    "title": "LibreLog with Gaussian random projection and HDBSCAN",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "llama-3-8b-instruct-librelog26-grp-hdbscan",
+    "alignment": "partial",
+    "mappingRationale": "Structuring messages into recurring event templates supports log file analysis as an input to subsequent interpretation.",
+    "studyId": "ma-et-al-2026-librelog-tosem",
+    "citation": {
+      "locator": "Table 5, named grouping row, and RQ5",
+      "url": "https://zeyang919.github.io/paper/LibreLog_extension.pdf#page=18"
+    },
+    "method": "The authors replaced the original grouping tree with density clustering of low-dimensional log representations, then ran the same parsing stages.",
+    "criteria": "GA scores exact message grouping. PA scores exact message templates. FGA is the harmonic mean of precision and recall over exact template-group membership. FTA additionally requires the exact reference template text and variable boundaries. The study specified no passing cutoff.",
+    "outcome": "measured",
+    "result": "Mean GA 74.7% and PA 81.1%. Mean template grouping F1 71.3% and template accuracy F1 61.7%. Parsing time 14.04 seconds per 10,000 messages.",
+    "constraints": {
+      "Configuration": "LibreLog retains the original Llama 3 8B parsing backbone identified as Instruct in the shared author artifact. Grouping uses Gaussian random projection and HDBSCAN. The reported benchmark host used Ubuntu, an NVIDIA Tesla A100, AMD EPYC 7763 CPU and 256 GB RAM.",
+      "Scope": "50,416,620 log messages from 14 open-source systems in LogHub-2.0."
+    },
+    "limitations": "The study measures log template extraction on these systems. Timing is specific to the evaluation host."
+  },
+  {
+    "id": "llama-3-8b-instruct-librelog26-pca-dbscan-s0866",
+    "title": "LibreLog with PCA and DBSCAN",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "llama-3-8b-instruct-librelog26-pca-dbscan",
+    "alignment": "partial",
+    "mappingRationale": "Structuring messages into recurring event templates supports log file analysis as an input to subsequent interpretation.",
+    "studyId": "ma-et-al-2026-librelog-tosem",
+    "citation": {
+      "locator": "Table 5, named grouping row, and RQ5",
+      "url": "https://zeyang919.github.io/paper/LibreLog_extension.pdf#page=18"
+    },
+    "method": "The authors replaced the original grouping tree with density clustering of low-dimensional log representations, then ran the same parsing stages.",
+    "criteria": "GA scores exact message grouping. PA scores exact message templates. FGA is the harmonic mean of precision and recall over exact template-group membership. FTA additionally requires the exact reference template text and variable boundaries. The study specified no passing cutoff.",
+    "outcome": "measured",
+    "result": "Mean GA 43.4% and PA 42.2%. Mean template grouping F1 6.7% and template accuracy F1 13.2%. Parsing time 11.73 seconds per 10,000 messages.",
+    "constraints": {
+      "Configuration": "LibreLog retains the original Llama 3 8B parsing backbone identified as Instruct in the shared author artifact. Grouping uses PCA and DBSCAN. The reported benchmark host used Ubuntu, an NVIDIA Tesla A100, AMD EPYC 7763 CPU and 256 GB RAM.",
+      "Scope": "50,416,620 log messages from 14 open-source systems in LogHub-2.0."
+    },
+    "limitations": "The study measures log template extraction on these systems. Timing is specific to the evaluation host."
+  },
+  {
+    "id": "llama-3-8b-instruct-librelog26-pca-hdbscan-s0866",
+    "title": "LibreLog with PCA and HDBSCAN",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "llama-3-8b-instruct-librelog26-pca-hdbscan",
+    "alignment": "partial",
+    "mappingRationale": "Structuring messages into recurring event templates supports log file analysis as an input to subsequent interpretation.",
+    "studyId": "ma-et-al-2026-librelog-tosem",
+    "citation": {
+      "locator": "Table 5, named grouping row, and RQ5",
+      "url": "https://zeyang919.github.io/paper/LibreLog_extension.pdf#page=18"
+    },
+    "method": "The authors replaced the original grouping tree with density clustering of low-dimensional log representations, then ran the same parsing stages.",
+    "criteria": "GA scores exact message grouping. PA scores exact message templates. FGA is the harmonic mean of precision and recall over exact template-group membership. FTA additionally requires the exact reference template text and variable boundaries. The study specified no passing cutoff.",
+    "outcome": "measured",
+    "result": "Mean GA 82.5% and PA 78.1%. Mean template grouping F1 71.6% and template accuracy F1 62.9%. Parsing time 10.86 seconds per 10,000 messages.",
+    "constraints": {
+      "Configuration": "LibreLog retains the original Llama 3 8B parsing backbone identified as Instruct in the shared author artifact. Grouping uses PCA and HDBSCAN. The reported benchmark host used Ubuntu, an NVIDIA Tesla A100, AMD EPYC 7763 CPU and 256 GB RAM.",
+      "Scope": "50,416,620 log messages from 14 open-source systems in LogHub-2.0."
+    },
+    "limitations": "The study measures log template extraction on these systems. Timing is specific to the evaluation host."
+  },
+  {
+    "id": "llama-3-8b-instruct-librelog26-norm-dbscan-s0866",
+    "title": "LibreLog with L2 norm and DBSCAN",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "llama-3-8b-instruct-librelog26-norm-dbscan",
+    "alignment": "partial",
+    "mappingRationale": "Structuring messages into recurring event templates supports log file analysis as an input to subsequent interpretation.",
+    "studyId": "ma-et-al-2026-librelog-tosem",
+    "citation": {
+      "locator": "Table 5, named grouping row, and RQ5",
+      "url": "https://zeyang919.github.io/paper/LibreLog_extension.pdf#page=18"
+    },
+    "method": "The authors replaced the original grouping tree with density clustering of low-dimensional log representations, then ran the same parsing stages.",
+    "criteria": "GA scores exact message grouping. PA scores exact message templates. FGA is the harmonic mean of precision and recall over exact template-group membership. FTA additionally requires the exact reference template text and variable boundaries. The study specified no passing cutoff.",
+    "outcome": "measured",
+    "result": "Mean GA 67.9% and PA 79.0%. Mean template grouping F1 61.1% and template accuracy F1 62.6%. Parsing time 47.53 seconds per 10,000 messages.",
+    "constraints": {
+      "Configuration": "LibreLog retains the original Llama 3 8B parsing backbone identified as Instruct in the shared author artifact. Grouping uses L2 norm and DBSCAN. The reported benchmark host used Ubuntu, an NVIDIA Tesla A100, AMD EPYC 7763 CPU and 256 GB RAM.",
+      "Scope": "50,416,620 log messages from 14 open-source systems in LogHub-2.0."
+    },
+    "limitations": "The study measures log template extraction on these systems. Timing is specific to the evaluation host."
+  },
+  {
+    "id": "llama-3-8b-instruct-librelog26-norm-hdbscan-s0866",
+    "title": "LibreLog with L2 norm and HDBSCAN",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "llama-3-8b-instruct-librelog26-norm-hdbscan",
+    "alignment": "partial",
+    "mappingRationale": "Structuring messages into recurring event templates supports log file analysis as an input to subsequent interpretation.",
+    "studyId": "ma-et-al-2026-librelog-tosem",
+    "citation": {
+      "locator": "Table 5, named grouping row, and RQ5",
+      "url": "https://zeyang919.github.io/paper/LibreLog_extension.pdf#page=18"
+    },
+    "method": "The authors replaced the original grouping tree with density clustering of low-dimensional log representations, then ran the same parsing stages.",
+    "criteria": "GA scores exact message grouping. PA scores exact message templates. FGA is the harmonic mean of precision and recall over exact template-group membership. FTA additionally requires the exact reference template text and variable boundaries. The study specified no passing cutoff.",
+    "outcome": "measured",
+    "result": "Mean GA 79.1% and PA 83.6%. Mean template grouping F1 70.0% and template accuracy F1 61.9%. Parsing time 7.61 seconds per 10,000 messages.",
+    "constraints": {
+      "Configuration": "LibreLog retains the original Llama 3 8B parsing backbone identified as Instruct in the shared author artifact. Grouping uses L2 norm and HDBSCAN. The reported benchmark host used Ubuntu, an NVIDIA Tesla A100, AMD EPYC 7763 CPU and 256 GB RAM.",
+      "Scope": "50,416,620 log messages from 14 open-source systems in LogHub-2.0."
+    },
+    "limitations": "The study measures log template extraction on these systems. Timing is specific to the evaluation host."
+  },
+  {
+    "id": "llama-3-8b-instruct-librelog26-refine-llama-3-70b-s0866",
+    "title": "LibreLog with Llama 3 70B template refinement",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "llama-3-8b-instruct-librelog26-refine-llama-3-70b",
+    "alignment": "partial",
+    "mappingRationale": "Structuring messages into recurring event templates supports log file analysis as an input to subsequent interpretation.",
+    "studyId": "ma-et-al-2026-librelog-tosem",
+    "citation": {
+      "locator": "Tables 6–7, per-system and aggregate enhanced-refinement results",
+      "url": "https://zeyang919.github.io/paper/LibreLog_extension.pdf#page=21"
+    },
+    "method": "When the generated template did not fit an input line, the authors used the named refiner to regenerate it.",
+    "criteria": "GA scores exact message grouping. PA scores exact message templates. FGA is the harmonic mean of precision and recall over exact template-group membership. FTA additionally requires the exact reference template text and variable boundaries. The study specified no passing cutoff.",
+    "outcome": "measured",
+    "result": "Mean GA 87.3% and PA 86.3%. Mean template grouping F1 82.8% and template accuracy F1 68.3%. Total parsing time 7.81 hours. Proxifier PA rose from 89.7% to 97.0%, while Linux PA fell from 90.2% to 77.8%.",
+    "constraints": {
+      "Configuration": "LibreLog retains the original Llama 3 8B parsing backbone identified as Instruct in the shared author artifact. Llama 3 70B performs refinement only. The reported benchmark host used Ubuntu, an NVIDIA Tesla A100, AMD EPYC 7763 CPU and 256 GB RAM.",
+      "Scope": "50,416,620 log messages from 14 open-source systems in LogHub-2.0."
+    },
+    "limitations": "The study measures log template extraction on these systems. Timing is specific to the evaluation host. The study did not specify the 70B base or instruction-tuned checkpoint. The refiner quantization was unspecified. The prose describes HDFS and Spark as faster with refinement, but Table 6 reports longer runtimes for both."
+  },
+  {
+    "id": "llama-3-8b-instruct-librelog26-refine-gpt-oss-20b-s0866",
+    "title": "LibreLog with gpt-oss-20B template refinement",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "llama-3-8b-instruct-librelog26-refine-gpt-oss-20b",
+    "alignment": "partial",
+    "mappingRationale": "Structuring messages into recurring event templates supports log file analysis as an input to subsequent interpretation.",
+    "studyId": "ma-et-al-2026-librelog-tosem",
+    "citation": {
+      "locator": "Table 7, named refiner row, and §5 RQ6",
+      "url": "https://zeyang919.github.io/paper/LibreLog_extension.pdf#page=21"
+    },
+    "method": "When the generated template did not fit an input line, the authors used the named refiner to regenerate it.",
+    "criteria": "GA scores exact message grouping. PA scores exact message templates. FGA is the harmonic mean of precision and recall over exact template-group membership. FTA additionally requires the exact reference template text and variable boundaries. The study specified no passing cutoff.",
+    "outcome": "measured",
+    "result": "Mean GA 86.5% and PA 85.2%. Mean template grouping F1 82.7% and template accuracy F1 65.9%. Total parsing time 6.71 hours.",
+    "constraints": {
+      "Configuration": "LibreLog retains the original Llama 3 8B parsing backbone identified as Instruct in the shared author artifact. gpt-oss-20B performs refinement only. The reported benchmark host used Ubuntu, an NVIDIA Tesla A100, AMD EPYC 7763 CPU and 256 GB RAM.",
+      "Scope": "50,416,620 log messages from 14 open-source systems in LogHub-2.0."
+    },
+    "limitations": "The study measures log template extraction on these systems. Timing is specific to the evaluation host. The refiner’s reasoning effort was unspecified. The refiner quantization was unspecified."
+  },
+  {
+    "id": "llama-3-8b-instruct-librelog26-refine-qwen3-30b-s0866",
+    "title": "LibreLog with Qwen3 30B template refinement",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "llama-3-8b-instruct-librelog26-refine-qwen3-30b",
+    "alignment": "partial",
+    "mappingRationale": "Structuring messages into recurring event templates supports log file analysis as an input to subsequent interpretation.",
+    "studyId": "ma-et-al-2026-librelog-tosem",
+    "citation": {
+      "locator": "Table 7, named refiner row, and §5 RQ6",
+      "url": "https://zeyang919.github.io/paper/LibreLog_extension.pdf#page=21"
+    },
+    "method": "When the generated template did not fit an input line, the authors used the named refiner to regenerate it.",
+    "criteria": "GA scores exact message grouping. PA scores exact message templates. FGA is the harmonic mean of precision and recall over exact template-group membership. FTA additionally requires the exact reference template text and variable boundaries. The study specified no passing cutoff.",
+    "outcome": "measured",
+    "result": "Mean GA 87.8% and PA 85.9%. Mean template grouping F1 82.5% and template accuracy F1 65.2%. Total parsing time 7.76 hours.",
+    "constraints": {
+      "Configuration": "LibreLog retains the original Llama 3 8B parsing backbone identified as Instruct in the shared author artifact. Qwen3 30B performs refinement only. The reported benchmark host used Ubuntu, an NVIDIA Tesla A100, AMD EPYC 7763 CPU and 256 GB RAM.",
+      "Scope": "50,416,620 log messages from 14 open-source systems in LogHub-2.0."
+    },
+    "limitations": "The study measures log template extraction on these systems. Timing is specific to the evaluation host. The exact Qwen3 30B checkpoint and thinking mode were unspecified. The refiner quantization was unspecified."
+  },
+  {
+    "id": "llama-3-8b-instruct-librelog26-refine-qwen3-coder-30b-s0866",
+    "title": "LibreLog with Qwen3-Coder 30B template refinement",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "llama-3-8b-instruct-librelog26-refine-qwen3-coder-30b",
+    "alignment": "partial",
+    "mappingRationale": "Structuring messages into recurring event templates supports log file analysis as an input to subsequent interpretation.",
+    "studyId": "ma-et-al-2026-librelog-tosem",
+    "citation": {
+      "locator": "Table 7, named refiner row, and §5 RQ6",
+      "url": "https://zeyang919.github.io/paper/LibreLog_extension.pdf#page=21"
+    },
+    "method": "When the generated template did not fit an input line, the authors used the named refiner to regenerate it.",
+    "criteria": "GA scores exact message grouping. PA scores exact message templates. FGA is the harmonic mean of precision and recall over exact template-group membership. FTA additionally requires the exact reference template text and variable boundaries. The study specified no passing cutoff.",
+    "outcome": "measured",
+    "result": "Mean GA 87.4% and PA 85.8%. Mean template grouping F1 82.0% and template accuracy F1 66.6%. Total parsing time 7.31 hours.",
+    "constraints": {
+      "Configuration": "LibreLog retains the original Llama 3 8B parsing backbone identified as Instruct in the shared author artifact. Qwen3-Coder 30B performs refinement only. The reported benchmark host used Ubuntu, an NVIDIA Tesla A100, AMD EPYC 7763 CPU and 256 GB RAM.",
+      "Scope": "50,416,620 log messages from 14 open-source systems in LogHub-2.0."
+    },
+    "limitations": "The study measures log template extraction on these systems. Timing is specific to the evaluation host. The exact Qwen3-Coder 30B checkpoint was unspecified. The refiner quantization was unspecified."
+  },
+  {
+    "id": "llama-3-8b-instruct-librelog26-refine-llama-3-70b-error-analysis-s0866",
+    "title": "Residual errors after LibreLog’s Llama 3 70B template refinement",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "llama-3-8b-instruct-librelog26-refine-llama-3-70b",
+    "alignment": "partial",
+    "mappingRationale": "Structuring messages into recurring event templates supports log file analysis as an input to subsequent interpretation.",
+    "studyId": "ma-et-al-2026-librelog-tosem",
+    "citation": {
+      "locator": "§6.1, analysis of remaining parsing errors",
+      "url": "https://zeyang919.github.io/paper/LibreLog_extension.pdf#page=22"
+    },
+    "method": "The authors manually categorized a random sample of incorrectly parsed messages after applying the 70B refiner.",
+    "criteria": "Share of sampled incorrectly parsed logs in each manually assessed failure category. No passing cutoff was specified.",
+    "outcome": "measured",
+    "result": "Among 384 inspected errors, over-generalization after grouping accounted for 61.7%, variable boundary disagreements for 26.8%, and reference annotation granularity mismatches for 11.5%.",
+    "constraints": {
+      "Configuration": "LibreLog retains the original Llama 3 8B parsing backbone identified as Instruct in the shared author artifact. Llama 3 70B is used only on the refinement stage.",
+      "Scope": "384 randomly drawn parsing errors from 14 LogHub-2.0 datasets, out of approximately 6.58 million remaining incorrect lines."
+    },
+    "limitations": "These proportions describe sampled failures. The authors’ categories include disagreements with annotation conventions."
   }
 ]
