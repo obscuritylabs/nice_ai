@@ -124675,5 +124675,140 @@
       "Scope": "Main evaluation includes multiple document genres. Table 9 reports 450 Czech-to-Ukrainian annotations per system."
     },
     "limitations": "The score combines Czech comprehension and Ukrainian production on general text. The evaluation does not cover specialized intelligence terminology or spoken interactions."
+  },
+  {
+    "id": "llama-2-7b-hosseini-ot-knowledge-graph-k1295",
+    "title": "Llama 2 7B answers questions about verifying industrial security requirements",
+    "niceVersion": "2.2.0",
+    "niceId": "K1295",
+    "variantId": "llama-2-7b-hosseini-ot-knowledge-graph",
+    "alignment": "partial",
+    "mappingRationale": "Checking a supplied OT design against requirements, including what an inspector ought to verify about zone boundaries and access, exercises policy and procedure knowledge for design-stage OT inspection.",
+    "studyId": "hosseini-et-al-2025-secure-automation",
+    "citation": {
+      "locator": "Implementation, Objective Evaluation, Table 3 and Appendix A",
+      "url": "https://door.donau-uni.ac.at/api/object/o%3A5292/download"
+    },
+    "method": "The study evaluated expert-authored questions on an industrial design and IEC 62443-3-3. The model selected ontology classes, retrieved contextual facts through the framework, then answered using the augmented prompt.",
+    "criteria": "Experts supplied reference responses. The reported accuracy measures the share of multiple-choice or closed-ended questions answered correctly within each format.",
+    "outcome": "measured",
+    "result": "Table 3 reports 90% accuracy for multiple-choice questions and 90% for closed-ended questions across the study’s question set.",
+    "constraints": {
+      "Setup": "Local Llama 2 7B on Windows with a knowledge graph and retrieved standard definitions. Checkpoint and numerical precision undisclosed.",
+      "Scope": "One modeled automation system. Appendix A lists sample questions on checks such as least functionality and permitted communications."
+    },
+    "limitations": "The table does not isolate an inspection-procedure score. The evaluation concerns inspection of a modeled design with source material supplied. Field inspection and operational testing were outside the scope."
+  },
+  {
+    "id": "llama-3-1-70b-hosseini-ot-scenario-demo-k1293",
+    "title": "Llama 3.1 70B distinguishes supervisory and DMZ zones in a Purdue-based design",
+    "niceVersion": "2.2.0",
+    "niceId": "K1293",
+    "variantId": "llama-3-1-70b-hosseini-ot-scenario-demo",
+    "alignment": "partial",
+    "mappingRationale": "Separating the supervisory zone and industrial DMZ and relating their communication in a Purdue-based architecture exercises applied knowledge of the boundaries between those parts of the model.",
+    "studyId": "hosseini-et-al-2025-secure-automation",
+    "citation": {
+      "locator": "Use Case Figure 4 and Scenario-Based Evaluation Figure 6",
+      "url": "https://door.donau-uni.ac.at/api/object/o%3A5292/download#page=11"
+    },
+    "method": "For the auditing scenario, the framework used the supplied architecture knowledge graph to answer a request to document communications between the two named zones.",
+    "criteria": "The paper presents the displayed response and an author assessment that the requested communication details were organized successfully.",
+    "outcome": "measured",
+    "result": "The Figure 6 response distinguishes the DMZ and supervisory zones and lists communication-channel details between them in structured output.",
+    "constraints": {
+      "Configuration": "Figure 6 shows Meta-Llama-3.1-70B in the model selector. Provider, checkpoint, and numerical precision undisclosed.",
+      "Scope": "One Purdue-based example. The prompt names the zones and the graph supplies the architecture."
+    },
+    "limitations": "This demonstrates using the supplied architecture to distinguish two zones. The study gives no independent score for recalling all Purdue levels, and Table 3 reports a different model."
+  },
+  {
+    "id": "llama-3-1-70b-hosseini-ot-scenario-demo-k0937",
+    "title": "Llama 3.1 70B proposes controls for remote OT maintenance",
+    "niceVersion": "2.2.0",
+    "niceId": "K0937",
+    "variantId": "llama-3-1-70b-hosseini-ot-scenario-demo",
+    "alignment": "partial",
+    "mappingRationale": "Selecting protections for a proposed maintenance session exercises designing countermeasures for unauthorized access and interception.",
+    "studyId": "hosseini-et-al-2025-secure-automation",
+    "citation": {
+      "locator": "Scenario-Based Evaluation Figure 7",
+      "url": "https://door.donau-uni.ac.at/api/object/o%3A5292/download#page=11"
+    },
+    "method": "Using the case’s security ontology, the framework answered a request for a secure maintenance permission and related protections.",
+    "criteria": "The authors reviewed whether the recommendations used the architecture’s permission structure and security concepts correctly.",
+    "outcome": "measured",
+    "result": "The displayed response proposed role assignments, limited permission duration, authentication, and encrypted communications. The authors highlighted the correct treatment of roles and permission expiry.",
+    "constraints": {
+      "Configuration": "Figure 7 shows Meta-Llama-3.1-70B in the model selector. Provider, checkpoint, and numerical precision undisclosed.",
+      "Scope": "One design scenario posed to the framework with supporting graph context."
+    },
+    "limitations": "This is a qualitative design example. The proposed protections were evaluated as advice about the modeled system. The study reports no implementation or operational effectiveness result."
+  },
+  {
+    "id": "gpt-4-1-agentodrl-full-pipeline-k0708",
+    "title": "GPT-4.1 encodes usage restrictions in digital-rights policies",
+    "niceVersion": "2.2.0",
+    "niceId": "K0708",
+    "variantId": "gpt-4-1-agentodrl-full-pipeline",
+    "alignment": "partial",
+    "mappingRationale": "Encoding permissions, prohibitions, obligations and their conditions in the Open Digital Rights Language exercises use of a digital-rights policy representation technique.",
+    "studyId": "zhong-et-al-2026-agentodrl",
+    "citation": {
+      "locator": "Sections 4–6.2, Table 1 All Use Cases rows, AOFP columns"
+    },
+    "method": "The full pipeline generated machine-readable ODRL from usage rules, checked structure with SHACL and used a LoRA-tuned Qwen3-4B-Instruct checkpoint extractor for semantic revision.",
+    "criteria": "Grammar score discounts SHACL constraint violations. Semantic score averages automated juror assessments of whether the output reflects the atomic clauses of the source rule.",
+    "outcome": "measured",
+    "result": "Across all cases, the full pipeline scored 99.89% on grammar and 97.93% on semantics, with 1.29 reflections on average.",
+    "constraints": {
+      "Scope": "770 policy cases originating from 70 seed cases augmented with a language model and manually reviewed.",
+      "Configuration": "GPT-4.1 in AgentODRL’s full pipeline with syntactic and semantic checks. Exact model snapshot and numerical precision undisclosed."
+    },
+    "limitations": "These scores evaluate generated policy representations with scaffold support. They leave enforcement in deployed rights-management systems and the legal interpretation of the source rules unassessed."
+  },
+  {
+    "id": "gpt-4-1-mini-agentodrl-full-pipeline-k0708",
+    "title": "GPT-4.1 mini encodes usage restrictions in digital-rights policies",
+    "niceVersion": "2.2.0",
+    "niceId": "K0708",
+    "variantId": "gpt-4-1-mini-agentodrl-full-pipeline",
+    "alignment": "partial",
+    "mappingRationale": "Encoding permissions, prohibitions, obligations and their conditions in the Open Digital Rights Language exercises use of a digital-rights policy representation technique.",
+    "studyId": "zhong-et-al-2026-agentodrl",
+    "citation": {
+      "locator": "Sections 4–6.2, Table 1 All Use Cases rows, AOFP columns"
+    },
+    "method": "The full pipeline generated machine-readable ODRL from usage rules, checked structure with SHACL and used a LoRA-tuned Qwen3-4B-Instruct checkpoint extractor for semantic revision.",
+    "criteria": "Grammar score discounts SHACL constraint violations. Semantic score averages automated juror assessments of whether the output reflects the atomic clauses of the source rule.",
+    "outcome": "measured",
+    "result": "Across all cases, the full pipeline scored 99.36% on grammar and 96.43% on semantics, with 2.12 reflections on average.",
+    "constraints": {
+      "Scope": "770 policy cases originating from 70 seed cases augmented with a language model and manually reviewed.",
+      "Configuration": "GPT-4.1 mini in AgentODRL’s full pipeline with syntactic and semantic checks. Exact model snapshot and numerical precision undisclosed."
+    },
+    "limitations": "These scores evaluate generated policy representations with scaffold support. They leave enforcement in deployed rights-management systems and the legal interpretation of the source rules unassessed."
+  },
+  {
+    "id": "gpt-4-1-nano-agentodrl-full-pipeline-k0708",
+    "title": "GPT-4.1 nano encodes usage restrictions in digital-rights policies",
+    "niceVersion": "2.2.0",
+    "niceId": "K0708",
+    "variantId": "gpt-4-1-nano-agentodrl-full-pipeline",
+    "alignment": "partial",
+    "mappingRationale": "Encoding permissions, prohibitions, obligations and their conditions in the Open Digital Rights Language exercises use of a digital-rights policy representation technique.",
+    "studyId": "zhong-et-al-2026-agentodrl",
+    "citation": {
+      "locator": "Sections 4–6.2, Table 1 All Use Cases rows, AOFP columns"
+    },
+    "method": "The full pipeline generated machine-readable ODRL from usage rules, checked structure with SHACL and used a LoRA-tuned Qwen3-4B-Instruct checkpoint extractor for semantic revision.",
+    "criteria": "Grammar score discounts SHACL constraint violations. Semantic score averages automated juror assessments of whether the output reflects the atomic clauses of the source rule.",
+    "outcome": "measured",
+    "result": "Across all cases, the full pipeline scored 92.01% on grammar and 72.35% on semantics, with 6.64 reflections on average.",
+    "constraints": {
+      "Scope": "770 policy cases originating from 70 seed cases augmented with a language model and manually reviewed.",
+      "Configuration": "GPT-4.1 nano in AgentODRL’s full pipeline with syntactic and semantic checks. Exact model snapshot and numerical precision undisclosed."
+    },
+    "limitations": "These scores evaluate generated policy representations with scaffold support. They leave enforcement in deployed rights-management systems and the legal interpretation of the source rules unassessed."
   }
 ]
