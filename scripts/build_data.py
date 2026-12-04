@@ -6,6 +6,7 @@ import json
 import re
 import shutil
 from collections import defaultdict
+from datetime import date
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -15,6 +16,11 @@ PUBLIC = ROOT / "public" / "catalog"
 NICE_SOURCE = "https://csrc.nist.gov/csrc/media/Projects/cprt/documents/nice/v2-2-0_nf_components.json"
 NICE_SHA256 = "3ad1d9d7e0d6b32895cb569f86c3bc05af2937a68e96eab4d1c9b3d9fa6e575e"
 STATEMENT_TYPES = {"task", "knowledge", "skill"}
+RATING_VALUES = {
+    "fit": {"Proxy", "Partial", "Full"},
+    "performance": {"Insufficient", "Inconclusive", "Unsatisfactory", "Satisfactory"},
+    "proficiency": {"Unrated", "Developing", "Proficient", "Advanced"},
+}
 CHUNK_SIZE = 64
 FINDING_SUMMARY_FIELDS = ("id", "title", "niceId", "variantId", "alignment", "outcome")
 
@@ -265,6 +271,72 @@ def make_catalog(nice, models, evidence, workbook):
     }
 
 
+def evidence_month(value):
+    if not isinstance(value, str) or not re.fullmatch(r"\d{4}-\d{2}(?:-\d{2})?", value):
+        return False
+    try:
+        date.fromisoformat(f"{value}-01" if len(value) == 7 else value)
+    except ValueError:
+        return False
+    return True
+
+
+def catalog_assessments(path, evidence, catalog):
+    if not path.exists():
+        return []
+    packet = json.loads(path.read_bytes())
+    require(packet.get("schemaVersion") == 1, "Unsupported evaluations schema")
+    records = index(evidence, "id")
+    rubrics = {(rubric["id"], rubric["version"]) for rubric in packet["rubrics"]}
+    require(len(rubrics) == len(packet["rubrics"]), "Duplicate evaluation rubric version")
+    judges = index(packet["judges"], "id")
+    assessments = index(packet["evaluations"], "id")
+    summaries = []
+    for identifier, assessment in assessments.items():
+        nice_id = assessment["niceId"]
+        variant_id = assessment["variantId"]
+        node = catalog["nodes"].get(nice_id)
+        require(node and node["kind"] in STATEMENT_TYPES and assessment["niceVersion"] == catalog["version"]
+                and variant_id in catalog["variants"], f"Invalid NICE statement or variant for {identifier}")
+        require((assessment["rubricId"], assessment["rubricVersion"]) in rubrics
+                and assessment["judgeId"] in judges, f"Unresolved rubric or judge for {identifier}")
+        status = assessment["reviewStatus"]
+        require(status in {"draft", "reviewed"}, f"Invalid review status for {identifier}")
+        cutoff = assessment["evidenceCutoff"]
+        evaluated = assessment["evaluationDate"]
+        require(evidence_month(cutoff) and len(cutoff) == 10
+                and evidence_month(evaluated) and len(evaluated) == 10
+                and cutoff <= evaluated, f"Invalid cutoff or evaluation date for {identifier}")
+        dated = assessment["evidenceDate"]
+        require(dated is None or (evidence_month(dated) and dated <= cutoff), f"Invalid evidence date for {identifier}")
+        finding_ids = {assessment["scope"]["findingId"]}
+        ratings = {}
+        for field, values in RATING_VALUES.items():
+            rating = assessment[field]
+            require(rating["value"] in values, f"Invalid {field} rating for {identifier}")
+            require_text(rating["judgeSummary"], f"{field} judge summary for {identifier}")
+            require(isinstance(rating["findingIds"], list) and rating["findingIds"],
+                    f"Missing {field} evidence for {identifier}")
+            finding_ids.update(rating["findingIds"])
+            ratings[field] = rating["value"]
+        for finding_id in finding_ids:
+            finding = records.get(finding_id)
+            require(finding and finding["niceId"] == nice_id and finding["variantId"] == variant_id,
+                    f"Finding {finding_id} does not match {identifier}")
+        dates = [records[finding_id]["citation"]["date"] for finding_id in finding_ids]
+        uses_snapshot = dated is not None and not any(dated == observed for observed in dates)
+        if uses_snapshot:
+            revision = catalog["variants"][variant_id].get("revision")
+            require(revision == dated or (revision or "").endswith(f"-{dated}"),
+                    f"Unknown evidence date provenance for {identifier}")
+        source = ("snapshot" if uses_snapshot else "publication") if dated else (
+            "after-cutoff" if assessment["performance"].get("basis") == "after-cutoff" else "undated"
+        )
+        summaries.append({"id": nice_id, "kind": node["kind"], "date": dated, "dateSource": source,
+                          "draft": status == "draft", **ratings})
+    return summaries
+
+
 def write_json(path, data):
     path.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
 
@@ -369,6 +441,8 @@ def main():
     data = {"nice": json.loads(nice_raw), "models": json.loads(models_raw),
             "evidence": evidence, "alignments": json.loads(alignments_raw)}
     catalog = make_catalog(data["nice"], data["models"], data["evidence"], data["alignments"])
+    assessments = catalog_assessments(SOURCES / "evaluations.json", evidence, catalog)
+    data["assessments"] = catalog["assessments"] = assessments
     if args.offline:
         template = (ROOT / "scripts" / "offline.html").read_bytes()
         for extension in ("css", "js"):
@@ -381,7 +455,7 @@ def main():
             return nice_raw.rstrip(b"\r\n") if name == "nice" else json.dumps(
                 data[name], ensure_ascii=False, indent=2
             ).replace("<", r"\u003c").encode("utf-8")
-        page = re.sub(rb"\{\{(nice|models|evidence|alignments)\}\}", embed, template)
+        page = re.sub(rb"\{\{(nice|models|evidence|alignments|assessments)\}\}", embed, template)
         target = ROOT / "offline" / "index.html"
         target.parent.mkdir(exist_ok=True)
         target.write_bytes(page)

@@ -12,6 +12,7 @@ const evidence = usesMonolith ? readJSON(monolith) : readdirSync(shards)
   .flatMap(name => readJSON(new URL(name, shards)));
 const evidenceOrder = usesMonolith ? evidence.map(record => record.id) : readJSON(new URL("order.json", shards));
 const finding = evidence.find(record => record.id === "talos-log-review-medium");
+const hasAssessments = existsSync(new URL("../data/evaluations.json", import.meta.url));
 
 async function expectFinding(page) {
   const panel = page.getByRole("complementary", { name: finding.title, exact: true });
@@ -28,10 +29,8 @@ test("catalog overview summarizes the loaded data and links to each browse view"
   await page.goto("./");
   await expect(page.getByRole("heading", { name: "Catalog overview" })).toBeVisible();
   const timeline = page.getByRole("region", { name: "NICE evaluation outcomes over time" });
-  const coverage = page.getByRole("heading", { name: "Statement coverage", exact: true }).locator("..");
-  await expect(timeline.getByRole("slider", { name: "Select publication month" })).toBeAttached();
+  if (hasAssessments) await expect(timeline.getByRole("slider", { name: "Evidence month" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Explore the catalog" })).toHaveCount(0);
-  expect((await coverage.boundingBox()).width).toBe((await timeline.boundingBox()).width);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
   for (const name of ["App", "Data"]) {
     const release = page.locator("footer").getByText(new RegExp(`^${name} version \\d{8}\\.\\d{6}-[a-f0-9]+`));
@@ -43,12 +42,13 @@ test("catalog overview summarizes the loaded data and links to each browse view"
     await expect(timestamp).toHaveText(`${date} ${time} UTC`);
   }
   const covered = new Set(evidence.map(record => record.niceId));
-  for (const [kind, name] of [["task", "Tasks"], ["knowledge", "Knowledge"], ["skill", "Skills"]]) {
+  await timeline.getByText("Breakdown by statement type", { exact: true }).click();
+  const coverage = timeline.getByRole("row", { name: /^With published evidence/ }).getByRole("cell");
+  await expect(coverage).toHaveText(["task", "knowledge", "skill"].map(kind => {
     const statements = nice.elements.filter(node => node.element_type === kind);
-    const meter = page.getByRole("meter", { name });
-    await expect(meter).toHaveAttribute("max", String(statements.length));
-    await expect(meter).toHaveAttribute("value", String(statements.filter(node => covered.has(node.element_identifier)).length));
-  }
+    const count = statements.filter(node => covered.has(node.element_identifier)).length;
+    return `${count.toLocaleString("en-US")} / ${statements.length.toLocaleString("en-US")}`;
+  }));
   for (const [name, count] of [
     ["Findings", evidence.length],
     ["Studies", new Set(evidence.map(row => row.studyId)).size],
@@ -68,83 +68,77 @@ test("catalog overview summarizes the loaded data and links to each browse view"
   }
 });
 
-test("monthly coverage preserves the strongest outcome and uses a dated snapshot only as fallback", async ({ page }) => {
+test("rubric timelines deduplicate statements and require a qualifying pair of ratings", async ({ page }) => {
   await page.clock.setFixedTime(new Date("2020-07-15T12:00:00Z"));
   await page.route("**/catalog/index.json", async route => {
     const response = await route.fetch();
     const index = await response.json();
-    const original = index.evidence.find(record => record.id === finding.id);
-    const variants = [
-      original.variantId,
-      Object.keys(index.variants).find(id => id !== original.variantId),
-    ];
-    index.variants[variants[0]].revision = "snapshot-2020-06-04";
-    index.variants[variants[1]].revision = null;
-    const statements = Object.keys(index.nodes).filter(id => index.nodes[id].kind === "task");
-    const observations = [
-      ["2017-07", "measured", 0, 0],
-      ["2017-10", "not met", 0, 0],
-      ["2017-10-31", "mixed", 0, 1],
-      ["2017-11", "met", 0, 1],
-      ["2017-12", "not met", 0, 0],
-      ["2020", "measured", 1, 0],
-      ["Undated", "met", 2, 1],
-      ["2020-07-20", "met", 1, 0],
-      ["2020-08", "met", 2, 0],
-    ];
-    index.studies = observations.map(([date], id) => ({ id, date, title: "Example", publisher: "Example", authors: ["Author"] }));
-    index.evidence = observations.map(([, outcome, statement, variant], i) => ({
-      ...original, id: `example-${i}`, niceId: statements[statement], variantId: variants[variant], outcome, study: i,
+    const tasks = Object.keys(index.nodes).filter(id => index.nodes[id].kind === "task");
+    const knowledge = Object.keys(index.nodes).find(id => index.nodes[id].kind === "knowledge");
+    index.assessments = [
+      [tasks[0], "2017-07", "Partial", "Satisfactory", "Unrated", "publication"],
+      [knowledge, "2017-08-31", "Full", "Satisfactory", "Unrated", "publication"],
+      [tasks[0], "2017-10", "Full", "Unsatisfactory", "Developing", "publication"],
+      [tasks[0], "2017-11", "Full", "Satisfactory", "Proficient", "publication"],
+      [tasks[0], "2017-12", "Proxy", "Insufficient", "Unrated", "publication"],
+      [tasks[1], "2020-06-04", "Full", "Satisfactory", "Unrated", "snapshot"],
+      [tasks[2], null, "Full", "Satisfactory", "Advanced", "undated"],
+      [tasks[2], "2020-07-20", "Full", "Satisfactory", "Advanced", "publication"],
+      [tasks[2], null, "Full", "Satisfactory", "Advanced", "after-cutoff"],
+    ].map(([id, date, fit, performance, proficiency, dateSource]) => ({
+      id, kind: index.nodes[id].kind, date, fit, performance, proficiency, dateSource, draft: true,
     }));
-    index.studies.push({ ...index.studies[0], id: observations.length, date: "2017-08-31" });
-    index.evidence.push({
-      ...original, id: "example-first-month", outcome: "met", study: observations.length,
-      niceId: Object.keys(index.nodes).find(id => index.nodes[id].kind === "knowledge"),
-    });
     await route.fulfill({ response, json: index });
   });
 
   await page.goto("./");
   const timeline = page.getByRole("region", { name: "NICE evaluation outcomes over time" });
-  const month = timeline.getByRole("slider");
-  const taskCounts = timeline.getByRole("row", { name: /^Tasks / }).getByRole("cell");
+  const month = timeline.getByRole("slider", { name: "Evidence month" });
+  const milestones = timeline.locator(".timeline-line-legend strong");
   await expect(month).toHaveAttribute("max", "35");
   await expect(timeline.locator(".timeline-tick")).toHaveCount(36);
   await expect(month).toHaveAttribute("aria-valuetext", "June 2020");
-  await expect(taskCounts).toHaveText(["1", "0", "0", "1", "0"]);
-  await expect(timeline.getByText("1 finding uses a dated model snapshot. 1 finding without a usable month is omitted from the timeline.")).toBeVisible();
-  await timeline.locator(".timeline-met-plot").hover({ position: { x: 12, y: 12 } });
+  await expect(timeline.getByText("Draft assessments · Cumulative statements")).toBeVisible();
+  await expect(milestones).toHaveText(["3", "3", "1"]);
+  await expect(timeline.getByText(/1 assessment uses a dated model snapshot/)).toBeVisible();
+  await expect(timeline.getByText(/1 assessment has no usable evidence month/)).toBeVisible();
+  await expect(timeline.getByText(/2 assessments fall after an evidence cutoff/)).toBeVisible();
+  await timeline.locator(".timeline-plot").hover({ position: { x: 2, y: 12 } });
   await expect(month).toHaveAttribute("aria-valuetext", "Through August 2017");
+
   await month.focus();
   await month.press("Home");
-  await expect(month).toHaveAttribute("aria-valuetext", "Through August 2017");
-  await expect(taskCounts).toHaveText(["1", "0", "0", "0", "—"]);
-  await expect(timeline.getByRole("row", { name: /^Knowledge / }).getByRole("cell"))
-    .toHaveText(["0", "0", "0", "1", "—"]);
+  await expect(milestones).toHaveText(["1", "1", "0"]);
   await month.press("ArrowRight");
-  await expect(taskCounts).toHaveText(["1", "0", "0", "0", "0"]);
   await month.press("ArrowRight");
-  await expect(taskCounts).toHaveText(["0", "0", "1", "0", "1"]);
+  await expect(milestones).toHaveText(["2", "1", "1"]);
+  const performance = timeline.getByRole("list", { name: "Performance counts" });
+  await expect(performance.getByText("Satisfactory 2", { exact: true })).toBeVisible();
   await month.press("ArrowRight");
-  await expect(taskCounts).toHaveText(["0", "0", "0", "1", "1"]);
+  await expect(milestones).toHaveText(["2", "2", "1"]);
   await month.press("ArrowRight");
-  await expect(taskCounts).toHaveText(["0", "0", "0", "1", "0"]);
+  await expect(milestones).toHaveText(["2", "2", "1"]);
+
+  await timeline.getByText("Breakdown by statement type", { exact: true }).click();
+  await expect(timeline.getByRole("row", { name: /^Satisfactory / }).getByRole("cell")).toHaveText(["1", "1", "0"]);
+  await month.focus();
   await month.press("End");
   await expect(month).toHaveAttribute("aria-valuetext", "July 2020");
-  await expect(taskCounts).toHaveText(["1", "0", "0", "1", "0"]);
+  await expect(milestones).toHaveText(["3", "3", "1"]);
 
   await page.clock.setFixedTime(new Date("2024-07-15T12:00:00Z"));
   await page.reload();
   await expect(month).toHaveAttribute("aria-valuetext", "Through August 2021");
-  await expect(taskCounts).toHaveText(["0", "0", "0", "3", "—"]);
+  await expect(milestones).toHaveText(["4", "4", "2"]);
 
   await page.clock.setFixedTime(new Date("2017-06-30T12:00:00Z"));
   await page.reload();
-  await expect(timeline.getByText("No findings have a usable publication month or a dated model snapshot.")).toBeVisible();
+  await expect(timeline.getByText("No assessments have a usable evidence month.")).toBeVisible();
   await expect(month).toHaveCount(0);
 });
 
 test("hosted and offline timelines advance together at the UTC month boundary", async ({ page, browser }) => {
+  test.skip(!hasAssessments, "The date rollover uses the catalog assessments.");
   const offline = await browser.newContext({
     offline: true, timezoneId: "America/Los_Angeles", viewport: { width: 320, height: 750 },
   });
@@ -163,7 +157,7 @@ test("hosted and offline timelines advance together at the UTC month boundary", 
 
       const timelines = [page, offlinePage].map(tab =>
         tab.getByRole("region", { name: "NICE evaluation outcomes over time" }));
-      const sliders = timelines.map(timeline => timeline.getByRole("slider", { name: "Select publication month" }));
+      const sliders = timelines.map(timeline => timeline.getByRole("slider", { name: "Evidence month" }));
       const readouts = timelines.map(timeline => timeline.locator(".timeline-readout"));
       await expect(sliders[1]).toHaveAttribute("aria-valuetext", await sliders[0].getAttribute("aria-valuetext"));
       await expect(readouts[1]).toHaveText(await readouts[0].innerText(), { useInnerText: true });
