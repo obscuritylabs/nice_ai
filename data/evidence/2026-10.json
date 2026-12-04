@@ -26369,5 +26369,338 @@
       "Scope": "One industrial validation set A and two disjoint industrial test sets B and C from the same organization. There are 171 gold test links across text and image requirement elements."
     },
     "limitations": "This is a preprint. One practitioner labeled each industrial set. The underlying industrial requirements are private. Reported confidence is a model output and was used as a ranking or filtering signal. The two retrieval settings have different candidate budgets and are evaluated with the study’s existing labels."
+  },
+  {
+    "id": "rej-nfr-indicator-term-chv26-nfr-lopo-s0556",
+    "title": "REJ indicator-term classifier classifying non-functional requirements (indicator terms and project-held-out evaluation)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0556",
+    "variantId": "rej-nfr-indicator-term-chv26-nfr-lopo",
+    "alignment": "partial",
+    "mappingRationale": "Assigning quality concerns to requirements is a bounded part of performing requirements analysis.",
+    "studyId": "cleland-huang-vierhauser-2026-nfr-retrospective",
+    "citation": {
+      "locator": "Sections 4.1 and 4.3–4.5, Table 4, REJ"
+    },
+    "method": "Learn weighted indicator terms from training requirements and assign types by thresholding the resulting scores. Hold out an entire project and choose the decision threshold by macro F2 on the remaining training projects.",
+    "criteria": "Compare predicted labels with reference requirements. Report macro recall, precision, F1 and recall-weighted F2 across NFR types, plus F2 per type. No benchmark-wide passing threshold is given.",
+    "outcome": "measured",
+    "result": "Macro recall 0.59, precision 0.29, F1 0.38, F2 0.48. F2 by type: availability 0.53, legal 0.34, look-and-feel 0.44, maintainability 0.49, operational 0.51, performance 0.57, scalability 0.38, security 0.54, usability 0.50.",
+    "constraints": {
+      "Configuration": "indicator terms and project-held-out evaluation",
+      "Scope": "PROMISE NFR v2.2, with 622 requirements across 15 projects. Metrics cover nine non-functional requirement types."
+    },
+    "limitations": "Results depend on the updated PROMISE label assignments and its distribution across projects."
+  },
+  {
+    "id": "p011-dependency-graph-knn-chv26-nfr-lopo-s0556",
+    "title": "P011 dependency-graph k-NN classifying non-functional requirements (P011 replication with project-held-out evaluation)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0556",
+    "variantId": "p011-dependency-graph-knn-chv26-nfr-lopo",
+    "alignment": "partial",
+    "mappingRationale": "Assigning quality concerns to requirements is a bounded part of performing requirements analysis.",
+    "studyId": "cleland-huang-vierhauser-2026-nfr-retrospective",
+    "citation": {
+      "locator": "Sections 4.1 and 4.3–4.5, Table 4, P011-kNN"
+    },
+    "method": "Use Stanza dependency graphs and find the single closest labeled training requirement. Copy its labels to the test item.",
+    "criteria": "Compare predicted labels with reference requirements. Report macro recall, precision, F1 and recall-weighted F2 across NFR types, plus F2 per type. No benchmark-wide passing threshold is given.",
+    "outcome": "measured",
+    "result": "Macro recall 0.21, precision 0.21, F1 0.21, F2 0.21. F2 by type: availability 0.31, legal 0.13, look-and-feel 0.20, maintainability 0.03, operational 0.25, performance 0.19, scalability 0.22, security 0.24, usability 0.30.",
+    "constraints": {
+      "Configuration": "P011 replication with project-held-out evaluation",
+      "Scope": "PROMISE NFR v2.2, with 622 requirements across 15 projects. Metrics cover nine non-functional requirement types."
+    },
+    "limitations": "Results depend on the updated PROMISE label assignments and its distribution across projects. Hold out whole projects. Label inheritance from one neighbor uses no decision cutoff."
+  },
+  {
+    "id": "p011-nfr-linear-svm-chv26-nfr-lopo-s0556",
+    "title": "P011 linear SVM classifying non-functional requirements (P011 replication with project-held-out evaluation)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0556",
+    "variantId": "p011-nfr-linear-svm-chv26-nfr-lopo",
+    "alignment": "partial",
+    "mappingRationale": "Assigning quality concerns to requirements is a bounded part of performing requirements analysis.",
+    "studyId": "cleland-huang-vierhauser-2026-nfr-retrospective",
+    "citation": {
+      "locator": "Sections 4.1 and 4.3–4.5, Table 4, P011-SVM"
+    },
+    "method": "Fit one LinearSVC classifier per non-functional type on bag-of-words counts. Hold out an entire project and choose the decision threshold by macro F2 on the remaining training projects.",
+    "criteria": "Compare predicted labels with reference requirements. Report macro recall, precision, F1 and recall-weighted F2 across NFR types, plus F2 per type. No benchmark-wide passing threshold is given.",
+    "outcome": "measured",
+    "result": "Macro recall 0.63, precision 0.28, F1 0.39, F2 0.50. F2 by type: availability 0.50, legal 0.40, look-and-feel 0.52, maintainability 0.34, operational 0.54, performance 0.55, scalability 0.47, security 0.68, usability 0.49.",
+    "constraints": {
+      "Configuration": "P011 replication with project-held-out evaluation",
+      "Scope": "PROMISE NFR v2.2, with 622 requirements across 15 projects. Metrics cover nine non-functional requirement types."
+    },
+    "limitations": "Results depend on the updated PROMISE label assignments and its distribution across projects. Thresholds are based on in-sample training scores."
+  },
+  {
+    "id": "p011-nfr-naive-bayes-chv26-nfr-lopo-s0556",
+    "title": "P011 multinomial Naive Bayes classifying non-functional requirements (P011 replication with project-held-out evaluation)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0556",
+    "variantId": "p011-nfr-naive-bayes-chv26-nfr-lopo",
+    "alignment": "partial",
+    "mappingRationale": "Assigning quality concerns to requirements is a bounded part of performing requirements analysis.",
+    "studyId": "cleland-huang-vierhauser-2026-nfr-retrospective",
+    "citation": {
+      "locator": "Sections 4.1 and 4.3–4.5, Table 4, P011-Naïve Bayes"
+    },
+    "method": "Fit one multinomial Naive Bayes classifier per non-functional type on bag-of-words counts. Hold out an entire project and choose the decision threshold by macro F2 on the remaining training projects.",
+    "criteria": "Compare predicted labels with reference requirements. Report macro recall, precision, F1 and recall-weighted F2 across NFR types, plus F2 per type. No benchmark-wide passing threshold is given.",
+    "outcome": "measured",
+    "result": "Macro recall 0.38, precision 0.54, F1 0.42, F2 0.39. F2 by type: availability 0.43, legal 0.20, look-and-feel 0.45, maintainability 0.10, operational 0.33, performance 0.49, scalability 0.32, security 0.72, usability 0.51.",
+    "constraints": {
+      "Configuration": "P011 replication with project-held-out evaluation",
+      "Scope": "PROMISE NFR v2.2, with 622 requirements across 15 projects. Metrics cover nine non-functional requirement types."
+    },
+    "limitations": "Results depend on the updated PROMISE label assignments and its distribution across projects. Thresholds are based on in-sample training scores."
+  },
+  {
+    "id": "norbert-requirements-classifier-chv26-nfr-lopo-s0556",
+    "title": "NoRBERT classifying non-functional requirements (non-functional subtype reimplementation)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0556",
+    "variantId": "norbert-requirements-classifier-chv26-nfr-lopo",
+    "alignment": "partial",
+    "mappingRationale": "Assigning quality concerns to requirements is a bounded part of performing requirements analysis.",
+    "studyId": "cleland-huang-vierhauser-2026-nfr-retrospective",
+    "citation": {
+      "locator": "Sections 4.1 and 4.3–4.5, Tables 3 and 4, P001"
+    },
+    "method": "Use BERT transfer learning for non-functional subtype classification under the study’s common project-held-out protocol. Hold out an entire project and choose the decision threshold by macro F2 on the remaining training projects.",
+    "criteria": "Compare predicted labels with reference requirements. Report macro recall, precision, F1 and recall-weighted F2 across NFR types, plus F2 per type. No benchmark-wide passing threshold is given.",
+    "outcome": "measured",
+    "result": "Macro recall 0.60, precision 0.60, F1 0.60, F2 0.60. F2 by type: availability 0.61, legal 0.62, look-and-feel 0.63, maintainability 0.44, operational 0.64, performance 0.62, scalability 0.35, security 0.76, usability 0.68.",
+    "constraints": {
+      "Configuration": "non-functional subtype reimplementation",
+      "Scope": "PROMISE NFR v2.2, with 622 requirements across 15 projects. Metrics cover nine non-functional requirement types."
+    },
+    "limitations": "Results depend on the updated PROMISE label assignments and its distribution across projects. The article does not specify the base checkpoint or fine-tuning settings for this run. The public package marks the implementation as pending."
+  },
+  {
+    "id": "kaur-bert-bicnn-requirements-chv26-nfr-lopo-s0556",
+    "title": "BERT-BiCNN requirements classifier classifying non-functional requirements (project-held-out reimplementation)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0556",
+    "variantId": "kaur-bert-bicnn-requirements-chv26-nfr-lopo",
+    "alignment": "partial",
+    "mappingRationale": "Assigning quality concerns to requirements is a bounded part of performing requirements analysis.",
+    "studyId": "cleland-huang-vierhauser-2026-nfr-retrospective",
+    "citation": {
+      "locator": "Sections 4.1 and 4.3–4.5, Tables 3 and 4, P027"
+    },
+    "method": "Combine BERT features with bidirectional LSTM and convolutional layers for classification. Hold out an entire project and choose the decision threshold by macro F2 on the remaining training projects.",
+    "criteria": "Compare predicted labels with reference requirements. Report macro recall, precision, F1 and recall-weighted F2 across NFR types, plus F2 per type. No benchmark-wide passing threshold is given.",
+    "outcome": "measured",
+    "result": "Macro recall 0.52, precision 0.56, F1 0.54, F2 0.53. F2 by type: availability 0.58, legal 0.73, look-and-feel 0.52, maintainability 0.23, operational 0.58, performance 0.43, scalability 0.44, security 0.75, usability 0.50.",
+    "constraints": {
+      "Configuration": "project-held-out reimplementation",
+      "Scope": "PROMISE NFR v2.2, with 622 requirements across 15 projects. Metrics cover nine non-functional requirement types."
+    },
+    "limitations": "Results depend on the updated PROMISE label assignments and its distribution across projects. The authors could not reproduce the performance reported in the earlier paper. The exact BERT checkpoint and fine-tuning settings for this reimplementation are unspecified."
+  },
+  {
+    "id": "all-minilm-l12-v2-chv26-nfr-embedding-original-s0556",
+    "title": "all-MiniLM-L12-v2 classifying non-functional requirements (plain class names)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0556",
+    "variantId": "all-minilm-l12-v2-chv26-nfr-embedding-original",
+    "alignment": "partial",
+    "mappingRationale": "Assigning quality concerns to requirements is a bounded part of performing requirements analysis.",
+    "studyId": "cleland-huang-vierhauser-2026-nfr-retrospective",
+    "citation": {
+      "locator": "P003 results, metrics_summary.csv and per_class_f2.csv, minilm with original labels",
+      "url": "https://github.com/SAREC-Lab/REJ-NFR-Retrospective/blob/9b8d75043190786d763e9c547f6f4444a21f1890/dataset/p003-zeroshot/results/replication_report.md"
+    },
+    "method": "Embed non-functional requirements and plain class names. Assign the closest class using cosine similarity. Use a single inference pass on the selected subset.",
+    "criteria": "Compare predicted labels with reference requirements. Report macro recall, precision, F1 and recall-weighted F2 across NFR types, plus F2 per type. No benchmark-wide passing threshold is given.",
+    "outcome": "measured",
+    "result": "Macro recall 0.394, precision 0.4198, F1 0.336, F2 0.3589. F2 by type: availability 0.5185, legal 0.4074, look-and-feel 0.1145, maintainability 0.3929, operational 0.1142, performance 0.2045, scalability 0.4762, security 0.6667, usability 0.3352.",
+    "constraints": {
+      "Configuration": "plain class names",
+      "Scope": "366 requirements in the nine target categories from PROMISE NFR v2.2. The package assigns a single reference label using the first active label."
+    },
+    "limitations": "The classifier assigns one class to each already identified non-functional requirement. The narrower input scope differs from models that also decide whether the requirement is non-functional."
+  },
+  {
+    "id": "all-minilm-l12-v2-chv26-nfr-embedding-expert-s0556",
+    "title": "all-MiniLM-L12-v2 classifying non-functional requirements (expert class descriptions)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0556",
+    "variantId": "all-minilm-l12-v2-chv26-nfr-embedding-expert",
+    "alignment": "partial",
+    "mappingRationale": "Assigning quality concerns to requirements is a bounded part of performing requirements analysis.",
+    "studyId": "cleland-huang-vierhauser-2026-nfr-retrospective",
+    "citation": {
+      "locator": "P003 results, metrics_summary.csv and per_class_f2.csv, minilm with expert labels",
+      "url": "https://github.com/SAREC-Lab/REJ-NFR-Retrospective/blob/9b8d75043190786d763e9c547f6f4444a21f1890/dataset/p003-zeroshot/results/replication_report.md"
+    },
+    "method": "Embed non-functional requirements and expert class descriptions. Assign the closest class using cosine similarity. Use a single inference pass on the selected subset.",
+    "criteria": "Compare predicted labels with reference requirements. Report macro recall, precision, F1 and recall-weighted F2 across NFR types, plus F2 per type. No benchmark-wide passing threshold is given.",
+    "outcome": "measured",
+    "result": "Macro recall 0.4523, precision 0.4869, F1 0.4334, F2 0.4364. F2 by type: availability 0.4025, legal 0.5036, look-and-feel 0.4371, maintainability 0.5785, operational 0.3333, performance 0.1316, scalability 0.3333, security 0.8663, usability 0.3416.",
+    "constraints": {
+      "Configuration": "expert class descriptions",
+      "Scope": "366 requirements in the nine target categories from PROMISE NFR v2.2. The package assigns a single reference label using the first active label."
+    },
+    "limitations": "The classifier assigns one class to each already identified non-functional requirement. The narrower input scope differs from models that also decide whether the requirement is non-functional."
+  },
+  {
+    "id": "all-mpnet-base-v2-chv26-nfr-embedding-original-s0556",
+    "title": "all-mpnet-base-v2 classifying non-functional requirements (plain class names)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0556",
+    "variantId": "all-mpnet-base-v2-chv26-nfr-embedding-original",
+    "alignment": "partial",
+    "mappingRationale": "Assigning quality concerns to requirements is a bounded part of performing requirements analysis.",
+    "studyId": "cleland-huang-vierhauser-2026-nfr-retrospective",
+    "citation": {
+      "locator": "P003 results, metrics_summary.csv and per_class_f2.csv, mpnet with original labels",
+      "url": "https://github.com/SAREC-Lab/REJ-NFR-Retrospective/blob/9b8d75043190786d763e9c547f6f4444a21f1890/dataset/p003-zeroshot/results/replication_report.md"
+    },
+    "method": "Embed non-functional requirements and plain class names. Assign the closest class using cosine similarity. Use a single inference pass on the selected subset.",
+    "criteria": "Compare predicted labels with reference requirements. Report macro recall, precision, F1 and recall-weighted F2 across NFR types, plus F2 per type. No benchmark-wide passing threshold is given.",
+    "outcome": "measured",
+    "result": "Macro recall 0.363, precision 0.3986, F1 0.3032, F2 0.3219. F2 by type: availability 0.2865, legal 0.2273, look-and-feel 0.223, maintainability 0.3608, operational 0.0, performance 0.1733, scalability 0.4464, security 0.7362, usability 0.4439.",
+    "constraints": {
+      "Configuration": "plain class names",
+      "Scope": "366 requirements in the nine target categories from PROMISE NFR v2.2. The package assigns a single reference label using the first active label."
+    },
+    "limitations": "The classifier assigns one class to each already identified non-functional requirement. The narrower input scope differs from models that also decide whether the requirement is non-functional."
+  },
+  {
+    "id": "all-mpnet-base-v2-chv26-nfr-embedding-expert-s0556",
+    "title": "all-mpnet-base-v2 classifying non-functional requirements (expert class descriptions)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0556",
+    "variantId": "all-mpnet-base-v2-chv26-nfr-embedding-expert",
+    "alignment": "partial",
+    "mappingRationale": "Assigning quality concerns to requirements is a bounded part of performing requirements analysis.",
+    "studyId": "cleland-huang-vierhauser-2026-nfr-retrospective",
+    "citation": {
+      "locator": "Sections 4.1 and 4.3–4.5, Table 4, P003-ZeroShot"
+    },
+    "method": "Embed non-functional requirements and expert class descriptions. Assign the closest class using cosine similarity. Use a single inference pass on the selected subset.",
+    "criteria": "Compare predicted labels with reference requirements. Report macro recall, precision, F1 and recall-weighted F2 across NFR types, plus F2 per type. No benchmark-wide passing threshold is given.",
+    "outcome": "measured",
+    "result": "Macro recall 0.49, precision 0.50, F1 0.46, F2 0.47. F2 by type: availability 0.46, legal 0.52, look-and-feel 0.65, maintainability 0.49, operational 0.29, performance 0.19, scalability 0.37, security 0.89, usability 0.37.",
+    "constraints": {
+      "Configuration": "expert class descriptions",
+      "Scope": "366 requirements in the nine target categories from PROMISE NFR v2.2. The package assigns a single reference label using the first active label."
+    },
+    "limitations": "The classifier assigns one class to each already identified non-functional requirement. The narrower input scope differs from models that also decide whether the requirement is non-functional."
+  },
+  {
+    "id": "claude-sonnet-4-6-chv26-nfr-ag-x-snt-s0556",
+    "title": "Claude Sonnet 4.6 classifying non-functional requirements (advocate confidence thresholds on original wording)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0556",
+    "variantId": "claude-sonnet-4-6-chv26-nfr-ag-x-snt",
+    "alignment": "partial",
+    "mappingRationale": "Assigning quality concerns to requirements is a bounded part of performing requirements analysis.",
+    "studyId": "cleland-huang-vierhauser-2026-nfr-retrospective",
+    "citation": {
+      "locator": "Sections 4.2–4.5, Table 4, AG-X-SNT"
+    },
+    "method": "Screen each requirement for candidate types and gather class-specific judgments. Accept candidate class labels by thresholding advocate confidence. Hold out an entire project and choose the decision threshold by macro F2 on the remaining training projects.",
+    "criteria": "Compare predicted labels with reference requirements. Report macro recall, precision, F1 and recall-weighted F2 across NFR types, plus F2 per type. No benchmark-wide passing threshold is given.",
+    "outcome": "measured",
+    "result": "Macro recall 0.78, precision 0.71, F1 0.74, F2 0.76. F2 by type: availability 0.74, legal 0.63, look-and-feel 0.71, maintainability 0.66, operational 0.81, performance 0.85, scalability 0.74, security 0.90, usability 0.83.",
+    "constraints": {
+      "Configuration": "advocate confidence thresholds on original wording",
+      "Scope": "PROMISE NFR v2.2, with 622 requirements across 15 projects. Metrics cover nine non-functional requirement types."
+    },
+    "limitations": "The authors flag possible contamination from original PROMISE text. The exact sampling settings are undisclosed."
+  },
+  {
+    "id": "claude-sonnet-4-6-chv26-nfr-ag-db-snt-s0556",
+    "title": "Claude Sonnet 4.6 classifying non-functional requirements (debate and arbitration on original wording)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0556",
+    "variantId": "claude-sonnet-4-6-chv26-nfr-ag-db-snt",
+    "alignment": "partial",
+    "mappingRationale": "Assigning quality concerns to requirements is a bounded part of performing requirements analysis.",
+    "studyId": "cleland-huang-vierhauser-2026-nfr-retrospective",
+    "citation": {
+      "locator": "Sections 4.2–4.5, Table 4, AG-DB-SNT"
+    },
+    "method": "Screen each requirement for candidate types and gather class-specific judgments. Allow counterarguments and use an arbiter to make the final decision.",
+    "criteria": "Compare predicted labels with reference requirements. Report macro recall, precision, F1 and recall-weighted F2 across NFR types, plus F2 per type. No benchmark-wide passing threshold is given.",
+    "outcome": "measured",
+    "result": "Macro recall 0.73, precision 0.76, F1 0.74, F2 0.73. F2 by type: availability 0.75, legal 0.53, look-and-feel 0.69, maintainability 0.62, operational 0.82, performance 0.84, scalability 0.62, security 0.89, usability 0.82.",
+    "constraints": {
+      "Configuration": "debate and arbitration on original wording",
+      "Scope": "PROMISE NFR v2.2, with 622 requirements across 15 projects. Metrics cover nine non-functional requirement types."
+    },
+    "limitations": "The authors flag possible contamination from original PROMISE text. The exact sampling settings are undisclosed."
+  },
+  {
+    "id": "claude-fable-study-unspecified-chv26-nfr-ag-x-fb-s0556",
+    "title": "Claude Fable classifying non-functional requirements (advocate confidence thresholds on original wording)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0556",
+    "variantId": "claude-fable-study-unspecified-chv26-nfr-ag-x-fb",
+    "alignment": "partial",
+    "mappingRationale": "Assigning quality concerns to requirements is a bounded part of performing requirements analysis.",
+    "studyId": "cleland-huang-vierhauser-2026-nfr-retrospective",
+    "citation": {
+      "locator": "Sections 4.2–4.5, Table 4, AG-X-FB"
+    },
+    "method": "Screen each requirement for candidate types and gather class-specific judgments. Accept candidate class labels by thresholding advocate confidence. Hold out an entire project and choose the decision threshold by macro F2 on the remaining training projects.",
+    "criteria": "Compare predicted labels with reference requirements. Report macro recall, precision, F1 and recall-weighted F2 across NFR types, plus F2 per type. No benchmark-wide passing threshold is given.",
+    "outcome": "measured",
+    "result": "Macro recall 0.83, precision 0.65, F1 0.72, F2 0.78. F2 by type: availability 0.75, legal 0.74, look-and-feel 0.75, maintainability 0.63, operational 0.82, performance 0.85, scalability 0.80, security 0.90, usability 0.79.",
+    "constraints": {
+      "Configuration": "advocate confidence thresholds on original wording",
+      "Scope": "PROMISE NFR v2.2, with 622 requirements across 15 projects. Metrics cover nine non-functional requirement types."
+    },
+    "limitations": "The authors flag possible contamination from original PROMISE text. The report does not identify the exact Fable version or API snapshot."
+  },
+  {
+    "id": "claude-sonnet-4-6-chv26-nfr-ag-x-pert-snt-s0556",
+    "title": "Claude Sonnet 4.6 classifying non-functional requirements (advocate confidence thresholds on perturbed requirements)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0556",
+    "variantId": "claude-sonnet-4-6-chv26-nfr-ag-x-pert-snt",
+    "alignment": "partial",
+    "mappingRationale": "Assigning quality concerns to requirements is a bounded part of performing requirements analysis.",
+    "studyId": "cleland-huang-vierhauser-2026-nfr-retrospective",
+    "citation": {
+      "locator": "Sections 4.2–4.5, Table 4, AG-X-PERT-SNT"
+    },
+    "method": "Screen each requirement for candidate types and gather class-specific judgments. Accept candidate class labels by thresholding advocate confidence. Hold out an entire project and choose the decision threshold by macro F2 on the remaining training projects.",
+    "criteria": "Compare predicted labels with reference requirements. Report macro recall, precision, F1 and recall-weighted F2 across NFR types, plus F2 per type. No benchmark-wide passing threshold is given.",
+    "outcome": "measured",
+    "result": "Macro recall 0.73, precision 0.66, F1 0.69, F2 0.71. F2 by type: availability 0.68, legal 0.54, look-and-feel 0.61, maintainability 0.58, operational 0.79, performance 0.86, scalability 0.77, security 0.87, usability 0.71. The corresponding original-wording configuration had F2 0.76.",
+    "constraints": {
+      "Configuration": "advocate confidence thresholds on perturbed requirements",
+      "Scope": "PROMISE NFR v2.2, with 622 requirements across 15 projects. Metrics cover nine non-functional requirement types. The study perturbed the requirement wording while aiming to preserve the original label."
+    },
+    "limitations": "Paraphrasing and translation address lexical memorization. Training-data overlap may still influence the results. The exact sampling settings are undisclosed."
+  },
+  {
+    "id": "claude-fable-study-unspecified-chv26-nfr-ag-x-pert-fb-s0556",
+    "title": "Claude Fable classifying non-functional requirements (advocate confidence thresholds on perturbed requirements)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0556",
+    "variantId": "claude-fable-study-unspecified-chv26-nfr-ag-x-pert-fb",
+    "alignment": "partial",
+    "mappingRationale": "Assigning quality concerns to requirements is a bounded part of performing requirements analysis.",
+    "studyId": "cleland-huang-vierhauser-2026-nfr-retrospective",
+    "citation": {
+      "locator": "Sections 4.2–4.5, Table 4, AG-X-PERT-FB"
+    },
+    "method": "Screen each requirement for candidate types and gather class-specific judgments. Accept candidate class labels by thresholding advocate confidence. Hold out an entire project and choose the decision threshold by macro F2 on the remaining training projects.",
+    "criteria": "Compare predicted labels with reference requirements. Report macro recall, precision, F1 and recall-weighted F2 across NFR types, plus F2 per type. No benchmark-wide passing threshold is given.",
+    "outcome": "measured",
+    "result": "Macro recall 0.80, precision 0.64, F1 0.70, F2 0.75. F2 by type: availability 0.68, legal 0.67, look-and-feel 0.73, maintainability 0.67, operational 0.83, performance 0.85, scalability 0.75, security 0.88, usability 0.74. The corresponding original-wording configuration had F2 0.78.",
+    "constraints": {
+      "Configuration": "advocate confidence thresholds on perturbed requirements",
+      "Scope": "PROMISE NFR v2.2, with 622 requirements across 15 projects. Metrics cover nine non-functional requirement types. The study perturbed the requirement wording while aiming to preserve the original label."
+    },
+    "limitations": "Paraphrasing and translation address lexical memorization. Training-data overlap may still influence the results. The report does not identify the exact Fable version or API snapshot."
   }
 ]
