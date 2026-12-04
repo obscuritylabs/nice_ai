@@ -12700,5 +12700,511 @@
       "Scope": "CPU, memory, network, and GPU faults in Ray worker Pods on one Kubernetes inference testbed."
     },
     "limitations": "The evaluation supplies the incident timestamp, uses one deployment and controlled single-worker faults, and measures component ranking only. The served LLM is part of the workload. Remediation and production generalization were outside the evaluation."
+  },
+  {
+    "id": "deberta-v3-base-piibench26-direct-test-5k-k1194",
+    "title": "Direct fine-tuned DeBERTa on corrected PIIBench test_5k",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "deberta-v3-base-piibench26-direct",
+    "alignment": "partial",
+    "mappingRationale": "Recognizing and typing labeled mentions provides partial evidence of knowledge of PII attributes. The corpus includes general and financial entities alongside PII and does not test PII handling.",
+    "studyId": "jha-2026-piibench-deberta",
+    "citation": {
+      "locator": "Section 6.2, Table 9 (p. 7)",
+      "url": "https://arxiv.org/pdf/2605.25816v1#page=7"
+    },
+    "method": "Detect and type entity spans in text using the study configuration, then score with seqeval against BIO annotations.",
+    "criteria": "A match requires exact agreement on the entity type and both span boundaries. No pass threshold is reported.",
+    "outcome": "measured",
+    "result": "F1 0.6476, precision 0.6300, and recall 0.6662. The strongest rerun comparator was SpanMarker BERT at F1 0.1723, a 0.4753 F1 gap from the rounded table values on the same subset.",
+    "constraints": {
+      "Configuration": "Direct DeBERTa-v3-base BIO token classifier with weighted cross-entropy, checkpoint 24,000. Maximum sequence length 256 tokens.",
+      "Scope": "Corrected test_5k, a source-stratified 5,000-record subset with 15,548 reference spans and 82 entity types. Corrected English-only PIIBench spans ten data sources and includes general text, synthetic PII and financial filings. Medical records, legal contracts and social media are outside the sample."
+    },
+    "limitations": "Seqeval treats 222 BIO continuation labels as new spans in this subset. Its corpus preparation, label inventory and test membership differ from the April PIIBench preprint. The study trained with one seed. The evaluation reports no confidence intervals. Exact inference precision and quantization are undisclosed."
+  },
+  {
+    "id": "deberta-v3-base-piibench26-sch-test-5k-k1194",
+    "title": "Source-conditioned hierarchical DeBERTa on corrected PIIBench test_5k",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "deberta-v3-base-piibench26-sch",
+    "alignment": "partial",
+    "mappingRationale": "Recognizing and typing labeled mentions provides partial evidence of knowledge of PII attributes. The corpus includes general and financial entities alongside PII and does not test PII handling.",
+    "studyId": "jha-2026-piibench-deberta",
+    "citation": {
+      "locator": "Section 6.2, Table 9 (p. 7)",
+      "url": "https://arxiv.org/pdf/2605.25816v1#page=7"
+    },
+    "method": "Detect and type entity spans in text using the study configuration, then score with seqeval against BIO annotations.",
+    "criteria": "A match requires exact agreement on the entity type and both span boundaries. No pass threshold is reported.",
+    "outcome": "measured",
+    "result": "F1 0.5899, precision 0.5565, and recall 0.6274.",
+    "constraints": {
+      "Configuration": "DeBERTa-v3-base with a learned source token, coarse-to-fine BIO classification and 0.3 coarse loss weight, checkpoint 37,000. Maximum sequence length 256 tokens.",
+      "Scope": "Corrected test_5k, a source-stratified 5,000-record subset with 15,548 reference spans and 82 entity types. Corrected English-only PIIBench spans ten data sources and includes general text, synthetic PII and financial filings. Medical records, legal contracts and social media are outside the sample."
+    },
+    "limitations": "Seqeval treats 222 BIO continuation labels as new spans in this subset. Its corpus preparation, label inventory and test membership differ from the April PIIBench preprint. The study trained with one seed. The evaluation reports no confidence intervals. Exact inference precision and quantization are undisclosed."
+  },
+  {
+    "id": "deberta-v3-base-piibench26-sch-curriculum-test-5k-k1194",
+    "title": "Curriculum-trained hierarchical DeBERTa on corrected PIIBench test_5k",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "deberta-v3-base-piibench26-sch-curriculum",
+    "alignment": "partial",
+    "mappingRationale": "Recognizing and typing labeled mentions provides partial evidence of knowledge of PII attributes. The corpus includes general and financial entities alongside PII and does not test PII handling.",
+    "studyId": "jha-2026-piibench-deberta",
+    "citation": {
+      "locator": "Section 6.2, Table 9 (p. 7)",
+      "url": "https://arxiv.org/pdf/2605.25816v1#page=7"
+    },
+    "method": "Detect and type entity spans in text using the study configuration, then score with seqeval against BIO annotations.",
+    "criteria": "A match requires exact agreement on the entity type and both span boundaries. No pass threshold is reported.",
+    "outcome": "measured",
+    "result": "F1 0.2772, precision 0.3491, and recall 0.2299.",
+    "constraints": {
+      "Configuration": "Source-conditioned hierarchical DeBERTa-v3-base with three successive training phases on general NER, synthetic PII, and financial PII. Maximum sequence length 256 tokens.",
+      "Scope": "Corrected test_5k, a source-stratified 5,000-record subset with 15,548 reference spans and 82 entity types. Corrected English-only PIIBench spans ten data sources and includes general text, synthetic PII and financial filings. Medical records, legal contracts and social media are outside the sample."
+    },
+    "limitations": "Seqeval treats 222 BIO continuation labels as new spans in this subset. Its corpus preparation, label inventory and test membership differ from the April PIIBench preprint. The study trained with one seed. The evaluation reports no confidence intervals. Exact inference precision and quantization are undisclosed."
+  },
+  {
+    "id": "spanmarker-bert-fewnerd-piibench26-corrected-test-5k-k1194",
+    "title": "SpanMarker BERT FewNERD on corrected PIIBench test_5k",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "spanmarker-bert-fewnerd-piibench26-corrected",
+    "alignment": "partial",
+    "mappingRationale": "Recognizing and typing labeled mentions provides partial evidence of knowledge of PII attributes. The corpus includes general and financial entities alongside PII and does not test PII handling.",
+    "studyId": "jha-2026-piibench-deberta",
+    "citation": {
+      "locator": "Section 6.2, Table 9 (p. 7)",
+      "url": "https://arxiv.org/pdf/2605.25816v1#page=7"
+    },
+    "method": "Detect and type entity spans in text using the study configuration, then score with seqeval against BIO annotations.",
+    "criteria": "A match requires exact agreement on the entity type and both span boundaries. No pass threshold is reported.",
+    "outcome": "measured",
+    "result": "F1 0.1723, precision 0.4266, and recall 0.1080.",
+    "constraints": {
+      "Configuration": "BERT base SpanMarker trained on FewNERD fine-grained supervised labels in the corrected PIIBench rerun",
+      "Scope": "Corrected test_5k, a source-stratified 5,000-record subset with 15,548 reference spans and 82 entity types. Corrected English-only PIIBench spans ten data sources and includes general text, synthetic PII and financial filings. Medical records, legal contracts and social media are outside the sample."
+    },
+    "limitations": "Seqeval treats 222 BIO continuation labels as new spans in this subset. Its corpus preparation, label inventory and test membership differ from the April PIIBench preprint. The exact artifact revision is undisclosed. The evaluation reports no confidence intervals. Exact inference precision and quantization are undisclosed."
+  },
+  {
+    "id": "spanmarker-mbert-multinerd-piibench26-corrected-test-5k-k1194",
+    "title": "SpanMarker mBERT MultiNERD on corrected PIIBench test_5k",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "spanmarker-mbert-multinerd-piibench26-corrected",
+    "alignment": "partial",
+    "mappingRationale": "Recognizing and typing labeled mentions provides partial evidence of knowledge of PII attributes. The corpus includes general and financial entities alongside PII and does not test PII handling.",
+    "studyId": "jha-2026-piibench-deberta",
+    "citation": {
+      "locator": "Section 6.2, Table 9 (p. 7)",
+      "url": "https://arxiv.org/pdf/2605.25816v1#page=7"
+    },
+    "method": "Detect and type entity spans in text using the study configuration, then score with seqeval against BIO annotations.",
+    "criteria": "A match requires exact agreement on the entity type and both span boundaries. No pass threshold is reported.",
+    "outcome": "measured",
+    "result": "F1 0.1622, precision 0.3659, and recall 0.1042.",
+    "constraints": {
+      "Configuration": "Multilingual BERT base SpanMarker trained on MultiNERD in the corrected PIIBench rerun",
+      "Scope": "Corrected test_5k, a source-stratified 5,000-record subset with 15,548 reference spans and 82 entity types. Corrected English-only PIIBench spans ten data sources and includes general text, synthetic PII and financial filings. Medical records, legal contracts and social media are outside the sample."
+    },
+    "limitations": "Seqeval treats 222 BIO continuation labels as new spans in this subset. Its corpus preparation, label inventory and test membership differ from the April PIIBench preprint. The exact artifact revision is undisclosed. The evaluation reports no confidence intervals. Exact inference precision and quantization are undisclosed."
+  },
+  {
+    "id": "microsoft-presidio-piibench26-corrected-test-5k-k1194",
+    "title": "Microsoft Presidio on corrected PIIBench test_5k",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "microsoft-presidio-piibench26-corrected",
+    "alignment": "partial",
+    "mappingRationale": "Recognizing and typing labeled mentions provides partial evidence of knowledge of PII attributes. The corpus includes general and financial entities alongside PII and does not test PII handling.",
+    "studyId": "jha-2026-piibench-deberta",
+    "citation": {
+      "locator": "Section 6.2, Table 9 (p. 7)",
+      "url": "https://arxiv.org/pdf/2605.25816v1#page=7"
+    },
+    "method": "Detect and type entity spans in text using the study configuration, then score with seqeval against BIO annotations.",
+    "criteria": "A match requires exact agreement on the entity type and both span boundaries. No pass threshold is reported.",
+    "outcome": "measured",
+    "result": "F1 0.1421, precision 0.1748, and recall 0.1197.",
+    "constraints": {
+      "Configuration": "AnalyzerEngine defaults with the spaCy en_core_web_lg backend in the corrected PIIBench rerun",
+      "Scope": "Corrected test_5k, a source-stratified 5,000-record subset with 15,548 reference spans and 82 entity types. Corrected English-only PIIBench spans ten data sources and includes general text, synthetic PII and financial filings. Medical records, legal contracts and social media are outside the sample."
+    },
+    "limitations": "Seqeval treats 222 BIO continuation labels as new spans in this subset. Its corpus preparation, label inventory and test membership differ from the April PIIBench preprint. The exact artifact revision is undisclosed. The evaluation reports no confidence intervals. Exact inference precision and quantization are undisclosed."
+  },
+  {
+    "id": "bert-base-ner-dslim-piibench26-corrected-test-5k-k1194",
+    "title": "BERT-base NER (dslim) on corrected PIIBench test_5k",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "bert-base-ner-dslim-piibench26-corrected",
+    "alignment": "partial",
+    "mappingRationale": "Recognizing and typing labeled mentions provides partial evidence of knowledge of PII attributes. The corpus includes general and financial entities alongside PII and does not test PII handling.",
+    "studyId": "jha-2026-piibench-deberta",
+    "citation": {
+      "locator": "Section 6.2, Table 9 (p. 7)",
+      "url": "https://arxiv.org/pdf/2605.25816v1#page=7"
+    },
+    "method": "Detect and type entity spans in text using the study configuration, then score with seqeval against BIO annotations.",
+    "criteria": "A match requires exact agreement on the entity type and both span boundaries. No pass threshold is reported.",
+    "outcome": "measured",
+    "result": "F1 0.1321, precision 0.1834, and recall 0.1032.",
+    "constraints": {
+      "Configuration": "BERT base cased NER checkpoint trained on CoNLL-2003 in the corrected PIIBench rerun",
+      "Scope": "Corrected test_5k, a source-stratified 5,000-record subset with 15,548 reference spans and 82 entity types. Corrected English-only PIIBench spans ten data sources and includes general text, synthetic PII and financial filings. Medical records, legal contracts and social media are outside the sample."
+    },
+    "limitations": "Seqeval treats 222 BIO continuation labels as new spans in this subset. Its corpus preparation, label inventory and test membership differ from the April PIIBench preprint. The exact artifact revision is undisclosed. The evaluation reports no confidence intervals. Exact inference precision and quantization are undisclosed."
+  },
+  {
+    "id": "xlm-roberta-wikiann-ner-piibench26-corrected-test-5k-k1194",
+    "title": "XLM-RoBERTa WikiANN NER on corrected PIIBench test_5k",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "xlm-roberta-wikiann-ner-piibench26-corrected",
+    "alignment": "partial",
+    "mappingRationale": "Recognizing and typing labeled mentions provides partial evidence of knowledge of PII attributes. The corpus includes general and financial entities alongside PII and does not test PII handling.",
+    "studyId": "jha-2026-piibench-deberta",
+    "citation": {
+      "locator": "Section 6.2, Table 9 (p. 7)",
+      "url": "https://arxiv.org/pdf/2605.25816v1#page=7"
+    },
+    "method": "Detect and type entity spans in text using the study configuration, then score with seqeval against BIO annotations.",
+    "criteria": "A match requires exact agreement on the entity type and both span boundaries. No pass threshold is reported.",
+    "outcome": "measured",
+    "result": "F1 0.1153, precision 0.1373, and recall 0.0993.",
+    "constraints": {
+      "Configuration": "XLM-RoBERTa base NER checkpoint trained on the English WikiANN subset per the paper in the corrected PIIBench rerun",
+      "Scope": "Corrected test_5k, a source-stratified 5,000-record subset with 15,548 reference spans and 82 entity types. Corrected English-only PIIBench spans ten data sources and includes general text, synthetic PII and financial filings. Medical records, legal contracts and social media are outside the sample."
+    },
+    "limitations": "Seqeval treats 222 BIO continuation labels as new spans in this subset. Its corpus preparation, label inventory and test membership differ from the April PIIBench preprint. The exact artifact revision is undisclosed. The evaluation reports no confidence intervals. Exact inference precision and quantization are undisclosed."
+  },
+  {
+    "id": "piiranha-deberta-piibench26-corrected-test-5k-k1194",
+    "title": "Piiranha DeBERTa on corrected PIIBench test_5k",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "piiranha-deberta-piibench26-corrected",
+    "alignment": "partial",
+    "mappingRationale": "Recognizing and typing labeled mentions provides partial evidence of knowledge of PII attributes. The corpus includes general and financial entities alongside PII and does not test PII handling.",
+    "studyId": "jha-2026-piibench-deberta",
+    "citation": {
+      "locator": "Section 6.2, Table 9 (p. 7)",
+      "url": "https://arxiv.org/pdf/2605.25816v1#page=7"
+    },
+    "method": "Detect and type entity spans in text using the study configuration, then score with seqeval against BIO annotations.",
+    "criteria": "A match requires exact agreement on the entity type and both span boundaries. No pass threshold is reported.",
+    "outcome": "measured",
+    "result": "F1 0.0872, precision 0.1204, and recall 0.0684.",
+    "constraints": {
+      "Configuration": "Piiranha v1 with ai4privacy-400k listed as the training source in the paper in the corrected PIIBench rerun",
+      "Scope": "Corrected test_5k, a source-stratified 5,000-record subset with 15,548 reference spans and 82 entity types. Corrected English-only PIIBench spans ten data sources and includes general text, synthetic PII and financial filings. Medical records, legal contracts and social media are outside the sample."
+    },
+    "limitations": "Seqeval treats 222 BIO continuation labels as new spans in this subset. Its corpus preparation, label inventory and test membership differ from the April PIIBench preprint. The exact artifact revision is undisclosed. The evaluation reports no confidence intervals. Exact inference precision and quantization are undisclosed."
+  },
+  {
+    "id": "spacy-en-core-web-lg-piibench26-corrected-test-5k-k1194",
+    "title": "spaCy en_core_web_lg on corrected PIIBench test_5k",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "spacy-en-core-web-lg-piibench26-corrected",
+    "alignment": "partial",
+    "mappingRationale": "Recognizing and typing labeled mentions provides partial evidence of knowledge of PII attributes. The corpus includes general and financial entities alongside PII and does not test PII handling.",
+    "studyId": "jha-2026-piibench-deberta",
+    "citation": {
+      "locator": "Section 6.2, Table 9 (p. 7)",
+      "url": "https://arxiv.org/pdf/2605.25816v1#page=7"
+    },
+    "method": "Detect and type entity spans in text using the study configuration, then score with seqeval against BIO annotations.",
+    "criteria": "A match requires exact agreement on the entity type and both span boundaries. No pass threshold is reported.",
+    "outcome": "measured",
+    "result": "F1 0.0853, precision 0.0677, and recall 0.1152.",
+    "constraints": {
+      "Configuration": "Standalone English CNN pipeline trained on OntoNotes 5.0 in the corrected PIIBench rerun",
+      "Scope": "Corrected test_5k, a source-stratified 5,000-record subset with 15,548 reference spans and 82 entity types. Corrected English-only PIIBench spans ten data sources and includes general text, synthetic PII and financial filings. Medical records, legal contracts and social media are outside the sample."
+    },
+    "limitations": "Seqeval treats 222 BIO continuation labels as new spans in this subset. Its corpus preparation, label inventory and test membership differ from the April PIIBench preprint. The exact artifact revision is undisclosed. The evaluation reports no confidence intervals. Exact inference precision and quantization are undisclosed."
+  },
+  {
+    "id": "xtremedistil-finer-139-piibench26-corrected-test-5k-k1194",
+    "title": "XtremeDistil FiNER-139 on corrected PIIBench test_5k",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "xtremedistil-finer-139-piibench26-corrected",
+    "alignment": "partial",
+    "mappingRationale": "Recognizing and typing labeled mentions provides partial evidence of knowledge of PII attributes. The corpus includes general and financial entities alongside PII and does not test PII handling.",
+    "studyId": "jha-2026-piibench-deberta",
+    "citation": {
+      "locator": "Section 6.2, Table 9 (p. 7)",
+      "url": "https://arxiv.org/pdf/2605.25816v1#page=7"
+    },
+    "method": "Detect and type entity spans in text using the study configuration, then score with seqeval against BIO annotations.",
+    "criteria": "A match requires exact agreement on the entity type and both span boundaries. No pass threshold is reported.",
+    "outcome": "measured",
+    "result": "F1 0.0191, precision 0.6089, and recall 0.0097.",
+    "constraints": {
+      "Configuration": "XtremeDistil L12 H384 trained on FiNER-139 XBRL financial tags in the corrected PIIBench rerun",
+      "Scope": "Corrected test_5k, a source-stratified 5,000-record subset with 15,548 reference spans and 82 entity types. Corrected English-only PIIBench spans ten data sources and includes general text, synthetic PII and financial filings. Medical records, legal contracts and social media are outside the sample."
+    },
+    "limitations": "Seqeval treats 222 BIO continuation labels as new spans in this subset. Its corpus preparation, label inventory and test membership differ from the April PIIBench preprint. The exact artifact revision is undisclosed. The evaluation reports no confidence intervals. Exact inference precision and quantization are undisclosed."
+  },
+  {
+    "id": "deberta-v3-base-piibench26-direct-full-test-k1194",
+    "title": "Direct fine-tuned DeBERTa on the full corrected PIIBench test set",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "deberta-v3-base-piibench26-direct",
+    "alignment": "partial",
+    "mappingRationale": "Recognizing and typing labeled mentions provides partial evidence of knowledge of PII attributes. The corpus includes general and financial entities alongside PII and does not test PII handling.",
+    "studyId": "jha-2026-piibench-deberta",
+    "citation": {
+      "locator": "Section 6.3, Table 11 (p. 8)",
+      "url": "https://arxiv.org/pdf/2605.25816v1#page=8"
+    },
+    "method": "Detect and type entity spans in text using the study configuration, then score with seqeval against BIO annotations. The evaluation streams records and accumulates counts over 5,000-record chunks.",
+    "criteria": "A match requires exact agreement on the entity type and both span boundaries. No pass threshold is reported.",
+    "outcome": "measured",
+    "result": "F1 0.6455, precision 0.6277, and recall 0.6645. F1 was 0.0561 higher than the hierarchical model on the same full split.",
+    "constraints": {
+      "Configuration": "Direct DeBERTa-v3-base BIO token classifier with weighted cross-entropy, checkpoint 24,000. Maximum sequence length 256 tokens.",
+      "Scope": "Complete corrected PIIBench held-out split of 100,002 records and 308,421 reference spans. Corrected English-only PIIBench spans ten data sources and includes general text, synthetic PII and financial filings. Medical records, legal contracts and social media are outside the sample."
+    },
+    "limitations": "The study trained with one seed. The evaluation reports no confidence intervals. Exact inference precision and quantization are undisclosed. Only the direct and non-curriculum hierarchical models were run on the full split."
+  },
+  {
+    "id": "deberta-v3-base-piibench26-direct-coarse-groups-k1194",
+    "title": "Direct fine-tuned DeBERTa by PIIBench coarse entity group",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "deberta-v3-base-piibench26-direct",
+    "alignment": "partial",
+    "mappingRationale": "Recognizing and typing labeled mentions provides partial evidence of knowledge of PII attributes. The corpus includes general and financial entities alongside PII and does not test PII handling.",
+    "studyId": "jha-2026-piibench-deberta",
+    "citation": {
+      "locator": "Sections 7.1–7.2, Table 12 (p. 9)",
+      "url": "https://arxiv.org/pdf/2605.25816v1#page=9"
+    },
+    "method": "Detect and type entity spans in text using the study configuration, then score with seqeval against BIO annotations.",
+    "criteria": "A match requires exact agreement on the entity type and both span boundaries. No pass threshold is reported. For each group, average member entity F1 values weighted by reference support.",
+    "outcome": "measured",
+    "result": "Support-weighted F1 by group and reference span count: FINANCIAL_NER 0.3229 (n=58,821), LOCATION 0.7151 (n=53,111), PERSON_GROUP 0.8004 (n=46,789), ORG_ROLE 0.7422 (n=30,723), TEMPORAL 0.5923 (n=30,683), NETWORK 0.6611 (n=24,406), MISC 0.7318 (n=23,574), CONTACT 0.7087 (n=18,437), CREDENTIAL 0.8902 (n=12,882), FINANCIAL_ID 0.8763 (n=8,995).",
+    "constraints": {
+      "Configuration": "Direct DeBERTa-v3-base BIO token classifier with weighted cross-entropy, checkpoint 24,000. Maximum sequence length 256 tokens.",
+      "Scope": "Complete corrected PIIBench held-out split of 100,002 records and 308,421 reference spans. Corrected English-only PIIBench spans ten data sources and includes general text, synthetic PII and financial filings. Medical records, legal contracts and social media are outside the sample."
+    },
+    "limitations": "The study trained with one seed. The evaluation reports no confidence intervals. Exact inference precision and quantization are undisclosed. Only the direct and non-curriculum hierarchical models were run on the full split. Weighted scores reflect the distribution of labels within each group."
+  },
+  {
+    "id": "deberta-v3-base-piibench26-direct-fine-types-k1194",
+    "title": "Direct fine-tuned DeBERTa by selected PIIBench fine entity types",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "deberta-v3-base-piibench26-direct",
+    "alignment": "partial",
+    "mappingRationale": "Recognizing and typing labeled mentions provides partial evidence of knowledge of PII attributes. The corpus includes general and financial entities alongside PII and does not test PII handling.",
+    "studyId": "jha-2026-piibench-deberta",
+    "citation": {
+      "locator": "Sections 7.1, 7.3–7.4, Tables 13–14 (pp. 9–10)",
+      "url": "https://arxiv.org/pdf/2605.25816v1#page=9"
+    },
+    "method": "Detect and type entity spans in text using the study configuration, then score with seqeval against BIO annotations.",
+    "criteria": "A match requires exact agreement on the entity type and both span boundaries. No pass threshold is reported. Report each entity type separately.",
+    "outcome": "measured",
+    "result": "The model led on 54 of 82 types. F1 and reference span count for the 20 types tabulated: CRYPTO_ADDRESS 0.8641 (n=1,569), VEHICLE 0.9787 (n=591), IBAN 0.8695 (n=769), ACCOUNT_NUMBER 0.9095 (n=2,686), PHONE 0.9954 (n=1,535), IP_ADDRESS 0.5528 (n=6,178), SSN 0.9517 (n=1,261), NAME 0.5464 (n=6,645), USERNAME 0.5285 (n=8,287), FINANCIAL_ENTITY 0.3229 (n=58,821), HTTP_COOKIE 0.1812 (n=595), LOCAL_LATLNG 0.3810 (n=55), BLOOD_TYPE 0.8265 (n=462), DATE_TIME 0.7422 (n=1,463), COUNTY 0.8980 (n=611), COORDINATE 0.8874 (n=857), EDUCATION_LEVEL 0.7623 (n=1,137), PHONE_NUMBER 0.8606 (n=3,079), STATE 0.8291 (n=1,974), COMPANY_NAME 0.8487 (n=8,674).",
+    "constraints": {
+      "Configuration": "Direct DeBERTa-v3-base BIO token classifier with weighted cross-entropy, checkpoint 24,000. Maximum sequence length 256 tokens.",
+      "Scope": "Complete corrected PIIBench held-out split of 100,002 records and 308,421 reference spans. Corrected English-only PIIBench spans ten data sources and includes general text, synthetic PII and financial filings. Medical records, legal contracts and social media are outside the sample."
+    },
+    "limitations": "The study trained with one seed. The evaluation reports no confidence intervals. Exact inference precision and quantization are undisclosed. Only the direct and non-curriculum hierarchical models were run on the full split. The tables select types by largest F1 differences between both configurations."
+  },
+  {
+    "id": "deberta-v3-base-piibench26-sch-full-test-k1194",
+    "title": "Source-conditioned hierarchical DeBERTa on the full corrected PIIBench test set",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "deberta-v3-base-piibench26-sch",
+    "alignment": "partial",
+    "mappingRationale": "Recognizing and typing labeled mentions provides partial evidence of knowledge of PII attributes. The corpus includes general and financial entities alongside PII and does not test PII handling.",
+    "studyId": "jha-2026-piibench-deberta",
+    "citation": {
+      "locator": "Section 6.3, Table 11 (p. 8)",
+      "url": "https://arxiv.org/pdf/2605.25816v1#page=8"
+    },
+    "method": "Detect and type entity spans in text using the study configuration, then score with seqeval against BIO annotations. The evaluation streams records and accumulates counts over 5,000-record chunks.",
+    "criteria": "A match requires exact agreement on the entity type and both span boundaries. No pass threshold is reported.",
+    "outcome": "measured",
+    "result": "F1 0.5894, precision 0.5560, and recall 0.6270.",
+    "constraints": {
+      "Configuration": "DeBERTa-v3-base with a learned source token, coarse-to-fine BIO classification and 0.3 coarse loss weight, checkpoint 37,000. Maximum sequence length 256 tokens.",
+      "Scope": "Complete corrected PIIBench held-out split of 100,002 records and 308,421 reference spans. Corrected English-only PIIBench spans ten data sources and includes general text, synthetic PII and financial filings. Medical records, legal contracts and social media are outside the sample."
+    },
+    "limitations": "The study trained with one seed. The evaluation reports no confidence intervals. Exact inference precision and quantization are undisclosed. Only the direct and non-curriculum hierarchical models were run on the full split."
+  },
+  {
+    "id": "deberta-v3-base-piibench26-sch-coarse-groups-k1194",
+    "title": "Source-conditioned hierarchical DeBERTa by PIIBench coarse entity group",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "deberta-v3-base-piibench26-sch",
+    "alignment": "partial",
+    "mappingRationale": "Recognizing and typing labeled mentions provides partial evidence of knowledge of PII attributes. The corpus includes general and financial entities alongside PII and does not test PII handling.",
+    "studyId": "jha-2026-piibench-deberta",
+    "citation": {
+      "locator": "Sections 7.1–7.2, Table 12 (p. 9)",
+      "url": "https://arxiv.org/pdf/2605.25816v1#page=9"
+    },
+    "method": "Detect and type entity spans in text using the study configuration, then score with seqeval against BIO annotations.",
+    "criteria": "A match requires exact agreement on the entity type and both span boundaries. No pass threshold is reported. For each group, average member entity F1 values weighted by reference support.",
+    "outcome": "measured",
+    "result": "Support-weighted F1 by group and reference span count: FINANCIAL_NER 0.2412 (n=58,821), LOCATION 0.6729 (n=53,111), PERSON_GROUP 0.7515 (n=46,789), ORG_ROLE 0.7252 (n=30,723), TEMPORAL 0.5548 (n=30,683), NETWORK 0.5920 (n=24,406), MISC 0.6321 (n=23,574), CONTACT 0.6593 (n=18,437), CREDENTIAL 0.8611 (n=12,882), FINANCIAL_ID 0.7305 (n=8,995).",
+    "constraints": {
+      "Configuration": "DeBERTa-v3-base with a learned source token, coarse-to-fine BIO classification and 0.3 coarse loss weight, checkpoint 37,000. Maximum sequence length 256 tokens.",
+      "Scope": "Complete corrected PIIBench held-out split of 100,002 records and 308,421 reference spans. Corrected English-only PIIBench spans ten data sources and includes general text, synthetic PII and financial filings. Medical records, legal contracts and social media are outside the sample."
+    },
+    "limitations": "The study trained with one seed. The evaluation reports no confidence intervals. Exact inference precision and quantization are undisclosed. Only the direct and non-curriculum hierarchical models were run on the full split. Weighted scores reflect the distribution of labels within each group."
+  },
+  {
+    "id": "deberta-v3-base-piibench26-sch-fine-types-k1194",
+    "title": "Source-conditioned hierarchical DeBERTa by selected PIIBench fine entity types",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "deberta-v3-base-piibench26-sch",
+    "alignment": "partial",
+    "mappingRationale": "Recognizing and typing labeled mentions provides partial evidence of knowledge of PII attributes. The corpus includes general and financial entities alongside PII and does not test PII handling.",
+    "studyId": "jha-2026-piibench-deberta",
+    "citation": {
+      "locator": "Sections 7.1, 7.3–7.4, Tables 13–14 (pp. 9–10)",
+      "url": "https://arxiv.org/pdf/2605.25816v1#page=9"
+    },
+    "method": "Detect and type entity spans in text using the study configuration, then score with seqeval against BIO annotations.",
+    "criteria": "A match requires exact agreement on the entity type and both span boundaries. No pass threshold is reported. Report each entity type separately.",
+    "outcome": "measured",
+    "result": "The model led on 28 of 82 types. F1 and reference span count for the 20 types tabulated: CRYPTO_ADDRESS 0.0012 (n=1,569), VEHICLE 0.4689 (n=591), IBAN 0.4952 (n=769), ACCOUNT_NUMBER 0.6505 (n=2,686), PHONE 0.8213 (n=1,535), IP_ADDRESS 0.4198 (n=6,178), SSN 0.8261 (n=1,261), NAME 0.4355 (n=6,645), USERNAME 0.4185 (n=8,287), FINANCIAL_ENTITY 0.2412 (n=58,821), HTTP_COOKIE 0.5752 (n=595), LOCAL_LATLNG 0.4655 (n=55), BLOOD_TYPE 0.8862 (n=462), DATE_TIME 0.7844 (n=1,463), COUNTY 0.9275 (n=611), COORDINATE 0.9068 (n=857), EDUCATION_LEVEL 0.7799 (n=1,137), PHONE_NUMBER 0.8738 (n=3,079), STATE 0.8384 (n=1,974), COMPANY_NAME 0.8560 (n=8,674).",
+    "constraints": {
+      "Configuration": "DeBERTa-v3-base with a learned source token, coarse-to-fine BIO classification and 0.3 coarse loss weight, checkpoint 37,000. Maximum sequence length 256 tokens.",
+      "Scope": "Complete corrected PIIBench held-out split of 100,002 records and 308,421 reference spans. Corrected English-only PIIBench spans ten data sources and includes general text, synthetic PII and financial filings. Medical records, legal contracts and social media are outside the sample."
+    },
+    "limitations": "The study trained with one seed. The evaluation reports no confidence intervals. Exact inference precision and quantization are undisclosed. Only the direct and non-curriculum hierarchical models were run on the full split. The tables select types by largest F1 differences between both configurations."
+  },
+  {
+    "id": "deberta-v3-base-piibench26-direct-validation-k1194",
+    "title": "Direct fine-tuned DeBERTa validation on corrected PIIBench",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "deberta-v3-base-piibench26-direct",
+    "alignment": "partial",
+    "mappingRationale": "Recognizing and typing labeled mentions provides partial evidence of knowledge of PII attributes. The corpus includes general and financial entities alongside PII and does not test PII handling.",
+    "studyId": "jha-2026-piibench-deberta",
+    "citation": {
+      "locator": "Sections 3.3 and 6.3, Tables 1 and 10 (pp. 3, 8)",
+      "url": "https://arxiv.org/pdf/2605.25816v1#page=8"
+    },
+    "method": "Detect and type entity spans in text using the study configuration, then score with seqeval against BIO annotations.",
+    "criteria": "A match requires exact agreement on the entity type and both span boundaries. No pass threshold is reported.",
+    "outcome": "measured",
+    "result": "Validation F1 0.6445.",
+    "constraints": {
+      "Configuration": "Direct DeBERTa-v3-base BIO token classifier with weighted cross-entropy, checkpoint 24,000. Maximum sequence length 256 tokens.",
+      "Scope": "Fixed 994-record val_1p subset used during training for validation and checkpoint selection. Corrected English-only PIIBench spans ten data sources and includes general text, synthetic PII and financial filings. Medical records, legal contracts and social media are outside the sample."
+    },
+    "limitations": "The study trained with one seed. These results were used for checkpoint selection. Held-out evaluation is reported separately. The evaluation reports no confidence intervals. Exact inference precision and quantization are undisclosed."
+  },
+  {
+    "id": "deberta-v3-base-piibench26-sch-validation-k1194",
+    "title": "Source-conditioned hierarchical DeBERTa validation on corrected PIIBench",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "deberta-v3-base-piibench26-sch",
+    "alignment": "partial",
+    "mappingRationale": "Recognizing and typing labeled mentions provides partial evidence of knowledge of PII attributes. The corpus includes general and financial entities alongside PII and does not test PII handling.",
+    "studyId": "jha-2026-piibench-deberta",
+    "citation": {
+      "locator": "Sections 3.3 and 6.3, Tables 1 and 10 (pp. 3, 8)",
+      "url": "https://arxiv.org/pdf/2605.25816v1#page=8"
+    },
+    "method": "Detect and type entity spans in text using the study configuration, then score with seqeval against BIO annotations.",
+    "criteria": "A match requires exact agreement on the entity type and both span boundaries. No pass threshold is reported.",
+    "outcome": "measured",
+    "result": "Validation F1 0.6612.",
+    "constraints": {
+      "Configuration": "DeBERTa-v3-base with a learned source token, coarse-to-fine BIO classification and 0.3 coarse loss weight, checkpoint 37,000. Maximum sequence length 256 tokens.",
+      "Scope": "Fixed 994-record val_1p subset used during training for validation and checkpoint selection. Corrected English-only PIIBench spans ten data sources and includes general text, synthetic PII and financial filings. Medical records, legal contracts and social media are outside the sample."
+    },
+    "limitations": "The study trained with one seed. These results were used for checkpoint selection. Held-out evaluation is reported separately. The evaluation reports no confidence intervals. Exact inference precision and quantization are undisclosed."
+  },
+  {
+    "id": "deberta-v3-base-piibench26-sch-curriculum-general-ner-validation-k1194",
+    "title": "Hierarchical DeBERTa curriculum validation after General NER",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "deberta-v3-base-piibench26-sch-curriculum-general-ner",
+    "alignment": "partial",
+    "mappingRationale": "Recognizing and typing labeled mentions provides partial evidence of knowledge of PII attributes. The corpus includes general and financial entities alongside PII and does not test PII handling.",
+    "studyId": "jha-2026-piibench-deberta",
+    "citation": {
+      "locator": "Section 4.3, Table 6 (p. 6) and author run documentation, Curriculum-Enabled Variant Results",
+      "url": "https://github.com/pritesh-2711/pii-bench/blob/f96e13645f217c507d0cafa12340b99a26c2d32c/docs/novelty-finetuning.md#curriculum-enabled-variant-results"
+    },
+    "method": "Detect and type entity spans in text using the study configuration, then score with seqeval against BIO annotations.",
+    "criteria": "A match requires exact agreement on the entity type and both span boundaries. No pass threshold is reported.",
+    "outcome": "measured",
+    "result": "F1 0.13074, precision 0.10973, and recall 0.16169.",
+    "constraints": {
+      "Configuration": "Hierarchical DeBERTa-v3-base retained curriculum checkpoint at step 2,000 of the General NER phase.",
+      "Scope": "Fixed 994-record val_1p subset used during training for validation and checkpoint selection. Corrected English-only PIIBench spans ten data sources and includes general text, synthetic PII and financial filings. Medical records, legal contracts and social media are outside the sample."
+    },
+    "limitations": "The study trained with one seed. These results were used for checkpoint selection. Held-out evaluation is reported separately.  Only one curriculum order was tested. The evaluation reports no confidence intervals. Exact inference precision and quantization are undisclosed."
+  },
+  {
+    "id": "deberta-v3-base-piibench26-sch-curriculum-synthetic-pii-validation-k1194",
+    "title": "Hierarchical DeBERTa curriculum validation after synthetic PII",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "deberta-v3-base-piibench26-sch-curriculum-synthetic-pii",
+    "alignment": "partial",
+    "mappingRationale": "Recognizing and typing labeled mentions provides partial evidence of knowledge of PII attributes. The corpus includes general and financial entities alongside PII and does not test PII handling.",
+    "studyId": "jha-2026-piibench-deberta",
+    "citation": {
+      "locator": "Section 4.3, Table 6 (p. 6) and author run documentation, Curriculum-Enabled Variant Results",
+      "url": "https://github.com/pritesh-2711/pii-bench/blob/f96e13645f217c507d0cafa12340b99a26c2d32c/docs/novelty-finetuning.md#curriculum-enabled-variant-results"
+    },
+    "method": "Detect and type entity spans in text using the study configuration, then score with seqeval against BIO annotations.",
+    "criteria": "A match requires exact agreement on the entity type and both span boundaries. No pass threshold is reported.",
+    "outcome": "measured",
+    "result": "F1 0.42983, precision 0.37389, and recall 0.50545.",
+    "constraints": {
+      "Configuration": "Hierarchical DeBERTa-v3-base retained curriculum checkpoint at step 6,000 of the synthetic PII phase.",
+      "Scope": "Fixed 994-record val_1p subset used during training for validation and checkpoint selection. Corrected English-only PIIBench spans ten data sources and includes general text, synthetic PII and financial filings. Medical records, legal contracts and social media are outside the sample."
+    },
+    "limitations": "The study trained with one seed. These results were used for checkpoint selection. Held-out evaluation is reported separately.  Only one curriculum order was tested. The evaluation reports no confidence intervals. Exact inference precision and quantization are undisclosed."
+  },
+  {
+    "id": "deberta-v3-base-piibench26-sch-curriculum-financial-pii-validation-k1194",
+    "title": "Hierarchical DeBERTa curriculum validation after financial PII",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "deberta-v3-base-piibench26-sch-curriculum-financial-pii",
+    "alignment": "partial",
+    "mappingRationale": "Recognizing and typing labeled mentions provides partial evidence of knowledge of PII attributes. The corpus includes general and financial entities alongside PII and does not test PII handling.",
+    "studyId": "jha-2026-piibench-deberta",
+    "citation": {
+      "locator": "Section 4.3, Table 6 (p. 6) and author run documentation, Curriculum-Enabled Variant Results",
+      "url": "https://github.com/pritesh-2711/pii-bench/blob/f96e13645f217c507d0cafa12340b99a26c2d32c/docs/novelty-finetuning.md#curriculum-enabled-variant-results"
+    },
+    "method": "Detect and type entity spans in text using the study configuration, then score with seqeval against BIO annotations.",
+    "criteria": "A match requires exact agreement on the entity type and both span boundaries. No pass threshold is reported.",
+    "outcome": "measured",
+    "result": "F1 0.30474, precision 0.32372, and recall 0.28787.",
+    "constraints": {
+      "Configuration": "Hierarchical DeBERTa-v3-base retained curriculum checkpoint at step 1,000 of the financial PII phase.",
+      "Scope": "Fixed 994-record val_1p subset used during training for validation and checkpoint selection. Corrected English-only PIIBench spans ten data sources and includes general text, synthetic PII and financial filings. Medical records, legal contracts and social media are outside the sample."
+    },
+    "limitations": "The study trained with one seed. These results were used for checkpoint selection. Held-out evaluation is reported separately.  Only one curriculum order was tested. The evaluation reports no confidence intervals. Exact inference precision and quantization are undisclosed."
   }
 ]
