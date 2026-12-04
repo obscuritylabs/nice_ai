@@ -14954,5 +14954,71 @@
       "Scope": "English n2c2 2006 discharge summaries, with the English training corpus downsampled to match the small French dataset. The source Ai4Privacy corpus contains 209,261 synthetic, human-validated samples. The authors used an 80/20 split for pretraining and validation."
     },
     "limitations": "Overlapping spans may leave identifying characters exposed. The small French dataset is synthetic, and neither corpus establishes performance across other institutions or document types."
+  },
+  {
+    "id": "llama-3-1-8b-instruct-noll26-bf16-zero-k1323",
+    "title": "Llama 3.1 8B Instruct clinical de-identification · BF16 zero-shot",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "llama-3-1-8b-instruct-noll26-bf16-zero",
+    "alignment": "proxy",
+    "mappingRationale": "Comparing detected entities and redaction output against manually annotated identifiers measures one de-identification technique.",
+    "studyId": "noll-2026-free-text-medical-deid",
+    "citation": {
+      "locator": "Sections 2–3 and Table 2"
+    },
+    "method": "Extract identifier strings by prompting the model at temperature 0.0, then replace the strings with placeholders. The prompt used instructions alone.",
+    "criteria": "Compare detected identifiers and categories against manual annotations and report macro and per-type precision, recall, and F1. No pass threshold is specified.",
+    "outcome": "measured",
+    "result": "Macro F1 0.989, precision 0.990, and recall 0.988. Precision / recall / F1 by type. names 0.9932/0.9733/0.9831, age 0.9316/1.0000/0.9643, IDs 1.0000/1.0000/1.0000, locations 0.9943/0.9755/0.9860, institutions 1.0000/0.9933/0.9966, contact details 1.0000/0.9767/0.9882, dates 1.0000/1.0000/1.0000, professions 1.0000/0.9888/0.9944. Macro F1 1.00 on the free-text body subset in all three configurations. Reported inference took around 2–3 seconds per letter, with approximately 34–36 GB VRAM occupied.",
+    "constraints": {
+      "Configuration": "BF16 zero-shot. NVIDIA A100 GPU, 80 GB VRAM. The tested checkpoint revision is undisclosed.",
+      "Scope": "150 synthetic German physician letters enriched with 3,480 annotated identifiers across eight types, including 750 annotated instances in the body-text subset."
+    },
+    "limitations": "The corpus was synthetic and uniformly structured. The study observed all errors in headers or footers. Inference timings are hardware-specific."
+  },
+  {
+    "id": "llama-3-1-8b-instruct-noll26-bf16-few-k1323",
+    "title": "Llama 3.1 8B Instruct clinical de-identification · BF16 few-shot",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "llama-3-1-8b-instruct-noll26-bf16-few",
+    "alignment": "proxy",
+    "mappingRationale": "Comparing detected entities and redaction output against manually annotated identifiers measures one de-identification technique.",
+    "studyId": "noll-2026-free-text-medical-deid",
+    "citation": {
+      "locator": "Sections 2–3 and Table 2"
+    },
+    "method": "Extract identifier strings by prompting the model at temperature 0.0, then replace the strings with placeholders. The prompt included annotated examples.",
+    "criteria": "Compare detected identifiers and categories against manual annotations and report macro and per-type precision, recall, and F1. No pass threshold is specified.",
+    "outcome": "measured",
+    "result": "Macro F1 0.996, precision 0.999, and recall 0.994. Precision / recall / F1 by type. names 1.0000/0.9933/0.9966, age 1.0000/1.0000/1.0000, IDs 1.0000/1.0000/1.0000, locations 0.9955/0.9800/0.9877, institutions 1.0000/0.9900/0.9949, contact details 1.0000/0.9900/0.9949, dates 1.0000/1.0000/1.0000, professions 1.0000/1.0000/1.0000. Macro F1 1.00 on the free-text body subset in all three configurations. Reported inference took around 2–3 seconds per letter, with approximately 34–36 GB VRAM occupied.",
+    "constraints": {
+      "Configuration": "BF16 few-shot. NVIDIA A100 GPU, 80 GB VRAM. The tested checkpoint revision is undisclosed.",
+      "Scope": "150 synthetic German physician letters enriched with 3,480 annotated identifiers across eight types, including 750 annotated instances in the body-text subset."
+    },
+    "limitations": "The corpus was synthetic and uniformly structured. The study observed all errors in headers or footers. Inference timings are hardware-specific."
+  },
+  {
+    "id": "llama-3-1-8b-instruct-noll26-q8-few-k1323",
+    "title": "Llama 3.1 8B Instruct clinical de-identification · Q8 few-shot",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "llama-3-1-8b-instruct-noll26-q8-few",
+    "alignment": "proxy",
+    "mappingRationale": "Comparing detected entities and redaction output against manually annotated identifiers measures one de-identification technique.",
+    "studyId": "noll-2026-free-text-medical-deid",
+    "citation": {
+      "locator": "Sections 2–3 and Table 2"
+    },
+    "method": "Extract identifier strings by prompting the model at temperature 0.0, then replace the strings with placeholders. The prompt included annotated examples.",
+    "criteria": "Compare detected identifiers and categories against manual annotations and report macro and per-type precision, recall, and F1. No pass threshold is specified.",
+    "outcome": "measured",
+    "result": "Macro F1 0.992, precision 0.999, and recall 0.987. Precision / recall / F1 by type. names 1.0000/0.9933/0.9966, age 1.0000/1.0000/1.0000, IDs 1.0000/1.0000/1.0000, locations 0.9943/0.9667/0.9803, institutions 1.0000/0.9867/0.9933, contact details 1.0000/0.9833/0.9916, dates 1.0000/1.0000/1.0000, professions 1.0000/0.9667/0.9830. Macro F1 1.00 on the free-text body subset in all three configurations. Reported inference took around 20–30 seconds per letter, using 8.54 GB RAM.",
+    "constraints": {
+      "Configuration": "Q8 few-shot. LM Studio on a CPU with 16 GB RAM. The tested checkpoint revision is undisclosed.",
+      "Scope": "150 synthetic German physician letters enriched with 3,480 annotated identifiers across eight types, including 750 annotated instances in the body-text subset."
+    },
+    "limitations": "The corpus was synthetic and uniformly structured. The study observed all errors in headers or footers. Inference timings are hardware-specific."
   }
 ]
