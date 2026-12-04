@@ -299,6 +299,20 @@ and cite published evidence.
   checks including keyboard and assistive technology testing.
   [U.S. Access Board ICT Testing Baseline for Web](https://ictbaseline.access-board.gov/web-baselines/)
 
+### NFR-007 — CI/CD completion time
+
+**Status:** Planned
+
+- PR validation averages under 60 seconds of elapsed time from opening a PR
+  targeting `main` to completion of its initial **Build and validate** check.
+- GitHub Pages delivery averages under 60 seconds of elapsed time from creation
+  of the workflow run triggered by a push to `main` through completion of the
+  workflow, including the publishing job.
+- Calculate the arithmetic mean separately for each workflow using GitHub
+  timestamps for its 30 most recent eligible runs. Include runner wait time and
+  both successful and failed first attempts. Exclude canceled runs, manual
+  dispatches, reruns, and PR runs triggered by later commits.
+
 ## Verification
 
 | Requirements | Existing checks and verification still needed |
@@ -313,6 +327,7 @@ and cite published evidence.
 | FR-011 | Compare hosted and offline flows and presentation against the same catalog snapshot. |
 | NFR-005 | Record latest stable Chrome results and Safari results when available. |
 | NFR-006 | Evaluate the catalog against the federal web testing baseline, including manual and assistive technology checks. |
+| NFR-007 | Calculate both elapsed-time averages from GitHub PR and Actions timestamps and verify that each is under 60 seconds. |
 
 See [AGENTS.md](AGENTS.md) and [README.md](README.md) for verification commands.
 
@@ -324,4 +339,5 @@ interaction time, and availability monitoring can inform future targets.
 
 ## Open decisions
 
-- Numeric performance budgets and availability thresholds remain open.
+- Numeric performance budgets and availability thresholds for the hosted site
+  remain open.
