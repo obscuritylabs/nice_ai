@@ -4670,5 +4670,465 @@
       "Scope": "Fourteen Loghub-2.0 system-log datasets. The authors report macro-averaged parser accuracy across datasets."
     },
     "limitations": "This benchmark evaluates parsing and does not measure the accuracy of downstream investigation or diagnosis."
+  },
+  {
+    "id": "gpt-4-1-mini-capid26-prompted-synthetic-k1194",
+    "title": "GPT-4.1 mini PII detection on the synthetic CAPID test set",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "gpt-4-1-mini-capid26-prompted",
+    "alignment": "partial",
+    "mappingRationale": "Finding and typing personalized text spans provides evidence of recognizing PII attributes. Judging their relevance depends on the question posed.",
+    "studyId": "ponomarenko-et-al-2026-capid",
+    "citation": {
+      "locator": "Sections 5.1 and 5.2.1, Table 2 (p. 325)",
+      "url": "https://aclanthology.org/2026.eacl-srw.23.pdf#page=6"
+    },
+    "method": "Compare extracted personal spans, predicted types, and question-dependent relevance with reference annotations.",
+    "criteria": "Align single-token spans at character level and score multi-token span overlap. Compute type and relevance accuracy only on matched spans. No pass threshold is given.",
+    "outcome": "measured",
+    "result": "Span precision 0.8724, recall 0.9438, F1 0.8986, and coverage 0.8957. PII type accuracy 0.9008. Relevance accuracy 0.8396, low-relevance accuracy 0.8772, and high-relevance accuracy 0.7254.",
+    "constraints": {
+      "Configuration": "GPT-4.1 mini with the study’s pretrained-model instruction",
+      "Scope": "200 held-out, human-refined synthetic CAPID examples. The fine-tuned models use 2,107 separate training samples."
+    },
+    "limitations": "The paper describes micro-averaging, while the released evaluation script averages per-example scores. The catalog preserves the reported table values. The precise evaluated artifact revision is undisclosed."
+  },
+  {
+    "id": "microsoft-presidio-capid26-synthetic-k1194",
+    "title": "Microsoft Presidio PII detection on the synthetic CAPID test set",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "microsoft-presidio-capid26",
+    "alignment": "partial",
+    "mappingRationale": "Finding and typing personalized text spans provides evidence of recognizing PII attributes. Judging their relevance depends on the question posed.",
+    "studyId": "ponomarenko-et-al-2026-capid",
+    "citation": {
+      "locator": "Sections 5.1 and 5.2.1, Table 2 (p. 325)",
+      "url": "https://aclanthology.org/2026.eacl-srw.23.pdf#page=6"
+    },
+    "method": "Compare extracted personal spans, predicted types, and question-dependent relevance with reference annotations.",
+    "criteria": "Align single-token spans at character level and score multi-token span overlap. Compute type and relevance accuracy only on matched spans. No pass threshold is given.",
+    "outcome": "measured",
+    "result": "Span precision 0.7020, recall 0.4393, F1 0.5070, and coverage 0.7992. PII type accuracy 0.3138. Relevance scores unreported for this detector.",
+    "constraints": {
+      "Configuration": "Microsoft Presidio with its predefined PII recognizers",
+      "Scope": "200 held-out, human-refined synthetic CAPID examples. The fine-tuned models use 2,107 separate training samples."
+    },
+    "limitations": "The paper describes micro-averaging, while the released evaluation script averages per-example scores. The catalog preserves the reported table values. The precise evaluated artifact revision is undisclosed. Presidio’s fixed categories cover a narrower range than the study taxonomy."
+  },
+  {
+    "id": "llama-3-1-8b-capid26-pretrained-synthetic-k1194",
+    "title": "Pretrained Llama 3.1 8B PII detection on the synthetic CAPID test set",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "llama-3-1-8b-capid26-pretrained",
+    "alignment": "partial",
+    "mappingRationale": "Finding and typing personalized text spans provides evidence of recognizing PII attributes. Judging their relevance depends on the question posed.",
+    "studyId": "ponomarenko-et-al-2026-capid",
+    "citation": {
+      "locator": "Sections 5.1 and 5.2.1, Table 2 (p. 325)",
+      "url": "https://aclanthology.org/2026.eacl-srw.23.pdf#page=6"
+    },
+    "method": "Compare extracted personal spans, predicted types, and question-dependent relevance with reference annotations.",
+    "criteria": "Align single-token spans at character level and score multi-token span overlap. Compute type and relevance accuracy only on matched spans. No pass threshold is given.",
+    "outcome": "measured",
+    "result": "Span precision 0.4080, recall 0.7018, F1 0.4813, and coverage 0.5294. PII type accuracy 0.5285. Relevance accuracy 0.5129, low-relevance accuracy 0.5991, and high-relevance accuracy 0.3050.",
+    "constraints": {
+      "Configuration": "Pretrained Llama 3.1 8B with the study prompt",
+      "Scope": "200 held-out, human-refined synthetic CAPID examples. The fine-tuned models use 2,107 separate training samples."
+    },
+    "limitations": "The paper describes micro-averaging, while the released evaluation script averages per-example scores. The catalog preserves the reported table values. The precise evaluated artifact revision is undisclosed."
+  },
+  {
+    "id": "llama-3-1-8b-capid26-lora-synthetic-k1194",
+    "title": "CAPID Llama 3.1 8B LoRA PII detection on the synthetic CAPID test set",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "llama-3-1-8b-capid26-lora",
+    "alignment": "partial",
+    "mappingRationale": "Finding and typing personalized text spans provides evidence of recognizing PII attributes. Judging their relevance depends on the question posed.",
+    "studyId": "ponomarenko-et-al-2026-capid",
+    "citation": {
+      "locator": "Sections 5.1 and 5.2.1, Table 2 (p. 325)",
+      "url": "https://aclanthology.org/2026.eacl-srw.23.pdf#page=6"
+    },
+    "method": "Compare extracted personal spans, predicted types, and question-dependent relevance with reference annotations.",
+    "criteria": "Align single-token spans at character level and score multi-token span overlap. Compute type and relevance accuracy only on matched spans. No pass threshold is given.",
+    "outcome": "measured",
+    "result": "Span precision 0.9650, recall 0.9598, F1 0.9603, and coverage 0.9606. PII type accuracy 0.9674. Relevance accuracy 0.9306, low-relevance accuracy 0.9413, and high-relevance accuracy 0.8704. The pretrained Llama 3.1 8B scored 0.4813 F1 and 0.5129 relevance accuracy on this same set.",
+    "constraints": {
+      "Configuration": "CAPID LoRA on the Unsloth Llama 3.1 8B bitsandbytes 4-bit base. Two epochs, LoRA rank 32 and alpha 32, effective batch size eight per device.",
+      "Scope": "200 held-out, human-refined synthetic CAPID examples. The fine-tuned models use 2,107 separate training samples."
+    },
+    "limitations": "The paper describes micro-averaging, while the released evaluation script averages per-example scores. The catalog preserves the reported table values. The precise evaluated artifact revision is undisclosed."
+  },
+  {
+    "id": "llama-3-2-3b-capid26-lora-synthetic-k1194",
+    "title": "CAPID Llama 3.2 3B LoRA PII detection on the synthetic CAPID test set",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "llama-3-2-3b-capid26-lora",
+    "alignment": "partial",
+    "mappingRationale": "Finding and typing personalized text spans provides evidence of recognizing PII attributes. Judging their relevance depends on the question posed.",
+    "studyId": "ponomarenko-et-al-2026-capid",
+    "citation": {
+      "locator": "Sections 5.1 and 5.2.1, Table 2 (p. 325)",
+      "url": "https://aclanthology.org/2026.eacl-srw.23.pdf#page=6"
+    },
+    "method": "Compare extracted personal spans, predicted types, and question-dependent relevance with reference annotations.",
+    "criteria": "Align single-token spans at character level and score multi-token span overlap. Compute type and relevance accuracy only on matched spans. No pass threshold is given.",
+    "outcome": "measured",
+    "result": "Span precision 0.9650, recall 0.9608, F1 0.9608, and coverage 0.9606. PII type accuracy 0.9674. Relevance accuracy 0.9306, low-relevance accuracy 0.9413, and high-relevance accuracy 0.8704.",
+    "constraints": {
+      "Configuration": "CAPID LoRA on Llama 3.2 3B, trained with 4-bit quantization. Two epochs, LoRA rank 32 and alpha 32, effective batch size eight per device.",
+      "Scope": "200 held-out, human-refined synthetic CAPID examples. The fine-tuned models use 2,107 separate training samples."
+    },
+    "limitations": "The paper describes micro-averaging, while the released evaluation script averages per-example scores. The catalog preserves the reported table values. The precise evaluated artifact revision is undisclosed. The paper gives the fine-tuning setup. The 3B checkpoint and inference quantization are undisclosed."
+  },
+  {
+    "id": "llama-3-1-8b-capid26-ngong-synthetic-k1194",
+    "title": "Llama 3.1 8B with the Ngong method PII detection on the synthetic CAPID test set",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "llama-3-1-8b-capid26-ngong",
+    "alignment": "partial",
+    "mappingRationale": "Finding and typing personalized text spans provides evidence of recognizing PII attributes. Judging their relevance depends on the question posed.",
+    "studyId": "ponomarenko-et-al-2026-capid",
+    "citation": {
+      "locator": "Sections 5.1 and 5.2.1, Table 2 (p. 325)",
+      "url": "https://aclanthology.org/2026.eacl-srw.23.pdf#page=6"
+    },
+    "method": "Compare extracted personal spans, predicted types, and question-dependent relevance with reference annotations.",
+    "criteria": "Align single-token spans at character level and score multi-token span overlap. Compute type and relevance accuracy only on matched spans. No pass threshold is given.",
+    "outcome": "measured",
+    "result": "Span precision 0.5704, recall 0.7896, F1 0.6439, and coverage 0.6973. PII type accuracy unreported. Relevance accuracy 0.7002, low-relevance accuracy 0.8635, and high-relevance accuracy 0.3408.",
+    "constraints": {
+      "Configuration": "CAPID authors’ evaluation of the Ngong prompt-minimization method with Llama 3.1 8B",
+      "Scope": "200 held-out, human-refined synthetic CAPID examples. The fine-tuned models use 2,107 separate training samples."
+    },
+    "limitations": "The paper describes micro-averaging, while the released evaluation script averages per-example scores. The catalog preserves the reported table values. The precise evaluated artifact revision is undisclosed."
+  },
+  {
+    "id": "llama-3-2-3b-capid26-ngong-synthetic-k1194",
+    "title": "Llama 3.2 3B with the Ngong method PII detection on the synthetic CAPID test set",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "llama-3-2-3b-capid26-ngong",
+    "alignment": "partial",
+    "mappingRationale": "Finding and typing personalized text spans provides evidence of recognizing PII attributes. Judging their relevance depends on the question posed.",
+    "studyId": "ponomarenko-et-al-2026-capid",
+    "citation": {
+      "locator": "Sections 5.1 and 5.2.1, Table 2 (p. 325)",
+      "url": "https://aclanthology.org/2026.eacl-srw.23.pdf#page=6"
+    },
+    "method": "Compare extracted personal spans, predicted types, and question-dependent relevance with reference annotations.",
+    "criteria": "Align single-token spans at character level and score multi-token span overlap. Compute type and relevance accuracy only on matched spans. No pass threshold is given.",
+    "outcome": "measured",
+    "result": "Span precision 0.5997, recall 0.4323, F1 0.4708, and coverage 0.6427. PII type accuracy unreported. Relevance accuracy 0.5925, low-relevance accuracy 0.8033, and high-relevance accuracy 0.0050.",
+    "constraints": {
+      "Configuration": "CAPID authors’ evaluation of the Ngong prompt-minimization method with Llama 3.2 3B",
+      "Scope": "200 held-out, human-refined synthetic CAPID examples. The fine-tuned models use 2,107 separate training samples."
+    },
+    "limitations": "The paper describes micro-averaging, while the released evaluation script averages per-example scores. The catalog preserves the reported table values. The precise evaluated artifact revision is undisclosed."
+  },
+  {
+    "id": "gpt-4-1-mini-capid26-prompted-reddit-k1194",
+    "title": "GPT-4.1 mini PII detection on the CAPID Reddit set",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "gpt-4-1-mini-capid26-prompted",
+    "alignment": "partial",
+    "mappingRationale": "Finding and typing personalized text spans provides evidence of recognizing PII attributes. Judging their relevance depends on the question posed.",
+    "studyId": "ponomarenko-et-al-2026-capid",
+    "citation": {
+      "locator": "Sections 5.1 and 5.2.1, Table 3 (p. 325)",
+      "url": "https://aclanthology.org/2026.eacl-srw.23.pdf#page=6"
+    },
+    "method": "Compare extracted personal spans, predicted types, and question-dependent relevance with reference annotations.",
+    "criteria": "Align single-token spans at character level and score multi-token span overlap. Compute type and relevance accuracy only on matched spans. No pass threshold is given.",
+    "outcome": "measured",
+    "result": "Span precision 0.7586, recall 0.9128, F1 0.8107, and coverage 0.9098. PII type accuracy 0.8928. Relevance accuracy 0.6896, low-relevance accuracy 0.5924, and high-relevance accuracy 0.6923.",
+    "constraints": {
+      "Configuration": "GPT-4.1 mini with the study’s pretrained-model instruction",
+      "Scope": "150 Reddit excerpts. Study authors wrote 100 questions and kept 50 original user-written questions."
+    },
+    "limitations": "The paper describes micro-averaging, while the released evaluation script averages per-example scores. The catalog preserves the reported table values. The precise evaluated artifact revision is undisclosed."
+  },
+  {
+    "id": "microsoft-presidio-capid26-reddit-k1194",
+    "title": "Microsoft Presidio PII detection on the CAPID Reddit set",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "microsoft-presidio-capid26",
+    "alignment": "partial",
+    "mappingRationale": "Finding and typing personalized text spans provides evidence of recognizing PII attributes. Judging their relevance depends on the question posed.",
+    "studyId": "ponomarenko-et-al-2026-capid",
+    "citation": {
+      "locator": "Sections 5.1 and 5.2.1, Table 3 (p. 325)",
+      "url": "https://aclanthology.org/2026.eacl-srw.23.pdf#page=6"
+    },
+    "method": "Compare extracted personal spans, predicted types, and question-dependent relevance with reference annotations.",
+    "criteria": "Align single-token spans at character level and score multi-token span overlap. Compute type and relevance accuracy only on matched spans. No pass threshold is given.",
+    "outcome": "measured",
+    "result": "Span precision 0.7162, recall 0.5005, F1 0.5625, and coverage 0.8360. PII type accuracy 0.6711. Relevance scores unreported for this detector.",
+    "constraints": {
+      "Configuration": "Microsoft Presidio with its predefined PII recognizers",
+      "Scope": "150 Reddit excerpts. Study authors wrote 100 questions and kept 50 original user-written questions."
+    },
+    "limitations": "The paper describes micro-averaging, while the released evaluation script averages per-example scores. The catalog preserves the reported table values. The precise evaluated artifact revision is undisclosed. Presidio’s fixed categories cover a narrower range than the study taxonomy."
+  },
+  {
+    "id": "llama-3-1-8b-capid26-pretrained-reddit-k1194",
+    "title": "Pretrained Llama 3.1 8B PII detection on the CAPID Reddit set",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "llama-3-1-8b-capid26-pretrained",
+    "alignment": "partial",
+    "mappingRationale": "Finding and typing personalized text spans provides evidence of recognizing PII attributes. Judging their relevance depends on the question posed.",
+    "studyId": "ponomarenko-et-al-2026-capid",
+    "citation": {
+      "locator": "Sections 5.1 and 5.2.1, Table 3 (p. 325)",
+      "url": "https://aclanthology.org/2026.eacl-srw.23.pdf#page=6"
+    },
+    "method": "Compare extracted personal spans, predicted types, and question-dependent relevance with reference annotations.",
+    "criteria": "Align single-token spans at character level and score multi-token span overlap. Compute type and relevance accuracy only on matched spans. No pass threshold is given.",
+    "outcome": "measured",
+    "result": "Span precision 0.3493, recall 0.5669, F1 0.3968, and coverage 0.4894. PII type accuracy 0.2895. Relevance accuracy 0.4277, low-relevance accuracy 0.5283, and high-relevance accuracy 0.1678.",
+    "constraints": {
+      "Configuration": "Pretrained Llama 3.1 8B with the study prompt",
+      "Scope": "150 Reddit excerpts. Study authors wrote 100 questions and kept 50 original user-written questions."
+    },
+    "limitations": "The paper describes micro-averaging, while the released evaluation script averages per-example scores. The catalog preserves the reported table values. The precise evaluated artifact revision is undisclosed."
+  },
+  {
+    "id": "llama-3-1-8b-capid26-lora-reddit-k1194",
+    "title": "CAPID Llama 3.1 8B LoRA PII detection on the CAPID Reddit set",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "llama-3-1-8b-capid26-lora",
+    "alignment": "partial",
+    "mappingRationale": "Finding and typing personalized text spans provides evidence of recognizing PII attributes. Judging their relevance depends on the question posed.",
+    "studyId": "ponomarenko-et-al-2026-capid",
+    "citation": {
+      "locator": "Sections 5.1 and 5.2.1, Table 3 (p. 325)",
+      "url": "https://aclanthology.org/2026.eacl-srw.23.pdf#page=6"
+    },
+    "method": "Compare extracted personal spans, predicted types, and question-dependent relevance with reference annotations.",
+    "criteria": "Align single-token spans at character level and score multi-token span overlap. Compute type and relevance accuracy only on matched spans. No pass threshold is given.",
+    "outcome": "measured",
+    "result": "Span precision 0.8618, recall 0.8135, F1 0.8159, and coverage 0.9135. PII type accuracy 0.8606. Relevance accuracy 0.7994, low-relevance accuracy 0.6823, and high-relevance accuracy 0.8004. The pretrained Llama 3.1 8B scored 0.3968 F1 and 0.4277 relevance accuracy on this same set.",
+    "constraints": {
+      "Configuration": "CAPID LoRA on the Unsloth Llama 3.1 8B bitsandbytes 4-bit base. Two epochs, LoRA rank 32 and alpha 32, effective batch size eight per device.",
+      "Scope": "150 Reddit excerpts. Study authors wrote 100 questions and kept 50 original user-written questions."
+    },
+    "limitations": "The paper describes micro-averaging, while the released evaluation script averages per-example scores. The catalog preserves the reported table values. The precise evaluated artifact revision is undisclosed."
+  },
+  {
+    "id": "llama-3-2-3b-capid26-lora-reddit-k1194",
+    "title": "CAPID Llama 3.2 3B LoRA PII detection on the CAPID Reddit set",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "llama-3-2-3b-capid26-lora",
+    "alignment": "partial",
+    "mappingRationale": "Finding and typing personalized text spans provides evidence of recognizing PII attributes. Judging their relevance depends on the question posed.",
+    "studyId": "ponomarenko-et-al-2026-capid",
+    "citation": {
+      "locator": "Sections 5.1 and 5.2.1, Table 3 (p. 325)",
+      "url": "https://aclanthology.org/2026.eacl-srw.23.pdf#page=6"
+    },
+    "method": "Compare extracted personal spans, predicted types, and question-dependent relevance with reference annotations.",
+    "criteria": "Align single-token spans at character level and score multi-token span overlap. Compute type and relevance accuracy only on matched spans. No pass threshold is given.",
+    "outcome": "measured",
+    "result": "Span precision 0.8251, recall 0.8089, F1 0.7973, and coverage 0.8872. PII type accuracy 0.8366. Relevance accuracy 0.7195, low-relevance accuracy 0.6530, and high-relevance accuracy 0.6679.",
+    "constraints": {
+      "Configuration": "CAPID LoRA on Llama 3.2 3B, trained with 4-bit quantization. Two epochs, LoRA rank 32 and alpha 32, effective batch size eight per device.",
+      "Scope": "150 Reddit excerpts. Study authors wrote 100 questions and kept 50 original user-written questions."
+    },
+    "limitations": "The paper describes micro-averaging, while the released evaluation script averages per-example scores. The catalog preserves the reported table values. The precise evaluated artifact revision is undisclosed. The paper gives the fine-tuning setup. The 3B checkpoint and inference quantization are undisclosed."
+  },
+  {
+    "id": "llama-3-1-8b-capid26-ngong-reddit-k1194",
+    "title": "Llama 3.1 8B with the Ngong method PII detection on the CAPID Reddit set",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "llama-3-1-8b-capid26-ngong",
+    "alignment": "partial",
+    "mappingRationale": "Finding and typing personalized text spans provides evidence of recognizing PII attributes. Judging their relevance depends on the question posed.",
+    "studyId": "ponomarenko-et-al-2026-capid",
+    "citation": {
+      "locator": "Sections 5.1 and 5.2.1, Table 3 (p. 325)",
+      "url": "https://aclanthology.org/2026.eacl-srw.23.pdf#page=6"
+    },
+    "method": "Compare extracted personal spans, predicted types, and question-dependent relevance with reference annotations.",
+    "criteria": "Align single-token spans at character level and score multi-token span overlap. Compute type and relevance accuracy only on matched spans. No pass threshold is given.",
+    "outcome": "measured",
+    "result": "Span precision 0.4902, recall 0.7100, F1 0.5572, and coverage 0.5816. PII type accuracy unreported. Relevance accuracy 0.6072, low-relevance accuracy 0.54633, and high-relevance accuracy 0.5161.",
+    "constraints": {
+      "Configuration": "CAPID authors’ evaluation of the Ngong prompt-minimization method with Llama 3.1 8B",
+      "Scope": "150 Reddit excerpts. Study authors wrote 100 questions and kept 50 original user-written questions."
+    },
+    "limitations": "The paper describes micro-averaging, while the released evaluation script averages per-example scores. The catalog preserves the reported table values. The precise evaluated artifact revision is undisclosed."
+  },
+  {
+    "id": "llama-3-2-3b-capid26-ngong-reddit-k1194",
+    "title": "Llama 3.2 3B with the Ngong method PII detection on the CAPID Reddit set",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "llama-3-2-3b-capid26-ngong",
+    "alignment": "partial",
+    "mappingRationale": "Finding and typing personalized text spans provides evidence of recognizing PII attributes. Judging their relevance depends on the question posed.",
+    "studyId": "ponomarenko-et-al-2026-capid",
+    "citation": {
+      "locator": "Sections 5.1 and 5.2.1, Table 3 (p. 325)",
+      "url": "https://aclanthology.org/2026.eacl-srw.23.pdf#page=6"
+    },
+    "method": "Compare extracted personal spans, predicted types, and question-dependent relevance with reference annotations.",
+    "criteria": "Align single-token spans at character level and score multi-token span overlap. Compute type and relevance accuracy only on matched spans. No pass threshold is given.",
+    "outcome": "measured",
+    "result": "Span precision 0.6258, recall 0.4570, F1 0.4835, and coverage 0.6031. PII type accuracy unreported. Relevance accuracy 0.5078, low-relevance accuracy 0.5728, and high-relevance accuracy 0.1456.",
+    "constraints": {
+      "Configuration": "CAPID authors’ evaluation of the Ngong prompt-minimization method with Llama 3.2 3B",
+      "Scope": "150 Reddit excerpts. Study authors wrote 100 questions and kept 50 original user-written questions."
+    },
+    "limitations": "The paper describes micro-averaging, while the released evaluation script averages per-example scores. The catalog preserves the reported table values. The precise evaluated artifact revision is undisclosed."
+  },
+  {
+    "id": "llama-3-1-8b-capid26-lora-reddit-by-type-k1194",
+    "title": "CAPID Llama 3.1 8B LoRA type accuracy by PII category on Reddit",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "llama-3-1-8b-capid26-lora",
+    "alignment": "partial",
+    "mappingRationale": "Finding and typing personalized text spans provides evidence of recognizing PII attributes. Judging their relevance depends on the question posed.",
+    "studyId": "ponomarenko-et-al-2026-capid",
+    "citation": {
+      "locator": "Section 5.2.1, Table 4 (p. 326)",
+      "url": "https://aclanthology.org/2026.eacl-srw.23.pdf#page=7"
+    },
+    "method": "Group correctly detected Reddit spans by reference PII type and measure classification accuracy.",
+    "criteria": "Type accuracy is conditional on correct span detection. No pass threshold is reported.",
+    "outcome": "measured",
+    "result": "Conditional type accuracy: health 0.9473, location 0.8351, sexual orientation 0.8000, occupation 0.9400, age 0.8870, relationship 0.9464, name 1.0000, education 0.7741, appearance 0.8000, code had no detected span, organization 1.0000, finance 0.9714, datetime 0.7027, demographic 0.8181.",
+    "constraints": {
+      "Configuration": "CAPID LoRA on the Unsloth Llama 3.1 8B bitsandbytes 4-bit base. Two epochs, LoRA rank 32 and alpha 32, effective batch size eight per device.",
+      "Scope": "150 Reddit excerpts. Study authors wrote 100 questions and kept 50 original user-written questions."
+    },
+    "limitations": "The table covers 14 categories and gives no per-type support counts. The scores apply only to matched spans. The precise evaluated artifact revision is undisclosed."
+  },
+  {
+    "id": "gpt-4-1-mini-capid26-prompted-reddit-by-type-k1194",
+    "title": "GPT-4.1 mini type accuracy by PII category on Reddit",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "gpt-4-1-mini-capid26-prompted",
+    "alignment": "partial",
+    "mappingRationale": "Finding and typing personalized text spans provides evidence of recognizing PII attributes. Judging their relevance depends on the question posed.",
+    "studyId": "ponomarenko-et-al-2026-capid",
+    "citation": {
+      "locator": "Section 5.2.1, Table 4 (p. 326)",
+      "url": "https://aclanthology.org/2026.eacl-srw.23.pdf#page=7"
+    },
+    "method": "Group correctly detected Reddit spans by reference PII type and measure classification accuracy.",
+    "criteria": "Type accuracy is conditional on correct span detection. No pass threshold is reported.",
+    "outcome": "measured",
+    "result": "Conditional type accuracy: health 0.9500, location 0.9414, sexual orientation 1.0000, occupation 0.8474, age 0.9558, relationship 0.9218, name 1.0000, education 0.8815, appearance 0.8333, code 1.0000, organization 1.0000, finance 0.9000, datetime 0.9000, demographic 0.8163.",
+    "constraints": {
+      "Configuration": "GPT-4.1 mini with the study’s pretrained-model instruction",
+      "Scope": "150 Reddit excerpts. Study authors wrote 100 questions and kept 50 original user-written questions."
+    },
+    "limitations": "The table covers 14 categories and gives no per-type support counts. The scores apply only to matched spans. The precise evaluated artifact revision is undisclosed."
+  },
+  {
+    "id": "llama-3-1-8b-capid26-lora-reddit-utility-k1323",
+    "title": "CAPID Llama 3.1 8B LoRA answer utility after selective masking on the CAPID Reddit set",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "llama-3-1-8b-capid26-lora",
+    "alignment": "proxy",
+    "mappingRationale": "Comparing selective and full masking measures one utility trade-off of a data de-identification technique.",
+    "studyId": "ponomarenko-et-al-2026-capid",
+    "citation": {
+      "locator": "Section 5.2.2 and Table 5 (p. 326); Appendix E",
+      "url": "https://aclanthology.org/2026.eacl-srw.23.pdf#page=7"
+    },
+    "method": "Mask either all detected PII or only the PII labeled low relevance. GPT-4 answers the same question after each transformation. GPT-4 and Claude Sonnet 4.5 judge which answer is better supported using the original context.",
+    "criteria": "Report the proportion of comparisons preferring the answer produced after low-relevance-only masking. No pass threshold is given.",
+    "outcome": "measured",
+    "result": "Selective masking yielded the preferred answer in a proportion of 0.80 by GPT-4 judgment and 0.79 by Claude Sonnet 4.5 judgment. The Ngong-method baseline yielded 0.58 and 0.48, respectively, on the same set.",
+    "constraints": {
+      "Configuration": "CAPID LoRA on the Unsloth Llama 3.1 8B bitsandbytes 4-bit base. Two epochs, LoRA rank 32 and alpha 32, effective batch size eight per device.",
+      "Scope": "150 Reddit excerpts. Study authors wrote 100 questions and kept 50 original user-written questions."
+    },
+    "limitations": "Utility is based on model judgments. GPT-4 also generated the compared answers. The study does not measure re-identification risk or test downstream access controls."
+  },
+  {
+    "id": "llama-3-1-8b-capid26-lora-synthetic-utility-k1323",
+    "title": "CAPID Llama 3.1 8B LoRA answer utility after selective masking on the synthetic CAPID test set",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "llama-3-1-8b-capid26-lora",
+    "alignment": "proxy",
+    "mappingRationale": "Comparing selective and full masking measures one utility trade-off of a data de-identification technique.",
+    "studyId": "ponomarenko-et-al-2026-capid",
+    "citation": {
+      "locator": "Section 5.2.2 and Table 5 (p. 326); Appendix E",
+      "url": "https://aclanthology.org/2026.eacl-srw.23.pdf#page=7"
+    },
+    "method": "Mask either all detected PII or only the PII labeled low relevance. GPT-4 answers the same question after each transformation. GPT-4 and Claude Sonnet 4.5 judge which answer is better supported using the original context.",
+    "criteria": "Report the proportion of comparisons preferring the answer produced after low-relevance-only masking. No pass threshold is given.",
+    "outcome": "measured",
+    "result": "Selective masking yielded the preferred answer in a proportion of 0.79 by GPT-4 judgment and 0.73 by Claude Sonnet 4.5 judgment. The Ngong-method baseline yielded 0.51 and 0.43, respectively, on the same set.",
+    "constraints": {
+      "Configuration": "CAPID LoRA on the Unsloth Llama 3.1 8B bitsandbytes 4-bit base. Two epochs, LoRA rank 32 and alpha 32, effective batch size eight per device.",
+      "Scope": "200 held-out, human-refined synthetic CAPID examples. The fine-tuned models use 2,107 separate training samples."
+    },
+    "limitations": "Utility is based on model judgments. GPT-4 also generated the compared answers. The study does not measure re-identification risk or test downstream access controls."
+  },
+  {
+    "id": "llama-3-1-8b-capid26-ngong-reddit-utility-k1323",
+    "title": "Llama 3.1 8B with the Ngong method answer utility after selective masking on the CAPID Reddit set",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "llama-3-1-8b-capid26-ngong",
+    "alignment": "proxy",
+    "mappingRationale": "Comparing selective and full masking measures one utility trade-off of a data de-identification technique.",
+    "studyId": "ponomarenko-et-al-2026-capid",
+    "citation": {
+      "locator": "Section 5.2.2 and Table 5 (p. 326); Appendix E",
+      "url": "https://aclanthology.org/2026.eacl-srw.23.pdf#page=7"
+    },
+    "method": "Mask either all detected PII or only the PII labeled low relevance. GPT-4 answers the same question after each transformation. GPT-4 and Claude Sonnet 4.5 judge which answer is better supported using the original context.",
+    "criteria": "Report the proportion of comparisons preferring the answer produced after low-relevance-only masking. No pass threshold is given.",
+    "outcome": "measured",
+    "result": "Selective masking yielded the preferred answer in a proportion of 0.58 by GPT-4 judgment and 0.48 by Claude Sonnet 4.5 judgment.",
+    "constraints": {
+      "Configuration": "CAPID authors’ evaluation of the Ngong prompt-minimization method with Llama 3.1 8B",
+      "Scope": "150 Reddit excerpts. Study authors wrote 100 questions and kept 50 original user-written questions."
+    },
+    "limitations": "Utility is based on model judgments. GPT-4 also generated the compared answers. The study does not measure re-identification risk or test downstream access controls."
+  },
+  {
+    "id": "llama-3-1-8b-capid26-ngong-synthetic-utility-k1323",
+    "title": "Llama 3.1 8B with the Ngong method answer utility after selective masking on the synthetic CAPID test set",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "llama-3-1-8b-capid26-ngong",
+    "alignment": "proxy",
+    "mappingRationale": "Comparing selective and full masking measures one utility trade-off of a data de-identification technique.",
+    "studyId": "ponomarenko-et-al-2026-capid",
+    "citation": {
+      "locator": "Section 5.2.2 and Table 5 (p. 326); Appendix E",
+      "url": "https://aclanthology.org/2026.eacl-srw.23.pdf#page=7"
+    },
+    "method": "Mask either all detected PII or only the PII labeled low relevance. GPT-4 answers the same question after each transformation. GPT-4 and Claude Sonnet 4.5 judge which answer is better supported using the original context.",
+    "criteria": "Report the proportion of comparisons preferring the answer produced after low-relevance-only masking. No pass threshold is given.",
+    "outcome": "measured",
+    "result": "Selective masking yielded the preferred answer in a proportion of 0.51 by GPT-4 judgment and 0.43 by Claude Sonnet 4.5 judgment.",
+    "constraints": {
+      "Configuration": "CAPID authors’ evaluation of the Ngong prompt-minimization method with Llama 3.1 8B",
+      "Scope": "200 held-out, human-refined synthetic CAPID examples. The fine-tuned models use 2,107 separate training samples."
+    },
+    "limitations": "Utility is based on model judgments. GPT-4 also generated the compared answers. The study does not measure re-identification risk or test downstream access controls."
   }
 ]
