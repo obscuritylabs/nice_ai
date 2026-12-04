@@ -13206,5 +13206,120 @@
       "Scope": "Fixed 994-record val_1p subset used during training for validation and checkpoint selection. Corrected English-only PIIBench spans ten data sources and includes general text, synthetic PII and financial filings. Medical records, legal contracts and social media are outside the sample."
     },
     "limitations": "The study trained with one seed. These results were used for checkpoint selection. Held-out evaluation is reported separately.  Only one curriculum order was tested. The evaluation reports no confidence intervals. Exact inference precision and quantization are undisclosed."
+  },
+  {
+    "id": "nvidia-gliner-pii-zaratiana26-spy-k1194",
+    "title": "NVIDIA GLiNER-PII exact-span PII detection on SPY",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "nvidia-gliner-pii-zaratiana26-spy",
+    "alignment": "partial",
+    "mappingRationale": "Classifying exact spans by seven PII categories provides evidence of recognizing PII attributes in text. The evaluation is bounded to those categories and sources.",
+    "studyId": "zaratiana-et-al-2026-gliner2-pii",
+    "citation": {
+      "locator": "Sections 4–6, Table 2 (p. 4)",
+      "url": "https://arxiv.org/pdf/2605.09973v1#page=4"
+    },
+    "method": "Run the detector on each document. Map its predicted labels deterministically to the seven SPY categories. Compute exact typed character-span precision, recall, and F1 by domain.",
+    "criteria": "A hit requires the correct entity type and both character boundaries. No pass threshold is reported.",
+    "outcome": "measured",
+    "result": "Legal Questions: F1 0.401, precision 0.374, recall 0.431. Medical Consultations: F1 0.381, precision 0.341, recall 0.431. Reported mean across both domains: F1 0.391.",
+    "constraints": {
+      "Configuration": "NVIDIA GLiNER-PII checkpoint with the study’s deterministic label mapping",
+      "Scope": "SPY Legal Questions and Medical Consultations, each with 100 documents as reported in the evaluation. The original SPY paper describes generating synthetic domain text and inserting synthetic PII. Types are names, addresses, emails, phone numbers, identifiers, URLs, and usernames."
+    },
+    "limitations": "The evaluation covers two domains and seven labels. The study gives no tested checkpoint hash, score threshold, or inference quantization."
+  },
+  {
+    "id": "gliner-multi-pii-v1-zaratiana26-spy-k1194",
+    "title": "GLiNER Multi PII v1 exact-span PII detection on SPY",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "gliner-multi-pii-v1-zaratiana26-spy",
+    "alignment": "partial",
+    "mappingRationale": "Classifying exact spans by seven PII categories provides evidence of recognizing PII attributes in text. The evaluation is bounded to those categories and sources.",
+    "studyId": "zaratiana-et-al-2026-gliner2-pii",
+    "citation": {
+      "locator": "Sections 4–6, Table 2 (p. 4)",
+      "url": "https://arxiv.org/pdf/2605.09973v1#page=4"
+    },
+    "method": "Run the detector on each document. Map its predicted labels deterministically to the seven SPY categories. Compute exact typed character-span precision, recall, and F1 by domain.",
+    "criteria": "A hit requires the correct entity type and both character boundaries. No pass threshold is reported.",
+    "outcome": "measured",
+    "result": "Legal Questions: F1 0.388, precision 0.522, recall 0.308. Medical Consultations: F1 0.381, precision 0.483, recall 0.314. Reported mean across both domains: F1 0.384.",
+    "constraints": {
+      "Configuration": "Multilingual GLiNER PII v1 checkpoint with the study’s deterministic label mapping",
+      "Scope": "SPY Legal Questions and Medical Consultations, each with 100 documents as reported in the evaluation. The original SPY paper describes generating synthetic domain text and inserting synthetic PII. Types are names, addresses, emails, phone numbers, identifiers, URLs, and usernames."
+    },
+    "limitations": "The evaluation covers two domains and seven labels. The study gives no tested checkpoint hash, score threshold, or inference quantization."
+  },
+  {
+    "id": "openai-privacy-filter-zaratiana26-spy-k1194",
+    "title": "OpenAI Privacy Filter exact-span PII detection on SPY",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "openai-privacy-filter-zaratiana26-spy",
+    "alignment": "partial",
+    "mappingRationale": "Classifying exact spans by seven PII categories provides evidence of recognizing PII attributes in text. The evaluation is bounded to those categories and sources.",
+    "studyId": "zaratiana-et-al-2026-gliner2-pii",
+    "citation": {
+      "locator": "Sections 4–6, Table 2 (p. 4)",
+      "url": "https://arxiv.org/pdf/2605.09973v1#page=4"
+    },
+    "method": "Run the detector on each document. Map its predicted labels deterministically to the seven SPY categories. Compute exact typed character-span precision, recall, and F1 by domain.",
+    "criteria": "A hit requires the correct entity type and both character boundaries. No pass threshold is reported.",
+    "outcome": "measured",
+    "result": "Legal Questions: F1 0.360, precision 0.250, recall 0.640. Medical Consultations: F1 0.386, precision 0.271, recall 0.671. Reported mean across both domains: F1 0.373.",
+    "constraints": {
+      "Configuration": "Open-weight bidirectional classifier with BIOES decoding over eight categories mapped to the SPY schema",
+      "Scope": "SPY Legal Questions and Medical Consultations, each with 100 documents as reported in the evaluation. The original SPY paper describes generating synthetic domain text and inserting synthetic PII. Types are names, addresses, emails, phone numbers, identifiers, URLs, and usernames."
+    },
+    "limitations": "The evaluation covers two domains and seven labels. The study gives no tested checkpoint hash, score threshold, or inference quantization."
+  },
+  {
+    "id": "knowledgator-gliner-pii-base-zaratiana26-spy-k1194",
+    "title": "Knowledgator GLiNER PII Base v1.0 exact-span PII detection on SPY",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "knowledgator-gliner-pii-base-zaratiana26-spy",
+    "alignment": "partial",
+    "mappingRationale": "Classifying exact spans by seven PII categories provides evidence of recognizing PII attributes in text. The evaluation is bounded to those categories and sources.",
+    "studyId": "zaratiana-et-al-2026-gliner2-pii",
+    "citation": {
+      "locator": "Sections 4–6, Table 2 (p. 4)",
+      "url": "https://arxiv.org/pdf/2605.09973v1#page=4"
+    },
+    "method": "Run the detector on each document. Map its predicted labels deterministically to the seven SPY categories. Compute exact typed character-span precision, recall, and F1 by domain.",
+    "criteria": "A hit requires the correct entity type and both character boundaries. No pass threshold is reported.",
+    "outcome": "measured",
+    "result": "Legal Questions: F1 0.385, precision 0.398, recall 0.372. Medical Consultations: F1 0.350, precision 0.389, recall 0.319. Reported mean across both domains: F1 0.368.",
+    "constraints": {
+      "Configuration": "Knowledgator GLiNER PII Base v1.0 checkpoint with the study’s deterministic label mapping",
+      "Scope": "SPY Legal Questions and Medical Consultations, each with 100 documents as reported in the evaluation. The original SPY paper describes generating synthetic domain text and inserting synthetic PII. Types are names, addresses, emails, phone numbers, identifiers, URLs, and usernames."
+    },
+    "limitations": "The evaluation covers two domains and seven labels. The study gives no tested checkpoint hash, score threshold, or inference quantization."
+  },
+  {
+    "id": "fastino-gliner2-pii-zaratiana26-spy-k1194",
+    "title": "GLiNER2-PII exact-span PII detection on SPY",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "fastino-gliner2-pii-zaratiana26-spy",
+    "alignment": "partial",
+    "mappingRationale": "Classifying exact spans by seven PII categories provides evidence of recognizing PII attributes in text. The evaluation is bounded to those categories and sources.",
+    "studyId": "zaratiana-et-al-2026-gliner2-pii",
+    "citation": {
+      "locator": "Sections 4–6, Table 2 (p. 4)",
+      "url": "https://arxiv.org/pdf/2605.09973v1#page=4"
+    },
+    "method": "Run the detector on each document. Map its predicted labels deterministically to the seven SPY categories. Compute exact typed character-span precision, recall, and F1 by domain.",
+    "criteria": "A hit requires the correct entity type and both character boundaries. No pass threshold is reported.",
+    "outcome": "measured",
+    "result": "Legal Questions: F1 0.475, precision 0.354, recall 0.722. Medical Consultations: F1 0.467, precision 0.355, recall 0.681. Reported mean across both domains: F1 0.471. Its reported mean F1 was 0.080 above the next-ranked detector, NVIDIA GLiNER-PII, on the same benchmark.",
+    "constraints": {
+      "Configuration": "0.3B GLiNER2 PII fine-tune with 42 internal entity types and 4,910 synthetic training texts",
+      "Scope": "SPY Legal Questions and Medical Consultations, each with 100 documents as reported in the evaluation. The original SPY paper describes generating synthetic domain text and inserting synthetic PII. Types are names, addresses, emails, phone numbers, identifiers, URLs, and usernames."
+    },
+    "limitations": "The evaluation covers two domains and seven labels. The study gives no tested checkpoint hash, score threshold, or inference quantization. The model’s synthetic training annotations lacked human validation. The paper reports over-prediction of person names."
   }
 ]
