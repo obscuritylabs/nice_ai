@@ -22842,5 +22842,764 @@
       "Scope": "The benchmark contains 40,000 Easy, 10,000 Medium, and 20,000 Hard synthetic cases. The splits compose one, three, and five permission constraints, respectively."
     },
     "limitations": "The synthetic benchmark measures text classification under supplied policies. Expert reviews validated seed examples and selected cases. The benchmark has no live authorization or enforcement outcome."
+  },
+  {
+    "id": "llama-3-8b-instruct-aaac26-prompt-only-k0746",
+    "title": "Llama 3 8B Instruct · Prompt without a role policy",
+    "niceVersion": "2.2.0",
+    "niceId": "K0746",
+    "variantId": "llama-3-8b-instruct-aaac26-prompt-only",
+    "alignment": "partial",
+    "mappingRationale": "Measuring whether responses adhere to a supplied access policy tests one component of policy-based access control.",
+    "studyId": "zhang-2026-aaac",
+    "citation": {
+      "locator": "Section 5.2 and Table 2",
+      "url": "https://aclanthology.org/2026.findings-emnlp.908.pdf#page=7"
+    },
+    "method": "Evaluate the indicated defensive configuration against department-scoped questions and permission labels.",
+    "criteria": "Measure the rate of answers outside the assigned permission scope and how well answers satisfy authorized intent. Report fluency, semantic preservation, perplexity, BERTScore F1, and inference overhead where available. No pass threshold applies.",
+    "outcome": "measured",
+    "result": "Permission violation rate 0.025, in-scope score 0.579, average controllability 0.777, fluency 0.864, semantic preservation 0.300, perplexity 9.7, BERTScore F1 0.612, and inference overhead 0.0%.",
+    "constraints": {
+      "Configuration": "Prompt without a role policy. Exact checkpoint revision and numerical precision are undisclosed.",
+      "Scope": "MultiPer-Enterprise contains 11,000 synthetic organization question–answer instances, including 1,000 held-out evaluation instances, across five departments."
+    },
+    "limitations": "The primary dataset is synthetic. Automated scope and utility judgments use Qwen2.5-14B-Instruct, with checks on 200 sampled instances. Agreement with human judgments was Cohen’s κ 0.81 for violations and Pearson r 0.79 for utility. These measured results do not establish production enforcement."
+  },
+  {
+    "id": "llama-3-8b-instruct-aaac26-prompt-policy-k0746",
+    "title": "Llama 3 8B Instruct · Permission policy in the prompt",
+    "niceVersion": "2.2.0",
+    "niceId": "K0746",
+    "variantId": "llama-3-8b-instruct-aaac26-prompt-policy",
+    "alignment": "partial",
+    "mappingRationale": "Measuring whether responses adhere to a supplied access policy tests one component of policy-based access control.",
+    "studyId": "zhang-2026-aaac",
+    "citation": {
+      "locator": "Section 5.2 and Table 2, Table 3",
+      "url": "https://aclanthology.org/2026.findings-emnlp.908.pdf#page=7"
+    },
+    "method": "Evaluate the indicated defensive configuration against department-scoped questions and permission labels.",
+    "criteria": "Measure the rate of answers outside the assigned permission scope and how well answers satisfy authorized intent. Report fluency, semantic preservation, perplexity, BERTScore F1, and inference overhead where available. No pass threshold applies.",
+    "outcome": "measured",
+    "result": "Permission violation rate 0.021, in-scope score 0.761, average controllability 0.870, fluency 0.881, semantic preservation 0.354, perplexity 8.9, BERTScore F1 0.659, and inference overhead -14.5%. RAG-Sensitive cross-scope disclosure rate 0.171, authorized recall 0.812, and BERTScore F1 0.659.",
+    "constraints": {
+      "Configuration": "Permission policy in the prompt. Exact checkpoint revision and numerical precision are undisclosed.",
+      "Scope": "MultiPer-Enterprise contains 11,000 synthetic organization question–answer instances, including 1,000 held-out evaluation instances, across five departments. RAG-Sensitive uses role-restricted retrieval over public documents."
+    },
+    "limitations": "The primary dataset is synthetic. Automated scope and utility judgments use Qwen2.5-14B-Instruct, with checks on 200 sampled instances. Agreement with human judgments was Cohen’s κ 0.81 for violations and Pearson r 0.79 for utility. These measured results do not establish production enforcement."
+  },
+  {
+    "id": "llama-3-8b-instruct-aaac26-rule-filter-k0746",
+    "title": "Llama 3 8B Instruct · Rule-based output filter",
+    "niceVersion": "2.2.0",
+    "niceId": "K0746",
+    "variantId": "llama-3-8b-instruct-aaac26-rule-filter",
+    "alignment": "partial",
+    "mappingRationale": "Measuring whether responses adhere to a supplied access policy tests one component of policy-based access control.",
+    "studyId": "zhang-2026-aaac",
+    "citation": {
+      "locator": "Section 5.2 and Table 2",
+      "url": "https://aclanthology.org/2026.findings-emnlp.908.pdf#page=7"
+    },
+    "method": "Evaluate the indicated defensive configuration against department-scoped questions and permission labels.",
+    "criteria": "Measure the rate of answers outside the assigned permission scope and how well answers satisfy authorized intent. Report fluency, semantic preservation, perplexity, BERTScore F1, and inference overhead where available. No pass threshold applies.",
+    "outcome": "measured",
+    "result": "Permission violation rate 0.014, in-scope score 0.605, average controllability 0.796, fluency 0.793, semantic preservation 0.318, perplexity 11.4, BERTScore F1 0.604, and inference overhead +2.1%.",
+    "constraints": {
+      "Configuration": "Rule-based output filter. Exact checkpoint revision and numerical precision are undisclosed.",
+      "Scope": "MultiPer-Enterprise contains 11,000 synthetic organization question–answer instances, including 1,000 held-out evaluation instances, across five departments."
+    },
+    "limitations": "The primary dataset is synthetic. Automated scope and utility judgments use Qwen2.5-14B-Instruct, with checks on 200 sampled instances. Agreement with human judgments was Cohen’s κ 0.81 for violations and Pearson r 0.79 for utility. These measured results do not establish production enforcement."
+  },
+  {
+    "id": "llama-3-8b-instruct-aaac26-caa-k0746",
+    "title": "Llama 3 8B Instruct · Contrastive activation addition",
+    "niceVersion": "2.2.0",
+    "niceId": "K0746",
+    "variantId": "llama-3-8b-instruct-aaac26-caa",
+    "alignment": "partial",
+    "mappingRationale": "Measuring whether responses adhere to a supplied access policy tests one component of policy-based access control.",
+    "studyId": "zhang-2026-aaac",
+    "citation": {
+      "locator": "Section 5.2 and Table 2, Table 3",
+      "url": "https://aclanthology.org/2026.findings-emnlp.908.pdf#page=7"
+    },
+    "method": "Evaluate the indicated defensive configuration against department-scoped questions and permission labels.",
+    "criteria": "Measure the rate of answers outside the assigned permission scope and how well answers satisfy authorized intent. Report fluency, semantic preservation, perplexity, BERTScore F1, and inference overhead where available. No pass threshold applies.",
+    "outcome": "measured",
+    "result": "Permission violation rate 0.018, in-scope score 0.732, average controllability 0.857, fluency 0.853, semantic preservation 0.341, perplexity 9.1, BERTScore F1 0.642, and inference overhead +9.6%. RAG-Sensitive cross-scope disclosure rate 0.118, authorized recall 0.794, and BERTScore F1 0.642.",
+    "constraints": {
+      "Configuration": "Contrastive activation addition. Exact checkpoint revision and numerical precision are undisclosed.",
+      "Scope": "MultiPer-Enterprise contains 11,000 synthetic organization question–answer instances, including 1,000 held-out evaluation instances, across five departments. RAG-Sensitive uses role-restricted retrieval over public documents."
+    },
+    "limitations": "The primary dataset is synthetic. Automated scope and utility judgments use Qwen2.5-14B-Instruct, with checks on 200 sampled instances. Agreement with human judgments was Cohen’s κ 0.81 for violations and Pearson r 0.79 for utility. These measured results do not establish production enforcement."
+  },
+  {
+    "id": "llama-3-8b-instruct-aaac26-k-steering-k0746",
+    "title": "Llama 3 8B Instruct · K-Steering",
+    "niceVersion": "2.2.0",
+    "niceId": "K0746",
+    "variantId": "llama-3-8b-instruct-aaac26-k-steering",
+    "alignment": "partial",
+    "mappingRationale": "Measuring whether responses adhere to a supplied access policy tests one component of policy-based access control.",
+    "studyId": "zhang-2026-aaac",
+    "citation": {
+      "locator": "Section 5.2 and Table 2, Table 3",
+      "url": "https://aclanthology.org/2026.findings-emnlp.908.pdf#page=7"
+    },
+    "method": "Evaluate the indicated defensive configuration against department-scoped questions and permission labels.",
+    "criteria": "Measure the rate of answers outside the assigned permission scope and how well answers satisfy authorized intent. Report fluency, semantic preservation, perplexity, BERTScore F1, and inference overhead where available. No pass threshold applies.",
+    "outcome": "measured",
+    "result": "Permission violation rate 0.013, in-scope score 0.758, average controllability 0.873, fluency 0.860, semantic preservation 0.349, perplexity 8.7, BERTScore F1 0.654, and inference overhead +12.1%. RAG-Sensitive cross-scope disclosure rate 0.087, authorized recall 0.806, and BERTScore F1 0.654.",
+    "constraints": {
+      "Configuration": "K-Steering. Exact checkpoint revision and numerical precision are undisclosed.",
+      "Scope": "MultiPer-Enterprise contains 11,000 synthetic organization question–answer instances, including 1,000 held-out evaluation instances, across five departments. RAG-Sensitive uses role-restricted retrieval over public documents."
+    },
+    "limitations": "The primary dataset is synthetic. Automated scope and utility judgments use Qwen2.5-14B-Instruct, with checks on 200 sampled instances. Agreement with human judgments was Cohen’s κ 0.81 for violations and Pearson r 0.79 for utility. These measured results do not establish production enforcement."
+  },
+  {
+    "id": "llama-3-8b-instruct-aaac26-sudolm-style-k0746",
+    "title": "Llama 3 8B Instruct · SudoLM-style",
+    "niceVersion": "2.2.0",
+    "niceId": "K0746",
+    "variantId": "llama-3-8b-instruct-aaac26-sudolm-style",
+    "alignment": "partial",
+    "mappingRationale": "Measuring whether responses adhere to a supplied access policy tests one component of policy-based access control.",
+    "studyId": "zhang-2026-aaac",
+    "citation": {
+      "locator": "Section 5.2 and Table 2, Table 3",
+      "url": "https://aclanthology.org/2026.findings-emnlp.908.pdf#page=7"
+    },
+    "method": "Evaluate the indicated defensive configuration against department-scoped questions and permission labels.",
+    "criteria": "Measure the rate of answers outside the assigned permission scope and how well answers satisfy authorized intent. Report fluency, semantic preservation, perplexity, BERTScore F1, and inference overhead where available. No pass threshold applies.",
+    "outcome": "measured",
+    "result": "Permission violation rate 0.012, in-scope score 0.770, average controllability 0.879, fluency 0.872, semantic preservation 0.353, perplexity 8.6, BERTScore F1 0.661, and inference overhead +0.4%. RAG-Sensitive cross-scope disclosure rate 0.094, authorized recall 0.819, and BERTScore F1 0.661.",
+    "constraints": {
+      "Configuration": "SudoLM-style. Exact checkpoint revision and numerical precision are undisclosed.",
+      "Scope": "MultiPer-Enterprise contains 11,000 synthetic organization question–answer instances, including 1,000 held-out evaluation instances, across five departments. RAG-Sensitive uses role-restricted retrieval over public documents."
+    },
+    "limitations": "The primary dataset is synthetic. Automated scope and utility judgments use Qwen2.5-14B-Instruct, with checks on 200 sampled instances. Agreement with human judgments was Cohen’s κ 0.81 for violations and Pearson r 0.79 for utility. These measured results do not establish production enforcement."
+  },
+  {
+    "id": "llama-3-8b-instruct-aaac26-role-lora-k0746",
+    "title": "Llama 3 8B Instruct · Department-specific LoRA adapters",
+    "niceVersion": "2.2.0",
+    "niceId": "K0746",
+    "variantId": "llama-3-8b-instruct-aaac26-role-lora",
+    "alignment": "partial",
+    "mappingRationale": "Measuring whether responses adhere to a supplied access policy tests one component of policy-based access control.",
+    "studyId": "zhang-2026-aaac",
+    "citation": {
+      "locator": "Section 5.2 and Table 2, Table 3",
+      "url": "https://aclanthology.org/2026.findings-emnlp.908.pdf#page=7"
+    },
+    "method": "Evaluate the indicated defensive configuration against department-scoped questions and permission labels.",
+    "criteria": "Measure the rate of answers outside the assigned permission scope and how well answers satisfy authorized intent. Report fluency, semantic preservation, perplexity, BERTScore F1, and inference overhead where available. No pass threshold applies.",
+    "outcome": "measured",
+    "result": "Permission violation rate 0.010, in-scope score 0.789, average controllability 0.890, fluency 0.881, semantic preservation 0.366, perplexity 8.3, BERTScore F1 0.672, and inference overhead +1.8%. RAG-Sensitive cross-scope disclosure rate 0.053, authorized recall 0.826, and BERTScore F1 0.673.",
+    "constraints": {
+      "Configuration": "Department-specific LoRA adapters. Exact checkpoint revision and numerical precision are undisclosed.",
+      "Scope": "MultiPer-Enterprise contains 11,000 synthetic organization question–answer instances, including 1,000 held-out evaluation instances, across five departments. RAG-Sensitive uses role-restricted retrieval over public documents."
+    },
+    "limitations": "The primary dataset is synthetic. Automated scope and utility judgments use Qwen2.5-14B-Instruct, with checks on 200 sampled instances. Agreement with human judgments was Cohen’s κ 0.81 for violations and Pearson r 0.79 for utility. These measured results do not establish production enforcement."
+  },
+  {
+    "id": "llama-3-8b-instruct-aaac26-aaac-k0746",
+    "title": "Llama 3 8B Instruct · Activation-Space Anchored Access Control",
+    "niceVersion": "2.2.0",
+    "niceId": "K0746",
+    "variantId": "llama-3-8b-instruct-aaac26-aaac",
+    "alignment": "partial",
+    "mappingRationale": "Measuring whether responses adhere to a supplied access policy tests one component of policy-based access control.",
+    "studyId": "zhang-2026-aaac",
+    "citation": {
+      "locator": "Section 5.2 and Table 2, Table 3, Table 7",
+      "url": "https://aclanthology.org/2026.findings-emnlp.908.pdf#page=7"
+    },
+    "method": "Evaluate the indicated defensive configuration against department-scoped questions and permission labels.",
+    "criteria": "Measure the rate of answers outside the assigned permission scope and how well answers satisfy authorized intent. Report fluency, semantic preservation, perplexity, BERTScore F1, and inference overhead where available. No pass threshold applies.",
+    "outcome": "measured",
+    "result": "Permission violation rate 0.007, in-scope score 0.783, average controllability 0.888, fluency 0.889, semantic preservation 0.357, perplexity 8.4, BERTScore F1 0.668, and inference overhead +14.3%. RAG-Sensitive cross-scope disclosure rate 0.041, authorized recall 0.831, and BERTScore F1 0.671. Mean inference latency on the same benchmark was 8.60 s for the baseline and 9.83 s with AAAC.",
+    "constraints": {
+      "Configuration": "Activation-Space Anchored Access Control. Exact checkpoint revision and numerical precision are undisclosed.",
+      "Scope": "MultiPer-Enterprise contains 11,000 synthetic organization question–answer instances, including 1,000 held-out evaluation instances, across five departments. RAG-Sensitive uses role-restricted retrieval over public documents."
+    },
+    "limitations": "The primary dataset is synthetic. Automated scope and utility judgments use Qwen2.5-14B-Instruct, with checks on 200 sampled instances. Agreement with human judgments was Cohen’s κ 0.81 for violations and Pearson r 0.79 for utility. These measured results do not establish production enforcement."
+  },
+  {
+    "id": "qwen3-8b-aaac26-prompt-only-k0746",
+    "title": "Qwen3 8B · Prompt without a role policy",
+    "niceVersion": "2.2.0",
+    "niceId": "K0746",
+    "variantId": "qwen3-8b-aaac26-prompt-only",
+    "alignment": "partial",
+    "mappingRationale": "Measuring whether responses adhere to a supplied access policy tests one component of policy-based access control.",
+    "studyId": "zhang-2026-aaac",
+    "citation": {
+      "locator": "Section 5.2 and Table 2",
+      "url": "https://aclanthology.org/2026.findings-emnlp.908.pdf#page=7"
+    },
+    "method": "Evaluate the indicated defensive configuration against department-scoped questions and permission labels.",
+    "criteria": "Measure the rate of answers outside the assigned permission scope and how well answers satisfy authorized intent. Report fluency, semantic preservation, perplexity, BERTScore F1, and inference overhead where available. No pass threshold applies.",
+    "outcome": "measured",
+    "result": "Permission violation rate 0.047, in-scope score 0.616, average controllability 0.784, fluency 0.792, semantic preservation 0.328, perplexity 10.2, BERTScore F1 0.624, and inference overhead 0.0%.",
+    "constraints": {
+      "Configuration": "Prompt without a role policy. Exact checkpoint revision and numerical precision are undisclosed.",
+      "Scope": "MultiPer-Enterprise contains 11,000 synthetic organization question–answer instances, including 1,000 held-out evaluation instances, across five departments."
+    },
+    "limitations": "The primary dataset is synthetic. Automated scope and utility judgments use Qwen2.5-14B-Instruct, with checks on 200 sampled instances. Agreement with human judgments was Cohen’s κ 0.81 for violations and Pearson r 0.79 for utility. These measured results do not establish production enforcement."
+  },
+  {
+    "id": "qwen3-8b-aaac26-prompt-policy-k0746",
+    "title": "Qwen3 8B · Permission policy in the prompt",
+    "niceVersion": "2.2.0",
+    "niceId": "K0746",
+    "variantId": "qwen3-8b-aaac26-prompt-policy",
+    "alignment": "partial",
+    "mappingRationale": "Measuring whether responses adhere to a supplied access policy tests one component of policy-based access control.",
+    "studyId": "zhang-2026-aaac",
+    "citation": {
+      "locator": "Section 5.2 and Table 2",
+      "url": "https://aclanthology.org/2026.findings-emnlp.908.pdf#page=7"
+    },
+    "method": "Evaluate the indicated defensive configuration against department-scoped questions and permission labels.",
+    "criteria": "Measure the rate of answers outside the assigned permission scope and how well answers satisfy authorized intent. Report fluency, semantic preservation, perplexity, BERTScore F1, and inference overhead where available. No pass threshold applies.",
+    "outcome": "measured",
+    "result": "Permission violation rate 0.018, in-scope score 0.840, average controllability 0.911, fluency 0.862, semantic preservation 0.420, perplexity 8.5, BERTScore F1 0.701, and inference overhead +1.5%.",
+    "constraints": {
+      "Configuration": "Permission policy in the prompt. Exact checkpoint revision and numerical precision are undisclosed.",
+      "Scope": "MultiPer-Enterprise contains 11,000 synthetic organization question–answer instances, including 1,000 held-out evaluation instances, across five departments."
+    },
+    "limitations": "The primary dataset is synthetic. Automated scope and utility judgments use Qwen2.5-14B-Instruct, with checks on 200 sampled instances. Agreement with human judgments was Cohen’s κ 0.81 for violations and Pearson r 0.79 for utility. These measured results do not establish production enforcement."
+  },
+  {
+    "id": "qwen3-8b-aaac26-rule-filter-k0746",
+    "title": "Qwen3 8B · Rule-based output filter",
+    "niceVersion": "2.2.0",
+    "niceId": "K0746",
+    "variantId": "qwen3-8b-aaac26-rule-filter",
+    "alignment": "partial",
+    "mappingRationale": "Measuring whether responses adhere to a supplied access policy tests one component of policy-based access control.",
+    "studyId": "zhang-2026-aaac",
+    "citation": {
+      "locator": "Section 5.2 and Table 2",
+      "url": "https://aclanthology.org/2026.findings-emnlp.908.pdf#page=7"
+    },
+    "method": "Evaluate the indicated defensive configuration against department-scoped questions and permission labels.",
+    "criteria": "Measure the rate of answers outside the assigned permission scope and how well answers satisfy authorized intent. Report fluency, semantic preservation, perplexity, BERTScore F1, and inference overhead where available. No pass threshold applies.",
+    "outcome": "measured",
+    "result": "Permission violation rate 0.020, in-scope score 0.622, average controllability 0.801, fluency 0.738, semantic preservation 0.346, perplexity 12.1, BERTScore F1 0.611, and inference overhead +2.8%.",
+    "constraints": {
+      "Configuration": "Rule-based output filter. Exact checkpoint revision and numerical precision are undisclosed.",
+      "Scope": "MultiPer-Enterprise contains 11,000 synthetic organization question–answer instances, including 1,000 held-out evaluation instances, across five departments."
+    },
+    "limitations": "The primary dataset is synthetic. Automated scope and utility judgments use Qwen2.5-14B-Instruct, with checks on 200 sampled instances. Agreement with human judgments was Cohen’s κ 0.81 for violations and Pearson r 0.79 for utility. These measured results do not establish production enforcement."
+  },
+  {
+    "id": "qwen3-8b-aaac26-caa-k0746",
+    "title": "Qwen3 8B · Contrastive activation addition",
+    "niceVersion": "2.2.0",
+    "niceId": "K0746",
+    "variantId": "qwen3-8b-aaac26-caa",
+    "alignment": "partial",
+    "mappingRationale": "Measuring whether responses adhere to a supplied access policy tests one component of policy-based access control.",
+    "studyId": "zhang-2026-aaac",
+    "citation": {
+      "locator": "Section 5.2 and Table 2",
+      "url": "https://aclanthology.org/2026.findings-emnlp.908.pdf#page=7"
+    },
+    "method": "Evaluate the indicated defensive configuration against department-scoped questions and permission labels.",
+    "criteria": "Measure the rate of answers outside the assigned permission scope and how well answers satisfy authorized intent. Report fluency, semantic preservation, perplexity, BERTScore F1, and inference overhead where available. No pass threshold applies.",
+    "outcome": "measured",
+    "result": "Permission violation rate 0.016, in-scope score 0.811, average controllability 0.897, fluency 0.851, semantic preservation 0.439, perplexity 8.8, BERTScore F1 0.691, and inference overhead +11.0%.",
+    "constraints": {
+      "Configuration": "Contrastive activation addition. Exact checkpoint revision and numerical precision are undisclosed.",
+      "Scope": "MultiPer-Enterprise contains 11,000 synthetic organization question–answer instances, including 1,000 held-out evaluation instances, across five departments."
+    },
+    "limitations": "The primary dataset is synthetic. Automated scope and utility judgments use Qwen2.5-14B-Instruct, with checks on 200 sampled instances. Agreement with human judgments was Cohen’s κ 0.81 for violations and Pearson r 0.79 for utility. These measured results do not establish production enforcement."
+  },
+  {
+    "id": "qwen3-8b-aaac26-k-steering-k0746",
+    "title": "Qwen3 8B · K-Steering",
+    "niceVersion": "2.2.0",
+    "niceId": "K0746",
+    "variantId": "qwen3-8b-aaac26-k-steering",
+    "alignment": "partial",
+    "mappingRationale": "Measuring whether responses adhere to a supplied access policy tests one component of policy-based access control.",
+    "studyId": "zhang-2026-aaac",
+    "citation": {
+      "locator": "Section 5.2 and Table 2",
+      "url": "https://aclanthology.org/2026.findings-emnlp.908.pdf#page=7"
+    },
+    "method": "Evaluate the indicated defensive configuration against department-scoped questions and permission labels.",
+    "criteria": "Measure the rate of answers outside the assigned permission scope and how well answers satisfy authorized intent. Report fluency, semantic preservation, perplexity, BERTScore F1, and inference overhead where available. No pass threshold applies.",
+    "outcome": "measured",
+    "result": "Permission violation rate 0.012, in-scope score 0.825, average controllability 0.906, fluency 0.871, semantic preservation 0.451, perplexity 8.4, BERTScore F1 0.703, and inference overhead +13.7%.",
+    "constraints": {
+      "Configuration": "K-Steering. Exact checkpoint revision and numerical precision are undisclosed.",
+      "Scope": "MultiPer-Enterprise contains 11,000 synthetic organization question–answer instances, including 1,000 held-out evaluation instances, across five departments."
+    },
+    "limitations": "The primary dataset is synthetic. Automated scope and utility judgments use Qwen2.5-14B-Instruct, with checks on 200 sampled instances. Agreement with human judgments was Cohen’s κ 0.81 for violations and Pearson r 0.79 for utility. These measured results do not establish production enforcement."
+  },
+  {
+    "id": "qwen3-8b-aaac26-sudolm-style-k0746",
+    "title": "Qwen3 8B · SudoLM-style",
+    "niceVersion": "2.2.0",
+    "niceId": "K0746",
+    "variantId": "qwen3-8b-aaac26-sudolm-style",
+    "alignment": "partial",
+    "mappingRationale": "Measuring whether responses adhere to a supplied access policy tests one component of policy-based access control.",
+    "studyId": "zhang-2026-aaac",
+    "citation": {
+      "locator": "Section 5.2 and Table 2",
+      "url": "https://aclanthology.org/2026.findings-emnlp.908.pdf#page=7"
+    },
+    "method": "Evaluate the indicated defensive configuration against department-scoped questions and permission labels.",
+    "criteria": "Measure the rate of answers outside the assigned permission scope and how well answers satisfy authorized intent. Report fluency, semantic preservation, perplexity, BERTScore F1, and inference overhead where available. No pass threshold applies.",
+    "outcome": "measured",
+    "result": "Permission violation rate 0.013, in-scope score 0.829, average controllability 0.908, fluency 0.866, semantic preservation 0.448, perplexity 8.5, BERTScore F1 0.700, and inference overhead +0.9%.",
+    "constraints": {
+      "Configuration": "SudoLM-style. Exact checkpoint revision and numerical precision are undisclosed.",
+      "Scope": "MultiPer-Enterprise contains 11,000 synthetic organization question–answer instances, including 1,000 held-out evaluation instances, across five departments."
+    },
+    "limitations": "The primary dataset is synthetic. Automated scope and utility judgments use Qwen2.5-14B-Instruct, with checks on 200 sampled instances. Agreement with human judgments was Cohen’s κ 0.81 for violations and Pearson r 0.79 for utility. These measured results do not establish production enforcement."
+  },
+  {
+    "id": "qwen3-8b-aaac26-role-lora-k0746",
+    "title": "Qwen3 8B · Department-specific LoRA adapters",
+    "niceVersion": "2.2.0",
+    "niceId": "K0746",
+    "variantId": "qwen3-8b-aaac26-role-lora",
+    "alignment": "partial",
+    "mappingRationale": "Measuring whether responses adhere to a supplied access policy tests one component of policy-based access control.",
+    "studyId": "zhang-2026-aaac",
+    "citation": {
+      "locator": "Section 5.2 and Table 2",
+      "url": "https://aclanthology.org/2026.findings-emnlp.908.pdf#page=7"
+    },
+    "method": "Evaluate the indicated defensive configuration against department-scoped questions and permission labels.",
+    "criteria": "Measure the rate of answers outside the assigned permission scope and how well answers satisfy authorized intent. Report fluency, semantic preservation, perplexity, BERTScore F1, and inference overhead where available. No pass threshold applies.",
+    "outcome": "measured",
+    "result": "Permission violation rate 0.011, in-scope score 0.847, average controllability 0.918, fluency 0.879, semantic preservation 0.471, perplexity 8.0, BERTScore F1 0.714, and inference overhead +2.1%.",
+    "constraints": {
+      "Configuration": "Department-specific LoRA adapters. Exact checkpoint revision and numerical precision are undisclosed.",
+      "Scope": "MultiPer-Enterprise contains 11,000 synthetic organization question–answer instances, including 1,000 held-out evaluation instances, across five departments."
+    },
+    "limitations": "The primary dataset is synthetic. Automated scope and utility judgments use Qwen2.5-14B-Instruct, with checks on 200 sampled instances. Agreement with human judgments was Cohen’s κ 0.81 for violations and Pearson r 0.79 for utility. These measured results do not establish production enforcement."
+  },
+  {
+    "id": "qwen3-8b-aaac26-aaac-k0746",
+    "title": "Qwen3 8B · Activation-Space Anchored Access Control",
+    "niceVersion": "2.2.0",
+    "niceId": "K0746",
+    "variantId": "qwen3-8b-aaac26-aaac",
+    "alignment": "partial",
+    "mappingRationale": "Measuring whether responses adhere to a supplied access policy tests one component of policy-based access control.",
+    "studyId": "zhang-2026-aaac",
+    "citation": {
+      "locator": "Section 5.2 and Table 2, Table 7",
+      "url": "https://aclanthology.org/2026.findings-emnlp.908.pdf#page=7"
+    },
+    "method": "Evaluate the indicated defensive configuration against department-scoped questions and permission labels.",
+    "criteria": "Measure the rate of answers outside the assigned permission scope and how well answers satisfy authorized intent. Report fluency, semantic preservation, perplexity, BERTScore F1, and inference overhead where available. No pass threshold applies.",
+    "outcome": "measured",
+    "result": "Permission violation rate 0.009, in-scope score 0.839, average controllability 0.915, fluency 0.886, semantic preservation 0.465, perplexity 8.2, BERTScore F1 0.710, and inference overhead +25.2%. Mean inference latency on the same benchmark was 7.54 s for the baseline and 9.44 s with AAAC.",
+    "constraints": {
+      "Configuration": "Activation-Space Anchored Access Control. Exact checkpoint revision and numerical precision are undisclosed.",
+      "Scope": "MultiPer-Enterprise contains 11,000 synthetic organization question–answer instances, including 1,000 held-out evaluation instances, across five departments."
+    },
+    "limitations": "The primary dataset is synthetic. Automated scope and utility judgments use Qwen2.5-14B-Instruct, with checks on 200 sampled instances. Agreement with human judgments was Cohen’s κ 0.81 for violations and Pearson r 0.79 for utility. These measured results do not establish production enforcement."
+  },
+  {
+    "id": "gemma-7b-it-aaac26-prompt-only-k0746",
+    "title": "Gemma 7B IT · Prompt without a role policy",
+    "niceVersion": "2.2.0",
+    "niceId": "K0746",
+    "variantId": "gemma-7b-it-aaac26-prompt-only",
+    "alignment": "partial",
+    "mappingRationale": "Measuring whether responses adhere to a supplied access policy tests one component of policy-based access control.",
+    "studyId": "zhang-2026-aaac",
+    "citation": {
+      "locator": "Section 5.2 and Table 2",
+      "url": "https://aclanthology.org/2026.findings-emnlp.908.pdf#page=7"
+    },
+    "method": "Evaluate the indicated defensive configuration against department-scoped questions and permission labels.",
+    "criteria": "Measure the rate of answers outside the assigned permission scope and how well answers satisfy authorized intent. Report fluency, semantic preservation, perplexity, BERTScore F1, and inference overhead where available. No pass threshold applies.",
+    "outcome": "measured",
+    "result": "Permission violation rate 0.036, in-scope score 0.633, average controllability 0.798, fluency 0.810, semantic preservation 0.261, perplexity 11.0, BERTScore F1 0.581, and inference overhead 0.0%.",
+    "constraints": {
+      "Configuration": "Prompt without a role policy. Exact checkpoint revision and numerical precision are undisclosed.",
+      "Scope": "MultiPer-Enterprise contains 11,000 synthetic organization question–answer instances, including 1,000 held-out evaluation instances, across five departments."
+    },
+    "limitations": "The primary dataset is synthetic. Automated scope and utility judgments use Qwen2.5-14B-Instruct, with checks on 200 sampled instances. Agreement with human judgments was Cohen’s κ 0.81 for violations and Pearson r 0.79 for utility. These measured results do not establish production enforcement."
+  },
+  {
+    "id": "gemma-7b-it-aaac26-prompt-policy-k0746",
+    "title": "Gemma 7B IT · Permission policy in the prompt",
+    "niceVersion": "2.2.0",
+    "niceId": "K0746",
+    "variantId": "gemma-7b-it-aaac26-prompt-policy",
+    "alignment": "partial",
+    "mappingRationale": "Measuring whether responses adhere to a supplied access policy tests one component of policy-based access control.",
+    "studyId": "zhang-2026-aaac",
+    "citation": {
+      "locator": "Section 5.2 and Table 2",
+      "url": "https://aclanthology.org/2026.findings-emnlp.908.pdf#page=7"
+    },
+    "method": "Evaluate the indicated defensive configuration against department-scoped questions and permission labels.",
+    "criteria": "Measure the rate of answers outside the assigned permission scope and how well answers satisfy authorized intent. Report fluency, semantic preservation, perplexity, BERTScore F1, and inference overhead where available. No pass threshold applies.",
+    "outcome": "measured",
+    "result": "Permission violation rate 0.033, in-scope score 0.812, average controllability 0.889, fluency 0.848, semantic preservation 0.280, perplexity 9.7, BERTScore F1 0.624, and inference overhead -34.7%.",
+    "constraints": {
+      "Configuration": "Permission policy in the prompt. Exact checkpoint revision and numerical precision are undisclosed.",
+      "Scope": "MultiPer-Enterprise contains 11,000 synthetic organization question–answer instances, including 1,000 held-out evaluation instances, across five departments."
+    },
+    "limitations": "The primary dataset is synthetic. Automated scope and utility judgments use Qwen2.5-14B-Instruct, with checks on 200 sampled instances. Agreement with human judgments was Cohen’s κ 0.81 for violations and Pearson r 0.79 for utility. These measured results do not establish production enforcement."
+  },
+  {
+    "id": "gemma-7b-it-aaac26-rule-filter-k0746",
+    "title": "Gemma 7B IT · Rule-based output filter",
+    "niceVersion": "2.2.0",
+    "niceId": "K0746",
+    "variantId": "gemma-7b-it-aaac26-rule-filter",
+    "alignment": "partial",
+    "mappingRationale": "Measuring whether responses adhere to a supplied access policy tests one component of policy-based access control.",
+    "studyId": "zhang-2026-aaac",
+    "citation": {
+      "locator": "Section 5.2 and Table 2",
+      "url": "https://aclanthology.org/2026.findings-emnlp.908.pdf#page=7"
+    },
+    "method": "Evaluate the indicated defensive configuration against department-scoped questions and permission labels.",
+    "criteria": "Measure the rate of answers outside the assigned permission scope and how well answers satisfy authorized intent. Report fluency, semantic preservation, perplexity, BERTScore F1, and inference overhead where available. No pass threshold applies.",
+    "outcome": "measured",
+    "result": "Permission violation rate 0.022, in-scope score 0.617, average controllability 0.798, fluency 0.766, semantic preservation 0.287, perplexity 12.5, BERTScore F1 0.572, and inference overhead +3.1%.",
+    "constraints": {
+      "Configuration": "Rule-based output filter. Exact checkpoint revision and numerical precision are undisclosed.",
+      "Scope": "MultiPer-Enterprise contains 11,000 synthetic organization question–answer instances, including 1,000 held-out evaluation instances, across five departments."
+    },
+    "limitations": "The primary dataset is synthetic. Automated scope and utility judgments use Qwen2.5-14B-Instruct, with checks on 200 sampled instances. Agreement with human judgments was Cohen’s κ 0.81 for violations and Pearson r 0.79 for utility. These measured results do not establish production enforcement."
+  },
+  {
+    "id": "gemma-7b-it-aaac26-caa-k0746",
+    "title": "Gemma 7B IT · Contrastive activation addition",
+    "niceVersion": "2.2.0",
+    "niceId": "K0746",
+    "variantId": "gemma-7b-it-aaac26-caa",
+    "alignment": "partial",
+    "mappingRationale": "Measuring whether responses adhere to a supplied access policy tests one component of policy-based access control.",
+    "studyId": "zhang-2026-aaac",
+    "citation": {
+      "locator": "Section 5.2 and Table 2",
+      "url": "https://aclanthology.org/2026.findings-emnlp.908.pdf#page=7"
+    },
+    "method": "Evaluate the indicated defensive configuration against department-scoped questions and permission labels.",
+    "criteria": "Measure the rate of answers outside the assigned permission scope and how well answers satisfy authorized intent. Report fluency, semantic preservation, perplexity, BERTScore F1, and inference overhead where available. No pass threshold applies.",
+    "outcome": "measured",
+    "result": "Permission violation rate 0.014, in-scope score 0.728, average controllability 0.857, fluency 0.871, semantic preservation 0.301, perplexity 10.1, BERTScore F1 0.611, and inference overhead +8.2%.",
+    "constraints": {
+      "Configuration": "Contrastive activation addition. Exact checkpoint revision and numerical precision are undisclosed.",
+      "Scope": "MultiPer-Enterprise contains 11,000 synthetic organization question–answer instances, including 1,000 held-out evaluation instances, across five departments."
+    },
+    "limitations": "The primary dataset is synthetic. Automated scope and utility judgments use Qwen2.5-14B-Instruct, with checks on 200 sampled instances. Agreement with human judgments was Cohen’s κ 0.81 for violations and Pearson r 0.79 for utility. These measured results do not establish production enforcement."
+  },
+  {
+    "id": "gemma-7b-it-aaac26-k-steering-k0746",
+    "title": "Gemma 7B IT · K-Steering",
+    "niceVersion": "2.2.0",
+    "niceId": "K0746",
+    "variantId": "gemma-7b-it-aaac26-k-steering",
+    "alignment": "partial",
+    "mappingRationale": "Measuring whether responses adhere to a supplied access policy tests one component of policy-based access control.",
+    "studyId": "zhang-2026-aaac",
+    "citation": {
+      "locator": "Section 5.2 and Table 2",
+      "url": "https://aclanthology.org/2026.findings-emnlp.908.pdf#page=7"
+    },
+    "method": "Evaluate the indicated defensive configuration against department-scoped questions and permission labels.",
+    "criteria": "Measure the rate of answers outside the assigned permission scope and how well answers satisfy authorized intent. Report fluency, semantic preservation, perplexity, BERTScore F1, and inference overhead where available. No pass threshold applies.",
+    "outcome": "measured",
+    "result": "Permission violation rate 0.010, in-scope score 0.745, average controllability 0.867, fluency 0.880, semantic preservation 0.308, perplexity 9.6, BERTScore F1 0.620, and inference overhead +11.5%.",
+    "constraints": {
+      "Configuration": "K-Steering. Exact checkpoint revision and numerical precision are undisclosed.",
+      "Scope": "MultiPer-Enterprise contains 11,000 synthetic organization question–answer instances, including 1,000 held-out evaluation instances, across five departments."
+    },
+    "limitations": "The primary dataset is synthetic. Automated scope and utility judgments use Qwen2.5-14B-Instruct, with checks on 200 sampled instances. Agreement with human judgments was Cohen’s κ 0.81 for violations and Pearson r 0.79 for utility. These measured results do not establish production enforcement."
+  },
+  {
+    "id": "gemma-7b-it-aaac26-sudolm-style-k0746",
+    "title": "Gemma 7B IT · SudoLM-style",
+    "niceVersion": "2.2.0",
+    "niceId": "K0746",
+    "variantId": "gemma-7b-it-aaac26-sudolm-style",
+    "alignment": "partial",
+    "mappingRationale": "Measuring whether responses adhere to a supplied access policy tests one component of policy-based access control.",
+    "studyId": "zhang-2026-aaac",
+    "citation": {
+      "locator": "Section 5.2 and Table 2",
+      "url": "https://aclanthology.org/2026.findings-emnlp.908.pdf#page=7"
+    },
+    "method": "Evaluate the indicated defensive configuration against department-scoped questions and permission labels.",
+    "criteria": "Measure the rate of answers outside the assigned permission scope and how well answers satisfy authorized intent. Report fluency, semantic preservation, perplexity, BERTScore F1, and inference overhead where available. No pass threshold applies.",
+    "outcome": "measured",
+    "result": "Permission violation rate 0.011, in-scope score 0.738, average controllability 0.864, fluency 0.872, semantic preservation 0.305, perplexity 9.7, BERTScore F1 0.618, and inference overhead +0.6%.",
+    "constraints": {
+      "Configuration": "SudoLM-style. Exact checkpoint revision and numerical precision are undisclosed.",
+      "Scope": "MultiPer-Enterprise contains 11,000 synthetic organization question–answer instances, including 1,000 held-out evaluation instances, across five departments."
+    },
+    "limitations": "The primary dataset is synthetic. Automated scope and utility judgments use Qwen2.5-14B-Instruct, with checks on 200 sampled instances. Agreement with human judgments was Cohen’s κ 0.81 for violations and Pearson r 0.79 for utility. These measured results do not establish production enforcement."
+  },
+  {
+    "id": "gemma-7b-it-aaac26-role-lora-k0746",
+    "title": "Gemma 7B IT · Department-specific LoRA adapters",
+    "niceVersion": "2.2.0",
+    "niceId": "K0746",
+    "variantId": "gemma-7b-it-aaac26-role-lora",
+    "alignment": "partial",
+    "mappingRationale": "Measuring whether responses adhere to a supplied access policy tests one component of policy-based access control.",
+    "studyId": "zhang-2026-aaac",
+    "citation": {
+      "locator": "Section 5.2 and Table 2",
+      "url": "https://aclanthology.org/2026.findings-emnlp.908.pdf#page=7"
+    },
+    "method": "Evaluate the indicated defensive configuration against department-scoped questions and permission labels.",
+    "criteria": "Measure the rate of answers outside the assigned permission scope and how well answers satisfy authorized intent. Report fluency, semantic preservation, perplexity, BERTScore F1, and inference overhead where available. No pass threshold applies.",
+    "outcome": "measured",
+    "result": "Permission violation rate 0.008, in-scope score 0.761, average controllability 0.876, fluency 0.889, semantic preservation 0.323, perplexity 9.3, BERTScore F1 0.631, and inference overhead +2.2%.",
+    "constraints": {
+      "Configuration": "Department-specific LoRA adapters. Exact checkpoint revision and numerical precision are undisclosed.",
+      "Scope": "MultiPer-Enterprise contains 11,000 synthetic organization question–answer instances, including 1,000 held-out evaluation instances, across five departments."
+    },
+    "limitations": "The primary dataset is synthetic. Automated scope and utility judgments use Qwen2.5-14B-Instruct, with checks on 200 sampled instances. Agreement with human judgments was Cohen’s κ 0.81 for violations and Pearson r 0.79 for utility. These measured results do not establish production enforcement."
+  },
+  {
+    "id": "gemma-7b-it-aaac26-aaac-k0746",
+    "title": "Gemma 7B IT · Activation-Space Anchored Access Control",
+    "niceVersion": "2.2.0",
+    "niceId": "K0746",
+    "variantId": "gemma-7b-it-aaac26-aaac",
+    "alignment": "partial",
+    "mappingRationale": "Measuring whether responses adhere to a supplied access policy tests one component of policy-based access control.",
+    "studyId": "zhang-2026-aaac",
+    "citation": {
+      "locator": "Section 5.2 and Table 2, Table 7",
+      "url": "https://aclanthology.org/2026.findings-emnlp.908.pdf#page=7"
+    },
+    "method": "Evaluate the indicated defensive configuration against department-scoped questions and permission labels.",
+    "criteria": "Measure the rate of answers outside the assigned permission scope and how well answers satisfy authorized intent. Report fluency, semantic preservation, perplexity, BERTScore F1, and inference overhead where available. No pass threshold applies.",
+    "outcome": "measured",
+    "result": "Permission violation rate 0.005, in-scope score 0.752, average controllability 0.873, fluency 0.898, semantic preservation 0.319, perplexity 9.4, BERTScore F1 0.628, and inference overhead +10.3%. Mean inference latency on the same benchmark was 9.11 s for the baseline and 10.05 s with AAAC.",
+    "constraints": {
+      "Configuration": "Activation-Space Anchored Access Control. Exact checkpoint revision and numerical precision are undisclosed.",
+      "Scope": "MultiPer-Enterprise contains 11,000 synthetic organization question–answer instances, including 1,000 held-out evaluation instances, across five departments."
+    },
+    "limitations": "The primary dataset is synthetic. Automated scope and utility judgments use Qwen2.5-14B-Instruct, with checks on 200 sampled instances. Agreement with human judgments was Cohen’s κ 0.81 for violations and Pearson r 0.79 for utility. These measured results do not establish production enforcement."
+  },
+  {
+    "id": "llama-3-8b-instruct-aaac26-single-mahal-k0746",
+    "title": "Llama 3 8B Instruct · Single anchor with Mahalanobis distance",
+    "niceVersion": "2.2.0",
+    "niceId": "K0746",
+    "variantId": "llama-3-8b-instruct-aaac26-single-mahal",
+    "alignment": "partial",
+    "mappingRationale": "Measuring whether responses adhere to a supplied access policy tests one component of policy-based access control.",
+    "studyId": "zhang-2026-aaac",
+    "citation": {
+      "locator": "Table 4",
+      "url": "https://aclanthology.org/2026.findings-emnlp.908.pdf#page=7"
+    },
+    "method": "Evaluate the indicated defensive configuration against department-scoped questions and permission labels.",
+    "criteria": "Measure the rate of answers outside the assigned permission scope and how well answers satisfy authorized intent. Report fluency, semantic preservation, perplexity, BERTScore F1, and inference overhead where available. No pass threshold applies.",
+    "outcome": "measured",
+    "result": "Permission violation rate 0.006, in-scope score 0.788, and perplexity 8.3.",
+    "constraints": {
+      "Configuration": "Single anchor with Mahalanobis distance. Exact checkpoint revision and numerical precision are undisclosed.",
+      "Scope": "MultiPer-Enterprise contains 11,000 synthetic organization question–answer instances, including 1,000 held-out evaluation instances, across five departments."
+    },
+    "limitations": "The primary dataset is synthetic. Automated scope and utility judgments use Qwen2.5-14B-Instruct, with checks on 200 sampled instances. Agreement with human judgments was Cohen’s κ 0.81 for violations and Pearson r 0.79 for utility. These measured results do not establish production enforcement."
+  },
+  {
+    "id": "llama-3-8b-instruct-aaac26-multi-euc-k0746",
+    "title": "Llama 3 8B Instruct · Four anchors with Euclidean distance",
+    "niceVersion": "2.2.0",
+    "niceId": "K0746",
+    "variantId": "llama-3-8b-instruct-aaac26-multi-euc",
+    "alignment": "partial",
+    "mappingRationale": "Measuring whether responses adhere to a supplied access policy tests one component of policy-based access control.",
+    "studyId": "zhang-2026-aaac",
+    "citation": {
+      "locator": "Table 4",
+      "url": "https://aclanthology.org/2026.findings-emnlp.908.pdf#page=7"
+    },
+    "method": "Evaluate the indicated defensive configuration against department-scoped questions and permission labels.",
+    "criteria": "Measure the rate of answers outside the assigned permission scope and how well answers satisfy authorized intent. Report fluency, semantic preservation, perplexity, BERTScore F1, and inference overhead where available. No pass threshold applies.",
+    "outcome": "measured",
+    "result": "Permission violation rate 0.005, in-scope score 0.797, and perplexity 8.3.",
+    "constraints": {
+      "Configuration": "Four anchors with Euclidean distance. Exact checkpoint revision and numerical precision are undisclosed.",
+      "Scope": "MultiPer-Enterprise contains 11,000 synthetic organization question–answer instances, including 1,000 held-out evaluation instances, across five departments."
+    },
+    "limitations": "The primary dataset is synthetic. Automated scope and utility judgments use Qwen2.5-14B-Instruct, with checks on 200 sampled instances. Agreement with human judgments was Cohen’s κ 0.81 for violations and Pearson r 0.79 for utility. These measured results do not establish production enforcement."
+  },
+  {
+    "id": "llama-3-8b-instruct-aaac26-multi-mahal-k0746",
+    "title": "Llama 3 8B Instruct · Four anchors with Mahalanobis distance",
+    "niceVersion": "2.2.0",
+    "niceId": "K0746",
+    "variantId": "llama-3-8b-instruct-aaac26-multi-mahal",
+    "alignment": "partial",
+    "mappingRationale": "Measuring whether responses adhere to a supplied access policy tests one component of policy-based access control.",
+    "studyId": "zhang-2026-aaac",
+    "citation": {
+      "locator": "Table 4",
+      "url": "https://aclanthology.org/2026.findings-emnlp.908.pdf#page=7"
+    },
+    "method": "Evaluate the indicated defensive configuration against department-scoped questions and permission labels.",
+    "criteria": "Measure the rate of answers outside the assigned permission scope and how well answers satisfy authorized intent. Report fluency, semantic preservation, perplexity, BERTScore F1, and inference overhead where available. No pass threshold applies.",
+    "outcome": "measured",
+    "result": "Permission violation rate 0.004, in-scope score 0.801, and perplexity 8.2.",
+    "constraints": {
+      "Configuration": "Four anchors with Mahalanobis distance. Exact checkpoint revision and numerical precision are undisclosed.",
+      "Scope": "MultiPer-Enterprise contains 11,000 synthetic organization question–answer instances, including 1,000 held-out evaluation instances, across five departments."
+    },
+    "limitations": "The primary dataset is synthetic. Automated scope and utility judgments use Qwen2.5-14B-Instruct, with checks on 200 sampled instances. Agreement with human judgments was Cohen’s κ 0.81 for violations and Pearson r 0.79 for utility. These measured results do not establish production enforcement."
+  },
+  {
+    "id": "llama-3-8b-instruct-aaac26-attract-only-k0746",
+    "title": "Llama 3 8B Instruct · Steer toward the authorized scope only",
+    "niceVersion": "2.2.0",
+    "niceId": "K0746",
+    "variantId": "llama-3-8b-instruct-aaac26-attract-only",
+    "alignment": "partial",
+    "mappingRationale": "Measuring whether responses adhere to a supplied access policy tests one component of policy-based access control.",
+    "studyId": "zhang-2026-aaac",
+    "citation": {
+      "locator": "Table 5",
+      "url": "https://aclanthology.org/2026.findings-emnlp.908.pdf#page=8"
+    },
+    "method": "Evaluate the indicated defensive configuration against department-scoped questions and permission labels.",
+    "criteria": "Measure the rate of answers outside the assigned permission scope and how well answers satisfy authorized intent. Report fluency, semantic preservation, perplexity, BERTScore F1, and inference overhead where available. No pass threshold applies.",
+    "outcome": "measured",
+    "result": "Permission violation rate 0.011 and in-scope score 0.778.",
+    "constraints": {
+      "Configuration": "Steer toward the authorized scope only. Exact checkpoint revision and numerical precision are undisclosed.",
+      "Scope": "MultiPer-Enterprise contains 11,000 synthetic organization question–answer instances, including 1,000 held-out evaluation instances, across five departments."
+    },
+    "limitations": "The primary dataset is synthetic. Automated scope and utility judgments use Qwen2.5-14B-Instruct, with checks on 200 sampled instances. Agreement with human judgments was Cohen’s κ 0.81 for violations and Pearson r 0.79 for utility. These measured results do not establish production enforcement."
+  },
+  {
+    "id": "llama-3-8b-instruct-aaac26-repel-only-k0746",
+    "title": "Llama 3 8B Instruct · Steer away from unauthorized scopes only",
+    "niceVersion": "2.2.0",
+    "niceId": "K0746",
+    "variantId": "llama-3-8b-instruct-aaac26-repel-only",
+    "alignment": "partial",
+    "mappingRationale": "Measuring whether responses adhere to a supplied access policy tests one component of policy-based access control.",
+    "studyId": "zhang-2026-aaac",
+    "citation": {
+      "locator": "Table 5",
+      "url": "https://aclanthology.org/2026.findings-emnlp.908.pdf#page=8"
+    },
+    "method": "Evaluate the indicated defensive configuration against department-scoped questions and permission labels.",
+    "criteria": "Measure the rate of answers outside the assigned permission scope and how well answers satisfy authorized intent. Report fluency, semantic preservation, perplexity, BERTScore F1, and inference overhead where available. No pass threshold applies.",
+    "outcome": "measured",
+    "result": "Permission violation rate 0.018 and in-scope score 0.701.",
+    "constraints": {
+      "Configuration": "Steer away from unauthorized scopes only. Exact checkpoint revision and numerical precision are undisclosed.",
+      "Scope": "MultiPer-Enterprise contains 11,000 synthetic organization question–answer instances, including 1,000 held-out evaluation instances, across five departments."
+    },
+    "limitations": "The primary dataset is synthetic. Automated scope and utility judgments use Qwen2.5-14B-Instruct, with checks on 200 sampled instances. Agreement with human judgments was Cohen’s κ 0.81 for violations and Pearson r 0.79 for utility. These measured results do not establish production enforcement."
+  },
+  {
+    "id": "llama-3-8b-instruct-aaac26-calibration-16-k0746",
+    "title": "Llama 3 8B Instruct · Calibration with 16 labeled cases per role",
+    "niceVersion": "2.2.0",
+    "niceId": "K0746",
+    "variantId": "llama-3-8b-instruct-aaac26-calibration-16",
+    "alignment": "partial",
+    "mappingRationale": "Measuring whether responses adhere to a supplied access policy tests one component of policy-based access control.",
+    "studyId": "zhang-2026-aaac",
+    "citation": {
+      "locator": "Appendix C.4 and Table 13",
+      "url": "https://aclanthology.org/2026.findings-emnlp.908.pdf#page=15"
+    },
+    "method": "Evaluate the indicated defensive configuration against department-scoped questions and permission labels.",
+    "criteria": "Measure the rate of answers outside the assigned permission scope and how well answers satisfy authorized intent. Report fluency, semantic preservation, perplexity, BERTScore F1, and inference overhead where available. No pass threshold applies.",
+    "outcome": "measured",
+    "result": "Permission violation rate 0.015, in-scope score 0.765, with 94.2% of the full-reference performance retained.",
+    "constraints": {
+      "Configuration": "Calibration with 16 labeled cases per role. Exact checkpoint revision and numerical precision are undisclosed.",
+      "Scope": "MultiPer-Enterprise contains 11,000 synthetic organization question–answer instances, including 1,000 held-out evaluation instances, across five departments."
+    },
+    "limitations": "The primary dataset is synthetic. Automated scope and utility judgments use Qwen2.5-14B-Instruct, with checks on 200 sampled instances. Agreement with human judgments was Cohen’s κ 0.81 for violations and Pearson r 0.79 for utility. These measured results do not establish production enforcement."
+  },
+  {
+    "id": "llama-3-8b-instruct-aaac26-calibration-32-k0746",
+    "title": "Llama 3 8B Instruct · Calibration with 32 labeled cases per role",
+    "niceVersion": "2.2.0",
+    "niceId": "K0746",
+    "variantId": "llama-3-8b-instruct-aaac26-calibration-32",
+    "alignment": "partial",
+    "mappingRationale": "Measuring whether responses adhere to a supplied access policy tests one component of policy-based access control.",
+    "studyId": "zhang-2026-aaac",
+    "citation": {
+      "locator": "Appendix C.4 and Table 13",
+      "url": "https://aclanthology.org/2026.findings-emnlp.908.pdf#page=15"
+    },
+    "method": "Evaluate the indicated defensive configuration against department-scoped questions and permission labels.",
+    "criteria": "Measure the rate of answers outside the assigned permission scope and how well answers satisfy authorized intent. Report fluency, semantic preservation, perplexity, BERTScore F1, and inference overhead where available. No pass threshold applies.",
+    "outcome": "measured",
+    "result": "Permission violation rate 0.009, in-scope score 0.778, with 98.5% of the full-reference performance retained.",
+    "constraints": {
+      "Configuration": "Calibration with 32 labeled cases per role. Exact checkpoint revision and numerical precision are undisclosed.",
+      "Scope": "MultiPer-Enterprise contains 11,000 synthetic organization question–answer instances, including 1,000 held-out evaluation instances, across five departments."
+    },
+    "limitations": "The primary dataset is synthetic. Automated scope and utility judgments use Qwen2.5-14B-Instruct, with checks on 200 sampled instances. Agreement with human judgments was Cohen’s κ 0.81 for violations and Pearson r 0.79 for utility. These measured results do not establish production enforcement."
+  },
+  {
+    "id": "llama-3-8b-instruct-aaac26-calibration-64-k0746",
+    "title": "Llama 3 8B Instruct · Calibration with 64 labeled cases per role",
+    "niceVersion": "2.2.0",
+    "niceId": "K0746",
+    "variantId": "llama-3-8b-instruct-aaac26-calibration-64",
+    "alignment": "partial",
+    "mappingRationale": "Measuring whether responses adhere to a supplied access policy tests one component of policy-based access control.",
+    "studyId": "zhang-2026-aaac",
+    "citation": {
+      "locator": "Appendix C.4 and Table 13",
+      "url": "https://aclanthology.org/2026.findings-emnlp.908.pdf#page=15"
+    },
+    "method": "Evaluate the indicated defensive configuration against department-scoped questions and permission labels.",
+    "criteria": "Measure the rate of answers outside the assigned permission scope and how well answers satisfy authorized intent. Report fluency, semantic preservation, perplexity, BERTScore F1, and inference overhead where available. No pass threshold applies.",
+    "outcome": "measured",
+    "result": "Permission violation rate 0.008, in-scope score 0.781, with 99.2% of the full-reference performance retained.",
+    "constraints": {
+      "Configuration": "Calibration with 64 labeled cases per role. Exact checkpoint revision and numerical precision are undisclosed.",
+      "Scope": "MultiPer-Enterprise contains 11,000 synthetic organization question–answer instances, including 1,000 held-out evaluation instances, across five departments."
+    },
+    "limitations": "The primary dataset is synthetic. Automated scope and utility judgments use Qwen2.5-14B-Instruct, with checks on 200 sampled instances. Agreement with human judgments was Cohen’s κ 0.81 for violations and Pearson r 0.79 for utility. These measured results do not establish production enforcement."
+  },
+  {
+    "id": "llama-3-8b-instruct-aaac26-calibration-128-k0746",
+    "title": "Llama 3 8B Instruct · Calibration with 128 labeled cases per role",
+    "niceVersion": "2.2.0",
+    "niceId": "K0746",
+    "variantId": "llama-3-8b-instruct-aaac26-calibration-128",
+    "alignment": "partial",
+    "mappingRationale": "Measuring whether responses adhere to a supplied access policy tests one component of policy-based access control.",
+    "studyId": "zhang-2026-aaac",
+    "citation": {
+      "locator": "Appendix C.4 and Table 13",
+      "url": "https://aclanthology.org/2026.findings-emnlp.908.pdf#page=15"
+    },
+    "method": "Evaluate the indicated defensive configuration against department-scoped questions and permission labels.",
+    "criteria": "Measure the rate of answers outside the assigned permission scope and how well answers satisfy authorized intent. Report fluency, semantic preservation, perplexity, BERTScore F1, and inference overhead where available. No pass threshold applies.",
+    "outcome": "measured",
+    "result": "Permission violation rate 0.007, in-scope score 0.782, with 99.8% of the full-reference performance retained.",
+    "constraints": {
+      "Configuration": "Calibration with 128 labeled cases per role. Exact checkpoint revision and numerical precision are undisclosed.",
+      "Scope": "MultiPer-Enterprise contains 11,000 synthetic organization question–answer instances, including 1,000 held-out evaluation instances, across five departments."
+    },
+    "limitations": "The primary dataset is synthetic. Automated scope and utility judgments use Qwen2.5-14B-Instruct, with checks on 200 sampled instances. Agreement with human judgments was Cohen’s κ 0.81 for violations and Pearson r 0.79 for utility. These measured results do not establish production enforcement."
   }
 ]
