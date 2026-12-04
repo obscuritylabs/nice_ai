@@ -121,16 +121,20 @@ and cite published evidence.
 - Browse all findings in Evidence or within a selected NICE entry, model family,
   or variant. Search finding identifiers and titles, NICE text or IDs, model and
   variant metadata, and study metadata. Combine free-text search with filters
-  for statement type and catalog Fit, Performance, and Proficiency on the
-  hosted site. If several ratings are selected, one assessment of the finding
-  must match all selected ratings. Existing hosted links with source-alignment
-  or study-outcome filters continue to apply them and allow readers to clear them.
+  for statement type and minimum catalog Fit, Performance, and Proficiency on
+  the hosted site. One assessment of the finding must meet or exceed every
+  selected minimum. In ascending order, Fit uses Proxy, Partial, and Full.
+  Performance uses Insufficient, Inconclusive, Unsatisfactory, and
+  Satisfactory. Proficiency uses Unrated, Developing, Proficient, and Advanced.
+  “Any rating” leaves the dimension unfiltered. An active minimum requires a
+  catalog assessment. Existing hosted links with source-alignment or
+  study-outcome filters continue to apply them and allow readers to clear them.
 - Show the matching finding count and the number of distinct studies represented
   by the matches. Each result identifies the finding, study, NICE statement,
   exact variant, and its catalog assessment ratings. Identify draft
   assessments and findings without a catalog assessment. The standalone
-  offline Evidence view shows the same ratings and offers the three rating
-  filters.
+  offline Evidence view shows the same ratings and applies the same three
+  minimum-rating filters.
 - Paginate the hosted finding list and support sorting by finding, NICE ID, and
   model variant in the full table. Clearly indicate when no findings match.
 

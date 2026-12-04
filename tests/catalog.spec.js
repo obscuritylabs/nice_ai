@@ -217,21 +217,38 @@ test("both browse paths and a standalone link open the same finding", async ({ p
   expect(unexpected).toEqual([]);
 });
 
-test("Evidence combines rubric ratings and shows the three judge summaries", async ({ page }) => {
+test("Evidence requires one assessment to meet every minimum", async ({ page }) => {
   test.skip(!hasAssessments, "The evidence filters use the catalog assessments.");
   const assessment = readJSON(evaluations).evaluations.find(record => record.scope.findingId === "autocedar-policy-gpt-5-5");
   const rated = evidence.find(record => record.id === assessment.scope.findingId);
+  await page.route("**/catalog/index.json", async route => {
+    const response = await route.fetch();
+    const index = await response.json();
+    const summary = index.assessments.find(record => record.findingId === rated.id);
+    index.assessments.push({
+      ...summary, assessmentId: "test-second-assessment", fit: "Proxy", performance: "Insufficient", proficiency: "Advanced",
+    });
+    await route.fulfill({ response, json: index });
+  });
   await page.setViewportSize({ width: 320, height: 750 });
-  await page.goto("./#/evidence?fit=Full");
+  await page.goto(`./#/evidence?q=${rated.id}&fit=Partial`);
   await expect(page.getByRole("columnheader", { name: "Catalog assessment" })).toBeVisible();
-  await expect(page.getByRole("combobox", { name: "Fit", exact: true })).toHaveValue("Full");
-  await page.getByRole("combobox", { name: "Performance", exact: true }).selectOption("Satisfactory");
+  const fit = page.getByRole("combobox", { name: "Minimum fit", exact: true });
+  const performance = page.getByRole("combobox", { name: "Minimum performance", exact: true });
+  const proficiency = page.getByRole("combobox", { name: "Minimum proficiency", exact: true });
+  await expect(fit).toHaveValue("Partial");
+  await performance.selectOption("Unsatisfactory");
   const ratedLink = page.getByRole("link", { name: rated.title, exact: true });
   await expect(ratedLink).toBeVisible();
   await expect(ratedLink.locator("xpath=ancestor::tr")).toContainText("Draft");
-  await page.getByRole("combobox", { name: "Proficiency", exact: true }).selectOption("Developing");
+  await proficiency.selectOption("Developing");
   await expect(page.getByText("No evidence matches this view.")).toBeVisible();
-  await page.getByRole("combobox", { name: "Proficiency", exact: true }).selectOption("Unrated");
+  await fit.selectOption("Proxy");
+  await expect(page.getByText("No evidence matches this view.")).toBeVisible();
+  await performance.selectOption("Insufficient");
+  await expect(ratedLink).toBeVisible();
+  await fit.selectOption("Partial");
+  await proficiency.selectOption("Unrated");
   await ratedLink.click();
   const panel = page.getByRole("complementary", { name: rated.title, exact: true });
   await expect(panel.getByRole("heading", { name: "LLM-as-a-Judge summaries" })).toBeVisible();
@@ -313,9 +330,9 @@ test("standalone offline catalog passes its embedded checks", async ({ context, 
   await expect(report, await report.innerText()).toHaveAttribute("data-result", "pass");
   if (hasAssessments) {
     await page.getByRole("link", { name: "Evidence", exact: true }).click();
-    await page.getByRole("combobox", { name: "Fit", exact: true }).selectOption("Full");
-    await page.getByRole("combobox", { name: "Performance", exact: true }).selectOption("Satisfactory");
-    await page.getByRole("combobox", { name: "Proficiency", exact: true }).selectOption("Unrated");
+    await page.getByRole("combobox", { name: "Minimum fit", exact: true }).selectOption("Partial");
+    await page.getByRole("combobox", { name: "Minimum performance", exact: true }).selectOption("Unsatisfactory");
+    await page.getByRole("combobox", { name: "Minimum proficiency", exact: true }).selectOption("Unrated");
     const result = page.locator('#results a[href="#evidence/autocedar-policy-gpt-5-5"]');
     await expect(result).toContainText("Fit Full · Performance Satisfactory · Proficiency Unrated · Draft");
     await result.click();

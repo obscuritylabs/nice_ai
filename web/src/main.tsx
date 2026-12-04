@@ -236,7 +236,7 @@ function Workspace({ catalog }: { catalog: Catalog }) {
               <Select label="Statement type" value={kind} options={{ "": "All statements", task: "Task", knowledge: "Knowledge", skill: "Skill" }}
                 onChange={value => changeFilter("type", value)} />
               {assessmentDimensions.map(dimension => <Select key={dimension}
-                label={assessmentLabels[dimension]} value={params.get(dimension) ?? ""}
+                label={`Minimum ${assessmentLabels[dimension].toLowerCase()}`} value={params.get(dimension) ?? ""}
                 options={{ "": "Any rating", ...Object.fromEntries(assessmentRatings[dimension].map(rating => [rating, rating])) }}
                 onChange={value => changeFilter(dimension, value)} />)}
               {alignment && <Select label="Source alignment" value={alignment} options={{ "": "All alignments", ...alignmentLabels }}
