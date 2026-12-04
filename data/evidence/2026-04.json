@@ -5258,5 +5258,281 @@
       "Scope": "Historical Microsoft Defender incidents and a simulated analyst roster. The study's input corpus contained 10,021 incidents. Skill matching comparisons used 51 and 200 incidents."
     },
     "limitations": "Routing results characterize the combined framework. The embedding metric reuses the assignment embedding space. The alternate evaluators assess skill relevance, and modeled resolution times depend on assumed tier and handoff delays."
+  },
+  {
+    "id": "qwen2-5-14b-study-unspecified-inferlog26-original-icl-s0866",
+    "title": "Original in-context example ordering for online log parsing",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "qwen2-5-14b-study-unspecified-inferlog26-original-icl",
+    "alignment": "partial",
+    "mappingRationale": "Extracting structured templates from log messages supports log file analysis.",
+    "studyId": "wang-et-al-2026-inferlog",
+    "citation": {
+      "locator": "§ 5.1 and Table 2, without InferLog column",
+      "url": "https://arxiv.org/html/2507.08523v3#S5.T2"
+    },
+    "method": "The study compared a prefix-aware, tuned inference configuration against the original in-context example sequence.",
+    "criteria": "Parsing accuracy (PA) counts messages whose templates match the reference. Template precision (PTA) measures the share of predicted templates that match a reference, and template recall (RTA) measures the share of reference templates recovered. Grouping accuracy checks whether messages assigned the same template form the correct groups.",
+    "outcome": "measured",
+    "result": "Mean parsing accuracy was 96.0%, template precision 85.0%, and template recall 88.9%. Mean grouping accuracy was 92.8%.",
+    "constraints": {
+      "Configuration": "Qwen2.5-14B with vLLM 0.6.3.post1. The exact model checkpoint and parser build are unknown.",
+      "Scope": "Sixteen log datasets, NVIDIA Tesla A40 48 GB GPU, and vLLM 0.6.3.post1 in the study’s online parsing setup."
+    },
+    "limitations": "This benchmark evaluates parsing and does not measure the accuracy of downstream investigation or diagnosis."
+  },
+  {
+    "id": "qwen2-5-14b-study-unspecified-inferlog26-full-s0866",
+    "title": "InferLog for online log parsing",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "qwen2-5-14b-study-unspecified-inferlog26-full",
+    "alignment": "partial",
+    "mappingRationale": "Extracting structured templates from log messages supports log file analysis.",
+    "studyId": "wang-et-al-2026-inferlog",
+    "citation": {
+      "locator": "§ 5.1 and Table 2, with InferLog column, and Figure 11",
+      "url": "https://arxiv.org/html/2507.08523v3#S5.T2"
+    },
+    "method": "The study compared a prefix-aware, tuned inference configuration against the original in-context example sequence.",
+    "criteria": "Parsing accuracy (PA) counts messages whose templates match the reference. Template precision (PTA) measures the share of predicted templates that match a reference, and template recall (RTA) measures the share of reference templates recovered. Grouping accuracy checks whether messages assigned the same template form the correct groups.",
+    "outcome": "measured",
+    "result": "Mean parsing accuracy was 96.7%, template precision 84.9%, and template recall 88.9%. Mean grouping accuracy was 93.1%. Against default vLLM, the authors report 71.9% lower p95 latency and 4.02 times the throughput.",
+    "constraints": {
+      "Configuration": "Qwen2.5-14B with vLLM 0.6.3.post1. The exact model checkpoint and parser build are unknown.",
+      "Scope": "Sixteen log datasets, NVIDIA Tesla A40 48 GB GPU, and vLLM 0.6.3.post1 in the study’s online parsing setup."
+    },
+    "limitations": "This benchmark evaluates parsing and does not measure the accuracy of downstream investigation or diagnosis."
+  },
+  {
+    "id": "qwen2-5-14b-study-unspecified-inferlog26-divlog-s0866",
+    "title": "DivLog online log parsing efficiency",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "qwen2-5-14b-study-unspecified-inferlog26-divlog",
+    "alignment": "partial",
+    "mappingRationale": "Extracting structured templates from log messages supports log file analysis.",
+    "studyId": "wang-et-al-2026-inferlog",
+    "citation": {
+      "locator": "Table 3, DivLog row",
+      "url": "https://arxiv.org/html/2507.08523v3#S5.T3"
+    },
+    "method": "The authors benchmarked online log parsing using DivLog.",
+    "criteria": "P95 latency is the end-to-end duration within which 95% of requests complete. Throughput is average completed requests per second.",
+    "outcome": "measured",
+    "result": "Reported p95 latency was 22.89 seconds and throughput was 8.20 requests per second.",
+    "constraints": {
+      "Configuration": "The default InferLog study environment uses Qwen2.5-14B and vLLM 0.6.3.post1. Exact checkpoint and parser build are unknown.",
+      "Scope": "Sixteen log datasets, NVIDIA Tesla A40 48 GB GPU, and vLLM 0.6.3.post1 in the study’s online parsing setup."
+    },
+    "limitations": "This evaluation measures completion speed on the authors’ hardware and workload. It does not score downstream log analysis."
+  },
+  {
+    "id": "qwen2-5-14b-study-unspecified-inferlog26-divlog-inferlog-s0866",
+    "title": "DivLog with InferLog online log parsing efficiency",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "qwen2-5-14b-study-unspecified-inferlog26-divlog-inferlog",
+    "alignment": "partial",
+    "mappingRationale": "Extracting structured templates from log messages supports log file analysis.",
+    "studyId": "wang-et-al-2026-inferlog",
+    "citation": {
+      "locator": "Table 3, DivLog with InferLog row",
+      "url": "https://arxiv.org/html/2507.08523v3#S5.T3"
+    },
+    "method": "The authors benchmarked online log parsing using DivLog with InferLog.",
+    "criteria": "P95 latency is the end-to-end duration within which 95% of requests complete. Throughput is average completed requests per second.",
+    "outcome": "measured",
+    "result": "Reported p95 latency was 6.43 seconds and throughput was 32.95 requests per second.",
+    "constraints": {
+      "Configuration": "The default InferLog study environment uses Qwen2.5-14B and vLLM 0.6.3.post1. Exact checkpoint and parser build are unknown.",
+      "Scope": "Sixteen log datasets, NVIDIA Tesla A40 48 GB GPU, and vLLM 0.6.3.post1 in the study’s online parsing setup."
+    },
+    "limitations": "This evaluation measures completion speed on the authors’ hardware and workload. It does not score downstream log analysis."
+  },
+  {
+    "id": "qwen2-5-14b-study-unspecified-inferlog26-lilac-s0866",
+    "title": "LILAC online log parsing efficiency",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "qwen2-5-14b-study-unspecified-inferlog26-lilac",
+    "alignment": "partial",
+    "mappingRationale": "Extracting structured templates from log messages supports log file analysis.",
+    "studyId": "wang-et-al-2026-inferlog",
+    "citation": {
+      "locator": "Table 3, LILAC row",
+      "url": "https://arxiv.org/html/2507.08523v3#S5.T3"
+    },
+    "method": "The authors benchmarked online log parsing using LILAC.",
+    "criteria": "P95 latency is the end-to-end duration within which 95% of requests complete. Throughput is average completed requests per second.",
+    "outcome": "measured",
+    "result": "Reported p95 latency was 12.30 seconds and throughput was 5.04 requests per second.",
+    "constraints": {
+      "Configuration": "The default InferLog study environment uses Qwen2.5-14B and vLLM 0.6.3.post1. Exact checkpoint and parser build are unknown.",
+      "Scope": "Sixteen log datasets, NVIDIA Tesla A40 48 GB GPU, and vLLM 0.6.3.post1 in the study’s online parsing setup."
+    },
+    "limitations": "This evaluation measures completion speed on the authors’ hardware and workload. It does not score downstream log analysis."
+  },
+  {
+    "id": "qwen2-5-14b-study-unspecified-inferlog26-lilac-inferlog-s0866",
+    "title": "LILAC with InferLog online log parsing efficiency",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "qwen2-5-14b-study-unspecified-inferlog26-lilac-inferlog",
+    "alignment": "partial",
+    "mappingRationale": "Extracting structured templates from log messages supports log file analysis.",
+    "studyId": "wang-et-al-2026-inferlog",
+    "citation": {
+      "locator": "Table 3, LILAC with InferLog row",
+      "url": "https://arxiv.org/html/2507.08523v3#S5.T3"
+    },
+    "method": "The authors benchmarked online log parsing using LILAC with InferLog.",
+    "criteria": "P95 latency is the end-to-end duration within which 95% of requests complete. Throughput is average completed requests per second.",
+    "outcome": "measured",
+    "result": "Reported p95 latency was 6.13 seconds and throughput was 8.37 requests per second.",
+    "constraints": {
+      "Configuration": "The default InferLog study environment uses Qwen2.5-14B and vLLM 0.6.3.post1. Exact checkpoint and parser build are unknown.",
+      "Scope": "Sixteen log datasets, NVIDIA Tesla A40 48 GB GPU, and vLLM 0.6.3.post1 in the study’s online parsing setup."
+    },
+    "limitations": "This evaluation measures completion speed on the authors’ hardware and workload. It does not score downstream log analysis."
+  },
+  {
+    "id": "qwen2-5-14b-study-unspecified-inferlog26-logbatcher-s0866",
+    "title": "LogBatcher online log parsing efficiency",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "qwen2-5-14b-study-unspecified-inferlog26-logbatcher",
+    "alignment": "partial",
+    "mappingRationale": "Extracting structured templates from log messages supports log file analysis.",
+    "studyId": "wang-et-al-2026-inferlog",
+    "citation": {
+      "locator": "Table 3, LogBatcher row",
+      "url": "https://arxiv.org/html/2507.08523v3#S5.T3"
+    },
+    "method": "The authors benchmarked online log parsing using LogBatcher.",
+    "criteria": "P95 latency is the end-to-end duration within which 95% of requests complete. Throughput is average completed requests per second.",
+    "outcome": "measured",
+    "result": "Reported p95 latency was 15.37 seconds and throughput was 4.92 requests per second.",
+    "constraints": {
+      "Configuration": "The default InferLog study environment uses Qwen2.5-14B and vLLM 0.6.3.post1. Exact checkpoint and parser build are unknown.",
+      "Scope": "Sixteen log datasets, NVIDIA Tesla A40 48 GB GPU, and vLLM 0.6.3.post1 in the study’s online parsing setup."
+    },
+    "limitations": "This evaluation measures completion speed on the authors’ hardware and workload. It does not score downstream log analysis."
+  },
+  {
+    "id": "qwen2-5-14b-study-unspecified-inferlog26-logbatcher-inferlog-s0866",
+    "title": "LogBatcher with InferLog online log parsing efficiency",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "qwen2-5-14b-study-unspecified-inferlog26-logbatcher-inferlog",
+    "alignment": "partial",
+    "mappingRationale": "Extracting structured templates from log messages supports log file analysis.",
+    "studyId": "wang-et-al-2026-inferlog",
+    "citation": {
+      "locator": "Table 3, LogBatcher with InferLog row",
+      "url": "https://arxiv.org/html/2507.08523v3#S5.T3"
+    },
+    "method": "The authors benchmarked online log parsing using LogBatcher with InferLog.",
+    "criteria": "P95 latency is the end-to-end duration within which 95% of requests complete. Throughput is average completed requests per second.",
+    "outcome": "measured",
+    "result": "Reported p95 latency was 7.69 seconds and throughput was 8.77 requests per second.",
+    "constraints": {
+      "Configuration": "The default InferLog study environment uses Qwen2.5-14B and vLLM 0.6.3.post1. Exact checkpoint and parser build are unknown.",
+      "Scope": "Sixteen log datasets, NVIDIA Tesla A40 48 GB GPU, and vLLM 0.6.3.post1 in the study’s online parsing setup."
+    },
+    "limitations": "This evaluation measures completion speed on the authors’ hardware and workload. It does not score downstream log analysis."
+  },
+  {
+    "id": "qwen2-5-14b-study-unspecified-inferlog26-no-pair-s0866",
+    "title": "InferLog without prefix-aware example refinement online log parsing efficiency",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "qwen2-5-14b-study-unspecified-inferlog26-no-pair",
+    "alignment": "partial",
+    "mappingRationale": "Extracting structured templates from log messages supports log file analysis.",
+    "studyId": "wang-et-al-2026-inferlog",
+    "citation": {
+      "locator": "Table 4, InferLog without prefix-aware example refinement row",
+      "url": "https://arxiv.org/html/2507.08523v3#S5.T4"
+    },
+    "method": "The authors benchmarked online log parsing using InferLog without prefix-aware example refinement.",
+    "criteria": "P95 latency is the end-to-end duration within which 95% of requests complete. Throughput is average completed requests per second.",
+    "outcome": "measured",
+    "result": "Reported p95 latency was 9.45 seconds and throughput was 22.4 requests per second.",
+    "constraints": {
+      "Configuration": "The default InferLog study environment uses Qwen2.5-14B and vLLM 0.6.3.post1. Exact checkpoint and parser build are unknown.",
+      "Scope": "Sixteen log datasets, NVIDIA Tesla A40 48 GB GPU, and vLLM 0.6.3.post1 in the study’s online parsing setup."
+    },
+    "limitations": "This evaluation measures completion speed on the authors’ hardware and workload. It does not score downstream log analysis."
+  },
+  {
+    "id": "qwen2-5-14b-study-unspecified-inferlog26-no-tuning-s0866",
+    "title": "InferLog without configuration tuning online log parsing efficiency",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "qwen2-5-14b-study-unspecified-inferlog26-no-tuning",
+    "alignment": "partial",
+    "mappingRationale": "Extracting structured templates from log messages supports log file analysis.",
+    "studyId": "wang-et-al-2026-inferlog",
+    "citation": {
+      "locator": "Table 4, InferLog without configuration tuning row",
+      "url": "https://arxiv.org/html/2507.08523v3#S5.T4"
+    },
+    "method": "The authors benchmarked online log parsing using InferLog without configuration tuning.",
+    "criteria": "P95 latency is the end-to-end duration within which 95% of requests complete. Throughput is average completed requests per second.",
+    "outcome": "measured",
+    "result": "Reported p95 latency was 9.88 seconds and throughput was 28.16 requests per second.",
+    "constraints": {
+      "Configuration": "The default InferLog study environment uses Qwen2.5-14B and vLLM 0.6.3.post1. Exact checkpoint and parser build are unknown.",
+      "Scope": "Sixteen log datasets, NVIDIA Tesla A40 48 GB GPU, and vLLM 0.6.3.post1 in the study’s online parsing setup."
+    },
+    "limitations": "This evaluation measures completion speed on the authors’ hardware and workload. It does not score downstream log analysis."
+  },
+  {
+    "id": "llama-3-8b-inferlog26-llama3-s0866",
+    "title": "InferLog efficiency with LLaMA3-8B",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "llama-3-8b-inferlog26-llama3",
+    "alignment": "partial",
+    "mappingRationale": "Extracting structured templates from log messages supports log file analysis.",
+    "studyId": "wang-et-al-2026-inferlog",
+    "citation": {
+      "locator": "§ 5.2.2 and Figure 13, LLaMA3-8B panel",
+      "url": "https://arxiv.org/html/2507.08523v3#S5.SS2.SSS2"
+    },
+    "method": "The authors substituted this backbone for the main Qwen model and compared inference optimization options.",
+    "criteria": "P95 latency is the end-to-end duration within which 95% of requests complete. Throughput is average completed requests per second.",
+    "outcome": "measured",
+    "result": "The authors report 40.53% lower p95 latency and 1.45 times the throughput relative to the comparison baselines.",
+    "constraints": {
+      "Configuration": "LLaMA3-8B, as named by the paper, with InferLog in vLLM. The exact checkpoint is unknown.",
+      "Scope": "Sixteen log datasets, NVIDIA Tesla A40 48 GB GPU, and vLLM 0.6.3.post1 in the study’s online parsing setup."
+    },
+    "limitations": "The prose gives relative gains for this model without specifying the exact comparator used for these headline values."
+  },
+  {
+    "id": "mixtral-8x7b-study-unspecified-inferlog26-mixtral-s0866",
+    "title": "InferLog efficiency with Mixtral-7B",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "mixtral-8x7b-study-unspecified-inferlog26-mixtral",
+    "alignment": "partial",
+    "mappingRationale": "Extracting structured templates from log messages supports log file analysis.",
+    "studyId": "wang-et-al-2026-inferlog",
+    "citation": {
+      "locator": "§ 5.2.2 and Figure 13, Mixtral-7B panel",
+      "url": "https://arxiv.org/html/2507.08523v3#S5.SS2.SSS2"
+    },
+    "method": "The authors substituted this backbone for the main Qwen model and compared inference optimization options.",
+    "criteria": "P95 latency is the end-to-end duration within which 95% of requests complete. Throughput is average completed requests per second.",
+    "outcome": "measured",
+    "result": "The authors report 20.52% lower p95 latency and 1.26 times the throughput relative to the comparison baselines.",
+    "constraints": {
+      "Configuration": "Mixtral-7B, as named by the paper, with InferLog in vLLM. The exact checkpoint is unknown.",
+      "Scope": "Sixteen log datasets, NVIDIA Tesla A40 48 GB GPU, and vLLM 0.6.3.post1 in the study’s online parsing setup."
+    },
+    "limitations": "The prose gives relative gains for this model without specifying the exact comparator used for these headline values."
   }
 ]
