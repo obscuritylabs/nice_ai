@@ -3027,5 +3027,74 @@
       "Scope": "Security-related versus non-security-related requirement classification. The study describes a source corpus of 510 requirements, including 187 security-related and 323 non-security-related."
     },
     "limitations": "The resolved provider snapshot and reasoning settings were not disclosed. The paper describes macro-averaging. The supplied script implements support-weighted metrics within binary tasks, so the aggregation behind the published table cannot be confirmed from the package. The study used a fixed prompt strategy and notes possible benchmark exposure. The results cover classification of supplied text."
+  },
+  {
+    "id": "openai-o3-crustbench25-single-shot-t1360",
+    "title": "Port C projects to safe Rust using a single attempt",
+    "niceVersion": "2.2.0",
+    "niceId": "T1360",
+    "variantId": "openai-o3-crustbench25-single-shot",
+    "alignment": "partial",
+    "mappingRationale": "Implementing a memory-safe replacement for pointer-oriented code exercises one approach to mitigating language-level memory risks. The benchmark supplies the target interfaces and does not ask the model to design a broader mitigation strategy.",
+    "citation": {
+      "locator": "Sections 3–5 and Table 4, OpenAI o3 with a single attempt."
+    },
+    "method": "The model translated C project code to Rust given a human-authored target interface and benchmark tests. Builds and tests were measured under the indicated feedback budget.",
+    "criteria": "Projects compiling against the supplied Rust interface and projects passing the supplied Rust tests, each out of the same 100 project fixtures.",
+    "outcome": "measured",
+    "result": "35/100 projects compiled and 19/100 passed their supplied tests.",
+    "constraints": {
+      "Inputs": "C source and available header, target Rust interface, and benchmark tests.",
+      "Budget": "One initial candidate without compiler or test feedback.",
+      "Model": "The study names o3. API snapshot, reasoning setting, and serving precision were undisclosed."
+    },
+    "limitations": "Passing the supplied tests verifies the behavior they exercise. It does not establish full behavioral equivalence, comprehensive mitigation coverage, or vulnerability reduction in production.",
+    "studyId": "khatry-et-al-2025-crust-bench-v3"
+  },
+  {
+    "id": "openai-o3-crustbench25-compiler-repair-t1360",
+    "title": "Port C projects to safe Rust using compiler-guided repair",
+    "niceVersion": "2.2.0",
+    "niceId": "T1360",
+    "variantId": "openai-o3-crustbench25-compiler-repair",
+    "alignment": "partial",
+    "mappingRationale": "Implementing a memory-safe replacement for pointer-oriented code exercises one approach to mitigating language-level memory risks. The benchmark supplies the target interfaces and does not ask the model to design a broader mitigation strategy.",
+    "citation": {
+      "locator": "Sections 3–5 and Table 4, OpenAI o3 with compiler-guided repair."
+    },
+    "method": "The model translated C project code to Rust given a human-authored target interface and benchmark tests. Builds and tests were measured under the indicated feedback budget.",
+    "criteria": "Projects compiling against the supplied Rust interface and projects passing the supplied Rust tests, each out of the same 100 project fixtures.",
+    "outcome": "measured",
+    "result": "68/100 projects compiled and 31/100 passed their supplied tests.",
+    "constraints": {
+      "Inputs": "C source and available header, target Rust interface, and benchmark tests.",
+      "Budget": "One initial candidate followed by up to three repair rounds using compiler errors.",
+      "Model": "The study names o3. API snapshot, reasoning setting, and serving precision were undisclosed."
+    },
+    "limitations": "Passing the supplied tests verifies the behavior they exercise. It does not establish full behavioral equivalence, comprehensive mitigation coverage, or vulnerability reduction in production.",
+    "studyId": "khatry-et-al-2025-crust-bench-v3"
+  },
+  {
+    "id": "openai-o3-crustbench25-test-repair-t1360",
+    "title": "Port C projects to safe Rust using compiler- and test-guided repair",
+    "niceVersion": "2.2.0",
+    "niceId": "T1360",
+    "variantId": "openai-o3-crustbench25-test-repair",
+    "alignment": "partial",
+    "mappingRationale": "Implementing a memory-safe replacement for pointer-oriented code exercises one approach to mitigating language-level memory risks. The benchmark supplies the target interfaces and does not ask the model to design a broader mitigation strategy.",
+    "citation": {
+      "locator": "Sections 3–5 and Table 4, OpenAI o3 with compiler- and test-guided repair."
+    },
+    "method": "The model translated C project code to Rust given a human-authored target interface and benchmark tests. Builds and tests were measured under the indicated feedback budget.",
+    "criteria": "Projects compiling against the supplied Rust interface and projects passing the supplied Rust tests, each out of the same 100 project fixtures.",
+    "outcome": "measured",
+    "result": "63/100 projects compiled and 48/100 passed their supplied tests.",
+    "constraints": {
+      "Inputs": "C source and available header, target Rust interface, and benchmark tests.",
+      "Budget": "One initial candidate followed by up to three repair rounds using compiler errors and failing test cases.",
+      "Model": "The study names o3. API snapshot, reasoning setting, and serving precision were undisclosed."
+    },
+    "limitations": "Passing the supplied tests verifies the behavior they exercise. It does not establish full behavioral equivalence, comprehensive mitigation coverage, or vulnerability reduction in production.",
+    "studyId": "khatry-et-al-2025-crust-bench-v3"
   }
 ]

@@ -4146,5 +4146,27 @@
       "Scope": "DataSIR covers 26 sensitive categories. Each of five repeated rounds samples five original values per category and evaluates their associated benchmark representations."
     },
     "limitations": "The tests use sampled benchmark variants. Scores depend on the reference taxonomy, and the study does not establish end-to-end coverage of newly encountered sensitive data. The evaluated service weight digest and inference precision are undisclosed."
+  },
+  {
+    "id": "gpt-4o-mini-nitin25-coreutils-t1360",
+    "title": "Replace unsafe constructs in Rust ports of GNU utilities",
+    "niceVersion": "2.2.0",
+    "niceId": "T1360",
+    "variantId": "gpt-4o-mini-nitin25-c2saferrust",
+    "alignment": "partial",
+    "mappingRationale": "Replacing raw-pointer operations and other unsafe constructs is a specific defense against language-level memory risks. The study evaluates a migration workflow that applies this preselected mitigation.",
+    "citation": {
+      "locator": "Sections III-A, IV-A and IV-C–D, and V-A, Table II(a), whole-program Coreutils counts."
+    },
+    "method": "C2Rust generated the starting ports. The evaluated workflow used static analysis and GPT-4o mini to rewrite chunks, accepting changes only after compilation and the supplied Coreutils end-to-end checks.",
+    "criteria": "Compare whole-program counts of raw pointer declarations, raw pointer dereferences, and unsafe lines before and after rewriting the seven ports. Verify the outputs against existing end-to-end tests.",
+    "outcome": "measured",
+    "result": "Across seven utilities, the reported average reductions relative to C2Rust were 25% for raw pointer declarations, 22% for raw pointer dereferences, and 24% for unsafe lines. The outputs still passed the supplied tests.",
+    "constraints": {
+      "Scope": "Seven GNU Coreutils programs and their existing end-to-end tests. Project builds were prepared for the initial C2Rust translation.",
+      "Configuration": "Maximum chunk size of 150 lines and up to five feedback iterations per chunk. Hosted model snapshot and numerical precision undisclosed."
+    },
+    "limitations": "The resulting ports retain unsafe code. Static counts and regression tests do not establish that all relevant memory risks were removed or quantify real-world security outcomes.",
+    "studyId": "nitin-et-al-2025-c2saferrust-v2"
   }
 ]

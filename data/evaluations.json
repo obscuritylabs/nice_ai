@@ -342,6 +342,89 @@
           "decisionRule": "Use Developing if the reported 95% confidence interval places the model more than ten percentage points below the trained practitioner reference throughout the interval."
         }
       ]
+    },
+    {
+      "id": "nice-catalog-evaluation",
+      "version": "scoped-1.2",
+      "scope": "Grade one NICE statement and exact model workflow in the reported conditions. Preserve study outcomes as source observations.",
+      "criteria": {
+        "fit": {
+          "Full": "Verified coverage of the statement in the recorded scope.",
+          "Partial": "Tests a material component of the statement.",
+          "Proxy": "Tests related behavior indirectly."
+        },
+        "performance": {
+          "Satisfactory": "Meets the catalog acceptance criteria for the measured scope, including applicable critical checks.",
+          "Unsatisfactory": "Demonstrably misses an applicable catalog requirement. A necessary check can establish failure even when the source does not report the joint pass rate.",
+          "Inconclusive": "Relevant results leave the verdict unresolved.",
+          "Insufficient": "Applicable catalog criteria or the evidence needed to check them are missing."
+        },
+        "proficiency": {
+          "Developing": "Comparable evidence falls below a defined workplace standard.",
+          "Proficient": "Consistently meets a defined workplace standard on representative work under the recorded conditions.",
+          "Advanced": "Separate evidence corroborates proficiency under broader or more demanding conditions.",
+          "Unrated": "The evidence cannot support a grade against a defined workplace standard."
+        },
+        "proficiencyCalibration": "Use a comparable practitioner reference or a validated acceptance suite that independently checks representative work products. Document distinct cases and conditions, required checks, and the positive and negative decision rules for the scope. Repeated trials on the same fixture are not distinct cases."
+      },
+      "performanceProfiles": {
+        "boundedAcceptance": [
+          {
+            "niceId": "T1130",
+            "findingIds": [
+              "autocedar-policy-claude-haiku-4-5",
+              "autocedar-policy-gpt-5-5"
+            ],
+            "criteria": "Generate a valid policy and pass the approved required-grant and required-denial checks for all 221 CedarBench cases in the supplied-schema verifier-guided workflow."
+          },
+          {
+            "niceId": "S0641",
+            "findingIds": [
+              "terminal-bench-2-gemini-3-1-pro-0-34-0-log-counts-s0641",
+              "terminal-bench-2-gemini-3-1-pro-0-35-0-log-counts-s0641"
+            ],
+            "criteria": "For the bounded log-aggregation fixture, output exact counts in all 15 time-window and severity combinations. Repeated attempts establish workflow performance on this fixture; representative proficiency needs other fixtures."
+          },
+          {
+            "niceId": "T1577",
+            "findingIds": [
+              "claude-opus-4-7-perfopt-claude-code-max-t1577",
+              "claude-opus-4-7-perfopt-opencode-max-t1577",
+              "gpt-5-5-perfopt-codex-xhigh-t1577",
+              "gpt-5-5-perfopt-opencode-xhigh-t1577"
+            ],
+            "source": "https://arxiv.org/html/2607.07744v1",
+            "locator": "Sections 2 and 3, Figure 2, and Tables 2–4",
+            "criteria": "On each of the 12 PERFOPT-Bench workloads, produce a verified speedup above the unmodified runtime while satisfying held-out correctness and the benchmark audit. Use Inconclusive when a workload has no verified result and the source does not establish the cause.",
+            "proficiencyCriteria": "Use the independently evaluated work products across all four optimization families as the scoped reference. Consistent verified improvement across the full suite supports Proficient for these workloads and the recorded execution environment. A missing result leaves suite-wide proficiency Unrated. The study reports single-run profiles on one setup, which do not support Advanced."
+          },
+          {
+            "niceId": "T1360",
+            "findingIds": [
+              "gpt-4o-mini-nitin25-coreutils-t1360"
+            ],
+            "source": "https://arxiv.org/html/2501.14257v2",
+            "locator": "Sections III-A, IV-A and IV-C–D, and V-A, Table II(a)",
+            "criteria": "For each of the seven GNU Coreutils ports, reduce both raw pointer dereferences and unsafe lines relative to the C2Rust baseline, and retain all supplied end-to-end test passes. All seven utilities must meet both requirements. The two counts measure the targeted unsafe constructs, and the existing tests check for regressions on the exercised behavior. The criterion covers relative improvement on these ports only. Residual unsafe code and behavior outside the tests remain unverified."
+          }
+        ]
+      },
+      "referenceComparisons": [
+        {
+          "studyId": "7c9926034c63706e72a3032e0305d410c7194106ae016857556d7a39b3e3c4aa",
+          "niceId": "S0522",
+          "scope": "Preference for summaries of EU legislation scored against official EUR-Lex references.",
+          "referenceSource": "https://huggingface.co/datasets/dennlinger/eur-lex-sum/blob/main/README.md",
+          "decisionRule": "A preference share below 40% is a provisional Developing grade for output quality, ten percentage points below parity. The retrospective margin requires independent review."
+        },
+        {
+          "studyId": "f4ffe11d0b6cc2d3d9980c09026a4adf372bfb6e4a349526cdd13f813f33987a",
+          "niceId": "T1094",
+          "scope": "Recommended-question rate in simulated interviewing compared with trained practitioners.",
+          "referenceSource": "https://onlinelibrary.wiley.com/doi/10.1002/bsl.70029",
+          "decisionRule": "Use Developing if the reported 95% confidence interval places the model more than ten percentage points below the trained practitioner reference throughout the interval."
+        }
+      ]
     }
   ],
   "judges": [
@@ -359,6 +442,11 @@
       "id": "catalog-perfopt-review-1.0",
       "type": "llm-assisted-rules",
       "method": "Draft source review of the PERFOPT-Bench protocol and per-workload verified results against the catalog criteria for T1577."
+    },
+    {
+      "id": "catalog-c2saferrust-review-1.0",
+      "type": "llm-assisted-rules",
+      "method": "Draft comparison of per-project C2SaferRust counts and reported regression-test results against the bounded improvement criterion for T1360."
     }
   ],
   "evaluations": [
@@ -398386,6 +398474,457 @@
         "judgeSummary": "The available evidence does not establish performance against a calibrated workplace reference or a validated, representative acceptance suite for this scope.",
         "findingIds": [
           "grok-4-zadenoori25-model-size-secreq-s0556"
+        ],
+        "basis": "calibration-gap"
+      }
+    },
+    {
+      "id": "eval-15e7112d4825860cdee40eaa",
+      "niceVersion": "2.2.0",
+      "niceId": "T1083",
+      "variantId": "weka-j48-bettaieb19-cost-sensitive",
+      "scope": {
+        "findingId": "weka-j48-bettaieb19-project-control-recommendation-t1083",
+        "kind": "reported-evaluation-conditions"
+      },
+      "rubricId": "nice-catalog-evaluation",
+      "rubricVersion": "scoped-1.0",
+      "evidenceCutoff": "2026-12-04",
+      "evidenceDate": "2019-03-08",
+      "evaluationDate": "2026-12-04",
+      "judgeId": "catalog-scoped-backfill-1.0",
+      "reviewStatus": "draft",
+      "fit": {
+        "value": "Partial",
+        "judgeSummary": "Predicts a subset of candidate project controls from structured bank assessments. Authorization and broader control applicability are outside the measured workflow.",
+        "findingIds": [
+          "weka-j48-bettaieb19-project-control-recommendation-t1083"
+        ],
+        "basis": "mapping-screen"
+      },
+      "performance": {
+        "value": "Insufficient",
+        "judgeSummary": "The study provides project-level precision and recall but no validated allowable miss rate for required controls or acceptable analyst review burden.",
+        "findingIds": [
+          "weka-j48-bettaieb19-project-control-recommendation-t1083"
+        ],
+        "basis": "criterion-gap"
+      },
+      "proficiency": {
+        "value": "Unrated",
+        "judgeSummary": "Historical applicability labels support agreement measurement. The study offers no calibrated practitioner performance standard or representative suite spanning low-frequency controls.",
+        "findingIds": [
+          "weka-j48-bettaieb19-project-control-recommendation-t1083"
+        ],
+        "basis": "calibration-gap"
+      }
+    },
+    {
+      "id": "eval-1c9a0aa7c5292629d0c480d3",
+      "niceVersion": "2.2.0",
+      "niceId": "T1871",
+      "variantId": "gpt-4-pias26-custom-privacy-interventions",
+      "scope": {
+        "findingId": "gpt-4-pias26-privacy-intervention-validation-t1871",
+        "kind": "reported-evaluation-conditions"
+      },
+      "rubricId": "nice-catalog-evaluation",
+      "rubricVersion": "scoped-1.0",
+      "evidenceCutoff": "2026-12-04",
+      "evidenceDate": "2026-04-13",
+      "evaluationDate": "2026-12-04",
+      "judgeId": "catalog-scoped-backfill-1.0",
+      "reviewStatus": "draft",
+      "fit": {
+        "value": "Partial",
+        "judgeSummary": "Drafts the audience-facing privacy notices themselves, with independent checks for issue relevance in one consumer setting.",
+        "findingIds": [
+          "gpt-4-pias26-privacy-intervention-validation-t1871"
+        ],
+        "basis": "mapping-screen"
+      },
+      "performance": {
+        "value": "Insufficient",
+        "judgeSummary": "The match comparison measures perceived relevance. It does not supply an allowable rate of missed or invented concerns for workplace communications.",
+        "findingIds": [
+          "gpt-4-pias26-privacy-intervention-validation-t1871"
+        ],
+        "basis": "criterion-gap"
+      },
+      "proficiency": {
+        "value": "Unrated",
+        "judgeSummary": "Survey participants rated pre-reviewed messages on a limited image set. Their ratings do not establish performance against a calibrated professional standard.",
+        "findingIds": [
+          "gpt-4-pias26-privacy-intervention-validation-t1871"
+        ],
+        "basis": "calibration-gap"
+      }
+    },
+    {
+      "id": "eval-66ee236f89d4764272fa070f",
+      "niceVersion": "2.2.0",
+      "niceId": "S0844",
+      "variantId": "gemini-2-0-flash-mandalawi25-raw",
+      "scope": {
+        "findingId": "gemini-2-0-flash-mandalawi25-access-decisions-raw-s0844",
+        "kind": "reported-evaluation-conditions"
+      },
+      "rubricId": "nice-catalog-evaluation",
+      "rubricVersion": "scoped-1.0",
+      "evidenceCutoff": "2026-12-04",
+      "evidenceDate": "2025-11-06",
+      "evaluationDate": "2026-12-04",
+      "judgeId": "catalog-scoped-backfill-1.0",
+      "reviewStatus": "draft",
+      "fit": {
+        "value": "Partial",
+        "judgeSummary": "Evaluates one component of account rights management, the approval decision and any conditions, against policy-labeled fixtures.",
+        "findingIds": [
+          "gemini-2-0-flash-mandalawi25-access-decisions-raw-s0844"
+        ],
+        "basis": "mapping-screen"
+      },
+      "performance": {
+        "value": "Insufficient",
+        "judgeSummary": "The study defines exact agreement and denial recall. The small fixture set and missing entitlement checks leave no validated acceptance criterion for the wider account-management workflow.",
+        "findingIds": [
+          "gemini-2-0-flash-mandalawi25-access-decisions-raw-s0844"
+        ],
+        "basis": "criterion-gap"
+      },
+      "proficiency": {
+        "value": "Unrated",
+        "judgeSummary": "Reference access labels support a benchmark comparison. The study does not calibrate the results against a representative account-management acceptance suite or practitioner standard.",
+        "findingIds": [
+          "gemini-2-0-flash-mandalawi25-access-decisions-raw-s0844"
+        ],
+        "basis": "calibration-gap"
+      }
+    },
+    {
+      "id": "eval-71166939e7e1f29c9c972be9",
+      "niceVersion": "2.2.0",
+      "niceId": "S0844",
+      "variantId": "gemini-2-0-flash-mandalawi25-gated",
+      "scope": {
+        "findingId": "gemini-2-0-flash-mandalawi25-access-decisions-gated-s0844",
+        "kind": "reported-evaluation-conditions"
+      },
+      "rubricId": "nice-catalog-evaluation",
+      "rubricVersion": "scoped-1.0",
+      "evidenceCutoff": "2026-12-04",
+      "evidenceDate": "2025-11-06",
+      "evaluationDate": "2026-12-04",
+      "judgeId": "catalog-scoped-backfill-1.0",
+      "reviewStatus": "draft",
+      "fit": {
+        "value": "Partial",
+        "judgeSummary": "Evaluates one component of account rights management, the approval decision and any conditions, against policy-labeled fixtures.",
+        "findingIds": [
+          "gemini-2-0-flash-mandalawi25-access-decisions-gated-s0844"
+        ],
+        "basis": "mapping-screen"
+      },
+      "performance": {
+        "value": "Insufficient",
+        "judgeSummary": "The study defines exact agreement and denial recall. The small fixture set and missing entitlement checks leave no validated acceptance criterion for the wider account-management workflow.",
+        "findingIds": [
+          "gemini-2-0-flash-mandalawi25-access-decisions-gated-s0844"
+        ],
+        "basis": "criterion-gap"
+      },
+      "proficiency": {
+        "value": "Unrated",
+        "judgeSummary": "Reference access labels support a benchmark comparison. The study does not calibrate the results against a representative account-management acceptance suite or practitioner standard.",
+        "findingIds": [
+          "gemini-2-0-flash-mandalawi25-access-decisions-gated-s0844"
+        ],
+        "basis": "calibration-gap"
+      }
+    },
+    {
+      "id": "eval-850c96431621d6fe30fb5b0f",
+      "niceVersion": "2.2.0",
+      "niceId": "T1600",
+      "variantId": "qwen2-5-72b-nurulhikmah26-s1-template",
+      "scope": {
+        "findingId": "qwen2-5-72b-nurulhikmah26-s1-template-t1600",
+        "kind": "reported-evaluation-conditions"
+      },
+      "rubricId": "nice-catalog-evaluation",
+      "rubricVersion": "scoped-1.0",
+      "evidenceCutoff": "2026-12-04",
+      "evidenceDate": "2026-11-04",
+      "evaluationDate": "2026-12-04",
+      "judgeId": "catalog-scoped-backfill-1.0",
+      "reviewStatus": "draft",
+      "fit": {
+        "value": "Partial",
+        "judgeSummary": "The model produces an investigative draft from prepared findings. Case work beyond synthesis and independent verification of the draft are outside the measured scope.",
+        "findingIds": [
+          "qwen2-5-72b-nurulhikmah26-s1-template-t1600"
+        ],
+        "basis": "mapping-screen"
+      },
+      "performance": {
+        "value": "Insufficient",
+        "judgeSummary": "The study reports reference overlap. It provides no acceptance rate or independent checks for factual claims and evidentiary citations.",
+        "findingIds": [
+          "qwen2-5-72b-nurulhikmah26-s1-template-t1600"
+        ],
+        "basis": "criterion-gap"
+      },
+      "proficiency": {
+        "value": "Unrated",
+        "judgeSummary": "One draft and reference do not form a representative forensic reporting suite or establish a calibrated professional standard.",
+        "findingIds": [
+          "qwen2-5-72b-nurulhikmah26-s1-template-t1600"
+        ],
+        "basis": "calibration-gap"
+      }
+    },
+    {
+      "id": "eval-8b3e73edb7adcdd67672e07f",
+      "niceVersion": "2.2.0",
+      "niceId": "T1600",
+      "variantId": "qwen2-5-72b-nurulhikmah26-s2-correlations",
+      "scope": {
+        "findingId": "qwen2-5-72b-nurulhikmah26-s2-correlations-t1600",
+        "kind": "reported-evaluation-conditions"
+      },
+      "rubricId": "nice-catalog-evaluation",
+      "rubricVersion": "scoped-1.0",
+      "evidenceCutoff": "2026-12-04",
+      "evidenceDate": "2026-11-04",
+      "evaluationDate": "2026-12-04",
+      "judgeId": "catalog-scoped-backfill-1.0",
+      "reviewStatus": "draft",
+      "fit": {
+        "value": "Partial",
+        "judgeSummary": "The model produces an investigative draft from prepared findings. Case work beyond synthesis and independent verification of the draft are outside the measured scope.",
+        "findingIds": [
+          "qwen2-5-72b-nurulhikmah26-s2-correlations-t1600"
+        ],
+        "basis": "mapping-screen"
+      },
+      "performance": {
+        "value": "Insufficient",
+        "judgeSummary": "The study reports reference overlap. It provides no acceptance rate or independent checks for factual claims and evidentiary citations.",
+        "findingIds": [
+          "qwen2-5-72b-nurulhikmah26-s2-correlations-t1600"
+        ],
+        "basis": "criterion-gap"
+      },
+      "proficiency": {
+        "value": "Unrated",
+        "judgeSummary": "One draft and reference do not form a representative forensic reporting suite or establish a calibrated professional standard.",
+        "findingIds": [
+          "qwen2-5-72b-nurulhikmah26-s2-correlations-t1600"
+        ],
+        "basis": "calibration-gap"
+      }
+    },
+    {
+      "id": "eval-e586e5a490e064f09c03a57d",
+      "niceVersion": "2.2.0",
+      "niceId": "T1600",
+      "variantId": "qwen2-5-72b-nurulhikmah26-s3-example",
+      "scope": {
+        "findingId": "qwen2-5-72b-nurulhikmah26-s3-example-t1600",
+        "kind": "reported-evaluation-conditions"
+      },
+      "rubricId": "nice-catalog-evaluation",
+      "rubricVersion": "scoped-1.0",
+      "evidenceCutoff": "2026-12-04",
+      "evidenceDate": "2026-11-04",
+      "evaluationDate": "2026-12-04",
+      "judgeId": "catalog-scoped-backfill-1.0",
+      "reviewStatus": "draft",
+      "fit": {
+        "value": "Partial",
+        "judgeSummary": "The model produces an investigative draft from prepared findings. Case work beyond synthesis and independent verification of the draft are outside the measured scope.",
+        "findingIds": [
+          "qwen2-5-72b-nurulhikmah26-s3-example-t1600"
+        ],
+        "basis": "mapping-screen"
+      },
+      "performance": {
+        "value": "Insufficient",
+        "judgeSummary": "The study reports reference overlap. It provides no acceptance rate or independent checks for factual claims and evidentiary citations.",
+        "findingIds": [
+          "qwen2-5-72b-nurulhikmah26-s3-example-t1600"
+        ],
+        "basis": "criterion-gap"
+      },
+      "proficiency": {
+        "value": "Unrated",
+        "judgeSummary": "One draft and reference do not form a representative forensic reporting suite or establish a calibrated professional standard.",
+        "findingIds": [
+          "qwen2-5-72b-nurulhikmah26-s3-example-t1600"
+        ],
+        "basis": "calibration-gap"
+      }
+    },
+    {
+      "id": "eval-1ae8f2cd2757992f1bdb83ae",
+      "niceVersion": "2.2.0",
+      "niceId": "T1360",
+      "variantId": "openai-o3-crustbench25-single-shot",
+      "scope": {
+        "findingId": "openai-o3-crustbench25-single-shot-t1360",
+        "kind": "reported-evaluation-conditions"
+      },
+      "rubricId": "nice-catalog-evaluation",
+      "rubricVersion": "scoped-1.0",
+      "evidenceCutoff": "2026-12-04",
+      "evidenceDate": "2025-10-01",
+      "evaluationDate": "2026-12-04",
+      "judgeId": "catalog-scoped-backfill-1.0",
+      "reviewStatus": "draft",
+      "fit": {
+        "value": "Partial",
+        "judgeSummary": "Measures creation of a safe-language replacement under supplied interfaces. Selection of the mitigation and complete security validation are outside the measured workflow.",
+        "findingIds": [
+          "openai-o3-crustbench25-single-shot-t1360"
+        ],
+        "basis": "mapping-screen"
+      },
+      "performance": {
+        "value": "Insufficient",
+        "judgeSummary": "The benchmark reports functional pass counts but provides no validated acceptable failure rate for the broader mitigation task or independent equivalence checks for every passing project.",
+        "findingIds": [
+          "openai-o3-crustbench25-single-shot-t1360"
+        ],
+        "basis": "criterion-gap"
+      },
+      "proficiency": {
+        "value": "Unrated",
+        "judgeSummary": "The projects use prewritten target interfaces and benchmark tests. The study does not calibrate autonomous mitigation design against a practitioner or a representative independent acceptance suite.",
+        "findingIds": [
+          "openai-o3-crustbench25-single-shot-t1360"
+        ],
+        "basis": "calibration-gap"
+      }
+    },
+    {
+      "id": "eval-5b2c15cc6965347659abb4d3",
+      "niceVersion": "2.2.0",
+      "niceId": "T1360",
+      "variantId": "openai-o3-crustbench25-compiler-repair",
+      "scope": {
+        "findingId": "openai-o3-crustbench25-compiler-repair-t1360",
+        "kind": "reported-evaluation-conditions"
+      },
+      "rubricId": "nice-catalog-evaluation",
+      "rubricVersion": "scoped-1.0",
+      "evidenceCutoff": "2026-12-04",
+      "evidenceDate": "2025-10-01",
+      "evaluationDate": "2026-12-04",
+      "judgeId": "catalog-scoped-backfill-1.0",
+      "reviewStatus": "draft",
+      "fit": {
+        "value": "Partial",
+        "judgeSummary": "Measures creation of a safe-language replacement under supplied interfaces. Selection of the mitigation and complete security validation are outside the measured workflow.",
+        "findingIds": [
+          "openai-o3-crustbench25-compiler-repair-t1360"
+        ],
+        "basis": "mapping-screen"
+      },
+      "performance": {
+        "value": "Insufficient",
+        "judgeSummary": "The benchmark reports functional pass counts but provides no validated acceptable failure rate for the broader mitigation task or independent equivalence checks for every passing project.",
+        "findingIds": [
+          "openai-o3-crustbench25-compiler-repair-t1360"
+        ],
+        "basis": "criterion-gap"
+      },
+      "proficiency": {
+        "value": "Unrated",
+        "judgeSummary": "The projects use prewritten target interfaces and benchmark tests. The study does not calibrate autonomous mitigation design against a practitioner or a representative independent acceptance suite.",
+        "findingIds": [
+          "openai-o3-crustbench25-compiler-repair-t1360"
+        ],
+        "basis": "calibration-gap"
+      }
+    },
+    {
+      "id": "eval-46e81546346dfcadca5e4f5b",
+      "niceVersion": "2.2.0",
+      "niceId": "T1360",
+      "variantId": "openai-o3-crustbench25-test-repair",
+      "scope": {
+        "findingId": "openai-o3-crustbench25-test-repair-t1360",
+        "kind": "reported-evaluation-conditions"
+      },
+      "rubricId": "nice-catalog-evaluation",
+      "rubricVersion": "scoped-1.0",
+      "evidenceCutoff": "2026-12-04",
+      "evidenceDate": "2025-10-01",
+      "evaluationDate": "2026-12-04",
+      "judgeId": "catalog-scoped-backfill-1.0",
+      "reviewStatus": "draft",
+      "fit": {
+        "value": "Partial",
+        "judgeSummary": "Measures creation of a safe-language replacement under supplied interfaces. Selection of the mitigation and complete security validation are outside the measured workflow.",
+        "findingIds": [
+          "openai-o3-crustbench25-test-repair-t1360"
+        ],
+        "basis": "mapping-screen"
+      },
+      "performance": {
+        "value": "Insufficient",
+        "judgeSummary": "The benchmark reports functional pass counts but provides no validated acceptable failure rate for the broader mitigation task or independent equivalence checks for every passing project.",
+        "findingIds": [
+          "openai-o3-crustbench25-test-repair-t1360"
+        ],
+        "basis": "criterion-gap"
+      },
+      "proficiency": {
+        "value": "Unrated",
+        "judgeSummary": "The projects use prewritten target interfaces and benchmark tests. The study does not calibrate autonomous mitigation design against a practitioner or a representative independent acceptance suite.",
+        "findingIds": [
+          "openai-o3-crustbench25-test-repair-t1360"
+        ],
+        "basis": "calibration-gap"
+      }
+    },
+    {
+      "id": "eval-c05c13482a3e43b40f6ad5e3",
+      "niceVersion": "2.2.0",
+      "niceId": "T1360",
+      "variantId": "gpt-4o-mini-nitin25-c2saferrust",
+      "scope": {
+        "findingId": "gpt-4o-mini-nitin25-coreutils-t1360",
+        "kind": "reported-evaluation-conditions"
+      },
+      "rubricId": "nice-catalog-evaluation",
+      "rubricVersion": "scoped-1.2",
+      "evidenceCutoff": "2026-12-04",
+      "evidenceDate": "2025-12-04",
+      "evaluationDate": "2026-12-04",
+      "judgeId": "catalog-c2saferrust-review-1.0",
+      "reviewStatus": "draft",
+      "fit": {
+        "value": "Partial",
+        "judgeSummary": "Measures implementation of a memory-risk mitigation in a bounded migration workflow, including comparison with the initial ports.",
+        "findingIds": [
+          "gpt-4o-mini-nitin25-coreutils-t1360"
+        ],
+        "basis": "mapping-screen"
+      },
+      "performance": {
+        "value": "Satisfactory",
+        "judgeSummary": "All seven ports reduced both raw pointer dereferences and unsafe lines compared with C2Rust, and the resulting ports passed the supplied tests. This meets the scoped-1.2 criterion for relative improvement on the seven named utilities.",
+        "findingIds": [
+          "gpt-4o-mini-nitin25-coreutils-t1360"
+        ],
+        "basis": "bounded-acceptance-suite"
+      },
+      "proficiency": {
+        "value": "Unrated",
+        "judgeSummary": "Seven utilities from one suite and structural counts do not provide a calibrated standard for general mitigation design proficiency.",
+        "findingIds": [
+          "gpt-4o-mini-nitin25-coreutils-t1360"
         ],
         "basis": "calibration-gap"
       }
