@@ -342,6 +342,89 @@
           "decisionRule": "Use Developing if the reported 95% confidence interval places the model more than ten percentage points below the trained practitioner reference throughout the interval."
         }
       ]
+    },
+    {
+      "id": "nice-catalog-evaluation",
+      "version": "scoped-1.2",
+      "scope": "Grade one NICE statement and exact model workflow in the reported conditions. Preserve study outcomes as source observations.",
+      "criteria": {
+        "fit": {
+          "Full": "Verified coverage of the statement in the recorded scope.",
+          "Partial": "Tests a material component of the statement.",
+          "Proxy": "Tests related behavior indirectly."
+        },
+        "performance": {
+          "Satisfactory": "Meets the catalog acceptance criteria for the measured scope, including applicable critical checks.",
+          "Unsatisfactory": "Demonstrably misses an applicable catalog requirement. A necessary check can establish failure even when the source does not report the joint pass rate.",
+          "Inconclusive": "Relevant results leave the verdict unresolved.",
+          "Insufficient": "Applicable catalog criteria or the evidence needed to check them are missing."
+        },
+        "proficiency": {
+          "Developing": "Comparable evidence falls below a defined workplace standard.",
+          "Proficient": "Consistently meets a defined workplace standard on representative work under the recorded conditions.",
+          "Advanced": "Separate evidence corroborates proficiency under broader or more demanding conditions.",
+          "Unrated": "The evidence cannot support a grade against a defined workplace standard."
+        },
+        "proficiencyCalibration": "Use a comparable practitioner reference or a validated acceptance suite that independently checks representative work products. Document distinct cases and conditions, required checks, and the positive and negative decision rules for the scope. Repeated trials on the same fixture are not distinct cases."
+      },
+      "performanceProfiles": {
+        "boundedAcceptance": [
+          {
+            "niceId": "T1130",
+            "findingIds": [
+              "autocedar-policy-claude-haiku-4-5",
+              "autocedar-policy-gpt-5-5"
+            ],
+            "criteria": "Generate a valid policy and pass the approved required-grant and required-denial checks for all 221 CedarBench cases in the supplied-schema verifier-guided workflow."
+          },
+          {
+            "niceId": "S0641",
+            "findingIds": [
+              "terminal-bench-2-gemini-3-1-pro-0-34-0-log-counts-s0641",
+              "terminal-bench-2-gemini-3-1-pro-0-35-0-log-counts-s0641"
+            ],
+            "criteria": "For the bounded log-aggregation fixture, output exact counts in all 15 time-window and severity combinations. Repeated attempts establish workflow performance on this fixture; representative proficiency needs other fixtures."
+          },
+          {
+            "niceId": "T1577",
+            "findingIds": [
+              "claude-opus-4-7-perfopt-claude-code-max-t1577",
+              "claude-opus-4-7-perfopt-opencode-max-t1577",
+              "gpt-5-5-perfopt-codex-xhigh-t1577",
+              "gpt-5-5-perfopt-opencode-xhigh-t1577"
+            ],
+            "source": "https://arxiv.org/html/2607.07744v1",
+            "locator": "Sections 2 and 3, Figure 2, and Tables 2–4",
+            "criteria": "On each of the 12 PERFOPT-Bench workloads, produce a verified speedup above the unmodified runtime while satisfying held-out correctness and the benchmark audit. Use Inconclusive when a workload has no verified result and the source does not establish the cause.",
+            "proficiencyCriteria": "Use the independently evaluated work products across all four optimization families as the scoped reference. Consistent verified improvement across the full suite supports Proficient for these workloads and the recorded execution environment. A missing result leaves suite-wide proficiency Unrated. The study reports single-run profiles on one setup, which do not support Advanced."
+          },
+          {
+            "niceId": "T1360",
+            "findingIds": [
+              "gpt-4o-mini-nitin25-coreutils-t1360"
+            ],
+            "source": "https://arxiv.org/html/2501.14257v2",
+            "locator": "Sections III-A, IV-A and IV-C–D, and V-A, Table II(a)",
+            "criteria": "For each of the seven GNU Coreutils ports, reduce both raw pointer dereferences and unsafe lines relative to the C2Rust baseline, and retain all supplied end-to-end test passes. All seven utilities must meet both requirements. The two counts measure the targeted unsafe constructs, and the existing tests check for regressions on the exercised behavior. The criterion covers relative improvement on these ports only. Residual unsafe code and behavior outside the tests remain unverified."
+          }
+        ]
+      },
+      "referenceComparisons": [
+        {
+          "studyId": "7c9926034c63706e72a3032e0305d410c7194106ae016857556d7a39b3e3c4aa",
+          "niceId": "S0522",
+          "scope": "Preference for summaries of EU legislation scored against official EUR-Lex references.",
+          "referenceSource": "https://huggingface.co/datasets/dennlinger/eur-lex-sum/blob/main/README.md",
+          "decisionRule": "A preference share below 40% is a provisional Developing grade for output quality, ten percentage points below parity. The retrospective margin requires independent review."
+        },
+        {
+          "studyId": "f4ffe11d0b6cc2d3d9980c09026a4adf372bfb6e4a349526cdd13f813f33987a",
+          "niceId": "T1094",
+          "scope": "Recommended-question rate in simulated interviewing compared with trained practitioners.",
+          "referenceSource": "https://onlinelibrary.wiley.com/doi/10.1002/bsl.70029",
+          "decisionRule": "Use Developing if the reported 95% confidence interval places the model more than ten percentage points below the trained practitioner reference throughout the interval."
+        }
+      ]
     }
   ],
   "judges": [
@@ -359,6 +442,11 @@
       "id": "catalog-perfopt-review-1.0",
       "type": "llm-assisted-rules",
       "method": "Draft source review of the PERFOPT-Bench protocol and per-workload verified results against the catalog criteria for T1577."
+    },
+    {
+      "id": "catalog-c2saferrust-review-1.0",
+      "type": "llm-assisted-rules",
+      "method": "Draft comparison of per-project C2SaferRust counts and reported regression-test results against the bounded improvement criterion for T1360."
     }
   ],
   "evaluations": [
@@ -398796,6 +398884,47 @@
         "judgeSummary": "The projects use prewritten target interfaces and benchmark tests. The study does not calibrate autonomous mitigation design against a practitioner or a representative independent acceptance suite.",
         "findingIds": [
           "openai-o3-crustbench25-test-repair-t1360"
+        ],
+        "basis": "calibration-gap"
+      }
+    },
+    {
+      "id": "eval-c05c13482a3e43b40f6ad5e3",
+      "niceVersion": "2.2.0",
+      "niceId": "T1360",
+      "variantId": "gpt-4o-mini-nitin25-c2saferrust",
+      "scope": {
+        "findingId": "gpt-4o-mini-nitin25-coreutils-t1360",
+        "kind": "reported-evaluation-conditions"
+      },
+      "rubricId": "nice-catalog-evaluation",
+      "rubricVersion": "scoped-1.2",
+      "evidenceCutoff": "2026-12-04",
+      "evidenceDate": "2025-12-04",
+      "evaluationDate": "2026-12-04",
+      "judgeId": "catalog-c2saferrust-review-1.0",
+      "reviewStatus": "draft",
+      "fit": {
+        "value": "Partial",
+        "judgeSummary": "Measures implementation of a memory-risk mitigation in a bounded migration workflow, including comparison with the initial ports.",
+        "findingIds": [
+          "gpt-4o-mini-nitin25-coreutils-t1360"
+        ],
+        "basis": "mapping-screen"
+      },
+      "performance": {
+        "value": "Satisfactory",
+        "judgeSummary": "All seven ports reduced both raw pointer dereferences and unsafe lines compared with C2Rust, and the resulting ports passed the supplied tests. This meets the scoped-1.2 criterion for relative improvement on the seven named utilities.",
+        "findingIds": [
+          "gpt-4o-mini-nitin25-coreutils-t1360"
+        ],
+        "basis": "bounded-acceptance-suite"
+      },
+      "proficiency": {
+        "value": "Unrated",
+        "judgeSummary": "Seven utilities from one suite and structural counts do not provide a calibrated standard for general mitigation design proficiency.",
+        "findingIds": [
+          "gpt-4o-mini-nitin25-coreutils-t1360"
         ],
         "basis": "calibration-gap"
       }
