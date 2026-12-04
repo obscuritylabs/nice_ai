@@ -29829,5 +29829,120 @@
       "Scope": "Public HDFS and Blue Gene/L system logs. The grid search run is the comparison condition."
     },
     "limitations": "Tuning time depends on the setup and search budget. Exact trained weights and software revisions were not disclosed."
+  },
+  {
+    "id": "llama-3-70b-study-unspecified-savkin25-spy-k1194",
+    "title": "Llama 3 70B zero-shot detection by PII type on SPY",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "llama-3-70b-study-unspecified-savkin25-spy",
+    "alignment": "partial",
+    "mappingRationale": "Identifying and typing synthetic personal attributes provides evidence of recognition in domain text. The evaluation covers only the listed categories.",
+    "studyId": "savkin-et-al-2025-spy",
+    "citation": {
+      "locator": "Sections 5.1, 5.3 and 6, Table 3 (p. 240)",
+      "url": "https://aclanthology.org/2025.naacl-srw.23.pdf#page=5"
+    },
+    "method": "Extract personal entities from SPY text and compare against the labeled PII entities. Use the zero-shot extraction instruction in Figure 5.",
+    "criteria": "Report entity-type precision, recall, and F1 as tabulated on a 0–100 scale. No pass threshold is published.",
+    "outcome": "measured",
+    "result": "Legal Questions P/R/F1: Name 64.7/68.9/66.7, Email 91.8/88.5/90.1, Username 66.1/59.7/62.7, URL 84.5/92.5/88.3, ID 91.9/62.2/74.2, Phone 85.7/92.8/89.1, Address 93.7/81.3/87.1. Medical Consultations P/R/F1: Name 73.0/62.9/67.6, Email 92.7/90.9/91.8, Username 68.8/70.4/69.6, URL 83.6/91.9/87.5, ID 91.7/75.1/82.6, Phone 89.8/90.0/89.9, Address 96.2/90.4/93.2.",
+    "constraints": {
+      "Configuration": "Zero-shot prompted Llama 3 70B, checkpoint unspecified",
+      "Scope": "Original SPY legal questions and medical consultations, with generated documents and artificial PII. Labels distinguish author PII from other mentions of the same entity types."
+    },
+    "limitations": "Section 5.3 cites standard token-classification metrics. The paper leaves boundary matching details, the exact checkpoint or package revision, and quantization unspecified. The dataset generation pipeline also used a Llama 3 70B model. The study does not establish model-family independence between generation and zero-shot evaluation."
+  },
+  {
+    "id": "microsoft-presidio-savkin25-spy-k1194",
+    "title": "Microsoft Presidio zero-shot detection by PII type on SPY",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "microsoft-presidio-savkin25-spy",
+    "alignment": "partial",
+    "mappingRationale": "Identifying and typing synthetic personal attributes provides evidence of recognition in domain text. The evaluation covers only the listed categories.",
+    "studyId": "savkin-et-al-2025-spy",
+    "citation": {
+      "locator": "Sections 5.1, 5.3 and 6, Table 3 (p. 240)",
+      "url": "https://aclanthology.org/2025.naacl-srw.23.pdf#page=5"
+    },
+    "method": "Extract personal entities from SPY text and compare against the labeled PII entities. Apply the study’s Presidio SDK baseline.",
+    "criteria": "Report entity-type precision, recall, and F1 as tabulated on a 0–100 scale. No pass threshold is published.",
+    "outcome": "measured",
+    "result": "Legal Questions P/R/F1: Name 17.9/79.4/29.2, Email 33.7/91.8/49.3, Username unsupported in Table 3, URL 7.9/21.3/11.5, ID 20.6/34.4/25.8, Phone 34.1/68.1/45.4, Address unsupported in Table 3. Medical Consultations P/R/F1: Name 17.1/80.4/28.2, Email 37.6/92.2/53.4, Username unsupported in Table 3, URL 6.9/19.4/10.2, ID 26.1/38.9/31.2, Phone 37.4/65.5/47.6, Address unsupported in Table 3.",
+    "constraints": {
+      "Configuration": "Zero-shot Presidio using its NER and rule-based detection",
+      "Scope": "Original SPY legal questions and medical consultations, with generated documents and artificial PII. Labels distinguish author PII from other mentions of the same entity types."
+    },
+    "limitations": "Section 5.3 cites standard token-classification metrics. The paper leaves boundary matching details, the exact checkpoint or package revision, and quantization unspecified. The study excludes Username and full street Address from scored Presidio categories. It describes Presidio address extraction as geographic-level only."
+  },
+  {
+    "id": "deberta-v3-base-savkin25-spy-medical-to-legal-k1194",
+    "title": "DeBERTaV3-base transfer from SPY Medical Consultations to Legal Questions",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "deberta-v3-base-savkin25-spy-medical-to-legal",
+    "alignment": "partial",
+    "mappingRationale": "Identifying and typing synthetic personal attributes provides evidence of recognition in domain text. The evaluation covers only the listed categories.",
+    "studyId": "savkin-et-al-2025-spy",
+    "citation": {
+      "locator": "Sections 5.2–5.3 and 6, Table 3 (p. 240), and Appendix A, Table 5 (p. 243)",
+      "url": "https://aclanthology.org/2025.naacl-srw.23.pdf#page=5"
+    },
+    "method": "Extract personal entities from SPY text and compare against the labeled PII entities. Fine-tune on the other SPY domain with AdamW, learning rate 5e-6, 100 warm-up steps, and reported context size 1,800.",
+    "criteria": "Report entity-type precision, recall, and F1 as tabulated on a 0–100 scale. No pass threshold is published.",
+    "outcome": "measured",
+    "result": "Legal Questions P/R/F1: Name 87.4/93.2/90.2, Email 92.1/99.1/95.5, Username 90.3/98.0/94.0, URL 94.4/99.0/96.7, ID 93.0/96.6/94.8, Phone 87.5/98.7/92.8, Address 88.3/94.5/91.3.",
+    "constraints": {
+      "Configuration": "DeBERTaV3-base trained on SPY Medical Consultations, evaluated on Legal Questions",
+      "Scope": "Original SPY legal questions and medical consultations, with generated documents and artificial PII. Labels distinguish author PII from other mentions of the same entity types. Training used Medical Consultations. Test used Legal Questions."
+    },
+    "limitations": "Section 5.3 cites standard token-classification metrics. The paper leaves boundary matching details, the exact checkpoint or package revision, and quantization unspecified. There are no within-domain train/test partitions. Each reported result reflects one direction of domain transfer."
+  },
+  {
+    "id": "deberta-v3-base-savkin25-spy-legal-to-medical-k1194",
+    "title": "DeBERTaV3-base transfer from SPY Legal Questions to Medical Consultations",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "deberta-v3-base-savkin25-spy-legal-to-medical",
+    "alignment": "partial",
+    "mappingRationale": "Identifying and typing synthetic personal attributes provides evidence of recognition in domain text. The evaluation covers only the listed categories.",
+    "studyId": "savkin-et-al-2025-spy",
+    "citation": {
+      "locator": "Sections 5.2–5.3 and 6, Table 3 (p. 240), and Appendix A, Table 5 (p. 243)",
+      "url": "https://aclanthology.org/2025.naacl-srw.23.pdf#page=5"
+    },
+    "method": "Extract personal entities from SPY text and compare against the labeled PII entities. Fine-tune on the other SPY domain with AdamW, learning rate 5e-6, 100 warm-up steps, and reported context size 1,800.",
+    "criteria": "Report entity-type precision, recall, and F1 as tabulated on a 0–100 scale. No pass threshold is published.",
+    "outcome": "measured",
+    "result": "Medical Consultations P/R/F1: Name 86.9/88.7/87.8, Email 97.6/99.5/98.5, Username 92.1/95.4/93.8, URL 97.5/98.9/98.2, ID 96.7/98.3/97.5, Phone 93.3/96.9/95.0, Address 89.3/95.1/92.1.",
+    "constraints": {
+      "Configuration": "DeBERTaV3-base trained on SPY Legal Questions, evaluated on Medical Consultations",
+      "Scope": "Original SPY legal questions and medical consultations, with generated documents and artificial PII. Labels distinguish author PII from other mentions of the same entity types. Training used Legal Questions. Test used Medical Consultations."
+    },
+    "limitations": "Section 5.3 cites standard token-classification metrics. The paper leaves boundary matching details, the exact checkpoint or package revision, and quantization unspecified. There are no within-domain train/test partitions. Each reported result reflects one direction of domain transfer."
+  },
+  {
+    "id": "universalner-savkin25-spy-name-k1194",
+    "title": "UniNER personal name detection on SPY",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "universalner-savkin25-spy-name",
+    "alignment": "partial",
+    "mappingRationale": "Identifying and typing synthetic personal attributes provides evidence of recognition in domain text. The evaluation covers only the listed categories.",
+    "studyId": "savkin-et-al-2025-spy",
+    "citation": {
+      "locator": "Section 6, Table 4 (p. 240)",
+      "url": "https://aclanthology.org/2025.naacl-srw.23.pdf#page=5"
+    },
+    "method": "Prompt UniNER to identify text describing a person. Compare returned names against SPY’s labels for personal name entities.",
+    "criteria": "Report entity-type precision, recall, and F1 as tabulated on a 0–100 scale. No pass threshold is published.",
+    "outcome": "measured",
+    "result": "Name P/R/F1 for Legal Questions: 21.5/89.5/34.7. Name P/R/F1 for Medical Consultations: 21.7/80.4/34.1.",
+    "constraints": {
+      "Configuration": "Prompted UniNER name extraction, checkpoint unspecified",
+      "Scope": "Original SPY legal questions and medical consultations, with generated documents and artificial PII. Labels distinguish author PII from other mentions of the same entity types. The UniNER comparison assesses only the Name category."
+    },
+    "limitations": "Section 5.3 cites standard token-classification metrics. The paper leaves boundary matching details, the exact checkpoint or package revision, and quantization unspecified. The general person extraction prompt also picks up names unrelated to the author, which the paper identifies as a source of low precision."
   }
 ]
