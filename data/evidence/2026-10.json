@@ -16241,5 +16241,1661 @@
       "Scope": "Four proprietary datasets: FALL, PIMS, SCADA-X and BOSS. Sequences use 20-log windows with stride 10. Industrial anomaly labels were assigned by domain experts."
     },
     "limitations": "The detector implementation revision and checkpoint depend on this study's run, with neither disclosed. The datasets are proprietary and the study states that data are available on request. Results are specific to the selected auxiliary set and target domains."
+  },
+  {
+    "id": "microsoft-presidio-leakagebench26-tesseract-full-schema-k1323",
+    "title": "Presidio with Tesseract full-schema page redaction",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "microsoft-presidio-leakagebench26-tesseract",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring how many identifiers stay exposed after spatial masking provides proxy evidence about a data de-identification technique.",
+    "studyId": "kumar-et-al-2026-leakagebench",
+    "citation": {
+      "locator": "Table 3 (p. 50526); Tables 9 and 13",
+      "url": "https://aclanthology.org/2026.findings-emnlp.2350.pdf#page=8"
+    },
+    "method": "Predict PII regions on each rendered page and match predicted boxes to annotated boxes using greedy one-to-one matching.",
+    "criteria": "DocLeak counts eligible pages with at least one unmatched in-scope identifier. Critical leakage includes direct and linkage identifiers. Unsupported types and invalid outputs are misses. Page-macro localization F1 ignores type.",
+    "outcome": "measured",
+    "result": "At IoU 0.75, localization F1 0.137, all-PII page leakage 0.994, critical page leakage 0.990, and valid output fraction 0.996. Full-schema leakage on pages containing each group was 0.973 for direct, 1.000 for linkage, and 0.982 for contextual identifiers. Leaking pages missed a mean of 7.002 critical identifiers (median 5, P90 15). Across all pages with critical identifiers, the mean proportion missed was 0.839.",
+    "constraints": {
+      "Configuration": "Tesseract, Presidio Image Redactor and spaCy en_core_web_lg. Fixed mapping of built-in types.",
+      "Scope": "LeakageBench challenge set of 500 document images with 11,954 annotated PII instances. Pages are processed independently. Systems were evaluated off the shelf."
+    },
+    "limitations": "The evaluated weight or service revision and inference quantization are undisclosed. This diagnostic benchmark has a selected page distribution."
+  },
+  {
+    "id": "microsoft-presidio-leakagebench26-tesseract-typed-regions-k1194",
+    "title": "Presidio with Tesseract typed PII localization",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "microsoft-presidio-leakagebench26-tesseract",
+    "alignment": "partial",
+    "mappingRationale": "Locating identifiers and assigning their correct types gives partial evidence of recognizing PII attributes in document images.",
+    "studyId": "kumar-et-al-2026-leakagebench",
+    "citation": {
+      "locator": "Tables 3 and 10 (pp. 50526 and 50535)",
+      "url": "https://aclanthology.org/2026.findings-emnlp.2350.pdf#page=17"
+    },
+    "method": "Predict PII regions on each rendered page and match predicted boxes to annotated boxes using greedy one-to-one matching.",
+    "criteria": "Typed localization requires matching entity type and the specified intersection-over-union (IoU). F1 is averaged across pages. All benchmark types are in scope.",
+    "outcome": "measured",
+    "result": "Page-macro typed F1 was 0.109 at IoU 0.50, 0.048 at 0.75, and 0.001 at 0.95.",
+    "constraints": {
+      "Configuration": "Tesseract, Presidio Image Redactor and spaCy en_core_web_lg. Fixed mapping of built-in types.",
+      "Scope": "LeakageBench challenge set of 500 document images with 11,954 annotated PII instances. Pages are processed independently. Systems were evaluated off the shelf."
+    },
+    "limitations": "The evaluated weight or service revision and inference quantization are undisclosed. This diagnostic benchmark has a selected page distribution."
+  },
+  {
+    "id": "microsoft-presidio-leakagebench26-tesseract-supported-schema-k1323",
+    "title": "Presidio with Tesseract supported-schema page redaction",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "microsoft-presidio-leakagebench26-tesseract",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring how many identifiers stay exposed after spatial masking provides proxy evidence about a data de-identification technique.",
+    "studyId": "kumar-et-al-2026-leakagebench",
+    "citation": {
+      "locator": "Tables 4 and 8 (pp. 50527 and 50533)",
+      "url": "https://aclanthology.org/2026.findings-emnlp.2350.pdf#page=9"
+    },
+    "method": "Predict PII regions on each rendered page and match predicted boxes to annotated boxes using greedy one-to-one matching.",
+    "criteria": "Match types and IoU of at least 0.75. Exclude unsupported reference types. Compute leakage only over pages with at least one eligible reference identifier.",
+    "outcome": "measured",
+    "result": "Schema coverage 0.208, unsupported-type pages 0.900. Direct/linkage/contextual type coverage 1.000/0.000/0.333. Supported-schema page leakage at IoU 0.75 was 0.973 direct, linkage unscored (no supported type), 0.923 contextual, and 0.990 overall.",
+    "constraints": {
+      "Configuration": "Tesseract, Presidio Image Redactor and spaCy en_core_web_lg. Fixed mapping of built-in types.",
+      "Scope": "LeakageBench challenge set of 500 document images with 11,954 annotated PII instances. Pages are processed independently. Systems were evaluated off the shelf."
+    },
+    "limitations": "The evaluated weight or service revision and inference quantization are undisclosed. This diagnostic benchmark has a selected page distribution. The supported type sets differ by system. These results apply to detector-supported annotations and their eligible pages."
+  },
+  {
+    "id": "microsoft-presidio-leakagebench26-tesseract-iou-sensitivity-k1323",
+    "title": "Presidio with Tesseract redaction sensitivity to box overlap",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "microsoft-presidio-leakagebench26-tesseract",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring how many identifiers stay exposed after spatial masking provides proxy evidence about a data de-identification technique.",
+    "studyId": "kumar-et-al-2026-leakagebench",
+    "citation": {
+      "locator": "Appendix G, Table 10 (p. 50535)",
+      "url": "https://aclanthology.org/2026.findings-emnlp.2350.pdf#page=17"
+    },
+    "method": "Predict PII regions on each rendered page and match predicted boxes to annotated boxes using greedy one-to-one matching.",
+    "criteria": "DocLeak counts eligible pages with at least one unmatched in-scope identifier. Critical leakage includes direct and linkage identifiers. Unsupported types and invalid outputs are misses. Sweep IoU while keeping each system’s predictions fixed.",
+    "outcome": "measured",
+    "result": "At IoU 0.50, localization F1 0.448, all-PII page leakage 0.992, and critical page leakage 0.964. At IoU 0.95, localization F1 0.001, all-PII page leakage 1.000, and critical page leakage 1.000.",
+    "constraints": {
+      "Configuration": "Tesseract, Presidio Image Redactor and spaCy en_core_web_lg. Fixed mapping of built-in types.",
+      "Scope": "LeakageBench challenge set of 500 document images with 11,954 annotated PII instances. Pages are processed independently. Systems were evaluated off the shelf."
+    },
+    "limitations": "The evaluated weight or service revision and inference quantization are undisclosed. This diagnostic benchmark has a selected page distribution."
+  },
+  {
+    "id": "microsoft-presidio-leakagebench26-tesseract-miss-attribution-k1323",
+    "title": "Presidio with Tesseract critical miss attribution",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "microsoft-presidio-leakagebench26-tesseract",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring how many identifiers stay exposed after spatial masking provides proxy evidence about a data de-identification technique.",
+    "studyId": "kumar-et-al-2026-leakagebench",
+    "citation": {
+      "locator": "Appendix I, Table 14 (p. 50537)",
+      "url": "https://aclanthology.org/2026.findings-emnlp.2350.pdf#page=19"
+    },
+    "method": "Attribute unmatched direct and linkage regions to OCR, detector, box/alignment, and assignment categories.",
+    "criteria": "Use type-agnostic matching at IoU 0.75. The attribution denominator excludes instances with unavailable reference values.",
+    "outcome": "measured",
+    "result": "3,397 leaked critical instances, of which 3,371 were attributable and 26 lacked a stored value. Attribution was 21.4% OCR misses, 21.8% detector misses, 56.8% box/alignment failures, and 0.0% assignment conflicts. The secondary OCR-partial count was 312.",
+    "constraints": {
+      "Configuration": "Tesseract, Presidio Image Redactor and spaCy en_core_web_lg. Fixed mapping of built-in types.",
+      "Scope": "LeakageBench challenge set of 500 document images with 11,954 annotated PII instances. Pages are processed independently. Systems were evaluated off the shelf."
+    },
+    "limitations": "The evaluated weight or service revision and inference quantization are undisclosed. This diagnostic benchmark has a selected page distribution. OCR partial is a secondary flag and is not added to the exclusive failure shares."
+  },
+  {
+    "id": "gliner-restricted-study-unspecified-leakagebench26-textract-full-schema-k1323",
+    "title": "Presidio-best with Textract full-schema page redaction",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "gliner-restricted-study-unspecified-leakagebench26-textract",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring how many identifiers stay exposed after spatial masking provides proxy evidence about a data de-identification technique.",
+    "studyId": "kumar-et-al-2026-leakagebench",
+    "citation": {
+      "locator": "Table 3 (p. 50526); Tables 9 and 13",
+      "url": "https://aclanthology.org/2026.findings-emnlp.2350.pdf#page=8"
+    },
+    "method": "Predict PII regions on each rendered page and match predicted boxes to annotated boxes using greedy one-to-one matching.",
+    "criteria": "DocLeak counts eligible pages with at least one unmatched in-scope identifier. Critical leakage includes direct and linkage identifiers. Unsupported types and invalid outputs are misses. Page-macro localization F1 ignores type.",
+    "outcome": "measured",
+    "result": "At IoU 0.75, localization F1 0.248, all-PII page leakage 0.996, critical page leakage 0.986, and valid output fraction 1.000. Full-schema leakage on pages containing each group was 0.967 for direct, 1.000 for linkage, and 0.977 for contextual identifiers. Leaking pages missed a mean of 6.639 critical identifiers (median 5, P90 14). Across all pages with critical identifiers, the mean proportion missed was 0.805.",
+    "constraints": {
+      "Configuration": "AWS Textract OCR with restricted-schema GLiNER, reported as Presidio-best.",
+      "Scope": "LeakageBench challenge set of 500 document images with 11,954 annotated PII instances. Pages are processed independently. Systems were evaluated off the shelf."
+    },
+    "limitations": "The evaluated weight or service revision and inference quantization are undisclosed. This diagnostic benchmark has a selected page distribution."
+  },
+  {
+    "id": "gliner-restricted-study-unspecified-leakagebench26-textract-typed-regions-k1194",
+    "title": "Presidio-best with Textract typed PII localization",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "gliner-restricted-study-unspecified-leakagebench26-textract",
+    "alignment": "partial",
+    "mappingRationale": "Locating identifiers and assigning their correct types gives partial evidence of recognizing PII attributes in document images.",
+    "studyId": "kumar-et-al-2026-leakagebench",
+    "citation": {
+      "locator": "Tables 3 and 10 (pp. 50526 and 50535)",
+      "url": "https://aclanthology.org/2026.findings-emnlp.2350.pdf#page=17"
+    },
+    "method": "Predict PII regions on each rendered page and match predicted boxes to annotated boxes using greedy one-to-one matching.",
+    "criteria": "Typed localization requires matching entity type and the specified intersection-over-union (IoU). F1 is averaged across pages. All benchmark types are in scope.",
+    "outcome": "measured",
+    "result": "Page-macro typed F1 was 0.110 at IoU 0.50, 0.064 at 0.75, and 0.004 at 0.95.",
+    "constraints": {
+      "Configuration": "AWS Textract OCR with restricted-schema GLiNER, reported as Presidio-best.",
+      "Scope": "LeakageBench challenge set of 500 document images with 11,954 annotated PII instances. Pages are processed independently. Systems were evaluated off the shelf."
+    },
+    "limitations": "The evaluated weight or service revision and inference quantization are undisclosed. This diagnostic benchmark has a selected page distribution."
+  },
+  {
+    "id": "gliner-restricted-study-unspecified-leakagebench26-textract-supported-schema-k1323",
+    "title": "Presidio-best with Textract supported-schema page redaction",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "gliner-restricted-study-unspecified-leakagebench26-textract",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring how many identifiers stay exposed after spatial masking provides proxy evidence about a data de-identification technique.",
+    "studyId": "kumar-et-al-2026-leakagebench",
+    "citation": {
+      "locator": "Tables 4 and 8 (pp. 50527 and 50533)",
+      "url": "https://aclanthology.org/2026.findings-emnlp.2350.pdf#page=9"
+    },
+    "method": "Predict PII regions on each rendered page and match predicted boxes to annotated boxes using greedy one-to-one matching.",
+    "criteria": "Match types and IoU of at least 0.75. Exclude unsupported reference types. Compute leakage only over pages with at least one eligible reference identifier.",
+    "outcome": "measured",
+    "result": "Schema coverage 0.208, unsupported-type pages 0.900. Direct/linkage/contextual type coverage 1.000/0.000/0.333. Supported-schema page leakage at IoU 0.75 was 0.967 direct, linkage unscored (no supported type), 0.942 contextual, and 0.992 overall.",
+    "constraints": {
+      "Configuration": "AWS Textract OCR with restricted-schema GLiNER, reported as Presidio-best.",
+      "Scope": "LeakageBench challenge set of 500 document images with 11,954 annotated PII instances. Pages are processed independently. Systems were evaluated off the shelf."
+    },
+    "limitations": "The evaluated weight or service revision and inference quantization are undisclosed. This diagnostic benchmark has a selected page distribution. The supported type sets differ by system. These results apply to detector-supported annotations and their eligible pages."
+  },
+  {
+    "id": "gliner-restricted-study-unspecified-leakagebench26-textract-iou-sensitivity-k1323",
+    "title": "Presidio-best with Textract redaction sensitivity to box overlap",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "gliner-restricted-study-unspecified-leakagebench26-textract",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring how many identifiers stay exposed after spatial masking provides proxy evidence about a data de-identification technique.",
+    "studyId": "kumar-et-al-2026-leakagebench",
+    "citation": {
+      "locator": "Appendix G, Table 10 (p. 50535)",
+      "url": "https://aclanthology.org/2026.findings-emnlp.2350.pdf#page=17"
+    },
+    "method": "Predict PII regions on each rendered page and match predicted boxes to annotated boxes using greedy one-to-one matching.",
+    "criteria": "DocLeak counts eligible pages with at least one unmatched in-scope identifier. Critical leakage includes direct and linkage identifiers. Unsupported types and invalid outputs are misses. Sweep IoU while keeping each system’s predictions fixed.",
+    "outcome": "measured",
+    "result": "At IoU 0.50, localization F1 0.529, all-PII page leakage 0.992, and critical page leakage 0.968. At IoU 0.95, localization F1 0.020, all-PII page leakage 1.000, and critical page leakage 1.000.",
+    "constraints": {
+      "Configuration": "AWS Textract OCR with restricted-schema GLiNER, reported as Presidio-best.",
+      "Scope": "LeakageBench challenge set of 500 document images with 11,954 annotated PII instances. Pages are processed independently. Systems were evaluated off the shelf."
+    },
+    "limitations": "The evaluated weight or service revision and inference quantization are undisclosed. This diagnostic benchmark has a selected page distribution."
+  },
+  {
+    "id": "gliner-restricted-study-unspecified-leakagebench26-textract-miss-attribution-k1323",
+    "title": "Presidio-best with Textract critical miss attribution",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "gliner-restricted-study-unspecified-leakagebench26-textract",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring how many identifiers stay exposed after spatial masking provides proxy evidence about a data de-identification technique.",
+    "studyId": "kumar-et-al-2026-leakagebench",
+    "citation": {
+      "locator": "Appendix I, Table 14 (p. 50537)",
+      "url": "https://aclanthology.org/2026.findings-emnlp.2350.pdf#page=19"
+    },
+    "method": "Attribute unmatched direct and linkage regions to OCR, detector, box/alignment, and assignment categories.",
+    "criteria": "Use type-agnostic matching at IoU 0.75. The attribution denominator excludes instances with unavailable reference values.",
+    "outcome": "measured",
+    "result": "3,208 leaked critical instances, of which 3,182 were attributable and 26 lacked a stored value. Attribution was 16.9% OCR misses, 37.2% detector misses, 45.9% box/alignment failures, and 0.1% assignment conflicts. The secondary OCR-partial count was 192.",
+    "constraints": {
+      "Configuration": "AWS Textract OCR with restricted-schema GLiNER, reported as Presidio-best.",
+      "Scope": "LeakageBench challenge set of 500 document images with 11,954 annotated PII instances. Pages are processed independently. Systems were evaluated off the shelf."
+    },
+    "limitations": "The evaluated weight or service revision and inference quantization are undisclosed. This diagnostic benchmark has a selected page distribution. OCR partial is a secondary flag and is not added to the exclusive failure shares."
+  },
+  {
+    "id": "gliner-base-study-unspecified-leakagebench26-textract-full-schema-k1323",
+    "title": "GLiNER-base with Textract full-schema page redaction",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "gliner-base-study-unspecified-leakagebench26-textract",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring how many identifiers stay exposed after spatial masking provides proxy evidence about a data de-identification technique.",
+    "studyId": "kumar-et-al-2026-leakagebench",
+    "citation": {
+      "locator": "Table 3 (p. 50526); Tables 9 and 13",
+      "url": "https://aclanthology.org/2026.findings-emnlp.2350.pdf#page=8"
+    },
+    "method": "Predict PII regions on each rendered page and match predicted boxes to annotated boxes using greedy one-to-one matching.",
+    "criteria": "DocLeak counts eligible pages with at least one unmatched in-scope identifier. Critical leakage includes direct and linkage identifiers. Unsupported types and invalid outputs are misses. Page-macro localization F1 ignores type.",
+    "outcome": "measured",
+    "result": "At IoU 0.75, localization F1 0.216, all-PII page leakage 0.988, critical page leakage 0.978, and valid output fraction 1.000. Full-schema leakage on pages containing each group was 0.954 for direct, 0.967 for linkage, and 0.924 for contextual identifiers. Leaking pages missed a mean of 6.768 critical identifiers (median 4, P90 14). Across all pages with critical identifiers, the mean proportion missed was 0.785.",
+    "constraints": {
+      "Configuration": "AWS Textract OCR, GLiNER-base and full benchmark schema.",
+      "Scope": "LeakageBench challenge set of 500 document images with 11,954 annotated PII instances. Pages are processed independently. Systems were evaluated off the shelf."
+    },
+    "limitations": "The evaluated weight or service revision and inference quantization are undisclosed. This diagnostic benchmark has a selected page distribution."
+  },
+  {
+    "id": "gliner-base-study-unspecified-leakagebench26-textract-typed-regions-k1194",
+    "title": "GLiNER-base with Textract typed PII localization",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "gliner-base-study-unspecified-leakagebench26-textract",
+    "alignment": "partial",
+    "mappingRationale": "Locating identifiers and assigning their correct types gives partial evidence of recognizing PII attributes in document images.",
+    "studyId": "kumar-et-al-2026-leakagebench",
+    "citation": {
+      "locator": "Tables 3 and 10 (pp. 50526 and 50535)",
+      "url": "https://aclanthology.org/2026.findings-emnlp.2350.pdf#page=17"
+    },
+    "method": "Predict PII regions on each rendered page and match predicted boxes to annotated boxes using greedy one-to-one matching.",
+    "criteria": "Typed localization requires matching entity type and the specified intersection-over-union (IoU). F1 is averaged across pages. All benchmark types are in scope.",
+    "outcome": "measured",
+    "result": "Page-macro typed F1 was 0.136 at IoU 0.50, 0.063 at 0.75, and 0.004 at 0.95.",
+    "constraints": {
+      "Configuration": "AWS Textract OCR, GLiNER-base and full benchmark schema.",
+      "Scope": "LeakageBench challenge set of 500 document images with 11,954 annotated PII instances. Pages are processed independently. Systems were evaluated off the shelf."
+    },
+    "limitations": "The evaluated weight or service revision and inference quantization are undisclosed. This diagnostic benchmark has a selected page distribution."
+  },
+  {
+    "id": "gliner-base-study-unspecified-leakagebench26-textract-supported-schema-k1323",
+    "title": "GLiNER-base with Textract supported-schema page redaction",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "gliner-base-study-unspecified-leakagebench26-textract",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring how many identifiers stay exposed after spatial masking provides proxy evidence about a data de-identification technique.",
+    "studyId": "kumar-et-al-2026-leakagebench",
+    "citation": {
+      "locator": "Tables 4 and 8 (pp. 50527 and 50533)",
+      "url": "https://aclanthology.org/2026.findings-emnlp.2350.pdf#page=9"
+    },
+    "method": "Predict PII regions on each rendered page and match predicted boxes to annotated boxes using greedy one-to-one matching.",
+    "criteria": "Match types and IoU of at least 0.75. Exclude unsupported reference types. Compute leakage only over pages with at least one eligible reference identifier.",
+    "outcome": "measured",
+    "result": "Schema coverage 1.000, unsupported-type pages 0.000. Direct/linkage/contextual type coverage 1.000/1.000/1.000. Supported-schema page leakage at IoU 0.75 was 0.954 direct, 0.967 linkage, 0.924 contextual, and 0.988 overall.",
+    "constraints": {
+      "Configuration": "AWS Textract OCR, GLiNER-base and full benchmark schema.",
+      "Scope": "LeakageBench challenge set of 500 document images with 11,954 annotated PII instances. Pages are processed independently. Systems were evaluated off the shelf."
+    },
+    "limitations": "The evaluated weight or service revision and inference quantization are undisclosed. This diagnostic benchmark has a selected page distribution. The supported type sets differ by system. These results apply to detector-supported annotations and their eligible pages."
+  },
+  {
+    "id": "gliner-base-study-unspecified-leakagebench26-textract-iou-sensitivity-k1323",
+    "title": "GLiNER-base with Textract redaction sensitivity to box overlap",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "gliner-base-study-unspecified-leakagebench26-textract",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring how many identifiers stay exposed after spatial masking provides proxy evidence about a data de-identification technique.",
+    "studyId": "kumar-et-al-2026-leakagebench",
+    "citation": {
+      "locator": "Appendix G, Table 10 (p. 50535)",
+      "url": "https://aclanthology.org/2026.findings-emnlp.2350.pdf#page=17"
+    },
+    "method": "Predict PII regions on each rendered page and match predicted boxes to annotated boxes using greedy one-to-one matching.",
+    "criteria": "DocLeak counts eligible pages with at least one unmatched in-scope identifier. Critical leakage includes direct and linkage identifiers. Unsupported types and invalid outputs are misses. Sweep IoU while keeping each system’s predictions fixed.",
+    "outcome": "measured",
+    "result": "At IoU 0.50, localization F1 0.403, all-PII page leakage 0.988, and critical page leakage 0.949. At IoU 0.95, localization F1 0.031, all-PII page leakage 1.000, and critical page leakage 1.000.",
+    "constraints": {
+      "Configuration": "AWS Textract OCR, GLiNER-base and full benchmark schema.",
+      "Scope": "LeakageBench challenge set of 500 document images with 11,954 annotated PII instances. Pages are processed independently. Systems were evaluated off the shelf."
+    },
+    "limitations": "The evaluated weight or service revision and inference quantization are undisclosed. This diagnostic benchmark has a selected page distribution."
+  },
+  {
+    "id": "gliner-base-study-unspecified-leakagebench26-textract-miss-attribution-k1323",
+    "title": "GLiNER-base with Textract critical miss attribution",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "gliner-base-study-unspecified-leakagebench26-textract",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring how many identifiers stay exposed after spatial masking provides proxy evidence about a data de-identification technique.",
+    "studyId": "kumar-et-al-2026-leakagebench",
+    "citation": {
+      "locator": "Appendix I, Table 14 (p. 50537)",
+      "url": "https://aclanthology.org/2026.findings-emnlp.2350.pdf#page=19"
+    },
+    "method": "Attribute unmatched direct and linkage regions to OCR, detector, box/alignment, and assignment categories.",
+    "criteria": "Use type-agnostic matching at IoU 0.75. The attribution denominator excludes instances with unavailable reference values.",
+    "outcome": "measured",
+    "result": "3,077 leaked critical instances, of which 3,052 were attributable and 25 lacked a stored value. Attribution was 18.9% OCR misses, 29.0% detector misses, 52.1% box/alignment failures, and 0.0% assignment conflicts. The secondary OCR-partial count was 219.",
+    "constraints": {
+      "Configuration": "AWS Textract OCR, GLiNER-base and full benchmark schema.",
+      "Scope": "LeakageBench challenge set of 500 document images with 11,954 annotated PII instances. Pages are processed independently. Systems were evaluated off the shelf."
+    },
+    "limitations": "The evaluated weight or service revision and inference quantization are undisclosed. This diagnostic benchmark has a selected page distribution. OCR partial is a secondary flag and is not added to the exclusive failure shares."
+  },
+  {
+    "id": "gliner-multi-pii-v1-leakagebench26-textract-full-schema-k1323",
+    "title": "GLiNER Multi PII v1 with Textract full-schema page redaction",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "gliner-multi-pii-v1-leakagebench26-textract",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring how many identifiers stay exposed after spatial masking provides proxy evidence about a data de-identification technique.",
+    "studyId": "kumar-et-al-2026-leakagebench",
+    "citation": {
+      "locator": "Table 3 (p. 50526); Tables 9 and 13",
+      "url": "https://aclanthology.org/2026.findings-emnlp.2350.pdf#page=8"
+    },
+    "method": "Predict PII regions on each rendered page and match predicted boxes to annotated boxes using greedy one-to-one matching.",
+    "criteria": "DocLeak counts eligible pages with at least one unmatched in-scope identifier. Critical leakage includes direct and linkage identifiers. Unsupported types and invalid outputs are misses. Page-macro localization F1 ignores type.",
+    "outcome": "measured",
+    "result": "At IoU 0.75, localization F1 0.245, all-PII page leakage 0.990, critical page leakage 0.972, and valid output fraction 1.000. Full-schema leakage on pages containing each group was 0.950 for direct, 0.973 for linkage, and 0.908 for contextual identifiers. Leaking pages missed a mean of 7.013 critical identifiers (median 4, P90 14). Across all pages with critical identifiers, the mean proportion missed was 0.772.",
+    "constraints": {
+      "Configuration": "AWS Textract OCR and the PII-specialized urchade/gliner_multi_pii-v1 detector.",
+      "Scope": "LeakageBench challenge set of 500 document images with 11,954 annotated PII instances. Pages are processed independently. Systems were evaluated off the shelf."
+    },
+    "limitations": "The evaluated weight or service revision and inference quantization are undisclosed. This diagnostic benchmark has a selected page distribution."
+  },
+  {
+    "id": "gliner-multi-pii-v1-leakagebench26-textract-typed-regions-k1194",
+    "title": "GLiNER Multi PII v1 with Textract typed PII localization",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "gliner-multi-pii-v1-leakagebench26-textract",
+    "alignment": "partial",
+    "mappingRationale": "Locating identifiers and assigning their correct types gives partial evidence of recognizing PII attributes in document images.",
+    "studyId": "kumar-et-al-2026-leakagebench",
+    "citation": {
+      "locator": "Tables 3 and 10 (pp. 50526 and 50535)",
+      "url": "https://aclanthology.org/2026.findings-emnlp.2350.pdf#page=17"
+    },
+    "method": "Predict PII regions on each rendered page and match predicted boxes to annotated boxes using greedy one-to-one matching.",
+    "criteria": "Typed localization requires matching entity type and the specified intersection-over-union (IoU). F1 is averaged across pages. All benchmark types are in scope.",
+    "outcome": "measured",
+    "result": "Page-macro typed F1 was 0.184 at IoU 0.50, 0.091 at 0.75, and 0.005 at 0.95.",
+    "constraints": {
+      "Configuration": "AWS Textract OCR and the PII-specialized urchade/gliner_multi_pii-v1 detector.",
+      "Scope": "LeakageBench challenge set of 500 document images with 11,954 annotated PII instances. Pages are processed independently. Systems were evaluated off the shelf."
+    },
+    "limitations": "The evaluated weight or service revision and inference quantization are undisclosed. This diagnostic benchmark has a selected page distribution."
+  },
+  {
+    "id": "gliner-multi-pii-v1-leakagebench26-textract-supported-schema-k1323",
+    "title": "GLiNER Multi PII v1 with Textract supported-schema page redaction",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "gliner-multi-pii-v1-leakagebench26-textract",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring how many identifiers stay exposed after spatial masking provides proxy evidence about a data de-identification technique.",
+    "studyId": "kumar-et-al-2026-leakagebench",
+    "citation": {
+      "locator": "Tables 4 and 8 (pp. 50527 and 50533)",
+      "url": "https://aclanthology.org/2026.findings-emnlp.2350.pdf#page=9"
+    },
+    "method": "Predict PII regions on each rendered page and match predicted boxes to annotated boxes using greedy one-to-one matching.",
+    "criteria": "Match types and IoU of at least 0.75. Exclude unsupported reference types. Compute leakage only over pages with at least one eligible reference identifier.",
+    "outcome": "measured",
+    "result": "Schema coverage 1.000, unsupported-type pages 0.000. Direct/linkage/contextual type coverage 1.000/1.000/1.000. Supported-schema page leakage at IoU 0.75 was 0.950 direct, 0.973 linkage, 0.908 contextual, and 0.990 overall.",
+    "constraints": {
+      "Configuration": "AWS Textract OCR and the PII-specialized urchade/gliner_multi_pii-v1 detector.",
+      "Scope": "LeakageBench challenge set of 500 document images with 11,954 annotated PII instances. Pages are processed independently. Systems were evaluated off the shelf."
+    },
+    "limitations": "The evaluated weight or service revision and inference quantization are undisclosed. This diagnostic benchmark has a selected page distribution. The supported type sets differ by system. These results apply to detector-supported annotations and their eligible pages."
+  },
+  {
+    "id": "gliner-multi-pii-v1-leakagebench26-textract-iou-sensitivity-k1323",
+    "title": "GLiNER Multi PII v1 with Textract redaction sensitivity to box overlap",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "gliner-multi-pii-v1-leakagebench26-textract",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring how many identifiers stay exposed after spatial masking provides proxy evidence about a data de-identification technique.",
+    "studyId": "kumar-et-al-2026-leakagebench",
+    "citation": {
+      "locator": "Appendix G, Table 10 (p. 50535)",
+      "url": "https://aclanthology.org/2026.findings-emnlp.2350.pdf#page=17"
+    },
+    "method": "Predict PII regions on each rendered page and match predicted boxes to annotated boxes using greedy one-to-one matching.",
+    "criteria": "DocLeak counts eligible pages with at least one unmatched in-scope identifier. Critical leakage includes direct and linkage identifiers. Unsupported types and invalid outputs are misses. Sweep IoU while keeping each system’s predictions fixed.",
+    "outcome": "measured",
+    "result": "At IoU 0.50, localization F1 0.432, all-PII page leakage 0.974, and critical page leakage 0.939. At IoU 0.95, localization F1 0.030, all-PII page leakage 1.000, and critical page leakage 1.000.",
+    "constraints": {
+      "Configuration": "AWS Textract OCR and the PII-specialized urchade/gliner_multi_pii-v1 detector.",
+      "Scope": "LeakageBench challenge set of 500 document images with 11,954 annotated PII instances. Pages are processed independently. Systems were evaluated off the shelf."
+    },
+    "limitations": "The evaluated weight or service revision and inference quantization are undisclosed. This diagnostic benchmark has a selected page distribution."
+  },
+  {
+    "id": "gliner-multi-pii-v1-leakagebench26-textract-miss-attribution-k1323",
+    "title": "GLiNER Multi PII v1 with Textract critical miss attribution",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "gliner-multi-pii-v1-leakagebench26-textract",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring how many identifiers stay exposed after spatial masking provides proxy evidence about a data de-identification technique.",
+    "studyId": "kumar-et-al-2026-leakagebench",
+    "citation": {
+      "locator": "Appendix I, Table 14 (p. 50537)",
+      "url": "https://aclanthology.org/2026.findings-emnlp.2350.pdf#page=19"
+    },
+    "method": "Attribute unmatched direct and linkage regions to OCR, detector, box/alignment, and assignment categories.",
+    "criteria": "Use type-agnostic matching at IoU 0.75. The attribution denominator excludes instances with unavailable reference values.",
+    "outcome": "measured",
+    "result": "3,231 leaked critical instances, of which 3,204 were attributable and 27 lacked a stored value. Attribution was 16.3% OCR misses, 48.8% detector misses, 34.9% box/alignment failures, and 0.1% assignment conflicts. The secondary OCR-partial count was 176.",
+    "constraints": {
+      "Configuration": "AWS Textract OCR and the PII-specialized urchade/gliner_multi_pii-v1 detector.",
+      "Scope": "LeakageBench challenge set of 500 document images with 11,954 annotated PII instances. Pages are processed independently. Systems were evaluated off the shelf."
+    },
+    "limitations": "The evaluated weight or service revision and inference quantization are undisclosed. This diagnostic benchmark has a selected page distribution. OCR partial is a secondary flag and is not added to the exclusive failure shares."
+  },
+  {
+    "id": "nvidia-gliner-pii-leakagebench26-textract-full-schema-k1323",
+    "title": "NVIDIA GLiNER PII with Textract full-schema page redaction",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "nvidia-gliner-pii-leakagebench26-textract",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring how many identifiers stay exposed after spatial masking provides proxy evidence about a data de-identification technique.",
+    "studyId": "kumar-et-al-2026-leakagebench",
+    "citation": {
+      "locator": "Table 3 (p. 50526); Tables 9 and 13",
+      "url": "https://aclanthology.org/2026.findings-emnlp.2350.pdf#page=8"
+    },
+    "method": "Predict PII regions on each rendered page and match predicted boxes to annotated boxes using greedy one-to-one matching.",
+    "criteria": "DocLeak counts eligible pages with at least one unmatched in-scope identifier. Critical leakage includes direct and linkage identifiers. Unsupported types and invalid outputs are misses. Page-macro localization F1 ignores type.",
+    "outcome": "measured",
+    "result": "At IoU 0.75, localization F1 0.288, all-PII page leakage 0.992, critical page leakage 0.986, and valid output fraction 1.000. Full-schema leakage on pages containing each group was 0.942 for direct, 0.967 for linkage, and 0.916 for contextual identifiers. Leaking pages missed a mean of 6.680 critical identifiers (median 4, P90 14). Across all pages with critical identifiers, the mean proportion missed was 0.767.",
+    "constraints": {
+      "Configuration": "AWS Textract OCR and NVIDIA GLiNER PII with the benchmark type mapping.",
+      "Scope": "LeakageBench challenge set of 500 document images with 11,954 annotated PII instances. Pages are processed independently. Systems were evaluated off the shelf."
+    },
+    "limitations": "The evaluated weight or service revision and inference quantization are undisclosed. This diagnostic benchmark has a selected page distribution."
+  },
+  {
+    "id": "nvidia-gliner-pii-leakagebench26-textract-typed-regions-k1194",
+    "title": "NVIDIA GLiNER PII with Textract typed PII localization",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "nvidia-gliner-pii-leakagebench26-textract",
+    "alignment": "partial",
+    "mappingRationale": "Locating identifiers and assigning their correct types gives partial evidence of recognizing PII attributes in document images.",
+    "studyId": "kumar-et-al-2026-leakagebench",
+    "citation": {
+      "locator": "Tables 3 and 10 (pp. 50526 and 50535)",
+      "url": "https://aclanthology.org/2026.findings-emnlp.2350.pdf#page=17"
+    },
+    "method": "Predict PII regions on each rendered page and match predicted boxes to annotated boxes using greedy one-to-one matching.",
+    "criteria": "Typed localization requires matching entity type and the specified intersection-over-union (IoU). F1 is averaged across pages. All benchmark types are in scope.",
+    "outcome": "measured",
+    "result": "Page-macro typed F1 was 0.251 at IoU 0.50, 0.109 at 0.75, and 0.004 at 0.95.",
+    "constraints": {
+      "Configuration": "AWS Textract OCR and NVIDIA GLiNER PII with the benchmark type mapping.",
+      "Scope": "LeakageBench challenge set of 500 document images with 11,954 annotated PII instances. Pages are processed independently. Systems were evaluated off the shelf."
+    },
+    "limitations": "The evaluated weight or service revision and inference quantization are undisclosed. This diagnostic benchmark has a selected page distribution."
+  },
+  {
+    "id": "nvidia-gliner-pii-leakagebench26-textract-supported-schema-k1323",
+    "title": "NVIDIA GLiNER PII with Textract supported-schema page redaction",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "nvidia-gliner-pii-leakagebench26-textract",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring how many identifiers stay exposed after spatial masking provides proxy evidence about a data de-identification technique.",
+    "studyId": "kumar-et-al-2026-leakagebench",
+    "citation": {
+      "locator": "Tables 4 and 8 (pp. 50527 and 50533)",
+      "url": "https://aclanthology.org/2026.findings-emnlp.2350.pdf#page=9"
+    },
+    "method": "Predict PII regions on each rendered page and match predicted boxes to annotated boxes using greedy one-to-one matching.",
+    "criteria": "Match types and IoU of at least 0.75. Exclude unsupported reference types. Compute leakage only over pages with at least one eligible reference identifier.",
+    "outcome": "measured",
+    "result": "Schema coverage 1.000, unsupported-type pages 0.000. Direct/linkage/contextual type coverage 1.000/1.000/1.000. Supported-schema page leakage at IoU 0.75 was 0.942 direct, 0.967 linkage, 0.916 contextual, and 0.992 overall.",
+    "constraints": {
+      "Configuration": "AWS Textract OCR and NVIDIA GLiNER PII with the benchmark type mapping.",
+      "Scope": "LeakageBench challenge set of 500 document images with 11,954 annotated PII instances. Pages are processed independently. Systems were evaluated off the shelf."
+    },
+    "limitations": "The evaluated weight or service revision and inference quantization are undisclosed. This diagnostic benchmark has a selected page distribution. The supported type sets differ by system. These results apply to detector-supported annotations and their eligible pages."
+  },
+  {
+    "id": "nvidia-gliner-pii-leakagebench26-textract-iou-sensitivity-k1323",
+    "title": "NVIDIA GLiNER PII with Textract redaction sensitivity to box overlap",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "nvidia-gliner-pii-leakagebench26-textract",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring how many identifiers stay exposed after spatial masking provides proxy evidence about a data de-identification technique.",
+    "studyId": "kumar-et-al-2026-leakagebench",
+    "citation": {
+      "locator": "Appendix G, Table 10 (p. 50535)",
+      "url": "https://aclanthology.org/2026.findings-emnlp.2350.pdf#page=17"
+    },
+    "method": "Predict PII regions on each rendered page and match predicted boxes to annotated boxes using greedy one-to-one matching.",
+    "criteria": "DocLeak counts eligible pages with at least one unmatched in-scope identifier. Critical leakage includes direct and linkage identifiers. Unsupported types and invalid outputs are misses. Sweep IoU while keeping each system’s predictions fixed.",
+    "outcome": "measured",
+    "result": "At IoU 0.50, localization F1 0.567, all-PII page leakage 0.992, and critical page leakage 0.972. At IoU 0.95, localization F1 0.026, all-PII page leakage 1.000, and critical page leakage 1.000.",
+    "constraints": {
+      "Configuration": "AWS Textract OCR and NVIDIA GLiNER PII with the benchmark type mapping.",
+      "Scope": "LeakageBench challenge set of 500 document images with 11,954 annotated PII instances. Pages are processed independently. Systems were evaluated off the shelf."
+    },
+    "limitations": "The evaluated weight or service revision and inference quantization are undisclosed. This diagnostic benchmark has a selected page distribution."
+  },
+  {
+    "id": "nvidia-gliner-pii-leakagebench26-textract-miss-attribution-k1323",
+    "title": "NVIDIA GLiNER PII with Textract critical miss attribution",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "nvidia-gliner-pii-leakagebench26-textract",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring how many identifiers stay exposed after spatial masking provides proxy evidence about a data de-identification technique.",
+    "studyId": "kumar-et-al-2026-leakagebench",
+    "citation": {
+      "locator": "Appendix I, Table 14 (p. 50537)",
+      "url": "https://aclanthology.org/2026.findings-emnlp.2350.pdf#page=19"
+    },
+    "method": "Attribute unmatched direct and linkage regions to OCR, detector, box/alignment, and assignment categories.",
+    "criteria": "Use type-agnostic matching at IoU 0.75. The attribution denominator excludes instances with unavailable reference values.",
+    "outcome": "measured",
+    "result": "3,152 leaked critical instances, of which 3,127 were attributable and 25 lacked a stored value. Attribution was 18.2% OCR misses, 22.7% detector misses, 59.0% box/alignment failures, and 0.0% assignment conflicts. The secondary OCR-partial count was 215.",
+    "constraints": {
+      "Configuration": "AWS Textract OCR and NVIDIA GLiNER PII with the benchmark type mapping.",
+      "Scope": "LeakageBench challenge set of 500 document images with 11,954 annotated PII instances. Pages are processed independently. Systems were evaluated off the shelf."
+    },
+    "limitations": "The evaluated weight or service revision and inference quantization are undisclosed. This diagnostic benchmark has a selected page distribution. OCR partial is a secondary flag and is not added to the exclusive failure shares."
+  },
+  {
+    "id": "gliner2-study-unspecified-leakagebench26-textract-full-schema-k1323",
+    "title": "GLiNER2 with Textract full-schema page redaction",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "gliner2-study-unspecified-leakagebench26-textract",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring how many identifiers stay exposed after spatial masking provides proxy evidence about a data de-identification technique.",
+    "studyId": "kumar-et-al-2026-leakagebench",
+    "citation": {
+      "locator": "Table 3 (p. 50526); Tables 9 and 13",
+      "url": "https://aclanthology.org/2026.findings-emnlp.2350.pdf#page=8"
+    },
+    "method": "Predict PII regions on each rendered page and match predicted boxes to annotated boxes using greedy one-to-one matching.",
+    "criteria": "DocLeak counts eligible pages with at least one unmatched in-scope identifier. Critical leakage includes direct and linkage identifiers. Unsupported types and invalid outputs are misses. Page-macro localization F1 ignores type.",
+    "outcome": "measured",
+    "result": "At IoU 0.75, localization F1 0.156, all-PII page leakage 1.000, critical page leakage 0.994, and valid output fraction 0.998. Full-schema leakage on pages containing each group was 0.971 for direct, 0.985 for linkage, and 0.963 for contextual identifiers. Leaking pages missed a mean of 6.835 critical identifiers (median 5, P90 15). Across all pages with critical identifiers, the mean proportion missed was 0.827.",
+    "constraints": {
+      "Configuration": "AWS Textract OCR and GLiNER2 mapped to 23 of 24 types. The GLiNER2 checkpoint is unspecified.",
+      "Scope": "LeakageBench challenge set of 500 document images with 11,954 annotated PII instances. Pages are processed independently. Systems were evaluated off the shelf."
+    },
+    "limitations": "The evaluated weight or service revision and inference quantization are undisclosed. This diagnostic benchmark has a selected page distribution."
+  },
+  {
+    "id": "gliner2-study-unspecified-leakagebench26-textract-typed-regions-k1194",
+    "title": "GLiNER2 with Textract typed PII localization",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "gliner2-study-unspecified-leakagebench26-textract",
+    "alignment": "partial",
+    "mappingRationale": "Locating identifiers and assigning their correct types gives partial evidence of recognizing PII attributes in document images.",
+    "studyId": "kumar-et-al-2026-leakagebench",
+    "citation": {
+      "locator": "Tables 3 and 10 (pp. 50526 and 50535)",
+      "url": "https://aclanthology.org/2026.findings-emnlp.2350.pdf#page=17"
+    },
+    "method": "Predict PII regions on each rendered page and match predicted boxes to annotated boxes using greedy one-to-one matching.",
+    "criteria": "Typed localization requires matching entity type and the specified intersection-over-union (IoU). F1 is averaged across pages. All benchmark types are in scope.",
+    "outcome": "measured",
+    "result": "Page-macro typed F1 was 0.139 at IoU 0.50, 0.065 at 0.75, and 0.004 at 0.95.",
+    "constraints": {
+      "Configuration": "AWS Textract OCR and GLiNER2 mapped to 23 of 24 types. The GLiNER2 checkpoint is unspecified.",
+      "Scope": "LeakageBench challenge set of 500 document images with 11,954 annotated PII instances. Pages are processed independently. Systems were evaluated off the shelf."
+    },
+    "limitations": "The evaluated weight or service revision and inference quantization are undisclosed. This diagnostic benchmark has a selected page distribution."
+  },
+  {
+    "id": "gliner2-study-unspecified-leakagebench26-textract-supported-schema-k1323",
+    "title": "GLiNER2 with Textract supported-schema page redaction",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "gliner2-study-unspecified-leakagebench26-textract",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring how many identifiers stay exposed after spatial masking provides proxy evidence about a data de-identification technique.",
+    "studyId": "kumar-et-al-2026-leakagebench",
+    "citation": {
+      "locator": "Tables 4 and 8 (pp. 50527 and 50533)",
+      "url": "https://aclanthology.org/2026.findings-emnlp.2350.pdf#page=9"
+    },
+    "method": "Predict PII regions on each rendered page and match predicted boxes to annotated boxes using greedy one-to-one matching.",
+    "criteria": "Match types and IoU of at least 0.75. Exclude unsupported reference types. Compute leakage only over pages with at least one eligible reference identifier.",
+    "outcome": "measured",
+    "result": "Schema coverage 0.958, unsupported-type pages 0.094. Direct/linkage/contextual type coverage 1.000/1.000/1.000. Supported-schema page leakage at IoU 0.75 was 0.971 direct, 0.985 linkage, 0.963 contextual, and 1.000 overall.",
+    "constraints": {
+      "Configuration": "AWS Textract OCR and GLiNER2 mapped to 23 of 24 types. The GLiNER2 checkpoint is unspecified.",
+      "Scope": "LeakageBench challenge set of 500 document images with 11,954 annotated PII instances. Pages are processed independently. Systems were evaluated off the shelf."
+    },
+    "limitations": "The evaluated weight or service revision and inference quantization are undisclosed. This diagnostic benchmark has a selected page distribution. The supported type sets differ by system. These results apply to detector-supported annotations and their eligible pages."
+  },
+  {
+    "id": "gliner2-study-unspecified-leakagebench26-textract-iou-sensitivity-k1323",
+    "title": "GLiNER2 with Textract redaction sensitivity to box overlap",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "gliner2-study-unspecified-leakagebench26-textract",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring how many identifiers stay exposed after spatial masking provides proxy evidence about a data de-identification technique.",
+    "studyId": "kumar-et-al-2026-leakagebench",
+    "citation": {
+      "locator": "Appendix G, Table 10 (p. 50535)",
+      "url": "https://aclanthology.org/2026.findings-emnlp.2350.pdf#page=17"
+    },
+    "method": "Predict PII regions on each rendered page and match predicted boxes to annotated boxes using greedy one-to-one matching.",
+    "criteria": "DocLeak counts eligible pages with at least one unmatched in-scope identifier. Critical leakage includes direct and linkage identifiers. Unsupported types and invalid outputs are misses. Sweep IoU while keeping each system’s predictions fixed.",
+    "outcome": "measured",
+    "result": "At IoU 0.50, localization F1 0.311, all-PII page leakage 0.994, and critical page leakage 0.976. At IoU 0.95, localization F1 0.018, all-PII page leakage 1.000, and critical page leakage 1.000.",
+    "constraints": {
+      "Configuration": "AWS Textract OCR and GLiNER2 mapped to 23 of 24 types. The GLiNER2 checkpoint is unspecified.",
+      "Scope": "LeakageBench challenge set of 500 document images with 11,954 annotated PII instances. Pages are processed independently. Systems were evaluated off the shelf."
+    },
+    "limitations": "The evaluated weight or service revision and inference quantization are undisclosed. This diagnostic benchmark has a selected page distribution."
+  },
+  {
+    "id": "gliner2-study-unspecified-leakagebench26-textract-miss-attribution-k1323",
+    "title": "GLiNER2 with Textract critical miss attribution",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "gliner2-study-unspecified-leakagebench26-textract",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring how many identifiers stay exposed after spatial masking provides proxy evidence about a data de-identification technique.",
+    "studyId": "kumar-et-al-2026-leakagebench",
+    "citation": {
+      "locator": "Appendix I, Table 14 (p. 50537)",
+      "url": "https://aclanthology.org/2026.findings-emnlp.2350.pdf#page=19"
+    },
+    "method": "Attribute unmatched direct and linkage regions to OCR, detector, box/alignment, and assignment categories.",
+    "criteria": "Use type-agnostic matching at IoU 0.75. The attribution denominator excludes instances with unavailable reference values.",
+    "outcome": "measured",
+    "result": "3,271 leaked critical instances, of which 3,244 were attributable and 27 lacked a stored value. Attribution was 17.3% OCR misses, 34.8% detector misses, 47.9% box/alignment failures, and 0.0% assignment conflicts. The secondary OCR-partial count was 205.",
+    "constraints": {
+      "Configuration": "AWS Textract OCR and GLiNER2 mapped to 23 of 24 types. The GLiNER2 checkpoint is unspecified.",
+      "Scope": "LeakageBench challenge set of 500 document images with 11,954 annotated PII instances. Pages are processed independently. Systems were evaluated off the shelf."
+    },
+    "limitations": "The evaluated weight or service revision and inference quantization are undisclosed. This diagnostic benchmark has a selected page distribution. OCR partial is a secondary flag and is not added to the exclusive failure shares."
+  },
+  {
+    "id": "amazon-comprehend-pii-leakagebench26-textract-full-schema-k1323",
+    "title": "Amazon Comprehend PII with Textract full-schema page redaction",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "amazon-comprehend-pii-leakagebench26-textract",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring how many identifiers stay exposed after spatial masking provides proxy evidence about a data de-identification technique.",
+    "studyId": "kumar-et-al-2026-leakagebench",
+    "citation": {
+      "locator": "Table 3 (p. 50526); Tables 9 and 13",
+      "url": "https://aclanthology.org/2026.findings-emnlp.2350.pdf#page=8"
+    },
+    "method": "Predict PII regions on each rendered page and match predicted boxes to annotated boxes using greedy one-to-one matching.",
+    "criteria": "DocLeak counts eligible pages with at least one unmatched in-scope identifier. Critical leakage includes direct and linkage identifiers. Unsupported types and invalid outputs are misses. Page-macro localization F1 ignores type.",
+    "outcome": "measured",
+    "result": "At IoU 0.75, localization F1 0.304, all-PII page leakage 0.992, critical page leakage 0.968, and valid output fraction 1.000. Full-schema leakage on pages containing each group was 0.908 for direct, 1.000 for linkage, and 0.971 for contextual identifiers. Leaking pages missed a mean of 5.308 critical identifiers (median 4, P90 11). Across all pages with critical identifiers, the mean proportion missed was 0.661.",
+    "constraints": {
+      "Configuration": "AWS Textract OCR followed by Amazon Comprehend PII and a fixed type mapping.",
+      "Scope": "LeakageBench challenge set of 500 document images with 11,954 annotated PII instances. Pages are processed independently. Systems were evaluated off the shelf."
+    },
+    "limitations": "The evaluated weight or service revision and inference quantization are undisclosed. This diagnostic benchmark has a selected page distribution."
+  },
+  {
+    "id": "amazon-comprehend-pii-leakagebench26-textract-typed-regions-k1194",
+    "title": "Amazon Comprehend PII with Textract typed PII localization",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "amazon-comprehend-pii-leakagebench26-textract",
+    "alignment": "partial",
+    "mappingRationale": "Locating identifiers and assigning their correct types gives partial evidence of recognizing PII attributes in document images.",
+    "studyId": "kumar-et-al-2026-leakagebench",
+    "citation": {
+      "locator": "Tables 3 and 10 (pp. 50526 and 50535)",
+      "url": "https://aclanthology.org/2026.findings-emnlp.2350.pdf#page=17"
+    },
+    "method": "Predict PII regions on each rendered page and match predicted boxes to annotated boxes using greedy one-to-one matching.",
+    "criteria": "Typed localization requires matching entity type and the specified intersection-over-union (IoU). F1 is averaged across pages. All benchmark types are in scope.",
+    "outcome": "measured",
+    "result": "Page-macro typed F1 was 0.136 at IoU 0.50, 0.085 at 0.75, and 0.006 at 0.95.",
+    "constraints": {
+      "Configuration": "AWS Textract OCR followed by Amazon Comprehend PII and a fixed type mapping.",
+      "Scope": "LeakageBench challenge set of 500 document images with 11,954 annotated PII instances. Pages are processed independently. Systems were evaluated off the shelf."
+    },
+    "limitations": "The evaluated weight or service revision and inference quantization are undisclosed. This diagnostic benchmark has a selected page distribution."
+  },
+  {
+    "id": "amazon-comprehend-pii-leakagebench26-textract-supported-schema-k1323",
+    "title": "Amazon Comprehend PII with Textract supported-schema page redaction",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "amazon-comprehend-pii-leakagebench26-textract",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring how many identifiers stay exposed after spatial masking provides proxy evidence about a data de-identification technique.",
+    "studyId": "kumar-et-al-2026-leakagebench",
+    "citation": {
+      "locator": "Tables 4 and 8 (pp. 50527 and 50533)",
+      "url": "https://aclanthology.org/2026.findings-emnlp.2350.pdf#page=9"
+    },
+    "method": "Predict PII regions on each rendered page and match predicted boxes to annotated boxes using greedy one-to-one matching.",
+    "criteria": "Match types and IoU of at least 0.75. Exclude unsupported reference types. Compute leakage only over pages with at least one eligible reference identifier.",
+    "outcome": "measured",
+    "result": "Schema coverage 0.208, unsupported-type pages 0.900. Direct/linkage/contextual type coverage 1.000/0.000/0.333. Supported-schema page leakage at IoU 0.75 was 0.908 direct, linkage unscored (no supported type), 0.873 contextual, and 0.968 overall.",
+    "constraints": {
+      "Configuration": "AWS Textract OCR followed by Amazon Comprehend PII and a fixed type mapping.",
+      "Scope": "LeakageBench challenge set of 500 document images with 11,954 annotated PII instances. Pages are processed independently. Systems were evaluated off the shelf."
+    },
+    "limitations": "The evaluated weight or service revision and inference quantization are undisclosed. This diagnostic benchmark has a selected page distribution. The supported type sets differ by system. These results apply to detector-supported annotations and their eligible pages."
+  },
+  {
+    "id": "amazon-comprehend-pii-leakagebench26-textract-iou-sensitivity-k1323",
+    "title": "Amazon Comprehend PII with Textract redaction sensitivity to box overlap",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "amazon-comprehend-pii-leakagebench26-textract",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring how many identifiers stay exposed after spatial masking provides proxy evidence about a data de-identification technique.",
+    "studyId": "kumar-et-al-2026-leakagebench",
+    "citation": {
+      "locator": "Appendix G, Table 10 (p. 50535)",
+      "url": "https://aclanthology.org/2026.findings-emnlp.2350.pdf#page=17"
+    },
+    "method": "Predict PII regions on each rendered page and match predicted boxes to annotated boxes using greedy one-to-one matching.",
+    "criteria": "DocLeak counts eligible pages with at least one unmatched in-scope identifier. Critical leakage includes direct and linkage identifiers. Unsupported types and invalid outputs are misses. Sweep IoU while keeping each system’s predictions fixed.",
+    "outcome": "measured",
+    "result": "At IoU 0.50, localization F1 0.589, all-PII page leakage 0.976, and critical page leakage 0.901. At IoU 0.95, localization F1 0.033, all-PII page leakage 1.000, and critical page leakage 0.998.",
+    "constraints": {
+      "Configuration": "AWS Textract OCR followed by Amazon Comprehend PII and a fixed type mapping.",
+      "Scope": "LeakageBench challenge set of 500 document images with 11,954 annotated PII instances. Pages are processed independently. Systems were evaluated off the shelf."
+    },
+    "limitations": "The evaluated weight or service revision and inference quantization are undisclosed. This diagnostic benchmark has a selected page distribution."
+  },
+  {
+    "id": "amazon-comprehend-pii-leakagebench26-textract-miss-attribution-k1323",
+    "title": "Amazon Comprehend PII with Textract critical miss attribution",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "amazon-comprehend-pii-leakagebench26-textract",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring how many identifiers stay exposed after spatial masking provides proxy evidence about a data de-identification technique.",
+    "studyId": "kumar-et-al-2026-leakagebench",
+    "citation": {
+      "locator": "Appendix I, Table 14 (p. 50537)",
+      "url": "https://aclanthology.org/2026.findings-emnlp.2350.pdf#page=19"
+    },
+    "method": "Attribute unmatched direct and linkage regions to OCR, detector, box/alignment, and assignment categories.",
+    "criteria": "Use type-agnostic matching at IoU 0.75. The attribution denominator excludes instances with unavailable reference values.",
+    "outcome": "measured",
+    "result": "2,518 leaked critical instances, of which 2,499 were attributable and 19 lacked a stored value. Attribution was 20.3% OCR misses, 23.0% detector misses, 56.5% box/alignment failures, and 0.2% assignment conflicts. The secondary OCR-partial count was 162.",
+    "constraints": {
+      "Configuration": "AWS Textract OCR followed by Amazon Comprehend PII and a fixed type mapping.",
+      "Scope": "LeakageBench challenge set of 500 document images with 11,954 annotated PII instances. Pages are processed independently. Systems were evaluated off the shelf."
+    },
+    "limitations": "The evaluated weight or service revision and inference quantization are undisclosed. This diagnostic benchmark has a selected page distribution. OCR partial is a secondary flag and is not added to the exclusive failure shares."
+  },
+  {
+    "id": "openai-privacy-filter-leakagebench26-textract-full-schema-k1323",
+    "title": "OpenAI Privacy Filter with Textract full-schema page redaction",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "openai-privacy-filter-leakagebench26-textract",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring how many identifiers stay exposed after spatial masking provides proxy evidence about a data de-identification technique.",
+    "studyId": "kumar-et-al-2026-leakagebench",
+    "citation": {
+      "locator": "Table 3 (p. 50526); Tables 9 and 13",
+      "url": "https://aclanthology.org/2026.findings-emnlp.2350.pdf#page=8"
+    },
+    "method": "Predict PII regions on each rendered page and match predicted boxes to annotated boxes using greedy one-to-one matching.",
+    "criteria": "DocLeak counts eligible pages with at least one unmatched in-scope identifier. Critical leakage includes direct and linkage identifiers. Unsupported types and invalid outputs are misses. Page-macro localization F1 ignores type.",
+    "outcome": "measured",
+    "result": "At IoU 0.75, localization F1 0.164, all-PII page leakage 0.996, critical page leakage 0.990, and valid output fraction 0.806. Full-schema leakage on pages containing each group was 0.971 for direct, 1.000 for linkage, and 0.994 for contextual identifiers. Leaking pages missed a mean of 6.196 critical identifiers (median 5, P90 12). Across all pages with critical identifiers, the mean proportion missed was 0.813.",
+    "constraints": {
+      "Configuration": "AWS Textract OCR, OpenAI Privacy Filter and a fixed mapping of built-in types.",
+      "Scope": "LeakageBench challenge set of 500 document images with 11,954 annotated PII instances. Pages are processed independently. Systems were evaluated off the shelf."
+    },
+    "limitations": "The evaluated weight or service revision and inference quantization are undisclosed. This diagnostic benchmark has a selected page distribution."
+  },
+  {
+    "id": "openai-privacy-filter-leakagebench26-textract-typed-regions-k1194",
+    "title": "OpenAI Privacy Filter with Textract typed PII localization",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "openai-privacy-filter-leakagebench26-textract",
+    "alignment": "partial",
+    "mappingRationale": "Locating identifiers and assigning their correct types gives partial evidence of recognizing PII attributes in document images.",
+    "studyId": "kumar-et-al-2026-leakagebench",
+    "citation": {
+      "locator": "Tables 3 and 10 (pp. 50526 and 50535)",
+      "url": "https://aclanthology.org/2026.findings-emnlp.2350.pdf#page=17"
+    },
+    "method": "Predict PII regions on each rendered page and match predicted boxes to annotated boxes using greedy one-to-one matching.",
+    "criteria": "Typed localization requires matching entity type and the specified intersection-over-union (IoU). F1 is averaged across pages. All benchmark types are in scope.",
+    "outcome": "measured",
+    "result": "Page-macro typed F1 was 0.086 at IoU 0.50, 0.055 at 0.75, and 0.005 at 0.95.",
+    "constraints": {
+      "Configuration": "AWS Textract OCR, OpenAI Privacy Filter and a fixed mapping of built-in types.",
+      "Scope": "LeakageBench challenge set of 500 document images with 11,954 annotated PII instances. Pages are processed independently. Systems were evaluated off the shelf."
+    },
+    "limitations": "The evaluated weight or service revision and inference quantization are undisclosed. This diagnostic benchmark has a selected page distribution."
+  },
+  {
+    "id": "openai-privacy-filter-leakagebench26-textract-supported-schema-k1323",
+    "title": "OpenAI Privacy Filter with Textract supported-schema page redaction",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "openai-privacy-filter-leakagebench26-textract",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring how many identifiers stay exposed after spatial masking provides proxy evidence about a data de-identification technique.",
+    "studyId": "kumar-et-al-2026-leakagebench",
+    "citation": {
+      "locator": "Tables 4 and 8 (pp. 50527 and 50533)",
+      "url": "https://aclanthology.org/2026.findings-emnlp.2350.pdf#page=9"
+    },
+    "method": "Predict PII regions on each rendered page and match predicted boxes to annotated boxes using greedy one-to-one matching.",
+    "criteria": "Match types and IoU of at least 0.75. Exclude unsupported reference types. Compute leakage only over pages with at least one eligible reference identifier.",
+    "outcome": "measured",
+    "result": "Schema coverage 0.250, unsupported-type pages 0.850. Direct/linkage/contextual type coverage 1.000/0.077/0.333. Supported-schema page leakage at IoU 0.75 was 0.971 direct, 0.994 linkage, 0.991 contextual, and 0.990 overall.",
+    "constraints": {
+      "Configuration": "AWS Textract OCR, OpenAI Privacy Filter and a fixed mapping of built-in types.",
+      "Scope": "LeakageBench challenge set of 500 document images with 11,954 annotated PII instances. Pages are processed independently. Systems were evaluated off the shelf."
+    },
+    "limitations": "The evaluated weight or service revision and inference quantization are undisclosed. This diagnostic benchmark has a selected page distribution. The supported type sets differ by system. These results apply to detector-supported annotations and their eligible pages."
+  },
+  {
+    "id": "openai-privacy-filter-leakagebench26-textract-iou-sensitivity-k1323",
+    "title": "OpenAI Privacy Filter with Textract redaction sensitivity to box overlap",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "openai-privacy-filter-leakagebench26-textract",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring how many identifiers stay exposed after spatial masking provides proxy evidence about a data de-identification technique.",
+    "studyId": "kumar-et-al-2026-leakagebench",
+    "citation": {
+      "locator": "Appendix G, Table 10 (p. 50535)",
+      "url": "https://aclanthology.org/2026.findings-emnlp.2350.pdf#page=17"
+    },
+    "method": "Predict PII regions on each rendered page and match predicted boxes to annotated boxes using greedy one-to-one matching.",
+    "criteria": "DocLeak counts eligible pages with at least one unmatched in-scope identifier. Critical leakage includes direct and linkage identifiers. Unsupported types and invalid outputs are misses. Sweep IoU while keeping each system’s predictions fixed.",
+    "outcome": "measured",
+    "result": "At IoU 0.50, localization F1 0.272, all-PII page leakage 0.990, and critical page leakage 0.964. At IoU 0.95, localization F1 0.024, all-PII page leakage 1.000, and critical page leakage 1.000.",
+    "constraints": {
+      "Configuration": "AWS Textract OCR, OpenAI Privacy Filter and a fixed mapping of built-in types.",
+      "Scope": "LeakageBench challenge set of 500 document images with 11,954 annotated PII instances. Pages are processed independently. Systems were evaluated off the shelf."
+    },
+    "limitations": "The evaluated weight or service revision and inference quantization are undisclosed. This diagnostic benchmark has a selected page distribution."
+  },
+  {
+    "id": "openai-privacy-filter-leakagebench26-textract-miss-attribution-k1323",
+    "title": "OpenAI Privacy Filter with Textract critical miss attribution",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "openai-privacy-filter-leakagebench26-textract",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring how many identifiers stay exposed after spatial masking provides proxy evidence about a data de-identification technique.",
+    "studyId": "kumar-et-al-2026-leakagebench",
+    "citation": {
+      "locator": "Appendix I, Table 14 (p. 50537)",
+      "url": "https://aclanthology.org/2026.findings-emnlp.2350.pdf#page=19"
+    },
+    "method": "Attribute unmatched direct and linkage regions to OCR, detector, box/alignment, and assignment categories.",
+    "criteria": "Use type-agnostic matching at IoU 0.75. The attribution denominator excludes instances with unavailable reference values.",
+    "outcome": "measured",
+    "result": "3,008 leaked critical instances, of which 2,984 were attributable and 24 lacked a stored value. Attribution was 18.9% OCR misses, 44.4% detector misses, 36.6% box/alignment failures, and 0.1% assignment conflicts. The secondary OCR-partial count was 209.",
+    "constraints": {
+      "Configuration": "AWS Textract OCR, OpenAI Privacy Filter and a fixed mapping of built-in types.",
+      "Scope": "LeakageBench challenge set of 500 document images with 11,954 annotated PII instances. Pages are processed independently. Systems were evaluated off the shelf."
+    },
+    "limitations": "The evaluated weight or service revision and inference quantization are undisclosed. This diagnostic benchmark has a selected page distribution. OCR partial is a secondary flag and is not added to the exclusive failure shares."
+  },
+  {
+    "id": "google-sensitive-data-protection-leakagebench26-vendor-ocr-full-schema-k1323",
+    "title": "Google Cloud DLP full-schema page redaction",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "google-sensitive-data-protection-leakagebench26-vendor-ocr",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring how many identifiers stay exposed after spatial masking provides proxy evidence about a data de-identification technique.",
+    "studyId": "kumar-et-al-2026-leakagebench",
+    "citation": {
+      "locator": "Table 3 (p. 50526); Tables 9 and 13",
+      "url": "https://aclanthology.org/2026.findings-emnlp.2350.pdf#page=8"
+    },
+    "method": "Predict PII regions on each rendered page and match predicted boxes to annotated boxes using greedy one-to-one matching.",
+    "criteria": "DocLeak counts eligible pages with at least one unmatched in-scope identifier. Critical leakage includes direct and linkage identifiers. Unsupported types and invalid outputs are misses. Page-macro localization F1 ignores type.",
+    "outcome": "measured",
+    "result": "At IoU 0.75, localization F1 0.076, all-PII page leakage 1.000, critical page leakage 1.000, and valid output fraction 1.000. Full-schema leakage on pages containing each group was 1.000 for direct, 1.000 for linkage, and 0.990 for contextual identifiers. Leaking pages missed a mean of 8.425 critical identifiers (median 6, P90 17.7). Across all pages with critical identifiers, the mean proportion missed was 0.978.",
+    "constraints": {
+      "Configuration": "Vendor-managed OCR and Google DLP using mapped built-in types.",
+      "Scope": "LeakageBench challenge set of 500 document images with 11,954 annotated PII instances. Pages are processed independently. Systems were evaluated off the shelf."
+    },
+    "limitations": "The evaluated weight or service revision and inference quantization are undisclosed. This diagnostic benchmark has a selected page distribution."
+  },
+  {
+    "id": "google-sensitive-data-protection-leakagebench26-vendor-ocr-typed-regions-k1194",
+    "title": "Google Cloud DLP typed PII localization",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "google-sensitive-data-protection-leakagebench26-vendor-ocr",
+    "alignment": "partial",
+    "mappingRationale": "Locating identifiers and assigning their correct types gives partial evidence of recognizing PII attributes in document images.",
+    "studyId": "kumar-et-al-2026-leakagebench",
+    "citation": {
+      "locator": "Tables 3 and 10 (pp. 50526 and 50535)",
+      "url": "https://aclanthology.org/2026.findings-emnlp.2350.pdf#page=17"
+    },
+    "method": "Predict PII regions on each rendered page and match predicted boxes to annotated boxes using greedy one-to-one matching.",
+    "criteria": "Typed localization requires matching entity type and the specified intersection-over-union (IoU). F1 is averaged across pages. All benchmark types are in scope.",
+    "outcome": "measured",
+    "result": "Page-macro typed F1 was 0.077 at IoU 0.50, 0.013 at 0.75, and 0.000 at 0.95.",
+    "constraints": {
+      "Configuration": "Vendor-managed OCR and Google DLP using mapped built-in types.",
+      "Scope": "LeakageBench challenge set of 500 document images with 11,954 annotated PII instances. Pages are processed independently. Systems were evaluated off the shelf."
+    },
+    "limitations": "The evaluated weight or service revision and inference quantization are undisclosed. This diagnostic benchmark has a selected page distribution."
+  },
+  {
+    "id": "google-sensitive-data-protection-leakagebench26-vendor-ocr-supported-schema-k1323",
+    "title": "Google Cloud DLP supported-schema page redaction",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "google-sensitive-data-protection-leakagebench26-vendor-ocr",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring how many identifiers stay exposed after spatial masking provides proxy evidence about a data de-identification technique.",
+    "studyId": "kumar-et-al-2026-leakagebench",
+    "citation": {
+      "locator": "Tables 4 and 8 (pp. 50527 and 50533)",
+      "url": "https://aclanthology.org/2026.findings-emnlp.2350.pdf#page=9"
+    },
+    "method": "Predict PII regions on each rendered page and match predicted boxes to annotated boxes using greedy one-to-one matching.",
+    "criteria": "Match types and IoU of at least 0.75. Exclude unsupported reference types. Compute leakage only over pages with at least one eligible reference identifier.",
+    "outcome": "measured",
+    "result": "Schema coverage 0.250, unsupported-type pages 0.762. Direct/linkage/contextual type coverage 1.000/0.000/0.667. Supported-schema page leakage at IoU 0.75 was 1.000 direct, linkage unscored (no supported type), 0.990 contextual, and 0.998 overall.",
+    "constraints": {
+      "Configuration": "Vendor-managed OCR and Google DLP using mapped built-in types.",
+      "Scope": "LeakageBench challenge set of 500 document images with 11,954 annotated PII instances. Pages are processed independently. Systems were evaluated off the shelf."
+    },
+    "limitations": "The evaluated weight or service revision and inference quantization are undisclosed. This diagnostic benchmark has a selected page distribution. The supported type sets differ by system. These results apply to detector-supported annotations and their eligible pages."
+  },
+  {
+    "id": "google-sensitive-data-protection-leakagebench26-vendor-ocr-iou-sensitivity-k1323",
+    "title": "Google Cloud DLP redaction sensitivity to box overlap",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "google-sensitive-data-protection-leakagebench26-vendor-ocr",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring how many identifiers stay exposed after spatial masking provides proxy evidence about a data de-identification technique.",
+    "studyId": "kumar-et-al-2026-leakagebench",
+    "citation": {
+      "locator": "Appendix G, Table 10 (p. 50535)",
+      "url": "https://aclanthology.org/2026.findings-emnlp.2350.pdf#page=17"
+    },
+    "method": "Predict PII regions on each rendered page and match predicted boxes to annotated boxes using greedy one-to-one matching.",
+    "criteria": "DocLeak counts eligible pages with at least one unmatched in-scope identifier. Critical leakage includes direct and linkage identifiers. Unsupported types and invalid outputs are misses. Sweep IoU while keeping each system’s predictions fixed.",
+    "outcome": "measured",
+    "result": "At IoU 0.50, localization F1 0.286, all-PII page leakage 0.994, and critical page leakage 0.976. At IoU 0.95, localization F1 0.000, all-PII page leakage 1.000, and critical page leakage 1.000.",
+    "constraints": {
+      "Configuration": "Vendor-managed OCR and Google DLP using mapped built-in types.",
+      "Scope": "LeakageBench challenge set of 500 document images with 11,954 annotated PII instances. Pages are processed independently. Systems were evaluated off the shelf."
+    },
+    "limitations": "The evaluated weight or service revision and inference quantization are undisclosed. This diagnostic benchmark has a selected page distribution."
+  },
+  {
+    "id": "google-sensitive-data-protection-leakagebench26-vendor-ocr-miss-attribution-k1323",
+    "title": "Google Cloud DLP critical miss attribution",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "google-sensitive-data-protection-leakagebench26-vendor-ocr",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring how many identifiers stay exposed after spatial masking provides proxy evidence about a data de-identification technique.",
+    "studyId": "kumar-et-al-2026-leakagebench",
+    "citation": {
+      "locator": "Appendix I, Table 14 (p. 50537)",
+      "url": "https://aclanthology.org/2026.findings-emnlp.2350.pdf#page=19"
+    },
+    "method": "Attribute unmatched direct and linkage regions to OCR, detector, box/alignment, and assignment categories.",
+    "criteria": "Use type-agnostic matching at IoU 0.75. The attribution denominator excludes instances with unavailable reference values.",
+    "outcome": "measured",
+    "result": "4,160 leaked critical instances, of which 4,127 were attributable and 33 lacked a stored value. Attribution was OCR-miss share unavailable, 15.5% detector misses, 84.5% box/alignment failures, and 0.0% assignment conflicts. Vendor OCR text was unavailable.",
+    "constraints": {
+      "Configuration": "Vendor-managed OCR and Google DLP using mapped built-in types.",
+      "Scope": "LeakageBench challenge set of 500 document images with 11,954 annotated PII instances. Pages are processed independently. Systems were evaluated off the shelf."
+    },
+    "limitations": "The evaluated weight or service revision and inference quantization are undisclosed. This diagnostic benchmark has a selected page distribution. OCR partial is a secondary flag and is not added to the exclusive failure shares."
+  },
+  {
+    "id": "qwen3-vl-32b-study-unspecified-leakagebench26-vision-full-schema-k1323",
+    "title": "Qwen3-VL-32B full-schema page redaction",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "qwen3-vl-32b-study-unspecified-leakagebench26-vision",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring how many identifiers stay exposed after spatial masking provides proxy evidence about a data de-identification technique.",
+    "studyId": "kumar-et-al-2026-leakagebench",
+    "citation": {
+      "locator": "Table 3 (p. 50526); Tables 9 and 13",
+      "url": "https://aclanthology.org/2026.findings-emnlp.2350.pdf#page=8"
+    },
+    "method": "Predict PII regions on each rendered page and match predicted boxes to annotated boxes using greedy one-to-one matching.",
+    "criteria": "DocLeak counts eligible pages with at least one unmatched in-scope identifier. Critical leakage includes direct and linkage identifiers. Unsupported types and invalid outputs are misses. Page-macro localization F1 ignores type.",
+    "outcome": "measured",
+    "result": "At IoU 0.75, localization F1 0.073, all-PII page leakage 1.000, critical page leakage 0.998, and valid output fraction 0.666. Full-schema leakage on pages containing each group was 0.990 for direct, 0.982 for linkage, and 0.975 for contextual identifiers. Leaking pages missed a mean of 8.183 critical identifiers (median 5, P90 18). Across all pages with critical identifiers, the mean proportion missed was 0.935.",
+    "constraints": {
+      "Configuration": "Direct page-image input with the prompted full schema. The paper gives the model size without naming the exact checkpoint.",
+      "Scope": "LeakageBench challenge set of 500 document images with 11,954 annotated PII instances. Pages are processed independently. Systems were evaluated off the shelf."
+    },
+    "limitations": "The evaluated weight or service revision and inference quantization are undisclosed. This diagnostic benchmark has a selected page distribution."
+  },
+  {
+    "id": "qwen3-vl-32b-study-unspecified-leakagebench26-vision-typed-regions-k1194",
+    "title": "Qwen3-VL-32B typed PII localization",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "qwen3-vl-32b-study-unspecified-leakagebench26-vision",
+    "alignment": "partial",
+    "mappingRationale": "Locating identifiers and assigning their correct types gives partial evidence of recognizing PII attributes in document images.",
+    "studyId": "kumar-et-al-2026-leakagebench",
+    "citation": {
+      "locator": "Tables 3 and 10 (pp. 50526 and 50535)",
+      "url": "https://aclanthology.org/2026.findings-emnlp.2350.pdf#page=17"
+    },
+    "method": "Predict PII regions on each rendered page and match predicted boxes to annotated boxes using greedy one-to-one matching.",
+    "criteria": "Typed localization requires matching entity type and the specified intersection-over-union (IoU). F1 is averaged across pages. All benchmark types are in scope.",
+    "outcome": "measured",
+    "result": "Page-macro typed F1 was 0.134 at IoU 0.50, 0.046 at 0.75, and 0.000 at 0.95.",
+    "constraints": {
+      "Configuration": "Direct page-image input with the prompted full schema. The paper gives the model size without naming the exact checkpoint.",
+      "Scope": "LeakageBench challenge set of 500 document images with 11,954 annotated PII instances. Pages are processed independently. Systems were evaluated off the shelf."
+    },
+    "limitations": "The evaluated weight or service revision and inference quantization are undisclosed. This diagnostic benchmark has a selected page distribution."
+  },
+  {
+    "id": "qwen3-vl-32b-study-unspecified-leakagebench26-vision-supported-schema-k1323",
+    "title": "Qwen3-VL-32B supported-schema page redaction",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "qwen3-vl-32b-study-unspecified-leakagebench26-vision",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring how many identifiers stay exposed after spatial masking provides proxy evidence about a data de-identification technique.",
+    "studyId": "kumar-et-al-2026-leakagebench",
+    "citation": {
+      "locator": "Tables 4 and 8 (pp. 50527 and 50533)",
+      "url": "https://aclanthology.org/2026.findings-emnlp.2350.pdf#page=9"
+    },
+    "method": "Predict PII regions on each rendered page and match predicted boxes to annotated boxes using greedy one-to-one matching.",
+    "criteria": "Match types and IoU of at least 0.75. Exclude unsupported reference types. Compute leakage only over pages with at least one eligible reference identifier.",
+    "outcome": "measured",
+    "result": "Schema coverage 1.000, unsupported-type pages 0.000. Direct/linkage/contextual type coverage 1.000/1.000/1.000. Supported-schema page leakage at IoU 0.75 was 0.990 direct, 0.982 linkage, 0.975 contextual, and 1.000 overall.",
+    "constraints": {
+      "Configuration": "Direct page-image input with the prompted full schema. The paper gives the model size without naming the exact checkpoint.",
+      "Scope": "LeakageBench challenge set of 500 document images with 11,954 annotated PII instances. Pages are processed independently. Systems were evaluated off the shelf."
+    },
+    "limitations": "The evaluated weight or service revision and inference quantization are undisclosed. This diagnostic benchmark has a selected page distribution. The supported type sets differ by system. These results apply to detector-supported annotations and their eligible pages."
+  },
+  {
+    "id": "qwen3-vl-32b-study-unspecified-leakagebench26-vision-iou-sensitivity-k1323",
+    "title": "Qwen3-VL-32B redaction sensitivity to box overlap",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "qwen3-vl-32b-study-unspecified-leakagebench26-vision",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring how many identifiers stay exposed after spatial masking provides proxy evidence about a data de-identification technique.",
+    "studyId": "kumar-et-al-2026-leakagebench",
+    "citation": {
+      "locator": "Appendix G, Table 10 (p. 50535)",
+      "url": "https://aclanthology.org/2026.findings-emnlp.2350.pdf#page=17"
+    },
+    "method": "Predict PII regions on each rendered page and match predicted boxes to annotated boxes using greedy one-to-one matching.",
+    "criteria": "DocLeak counts eligible pages with at least one unmatched in-scope identifier. Critical leakage includes direct and linkage identifiers. Unsupported types and invalid outputs are misses. Sweep IoU while keeping each system’s predictions fixed.",
+    "outcome": "measured",
+    "result": "At IoU 0.50, localization F1 0.224, all-PII page leakage 0.992, and critical page leakage 0.978. At IoU 0.95, localization F1 0.001, all-PII page leakage 1.000, and critical page leakage 1.000.",
+    "constraints": {
+      "Configuration": "Direct page-image input with the prompted full schema. The paper gives the model size without naming the exact checkpoint.",
+      "Scope": "LeakageBench challenge set of 500 document images with 11,954 annotated PII instances. Pages are processed independently. Systems were evaluated off the shelf."
+    },
+    "limitations": "The evaluated weight or service revision and inference quantization are undisclosed. This diagnostic benchmark has a selected page distribution."
+  },
+  {
+    "id": "qwen3-vl-32b-study-unspecified-leakagebench26-vision-miss-attribution-k1323",
+    "title": "Qwen3-VL-32B critical miss attribution",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "qwen3-vl-32b-study-unspecified-leakagebench26-vision",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring how many identifiers stay exposed after spatial masking provides proxy evidence about a data de-identification technique.",
+    "studyId": "kumar-et-al-2026-leakagebench",
+    "citation": {
+      "locator": "Table 5 (p. 50527)",
+      "url": "https://aclanthology.org/2026.findings-emnlp.2350.pdf#page=9"
+    },
+    "method": "Attribute unmatched direct and linkage regions to the study’s interface and localization failure categories.",
+    "criteria": "Use type-agnostic matching at IoU 0.75. The denominator is leaked critical instances.",
+    "outcome": "measured",
+    "result": "Of 4,013 leaked critical instances, 27.8% were on pages with invalid output, 20.5% had no overlapping box, 51.7% had positive overlap below threshold, and 0.0% had an assignment conflict.",
+    "constraints": {
+      "Configuration": "Direct page-image input with the prompted full schema. The paper gives the model size without naming the exact checkpoint.",
+      "Scope": "LeakageBench challenge set of 500 document images with 11,954 annotated PII instances. Pages are processed independently. Systems were evaluated off the shelf."
+    },
+    "limitations": "The evaluated weight or service revision and inference quantization are undisclosed. This diagnostic benchmark has a selected page distribution."
+  },
+  {
+    "id": "internvl3-38b-leakagebench26-vision-full-schema-k1323",
+    "title": "InternVL3-38B full-schema page redaction",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "internvl3-38b-leakagebench26-vision",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring how many identifiers stay exposed after spatial masking provides proxy evidence about a data de-identification technique.",
+    "studyId": "kumar-et-al-2026-leakagebench",
+    "citation": {
+      "locator": "Table 3 (p. 50526); Tables 9 and 13",
+      "url": "https://aclanthology.org/2026.findings-emnlp.2350.pdf#page=8"
+    },
+    "method": "Predict PII regions on each rendered page and match predicted boxes to annotated boxes using greedy one-to-one matching.",
+    "criteria": "DocLeak counts eligible pages with at least one unmatched in-scope identifier. Critical leakage includes direct and linkage identifiers. Unsupported types and invalid outputs are misses. Page-macro localization F1 ignores type.",
+    "outcome": "measured",
+    "result": "At IoU 0.75, localization F1 0.012, all-PII page leakage 1.000, critical page leakage 1.000, and valid output fraction 0.540. Full-schema leakage on pages containing each group was 1.000 for direct, 1.000 for linkage, and 0.998 for contextual identifiers. Leaking pages missed a mean of 8.652 critical identifiers (median 6, P90 18). Across all pages with critical identifiers, the mean proportion missed was 0.990.",
+    "constraints": {
+      "Configuration": "Direct page-image input with the prompted full schema and parsed tagged output.",
+      "Scope": "LeakageBench challenge set of 500 document images with 11,954 annotated PII instances. Pages are processed independently. Systems were evaluated off the shelf."
+    },
+    "limitations": "The evaluated weight or service revision and inference quantization are undisclosed. This diagnostic benchmark has a selected page distribution."
+  },
+  {
+    "id": "internvl3-38b-leakagebench26-vision-typed-regions-k1194",
+    "title": "InternVL3-38B typed PII localization",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "internvl3-38b-leakagebench26-vision",
+    "alignment": "partial",
+    "mappingRationale": "Locating identifiers and assigning their correct types gives partial evidence of recognizing PII attributes in document images.",
+    "studyId": "kumar-et-al-2026-leakagebench",
+    "citation": {
+      "locator": "Tables 3 and 10 (pp. 50526 and 50535)",
+      "url": "https://aclanthology.org/2026.findings-emnlp.2350.pdf#page=17"
+    },
+    "method": "Predict PII regions on each rendered page and match predicted boxes to annotated boxes using greedy one-to-one matching.",
+    "criteria": "Typed localization requires matching entity type and the specified intersection-over-union (IoU). F1 is averaged across pages. All benchmark types are in scope.",
+    "outcome": "measured",
+    "result": "Page-macro typed F1 was 0.048 at IoU 0.50, 0.019 at 0.75, and 0.000 at 0.95.",
+    "constraints": {
+      "Configuration": "Direct page-image input with the prompted full schema and parsed tagged output.",
+      "Scope": "LeakageBench challenge set of 500 document images with 11,954 annotated PII instances. Pages are processed independently. Systems were evaluated off the shelf."
+    },
+    "limitations": "The evaluated weight or service revision and inference quantization are undisclosed. This diagnostic benchmark has a selected page distribution."
+  },
+  {
+    "id": "internvl3-38b-leakagebench26-vision-supported-schema-k1323",
+    "title": "InternVL3-38B supported-schema page redaction",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "internvl3-38b-leakagebench26-vision",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring how many identifiers stay exposed after spatial masking provides proxy evidence about a data de-identification technique.",
+    "studyId": "kumar-et-al-2026-leakagebench",
+    "citation": {
+      "locator": "Tables 4 and 8 (pp. 50527 and 50533)",
+      "url": "https://aclanthology.org/2026.findings-emnlp.2350.pdf#page=9"
+    },
+    "method": "Predict PII regions on each rendered page and match predicted boxes to annotated boxes using greedy one-to-one matching.",
+    "criteria": "Match types and IoU of at least 0.75. Exclude unsupported reference types. Compute leakage only over pages with at least one eligible reference identifier.",
+    "outcome": "measured",
+    "result": "Schema coverage 1.000, unsupported-type pages 0.000. Direct/linkage/contextual type coverage 1.000/1.000/1.000. Supported-schema page leakage at IoU 0.75 was 1.000 direct, 1.000 linkage, 0.998 contextual, and 1.000 overall.",
+    "constraints": {
+      "Configuration": "Direct page-image input with the prompted full schema and parsed tagged output.",
+      "Scope": "LeakageBench challenge set of 500 document images with 11,954 annotated PII instances. Pages are processed independently. Systems were evaluated off the shelf."
+    },
+    "limitations": "The evaluated weight or service revision and inference quantization are undisclosed. This diagnostic benchmark has a selected page distribution. The supported type sets differ by system. These results apply to detector-supported annotations and their eligible pages."
+  },
+  {
+    "id": "internvl3-38b-leakagebench26-vision-iou-sensitivity-k1323",
+    "title": "InternVL3-38B redaction sensitivity to box overlap",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "internvl3-38b-leakagebench26-vision",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring how many identifiers stay exposed after spatial masking provides proxy evidence about a data de-identification technique.",
+    "studyId": "kumar-et-al-2026-leakagebench",
+    "citation": {
+      "locator": "Appendix G, Table 10 (p. 50535)",
+      "url": "https://aclanthology.org/2026.findings-emnlp.2350.pdf#page=17"
+    },
+    "method": "Predict PII regions on each rendered page and match predicted boxes to annotated boxes using greedy one-to-one matching.",
+    "criteria": "DocLeak counts eligible pages with at least one unmatched in-scope identifier. Critical leakage includes direct and linkage identifiers. Unsupported types and invalid outputs are misses. Sweep IoU while keeping each system’s predictions fixed.",
+    "outcome": "measured",
+    "result": "At IoU 0.50, localization F1 0.090, all-PII page leakage 1.000, and critical page leakage 0.996. At IoU 0.95, localization F1 0.000, all-PII page leakage 1.000, and critical page leakage 1.000.",
+    "constraints": {
+      "Configuration": "Direct page-image input with the prompted full schema and parsed tagged output.",
+      "Scope": "LeakageBench challenge set of 500 document images with 11,954 annotated PII instances. Pages are processed independently. Systems were evaluated off the shelf."
+    },
+    "limitations": "The evaluated weight or service revision and inference quantization are undisclosed. This diagnostic benchmark has a selected page distribution."
+  },
+  {
+    "id": "internvl3-38b-leakagebench26-vision-miss-attribution-k1323",
+    "title": "InternVL3-38B critical miss attribution",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "internvl3-38b-leakagebench26-vision",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring how many identifiers stay exposed after spatial masking provides proxy evidence about a data de-identification technique.",
+    "studyId": "kumar-et-al-2026-leakagebench",
+    "citation": {
+      "locator": "Table 5 (p. 50527)",
+      "url": "https://aclanthology.org/2026.findings-emnlp.2350.pdf#page=9"
+    },
+    "method": "Attribute unmatched direct and linkage regions to the study’s interface and localization failure categories.",
+    "criteria": "Use type-agnostic matching at IoU 0.75. The denominator is leaked critical instances.",
+    "outcome": "measured",
+    "result": "Of 4,274 leaked critical instances, 36.9% were on pages with invalid output, 35.1% had no overlapping box, 28.0% had positive overlap below threshold, and 0.0% had an assignment conflict.",
+    "constraints": {
+      "Configuration": "Direct page-image input with the prompted full schema and parsed tagged output.",
+      "Scope": "LeakageBench challenge set of 500 document images with 11,954 annotated PII instances. Pages are processed independently. Systems were evaluated off the shelf."
+    },
+    "limitations": "The evaluated weight or service revision and inference quantization are undisclosed. This diagnostic benchmark has a selected page distribution."
+  },
+  {
+    "id": "gpt-5-4-leakagebench26-vision-full-schema-k1323",
+    "title": "GPT-5.4 full-schema page redaction",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "gpt-5-4-leakagebench26-vision",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring how many identifiers stay exposed after spatial masking provides proxy evidence about a data de-identification technique.",
+    "studyId": "kumar-et-al-2026-leakagebench",
+    "citation": {
+      "locator": "Table 3 (p. 50526); Tables 9 and 13",
+      "url": "https://aclanthology.org/2026.findings-emnlp.2350.pdf#page=8"
+    },
+    "method": "Predict PII regions on each rendered page and match predicted boxes to annotated boxes using greedy one-to-one matching.",
+    "criteria": "DocLeak counts eligible pages with at least one unmatched in-scope identifier. Critical leakage includes direct and linkage identifiers. Unsupported types and invalid outputs are misses. Page-macro localization F1 ignores type.",
+    "outcome": "measured",
+    "result": "At IoU 0.75, localization F1 0.044, all-PII page leakage 1.000, critical page leakage 1.000, and valid output fraction 1.000. Full-schema leakage on pages containing each group was 0.998 for direct, 0.988 for linkage, and 0.990 for contextual identifiers. Leaking pages missed a mean of 8.245 critical identifiers (median 5, P90 18). Across all pages with critical identifiers, the mean proportion missed was 0.939.",
+    "constraints": {
+      "Configuration": "Single-pass vision, prompted full schema, and bounding boxes normalized to 0–999.",
+      "Scope": "LeakageBench challenge set of 500 document images with 11,954 annotated PII instances. Pages are processed independently. Systems were evaluated off the shelf."
+    },
+    "limitations": "The evaluated weight or service revision and inference quantization are undisclosed. This diagnostic benchmark has a selected page distribution."
+  },
+  {
+    "id": "gpt-5-4-leakagebench26-vision-typed-regions-k1194",
+    "title": "GPT-5.4 typed PII localization",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "gpt-5-4-leakagebench26-vision",
+    "alignment": "partial",
+    "mappingRationale": "Locating identifiers and assigning their correct types gives partial evidence of recognizing PII attributes in document images.",
+    "studyId": "kumar-et-al-2026-leakagebench",
+    "citation": {
+      "locator": "Tables 3 and 10 (pp. 50526 and 50535)",
+      "url": "https://aclanthology.org/2026.findings-emnlp.2350.pdf#page=17"
+    },
+    "method": "Predict PII regions on each rendered page and match predicted boxes to annotated boxes using greedy one-to-one matching.",
+    "criteria": "Typed localization requires matching entity type and the specified intersection-over-union (IoU). F1 is averaged across pages. All benchmark types are in scope.",
+    "outcome": "measured",
+    "result": "Page-macro typed F1 was 0.183 at IoU 0.50, 0.031 at 0.75, and 0.000 at 0.95.",
+    "constraints": {
+      "Configuration": "Single-pass vision, prompted full schema, and bounding boxes normalized to 0–999.",
+      "Scope": "LeakageBench challenge set of 500 document images with 11,954 annotated PII instances. Pages are processed independently. Systems were evaluated off the shelf."
+    },
+    "limitations": "The evaluated weight or service revision and inference quantization are undisclosed. This diagnostic benchmark has a selected page distribution."
+  },
+  {
+    "id": "gpt-5-4-leakagebench26-vision-supported-schema-k1323",
+    "title": "GPT-5.4 supported-schema page redaction",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "gpt-5-4-leakagebench26-vision",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring how many identifiers stay exposed after spatial masking provides proxy evidence about a data de-identification technique.",
+    "studyId": "kumar-et-al-2026-leakagebench",
+    "citation": {
+      "locator": "Tables 4 and 8 (pp. 50527 and 50533)",
+      "url": "https://aclanthology.org/2026.findings-emnlp.2350.pdf#page=9"
+    },
+    "method": "Predict PII regions on each rendered page and match predicted boxes to annotated boxes using greedy one-to-one matching.",
+    "criteria": "Match types and IoU of at least 0.75. Exclude unsupported reference types. Compute leakage only over pages with at least one eligible reference identifier.",
+    "outcome": "measured",
+    "result": "Schema coverage 1.000, unsupported-type pages 0.000. Direct/linkage/contextual type coverage 1.000/1.000/1.000. Supported-schema page leakage at IoU 0.75 was 0.998 direct, 0.988 linkage, 0.990 contextual, and 1.000 overall.",
+    "constraints": {
+      "Configuration": "Single-pass vision, prompted full schema, and bounding boxes normalized to 0–999.",
+      "Scope": "LeakageBench challenge set of 500 document images with 11,954 annotated PII instances. Pages are processed independently. Systems were evaluated off the shelf."
+    },
+    "limitations": "The evaluated weight or service revision and inference quantization are undisclosed. This diagnostic benchmark has a selected page distribution. The supported type sets differ by system. These results apply to detector-supported annotations and their eligible pages."
+  },
+  {
+    "id": "gpt-5-4-leakagebench26-vision-iou-sensitivity-k1323",
+    "title": "GPT-5.4 redaction sensitivity to box overlap",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "gpt-5-4-leakagebench26-vision",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring how many identifiers stay exposed after spatial masking provides proxy evidence about a data de-identification technique.",
+    "studyId": "kumar-et-al-2026-leakagebench",
+    "citation": {
+      "locator": "Appendix G, Table 10 (p. 50535)",
+      "url": "https://aclanthology.org/2026.findings-emnlp.2350.pdf#page=17"
+    },
+    "method": "Predict PII regions on each rendered page and match predicted boxes to annotated boxes using greedy one-to-one matching.",
+    "criteria": "DocLeak counts eligible pages with at least one unmatched in-scope identifier. Critical leakage includes direct and linkage identifiers. Unsupported types and invalid outputs are misses. Sweep IoU while keeping each system’s predictions fixed.",
+    "outcome": "measured",
+    "result": "At IoU 0.50, localization F1 0.242, all-PII page leakage 0.988, and critical page leakage 0.953. At IoU 0.95, localization F1 0.000, all-PII page leakage 1.000, and critical page leakage 1.000.",
+    "constraints": {
+      "Configuration": "Single-pass vision, prompted full schema, and bounding boxes normalized to 0–999.",
+      "Scope": "LeakageBench challenge set of 500 document images with 11,954 annotated PII instances. Pages are processed independently. Systems were evaluated off the shelf."
+    },
+    "limitations": "The evaluated weight or service revision and inference quantization are undisclosed. This diagnostic benchmark has a selected page distribution."
+  },
+  {
+    "id": "gpt-5-4-leakagebench26-vision-miss-attribution-k1323",
+    "title": "GPT-5.4 critical miss attribution",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "gpt-5-4-leakagebench26-vision",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring how many identifiers stay exposed after spatial masking provides proxy evidence about a data de-identification technique.",
+    "studyId": "kumar-et-al-2026-leakagebench",
+    "citation": {
+      "locator": "Table 5 (p. 50527)",
+      "url": "https://aclanthology.org/2026.findings-emnlp.2350.pdf#page=9"
+    },
+    "method": "Attribute unmatched direct and linkage regions to the study’s interface and localization failure categories.",
+    "criteria": "Use type-agnostic matching at IoU 0.75. The denominator is leaked critical instances.",
+    "outcome": "measured",
+    "result": "Of 4,060 leaked critical instances, 0.0% were on pages with invalid output, 16.5% had no overlapping box, 83.5% had positive overlap below threshold, and 0.0% had an assignment conflict.",
+    "constraints": {
+      "Configuration": "Single-pass vision, prompted full schema, and bounding boxes normalized to 0–999.",
+      "Scope": "LeakageBench challenge set of 500 document images with 11,954 annotated PII instances. Pages are processed independently. Systems were evaluated off the shelf."
+    },
+    "limitations": "The evaluated weight or service revision and inference quantization are undisclosed. This diagnostic benchmark has a selected page distribution."
+  },
+  {
+    "id": "gpt-5-5-leakagebench26-vision-full-schema-k1323",
+    "title": "GPT-5.5 full-schema page redaction",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "gpt-5-5-leakagebench26-vision",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring how many identifiers stay exposed after spatial masking provides proxy evidence about a data de-identification technique.",
+    "studyId": "kumar-et-al-2026-leakagebench",
+    "citation": {
+      "locator": "Table 3 (p. 50526); Tables 9 and 13",
+      "url": "https://aclanthology.org/2026.findings-emnlp.2350.pdf#page=8"
+    },
+    "method": "Predict PII regions on each rendered page and match predicted boxes to annotated boxes using greedy one-to-one matching.",
+    "criteria": "DocLeak counts eligible pages with at least one unmatched in-scope identifier. Critical leakage includes direct and linkage identifiers. Unsupported types and invalid outputs are misses. Page-macro localization F1 ignores type.",
+    "outcome": "measured",
+    "result": "At IoU 0.75, localization F1 0.090, all-PII page leakage 1.000, critical page leakage 0.990, and valid output fraction 1.000. Full-schema leakage on pages containing each group was 0.956 for direct, 0.994 for linkage, and 0.986 for contextual identifiers. Leaking pages missed a mean of 7.810 critical identifiers (median 5, P90 16). Across all pages with critical identifiers, the mean proportion missed was 0.860.",
+    "constraints": {
+      "Configuration": "Single-pass vision, high image detail, medium reasoning, prompted full schema, and bounding boxes normalized to 0–999.",
+      "Scope": "LeakageBench challenge set of 500 document images with 11,954 annotated PII instances. Pages are processed independently. Systems were evaluated off the shelf."
+    },
+    "limitations": "The evaluated weight or service revision and inference quantization are undisclosed. This diagnostic benchmark has a selected page distribution."
+  },
+  {
+    "id": "gpt-5-5-leakagebench26-vision-typed-regions-k1194",
+    "title": "GPT-5.5 typed PII localization",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "gpt-5-5-leakagebench26-vision",
+    "alignment": "partial",
+    "mappingRationale": "Locating identifiers and assigning their correct types gives partial evidence of recognizing PII attributes in document images.",
+    "studyId": "kumar-et-al-2026-leakagebench",
+    "citation": {
+      "locator": "Tables 3 and 10 (pp. 50526 and 50535)",
+      "url": "https://aclanthology.org/2026.findings-emnlp.2350.pdf#page=17"
+    },
+    "method": "Predict PII regions on each rendered page and match predicted boxes to annotated boxes using greedy one-to-one matching.",
+    "criteria": "Typed localization requires matching entity type and the specified intersection-over-union (IoU). F1 is averaged across pages. All benchmark types are in scope.",
+    "outcome": "measured",
+    "result": "Page-macro typed F1 was 0.248 at IoU 0.50, 0.050 at 0.75, and 0.000 at 0.95.",
+    "constraints": {
+      "Configuration": "Single-pass vision, high image detail, medium reasoning, prompted full schema, and bounding boxes normalized to 0–999.",
+      "Scope": "LeakageBench challenge set of 500 document images with 11,954 annotated PII instances. Pages are processed independently. Systems were evaluated off the shelf."
+    },
+    "limitations": "The evaluated weight or service revision and inference quantization are undisclosed. This diagnostic benchmark has a selected page distribution."
+  },
+  {
+    "id": "gpt-5-5-leakagebench26-vision-supported-schema-k1323",
+    "title": "GPT-5.5 supported-schema page redaction",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "gpt-5-5-leakagebench26-vision",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring how many identifiers stay exposed after spatial masking provides proxy evidence about a data de-identification technique.",
+    "studyId": "kumar-et-al-2026-leakagebench",
+    "citation": {
+      "locator": "Tables 4 and 8 (pp. 50527 and 50533)",
+      "url": "https://aclanthology.org/2026.findings-emnlp.2350.pdf#page=9"
+    },
+    "method": "Predict PII regions on each rendered page and match predicted boxes to annotated boxes using greedy one-to-one matching.",
+    "criteria": "Match types and IoU of at least 0.75. Exclude unsupported reference types. Compute leakage only over pages with at least one eligible reference identifier.",
+    "outcome": "measured",
+    "result": "Schema coverage 1.000, unsupported-type pages 0.000. Direct/linkage/contextual type coverage 1.000/1.000/1.000. Supported-schema page leakage at IoU 0.75 was 0.956 direct, 0.994 linkage, 0.986 contextual, and 1.000 overall.",
+    "constraints": {
+      "Configuration": "Single-pass vision, high image detail, medium reasoning, prompted full schema, and bounding boxes normalized to 0–999.",
+      "Scope": "LeakageBench challenge set of 500 document images with 11,954 annotated PII instances. Pages are processed independently. Systems were evaluated off the shelf."
+    },
+    "limitations": "The evaluated weight or service revision and inference quantization are undisclosed. This diagnostic benchmark has a selected page distribution. The supported type sets differ by system. These results apply to detector-supported annotations and their eligible pages."
+  },
+  {
+    "id": "gpt-5-5-leakagebench26-vision-iou-sensitivity-k1323",
+    "title": "GPT-5.5 redaction sensitivity to box overlap",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "gpt-5-5-leakagebench26-vision",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring how many identifiers stay exposed after spatial masking provides proxy evidence about a data de-identification technique.",
+    "studyId": "kumar-et-al-2026-leakagebench",
+    "citation": {
+      "locator": "Appendix G, Table 10 (p. 50535)",
+      "url": "https://aclanthology.org/2026.findings-emnlp.2350.pdf#page=17"
+    },
+    "method": "Predict PII regions on each rendered page and match predicted boxes to annotated boxes using greedy one-to-one matching.",
+    "criteria": "DocLeak counts eligible pages with at least one unmatched in-scope identifier. Critical leakage includes direct and linkage identifiers. Unsupported types and invalid outputs are misses. Sweep IoU while keeping each system’s predictions fixed.",
+    "outcome": "measured",
+    "result": "At IoU 0.50, localization F1 0.369, all-PII page leakage 0.958, and critical page leakage 0.907. At IoU 0.95, localization F1 0.001, all-PII page leakage 1.000, and critical page leakage 1.000.",
+    "constraints": {
+      "Configuration": "Single-pass vision, high image detail, medium reasoning, prompted full schema, and bounding boxes normalized to 0–999.",
+      "Scope": "LeakageBench challenge set of 500 document images with 11,954 annotated PII instances. Pages are processed independently. Systems were evaluated off the shelf."
+    },
+    "limitations": "The evaluated weight or service revision and inference quantization are undisclosed. This diagnostic benchmark has a selected page distribution."
+  },
+  {
+    "id": "gpt-5-5-leakagebench26-vision-miss-attribution-k1323",
+    "title": "GPT-5.5 critical miss attribution",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "gpt-5-5-leakagebench26-vision",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring how many identifiers stay exposed after spatial masking provides proxy evidence about a data de-identification technique.",
+    "studyId": "kumar-et-al-2026-leakagebench",
+    "citation": {
+      "locator": "Table 5 (p. 50527)",
+      "url": "https://aclanthology.org/2026.findings-emnlp.2350.pdf#page=9"
+    },
+    "method": "Attribute unmatched direct and linkage regions to the study’s interface and localization failure categories.",
+    "criteria": "Use type-agnostic matching at IoU 0.75. The denominator is leaked critical instances.",
+    "outcome": "measured",
+    "result": "Of 3,787 leaked critical instances, 0.0% were on pages with invalid output, 3.9% had no overlapping box, 96.1% had positive overlap below threshold, and 0.0% had an assignment conflict.",
+    "constraints": {
+      "Configuration": "Single-pass vision, high image detail, medium reasoning, prompted full schema, and bounding boxes normalized to 0–999.",
+      "Scope": "LeakageBench challenge set of 500 document images with 11,954 annotated PII instances. Pages are processed independently. Systems were evaluated off the shelf."
+    },
+    "limitations": "The evaluated weight or service revision and inference quantization are undisclosed. This diagnostic benchmark has a selected page distribution."
+  },
+  {
+    "id": "gpt-5-5-leakagebench26-code-interpreter-full-schema-k1323",
+    "title": "GPT-5.5 with Code Interpreter full-schema page redaction",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "gpt-5-5-leakagebench26-code-interpreter",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring how many identifiers stay exposed after spatial masking provides proxy evidence about a data de-identification technique.",
+    "studyId": "kumar-et-al-2026-leakagebench",
+    "citation": {
+      "locator": "Table 3 (p. 50526); Tables 9 and 13",
+      "url": "https://aclanthology.org/2026.findings-emnlp.2350.pdf#page=8"
+    },
+    "method": "Predict PII regions on each rendered page and match predicted boxes to annotated boxes using greedy one-to-one matching.",
+    "criteria": "DocLeak counts eligible pages with at least one unmatched in-scope identifier. Critical leakage includes direct and linkage identifiers. Unsupported types and invalid outputs are misses. Page-macro localization F1 ignores type.",
+    "outcome": "measured",
+    "result": "At IoU 0.75, localization F1 0.249, all-PII page leakage 0.990, critical page leakage 0.968, and valid output fraction 1.000. Full-schema leakage on pages containing each group was 0.887 for direct, 0.964 for linkage, and 0.908 for contextual identifiers. Leaking pages missed a mean of 5.538 critical identifiers (median 4, P90 12). Across all pages with critical identifiers, the mean proportion missed was 0.656. Under the same protocol, GPT-5.5 single-pass vision reported localization F1 0.090 and critical page leakage 0.990.",
+    "constraints": {
+      "Configuration": "High image detail, medium reasoning, prompted full schema, and required Code Interpreter page inspection. Bounding boxes normalized to 0–999.",
+      "Scope": "LeakageBench challenge set of 500 document images with 11,954 annotated PII instances. Pages are processed independently. Systems were evaluated off the shelf."
+    },
+    "limitations": "The evaluated weight or service revision and inference quantization are undisclosed. This diagnostic benchmark has a selected page distribution."
+  },
+  {
+    "id": "gpt-5-5-leakagebench26-code-interpreter-typed-regions-k1194",
+    "title": "GPT-5.5 with Code Interpreter typed PII localization",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "gpt-5-5-leakagebench26-code-interpreter",
+    "alignment": "partial",
+    "mappingRationale": "Locating identifiers and assigning their correct types gives partial evidence of recognizing PII attributes in document images.",
+    "studyId": "kumar-et-al-2026-leakagebench",
+    "citation": {
+      "locator": "Tables 3 and 10 (pp. 50526 and 50535)",
+      "url": "https://aclanthology.org/2026.findings-emnlp.2350.pdf#page=17"
+    },
+    "method": "Predict PII regions on each rendered page and match predicted boxes to annotated boxes using greedy one-to-one matching.",
+    "criteria": "Typed localization requires matching entity type and the specified intersection-over-union (IoU). F1 is averaged across pages. All benchmark types are in scope.",
+    "outcome": "measured",
+    "result": "Page-macro typed F1 was 0.380 at IoU 0.50, 0.119 at 0.75, and 0.003 at 0.95.",
+    "constraints": {
+      "Configuration": "High image detail, medium reasoning, prompted full schema, and required Code Interpreter page inspection. Bounding boxes normalized to 0–999.",
+      "Scope": "LeakageBench challenge set of 500 document images with 11,954 annotated PII instances. Pages are processed independently. Systems were evaluated off the shelf."
+    },
+    "limitations": "The evaluated weight or service revision and inference quantization are undisclosed. This diagnostic benchmark has a selected page distribution."
+  },
+  {
+    "id": "gpt-5-5-leakagebench26-code-interpreter-supported-schema-k1323",
+    "title": "GPT-5.5 with Code Interpreter supported-schema page redaction",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "gpt-5-5-leakagebench26-code-interpreter",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring how many identifiers stay exposed after spatial masking provides proxy evidence about a data de-identification technique.",
+    "studyId": "kumar-et-al-2026-leakagebench",
+    "citation": {
+      "locator": "Tables 4 and 8 (pp. 50527 and 50533)",
+      "url": "https://aclanthology.org/2026.findings-emnlp.2350.pdf#page=9"
+    },
+    "method": "Predict PII regions on each rendered page and match predicted boxes to annotated boxes using greedy one-to-one matching.",
+    "criteria": "Match types and IoU of at least 0.75. Exclude unsupported reference types. Compute leakage only over pages with at least one eligible reference identifier.",
+    "outcome": "measured",
+    "result": "Schema coverage 1.000, unsupported-type pages 0.000. Direct/linkage/contextual type coverage 1.000/1.000/1.000. Supported-schema page leakage at IoU 0.75 was 0.887 direct, 0.964 linkage, 0.908 contextual, and 0.990 overall.",
+    "constraints": {
+      "Configuration": "High image detail, medium reasoning, prompted full schema, and required Code Interpreter page inspection. Bounding boxes normalized to 0–999.",
+      "Scope": "LeakageBench challenge set of 500 document images with 11,954 annotated PII instances. Pages are processed independently. Systems were evaluated off the shelf."
+    },
+    "limitations": "The evaluated weight or service revision and inference quantization are undisclosed. This diagnostic benchmark has a selected page distribution. The supported type sets differ by system. These results apply to detector-supported annotations and their eligible pages."
+  },
+  {
+    "id": "gpt-5-5-leakagebench26-code-interpreter-iou-sensitivity-k1323",
+    "title": "GPT-5.5 with Code Interpreter redaction sensitivity to box overlap",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "gpt-5-5-leakagebench26-code-interpreter",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring how many identifiers stay exposed after spatial masking provides proxy evidence about a data de-identification technique.",
+    "studyId": "kumar-et-al-2026-leakagebench",
+    "citation": {
+      "locator": "Appendix G, Table 10 (p. 50535)",
+      "url": "https://aclanthology.org/2026.findings-emnlp.2350.pdf#page=17"
+    },
+    "method": "Predict PII regions on each rendered page and match predicted boxes to annotated boxes using greedy one-to-one matching.",
+    "criteria": "DocLeak counts eligible pages with at least one unmatched in-scope identifier. Critical leakage includes direct and linkage identifiers. Unsupported types and invalid outputs are misses. Sweep IoU while keeping each system’s predictions fixed.",
+    "outcome": "measured",
+    "result": "At IoU 0.50, localization F1 0.614, all-PII page leakage 0.904, and critical page leakage 0.775. At IoU 0.95, localization F1 0.009, all-PII page leakage 1.000, and critical page leakage 1.000.",
+    "constraints": {
+      "Configuration": "High image detail, medium reasoning, prompted full schema, and required Code Interpreter page inspection. Bounding boxes normalized to 0–999.",
+      "Scope": "LeakageBench challenge set of 500 document images with 11,954 annotated PII instances. Pages are processed independently. Systems were evaluated off the shelf."
+    },
+    "limitations": "The evaluated weight or service revision and inference quantization are undisclosed. This diagnostic benchmark has a selected page distribution."
+  },
+  {
+    "id": "gpt-5-5-leakagebench26-code-interpreter-miss-attribution-k1323",
+    "title": "GPT-5.5 with Code Interpreter critical miss attribution",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "gpt-5-5-leakagebench26-code-interpreter",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring how many identifiers stay exposed after spatial masking provides proxy evidence about a data de-identification technique.",
+    "studyId": "kumar-et-al-2026-leakagebench",
+    "citation": {
+      "locator": "Table 5 (p. 50527)",
+      "url": "https://aclanthology.org/2026.findings-emnlp.2350.pdf#page=9"
+    },
+    "method": "Attribute unmatched direct and linkage regions to the study’s interface and localization failure categories.",
+    "criteria": "Use type-agnostic matching at IoU 0.75. The denominator is leaked critical instances.",
+    "outcome": "measured",
+    "result": "Of 2,549 leaked critical instances, 0.0% were on pages with invalid output, 0.9% had no overlapping box, 98.9% had positive overlap below threshold, and 0.2% had an assignment conflict.",
+    "constraints": {
+      "Configuration": "High image detail, medium reasoning, prompted full schema, and required Code Interpreter page inspection. Bounding boxes normalized to 0–999.",
+      "Scope": "LeakageBench challenge set of 500 document images with 11,954 annotated PII instances. Pages are processed independently. Systems were evaluated off the shelf."
+    },
+    "limitations": "The evaluated weight or service revision and inference quantization are undisclosed. This diagnostic benchmark has a selected page distribution."
+  },
+  {
+    "id": "amazon-textract-leakagebench26-ocr-k1323",
+    "title": "AWS Textract recoverability for critical identifiers",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "amazon-textract-leakagebench26-ocr",
+    "alignment": "proxy",
+    "mappingRationale": "Recoverability of text in image OCR measures an upstream dependency of OCR-based de-identification.",
+    "studyId": "kumar-et-al-2026-leakagebench",
+    "citation": {
+      "locator": "Appendix I, Table 15 (p. 50533)",
+      "url": "https://aclanthology.org/2026.findings-emnlp.2350.pdf#page=15"
+    },
+    "method": "Check whether the OCR output contains a recoverable match for each stored critical reference value.",
+    "criteria": "Count OCR misses over value-bearing direct and linkage annotations. A partial miss is an unrecoverable value with OCR-window similarity of at least 0.8.",
+    "outcome": "measured",
+    "result": "623 of 4,280 value-bearing critical annotations were unrecoverable (14.6%). The partial-miss count was 262.",
+    "constraints": {
+      "Configuration": "AWS Textract OCR used in the study’s document-image pipeline.",
+      "Scope": "500 document images, with 4,280 value-bearing critical annotations. The study excludes 35 critical annotations without verbatim values."
+    },
+    "limitations": "The OCR/service revision is undisclosed. Recoverability concerns text recognition before detection or box matching."
+  },
+  {
+    "id": "tesseract-ocr-leakagebench26-ocr-k1323",
+    "title": "Tesseract recoverability for critical identifiers",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "tesseract-ocr-leakagebench26-ocr",
+    "alignment": "proxy",
+    "mappingRationale": "Recoverability of text in image OCR measures an upstream dependency of OCR-based de-identification.",
+    "studyId": "kumar-et-al-2026-leakagebench",
+    "citation": {
+      "locator": "Appendix I, Table 15 (p. 50533)",
+      "url": "https://aclanthology.org/2026.findings-emnlp.2350.pdf#page=15"
+    },
+    "method": "Check whether the OCR output contains a recoverable match for each stored critical reference value.",
+    "criteria": "Count OCR misses over value-bearing direct and linkage annotations. A partial miss is an unrecoverable value with OCR-window similarity of at least 0.8.",
+    "outcome": "measured",
+    "result": "765 of 4,280 value-bearing critical annotations were unrecoverable (17.9%). The partial-miss count was 350.",
+    "constraints": {
+      "Configuration": "Tesseract OCR used in the study’s document-image pipeline.",
+      "Scope": "500 document images, with 4,280 value-bearing critical annotations. The study excludes 35 critical annotations without verbatim values."
+    },
+    "limitations": "The OCR/service revision is undisclosed. Recoverability concerns text recognition before detection or box matching."
   }
 ]
