@@ -72,7 +72,10 @@ jobs:
         if: steps.changes.outputs.validation != 'docs' && steps.changes.outputs.validation != 'data'
       - run: npm run build:offline
         if: steps.changes.outputs.validation != 'docs' && steps.changes.outputs.validation != 'data'
-      - run: npx playwright install --with-deps chromium
+      - name: Run browser tests with preinstalled Chrome
         if: steps.changes.outputs.validation != 'docs' && steps.changes.outputs.validation != 'data'
-      - run: npm run test:browser
-        if: steps.changes.outputs.validation != 'docs' && steps.changes.outputs.validation != 'data'
+        env:
+          PLAYWRIGHT_CHROME: '1'
+        run: |
+          google-chrome --version
+          npm run test:browser
