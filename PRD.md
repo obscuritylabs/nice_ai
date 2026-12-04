@@ -258,6 +258,25 @@ and cite published evidence.
   advances the app release alone. Rebuilding the same commit and changing only
   documentation preserve both versions and their timestamps.
 
+### FR-013 — Grade catalog findings
+
+**Status:** Implemented
+
+- Catalog curators assign Fit, Performance, and Proficiency to the exact
+  variant and tested workflow. Findings retain the study-reported outcome and
+  evaluation conditions alongside the catalog assessment.
+- A Performance verdict cites the catalog criteria for the measured scope and
+  explains the result against them. Use Insufficient when relevant criteria or
+  evidence are missing, and Inconclusive when available results leave the
+  verdict unresolved.
+- Proficiency grades cite a calibrated workplace reference or a validated
+  acceptance suite with a defined standard for the tested scope. Advanced
+  requires corroboration under broader or more demanding conditions. Use
+  Unrated when evidence cannot support a grade.
+- The initial regrading covers every finding in the source catalog, including
+  findings that previously had no assessment. Unreviewed results are draft,
+  and each assessment identifies its rubric version and cited finding.
+
 ## Non-functional requirements
 
 ### NFR-001 — Catalog integrity and provenance
