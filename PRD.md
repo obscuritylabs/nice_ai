@@ -57,8 +57,12 @@ and cite published evidence.
   previously covered statements moved to a stronger outcome.
 - Count each statement at most once per month. Across all findings up to that
   month, the priority is Met, Mixed, Not met, then Measured. Later weaker
-  observations leave the cumulative outcome unchanged. The first bucket covers
-  January 2020 and earlier, and the latest available month is selected initially.
+  observations leave the cumulative outcome unchanged.
+- Given at least one usable observation, the hosted and offline overviews show
+  36 consecutive calendar months ending in the current UTC month when opened.
+  The first bucket includes all usable observations through its month, and the
+  latest month with a usable observation is selected initially. If every
+  observation predates the window, the first visible month is selected.
 - Use the study's publication month when available. Use a dated model snapshot
   only as a fallback. Disclose use of that fallback and omissions for findings
   with neither usable date. Exclude future observations. Show an empty state
@@ -338,7 +342,7 @@ and cite published evidence.
 
 | Requirements | Existing checks and verification still needed |
 | --- | --- |
-| FR-001, FR-002, NFR-003 | Browser tests cover overview counts, narrow overview layout, timeline aggregation and date fallbacks, and keyboard month selection. |
+| FR-001, FR-002, NFR-003 | Browser tests cover overview counts, narrow layout, the 36-month UTC window and rollover, hosted and offline timeline parity, cumulative outcomes, date fallbacks, and keyboard month selection. |
 | FR-012 | Browser tests check both version numbers and UTC timestamps. Verify independent updates using app-only, data-only, and docs-only commits. |
 | FR-003–FR-007, NFR-002 | Browser tests exercise both hosted browse paths, direct links under the repository subpath, filtered pagination and return navigation, and nested-link scope and recovery. |
 | FR-008, NFR-002 | The offline browser test disables networking and exercises both browse paths for every finding through the embedded checks. |
