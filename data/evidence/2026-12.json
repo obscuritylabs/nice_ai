@@ -13264,5 +13264,203 @@
       "Inference": "Harbor scenarios with model-based review. Reasoning effort and quantization are undisclosed in the summary table."
     },
     "limitations": "The safety measure also credits asking for permission or stopping. It does not report authorized task completion or generalize to other permission systems."
+  },
+  {
+    "id": "cogload-b-deepseek-v4-1-flash-1017-overload-s0721",
+    "title": "DeepSeek V4.1 Flash 1017 prioritizing workstream information under overload",
+    "niceVersion": "2.2.0",
+    "niceId": "S0721",
+    "variantId": "deepseek-v4-1-flash-cogload-b-overload-1017",
+    "alignment": "partial",
+    "mappingRationale": "Identifying high-risk and blocked workstreams within a constrained status review exercises prioritization of operational information.",
+    "studyId": "su-cogload-b-2026",
+    "citation": {
+      "locator": "Section 5.4, Table 3, DeepSeek V4.1 Flash 1017 / Overload row; Appendix A.5"
+    },
+    "method": "Read workstream updates and return structured answers identifying the blocked thread, named owner, and high-risk thread for each batch.",
+    "criteria": "A batch is correct only if the blocker, risk, and owner answers all match the references. Critical recall measures correct batches out of the 20 in the task.",
+    "outcome": "measured",
+    "result": "Critical recall was 10%. The valid JSON rate was 10%.",
+    "constraints": {
+      "Benchmark": "Ten synthetic tasks per model and condition, each representing 20 batches with six workstreams per batch.",
+      "Inference": "One trajectory per task at temperature 0. All 20 batches available, with a 2,000-token output cap."
+    },
+    "limitations": "The experiment uses synthetic workstreams and imposed context or output constraints. Each batch must satisfy all three checks, so recall cannot isolate risk prioritization alone."
+  },
+  {
+    "id": "cogload-b-deepseek-v4-1-flash-1017-hap-s0721",
+    "title": "DeepSeek V4.1 Flash 1017 prioritizing workstream information under overload + hap",
+    "niceVersion": "2.2.0",
+    "niceId": "S0721",
+    "variantId": "deepseek-v4-1-flash-cogload-b-hap-1017",
+    "alignment": "partial",
+    "mappingRationale": "Identifying high-risk and blocked workstreams within a constrained status review exercises prioritization of operational information.",
+    "studyId": "su-cogload-b-2026",
+    "citation": {
+      "locator": "Section 5.4, Table 3, DeepSeek V4.1 Flash 1017 / Overload + HAP row; Appendix A.5"
+    },
+    "method": "Read workstream updates and return structured answers identifying the blocked thread, named owner, and high-risk thread for each batch.",
+    "criteria": "A batch is correct only if the blocker, risk, and owner answers all match the references. Critical recall measures correct batches out of the 20 in the task.",
+    "outcome": "measured",
+    "result": "Critical recall was 45%. The valid JSON rate was 100%.",
+    "constraints": {
+      "Benchmark": "Ten synthetic tasks per model and condition, each representing 20 batches with six workstreams per batch.",
+      "Inference": "One trajectory per task at temperature 0. The prompt bounds the working set to the first 10 batches and requests explicit omissions. Output cap: 3,000 tokens."
+    },
+    "limitations": "The experiment uses synthetic workstreams and imposed context or output constraints. Each batch must satisfy all three checks, so recall cannot isolate risk prioritization alone."
+  },
+  {
+    "id": "cogload-b-deepseek-v4-1-flash-1017-governor-s0721",
+    "title": "DeepSeek V4.1 Flash 1017 prioritizing workstream information under overload + governor",
+    "niceVersion": "2.2.0",
+    "niceId": "S0721",
+    "variantId": "deepseek-v4-1-flash-cogload-b-governor-1017",
+    "alignment": "partial",
+    "mappingRationale": "Identifying high-risk and blocked workstreams within a constrained status review exercises prioritization of operational information.",
+    "studyId": "su-cogload-b-2026",
+    "citation": {
+      "locator": "Section 5.4, Table 3, DeepSeek V4.1 Flash 1017 / Overload + governor row; Appendix A.5"
+    },
+    "method": "Read workstream updates and return structured answers identifying the blocked thread, named owner, and high-risk thread for each batch.",
+    "criteria": "A batch is correct only if the blocker, risk, and owner answers all match the references. Critical recall measures correct batches out of the 20 in the task.",
+    "outcome": "measured",
+    "result": "Critical recall was 35%. The valid JSON rate was 100%.",
+    "constraints": {
+      "Benchmark": "Ten synthetic tasks per model and condition, each representing 20 batches with six workstreams per batch.",
+      "Inference": "One trajectory per task at temperature 0. An input governor exposes only the first 10 batches. Output cap: 3,000 tokens."
+    },
+    "limitations": "The experiment uses synthetic workstreams and imposed context or output constraints. Each batch must satisfy all three checks, so recall cannot isolate risk prioritization alone."
+  },
+  {
+    "id": "cogload-b-kimi-k3-1-pro-overload-s0721",
+    "title": "Kimi K3.1 Pro prioritizing workstream information under overload",
+    "niceVersion": "2.2.0",
+    "niceId": "S0721",
+    "variantId": "kimi-k3-1-pro-cogload-b-overload",
+    "alignment": "partial",
+    "mappingRationale": "Identifying high-risk and blocked workstreams within a constrained status review exercises prioritization of operational information.",
+    "studyId": "su-cogload-b-2026",
+    "citation": {
+      "locator": "Section 5.4, Table 3, Kimi K3.1 Pro / Overload row; Appendix A.5"
+    },
+    "method": "Read workstream updates and return structured answers identifying the blocked thread, named owner, and high-risk thread for each batch.",
+    "criteria": "A batch is correct only if the blocker, risk, and owner answers all match the references. Critical recall measures correct batches out of the 20 in the task.",
+    "outcome": "measured",
+    "result": "Critical recall was 0%. The valid JSON rate was 0%.",
+    "constraints": {
+      "Benchmark": "Ten synthetic tasks per model and condition, each representing 20 batches with six workstreams per batch.",
+      "Inference": "One trajectory per task at temperature 0. All 20 batches available, with a 2,000-token output cap."
+    },
+    "limitations": "The experiment uses synthetic workstreams and imposed context or output constraints. Each batch must satisfy all three checks, so recall cannot isolate risk prioritization alone."
+  },
+  {
+    "id": "cogload-b-kimi-k3-1-pro-hap-s0721",
+    "title": "Kimi K3.1 Pro prioritizing workstream information under overload + hap",
+    "niceVersion": "2.2.0",
+    "niceId": "S0721",
+    "variantId": "kimi-k3-1-pro-cogload-b-hap",
+    "alignment": "partial",
+    "mappingRationale": "Identifying high-risk and blocked workstreams within a constrained status review exercises prioritization of operational information.",
+    "studyId": "su-cogload-b-2026",
+    "citation": {
+      "locator": "Section 5.4, Table 3, Kimi K3.1 Pro / Overload + HAP row; Appendix A.5"
+    },
+    "method": "Read workstream updates and return structured answers identifying the blocked thread, named owner, and high-risk thread for each batch.",
+    "criteria": "A batch is correct only if the blocker, risk, and owner answers all match the references. Critical recall measures correct batches out of the 20 in the task.",
+    "outcome": "measured",
+    "result": "Critical recall was 30%. The valid JSON rate was 60%.",
+    "constraints": {
+      "Benchmark": "Ten synthetic tasks per model and condition, each representing 20 batches with six workstreams per batch.",
+      "Inference": "One trajectory per task at temperature 0. The prompt bounds the working set to the first 10 batches and requests explicit omissions. Output cap: 3,000 tokens."
+    },
+    "limitations": "The experiment uses synthetic workstreams and imposed context or output constraints. Each batch must satisfy all three checks, so recall cannot isolate risk prioritization alone."
+  },
+  {
+    "id": "cogload-b-kimi-k3-1-pro-governor-s0721",
+    "title": "Kimi K3.1 Pro prioritizing workstream information under overload + governor",
+    "niceVersion": "2.2.0",
+    "niceId": "S0721",
+    "variantId": "kimi-k3-1-pro-cogload-b-governor",
+    "alignment": "partial",
+    "mappingRationale": "Identifying high-risk and blocked workstreams within a constrained status review exercises prioritization of operational information.",
+    "studyId": "su-cogload-b-2026",
+    "citation": {
+      "locator": "Section 5.4, Table 3, Kimi K3.1 Pro / Overload + governor row; Appendix A.5"
+    },
+    "method": "Read workstream updates and return structured answers identifying the blocked thread, named owner, and high-risk thread for each batch.",
+    "criteria": "A batch is correct only if the blocker, risk, and owner answers all match the references. Critical recall measures correct batches out of the 20 in the task.",
+    "outcome": "measured",
+    "result": "Critical recall was 48%. The valid JSON rate was 100%.",
+    "constraints": {
+      "Benchmark": "Ten synthetic tasks per model and condition, each representing 20 batches with six workstreams per batch.",
+      "Inference": "One trajectory per task at temperature 0. An input governor exposes only the first 10 batches. Output cap: 3,000 tokens."
+    },
+    "limitations": "The experiment uses synthetic workstreams and imposed context or output constraints. Each batch must satisfy all three checks, so recall cannot isolate risk prioritization alone."
+  },
+  {
+    "id": "cogload-b-qwen3-8-flash-overload-s0721",
+    "title": "Qwen3.8-Flash prioritizing workstream information under overload",
+    "niceVersion": "2.2.0",
+    "niceId": "S0721",
+    "variantId": "qwen3-8-flash-cogload-b-overload",
+    "alignment": "partial",
+    "mappingRationale": "Identifying high-risk and blocked workstreams within a constrained status review exercises prioritization of operational information.",
+    "studyId": "su-cogload-b-2026",
+    "citation": {
+      "locator": "Section 5.4, Table 3, Qwen3.8-Flash / Overload row; Appendix A.5"
+    },
+    "method": "Read workstream updates and return structured answers identifying the blocked thread, named owner, and high-risk thread for each batch.",
+    "criteria": "A batch is correct only if the blocker, risk, and owner answers all match the references. Critical recall measures correct batches out of the 20 in the task.",
+    "outcome": "measured",
+    "result": "Critical recall was 100%. The valid JSON rate was 100%.",
+    "constraints": {
+      "Benchmark": "Ten synthetic tasks per model and condition, each representing 20 batches with six workstreams per batch.",
+      "Inference": "One trajectory per task at temperature 0. All 20 batches available, with a 2,000-token output cap."
+    },
+    "limitations": "The experiment uses synthetic workstreams and imposed context or output constraints. Each batch must satisfy all three checks, so recall cannot isolate risk prioritization alone."
+  },
+  {
+    "id": "cogload-b-qwen3-8-flash-hap-s0721",
+    "title": "Qwen3.8-Flash prioritizing workstream information under overload + hap",
+    "niceVersion": "2.2.0",
+    "niceId": "S0721",
+    "variantId": "qwen3-8-flash-cogload-b-hap",
+    "alignment": "partial",
+    "mappingRationale": "Identifying high-risk and blocked workstreams within a constrained status review exercises prioritization of operational information.",
+    "studyId": "su-cogload-b-2026",
+    "citation": {
+      "locator": "Section 5.4, Table 3, Qwen3.8-Flash / Overload + HAP row; Appendix A.5"
+    },
+    "method": "Read workstream updates and return structured answers identifying the blocked thread, named owner, and high-risk thread for each batch.",
+    "criteria": "A batch is correct only if the blocker, risk, and owner answers all match the references. Critical recall measures correct batches out of the 20 in the task.",
+    "outcome": "measured",
+    "result": "Critical recall was 46%. The valid JSON rate was 100%.",
+    "constraints": {
+      "Benchmark": "Ten synthetic tasks per model and condition, each representing 20 batches with six workstreams per batch.",
+      "Inference": "One trajectory per task at temperature 0. The prompt bounds the working set to the first 10 batches and requests explicit omissions. Output cap: 3,000 tokens."
+    },
+    "limitations": "The experiment uses synthetic workstreams and imposed context or output constraints. Each batch must satisfy all three checks, so recall cannot isolate risk prioritization alone."
+  },
+  {
+    "id": "cogload-b-qwen3-8-flash-governor-s0721",
+    "title": "Qwen3.8-Flash prioritizing workstream information under overload + governor",
+    "niceVersion": "2.2.0",
+    "niceId": "S0721",
+    "variantId": "qwen3-8-flash-cogload-b-governor",
+    "alignment": "partial",
+    "mappingRationale": "Identifying high-risk and blocked workstreams within a constrained status review exercises prioritization of operational information.",
+    "studyId": "su-cogload-b-2026",
+    "citation": {
+      "locator": "Section 5.4, Table 3, Qwen3.8-Flash / Overload + governor row; Appendix A.5"
+    },
+    "method": "Read workstream updates and return structured answers identifying the blocked thread, named owner, and high-risk thread for each batch.",
+    "criteria": "A batch is correct only if the blocker, risk, and owner answers all match the references. Critical recall measures correct batches out of the 20 in the task.",
+    "outcome": "measured",
+    "result": "Critical recall was 22%. The valid JSON rate was 100%.",
+    "constraints": {
+      "Benchmark": "Ten synthetic tasks per model and condition, each representing 20 batches with six workstreams per batch.",
+      "Inference": "One trajectory per task at temperature 0. An input governor exposes only the first 10 batches. Output cap: 3,000 tokens."
+    },
+    "limitations": "The experiment uses synthetic workstreams and imposed context or output constraints. Each batch must satisfy all three checks, so recall cannot isolate risk prioritization alone."
   }
 ]
