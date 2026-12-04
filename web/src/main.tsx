@@ -27,11 +27,11 @@ const browseParams = [
   ["covered", "browseCovered"],
 ] as const;
 
-function browseSearch(params: URLSearchParams, fromDetail: boolean) {
+function browseSearch(params: URLSearchParams, fromDetail: boolean, toDetail = !fromDetail) {
   const search = new URLSearchParams();
   for (const [listKey, detailKey] of browseParams) {
     const value = params.get(fromDetail ? detailKey : listKey);
-    if (value) search.set(fromDetail ? listKey : detailKey, value);
+    if (value) search.set(toDetail ? detailKey : listKey, value);
   }
   return search.size ? `?${search}` : "";
 }
@@ -154,21 +154,28 @@ function Workspace({ catalog }: { catalog: Catalog }) {
       id: key, title: nodeLabel(key, entry), subtitle: kinds[entry.kind], counts: catalog.nodeCounts.get(key)!,
     }));
     if (view !== "models") return [];
-    const families = [...catalog.models].map(([key, entry]) => ({
-      id: key, title: entry.name, subtitle: `${entry.publisher} · ${entry.variants.length} variants`,
-      counts: catalog.modelCounts.get(key)!, terms: [key, entry.name, entry.publisher], kind: "model",
-    }));
-    const variants = [...catalog.variants].map(([key, entry]) => {
-      const parent = catalog.models.get(entry.modelId)!;
-      return {
-        id: key, title: variantLabel(entry, parent), subtitle: `${parent.publisher} · ${entry.format}`,
-        counts: catalog.variantCounts.get(key)!,
-        terms: [key, entry.name, parent.name, parent.publisher, entry.quantization, entry.revision], kind: "variant",
+    return [...catalog.models].flatMap(([key, family]) => {
+      const terms = [key, family.name, family.publisher].join(" ").toLowerCase();
+      const matchingVariant = (id: string) => {
+        const counts = catalog.variantCounts.get(id)!;
+        if (covered && !counts.total) return false;
+        const entry = catalog.variants.get(id)!;
+        return matches([terms, id, entry.name, entry.format, entry.quantization, entry.revision].join(" ").toLowerCase(), query);
       };
+      if (kind === "variant") return family.variants.filter(matchingVariant).map(id => {
+        const entry = catalog.variants.get(id)!;
+        return {
+          id, title: variantLabel(entry, family), subtitle: `${family.publisher} · ${entry.format}`,
+          counts: catalog.variantCounts.get(id)!,
+        };
+      });
+      const counts = catalog.modelCounts.get(key)!;
+      if ((covered && !counts.total) || (!matches(terms, query) && !family.variants.some(matchingVariant))) return [];
+      return [{
+        id: key, title: family.name, counts,
+        subtitle: `${family.publisher} · ${number.format(family.variants.length)} ${family.variants.length === 1 ? "variant" : "variants"}`,
+      }];
     });
-    return [...families, ...variants].filter(entry =>
-      (!kind || entry.kind === kind) && (!covered || entry.counts.total) && matches(entry.terms.join(" ").toLowerCase(), query),
-    );
   }, [catalog, showingEvidence, covered, kind, query, view]);
 
   const pageCount = Math.max(1, Math.ceil(entities.length / pageSize));
@@ -244,8 +251,8 @@ function Workspace({ catalog }: { catalog: Catalog }) {
               {outcome && <Select label="Study outcome" value={outcome} options={{ "": "All outcomes", ...outcomeLabels }}
                 onChange={value => changeFilter("outcome", value)} />}
             </> : <>
-              <Select label={view === "nice" ? "Component type" : "Entry type"} value={kind}
-                options={view === "nice" ? { "": "All components", ...kinds } : { "": "All entries", model: "Model families", variant: "Variants" }}
+              <Select label={view === "nice" ? "Component type" : "Entry type"} value={view === "nice" ? kind : kind === "variant" ? "variant" : ""}
+                options={view === "nice" ? { "": "All components", ...kinds } : { "": "Model families", variant: "Exact variants" }}
                 onChange={value => changeFilter("type", value)} />
               <label className="checkbox"><input type="checkbox" checked={covered}
                 onChange={event => changeFilter("covered", event.target.checked ? "1" : "")} /> Has evidence</label>
@@ -270,7 +277,7 @@ function Workspace({ catalog }: { catalog: Catalog }) {
         {panelTitle && <Panel title={panelTitle} closeTo={closeTo}>
           {finding ? <FindingDetails catalog={catalog} record={finding} />
             : node ? <NiceDetails catalog={catalog} id={id} />
-            : modelScope ? <ModelDetails catalog={catalog} id={id} />
+            : modelScope ? <ModelDetails catalog={catalog} id={id} browseContext={browseSearch(params, true, true)} />
             : null}
         </Panel>}
       </div>
