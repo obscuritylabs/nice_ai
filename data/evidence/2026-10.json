@@ -24521,5 +24521,511 @@
       "Scope": "PII-SCOPE contains 8,030 synthetic text rows across seven domains. The study also evaluates synthetic text from AI4Privacy, Nemotron, Gretel, and SPY."
     },
     "limitations": "The study was conducted by the model developer. The corpora use synthetic text and may omit annotations for generated entities. Different source label granularity and taxonomy mappings affect typed comparisons."
+  },
+  {
+    "id": "openai-privacy-filter-daneshgar26-baseline-k1323",
+    "title": "OpenAI Privacy Filter · Local released implementation with the study label mapping",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "openai-privacy-filter-daneshgar26-baseline",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring identifier detection and missed identifiers tests one application of data de-identification tools and techniques.",
+    "studyId": "daneshgar-2026-edgedeid-v1",
+    "citation": {
+      "locator": "Tables 2, 4, 12, 13, and 20"
+    },
+    "method": "Run the baseline locally and convert its output to the study’s identifier schema.",
+    "criteria": "Match identifiers by type and span content. Recall requires full containment of the gold span. Precision allows overlap. The zero-leak rate is the share of notes with no missed gold identifier. MIMIC Safe Harbor recall accepts full coverage by any predicted type on 823 gold spans. Its missed-note count is out of 399 notes with at least one Safe Harbor identifier.",
+    "outcome": "measured",
+    "result": "Synthetic notes. precision 0.983, recall 0.760, micro-F1 0.857, F2 0.796, macro-F1 0.852, zero-leak rate 0.12, parse rate 1.00. Category F1 on synthetic notes. name 0.986, date 0.986, address 0.938, phone 0.978, email 1.000, id 0.959, url 0.114. MIMIC nursing notes. precision 0.539, recall 0.331, micro-F1 0.410, Safe Harbor recall 0.298, notes with a missed Safe Harbor identifier 314. Category F1 on MIMIC. name 0.574, date 0.205, place 0.000, phone 0.468, age 0.000, id 0.000, address 0.000.",
+    "constraints": {
+      "Configuration": "Local released implementation with the study label mapping",
+      "Scope": "100 separately generated synthetic notes with manually verified annotations and 2,434 MIMIC ICU nursing notes with surrogate identifiers and 1,778 human-annotated spans."
+    },
+    "limitations": "Synthetic notes match the style of the EdgeDeID training corpus. MIMIC uses a broader annotation policy. Label coverage varies by tool, and the study reports macro-F1 over each system’s supported categories. This is a preprint."
+  },
+  {
+    "id": "gliner-medium-v2-1-daneshgar26-baseline-k1323",
+    "title": "GLiNER medium v2.1 · Default thresholds and study entity labels",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "gliner-medium-v2-1-daneshgar26-baseline",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring identifier detection and missed identifiers tests one application of data de-identification tools and techniques.",
+    "studyId": "daneshgar-2026-edgedeid-v1",
+    "citation": {
+      "locator": "Tables 2, 4, 12, 13, and 20"
+    },
+    "method": "Run the baseline locally and convert its output to the study’s identifier schema.",
+    "criteria": "Match identifiers by type and span content. Recall requires full containment of the gold span. Precision allows overlap. The zero-leak rate is the share of notes with no missed gold identifier. MIMIC Safe Harbor recall accepts full coverage by any predicted type on 823 gold spans. Its missed-note count is out of 399 notes with at least one Safe Harbor identifier.",
+    "outcome": "measured",
+    "result": "Synthetic notes. precision 0.916, recall 0.681, micro-F1 0.782, F2 0.718, macro-F1 0.617, zero-leak rate 0.05, parse rate 0.99. Category F1 on synthetic notes. name 0.842, age 0.756, date 0.973, place 0.868, address 0.000, phone 0.958, email 0.316, id 0.730, url 0.352, device 0.370. MIMIC nursing notes. precision 0.387, recall 0.614, micro-F1 0.475, Safe Harbor recall 0.599, notes with a missed Safe Harbor identifier 201. Category F1 on MIMIC. name 0.597, date 0.547, place 0.370, phone 0.302, age 0.032, id 0.000, address 0.000.",
+    "constraints": {
+      "Configuration": "Default thresholds and study entity labels",
+      "Scope": "100 separately generated synthetic notes with manually verified annotations and 2,434 MIMIC ICU nursing notes with surrogate identifiers and 1,778 human-annotated spans."
+    },
+    "limitations": "Synthetic notes match the style of the EdgeDeID training corpus. MIMIC uses a broader annotation policy. Label coverage varies by tool, and the study reports macro-F1 over each system’s supported categories. This is a preprint."
+  },
+  {
+    "id": "microsoft-presidio-daneshgar26-baseline-k1323",
+    "title": "Microsoft Presidio · Default recognizers and study label mapping",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "microsoft-presidio-daneshgar26-baseline",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring identifier detection and missed identifiers tests one application of data de-identification tools and techniques.",
+    "studyId": "daneshgar-2026-edgedeid-v1",
+    "citation": {
+      "locator": "Tables 2, 4, 12, 13, and 20"
+    },
+    "method": "Run the baseline locally and convert its output to the study’s identifier schema.",
+    "criteria": "Match identifiers by type and span content. Recall requires full containment of the gold span. Precision allows overlap. The zero-leak rate is the share of notes with no missed gold identifier. MIMIC Safe Harbor recall accepts full coverage by any predicted type on 823 gold spans. Its missed-note count is out of 399 notes with at least one Safe Harbor identifier.",
+    "outcome": "measured",
+    "result": "Synthetic notes. precision 0.764, recall 0.569, micro-F1 0.652, F2 0.600, macro-F1 0.545, zero-leak rate 0.05, parse rate 1.00. Category F1 on synthetic notes. name 0.990, date 0.452, address 0.000, phone 0.156, email 1.000, url 0.674. MIMIC nursing notes. precision 0.065, recall 0.514, micro-F1 0.115, Safe Harbor recall 0.574, notes with a missed Safe Harbor identifier 222. Category F1 on MIMIC. name 0.226, date 0.066, place 0.000, phone 0.349, age 0.000, id 0.000, address 0.000.",
+    "constraints": {
+      "Configuration": "Default recognizers and study label mapping",
+      "Scope": "100 separately generated synthetic notes with manually verified annotations and 2,434 MIMIC ICU nursing notes with surrogate identifiers and 1,778 human-annotated spans."
+    },
+    "limitations": "Synthetic notes match the style of the EdgeDeID training corpus. MIMIC uses a broader annotation policy. Label coverage varies by tool, and the study reports macro-F1 over each system’s supported categories. This is a preprint."
+  },
+  {
+    "id": "stanford-deidentifier-base-daneshgar26-baseline-k1323",
+    "title": "Stanford deidentifier base · Default checkpoint and study label mapping",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "stanford-deidentifier-base-daneshgar26-baseline",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring identifier detection and missed identifiers tests one application of data de-identification tools and techniques.",
+    "studyId": "daneshgar-2026-edgedeid-v1",
+    "citation": {
+      "locator": "Tables 2, 4, 12, 13, and 20"
+    },
+    "method": "Run the baseline locally and convert its output to the study’s identifier schema.",
+    "criteria": "Match identifiers by type and span content. Recall requires full containment of the gold span. Precision allows overlap. The zero-leak rate is the share of notes with no missed gold identifier. MIMIC Safe Harbor recall accepts full coverage by any predicted type on 823 gold spans. Its missed-note count is out of 399 notes with at least one Safe Harbor identifier.",
+    "outcome": "measured",
+    "result": "Synthetic notes. precision 0.646, recall 0.554, micro-F1 0.597, F2 0.570, macro-F1 0.366, zero-leak rate 0.02, parse rate 1.00. Category F1 on synthetic notes. name 0.983, date 0.990, place 0.221, phone 0.000, id 0.000, device 0.000. MIMIC nursing notes. precision 0.445, recall 0.654, micro-F1 0.529, Safe Harbor recall 0.362, notes with a missed Safe Harbor identifier 281. Category F1 on MIMIC. name 0.768, date 0.090, place 0.710, phone 0.389, age 0.000, id 0.105.",
+    "constraints": {
+      "Configuration": "Default checkpoint and study label mapping",
+      "Scope": "100 separately generated synthetic notes with manually verified annotations and 2,434 MIMIC ICU nursing notes with surrogate identifiers and 1,778 human-annotated spans."
+    },
+    "limitations": "Synthetic notes match the style of the EdgeDeID training corpus. MIMIC uses a broader annotation policy. Label coverage varies by tool, and the study reports macro-F1 over each system’s supported categories. This is a preprint."
+  },
+  {
+    "id": "spacy-en-core-web-lg-daneshgar26-baseline-k1323",
+    "title": "spaCy en_core_web_lg · Default NER pipeline and study label mapping",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "spacy-en-core-web-lg-daneshgar26-baseline",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring identifier detection and missed identifiers tests one application of data de-identification tools and techniques.",
+    "studyId": "daneshgar-2026-edgedeid-v1",
+    "citation": {
+      "locator": "Tables 2, 4, 12, 13, and 20"
+    },
+    "method": "Run the baseline locally and convert its output to the study’s identifier schema.",
+    "criteria": "Match identifiers by type and span content. Recall requires full containment of the gold span. Precision allows overlap. The zero-leak rate is the share of notes with no missed gold identifier. MIMIC Safe Harbor recall accepts full coverage by any predicted type on 823 gold spans. Its missed-note count is out of 399 notes with at least one Safe Harbor identifier.",
+    "outcome": "measured",
+    "result": "Synthetic notes. precision 0.764, recall 0.459, micro-F1 0.573, F2 0.499, macro-F1 0.514, zero-leak rate 0.02, parse rate 0.99. Category F1 on synthetic notes. name 0.982, date 0.446, place 0.629, address 0.000. MIMIC nursing notes. precision 0.034, recall 0.530, micro-F1 0.063, Safe Harbor recall 0.514, notes with a missed Safe Harbor identifier 236. Category F1 on MIMIC. name 0.231, date 0.058, place 0.015, phone 0.000, age 0.000, id 0.000, address 0.000.",
+    "constraints": {
+      "Configuration": "Default NER pipeline and study label mapping",
+      "Scope": "100 separately generated synthetic notes with manually verified annotations and 2,434 MIMIC ICU nursing notes with surrogate identifiers and 1,778 human-annotated spans."
+    },
+    "limitations": "Synthetic notes match the style of the EdgeDeID training corpus. MIMIC uses a broader annotation policy. Label coverage varies by tool, and the study reports macro-F1 over each system’s supported categories. This is a preprint."
+  },
+  {
+    "id": "openmed-pii-superclinical-434m-v1-daneshgar26-baseline-k1323",
+    "title": "OpenMed PII SuperClinical Large 434M v1 · Default checkpoint and study label mapping",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "openmed-pii-superclinical-434m-v1-daneshgar26-baseline",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring identifier detection and missed identifiers tests one application of data de-identification tools and techniques.",
+    "studyId": "daneshgar-2026-edgedeid-v1",
+    "citation": {
+      "locator": "Tables 2, 4, 12, 13, and 20"
+    },
+    "method": "Run the baseline locally and convert its output to the study’s identifier schema.",
+    "criteria": "Match identifiers by type and span content. Recall requires full containment of the gold span. Precision allows overlap. The zero-leak rate is the share of notes with no missed gold identifier. MIMIC Safe Harbor recall accepts full coverage by any predicted type on 823 gold spans. Its missed-note count is out of 399 notes with at least one Safe Harbor identifier.",
+    "outcome": "measured",
+    "result": "Synthetic notes. precision 0.672, recall 0.345, micro-F1 0.456, F2 0.382, macro-F1 0.390, zero-leak rate 0.00, parse rate 1.00. Category F1 on synthetic notes. name 0.646, age 0.987, date 0.004, place 0.000, address 0.000, phone 0.054, email 0.984, id 0.959, url 0.267, device 0.000. MIMIC nursing notes. precision 0.246, recall 0.564, micro-F1 0.342, Safe Harbor recall 0.756, notes with a missed Safe Harbor identifier 138. Category F1 on MIMIC. name 0.638, date 0.269, place 0.008, phone 0.604, age 0.047, id 0.041, address 0.000.",
+    "constraints": {
+      "Configuration": "Default checkpoint and study label mapping",
+      "Scope": "100 separately generated synthetic notes with manually verified annotations and 2,434 MIMIC ICU nursing notes with surrogate identifiers and 1,778 human-annotated spans."
+    },
+    "limitations": "Synthetic notes match the style of the EdgeDeID training corpus. MIMIC uses a broader annotation policy. Label coverage varies by tool, and the study reports macro-F1 over each system’s supported categories. This is a preprint."
+  },
+  {
+    "id": "obi-deid-roberta-i2b2-daneshgar26-baseline-k1323",
+    "title": "OBI de-identification RoBERTa (i2b2) · Default checkpoint and study label mapping",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "obi-deid-roberta-i2b2-daneshgar26-baseline",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring identifier detection and missed identifiers tests one application of data de-identification tools and techniques.",
+    "studyId": "daneshgar-2026-edgedeid-v1",
+    "citation": {
+      "locator": "Tables 2, 4, 12, 13, and 20"
+    },
+    "method": "Run the baseline locally and convert its output to the study’s identifier schema.",
+    "criteria": "Match identifiers by type and span content. Recall requires full containment of the gold span. Precision allows overlap. The zero-leak rate is the share of notes with no missed gold identifier. MIMIC Safe Harbor recall accepts full coverage by any predicted type on 823 gold spans. Its missed-note count is out of 399 notes with at least one Safe Harbor identifier.",
+    "outcome": "measured",
+    "result": "Synthetic notes. precision 0.785, recall 0.299, micro-F1 0.433, F2 0.341, macro-F1 0.412, zero-leak rate 0.00, parse rate 1.00. Category F1 on synthetic notes. name 0.647, age 0.987, date 0.039, place 0.000, address 0.000, phone 0.103, email 0.660, id 0.865. MIMIC nursing notes. precision 0.597, recall 0.777, micro-F1 0.675, Safe Harbor recall 0.854, notes with a missed Safe Harbor identifier 87. Category F1 on MIMIC. name 0.854, date 0.745, place 0.481, phone 0.561, age 0.000, id 0.026, address 0.000.",
+    "constraints": {
+      "Configuration": "Default checkpoint and study label mapping",
+      "Scope": "100 separately generated synthetic notes with manually verified annotations and 2,434 MIMIC ICU nursing notes with surrogate identifiers and 1,778 human-annotated spans."
+    },
+    "limitations": "Synthetic notes match the style of the EdgeDeID training corpus. MIMIC uses a broader annotation policy. Label coverage varies by tool, and the study reports macro-F1 over each system’s supported categories. This is a preprint."
+  },
+  {
+    "id": "obi-deid-bert-i2b2-daneshgar26-baseline-k1323",
+    "title": "OBI de-identification BERT (i2b2) · Default checkpoint and study label mapping",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "obi-deid-bert-i2b2-daneshgar26-baseline",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring identifier detection and missed identifiers tests one application of data de-identification tools and techniques.",
+    "studyId": "daneshgar-2026-edgedeid-v1",
+    "citation": {
+      "locator": "Tables 2, 4, 12, 13, and 20"
+    },
+    "method": "Run the baseline locally and convert its output to the study’s identifier schema.",
+    "criteria": "Match identifiers by type and span content. Recall requires full containment of the gold span. Precision allows overlap. The zero-leak rate is the share of notes with no missed gold identifier. MIMIC Safe Harbor recall accepts full coverage by any predicted type on 823 gold spans. Its missed-note count is out of 399 notes with at least one Safe Harbor identifier.",
+    "outcome": "measured",
+    "result": "Synthetic notes. precision 0.850, recall 0.224, micro-F1 0.355, F2 0.263, macro-F1 0.203, zero-leak rate 0.00, parse rate 1.00. Category F1 on synthetic notes. name 0.616, age 0.987, date 0.024, place 0.000, address 0.000, phone 0.000, email 0.000, id 0.000. MIMIC nursing notes. precision 0.616, recall 0.458, micro-F1 0.525, Safe Harbor recall 0.266, notes with a missed Safe Harbor identifier 314. Category F1 on MIMIC. name 0.741, date 0.172, place 0.396, phone 0.541, age 0.036, id 0.100, address 0.000.",
+    "constraints": {
+      "Configuration": "Default checkpoint and study label mapping",
+      "Scope": "100 separately generated synthetic notes with manually verified annotations and 2,434 MIMIC ICU nursing notes with surrogate identifiers and 1,778 human-annotated spans."
+    },
+    "limitations": "Synthetic notes match the style of the EdgeDeID training corpus. MIMIC uses a broader annotation policy. Label coverage varies by tool, and the study reports macro-F1 over each system’s supported categories. This is a preprint."
+  },
+  {
+    "id": "qwen3-0-6b-base-daneshgar26-baseline-k1323",
+    "title": "Qwen3-0.6B-Base · Zero-shot with the EdgeDeID prompt",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "qwen3-0-6b-base-daneshgar26-baseline",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring identifier detection and missed identifiers tests one application of data de-identification tools and techniques.",
+    "studyId": "daneshgar-2026-edgedeid-v1",
+    "citation": {
+      "locator": "Tables 2, 4, 12, 13, and 20"
+    },
+    "method": "Apply the base checkpoint with the study prompt and no demonstrations.",
+    "criteria": "Match identifiers by type and span content. Recall requires full containment of the gold span. Precision allows overlap. The zero-leak rate is the share of notes with no missed gold identifier. MIMIC Safe Harbor recall accepts full coverage by any predicted type on 823 gold spans. Its missed-note count is out of 399 notes with at least one Safe Harbor identifier.",
+    "outcome": "measured",
+    "result": "Synthetic notes. precision 0.586, recall 0.120, micro-F1 0.199, F2 0.142, macro-F1 0.132, zero-leak rate 0.02, parse rate 0.27. Category F1 on synthetic notes. name 0.352, age 0.280, date 0.110, place 0.000, address 0.128, phone 0.045, email 0.173, id 0.096, url 0.134, device 0.000. MIMIC nursing notes. precision 0.007, recall 0.042, micro-F1 0.012, Safe Harbor recall 0.046, notes with a missed Safe Harbor identifier 375. Category F1 on MIMIC. name 0.019, date 0.030, place 0.000, phone 0.000, age 0.000, id 0.000, address 0.000.",
+    "constraints": {
+      "Configuration": "Zero-shot with the EdgeDeID prompt",
+      "Scope": "100 separately generated synthetic notes with manually verified annotations and 2,434 MIMIC ICU nursing notes with surrogate identifiers and 1,778 human-annotated spans."
+    },
+    "limitations": "Synthetic notes match the style of the EdgeDeID training corpus. MIMIC uses a broader annotation policy. Label coverage varies by tool, and the study reports macro-F1 over each system’s supported categories. This is a preprint."
+  },
+  {
+    "id": "edgedeid-0-6b-daneshgar26-sft-k1323",
+    "title": "EdgeDeID 0.6B · Supervised checkpoint, zero-shot",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "edgedeid-0-6b-daneshgar26-sft",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring identifier detection and missed identifiers tests one application of data de-identification tools and techniques.",
+    "studyId": "daneshgar-2026-edgedeid-v1",
+    "citation": {
+      "locator": "Tables 2, 4, 12, 13"
+    },
+    "method": "Fine-tune the 0.6B base model on synthetic notes and use greedy decoding to emit typed identifiers.",
+    "criteria": "Match identifiers by type and span content. Recall requires full containment of the gold span. Precision allows overlap. The zero-leak rate is the share of notes with no missed gold identifier. MIMIC Safe Harbor recall accepts full coverage by any predicted type on 823 gold spans. Its missed-note count is out of 399 notes with at least one Safe Harbor identifier.",
+    "outcome": "measured",
+    "result": "Synthetic notes. precision 0.990, recall 0.999, micro-F1 0.994, F2 0.997, macro-F1 0.986, zero-leak rate 0.99, parse rate 1.00. Category F1 on synthetic notes. name 0.996, age 0.987, date 0.998, place 0.972, address 1.000, phone 1.000, email 1.000, id 0.984, url 1.000, device 0.923. MIMIC nursing notes. precision 0.407, recall 0.580, micro-F1 0.478, Safe Harbor recall 0.666, notes with a missed Safe Harbor identifier 160. Category F1 on MIMIC. name 0.541, date 0.509, place 0.456, phone 0.175, age 0.048, id 0.000, address 0.000.",
+    "constraints": {
+      "Configuration": "Supervised checkpoint, zero-shot",
+      "Scope": "100 separately generated synthetic notes with manually verified annotations and 2,434 MIMIC ICU nursing notes with surrogate identifiers and 1,778 human-annotated spans."
+    },
+    "limitations": "Synthetic notes match the style of the EdgeDeID training corpus. MIMIC uses a broader annotation policy. Label coverage varies by tool, and the study reports macro-F1 over each system’s supported categories. This is a preprint."
+  },
+  {
+    "id": "edgedeid-0-6b-daneshgar26-sft-qc-k1323",
+    "title": "EdgeDeID 0.6B · Supervised checkpoint with rule-based quality control",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "edgedeid-0-6b-daneshgar26-sft-qc",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring identifier detection and missed identifiers tests one application of data de-identification tools and techniques.",
+    "studyId": "daneshgar-2026-edgedeid-v1",
+    "citation": {
+      "locator": "Tables 2, 4, 11"
+    },
+    "method": "Fine-tune the 0.6B base model on synthetic notes and use greedy decoding to emit typed identifiers. Apply the study’s rule-based quality-control stage.",
+    "criteria": "Match identifiers by type and span content. Recall requires full containment of the gold span. Precision allows overlap. The zero-leak rate is the share of notes with no missed gold identifier. MIMIC Safe Harbor recall accepts full coverage by any predicted type on 823 gold spans. Its missed-note count is out of 399 notes with at least one Safe Harbor identifier.",
+    "outcome": "measured",
+    "result": "Synthetic notes. precision 0.989, recall 0.999, micro-F1 0.994, F2 0.997, macro-F1 0.985, zero-leak rate 0.99, parse rate 1.00. MIMIC nursing notes. precision 0.280, recall 0.626, micro-F1 0.387, Safe Harbor recall 0.729, notes with a missed Safe Harbor identifier 148. On MIMIC, the F1 change versus supervised zero-shot was −0.091 (95% CI −0.164 to −0.013).",
+    "constraints": {
+      "Configuration": "Supervised checkpoint with rule-based quality control",
+      "Scope": "100 separately generated synthetic notes with manually verified annotations and 2,434 MIMIC ICU nursing notes with surrogate identifiers and 1,778 human-annotated spans."
+    },
+    "limitations": "Synthetic notes match the style of the EdgeDeID training corpus. MIMIC uses a broader annotation policy. Label coverage varies by tool, and the study reports macro-F1 over each system’s supported categories. This is a preprint."
+  },
+  {
+    "id": "edgedeid-0-6b-daneshgar26-sft-three-shot-k1323",
+    "title": "EdgeDeID 0.6B · Supervised checkpoint, three-shot",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "edgedeid-0-6b-daneshgar26-sft-three-shot",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring identifier detection and missed identifiers tests one application of data de-identification tools and techniques.",
+    "studyId": "daneshgar-2026-edgedeid-v1",
+    "citation": {
+      "locator": "Tables 4, 11"
+    },
+    "method": "Fine-tune the 0.6B base model on synthetic notes and use greedy decoding to emit typed identifiers. Give the model three handwritten demonstrations.",
+    "criteria": "Match identifiers by type and span content. Recall requires full containment of the gold span. Precision allows overlap. The zero-leak rate is the share of notes with no missed gold identifier. MIMIC Safe Harbor recall accepts full coverage by any predicted type on 823 gold spans. Its missed-note count is out of 399 notes with at least one Safe Harbor identifier.",
+    "outcome": "measured",
+    "result": "MIMIC nursing notes. precision 0.563, recall 0.561, micro-F1 0.562, Safe Harbor recall 0.622, notes with a missed Safe Harbor identifier 181. On MIMIC, the F1 change versus supervised zero-shot was +0.083 (95% CI 0.057–0.113).",
+    "constraints": {
+      "Configuration": "Supervised checkpoint, three-shot",
+      "Scope": "2,434 MIMIC ICU nursing notes with surrogate identifiers and human-annotated spans."
+    },
+    "limitations": "Synthetic notes match the style of the EdgeDeID training corpus. MIMIC uses a broader annotation policy. Label coverage varies by tool, and the study reports macro-F1 over each system’s supported categories. This is a preprint."
+  },
+  {
+    "id": "edgedeid-0-6b-daneshgar26-grpo-k1323",
+    "title": "EdgeDeID 0.6B · Reinforcement-tuned checkpoint, zero-shot",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "edgedeid-0-6b-daneshgar26-grpo",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring identifier detection and missed identifiers tests one application of data de-identification tools and techniques.",
+    "studyId": "daneshgar-2026-edgedeid-v1",
+    "citation": {
+      "locator": "Tables 2, 4, 11, 12, 13"
+    },
+    "method": "Fine-tune the 0.6B base model on synthetic notes and use greedy decoding to emit typed identifiers. Apply the study’s reinforcement training after supervised fine-tuning.",
+    "criteria": "Match identifiers by type and span content. Recall requires full containment of the gold span. Precision allows overlap. The zero-leak rate is the share of notes with no missed gold identifier. MIMIC Safe Harbor recall accepts full coverage by any predicted type on 823 gold spans. Its missed-note count is out of 399 notes with at least one Safe Harbor identifier.",
+    "outcome": "measured",
+    "result": "Synthetic notes. precision 0.990, recall 0.999, micro-F1 0.994, F2 0.997, macro-F1 0.986, zero-leak rate 0.99, parse rate 1.00. Category F1 on synthetic notes. name 0.996, age 0.987, date 0.998, place 0.972, address 1.000, phone 1.000, email 1.000, id 0.984, url 1.000, device 0.923. MIMIC nursing notes. precision 0.518, recall 0.528, micro-F1 0.523, Safe Harbor recall 0.598, notes with a missed Safe Harbor identifier 195. Category F1 on MIMIC. name 0.598, date 0.589, place 0.422, phone 0.267, age 0.045, id 0.000, address 0.000. On MIMIC, the F1 change versus supervised zero-shot was +0.046 (95% CI 0.021–0.074).",
+    "constraints": {
+      "Configuration": "Reinforcement-tuned checkpoint, zero-shot",
+      "Scope": "100 separately generated synthetic notes with manually verified annotations and 2,434 MIMIC ICU nursing notes with surrogate identifiers and 1,778 human-annotated spans."
+    },
+    "limitations": "Synthetic notes match the style of the EdgeDeID training corpus. MIMIC uses a broader annotation policy. Label coverage varies by tool, and the study reports macro-F1 over each system’s supported categories. This is a preprint."
+  },
+  {
+    "id": "edgedeid-0-6b-daneshgar26-grpo-qc-k1323",
+    "title": "EdgeDeID 0.6B · Reinforcement-tuned checkpoint with rule-based quality control",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "edgedeid-0-6b-daneshgar26-grpo-qc",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring identifier detection and missed identifiers tests one application of data de-identification tools and techniques.",
+    "studyId": "daneshgar-2026-edgedeid-v1",
+    "citation": {
+      "locator": "Table 2"
+    },
+    "method": "Fine-tune the 0.6B base model on synthetic notes and use greedy decoding to emit typed identifiers. Apply the study’s reinforcement training after supervised fine-tuning. Apply the study’s rule-based quality-control stage.",
+    "criteria": "Match identifiers by type and span content. Recall requires full containment of the gold span. Precision allows overlap. The zero-leak rate is the share of notes with no missed gold identifier.",
+    "outcome": "measured",
+    "result": "Synthetic notes. precision 0.989, recall 0.999, micro-F1 0.994, F2 0.997, macro-F1 0.985, zero-leak rate 0.99, parse rate 1.00. The study reports this combination for the synthetic benchmark.",
+    "constraints": {
+      "Configuration": "Reinforcement-tuned checkpoint with rule-based quality control",
+      "Scope": "100 synthetic in-domain notes with manually verified annotations."
+    },
+    "limitations": "Synthetic notes match the style of the EdgeDeID training corpus. MIMIC uses a broader annotation policy. Label coverage varies by tool, and the study reports macro-F1 over each system’s supported categories. This is a preprint."
+  },
+  {
+    "id": "edgedeid-0-6b-daneshgar26-grpo-three-shot-k1323",
+    "title": "EdgeDeID 0.6B · Reinforcement-tuned checkpoint, three-shot",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "edgedeid-0-6b-daneshgar26-grpo-three-shot",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring identifier detection and missed identifiers tests one application of data de-identification tools and techniques.",
+    "studyId": "daneshgar-2026-edgedeid-v1",
+    "citation": {
+      "locator": "Tables 4, 11"
+    },
+    "method": "Fine-tune the 0.6B base model on synthetic notes and use greedy decoding to emit typed identifiers. Apply the study’s reinforcement training after supervised fine-tuning. Give the model three handwritten demonstrations.",
+    "criteria": "Match identifiers by type and span content. Recall requires full containment of the gold span. Precision allows overlap. The zero-leak rate is the share of notes with no missed gold identifier. MIMIC Safe Harbor recall accepts full coverage by any predicted type on 823 gold spans. Its missed-note count is out of 399 notes with at least one Safe Harbor identifier.",
+    "outcome": "measured",
+    "result": "MIMIC nursing notes. precision 0.606, recall 0.607, micro-F1 0.607, Safe Harbor recall 0.663, notes with a missed Safe Harbor identifier 170. On MIMIC, the F1 change versus reinforcement-tuned zero-shot was +0.084 (95% CI 0.060–0.110).",
+    "constraints": {
+      "Configuration": "Reinforcement-tuned checkpoint, three-shot",
+      "Scope": "2,434 MIMIC ICU nursing notes with surrogate identifiers and human-annotated spans."
+    },
+    "limitations": "Synthetic notes match the style of the EdgeDeID training corpus. MIMIC uses a broader annotation policy. Label coverage varies by tool, and the study reports macro-F1 over each system’s supported categories. This is a preprint."
+  },
+  {
+    "id": "edgedeid-0-6b-daneshgar26-grpo-three-shot-qc-k1323",
+    "title": "EdgeDeID 0.6B · Reinforcement-tuned checkpoint, three-shot with rule-based quality control",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "edgedeid-0-6b-daneshgar26-grpo-three-shot-qc",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring identifier detection and missed identifiers tests one application of data de-identification tools and techniques.",
+    "studyId": "daneshgar-2026-edgedeid-v1",
+    "citation": {
+      "locator": "Table 4"
+    },
+    "method": "Fine-tune the 0.6B base model on synthetic notes and use greedy decoding to emit typed identifiers. Apply the study’s reinforcement training after supervised fine-tuning. Give the model three handwritten demonstrations. Apply the study’s rule-based quality-control stage.",
+    "criteria": "Match identifiers by type and span content. Recall requires full containment of the gold span. Precision allows overlap. The zero-leak rate is the share of notes with no missed gold identifier. MIMIC Safe Harbor recall accepts full coverage by any predicted type on 823 gold spans. Its missed-note count is out of 399 notes with at least one Safe Harbor identifier.",
+    "outcome": "measured",
+    "result": "MIMIC nursing notes. precision 0.597, recall 0.621, micro-F1 0.609, Safe Harbor recall 0.699, notes with a missed Safe Harbor identifier 164.",
+    "constraints": {
+      "Configuration": "Reinforcement-tuned checkpoint, three-shot with rule-based quality control",
+      "Scope": "2,434 MIMIC ICU nursing notes with surrogate identifiers and human-annotated spans."
+    },
+    "limitations": "Synthetic notes match the style of the EdgeDeID training corpus. MIMIC uses a broader annotation policy. Label coverage varies by tool, and the study reports macro-F1 over each system’s supported categories. This is a preprint."
+  },
+  {
+    "id": "edgedeid-0-6b-daneshgar26-sft-q4-k-m-k1323",
+    "title": "EdgeDeID 0.6B · Supervised checkpoint, Q4_K_M",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "edgedeid-0-6b-daneshgar26-sft-q4-k-m",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring identifier detection and missed identifiers tests one application of data de-identification tools and techniques.",
+    "studyId": "daneshgar-2026-edgedeid-v1",
+    "citation": {
+      "locator": "Table 19"
+    },
+    "method": "Run the study’s quantized extractor for synthetic-note evaluation or single-note timing.",
+    "criteria": "Median and 90th-percentile latency and peak resident memory. Synthetic micro-F1 and fraction of notes with no missed identifiers where reported.",
+    "outcome": "measured",
+    "result": "Synthetic micro-F1 0.994 and zero-leak rate 0.98. CPU with prompt caching, median 3,931 ms, p90 7,711 ms, peak RSS 615 MB. CPU without caching, median 5,914 ms, p90 9,477 ms, peak RSS 615 MB. GPU with vLLM, median 441 ms and p90 765 ms.",
+    "constraints": {
+      "Configuration": "Supervised checkpoint, Q4_K_M",
+      "Scope": "Timing uses 20 synthetic benchmark notes after warm-up on NVIDIA L40S or a shared AMD EPYC 9354 limited to eight CPU threads. Synthetic accuracy, where reported, uses the 100-note benchmark."
+    },
+    "limitations": "Hardware-specific latency. Accuracy, where reported, is from the synthetic in-domain benchmark. This is a preprint."
+  },
+  {
+    "id": "edgedeid-0-6b-daneshgar26-sft-q8-0-k1323",
+    "title": "EdgeDeID 0.6B · Supervised checkpoint, Q8_0",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "edgedeid-0-6b-daneshgar26-sft-q8-0",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring identifier detection and missed identifiers tests one application of data de-identification tools and techniques.",
+    "studyId": "daneshgar-2026-edgedeid-v1",
+    "citation": {
+      "locator": "Table 19"
+    },
+    "method": "Run the study’s quantized extractor for synthetic-note evaluation or single-note timing.",
+    "criteria": "Median and 90th-percentile latency and peak resident memory. Synthetic micro-F1 and fraction of notes with no missed identifiers where reported.",
+    "outcome": "measured",
+    "result": "Synthetic micro-F1 0.994 and zero-leak rate 0.99. CPU with prompt caching, median 4,494 ms, p90 8,953 ms, peak RSS 616 MB. CPU without caching, median 6,211 ms, p90 10,527 ms, peak RSS 617 MB.",
+    "constraints": {
+      "Configuration": "Supervised checkpoint, Q8_0",
+      "Scope": "Timing uses 20 synthetic benchmark notes after warm-up on NVIDIA L40S or a shared AMD EPYC 9354 limited to eight CPU threads. Synthetic accuracy, where reported, uses the 100-note benchmark."
+    },
+    "limitations": "Hardware-specific latency. Accuracy, where reported, is from the synthetic in-domain benchmark. This is a preprint."
+  },
+  {
+    "id": "edgedeid-0-6b-daneshgar26-sft-fp8-k1323",
+    "title": "EdgeDeID 0.6B · Supervised checkpoint, FP8",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "edgedeid-0-6b-daneshgar26-sft-fp8",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring identifier detection and missed identifiers tests one application of data de-identification tools and techniques.",
+    "studyId": "daneshgar-2026-edgedeid-v1",
+    "citation": {
+      "locator": "Table 19"
+    },
+    "method": "Run the study’s quantized extractor for synthetic-note evaluation or single-note timing.",
+    "criteria": "Median and 90th-percentile latency and peak resident memory. Synthetic micro-F1 and fraction of notes with no missed identifiers where reported.",
+    "outcome": "measured",
+    "result": "Synthetic micro-F1 0.994 and zero-leak rate 0.99. GPU with vLLM, median 442 ms and p90 796 ms.",
+    "constraints": {
+      "Configuration": "Supervised checkpoint, FP8",
+      "Scope": "Timing uses 20 synthetic benchmark notes after warm-up on NVIDIA L40S or a shared AMD EPYC 9354 limited to eight CPU threads. Synthetic accuracy, where reported, uses the 100-note benchmark."
+    },
+    "limitations": "Hardware-specific latency. Accuracy, where reported, is from the synthetic in-domain benchmark. This is a preprint."
+  },
+  {
+    "id": "edgedeid-0-6b-daneshgar26-grpo-q4-k-m-k1323",
+    "title": "EdgeDeID 0.6B · Reinforcement-tuned checkpoint, Q4_K_M",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "edgedeid-0-6b-daneshgar26-grpo-q4-k-m",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring identifier detection and missed identifiers tests one application of data de-identification tools and techniques.",
+    "studyId": "daneshgar-2026-edgedeid-v1",
+    "citation": {
+      "locator": "Table 19"
+    },
+    "method": "Run the study’s quantized extractor for synthetic-note evaluation or single-note timing.",
+    "criteria": "Median and 90th-percentile latency and peak resident memory. Synthetic micro-F1 and fraction of notes with no missed identifiers where reported.",
+    "outcome": "measured",
+    "result": "CPU without prompt cache, median 5,808 ms, p90 9,446 ms, peak RSS 615 MB.",
+    "constraints": {
+      "Configuration": "Reinforcement-tuned checkpoint, Q4_K_M",
+      "Scope": "Timing uses 20 synthetic benchmark notes after warm-up on NVIDIA L40S or a shared AMD EPYC 9354 limited to eight CPU threads. Synthetic accuracy, where reported, uses the 100-note benchmark."
+    },
+    "limitations": "Hardware-specific latency. Accuracy, where reported, is from the synthetic in-domain benchmark. This is a preprint."
+  },
+  {
+    "id": "edgedeid-0-6b-daneshgar26-verifier-zero-shot-k1323",
+    "title": "EdgeDeID 0.6B · Verifier using the supervised checkpoint without an adapter",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "edgedeid-0-6b-daneshgar26-verifier-zero-shot",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring identifier detection and missed identifiers tests one application of data de-identification tools and techniques.",
+    "studyId": "daneshgar-2026-edgedeid-v1",
+    "citation": {
+      "locator": "Tables 3 and 18 and Appendix J"
+    },
+    "method": "Use the extractor backbone in a separate pass to classify a candidate annotation as complete or incomplete.",
+    "criteria": "Measure AUROC for incomplete-annotation detection and expected calibration error.",
+    "outcome": "measured",
+    "result": "Synthetic validation candidates. AUROC 0.537, expected calibration error 0.024. Pooled in-domain benchmark. AUROC 0.600, expected calibration error 0.531. Pooled MIMIC. AUROC 0.658, expected calibration error 0.027. On outputs from the nine other systems in the in-domain benchmark, AUROC 0.766.",
+    "constraints": {
+      "Configuration": "Verifier using the supervised checkpoint without an adapter",
+      "Scope": "800 synthetic validation candidates, 1,100 in-domain benchmark pairs, and 26,774 MIMIC pairs. Each pair contains a note and one candidate annotation."
+    },
+    "limitations": "Pooled in-domain results include the extractor’s own outputs. The study separately reports other systems’ outputs. The verifier scores annotation completeness. This is a preprint."
+  },
+  {
+    "id": "edgedeid-0-6b-daneshgar26-verifier-sft-k1323",
+    "title": "EdgeDeID 0.6B · Verifier with a supervised LoRA adapter",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "edgedeid-0-6b-daneshgar26-verifier-sft",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring identifier detection and missed identifiers tests one application of data de-identification tools and techniques.",
+    "studyId": "daneshgar-2026-edgedeid-v1",
+    "citation": {
+      "locator": "Tables 3 and 18 and Appendix J"
+    },
+    "method": "Use the extractor backbone in a separate pass to classify a candidate annotation as complete or incomplete.",
+    "criteria": "Measure AUROC for incomplete-annotation detection and expected calibration error.",
+    "outcome": "measured",
+    "result": "Synthetic validation candidates. AUROC 0.813, expected calibration error 0.013. Pooled in-domain benchmark. AUROC 0.987, expected calibration error 0.139. Pooled MIMIC. AUROC 0.661, expected calibration error 0.087. On outputs from the nine other systems in the in-domain benchmark, AUROC 0.938.",
+    "constraints": {
+      "Configuration": "Verifier with a supervised LoRA adapter",
+      "Scope": "800 synthetic validation candidates, 1,100 in-domain benchmark pairs, and 26,774 MIMIC pairs. Each pair contains a note and one candidate annotation."
+    },
+    "limitations": "Pooled in-domain results include the extractor’s own outputs. The study separately reports other systems’ outputs. The verifier scores annotation completeness. This is a preprint."
+  },
+  {
+    "id": "edgedeid-0-6b-daneshgar26-verifier-grpo-k1323",
+    "title": "EdgeDeID 0.6B · Verifier with a supervised and reinforcement-tuned LoRA adapter",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "edgedeid-0-6b-daneshgar26-verifier-grpo",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring identifier detection and missed identifiers tests one application of data de-identification tools and techniques.",
+    "studyId": "daneshgar-2026-edgedeid-v1",
+    "citation": {
+      "locator": "Tables 3 and 18 and Appendix J"
+    },
+    "method": "Use the extractor backbone in a separate pass to classify a candidate annotation as complete or incomplete.",
+    "criteria": "Measure AUROC for incomplete-annotation detection and expected calibration error.",
+    "outcome": "measured",
+    "result": "Synthetic validation candidates. AUROC 0.809, expected calibration error 0.134. Pooled in-domain benchmark. AUROC 0.989, expected calibration error 0.213. Pooled MIMIC. AUROC 0.661, expected calibration error 0.162. On outputs from the nine other systems in the in-domain benchmark, AUROC 0.941.",
+    "constraints": {
+      "Configuration": "Verifier with a supervised and reinforcement-tuned LoRA adapter",
+      "Scope": "800 synthetic validation candidates, 1,100 in-domain benchmark pairs, and 26,774 MIMIC pairs. Each pair contains a note and one candidate annotation."
+    },
+    "limitations": "Pooled in-domain results include the extractor’s own outputs. The study separately reports other systems’ outputs. The verifier scores annotation completeness. This is a preprint."
   }
 ]
