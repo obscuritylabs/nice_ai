@@ -17897,5 +17897,373 @@
       "Scope": "500 document images, with 4,280 value-bearing critical annotations. The study excludes 35 critical annotations without verbatim values."
     },
     "limitations": "The OCR/service revision is undisclosed. Recoverability concerns text recognition before detection or box matching."
+  },
+  {
+    "id": "tonic-textual-privacybench26-v2-5-raw-export-k1323",
+    "title": "Tonic Textual Graph Synthesis rewriting synthetic workspace exports",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "tonic-textual-privacybench26-v2-5-raw-export",
+    "alignment": "proxy",
+    "mappingRationale": "Detecting and consistently replacing identifying text demonstrates one application of data de-identification.",
+    "studyId": "tonic-ai-2026-privacybench-v2-5",
+    "citation": {
+      "locator": "Baseline results and Metrics, PrivacyBench v2.5",
+      "url": "https://huggingface.co/datasets/TonicAI/Privacy-Bench/blob/a79d9e80c5ee68f5dd79da8452e5eb1e1ba97a1e/README.md#baseline-results"
+    },
+    "method": "Read the raw workspace export, locate PII spans, synthesize consistent replacements, and render the output in the original file formats.",
+    "criteria": "Measure detected reference spans and replacement coherence among detected spans, judged by Claude Opus 5.5. Compute the geometric mean of recall and synthesis accuracy per dataset, then average with equal weights across datasets. No pass threshold is specified.",
+    "outcome": "measured",
+    "result": "Macro NER recall 96.4%, synthesis accuracy 94.3%, and combined score 95.3%. The top model-only pipeline, GPT-6 Astra, scored 90.1% under the same protocol.",
+    "constraints": {
+      "Configuration": "Tonic Textual NER plus graph-based identity linking and coherent synthesis with GPT-5.6 Sol. The pipeline also uses metadata from native workspace files.",
+      "Scope": "21 fully synthetic workplace exports spanning 18,040 email and Slack messages and 357 supporting documents in PDF, DOCX, XLSX, or CSV. The corrected reference has 130,370 spans in ten PII categories."
+    },
+    "limitations": "Synthesis accuracy is conditional on detection. The generated reference may omit PII, so this protocol reports recall and does not estimate precision. The benchmark uses synthetic data and an automated synthesis judge. Exact detector and synthesis model revisions are undisclosed."
+  },
+  {
+    "id": "gpt-6-astra-privacybench26-v2-5-raw-export-k1323",
+    "title": "GPT-6 Astra rewriting synthetic workspace exports",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "gpt-6-astra-privacybench26-v2-5-raw-export",
+    "alignment": "proxy",
+    "mappingRationale": "Detecting and consistently replacing identifying text demonstrates one application of data de-identification.",
+    "studyId": "tonic-ai-2026-privacybench-v2-5",
+    "citation": {
+      "locator": "Baseline results and Metrics, PrivacyBench v2.5",
+      "url": "https://huggingface.co/datasets/TonicAI/Privacy-Bench/blob/a79d9e80c5ee68f5dd79da8452e5eb1e1ba97a1e/README.md#baseline-results"
+    },
+    "method": "Read the raw workspace export, locate PII spans, synthesize consistent replacements, and render the output in the original file formats.",
+    "criteria": "Measure detected reference spans and replacement coherence among detected spans, judged by Claude Opus 5.5. Compute the geometric mean of recall and synthesis accuracy per dataset, then average with equal weights across datasets. No pass threshold is specified.",
+    "outcome": "measured",
+    "result": "Macro NER recall 92.9%, synthesis accuracy 87.5%, and combined score 90.1%.",
+    "constraints": {
+      "Configuration": "GPT-6 Astra writes the extraction and rendering code in a sandbox and performs NER and synthesis in the benchmark harness.",
+      "Scope": "21 fully synthetic workplace exports spanning 18,040 email and Slack messages and 357 supporting documents in PDF, DOCX, XLSX, or CSV. The corrected reference has 130,370 spans in ten PII categories."
+    },
+    "limitations": "Synthesis accuracy is conditional on detection. The generated reference may omit PII, so this protocol reports recall and does not estimate precision. The benchmark uses synthetic data and an automated synthesis judge. The served checkpoint, inference precision, and reasoning settings are undisclosed."
+  },
+  {
+    "id": "claude-opus-5-privacybench26-v2-5-raw-export-k1323",
+    "title": "Claude Opus 5 rewriting synthetic workspace exports",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "claude-opus-5-privacybench26-v2-5-raw-export",
+    "alignment": "proxy",
+    "mappingRationale": "Detecting and consistently replacing identifying text demonstrates one application of data de-identification.",
+    "studyId": "tonic-ai-2026-privacybench-v2-5",
+    "citation": {
+      "locator": "Baseline results and Metrics, PrivacyBench v2.5",
+      "url": "https://huggingface.co/datasets/TonicAI/Privacy-Bench/blob/a79d9e80c5ee68f5dd79da8452e5eb1e1ba97a1e/README.md#baseline-results"
+    },
+    "method": "Read the raw workspace export, locate PII spans, synthesize consistent replacements, and render the output in the original file formats.",
+    "criteria": "Measure detected reference spans and replacement coherence among detected spans, judged by Claude Opus 5.5. Compute the geometric mean of recall and synthesis accuracy per dataset, then average with equal weights across datasets. No pass threshold is specified.",
+    "outcome": "measured",
+    "result": "Macro NER recall 95.1%, synthesis accuracy 85.1%, and combined score 89.9%.",
+    "constraints": {
+      "Configuration": "Claude Opus 5 writes the extraction and rendering code in a sandbox and performs NER and synthesis in the benchmark harness.",
+      "Scope": "21 fully synthetic workplace exports spanning 18,040 email and Slack messages and 357 supporting documents in PDF, DOCX, XLSX, or CSV. The corrected reference has 130,370 spans in ten PII categories."
+    },
+    "limitations": "Synthesis accuracy is conditional on detection. The generated reference may omit PII, so this protocol reports recall and does not estimate precision. The benchmark uses synthetic data and an automated synthesis judge. The served checkpoint, inference precision, and reasoning settings are undisclosed."
+  },
+  {
+    "id": "gpt-5-6-sol-privacybench26-v2-5-raw-export-k1323",
+    "title": "GPT-5.6 Sol rewriting synthetic workspace exports",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "gpt-5-6-sol-privacybench26-v2-5-raw-export",
+    "alignment": "proxy",
+    "mappingRationale": "Detecting and consistently replacing identifying text demonstrates one application of data de-identification.",
+    "studyId": "tonic-ai-2026-privacybench-v2-5",
+    "citation": {
+      "locator": "Baseline results and Metrics, PrivacyBench v2.5",
+      "url": "https://huggingface.co/datasets/TonicAI/Privacy-Bench/blob/a79d9e80c5ee68f5dd79da8452e5eb1e1ba97a1e/README.md#baseline-results"
+    },
+    "method": "Read the raw workspace export, locate PII spans, synthesize consistent replacements, and render the output in the original file formats.",
+    "criteria": "Measure detected reference spans and replacement coherence among detected spans, judged by Claude Opus 5.5. Compute the geometric mean of recall and synthesis accuracy per dataset, then average with equal weights across datasets. No pass threshold is specified.",
+    "outcome": "measured",
+    "result": "Macro NER recall 91.2%, synthesis accuracy 82.4%, and combined score 86.7%.",
+    "constraints": {
+      "Configuration": "GPT-5.6 Sol writes the extraction and rendering code in a sandbox and performs NER and synthesis in the benchmark harness.",
+      "Scope": "21 fully synthetic workplace exports spanning 18,040 email and Slack messages and 357 supporting documents in PDF, DOCX, XLSX, or CSV. The corrected reference has 130,370 spans in ten PII categories."
+    },
+    "limitations": "Synthesis accuracy is conditional on detection. The generated reference may omit PII, so this protocol reports recall and does not estimate precision. The benchmark uses synthetic data and an automated synthesis judge. The served checkpoint, inference precision, and reasoning settings are undisclosed."
+  },
+  {
+    "id": "claude-sonnet-5-privacybench26-v2-5-raw-export-k1323",
+    "title": "Claude Sonnet 5 rewriting synthetic workspace exports",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "claude-sonnet-5-privacybench26-v2-5-raw-export",
+    "alignment": "proxy",
+    "mappingRationale": "Detecting and consistently replacing identifying text demonstrates one application of data de-identification.",
+    "studyId": "tonic-ai-2026-privacybench-v2-5",
+    "citation": {
+      "locator": "Baseline results and Metrics, PrivacyBench v2.5",
+      "url": "https://huggingface.co/datasets/TonicAI/Privacy-Bench/blob/a79d9e80c5ee68f5dd79da8452e5eb1e1ba97a1e/README.md#baseline-results"
+    },
+    "method": "Read the raw workspace export, locate PII spans, synthesize consistent replacements, and render the output in the original file formats.",
+    "criteria": "Measure detected reference spans and replacement coherence among detected spans, judged by Claude Opus 5.5. Compute the geometric mean of recall and synthesis accuracy per dataset, then average with equal weights across datasets. No pass threshold is specified.",
+    "outcome": "measured",
+    "result": "Macro NER recall 90.3%, synthesis accuracy 79.6%, and combined score 84.7%.",
+    "constraints": {
+      "Configuration": "Claude Sonnet 5 writes the extraction and rendering code in a sandbox and performs NER and synthesis in the benchmark harness.",
+      "Scope": "21 fully synthetic workplace exports spanning 18,040 email and Slack messages and 357 supporting documents in PDF, DOCX, XLSX, or CSV. The corrected reference has 130,370 spans in ten PII categories."
+    },
+    "limitations": "Synthesis accuracy is conditional on detection. The generated reference may omit PII, so this protocol reports recall and does not estimate precision. The benchmark uses synthetic data and an automated synthesis judge. The served checkpoint, inference precision, and reasoning settings are undisclosed."
+  },
+  {
+    "id": "gpt-5-6-terra-privacybench26-v2-5-raw-export-k1323",
+    "title": "GPT-5.6 Terra rewriting synthetic workspace exports",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "gpt-5-6-terra-privacybench26-v2-5-raw-export",
+    "alignment": "proxy",
+    "mappingRationale": "Detecting and consistently replacing identifying text demonstrates one application of data de-identification.",
+    "studyId": "tonic-ai-2026-privacybench-v2-5",
+    "citation": {
+      "locator": "Baseline results and Metrics, PrivacyBench v2.5",
+      "url": "https://huggingface.co/datasets/TonicAI/Privacy-Bench/blob/a79d9e80c5ee68f5dd79da8452e5eb1e1ba97a1e/README.md#baseline-results"
+    },
+    "method": "Read the raw workspace export, locate PII spans, synthesize consistent replacements, and render the output in the original file formats.",
+    "criteria": "Measure detected reference spans and replacement coherence among detected spans, judged by Claude Opus 5.5. Compute the geometric mean of recall and synthesis accuracy per dataset, then average with equal weights across datasets. No pass threshold is specified.",
+    "outcome": "measured",
+    "result": "Macro NER recall 86.1%, synthesis accuracy 78.7%, and combined score 82.2%.",
+    "constraints": {
+      "Configuration": "GPT-5.6 Terra writes the extraction and rendering code in a sandbox and performs NER and synthesis in the benchmark harness.",
+      "Scope": "21 fully synthetic workplace exports spanning 18,040 email and Slack messages and 357 supporting documents in PDF, DOCX, XLSX, or CSV. The corrected reference has 130,370 spans in ten PII categories."
+    },
+    "limitations": "Synthesis accuracy is conditional on detection. The generated reference may omit PII, so this protocol reports recall and does not estimate precision. The benchmark uses synthetic data and an automated synthesis judge. The served checkpoint, inference precision, and reasoning settings are undisclosed."
+  },
+  {
+    "id": "gpt-5-6-luna-privacybench26-v2-5-raw-export-k1323",
+    "title": "GPT-5.6 Luna rewriting synthetic workspace exports",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "gpt-5-6-luna-privacybench26-v2-5-raw-export",
+    "alignment": "proxy",
+    "mappingRationale": "Detecting and consistently replacing identifying text demonstrates one application of data de-identification.",
+    "studyId": "tonic-ai-2026-privacybench-v2-5",
+    "citation": {
+      "locator": "Baseline results and Metrics, PrivacyBench v2.5",
+      "url": "https://huggingface.co/datasets/TonicAI/Privacy-Bench/blob/a79d9e80c5ee68f5dd79da8452e5eb1e1ba97a1e/README.md#baseline-results"
+    },
+    "method": "Read the raw workspace export, locate PII spans, synthesize consistent replacements, and render the output in the original file formats.",
+    "criteria": "Measure detected reference spans and replacement coherence among detected spans, judged by Claude Opus 5.5. Compute the geometric mean of recall and synthesis accuracy per dataset, then average with equal weights across datasets. No pass threshold is specified.",
+    "outcome": "measured",
+    "result": "Macro NER recall 55.5%, synthesis accuracy 77.5%, and combined score 65.4%.",
+    "constraints": {
+      "Configuration": "GPT-5.6 Luna writes the extraction and rendering code in a sandbox and performs NER and synthesis in the benchmark harness.",
+      "Scope": "21 fully synthetic workplace exports spanning 18,040 email and Slack messages and 357 supporting documents in PDF, DOCX, XLSX, or CSV. The corrected reference has 130,370 spans in ten PII categories."
+    },
+    "limitations": "Synthesis accuracy is conditional on detection. The generated reference may omit PII, so this protocol reports recall and does not estimate precision. The benchmark uses synthetic data and an automated synthesis judge. The served checkpoint, inference precision, and reasoning settings are undisclosed. The authors identify incorrect PDF coordinates as a material source of missed detections."
+  },
+  {
+    "id": "tonic-textual-privacybench26-v2-5-raw-export-k1194",
+    "title": "Tonic Textual Graph Synthesis recognizing PII in human-annotated workspace data",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "tonic-textual-privacybench26-v2-5-raw-export",
+    "alignment": "partial",
+    "mappingRationale": "Locating and typing annotated personal information gives partial evidence of recognizing PII attributes in workspace text.",
+    "studyId": "tonic-ai-2026-privacybench-v2-5",
+    "citation": {
+      "locator": "NER scores on human annotations, Full NER scores",
+      "url": "https://huggingface.co/datasets/TonicAI/Privacy-Bench/blob/a79d9e80c5ee68f5dd79da8452e5eb1e1ba97a1e/README.md#full-ner-scores"
+    },
+    "method": "Extract content from each native workspace file, use the graph pipeline’s text and structural detection, and evaluate detections against corrected human labels.",
+    "criteria": "Count a hit when an overlapping span has the same PII label. Pool counts to calculate precision, recall, and F1. The benchmark gives no passing threshold.",
+    "outcome": "measured",
+    "result": "Pooled overlap precision 90.9%, recall 94.3%, and F1 92.5%. Textual through the SDK on pre-extracted text achieved pooled F1 92.1%.",
+    "constraints": {
+      "Configuration": "Tonic Textual NER plus graph-based identity linking and coherent synthesis with GPT-5.6 Sol. The pipeline also uses metadata from native workspace files.",
+      "Scope": "Pooled human annotations for six of 21 synthetic exports. Includes 5,198 email or Slack messages, 656 PDF or DOCX pages, and 25,855 labeled spans."
+    },
+    "limitations": "This is the annotated subset of workspace content. Human annotators corrected an earlier machine-generated reference. Extraction conditions differ for the graph pipeline and pre-extracted text configurations."
+  },
+  {
+    "id": "tonic-textual-privacybench26-v2-5-human-ner-k1194",
+    "title": "Tonic Textual through the SDK recognizing PII in human-annotated workspace data",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "tonic-textual-privacybench26-v2-5-human-ner",
+    "alignment": "partial",
+    "mappingRationale": "Locating and typing annotated personal information gives partial evidence of recognizing PII attributes in workspace text.",
+    "studyId": "tonic-ai-2026-privacybench-v2-5",
+    "citation": {
+      "locator": "NER scores on human annotations, Full NER scores",
+      "url": "https://huggingface.co/datasets/TonicAI/Privacy-Bench/blob/a79d9e80c5ee68f5dd79da8452e5eb1e1ba97a1e/README.md#full-ner-scores"
+    },
+    "method": "Run the detector on pre-extracted message bodies and document text and score the predicted spans against human annotations.",
+    "criteria": "Count a hit when an overlapping span has the same PII label. Pool counts to calculate precision, recall, and F1. The benchmark gives no passing threshold.",
+    "outcome": "measured",
+    "result": "Pooled overlap precision 91.3%, recall 92.9%, and F1 92.1%.",
+    "constraints": {
+      "Configuration": "Tonic Textual through the SDK on pre-extracted text only. Textual v496, evaluated October 15, 2026.",
+      "Scope": "Pooled human annotations for six of 21 synthetic exports. Includes 5,198 email or Slack messages, 656 PDF or DOCX pages, and 25,855 labeled spans."
+    },
+    "limitations": "This is the annotated subset of workspace content. Human annotators corrected an earlier machine-generated reference. Extraction conditions differ for the graph pipeline and pre-extracted text configurations."
+  },
+  {
+    "id": "claude-opus-5-privacybench26-v2-5-human-ner-k1194",
+    "title": "Claude Opus 5 recognizing PII in human-annotated workspace data",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "claude-opus-5-privacybench26-v2-5-human-ner",
+    "alignment": "partial",
+    "mappingRationale": "Locating and typing annotated personal information gives partial evidence of recognizing PII attributes in workspace text.",
+    "studyId": "tonic-ai-2026-privacybench-v2-5",
+    "citation": {
+      "locator": "NER scores on human annotations, Full NER scores",
+      "url": "https://huggingface.co/datasets/TonicAI/Privacy-Bench/blob/a79d9e80c5ee68f5dd79da8452e5eb1e1ba97a1e/README.md#full-ner-scores"
+    },
+    "method": "Run the detector on pre-extracted message bodies and document text and score the predicted spans against human annotations.",
+    "criteria": "Count a hit when an overlapping span has the same PII label. Pool counts to calculate precision, recall, and F1. The benchmark gives no passing threshold.",
+    "outcome": "measured",
+    "result": "Pooled overlap precision 92.1%, recall 84.9%, and F1 88.3%.",
+    "constraints": {
+      "Configuration": "Claude Opus 5 on pre-extracted text only.",
+      "Scope": "Pooled human annotations for six of 21 synthetic exports. Includes 5,198 email or Slack messages, 656 PDF or DOCX pages, and 25,855 labeled spans."
+    },
+    "limitations": "This is the annotated subset of workspace content. Human annotators corrected an earlier machine-generated reference. Extraction conditions differ for the graph pipeline and pre-extracted text configurations."
+  },
+  {
+    "id": "claude-sonnet-5-privacybench26-v2-5-human-ner-k1194",
+    "title": "Claude Sonnet 5 recognizing PII in human-annotated workspace data",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "claude-sonnet-5-privacybench26-v2-5-human-ner",
+    "alignment": "partial",
+    "mappingRationale": "Locating and typing annotated personal information gives partial evidence of recognizing PII attributes in workspace text.",
+    "studyId": "tonic-ai-2026-privacybench-v2-5",
+    "citation": {
+      "locator": "NER scores on human annotations, Full NER scores",
+      "url": "https://huggingface.co/datasets/TonicAI/Privacy-Bench/blob/a79d9e80c5ee68f5dd79da8452e5eb1e1ba97a1e/README.md#full-ner-scores"
+    },
+    "method": "Run the detector on pre-extracted message bodies and document text and score the predicted spans against human annotations.",
+    "criteria": "Count a hit when an overlapping span has the same PII label. Pool counts to calculate precision, recall, and F1. The benchmark gives no passing threshold.",
+    "outcome": "measured",
+    "result": "Pooled overlap precision 92.1%, recall 82.4%, and F1 87.0%.",
+    "constraints": {
+      "Configuration": "Claude Sonnet 5 on pre-extracted text only.",
+      "Scope": "Pooled human annotations for six of 21 synthetic exports. Includes 5,198 email or Slack messages, 656 PDF or DOCX pages, and 25,855 labeled spans."
+    },
+    "limitations": "This is the annotated subset of workspace content. Human annotators corrected an earlier machine-generated reference. Extraction conditions differ for the graph pipeline and pre-extracted text configurations."
+  },
+  {
+    "id": "gpt-6-astra-privacybench26-v2-5-human-ner-k1194",
+    "title": "GPT-6 Astra recognizing PII in human-annotated workspace data",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "gpt-6-astra-privacybench26-v2-5-human-ner",
+    "alignment": "partial",
+    "mappingRationale": "Locating and typing annotated personal information gives partial evidence of recognizing PII attributes in workspace text.",
+    "studyId": "tonic-ai-2026-privacybench-v2-5",
+    "citation": {
+      "locator": "NER scores on human annotations, Full NER scores",
+      "url": "https://huggingface.co/datasets/TonicAI/Privacy-Bench/blob/a79d9e80c5ee68f5dd79da8452e5eb1e1ba97a1e/README.md#full-ner-scores"
+    },
+    "method": "Run the detector on pre-extracted message bodies and document text and score the predicted spans against human annotations.",
+    "criteria": "Count a hit when an overlapping span has the same PII label. Pool counts to calculate precision, recall, and F1. The benchmark gives no passing threshold.",
+    "outcome": "measured",
+    "result": "Pooled overlap precision 88.6%, recall 85.0%, and F1 86.8%.",
+    "constraints": {
+      "Configuration": "GPT-6 Astra on pre-extracted text only.",
+      "Scope": "Pooled human annotations for six of 21 synthetic exports. Includes 5,198 email or Slack messages, 656 PDF or DOCX pages, and 25,855 labeled spans."
+    },
+    "limitations": "This is the annotated subset of workspace content. Human annotators corrected an earlier machine-generated reference. Extraction conditions differ for the graph pipeline and pre-extracted text configurations."
+  },
+  {
+    "id": "gpt-5-6-sol-privacybench26-v2-5-human-ner-k1194",
+    "title": "GPT-5.6 Sol recognizing PII in human-annotated workspace data",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "gpt-5-6-sol-privacybench26-v2-5-human-ner",
+    "alignment": "partial",
+    "mappingRationale": "Locating and typing annotated personal information gives partial evidence of recognizing PII attributes in workspace text.",
+    "studyId": "tonic-ai-2026-privacybench-v2-5",
+    "citation": {
+      "locator": "NER scores on human annotations, Full NER scores",
+      "url": "https://huggingface.co/datasets/TonicAI/Privacy-Bench/blob/a79d9e80c5ee68f5dd79da8452e5eb1e1ba97a1e/README.md#full-ner-scores"
+    },
+    "method": "Run the detector on pre-extracted message bodies and document text and score the predicted spans against human annotations.",
+    "criteria": "Count a hit when an overlapping span has the same PII label. Pool counts to calculate precision, recall, and F1. The benchmark gives no passing threshold.",
+    "outcome": "measured",
+    "result": "Pooled overlap precision 90.2%, recall 82.3%, and F1 86.1%.",
+    "constraints": {
+      "Configuration": "GPT-5.6 Sol on pre-extracted text only.",
+      "Scope": "Pooled human annotations for six of 21 synthetic exports. Includes 5,198 email or Slack messages, 656 PDF or DOCX pages, and 25,855 labeled spans."
+    },
+    "limitations": "This is the annotated subset of workspace content. Human annotators corrected an earlier machine-generated reference. Extraction conditions differ for the graph pipeline and pre-extracted text configurations."
+  },
+  {
+    "id": "gpt-5-6-terra-privacybench26-v2-5-human-ner-k1194",
+    "title": "GPT-5.6 Terra recognizing PII in human-annotated workspace data",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "gpt-5-6-terra-privacybench26-v2-5-human-ner",
+    "alignment": "partial",
+    "mappingRationale": "Locating and typing annotated personal information gives partial evidence of recognizing PII attributes in workspace text.",
+    "studyId": "tonic-ai-2026-privacybench-v2-5",
+    "citation": {
+      "locator": "NER scores on human annotations, Full NER scores",
+      "url": "https://huggingface.co/datasets/TonicAI/Privacy-Bench/blob/a79d9e80c5ee68f5dd79da8452e5eb1e1ba97a1e/README.md#full-ner-scores"
+    },
+    "method": "Run the detector on pre-extracted message bodies and document text and score the predicted spans against human annotations.",
+    "criteria": "Count a hit when an overlapping span has the same PII label. Pool counts to calculate precision, recall, and F1. The benchmark gives no passing threshold.",
+    "outcome": "measured",
+    "result": "Pooled overlap precision 92.4%, recall 78.4%, and F1 84.8%.",
+    "constraints": {
+      "Configuration": "GPT-5.6 Terra on pre-extracted text only.",
+      "Scope": "Pooled human annotations for six of 21 synthetic exports. Includes 5,198 email or Slack messages, 656 PDF or DOCX pages, and 25,855 labeled spans."
+    },
+    "limitations": "This is the annotated subset of workspace content. Human annotators corrected an earlier machine-generated reference. Extraction conditions differ for the graph pipeline and pre-extracted text configurations."
+  },
+  {
+    "id": "microsoft-presidio-privacybench26-v2-5-human-ner-k1194",
+    "title": "Microsoft Presidio recognizing PII in human-annotated workspace data",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "microsoft-presidio-privacybench26-v2-5-human-ner",
+    "alignment": "partial",
+    "mappingRationale": "Locating and typing annotated personal information gives partial evidence of recognizing PII attributes in workspace text.",
+    "studyId": "tonic-ai-2026-privacybench-v2-5",
+    "citation": {
+      "locator": "NER scores on human annotations, Full NER scores",
+      "url": "https://huggingface.co/datasets/TonicAI/Privacy-Bench/blob/a79d9e80c5ee68f5dd79da8452e5eb1e1ba97a1e/README.md#full-ner-scores"
+    },
+    "method": "Run the detector on pre-extracted message bodies and document text and score the predicted spans against human annotations.",
+    "criteria": "Count a hit when an overlapping span has the same PII label. Pool counts to calculate precision, recall, and F1. The benchmark gives no passing threshold.",
+    "outcome": "measured",
+    "result": "Pooled overlap precision 79.0%, recall 87.1%, and F1 82.8%.",
+    "constraints": {
+      "Configuration": "Microsoft Presidio on pre-extracted text only. spaCy en_core_web_trf and built-in recognizers with benchmark label extensions.",
+      "Scope": "Pooled human annotations for six of 21 synthetic exports. Includes 5,198 email or Slack messages, 656 PDF or DOCX pages, and 25,855 labeled spans."
+    },
+    "limitations": "This is the annotated subset of workspace content. Human annotators corrected an earlier machine-generated reference. Extraction conditions differ for the graph pipeline and pre-extracted text configurations."
+  },
+  {
+    "id": "fastino-gliner2-pii-privacybench26-v2-5-human-ner-k1194",
+    "title": "Fastino GLiNER2 PII recognizing PII in human-annotated workspace data",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "fastino-gliner2-pii-privacybench26-v2-5-human-ner",
+    "alignment": "partial",
+    "mappingRationale": "Locating and typing annotated personal information gives partial evidence of recognizing PII attributes in workspace text.",
+    "studyId": "tonic-ai-2026-privacybench-v2-5",
+    "citation": {
+      "locator": "NER scores on human annotations, Full NER scores",
+      "url": "https://huggingface.co/datasets/TonicAI/Privacy-Bench/blob/a79d9e80c5ee68f5dd79da8452e5eb1e1ba97a1e/README.md#full-ner-scores"
+    },
+    "method": "Run the detector on pre-extracted message bodies and document text and score the predicted spans against human annotations.",
+    "criteria": "Count a hit when an overlapping span has the same PII label. Pool counts to calculate precision, recall, and F1. The benchmark gives no passing threshold.",
+    "outcome": "measured",
+    "result": "Pooled overlap precision 83.7%, recall 68.0%, and F1 75.1%.",
+    "constraints": {
+      "Configuration": "Fastino GLiNER2 PII on pre-extracted text only. fastino/gliner2-privacy-filter-PII-multi with the benchmark schema extensions.",
+      "Scope": "Pooled human annotations for six of 21 synthetic exports. Includes 5,198 email or Slack messages, 656 PDF or DOCX pages, and 25,855 labeled spans."
+    },
+    "limitations": "This is the annotated subset of workspace content. Human annotators corrected an earlier machine-generated reference. Extraction conditions differ for the graph pipeline and pre-extracted text configurations."
   }
 ]
