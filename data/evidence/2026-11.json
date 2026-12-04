@@ -11015,5 +11015,235 @@
       "Scope": "754 runtime-verified cases spanning 57 fault types on two Kubernetes microservice workloads."
     },
     "limitations": "Results apply to replayed evidence from single-fault snapshots. They do not measure access to subsequent live state or production recovery."
+  },
+  {
+    "id": "llmrca-tosem-full-s0582",
+    "title": "LLMRCA diagnoses performance faults (full diagnostic model)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0582",
+    "variantId": "llmrca-tosem-full",
+    "alignment": "partial",
+    "mappingRationale": "Ranking the component responsible for degraded performance covers the diagnosis portion of system performance troubleshooting.",
+    "studyId": "tan-et-al-2026-llmrca",
+    "citation": {
+      "locator": "Sections 5.1, 5.3.1–5.3.2 and 5.4, Tables 5, 7–8",
+      "url": "https://spiral.imperial.ac.uk/bitstreams/d12ff92a-af34-4a6a-897a-45df65814e27/download#page=24"
+    },
+    "method": "The graph-based diagnostic model ranked abnormal components using reconstruction errors on telemetry. The benchmark reported separate component and within-component results.",
+    "criteria": "A top-1 hit means the first ranked candidate matched the known source of the fault. Top-3 hit rate allows any of the first three candidates to match.",
+    "outcome": "measured",
+    "result": "For repeated and mixed requests, respectively, top-1 hit rates were 73.33% and 65.90% at the component level, and 65.16% and 61.47% within components. Nezha, the strongest published baseline by top-1 hit rate, scored 42.86% and 33.33% at the component level and 21.43% and 19.05% within components.",
+    "constraints": {
+      "Configuration": "Used all telemetry channels with the request classifier and hierarchical verifier enabled. The study does not disclose a checkpoint hash or quantization.",
+      "Scope": "One retrieval-augmented application using Llama 3 8B Instruct as its serving model. The diagnostic model was trained on normal telemetry. The test sets contained 12,600 anomalous request entries each for repeated and mixed queries."
+    },
+    "limitations": "The results cover controlled faults in one retrieval-augmented application. They do not establish diagnostic accuracy in other deployments or measure repair and recovery."
+  },
+  {
+    "id": "llmrca-tosem-no-metrics-s0582",
+    "title": "LLMRCA diagnoses performance faults (without metrics)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0582",
+    "variantId": "llmrca-tosem-no-metrics",
+    "alignment": "partial",
+    "mappingRationale": "Ranking the component responsible for degraded performance covers the diagnosis portion of system performance troubleshooting.",
+    "studyId": "tan-et-al-2026-llmrca",
+    "citation": {
+      "locator": "Sections 5.1, 5.3.1–5.3.2 and 5.4, Tables 5, 7–8",
+      "url": "https://spiral.imperial.ac.uk/bitstreams/d12ff92a-af34-4a6a-897a-45df65814e27/download#page=24"
+    },
+    "method": "The graph-based diagnostic model ranked abnormal components using reconstruction errors on telemetry. The benchmark reported separate component and within-component results.",
+    "criteria": "A top-1 hit means the first ranked candidate matched the known source of the fault. Top-3 hit rate allows any of the first three candidates to match.",
+    "outcome": "measured",
+    "result": "For repeated and mixed requests, respectively, top-1 hit rates were 51.34% and 40.89% at the component level, and 44.29% and 36.03% within components.",
+    "constraints": {
+      "Configuration": "Removed the metrics input. The study does not disclose a checkpoint hash or quantization.",
+      "Scope": "One retrieval-augmented application using Llama 3 8B Instruct as its serving model. The diagnostic model was trained on normal telemetry. The test sets contained 12,600 anomalous request entries each for repeated and mixed queries."
+    },
+    "limitations": "The results cover controlled faults in one retrieval-augmented application. They do not establish diagnostic accuracy in other deployments or measure repair and recovery."
+  },
+  {
+    "id": "llmrca-tosem-no-logs-s0582",
+    "title": "LLMRCA diagnoses performance faults (without logs)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0582",
+    "variantId": "llmrca-tosem-no-logs",
+    "alignment": "partial",
+    "mappingRationale": "Ranking the component responsible for degraded performance covers the diagnosis portion of system performance troubleshooting.",
+    "studyId": "tan-et-al-2026-llmrca",
+    "citation": {
+      "locator": "Sections 5.1, 5.3.1–5.3.2 and 5.4, Tables 5, 7–8",
+      "url": "https://spiral.imperial.ac.uk/bitstreams/d12ff92a-af34-4a6a-897a-45df65814e27/download#page=24"
+    },
+    "method": "The graph-based diagnostic model ranked abnormal components using reconstruction errors on telemetry. The benchmark reported separate component and within-component results.",
+    "criteria": "A top-1 hit means the first ranked candidate matched the known source of the fault. Top-3 hit rate allows any of the first three candidates to match.",
+    "outcome": "measured",
+    "result": "For repeated and mixed requests, respectively, top-1 hit rates were 67.17% and 63.16% at the component level, and 64.94% and 46.61% within components.",
+    "constraints": {
+      "Configuration": "Removed the log input. The study does not disclose a checkpoint hash or quantization.",
+      "Scope": "One retrieval-augmented application using Llama 3 8B Instruct as its serving model. The diagnostic model was trained on normal telemetry. The test sets contained 12,600 anomalous request entries each for repeated and mixed queries."
+    },
+    "limitations": "The results cover controlled faults in one retrieval-augmented application. They do not establish diagnostic accuracy in other deployments or measure repair and recovery."
+  },
+  {
+    "id": "llmrca-tosem-no-trace-context-s0582",
+    "title": "LLMRCA diagnoses performance faults (without trace context)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0582",
+    "variantId": "llmrca-tosem-no-trace-context",
+    "alignment": "partial",
+    "mappingRationale": "Ranking the component responsible for degraded performance covers the diagnosis portion of system performance troubleshooting.",
+    "studyId": "tan-et-al-2026-llmrca",
+    "citation": {
+      "locator": "Sections 5.1, 5.3.1–5.3.2 and 5.4, Tables 5, 7–8",
+      "url": "https://spiral.imperial.ac.uk/bitstreams/d12ff92a-af34-4a6a-897a-45df65814e27/download#page=24"
+    },
+    "method": "The graph-based diagnostic model ranked abnormal components using reconstruction errors on telemetry. The benchmark reported separate component and within-component results.",
+    "criteria": "A top-1 hit means the first ranked candidate matched the known source of the fault. Top-3 hit rate allows any of the first three candidates to match.",
+    "outcome": "measured",
+    "result": "For repeated and mixed requests, respectively, top-1 hit rates were 59.29% and 50.92% at the component level, and 50.16% and 46.37% within components.",
+    "constraints": {
+      "Configuration": "Removed contextual information from traces. The study does not disclose a checkpoint hash or quantization.",
+      "Scope": "One retrieval-augmented application using Llama 3 8B Instruct as its serving model. The diagnostic model was trained on normal telemetry. The test sets contained 12,600 anomalous request entries each for repeated and mixed queries."
+    },
+    "limitations": "The results cover controlled faults in one retrieval-augmented application. They do not establish diagnostic accuracy in other deployments or measure repair and recovery."
+  },
+  {
+    "id": "llmrca-tosem-no-verifier-s0582",
+    "title": "LLMRCA diagnoses performance faults (without hierarchical verification)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0582",
+    "variantId": "llmrca-tosem-no-verifier",
+    "alignment": "partial",
+    "mappingRationale": "Ranking the component responsible for degraded performance covers the diagnosis portion of system performance troubleshooting.",
+    "studyId": "tan-et-al-2026-llmrca",
+    "citation": {
+      "locator": "Sections 5.1, 5.3.1–5.3.2 and 5.4, Tables 5, 7–8",
+      "url": "https://spiral.imperial.ac.uk/bitstreams/d12ff92a-af34-4a6a-897a-45df65814e27/download#page=24"
+    },
+    "method": "The graph-based diagnostic model ranked abnormal components using reconstruction errors on telemetry. The benchmark reported separate component and within-component results.",
+    "criteria": "A top-1 hit means the first ranked candidate matched the known source of the fault. Top-3 hit rate allows any of the first three candidates to match.",
+    "outcome": "measured",
+    "result": "For repeated and mixed requests, respectively, top-1 hit rates were 67.50% and 51.05% at the component level, and 62.31% and 45.80% within components.",
+    "constraints": {
+      "Configuration": "Removed the hierarchical verifier from the diagnostic workflow. The study does not disclose a checkpoint hash or quantization.",
+      "Scope": "One retrieval-augmented application using Llama 3 8B Instruct as its serving model. The diagnostic model was trained on normal telemetry. The test sets contained 12,600 anomalous request entries each for repeated and mixed queries."
+    },
+    "limitations": "The results cover controlled faults in one retrieval-augmented application. They do not establish diagnostic accuracy in other deployments or measure repair and recovery."
+  },
+  {
+    "id": "llmrca-tosem-no-residual-module-s0582",
+    "title": "LLMRCA diagnoses performance faults (without the residual module)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0582",
+    "variantId": "llmrca-tosem-no-residual-module",
+    "alignment": "partial",
+    "mappingRationale": "Ranking the component responsible for degraded performance covers the diagnosis portion of system performance troubleshooting.",
+    "studyId": "tan-et-al-2026-llmrca",
+    "citation": {
+      "locator": "Sections 5.1, 5.3.1–5.3.2 and 5.4, Tables 5, 7–8",
+      "url": "https://spiral.imperial.ac.uk/bitstreams/d12ff92a-af34-4a6a-897a-45df65814e27/download#page=24"
+    },
+    "method": "The graph-based diagnostic model ranked abnormal components using reconstruction errors on telemetry. The benchmark reported separate component and within-component results.",
+    "criteria": "A top-1 hit means the first ranked candidate matched the known source of the fault. Top-3 hit rate allows any of the first three candidates to match.",
+    "outcome": "measured",
+    "result": "For repeated and mixed requests, respectively, top-1 hit rates were 63.69% and 57.19% at the component level, and 60.62% and 52.12% within components.",
+    "constraints": {
+      "Configuration": "Removed the residual module from the graph attention model. The study does not disclose a checkpoint hash or quantization.",
+      "Scope": "One retrieval-augmented application using Llama 3 8B Instruct as its serving model. The diagnostic model was trained on normal telemetry. The test sets contained 12,600 anomalous request entries each for repeated and mixed queries."
+    },
+    "limitations": "The results cover controlled faults in one retrieval-augmented application. They do not establish diagnostic accuracy in other deployments or measure repair and recovery."
+  },
+  {
+    "id": "llmrca-tosem-no-classifier-s0582",
+    "title": "LLMRCA diagnoses performance faults (without request classification)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0582",
+    "variantId": "llmrca-tosem-no-classifier",
+    "alignment": "partial",
+    "mappingRationale": "Ranking the component responsible for degraded performance covers the diagnosis portion of system performance troubleshooting.",
+    "studyId": "tan-et-al-2026-llmrca",
+    "citation": {
+      "locator": "Sections 5.1, 5.3.1–5.3.2 and 5.4, Tables 5, 7–8",
+      "url": "https://spiral.imperial.ac.uk/bitstreams/d12ff92a-af34-4a6a-897a-45df65814e27/download#page=24"
+    },
+    "method": "The graph-based diagnostic model ranked abnormal components using reconstruction errors on telemetry. The benchmark reported separate component and within-component results.",
+    "criteria": "A top-1 hit means the first ranked candidate matched the known source of the fault. Top-3 hit rate allows any of the first three candidates to match.",
+    "outcome": "measured",
+    "result": "For mixed requests, top-1 hit rates were 59.08% at the component level and 49.29% within components. This variant was evaluated only on mixed requests.",
+    "constraints": {
+      "Configuration": "Removed the classifier that groups requests for performance diagnosis. The study does not disclose a checkpoint hash or quantization.",
+      "Scope": "One retrieval-augmented application using Llama 3 8B Instruct as its serving model. The diagnostic model was trained on normal telemetry. The test sets contained 12,600 anomalous request entries each for repeated and mixed queries."
+    },
+    "limitations": "The results cover controlled faults in one retrieval-augmented application. They do not establish diagnostic accuracy in other deployments or measure repair and recovery."
+  },
+  {
+    "id": "llmrca-tosem-full-s0175",
+    "title": "LLMRCA diagnoses faults affecting response quality (full diagnostic model)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0175",
+    "variantId": "llmrca-tosem-full",
+    "alignment": "partial",
+    "mappingRationale": "Ranking candidate causes of degraded application responses exercises root cause analysis when the service remains available.",
+    "studyId": "tan-et-al-2026-llmrca",
+    "citation": {
+      "locator": "Sections 5.1, 5.3.3 and 5.4, Tables 5 and 9",
+      "url": "https://spiral.imperial.ac.uk/bitstreams/d12ff92a-af34-4a6a-897a-45df65814e27/download#page=25"
+    },
+    "method": "The diagnostic model ranked potential causes of response-quality changes and was evaluated on controlled faults with known causes.",
+    "criteria": "A top-1 hit means the first ranked candidate matched the known source of the fault. Top-3 hit rate allows any of the first three candidates to match.",
+    "outcome": "measured",
+    "result": "Top-1 hit rates were 92.86% for repeated requests and 91.19% for mixed requests. Top-3 hit rates were 100.00% and 100.00%, respectively.",
+    "constraints": {
+      "Configuration": "LLMRCA configuration full diagnostic model. The study does not disclose a checkpoint hash or quantization.",
+      "Scope": "One retrieval-augmented application using Llama 3 8B Instruct as its serving model. The diagnostic model was trained on normal telemetry. The response-quality test sets contained 4,200 anomalous request entries each for repeated and mixed queries."
+    },
+    "limitations": "The results cover controlled faults in one retrieval-augmented application. They do not establish diagnostic accuracy in other deployments or measure repair and recovery."
+  },
+  {
+    "id": "llmrca-tosem-no-verifier-s0175",
+    "title": "LLMRCA diagnoses faults affecting response quality (without hierarchical verification)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0175",
+    "variantId": "llmrca-tosem-no-verifier",
+    "alignment": "partial",
+    "mappingRationale": "Ranking candidate causes of degraded application responses exercises root cause analysis when the service remains available.",
+    "studyId": "tan-et-al-2026-llmrca",
+    "citation": {
+      "locator": "Sections 5.1, 5.3.3 and 5.4, Tables 5 and 9",
+      "url": "https://spiral.imperial.ac.uk/bitstreams/d12ff92a-af34-4a6a-897a-45df65814e27/download#page=25"
+    },
+    "method": "The diagnostic model ranked potential causes of response-quality changes and was evaluated on controlled faults with known causes.",
+    "criteria": "A top-1 hit means the first ranked candidate matched the known source of the fault. Top-3 hit rate allows any of the first three candidates to match.",
+    "outcome": "measured",
+    "result": "Top-1 hit rates were 64.29% for repeated requests and 65.65% for mixed requests. Top-3 hit rates were 100.00% and 93.95%, respectively.",
+    "constraints": {
+      "Configuration": "LLMRCA configuration without hierarchical verification. The study does not disclose a checkpoint hash or quantization.",
+      "Scope": "One retrieval-augmented application using Llama 3 8B Instruct as its serving model. The diagnostic model was trained on normal telemetry. The response-quality test sets contained 4,200 anomalous request entries each for repeated and mixed queries."
+    },
+    "limitations": "The results cover controlled faults in one retrieval-augmented application. They do not establish diagnostic accuracy in other deployments or measure repair and recovery."
+  },
+  {
+    "id": "llmrca-tosem-no-residual-module-s0175",
+    "title": "LLMRCA diagnoses faults affecting response quality (without the residual module)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0175",
+    "variantId": "llmrca-tosem-no-residual-module",
+    "alignment": "partial",
+    "mappingRationale": "Ranking candidate causes of degraded application responses exercises root cause analysis when the service remains available.",
+    "studyId": "tan-et-al-2026-llmrca",
+    "citation": {
+      "locator": "Sections 5.1, 5.3.3 and 5.4, Tables 5 and 9",
+      "url": "https://spiral.imperial.ac.uk/bitstreams/d12ff92a-af34-4a6a-897a-45df65814e27/download#page=25"
+    },
+    "method": "The diagnostic model ranked potential causes of response-quality changes and was evaluated on controlled faults with known causes.",
+    "criteria": "A top-1 hit means the first ranked candidate matched the known source of the fault. Top-3 hit rate allows any of the first three candidates to match.",
+    "outcome": "measured",
+    "result": "Top-1 hit rates were 78.57% for repeated requests and 75.93% for mixed requests. Top-3 hit rates were 92.86% and 99.50%, respectively.",
+    "constraints": {
+      "Configuration": "LLMRCA configuration without the residual module. The study does not disclose a checkpoint hash or quantization.",
+      "Scope": "One retrieval-augmented application using Llama 3 8B Instruct as its serving model. The diagnostic model was trained on normal telemetry. The response-quality test sets contained 4,200 anomalous request entries each for repeated and mixed queries."
+    },
+    "limitations": "The results cover controlled faults in one retrieval-augmented application. They do not establish diagnostic accuracy in other deployments or measure repair and recovery."
   }
 ]
