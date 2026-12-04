@@ -220,6 +220,19 @@ and cite published evidence.
   network disabled. Deployment paths and access to external citations follow
   the environment in which each view runs.
 
+### FR-012 — Identify the hosted app and catalog releases
+
+**Status:** Implemented
+
+- The hosted catalog footer shows an App version and a Data version with a
+  separate, labeled UTC timestamp for each.
+- Each version identifies the most recent first-parent commit affecting its
+  source files. Use the commit's UTC date and time as the version number and a
+  short commit identifier to distinguish releases within the same second.
+- A data-only change advances the data release alone. An app-only change
+  advances the app release alone. Rebuilding the same commit and changing only
+  documentation preserve both versions and their timestamps.
+
 ## Non-functional requirements
 
 ### NFR-001 — Catalog integrity and provenance
@@ -318,6 +331,7 @@ and cite published evidence.
 | Requirements | Existing checks and verification still needed |
 | --- | --- |
 | FR-001, FR-002, NFR-003 | Browser tests cover overview counts, narrow overview layout, timeline aggregation and date fallbacks, and keyboard month selection. |
+| FR-012 | Browser tests check both version numbers and UTC timestamps. Verify independent updates using app-only, data-only, and docs-only commits. |
 | FR-003–FR-007, NFR-002 | Browser tests exercise both hosted browse paths, direct links under the repository subpath, filtered pagination and return navigation, and nested-link scope and recovery. |
 | FR-008, NFR-002 | The offline browser test disables networking and exercises both browse paths for every finding through the embedded checks. |
 | FR-009, NFR-002 | The static lookup browser test follows the manifest, both lookup paths, and a browser link to the same citation. |

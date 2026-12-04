@@ -73,3 +73,21 @@ In the GitHub repository's Pages settings, select **GitHub Actions** as the
 source. The Pages workflow builds and deploys pushes to `main` and can also
 be run manually. Project-site subpaths and hash-based detail links work with
 the same build artifact.
+
+### Hosted release versions
+
+The footer shows App and Data versions in the format
+`YYYYMMDD.HHMMSS-<first 12 characters of the commit ID>`, each with its commit
+timestamp in UTC.
+The build uses the latest commit along the first-parent history of the built
+revision that changed each set of files:
+
+- **App** tracks `index.html`, `web/`, `public/`, npm manifests, TypeScript and
+  Vite configuration, and `scripts/build_data.py`.
+- **Data** tracks the source catalog under `data/`.
+
+On `main`, the timestamps record when those source changes entered the release
+history. Rebuilding the same revision preserves both values. Local builds
+report committed history and show the versions as unavailable when built
+without a Git checkout or from a shallow clone. CI and Pages check out the
+full history to resolve both releases.

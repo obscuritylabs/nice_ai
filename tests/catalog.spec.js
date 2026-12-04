@@ -26,6 +26,15 @@ test("catalog overview summarizes the loaded data and links to each browse view"
   await expect(page.getByRole("heading", { name: "Explore the catalog" })).toHaveCount(0);
   expect((await coverage.boundingBox()).width).toBe((await timeline.boundingBox()).width);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+  for (const name of ["App", "Data"]) {
+    const release = page.locator("footer").getByText(new RegExp(`^${name} version \\d{8}\\.\\d{6}-[a-f0-9]+`));
+    const timestamp = release.locator("time");
+    await expect(timestamp).toHaveAttribute("datetime", /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.000Z$/);
+    const utc = (await timestamp.getAttribute("datetime")).slice(0, 19);
+    const [date, time] = utc.split("T");
+    await expect(release).toContainText(`${name} version ${date.replaceAll("-", "")}.${time.replaceAll(":", "")}-`);
+    await expect(timestamp).toHaveText(`${date} ${time} UTC`);
+  }
   const covered = new Set(evidence.map(record => record.niceId));
   for (const [kind, name] of [["task", "Tasks"], ["knowledge", "Knowledge"], ["skill", "Skills"]]) {
     const statements = nice.elements.filter(node => node.element_type === kind);

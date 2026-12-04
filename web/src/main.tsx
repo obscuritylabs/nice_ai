@@ -268,6 +268,15 @@ function Workspace({ catalog }: { catalog: Catalog }) {
   </>;
 }
 
+function ReleaseVersion({ name, release }: { name: string; release: typeof __RELEASES__.app }) {
+  return <div>
+    {name} version {release?.version ?? "unavailable"}
+    {release && <> · Released <time dateTime={release.timestamp}>
+      {release.timestamp.slice(0, 19).replace("T", " ")} UTC
+    </time></>}
+  </div>;
+}
+
 function CatalogPage({ catalog }: { catalog: Catalog }) {
   const { pathname } = useLocation();
   return <>
@@ -291,6 +300,10 @@ function CatalogPage({ catalog }: { catalog: Catalog }) {
       <footer>
         {number.format([...catalog.nodes.values()].filter(entry => statementKinds.has(entry.kind)).length)} task, knowledge, and skill statements in NICE {catalog.version}.
         Evaluation outcomes describe the conditions reported in each finding.
+        <div className="mt-2">
+          <ReleaseVersion name="App" release={__RELEASES__.app} />
+          <ReleaseVersion name="Data" release={__RELEASES__.data} />
+        </div>
       </footer>
     </main>
   </>;
