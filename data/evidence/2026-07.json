@@ -9682,5 +9682,74 @@
       "Scope": "499 organization queues with at least 50 incidents and 10 distinct detector identifiers, yielding 9,980 expert-prioritized incidents. The authors assigned benchmark splits at the organization level."
     },
     "limitations": "The queues are a historical snapshot with reduced metadata and different detector coverage from the production evaluation. Metrics characterize the public variant and the expert ranking task."
+  },
+  {
+    "id": "aloha-fse26-human-reviewed-s0175",
+    "title": "Aloha root cause localization for cloud batch failures",
+    "niceVersion": "2.2.0",
+    "niceId": "S0175",
+    "variantId": "aloha-fse26-human-reviewed",
+    "alignment": "direct",
+    "mappingRationale": "Ranking the known root cause of real cloud batch failures directly exercises root cause analysis.",
+    "studyId": "zhang-et-al-2026-aloha-batch-failures",
+    "citation": {
+      "locator": "§ 4, Case Study, Table 2, Aloha row",
+      "url": "https://nkcs.iops.ai/wp-content/uploads/2026/04/Yujia__Aloha_to_FSE_26.pdf#page=7"
+    },
+    "method": "Aloha assesses whether contrast analysis suits the incident, validates the input data with engineer review, retrieves diagnostic strategies from similar incidents, and ranks candidate causes.",
+    "criteria": "ACC@k credits a case when the known cause appears among the top k ranked candidates. The authors report results at k of one, three, five, and ten.",
+    "outcome": "measured",
+    "result": "Across 127 real-world batch failure cases, Aloha reported 66.93% ACC@1, 85.04% ACC@3, 93.70% ACC@5, and 96.85% ACC@10.",
+    "constraints": {
+      "Configuration": "Aloha proof-of-concept workflow with engineer participation. The underlying LLM and software revision are unknown.",
+      "Scope": "Cloud batch failure pilot in Microsoft’s cloud service system."
+    },
+    "limitations": "The result measures localization in one cloud environment. Engineers can confirm or revise intermediate decisions. The paper does not isolate the contribution of the LLM or measure verified recovery."
+  },
+  {
+    "id": "conan-fse26-aloha-comparator-s0175",
+    "title": "CONAN root cause localization in the Aloha evaluation",
+    "niceVersion": "2.2.0",
+    "niceId": "S0175",
+    "variantId": "conan-fse26-aloha-comparator",
+    "alignment": "direct",
+    "mappingRationale": "The diagnostic baseline ranks candidate root causes of cloud batch failures.",
+    "studyId": "zhang-et-al-2026-aloha-batch-failures",
+    "citation": {
+      "locator": "§ 4, Case Study, Table 2, CONAN row",
+      "url": "https://nkcs.iops.ai/wp-content/uploads/2026/04/Yujia__Aloha_to_FSE_26.pdf#page=7"
+    },
+    "method": "The authors report CONAN, a framework that compares affected and unaffected instances to identify distinguishing patterns, as the reference method for Aloha’s localization study.",
+    "criteria": "ACC@k is the share of cases with the known cause among the first k suggestions. The authors report results at k of one, three, five, and ten.",
+    "outcome": "measured",
+    "result": "The CONAN row reports 47.41% ACC@1, 65.19% ACC@3, 69.63% ACC@5, and 71.85% ACC@10.",
+    "constraints": {
+      "Configuration": "CONAN as listed in the Aloha paper. The exact revision and baseline settings are unknown.",
+      "Scope": "Published comparator for the Microsoft cloud batch failure pilot."
+    },
+    "limitations": "The baseline row has no separately stated denominator. Its percentages do not correspond to whole-case counts out of Aloha’s 127 cases, so the comparator cohort is uncertain."
+  },
+  {
+    "id": "tsgen-fse26-guide-generation-t1141",
+    "title": "TSGen documentation of cloud incident troubleshooting procedures",
+    "niceVersion": "2.2.0",
+    "niceId": "T1141",
+    "variantId": "tsgen-fse26-guide-generation",
+    "alignment": "partial",
+    "mappingRationale": "The workflow creates reusable troubleshooting instructions for administrators. The evaluation covers incident guides, one part of systems administration procedure documentation.",
+    "studyId": "xiao-et-al-2026-tsgen",
+    "citation": {
+      "locator": "FSE 2026 Industry Papers program, TSGen abstract, evaluation results",
+      "url": "https://conf.researchr.org/details/fse-2026/fse-2026-industry-papers/37/TSGen-Automated-Troubleshooting-Guide-Generation"
+    },
+    "method": "TSGen filters historical incident reports, selects representative incidents, and organizes causes and resolutions into a structured troubleshooting guide. The authors evaluated guide coverage and retrieval and collected on-call engineer ratings.",
+    "criteria": "The abstract reports incident coverage, retrieval accuracy relative to baselines, and ratings relative to human-written guides.",
+    "outcome": "measured",
+    "result": "The abstract reports 54.8% incident coverage and an approximately threefold retrieval accuracy advantage over the baselines. The authors report that on-call engineers rated the generated guides significantly higher than human-written guides.",
+    "constraints": {
+      "Configuration": "TSGen pipeline as evaluated in the FSE industry paper. The LLM snapshot and pipeline revision are unknown from the public abstract.",
+      "Scope": "Microsoft cloud incident reports and on-call engineer guide review."
+    },
+    "limitations": "The conference abstract does not specify sample sizes, exact scoring rules, absolute baseline retrieval accuracy, or the size of the rating difference."
   }
 ]
