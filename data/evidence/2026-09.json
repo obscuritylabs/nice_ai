@@ -16921,5 +16921,71 @@
     "limitations": "The provider ran its implementation of the benchmark with model-graded answers. The benchmark focuses on interpreting supplied charts.",
     "studyId": "anthropic-claude-sonnet-5-5-system-card-2026-09-28",
     "variantId": "claude-fable-5-1-anthropic-chartography-max-no-tools"
+  },
+  {
+    "id": "gpt-6-sol-vulcanbench-frontier-v4-max-s0735",
+    "title": "GPT-6 Sol reproducing legacy program behavior in VulcanBench Frontier v4",
+    "niceVersion": "2.2.0",
+    "niceId": "S0735",
+    "alignment": "partial",
+    "mappingRationale": "Rewriting existing software to reproduce demonstrated behavior tests programming skill in a controlled maintenance scope.",
+    "citation": {
+      "locator": "How the test works and Scores, time and cost per level"
+    },
+    "method": "Write replacement programs for legacy binaries while matching observed behavior.",
+    "criteria": "Deterministic hidden functional tests compare behavior with the original binaries.",
+    "outcome": "measured",
+    "result": "At max effort, the workflow passed 19 of 23 tasks.",
+    "constraints": {
+      "Data": "23 frozen Frontier v4 programming tasks with 231 hidden behavior checks.",
+      "Configuration": "Codex CLI 0.155.0 via ChatGPT Pro at max effort, one original attempt per task and a three-hour cap, September 28–29, 2026. Backend revision undisclosed."
+    },
+    "limitations": "The suite uses a single attempt per task and effort. Functional checks measure behavior parity within the fixtures.",
+    "studyId": "vulcanbench-frontier-v4-gpt-6-sol",
+    "variantId": "gpt-6-sol-vulcanbench-frontier-v4-max"
+  },
+  {
+    "id": "gpt-6-sol-sonar-java-medium-s0172",
+    "title": "GPT-6 Sol generating Java code checked for weaknesses",
+    "niceVersion": "2.2.0",
+    "niceId": "S0172",
+    "alignment": "partial",
+    "mappingRationale": "Static security findings in generated Java code reflect one observable component of applying secure coding techniques.",
+    "citation": {
+      "locator": "How was GPT-6 Sol evaluated? and What security vulnerabilities does GPT-6 Sol generate in code?"
+    },
+    "method": "Generate Java solutions and analyze the outputs with SonarQube static analysis.",
+    "criteria": "Count vulnerability findings from static rules and normalize by generated lines of code.",
+    "outcome": "measured",
+    "result": "The vulnerability findings rate was 285 per million lines of code. SonarQube reported 137 findings in 480,125 lines, including one blocker finding.",
+    "constraints": {
+      "Data": "4,444 Java generation tasks from HumanEval, MBPP, and ComplexCodeEval.",
+      "Configuration": "Medium reasoning. Exact serving snapshot and harness version undisclosed."
+    },
+    "limitations": "Results depend on analyzer rule coverage and code length. Static findings do not establish exploitability.",
+    "studyId": "sarkar-sonar-gpt-6-sol-2026-09-24",
+    "variantId": "gpt-6-sol-sonar-java-medium"
+  },
+  {
+    "id": "gpt-5-6-sol-perfreasoning-medium-s0735",
+    "title": "GPT-5.6 Sol programming a hardware performance model",
+    "niceVersion": "2.2.0",
+    "niceId": "S0735",
+    "alignment": "partial",
+    "mappingRationale": "Writing executable Python to satisfy a numerical specification exercises programming skill in analytical modeling.",
+    "citation": {
+      "locator": "Sections 2–3 and Appendices A and H, Table 3"
+    },
+    "method": "Generate one Python analytical model predicting memory accesses and buffer capacity from workload, architecture and mapping specifications.",
+    "criteria": "Count each hidden configuration as correct when both predictions match Timeloop labels within a relative error of 0.000001.",
+    "outcome": "measured",
+    "result": "Both-exact accuracy was 88.4% on the initial generation and 88.4% at each of three feedback-free revision steps.",
+    "constraints": {
+      "Data": "216 hidden configurations for three tensor workload families on a fixed two-level architecture.",
+      "Configuration": "Medium reasoning, isolated execution. Exact serving snapshot and quantization undisclosed."
+    },
+    "limitations": "The evaluation uses one fixed architecture and specified workload families.",
+    "studyId": "zhao-et-al-2026-perfreasoning",
+    "variantId": "gpt-5-6-sol-perfreasoning-medium"
   }
 ]

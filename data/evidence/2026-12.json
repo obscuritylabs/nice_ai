@@ -2355,5 +2355,115 @@
     "limitations": "This workflow focuses on code-driven 3D reconstruction. Execution success and geometric fidelity capture different properties.",
     "studyId": "feng-et-al-2026-evoskill3d-v2",
     "variantId": "kimi-k3-1-pro-evoskill3d-kimi-code-high"
+  },
+  {
+    "id": "gpt-6-sol-plotly-data-analytics-bench-s0854",
+    "title": "GPT-6 Sol analyzing a wind-energy dataset in DataAnalyticsBench",
+    "niceVersion": "2.2.0",
+    "niceId": "S0854",
+    "alignment": "partial",
+    "mappingRationale": "Answering and validating quantitative questions from a dataset exercises data analysis in one controlled domain.",
+    "citation": {
+      "locator": "Full results table, GPT-6 Sol row, and The harness and How we grade"
+    },
+    "method": "Answer questions in Plotly Studio Embedded using read-only data and visualization tools.",
+    "criteria": "An answer-key rubric grades each question.",
+    "outcome": "measured",
+    "result": "The workflow passed 41 of 43 questions.",
+    "constraints": {
+      "Data": "One private benchmark of 43 questions on a synthetic wind fleet dataset.",
+      "Configuration": "One benchmark run in Plotly Studio Embedded via OpenRouter. Reasoning effort, backend snapshot, and quantization undisclosed."
+    },
+    "limitations": "The test used one synthetic domain and one run of this configuration. The score reflects the model, tools, and harness together.",
+    "studyId": "plotly-dataanalyticsbench-2026-12-03",
+    "variantId": "gpt-6-sol-plotly-data-analytics-bench"
+  },
+  {
+    "id": "cwe-bench-v2-2026-12-03-muse-wonder-t1261",
+    "title": "Muse Wonder repairing programming vulnerabilities in CWE-bench v2",
+    "niceVersion": "2.2.0",
+    "niceId": "T1261",
+    "alignment": "partial",
+    "mappingRationale": "Applying and validating patches exercises mitigation of programming vulnerabilities in repository fixtures.",
+    "citation": {
+      "locator": "CWE-bench leaderboard, Combined (250), Muse Wonder row and How the scores are computed"
+    },
+    "method": "Audit and patch vulnerable open-source repository fixtures in a single-turn coding-agent evaluation.",
+    "criteria": "Deterministic behavioral checks require the patch to address the weakness and preserve expected functionality.",
+    "outcome": "measured",
+    "result": "Pass@1 was 66.1% and pass@4 was 78.8% on the combined suite.",
+    "constraints": {
+      "Data": "100 public and 150 held-out tasks.",
+      "Configuration": "opencode, benchmark-reported high reasoning, four valid rollouts per task, one hour per rollout. Backend snapshot and quantization undisclosed."
+    },
+    "limitations": "Scores reflect the combined audit-and-patch workflow and the named harness. Held-out tasks cannot be examined independently, and the benchmark uses single-turn fixtures.",
+    "studyId": "collinear-ai-cwe-bench-v2-2026-12-03",
+    "variantId": "muse-wonder-cwe-bench-v2-2026-12-03"
+  },
+  {
+    "id": "muse-wonder-vals-code-migration-v1-1-max-s0735",
+    "title": "Muse Wonder migrating codebases across programming languages",
+    "niceVersion": "2.2.0",
+    "niceId": "S0735",
+    "alignment": "partial",
+    "mappingRationale": "Translating existing codebases and preserving behavior under test exercises programming in a code migration workflow.",
+    "citation": {
+      "locator": "Leaderboard, Wonder row, and Methodology"
+    },
+    "method": "Translate source repositories into the requested target language in an offline sandbox.",
+    "criteria": "Run hidden behavior tests and weight each source repository equally when aggregating accuracy.",
+    "outcome": "measured",
+    "result": "The reported hidden-test accuracy was 72.36%.",
+    "constraints": {
+      "Data": "30 source codebases with four target-language migrations each, and 10 COBOL-to-Java codebases.",
+      "Configuration": "Pi agent harness. Max reasoning, temperature 1, 131,072 output token cap. Serving revision and quantization undisclosed."
+    },
+    "limitations": "The score depends on the selected repositories and hidden behavioral tests, and reflects the model and harness together.",
+    "studyId": "vals-ai-code-migration-v1-1-2026-12-02",
+    "variantId": "muse-wonder-vals-code-migration-v1-1-max"
+  },
+  {
+    "id": "claude-opus-5-frontiercode-2-0-high-2026-12-04-t1116",
+    "title": "Claude Opus 5 completing repository maintenance tasks in FrontierCode 2.0",
+    "niceVersion": "2.2.0",
+    "niceId": "T1116",
+    "alignment": "proxy",
+    "mappingRationale": "The software-engineering suite includes bug fixes, so its aggregate is an indirect observation of correcting program errors.",
+    "citation": {
+      "locator": "FrontierCode 2.0 leaderboard, Claude Opus 5 high row, and rubric methodology"
+    },
+    "method": "Produce repository changes for maintainer-authored software engineering tasks.",
+    "criteria": "The published rubric combines functional tests and weighted review criteria. A failed blocking check zeros the task score.",
+    "outcome": "measured",
+    "result": "The weighted score was 28.1% and the pass rate was 31.4%.",
+    "constraints": {
+      "Data": "132 private repository tasks.",
+      "Configuration": "Claude Code with high reasoning. Backend snapshot and quantization undisclosed."
+    },
+    "limitations": "Results aggregate bug fixes and other engineering tasks. The bug-fix subset is not scored separately, and the result combines model and harness behavior.",
+    "studyId": "cognition-frontiercode-2-0-2026-12-04",
+    "variantId": "claude-opus-5-frontiercode-2-0-high-2026-12-04"
+  },
+  {
+    "id": "gpt-5-6-sol-frontiercode-2-0-max-2026-12-04-t1116",
+    "title": "GPT-5.6 Sol completing repository maintenance tasks in FrontierCode 2.0",
+    "niceVersion": "2.2.0",
+    "niceId": "T1116",
+    "alignment": "proxy",
+    "mappingRationale": "The software-engineering suite includes bug fixes, so its aggregate is an indirect observation of correcting program errors.",
+    "citation": {
+      "locator": "FrontierCode 2.0 leaderboard, GPT-5.6 Sol max row, and rubric methodology"
+    },
+    "method": "Produce repository changes for maintainer-authored software engineering tasks.",
+    "criteria": "The published rubric combines functional tests and weighted review criteria. A failed blocking check zeros the task score.",
+    "outcome": "measured",
+    "result": "The weighted score was 28.9% and the pass rate was 32.3%.",
+    "constraints": {
+      "Data": "132 private repository tasks.",
+      "Configuration": "Codex with max reasoning. Backend snapshot and quantization undisclosed."
+    },
+    "limitations": "Results aggregate bug fixes and other engineering tasks. The bug-fix subset is not scored separately, and the result combines model and harness behavior.",
+    "studyId": "cognition-frontiercode-2-0-2026-12-04",
+    "variantId": "gpt-5-6-sol-frontiercode-2-0-max-2026-12-04"
   }
 ]
