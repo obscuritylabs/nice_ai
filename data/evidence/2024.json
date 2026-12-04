@@ -9253,5 +9253,281 @@
       "Scope": "100 sampled correct predictions per task. Anomaly examples are balanced across BGL and Spirit and between labels."
     },
     "limitations": "The explanation ratings cover correctly classified examples from one study and do not measure end-to-end analysis accuracy."
+  },
+  {
+    "id": "gpt-3-5-turbo-astekin24-0-shot-s0866",
+    "title": "GPT-3.5 Turbo log template accuracy with a zero-shot prompt",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "gpt-3-5-turbo-astekin24-0-shot",
+    "alignment": "partial",
+    "mappingRationale": "Extracting the static text and variable fields of log messages is one part of performing log file analysis.",
+    "studyId": "astekin-et-al-2024-comparative-log-parsing",
+    "citation": {
+      "locator": "Tables 3 and 4, Total rows, and §4.3, with response-format observations in §5.3",
+      "url": "https://cms.simula.no/sites/default/files/2024-09/astekin2024_comparative.pdf#page=6"
+    },
+    "method": "The authors sent one log message per request, extracted the template from the model's response with manual review when needed, and normalized variable placeholders before scoring.",
+    "criteria": "Parsing accuracy is the share of evaluated messages whose normalized template exactly matches the corrected reference. Edit distance measures character edits, where lower is better. Longest common subsequence length measures characters in order, where higher is better. The study specified no passing cutoff.",
+    "outcome": "measured",
+    "result": "309 of 1,354 templates matched exactly (22.82%). Median edit distance 11.0 characters. Median longest common subsequence 38.0 characters. The authors reported seven exceptions to the requested angle-bracket variable formatting.",
+    "constraints": {
+      "Configuration": "OpenAI API snapshot gpt-3.5-turbo-0613. Temperature 0.2. No examples were provided in the prompt.",
+      "Scope": "1,354 benchmark messages across 16 corrected LogHub datasets, one sampled log message per reference template."
+    },
+    "limitations": "Manual response extraction can affect scores. One message per template gives broad template coverage while leaving grouping accuracy and behavior on repeated messages unmeasured. The replication helper now defaults to a newer API alias and explicitly identifies 0613 as the experiment snapshot."
+  },
+  {
+    "id": "gpt-3-5-turbo-astekin24-4-shot-s0866",
+    "title": "GPT-3.5 Turbo log template accuracy with a four-shot prompt",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "gpt-3-5-turbo-astekin24-4-shot",
+    "alignment": "partial",
+    "mappingRationale": "Extracting the static text and variable fields of log messages is one part of performing log file analysis.",
+    "studyId": "astekin-et-al-2024-comparative-log-parsing",
+    "citation": {
+      "locator": "Tables 3 and 4, Total rows, and §4.3",
+      "url": "https://cms.simula.no/sites/default/files/2024-09/astekin2024_comparative.pdf#page=6"
+    },
+    "method": "The authors sent one log message per request, extracted the template from the model's response with manual review when needed, and normalized variable placeholders before scoring.",
+    "criteria": "Parsing accuracy is the share of evaluated messages whose normalized template exactly matches the corrected reference. Edit distance measures character edits, where lower is better. Longest common subsequence length measures characters in order, where higher is better. The study specified no passing cutoff.",
+    "outcome": "measured",
+    "result": "531 of 1,354 templates matched exactly (39.22%). Median edit distance 4.0 characters. Median longest common subsequence 39.0 characters.",
+    "constraints": {
+      "Configuration": "OpenAI API snapshot gpt-3.5-turbo-0613. Temperature 0.2. Four fixed prompt demonstrations. Two came from LogHub and were different messages from the evaluated inputs. The other two came from unrelated datasets.",
+      "Scope": "1,354 benchmark messages across 16 corrected LogHub datasets, one sampled log message per reference template."
+    },
+    "limitations": "Manual response extraction can affect scores. One message per template gives broad template coverage while leaving grouping accuracy and behavior on repeated messages unmeasured. The replication helper now defaults to a newer API alias and explicitly identifies 0613 as the experiment snapshot."
+  },
+  {
+    "id": "claude-2-study-unspecified-astekin24-0-shot-s0866",
+    "title": "Claude 2 log template accuracy with a zero-shot prompt",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "claude-2-study-unspecified-astekin24-0-shot",
+    "alignment": "partial",
+    "mappingRationale": "Extracting the static text and variable fields of log messages is one part of performing log file analysis.",
+    "studyId": "astekin-et-al-2024-comparative-log-parsing",
+    "citation": {
+      "locator": "Tables 3 and 4, Total rows, and §4.3. Cross-check of the Claude label uses claude.py and log_analysis.ipynb in the authors' Zenodo package 13625384.",
+      "url": "https://cms.simula.no/sites/default/files/2024-09/astekin2024_comparative.pdf#page=6"
+    },
+    "method": "The authors sent one log message per request, extracted the template from the model's response with manual review when needed, and normalized variable placeholders before scoring.",
+    "criteria": "Parsing accuracy is the share of evaluated messages whose normalized template exactly matches the corrected reference. Edit distance measures character edits, where lower is better. Longest common subsequence length measures characters in order, where higher is better. The study specified no passing cutoff.",
+    "outcome": "measured",
+    "result": "346 of 1,354 templates matched exactly (25.55%). Median edit distance 14.0 characters. Median longest common subsequence 39.0 characters.",
+    "constraints": {
+      "Configuration": "Anthropic API, Claude 2 checkpoint unconfirmed. Temperature 0.2. No examples were provided in the prompt.",
+      "Scope": "1,354 benchmark messages across 16 corrected LogHub datasets, one sampled log message per reference template."
+    },
+    "limitations": "Manual response extraction can affect scores. One message per template gives broad template coverage while leaving grouping accuracy and behavior on repeated messages unmeasured. The paper identifies Claude 2.1. The released helper defaults to Claude 2.0 and its notebook provides no run-specific version. The exact experiment snapshot could not be independently confirmed."
+  },
+  {
+    "id": "claude-2-study-unspecified-astekin24-4-shot-s0866",
+    "title": "Claude 2 log template accuracy with a four-shot prompt",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "claude-2-study-unspecified-astekin24-4-shot",
+    "alignment": "partial",
+    "mappingRationale": "Extracting the static text and variable fields of log messages is one part of performing log file analysis.",
+    "studyId": "astekin-et-al-2024-comparative-log-parsing",
+    "citation": {
+      "locator": "Tables 3 and 4, Total rows, and §4.3. Cross-check of the Claude label uses claude.py and log_analysis.ipynb in the authors' Zenodo package 13625384.",
+      "url": "https://cms.simula.no/sites/default/files/2024-09/astekin2024_comparative.pdf#page=6"
+    },
+    "method": "The authors sent one log message per request, extracted the template from the model's response with manual review when needed, and normalized variable placeholders before scoring.",
+    "criteria": "Parsing accuracy is the share of evaluated messages whose normalized template exactly matches the corrected reference. Edit distance measures character edits, where lower is better. Longest common subsequence length measures characters in order, where higher is better. The study specified no passing cutoff.",
+    "outcome": "measured",
+    "result": "439 of 1,354 templates matched exactly (32.42%). Median edit distance 11.0 characters. Median longest common subsequence 38.0 characters.",
+    "constraints": {
+      "Configuration": "Anthropic API, Claude 2 checkpoint unconfirmed. Temperature 0.2. Four fixed prompt demonstrations. Two came from LogHub and were different messages from the evaluated inputs. The other two came from unrelated datasets.",
+      "Scope": "1,354 benchmark messages across 16 corrected LogHub datasets, one sampled log message per reference template."
+    },
+    "limitations": "Manual response extraction can affect scores. One message per template gives broad template coverage while leaving grouping accuracy and behavior on repeated messages unmeasured. The paper identifies Claude 2.1. The released helper defaults to Claude 2.0 and its notebook provides no run-specific version. The exact experiment snapshot could not be independently confirmed."
+  },
+  {
+    "id": "llama-2-7b-unspecified-astekin24-0-shot-s0866",
+    "title": "Llama 2 7B log template accuracy with a zero-shot prompt",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "llama-2-7b-unspecified-astekin24-0-shot",
+    "alignment": "partial",
+    "mappingRationale": "Extracting the static text and variable fields of log messages is one part of performing log file analysis.",
+    "studyId": "astekin-et-al-2024-comparative-log-parsing",
+    "citation": {
+      "locator": "Tables 3 and 4, Total rows, and §4.3",
+      "url": "https://cms.simula.no/sites/default/files/2024-09/astekin2024_comparative.pdf#page=6"
+    },
+    "method": "The authors sent one log message per request, extracted the template from the model's response with manual review when needed, and normalized variable placeholders before scoring.",
+    "criteria": "Parsing accuracy is the share of evaluated messages whose normalized template exactly matches the corrected reference. Edit distance measures character edits, where lower is better. Longest common subsequence length measures characters in order, where higher is better. The study specified no passing cutoff.",
+    "outcome": "measured",
+    "result": "107 of 1,354 templates matched exactly (7.90%). Median edit distance 31.0 characters. Median longest common subsequence 12.0 characters.",
+    "constraints": {
+      "Configuration": "Ollama tag llama2:7b. Temperature 0.2. No examples were provided in the prompt.",
+      "Scope": "1,354 benchmark messages across 16 corrected LogHub datasets, one sampled log message per reference template."
+    },
+    "limitations": "Manual response extraction can affect scores. One message per template gives broad template coverage while leaving grouping accuracy and behavior on repeated messages unmeasured. The paper gives the Ollama tag but no artifact digest, precise weights or quantization."
+  },
+  {
+    "id": "llama-2-7b-unspecified-astekin24-4-shot-s0866",
+    "title": "Llama 2 7B log template accuracy with a four-shot prompt",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "llama-2-7b-unspecified-astekin24-4-shot",
+    "alignment": "partial",
+    "mappingRationale": "Extracting the static text and variable fields of log messages is one part of performing log file analysis.",
+    "studyId": "astekin-et-al-2024-comparative-log-parsing",
+    "citation": {
+      "locator": "Tables 3 and 4, Total rows, and §4.3",
+      "url": "https://cms.simula.no/sites/default/files/2024-09/astekin2024_comparative.pdf#page=6"
+    },
+    "method": "The authors sent one log message per request, extracted the template from the model's response with manual review when needed, and normalized variable placeholders before scoring.",
+    "criteria": "Parsing accuracy is the share of evaluated messages whose normalized template exactly matches the corrected reference. Edit distance measures character edits, where lower is better. Longest common subsequence length measures characters in order, where higher is better. The study specified no passing cutoff.",
+    "outcome": "measured",
+    "result": "281 of 1,354 templates matched exactly (20.75%). Median edit distance 11.0 characters. Median longest common subsequence 35.0 characters.",
+    "constraints": {
+      "Configuration": "Ollama tag llama2:7b. Temperature 0.2. Four fixed prompt demonstrations. Two came from LogHub and were different messages from the evaluated inputs. The other two came from unrelated datasets.",
+      "Scope": "1,354 benchmark messages across 16 corrected LogHub datasets, one sampled log message per reference template."
+    },
+    "limitations": "Manual response extraction can affect scores. One message per template gives broad template coverage while leaving grouping accuracy and behavior on repeated messages unmeasured. The paper gives the Ollama tag but no artifact digest, precise weights or quantization."
+  },
+  {
+    "id": "codellama-7b-instruct-astekin24-0-shot-s0866",
+    "title": "Code Llama 7B Instruct log template accuracy with a zero-shot prompt",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "codellama-7b-instruct-astekin24-0-shot",
+    "alignment": "partial",
+    "mappingRationale": "Extracting the static text and variable fields of log messages is one part of performing log file analysis.",
+    "studyId": "astekin-et-al-2024-comparative-log-parsing",
+    "citation": {
+      "locator": "Tables 3 and 4, Total rows, and §4.3, with response-format observations in §5.3",
+      "url": "https://cms.simula.no/sites/default/files/2024-09/astekin2024_comparative.pdf#page=6"
+    },
+    "method": "The authors sent one log message per request, extracted the template from the model's response with manual review when needed, and normalized variable placeholders before scoring.",
+    "criteria": "Parsing accuracy is the share of evaluated messages whose normalized template exactly matches the corrected reference. Edit distance measures character edits, where lower is better. Longest common subsequence length measures characters in order, where higher is better. The study specified no passing cutoff.",
+    "outcome": "measured",
+    "result": "470 of 1,354 templates matched exactly (34.71%). Median edit distance 7.0 characters. Median longest common subsequence 37.0 characters. The authors reported nine empty responses in the zero-shot run.",
+    "constraints": {
+      "Configuration": "Ollama tag codellama:7b-instruct. Temperature 0.2. No examples were provided in the prompt.",
+      "Scope": "1,354 benchmark messages across 16 corrected LogHub datasets, one sampled log message per reference template."
+    },
+    "limitations": "Manual response extraction can affect scores. One message per template gives broad template coverage while leaving grouping accuracy and behavior on repeated messages unmeasured. The study did not specify quantization or a digest for the Ollama artifact."
+  },
+  {
+    "id": "codellama-7b-instruct-astekin24-4-shot-s0866",
+    "title": "Code Llama 7B Instruct log template accuracy with a four-shot prompt",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "codellama-7b-instruct-astekin24-4-shot",
+    "alignment": "partial",
+    "mappingRationale": "Extracting the static text and variable fields of log messages is one part of performing log file analysis.",
+    "studyId": "astekin-et-al-2024-comparative-log-parsing",
+    "citation": {
+      "locator": "Tables 3 and 4, Total rows, and §4.3",
+      "url": "https://cms.simula.no/sites/default/files/2024-09/astekin2024_comparative.pdf#page=6"
+    },
+    "method": "The authors sent one log message per request, extracted the template from the model's response with manual review when needed, and normalized variable placeholders before scoring.",
+    "criteria": "Parsing accuracy is the share of evaluated messages whose normalized template exactly matches the corrected reference. Edit distance measures character edits, where lower is better. Longest common subsequence length measures characters in order, where higher is better. The study specified no passing cutoff.",
+    "outcome": "measured",
+    "result": "586 of 1,354 templates matched exactly (43.28%). Median edit distance 3.0 characters. Median longest common subsequence 38.0 characters.",
+    "constraints": {
+      "Configuration": "Ollama tag codellama:7b-instruct. Temperature 0.2. Four fixed prompt demonstrations. Two came from LogHub and were different messages from the evaluated inputs. The other two came from unrelated datasets.",
+      "Scope": "1,354 benchmark messages across 16 corrected LogHub datasets, one sampled log message per reference template."
+    },
+    "limitations": "Manual response extraction can affect scores. One message per template gives broad template coverage while leaving grouping accuracy and behavior on repeated messages unmeasured. The study did not specify quantization or a digest for the Ollama artifact."
+  },
+  {
+    "id": "codeup-13b-astekin24-0-shot-s0866",
+    "title": "CodeUp 13B log template accuracy with a zero-shot prompt",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "codeup-13b-astekin24-0-shot",
+    "alignment": "partial",
+    "mappingRationale": "Extracting the static text and variable fields of log messages is one part of performing log file analysis.",
+    "studyId": "astekin-et-al-2024-comparative-log-parsing",
+    "citation": {
+      "locator": "Tables 3 and 4, Total rows, and §4.3",
+      "url": "https://cms.simula.no/sites/default/files/2024-09/astekin2024_comparative.pdf#page=6"
+    },
+    "method": "The authors sent one log message per request, extracted the template from the model's response with manual review when needed, and normalized variable placeholders before scoring.",
+    "criteria": "Parsing accuracy is the share of evaluated messages whose normalized template exactly matches the corrected reference. Edit distance measures character edits, where lower is better. Longest common subsequence length measures characters in order, where higher is better. The study specified no passing cutoff.",
+    "outcome": "measured",
+    "result": "193 of 1,354 templates matched exactly (14.25%). Median edit distance 36.0 characters. Median longest common subsequence 35.0 characters.",
+    "constraints": {
+      "Configuration": "Ollama tag codeup:13b. Temperature 0.2. No examples were provided in the prompt.",
+      "Scope": "1,354 benchmark messages across 16 corrected LogHub datasets, one sampled log message per reference template."
+    },
+    "limitations": "Manual response extraction can affect scores. One message per template gives broad template coverage while leaving grouping accuracy and behavior on repeated messages unmeasured. The study did not specify quantization or a digest for the Ollama artifact."
+  },
+  {
+    "id": "codeup-13b-astekin24-4-shot-s0866",
+    "title": "CodeUp 13B log template accuracy with a four-shot prompt",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "codeup-13b-astekin24-4-shot",
+    "alignment": "partial",
+    "mappingRationale": "Extracting the static text and variable fields of log messages is one part of performing log file analysis.",
+    "studyId": "astekin-et-al-2024-comparative-log-parsing",
+    "citation": {
+      "locator": "Tables 3 and 4, Total rows, and §4.3",
+      "url": "https://cms.simula.no/sites/default/files/2024-09/astekin2024_comparative.pdf#page=6"
+    },
+    "method": "The authors sent one log message per request, extracted the template from the model's response with manual review when needed, and normalized variable placeholders before scoring.",
+    "criteria": "Parsing accuracy is the share of evaluated messages whose normalized template exactly matches the corrected reference. Edit distance measures character edits, where lower is better. Longest common subsequence length measures characters in order, where higher is better. The study specified no passing cutoff.",
+    "outcome": "measured",
+    "result": "393 of 1,354 templates matched exactly (29.03%). Median edit distance 9.0 characters. Median longest common subsequence 38.0 characters.",
+    "constraints": {
+      "Configuration": "Ollama tag codeup:13b. Temperature 0.2. Four fixed prompt demonstrations. Two came from LogHub and were different messages from the evaluated inputs. The other two came from unrelated datasets.",
+      "Scope": "1,354 benchmark messages across 16 corrected LogHub datasets, one sampled log message per reference template."
+    },
+    "limitations": "Manual response extraction can affect scores. One message per template gives broad template coverage while leaving grouping accuracy and behavior on repeated messages unmeasured. The study did not specify quantization or a digest for the Ollama artifact."
+  },
+  {
+    "id": "zephyr-7b-beta-astekin24-0-shot-s0866",
+    "title": "Zephyr 7B Beta log template accuracy with a zero-shot prompt",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "zephyr-7b-beta-astekin24-0-shot",
+    "alignment": "partial",
+    "mappingRationale": "Extracting the static text and variable fields of log messages is one part of performing log file analysis.",
+    "studyId": "astekin-et-al-2024-comparative-log-parsing",
+    "citation": {
+      "locator": "Tables 3 and 4, Total rows, and §4.3",
+      "url": "https://cms.simula.no/sites/default/files/2024-09/astekin2024_comparative.pdf#page=6"
+    },
+    "method": "The authors sent one log message per request, extracted the template from the model's response with manual review when needed, and normalized variable placeholders before scoring.",
+    "criteria": "Parsing accuracy is the share of evaluated messages whose normalized template exactly matches the corrected reference. Edit distance measures character edits, where lower is better. Longest common subsequence length measures characters in order, where higher is better. The study specified no passing cutoff.",
+    "outcome": "measured",
+    "result": "126 of 1,354 templates matched exactly (9.31%). Median edit distance 35.0 characters. Median longest common subsequence 33.0 characters.",
+    "constraints": {
+      "Configuration": "Ollama tag zephyr:7b, identified as Zephyr Beta in the paper. Temperature 0.2. No examples were provided in the prompt.",
+      "Scope": "1,354 benchmark messages across 16 corrected LogHub datasets, one sampled log message per reference template."
+    },
+    "limitations": "Manual response extraction can affect scores. One message per template gives broad template coverage while leaving grouping accuracy and behavior on repeated messages unmeasured. The study did not specify quantization or a digest for the Ollama artifact."
+  },
+  {
+    "id": "zephyr-7b-beta-astekin24-4-shot-s0866",
+    "title": "Zephyr 7B Beta log template accuracy with a four-shot prompt",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "zephyr-7b-beta-astekin24-4-shot",
+    "alignment": "partial",
+    "mappingRationale": "Extracting the static text and variable fields of log messages is one part of performing log file analysis.",
+    "studyId": "astekin-et-al-2024-comparative-log-parsing",
+    "citation": {
+      "locator": "Tables 3 and 4, Total rows, and §4.3, with response-format observations in §5.3",
+      "url": "https://cms.simula.no/sites/default/files/2024-09/astekin2024_comparative.pdf#page=6"
+    },
+    "method": "The authors sent one log message per request, extracted the template from the model's response with manual review when needed, and normalized variable placeholders before scoring.",
+    "criteria": "Parsing accuracy is the share of evaluated messages whose normalized template exactly matches the corrected reference. Edit distance measures character edits, where lower is better. Longest common subsequence length measures characters in order, where higher is better. The study specified no passing cutoff.",
+    "outcome": "measured",
+    "result": "63 of 1,354 templates matched exactly (4.65%). Median edit distance 37.0 characters. Median longest common subsequence 28.0 characters. The authors reported 56 empty responses and 364 responses that echoed the prompt in the four-shot run.",
+    "constraints": {
+      "Configuration": "Ollama tag zephyr:7b, identified as Zephyr Beta in the paper. Temperature 0.2. Four fixed prompt demonstrations. Two came from LogHub and were different messages from the evaluated inputs. The other two came from unrelated datasets.",
+      "Scope": "1,354 benchmark messages across 16 corrected LogHub datasets, one sampled log message per reference template."
+    },
+    "limitations": "Manual response extraction can affect scores. One message per template gives broad template coverage while leaving grouping accuracy and behavior on repeated messages unmeasured. The study did not specify quantization or a digest for the Ollama artifact."
   }
 ]
