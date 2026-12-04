@@ -66,6 +66,9 @@ and the blocker or pending check.
   result, conditions, limitations, and direct/partial/proxy mapping rationale.
   Use `measured` when the study gives no pass threshold. Role and competency
   evidence refers to related statements.
+- For catalog assessments, apply [the grading rubric](README.md#grade-a-finding)
+  to the exact finding and tested workflow. Keep the study outcome separate
+  from curator grades and record the versioned criteria and evidence gaps.
 - Preserve `data/nice.json` byte-for-byte. The official NIST export has SHA-256
   `3ad1d9d7e0d6b32895cb569f86c3bc05af2937a68e96eab4d1c9b3d9fa6e575e`.
   For a NICE update, update the version pins and regenerate

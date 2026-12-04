@@ -27,6 +27,7 @@ URL fragment to run the standalone browser checks.
 | `data/models.json` | Model families and exact variant metadata |
 | `data/studies.json` | Publication metadata keyed by stable study ID |
 | `data/evidence/` | Date-sharded findings and their append order in `order.json` |
+| `data/evaluations.json` | Versioned catalog rubrics and assessments for individual findings |
 
 Place each new finding at the end of the JSON array for its resolved citation's
 publication date. Use `YYYY.json` for annual files. For a year already split
@@ -57,6 +58,49 @@ findings resolve to the curated study.
 Edit the source files under `data/`. Run `npm run data` to refresh a running
 development app after data edits, then reload. The build generates a catalog
 index for local search and separate files for finding details and model cards.
+
+### Grade a finding
+
+The catalog curator assigns the three ratings. Use the source to establish what
+the exact variant and workflow did. Record the tools, inputs, supervision,
+retry budget, and verification available in that run. Keep the study outcome,
+observed result, and limitations in the finding.
+
+- **Fit.** Use Full when the checked behavior covers the statement in the
+  recorded scope, Partial when it covers a material component, and Proxy when
+  it measures related behavior indirectly. Verify the criteria before giving
+  Full credit.
+- **Performance.** Define acceptance criteria for the NICE statement and
+  measured scope before grading. Specify required checks and any allowed
+  failure rate, including how representative case families are counted. Use
+  Satisfactory when the measured work meets those criteria and Unsatisfactory
+  when it demonstrably misses them. Use Inconclusive for relevant results that
+  leave the decision unresolved, and Insufficient when the needed metric,
+  scope, or acceptance criteria are missing. Keep the actual metric and
+  denominator in view. A study's pass rule can inform catalog criteria after
+  the match is established.
+- **Proficiency.** Define the standard for proficient work in the stated
+  conditions. Calibrate it with a comparable practitioner reference or a
+  validated acceptance suite that independently checks representative work
+  products. Use Developing when comparable evidence falls below the defined
+  standard, Proficient when it meets the standard consistently, and Advanced
+  when separate evidence corroborates proficiency under broader or more
+  demanding conditions. Use Unrated when the evidence cannot support a grade.
+  Repeated attempts on the same fixture measure reliability on that fixture.
+
+Use the versioned rules in `data/evaluations.json`. The 85% and 90% cutoffs
+tested in the exploratory regrading exercise did not establish defaults across
+statements. An existing benchmark-specific criterion applies only to its
+recorded source and metric. For a new scope, record the criterion, the evidence
+supporting its use, and any remaining gaps before using it to assign a grade.
+
+Keep one current catalog assessment per finding and preserve its ID when
+regrading. Cite the finding IDs that support each rating in the same exact
+variant and NICE scope. Give each rating a brief rationale and keep the
+assessment draft until independently reviewed. Record the evidence cutoff and
+use the publication date or a documented model snapshot when available. Use
+Insufficient and Unrated for evidence after the cutoff. Git history preserves
+prior assessments.
 
 ## Use the catalog from an LLM or script
 
