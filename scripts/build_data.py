@@ -45,6 +45,10 @@ def index(items, field):
 
 
 PUBLICATION_FIELDS = ("title", "publisher", "date", "authors")
+YEAR = r"[0-9]{4}"
+MONTH = r"0[1-9]|1[0-2]"
+EVIDENCE_SHARD = re.compile(rf"({YEAR})(?:-({MONTH}|unknown-month))?\.json")
+PUBLICATION_DATE = re.compile(rf"({YEAR})(?:-({MONTH})(?:-[0-9]{{2}})?)?")
 
 
 def legacy_study_id(citation):
@@ -101,6 +105,75 @@ def resolve_studies(publications, evidence):
     return resolved
 
 
+def read_array(path):
+    try:
+        items = json.loads(path.read_text(encoding="utf-8"))
+    except ValueError as error:
+        raise ValueError(f"Invalid JSON in {path}: {error}") from error
+    require(isinstance(items, list), f"Expected a JSON array in {path}")
+    return items
+
+
+def load_evidence(sources, publications):
+    monolith = sources / "evidence.json"
+    directory = sources / "evidence"
+    if not directory.exists():
+        raw = monolith.read_bytes()
+        evidence = resolve_studies(publications, json.loads(raw))
+        index(evidence, "id")
+        return raw, evidence
+
+    require(not monolith.exists(), "Use either data/evidence.json or data/evidence/, not both")
+    require(directory.is_dir(), f"Expected a directory at {directory}")
+    order_file = directory / "order.json"
+    require(order_file.is_file(), f"Missing evidence order file: {order_file}")
+    order = read_array(order_file)
+    for identifier in order:
+        require_text(identifier, "evidence ID in order.json")
+    ordered_ids = set(order)
+    require(len(ordered_ids) == len(order), "Duplicate evidence IDs in order.json")
+
+    shards = {}
+    annual_years = set()
+    split_years = set()
+    for path in sorted(directory.iterdir()):
+        if path == order_file:
+            continue
+        match = EVIDENCE_SHARD.fullmatch(path.name)
+        require(path.is_file() and (match or path.name == "undated.json"), f"Invalid evidence shard: {path}")
+        if match:
+            year, month = match.groups()
+            (split_years if month else annual_years).add(year)
+        records = read_array(path)
+        require(all(isinstance(record, dict) for record in records), f"Expected evidence objects in {path}")
+        shards[path.name] = records
+
+    overlap = annual_years & split_years
+    require(not overlap, f"Mixed annual and monthly evidence shards for {', '.join(sorted(overlap))}")
+    by_id = index((record for records in shards.values() for record in records), "id")
+    missing = by_id.keys() - ordered_ids
+    extra = ordered_ids - by_id.keys()
+    require(not missing and not extra,
+            f"Evidence IDs in order.json differ from shards (missing: {sorted(missing)}, extra: {sorted(extra)})")
+
+    ordered = [by_id[identifier] for identifier in order]
+    evidence = resolve_studies(publications, ordered)
+    shard_by_id = {record["id"]: name for name, records in shards.items() for record in records}
+    for record in evidence:
+        publication_date = record["citation"].get("date")
+        match = PUBLICATION_DATE.fullmatch(publication_date.strip()) if isinstance(publication_date, str) else None
+        expected = "undated.json"
+        if match:
+            year, month = match.groups()
+            expected = f"{year}-{month or 'unknown-month'}.json" if year in split_years else f"{year}.json"
+        actual = shard_by_id[record["id"]]
+        require(actual == expected, f"Evidence {record['id']} belongs in {expected}, found in {actual}")
+
+    # Hash the same bytes as a pretty-printed monolith in append order.
+    raw = (json.dumps(ordered, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+    return raw, evidence
+
+
 def make_catalog(nice, models, evidence, workbook):
     version = nice["documents"][0]["version"]
     nodes = index(nice["elements"], "element_identifier")
@@ -141,7 +214,6 @@ def make_catalog(nice, models, evidence, workbook):
                 and nodes.get(statement, {}).get("element_type") in {"knowledge", "skill"}
                 and re.fullmatch(r"C[1-9]\d*", cell), f"Invalid workbook alignment: {alignment}")
 
-    index(evidence, "id")
     studies = {}
     summaries = []
     for position, record in enumerate(evidence):
@@ -287,13 +359,15 @@ def main():
     modes.add_argument("--check", action="store_true")
     modes.add_argument("--offline", action="store_true")
     args = parser.parse_args()
-    raw = {name: (SOURCES / f"{name}.json").read_bytes() for name in ("nice", "models", "evidence", "alignments")}
-    require(hashlib.sha256(raw["nice"]).hexdigest() == NICE_SHA256, "Official NICE JSON checksum changed")
-    data = {name: json.loads(content) for name, content in raw.items()}
+    nice_raw = (SOURCES / "nice.json").read_bytes()
+    require(hashlib.sha256(nice_raw).hexdigest() == NICE_SHA256, "Official NICE JSON checksum changed")
+    models_raw = (SOURCES / "models.json").read_bytes()
+    alignments_raw = (SOURCES / "alignments.json").read_bytes()
     study_file = SOURCES / "studies.json"
     studies_raw = study_file.read_bytes() if study_file.exists() else b"[]"
-    publications = json.loads(studies_raw)
-    data["evidence"] = resolve_studies(publications, data["evidence"])
+    evidence_raw, evidence = load_evidence(SOURCES, json.loads(studies_raw))
+    data = {"nice": json.loads(nice_raw), "models": json.loads(models_raw),
+            "evidence": evidence, "alignments": json.loads(alignments_raw)}
     catalog = make_catalog(data["nice"], data["models"], data["evidence"], data["alignments"])
     if args.offline:
         template = (ROOT / "scripts" / "offline.html").read_bytes()
@@ -304,7 +378,7 @@ def main():
             )
         def embed(match):
             name = match[1].decode("ascii")
-            return raw[name].rstrip(b"\r\n") if name == "nice" else json.dumps(
+            return nice_raw.rstrip(b"\r\n") if name == "nice" else json.dumps(
                 data[name], ensure_ascii=False, indent=2
             ).replace("<", r"\u003c").encode("utf-8")
         page = re.sub(rb"\{\{(nice|models|evidence|alignments)\}\}", embed, template)
@@ -317,7 +391,6 @@ def main():
         for stale in PUBLIC.glob("evidence-*.json"):
             stale.unlink()
         chunks = []
-        evidence = data["evidence"]
         for start in range(0, len(evidence), CHUNK_SIZE):
             chunk = {record["id"]: record for record in evidence[start:start + CHUNK_SIZE]}
             payload = json.dumps(chunk, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
@@ -326,7 +399,8 @@ def main():
             chunks.append(filename)
         write_json(PUBLIC / "model-cards.json", {model["id"]: model["card"] for model in data["models"] if model.get("card")})
         write_json(PUBLIC / "index.json", {**catalog, "chunks": chunks})
-        revision = hashlib.sha256(b"\0".join([*raw.values(), studies_raw])).hexdigest()
+        revision_sources = (nice_raw, models_raw, evidence_raw, alignments_raw, studies_raw)
+        revision = hashlib.sha256(b"\0".join(revision_sources)).hexdigest()
         write_lookup_catalog(catalog, evidence, revision)
     print(f"Validated NICE {catalog['version']}, {len(catalog['models']):,} models, "
           f"{len(catalog['variants']):,} variants, and {len(catalog['evidence']):,} evidence records.")
