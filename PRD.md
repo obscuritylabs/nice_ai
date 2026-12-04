@@ -1,0 +1,327 @@
+# nice_ai product requirements
+
+This document is the source of truth for nice_ai's features and non-functional
+requirements. Coding agents use it to implement the project owner's requests,
+identify unfinished work, and check for regressions. A behavior becomes a
+requirement when it is written here.
+
+## Product purpose and scope
+
+nice_ai is a public catalog of AI model evaluations mapped to the NIST NICE
+Framework. A reader can start with a cybersecurity Task, Knowledge, or Skill
+statement or an exact model variant and reach the same cited finding. A finding
+helps the reader understand what was observed, under which conditions, and how
+closely the evaluation addresses the statement.
+
+The baseline includes hosted browsing, a standalone offline catalog, static
+JSON for scripts and LLMs, and the catalog integrity rules that support those
+surfaces. The hosted site is the primary experience and defines the behavior
+the standalone catalog follows. The product helps users discover, interpret,
+and cite published evidence.
+
+## How to use this PRD
+
+- Give each requirement a stable ID. Preserve the ID when refining the same
+  requirement and use a new ID for a distinct requirement.
+- Record requested requirements and acceptance criteria here before implementing
+  them. Ship the PRD and implementation changes in the same PR.
+- **Planned** means the requirement is specified and awaits implementation or
+  acceptance verification. **Implemented** means the requirement is in the
+  product baseline. If it later fails its criteria, track and fix the regression
+  against the same ID. Keep the expected behavior in the PRD.
+- Write observable acceptance criteria. Keep engineering choices in the code
+  and development workflow in [AGENTS.md](AGENTS.md). Use **Open decisions**
+  for behaviors or targets that have yet to be agreed.
+
+## Functional requirements
+
+### FR-001 — Catalog overview
+
+**Status:** Implemented
+
+- The hosted landing page shows counts of findings, distinct studies cited by
+  those findings, and distinct evaluated variants. It links to Evidence, NICE
+  framework, and Models.
+- For each of Task, Knowledge, and Skill, the overview reports the number of
+  statements with at least one finding and the total in the pinned NICE release.
+  A statement contributes once, regardless of how many findings it has.
+
+### FR-002 — Monthly evaluation outcomes
+
+**Status:** Implemented
+
+- The overview offers a selectable monthly history. It shows the cumulative
+  count of statements with a Met result and the strongest outcome by statement
+  type as a share of all statements of that type. The selected month shows the
+  outcome counts, how many statements first reached Met, and how many
+  previously covered statements moved to a stronger outcome.
+- Count each statement at most once per month. Across all findings up to that
+  month, the priority is Met, Mixed, Not met, then Measured. Later weaker
+  observations leave the cumulative outcome unchanged. The first bucket covers
+  January 2020 and earlier, and the latest available month is selected initially.
+- Use the study's publication month when available. Use a dated model snapshot
+  only as a fallback. Disclose use of that fallback and omissions for findings
+  with neither usable date. Exclude future observations. Show an empty state
+  when there are no usable observations. Findings remain available in the catalog
+  regardless of their inclusion in the timeline.
+- Explain that Met refers to the reported evaluation criteria and conditions.
+
+### FR-003 — Browse the NICE Framework
+
+**Status:** Implemented
+
+- Search NICE entries by ID or framework text. Filter by component type and
+  presence of linked evidence. Browse categories, work roles, competency areas,
+  tasks, knowledge, and skills. Keep OPM codes and sort metadata out of hosted
+  browsing.
+- Show the component's identifier, type, statement text where applicable, and
+  the source and version of NICE. Link to its published framework relationships.
+  Show workbook task-to-knowledge or skill alignments by work role, with the
+  workbook source and cell.
+- A statement's evidence list contains findings linked to that statement.
+  Categories, work roles, and competency areas show deduplicated findings on
+  related statements. Categories include findings reached through their work
+  roles. Identify grouped findings as evidence on related statements.
+- Show total, Direct, Partial, and Proxy finding counts for browse entries and
+  details. Report how many Task, Knowledge, and Skill statements have zero
+  findings and how many have only Proxy findings. Zero findings means the
+  catalog has no evidence for that entry.
+
+### FR-004 — Browse model families and exact variants
+
+**Status:** Implemented
+
+- Search model and variant names or IDs, publishers, and variant quantization
+  or revision. Filter the hosted list by family or variant and by presence of
+  evidence.
+- A family shows its publisher, source, model card when available, links to
+  variants, and findings for those variants. A variant shows its parent family,
+  publisher, format, quantization, revision, and source. Use the family source
+  when the variant has no dedicated source and disclose unknown configuration
+  values.
+- A variant's findings are scoped to its exact ID. Its details link to the NICE
+  statements those findings address. Show total, Direct, Partial, and Proxy
+  counts for families and variants.
+
+### FR-005 — Search and filter evaluation evidence
+
+**Status:** Implemented
+
+- Browse all findings in Evidence or within a selected NICE entry, model family,
+  or variant. Search finding identifiers and titles, NICE text or IDs, model and
+  variant metadata, and study metadata. Combine free-text search with filters
+  for statement type, mapping strength, and outcome.
+- Show the matching finding count and the number of distinct studies represented
+  by the matches. Each result identifies the finding, study, NICE statement,
+  exact variant, mapping strength, and outcome.
+- Paginate the hosted finding list and support sorting by finding, NICE ID, and
+  model variant in the full table. Clearly indicate when no findings match.
+
+### FR-006 — Inspect and cite a finding
+
+**Status:** Implemented
+
+- Show the same finding when reached from its NICE statement, exact variant,
+  or standalone link. Link back to both the statement and exact variant.
+- Show the observed result, success criteria, evaluation method and conditions,
+  limitations, and NICE mapping rationale. Report mapping strength (Direct,
+  Partial, or Proxy) independently of the outcome (Met, Not met, Mixed, or
+  Measured). Use Measured when the study reports a result without a pass
+  threshold.
+- Show authors, title, publisher, publication date, source URL, locator within
+  the source, and DOI when available.
+
+### FR-007 — Preserve browsing context and shared links
+
+**Status:** Implemented
+
+- NICE and Models browse lists paginate matching entries. Search and filter
+  changes on those lists start at the first page. An invalid page value opens
+  the first page, and a numeric page beyond the results opens the last page.
+- A shared hash link opens the specified NICE entry, model family, variant, or
+  standalone finding in a fresh tab. Existing hosted hash links without the
+  leading slash continue to work. A legacy NICE metadata link resolves to a
+  browsable related component when a redirect target is available.
+- A valid nested finding opens within its parent even if the active filters
+  hide it. Closing it returns to the parent with the filters intact. Closing a
+  NICE or Models detail, using Browse all, or navigating back to the browse list
+  restores its search, filters, and page.
+- When a known nested finding falls outside its parent's unfiltered evidence
+  scope or has no valid parent, show a notice and link to the standalone
+  finding. For an unknown item, show an unavailable-item notice.
+
+### FR-008 — Browse a standalone offline catalog
+
+**Status:** Implemented
+
+- A single generated HTML file opens directly from disk. The reader can search
+  the NICE, Models, and Evidence views, filter the NICE list by type and evidence
+  presence, inspect details, and navigate from either a statement or exact
+  variant to the same finding and back.
+- The offline artifact uses the same validated catalog snapshot as the hosted
+  build when generated from the same sources. With the network disabled, the
+  finding's details and citation remain readable. Opening an original source
+  depends on access to that source.
+
+### FR-009 — Look up and cite evidence programmatically
+
+**Status:** Implemented
+
+- From the hosted site's `llms.txt`, a client can discover the static
+  `catalog/v1/manifest.json`. It identifies the schema version, pinned NICE
+  release and source, catalog revision, three indexes, and exact-ID lookup
+  templates for statements, variants, and findings.
+- Statement and variant lookups return their metadata and finding summaries.
+  The indexes support local filtering and link to the lookup documents. A
+  recognized statement or variant with zero findings returns an empty array.
+- Starting from either a statement or variant, a client can resolve its
+  finding link to the same full JSON record, including the citation, locator,
+  conditions, limitations, and browser link. Links resolve relative to the
+  document that contains them.
+
+### FR-010 — Preserve hosted browse presentation
+
+**Status:** Implemented
+
+- Show up to 20 results per page in the hosted NICE and Models lists and in the
+  findings table. Show the current and total page counts with Previous and Next
+  controls below the results. Disable each control at its corresponding boundary.
+- Use the pinned NICE export's entry order for the NICE list. In Models, show
+  families first in catalog order, followed by variants in family and variant
+  catalog order. Apply filters without changing these relative orders.
+- Default to the source catalog's finding order in Evidence and in a statement
+  or variant scope. Family results follow variant order, then finding order
+  within each variant. Grouped NICE results follow related entries by
+  identifier, following related roles for categories and keeping the first
+  occurrence of each finding. Clearing the table sort restores this order.
+- With the detail panel closed, use the full results width for the table. The
+  columns are Finding, NICE, Model variant, and Alignment / outcome, in that
+  order. The study title appears below the finding title. With the panel open,
+  put the NICE ID and variant below the study title and use two columns,
+  Finding and Alignment / outcome.
+- Above 850 CSS pixels, keep results on the left and the sticky, independently
+  scrollable detail panel on the right, with a 1.45-to-1 column ratio. At
+  850 CSS pixels and below, stack the detail panel above the results and let
+  it scroll with the page. The panel header shows the selected item's title
+  and the Close details control.
+
+### FR-011 — Match hosted browsing in the offline catalog
+
+**Status:** Planned
+
+- Use the hosted site as the reference when the two views differ. The offline
+  catalog matches the hosted overview and timeline, NICE and model browsing,
+  evidence search, filters and sorting, pagination, detail layouts, and
+  navigation described in FR-001–FR-007 and FR-010. Both views omit OPM codes
+  and sort metadata from NICE browsing.
+- With the same catalog snapshot and input, the hosted and offline views show
+  the same matching records in the same order, with the same counts, details,
+  and layout behavior. Exercise those flows in the generated file with the
+  network disabled. Deployment paths and access to external citations follow
+  the environment in which each view runs.
+
+## Non-functional requirements
+
+### NFR-001 — Catalog integrity and provenance
+
+**Status:** Implemented
+
+- Validate catalog inputs before publishing. Reject duplicate IDs, invalid
+  references and classifications, and missing required evidence or citation
+  fields. Each finding references one exact variant and one Task, Knowledge, or
+  Skill in the pinned NICE release.
+- Preserve the official pinned NIST JSON byte-for-byte and validate it against
+  its pinned checksum. Alignments use the same NICE release and preserve source
+  workbook provenance, role scope, cell references, and unresolved rows.
+- Maintain stable IDs for findings, studies, model families, and exact variants.
+  Keep distinct evaluated revisions, quantizations, and reasoning configurations
+  identifiable when disclosed. Preserve unknowns and source provenance.
+- Store shared study metadata once for new findings with a stable study ID.
+  Resolve each citation with its finding-level locator and source override when
+  needed. Preserve support for existing inline citations. Distinguish editions
+  when distinct publications or revisions share a DOI.
+
+### NFR-002 — Static hosting and portable deployment
+
+**Status:** Implemented
+
+- The public hosted catalog opens without an account and serves browsing and
+  search from static files. Core browse flows work without requests to a
+  third-party service.
+- The published build runs under the GitHub Pages repository subpath. Assets,
+  direct hash links, and static JSON links resolve there. The offline artifact
+  opens without a server.
+
+### NFR-003 — Responsive and keyboard-accessible browsing
+
+**Status:** Implemented
+
+- Navigation, browse controls, and finding details are usable with a keyboard.
+  Controls have accessible names and visible focus. The hosted detail heading
+  receives focus when opened. Results and error states are announced.
+- The hosted overview fits a 320 CSS pixel viewport without document-level
+  horizontal scrolling. Browse and detail views remain usable on narrow
+  screens, with scrolling contained to the evidence table when needed.
+- The timeline supports keyboard month selection and provides a labeled
+  numerical readout for the selected month.
+
+### NFR-004 — Loading and recovery
+
+**Status:** Implemented
+
+- The hosted app displays loading feedback for the catalog and separately
+  loaded details. A failed initial load or detail request displays an error
+  with a working retry control.
+- List browsing and filtering work from the loaded index. Fetch full finding
+  content and model-card data when requested, without requiring the reader to
+  download every detail before browsing.
+
+### NFR-005 — Browser support
+
+**Status:** Planned
+
+- Latest stable Google Chrome is the required browser. Verify the affected
+  product flows in that release and record the version and results.
+- Latest stable Safari is a secondary test target when available. Record the
+  version and results when tested. Safari availability is optional for release.
+
+### NFR-006 — Federal web accessibility
+
+**Status:** Planned
+
+- The hosted catalog and its standalone offline web interface meet the
+  applicable Revised Section 508 requirements for web content, including the
+  WCAG 2.0 Level A and AA success criteria and conformance requirements.
+  [U.S. Access Board Revised 508 Standards](https://www.access-board.gov/508/)
+- Verify conformance for all user-facing views and states, including overview
+  and timeline, both browse paths, details, and loading, empty, and error states.
+  Record results against the applicable criteria, using automated and manual
+  checks including keyboard and assistive technology testing.
+  [U.S. Access Board ICT Testing Baseline for Web](https://ictbaseline.access-board.gov/web-baselines/)
+
+## Verification
+
+| Requirements | Existing checks and verification still needed |
+| --- | --- |
+| FR-001, FR-002, NFR-003 | Browser tests cover overview counts, narrow overview layout, timeline aggregation and date fallbacks, and keyboard month selection. |
+| FR-003–FR-007, NFR-002 | Browser tests exercise both hosted browse paths, direct links under the repository subpath, filtered pagination and return navigation, and nested-link scope and recovery. |
+| FR-008, NFR-002 | The offline browser test disables networking and exercises both browse paths for every finding through the embedded checks. |
+| FR-009, NFR-002 | The static lookup browser test follows the manifest, both lookup paths, and a browser link to the same citation. |
+| NFR-001 | Catalog validation checks the source checksum, workbook version and resolved links, IDs, references, and required evidence and citation fields. |
+| NFR-004 and uncovered criteria above | Verify the affected criteria directly when changing those flows, including failed requests, recovery, and controls beyond existing browser coverage. |
+| FR-010 | Existing browser tests check 20-entry NICE and Models pagination. Verify default ordering, full and compact table layouts, and both panel arrangements against the criteria. |
+| FR-011 | Compare hosted and offline flows and presentation against the same catalog snapshot. |
+| NFR-005 | Record latest stable Chrome results and Safari results when available. |
+| NFR-006 | Evaluate the catalog against the federal web testing baseline, including manual and assistive technology checks. |
+
+See [AGENTS.md](AGENTS.md) and [README.md](README.md) for verification commands.
+
+## Quality practices
+
+Use performance budgets and availability targets as best practices for the
+hosted site. Performance measurements, such as page weight and load or
+interaction time, and availability monitoring can inform future targets.
+
+## Open decisions
+
+- Numeric performance budgets and availability thresholds remain open.
