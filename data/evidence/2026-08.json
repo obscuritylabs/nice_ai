@@ -8915,5 +8915,93 @@
       "Setup": "OpenAI API model ID gpt-5.5. Reasoning effort low, temperature 1.0, maximum output 32,768 tokens."
     },
     "limitations": "The primary scores depend on automated judging. Alternate judges produced lower identification scores for this model. The benchmark covers legal intake facts and leaves cybersecurity information planning and completeness of advice outside this measurement."
+  },
+  {
+    "id": "gpt-4o-breakguard-class-context-t1626",
+    "title": "Detect client software impacts of dependency interface changes",
+    "niceVersion": "2.2.0",
+    "niceId": "T1626",
+    "variantId": "gpt-4o-breakguard-class-context",
+    "studyId": "raj-et-al-2026-breakguard",
+    "citation": {
+      "locator": "Sections III–V, Tables III and V, class-context rows"
+    },
+    "alignment": "partial",
+    "mappingRationale": "Comparing client behavior against existing and upgraded versions of an external dependency identifies one kind of impact of an interface change on a system.",
+    "method": "BreakGuard selected Java client methods that call an external library, supplied the containing class to the model, generated tests, and ran them against pre-upgrade and upgraded dependencies.",
+    "criteria": "A known-breaking upgrade was detected if at least one generated test passed with the original version and failed with the updated version.",
+    "outcome": "measured",
+    "result": "Tests detected 27 of 89 known-breaking upgrades (30.3%). At least one valid test was generated for 31 instances.",
+    "constraints": {
+      "Sample": "89 filtered BUMP Java/Maven breaking updates, with one generated test file per selected focal method for this configuration.",
+      "Configuration": "OpenAI API, class context, temperature 0 and top-p 1.0. The serving revision and precision are unspecified."
+    },
+    "limitations": "The dataset contains preselected known-breaking updates. The result does not measure false alarms on safe upgrades, broader deployment impacts, or effects across enterprise systems."
+  },
+  {
+    "id": "qwen3-coder-480b-a35b-instruct-breakguard-class-context-t1626",
+    "title": "Detect client software impacts of dependency interface changes",
+    "niceVersion": "2.2.0",
+    "niceId": "T1626",
+    "variantId": "qwen3-coder-480b-a35b-instruct-breakguard-class-context",
+    "studyId": "raj-et-al-2026-breakguard",
+    "citation": {
+      "locator": "Sections III–V, Tables III and V, class-context rows"
+    },
+    "alignment": "partial",
+    "mappingRationale": "Comparing client behavior against existing and upgraded versions of an external dependency identifies one kind of impact of an interface change on a system.",
+    "method": "BreakGuard selected Java client methods that call an external library, supplied the containing class to the model, generated tests, and ran them against pre-upgrade and upgraded dependencies.",
+    "criteria": "A known-breaking upgrade was detected if at least one generated test passed with the original version and failed with the updated version.",
+    "outcome": "measured",
+    "result": "Tests detected 20 of 89 known-breaking upgrades (22.5%). At least one valid test was generated for 34 instances.",
+    "constraints": {
+      "Sample": "89 filtered BUMP Java/Maven breaking updates, with one generated test file per selected focal method for this configuration.",
+      "Configuration": "Ollama Cloud, class context, temperature 0 and top-p 1.0. The serving revision and precision are unspecified."
+    },
+    "limitations": "The dataset contains preselected known-breaking updates. The result does not measure false alarms on safe upgrades, broader deployment impacts, or effects across enterprise systems."
+  },
+  {
+    "id": "gpt-oss-120b-breakguard-class-context-t1626",
+    "title": "Detect client software impacts of dependency interface changes",
+    "niceVersion": "2.2.0",
+    "niceId": "T1626",
+    "variantId": "gpt-oss-120b-breakguard-class-context",
+    "studyId": "raj-et-al-2026-breakguard",
+    "citation": {
+      "locator": "Sections III–V, Tables III and V, class-context rows"
+    },
+    "alignment": "partial",
+    "mappingRationale": "Comparing client behavior against existing and upgraded versions of an external dependency identifies one kind of impact of an interface change on a system.",
+    "method": "BreakGuard selected Java client methods that call an external library, supplied the containing class to the model, generated tests, and ran them against pre-upgrade and upgraded dependencies.",
+    "criteria": "A known-breaking upgrade was detected if at least one generated test passed with the original version and failed with the updated version.",
+    "outcome": "measured",
+    "result": "Tests detected 10 of 89 known-breaking upgrades (11.2%). At least one valid test was generated for 21 instances.",
+    "constraints": {
+      "Sample": "89 filtered BUMP Java/Maven breaking updates, with one generated test file per selected focal method for this configuration.",
+      "Configuration": "Ollama Cloud, class context, temperature 0 and top-p 1.0. The serving revision and precision are unspecified."
+    },
+    "limitations": "The dataset contains preselected known-breaking updates. The result does not measure false alarms on safe upgrades, broader deployment impacts, or effects across enterprise systems."
+  },
+  {
+    "id": "chatgpt-diyab-gpt5-family-hospital-plan-t1376",
+    "title": "Draft cybersecurity protections and procedures for a hospital",
+    "niceVersion": "2.2.0",
+    "niceId": "T1376",
+    "variantId": "chatgpt-diyab-gpt5-family-hospital-plan",
+    "alignment": "partial",
+    "mappingRationale": "Drafting protective controls and their operating procedures for essential hospital systems exercises the planning component of critical infrastructure protection in healthcare.",
+    "studyId": "2345c24fcb84044ba09c2b0cc84486f98aefb7cec11f04f4ef3193987ae96aee",
+    "citation": {
+      "locator": "Section 5.2, Experiment 1 response; Section 6, Table 3"
+    },
+    "method": "The authors asked ChatGPT to prepare a cybersecurity plan for a hypothetical hospital. The draft proposed policy areas and procedures covering ongoing access review, data handling, network protection and recovery testing.",
+    "criteria": "The study applied a qualitative rubric for technical correctness, completeness, feasibility and alignment with NIST CSF 2.0.",
+    "outcome": "measured",
+    "result": "The whole plan was rated Good for specificity and completeness, Very Good for technical correctness and CSF mapping, and Adequate for feasibility.",
+    "constraints": {
+      "Evaluation": "One hypothetical hospital planning prompt. A hospital cybersecurity expert reviewed the assessment, with no inter-rater reliability test.",
+      "Artifact": "The study reports use of GPT-5-family models, with the exact planning snapshot unknown. Numerical precision and sampling settings are undisclosed."
+    },
+    "limitations": "These are whole-plan ratings from one hypothetical case. The study did not independently score each policy or procedure, test implementation, or assess other critical infrastructure sectors."
   }
 ]

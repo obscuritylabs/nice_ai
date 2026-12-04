@@ -504,5 +504,49 @@
       "Scope": "One documented incident retold in many styles following a recreation based on three accounts."
     },
     "limitations": "The authors reported ambiguous and unmapped clusters and no held-out accuracy. Topic adjacency is exploratory and does not establish a causal relationship."
+  },
+  {
+    "id": "roberta-large-zhang-techqa-rc-augmented-s0734",
+    "title": "Identify technical answer passages in support documentation",
+    "niceVersion": "2.2.0",
+    "niceId": "S0734",
+    "variantId": "roberta-large-zhang-techqa-rc-augmented",
+    "studyId": "zhang-et-al-2020-techqa-domain-adaptation",
+    "citation": {
+      "locator": "Sections 2, 4 and 5, Table 2, Test column, and Appendix Table 6"
+    },
+    "alignment": "partial",
+    "mappingRationale": "Selecting a passage that answers a support question demonstrates identifying relevant technical information within candidate documents.",
+    "method": "The domain-adapted model selected answer spans from candidate IBM Technotes, with support for unanswerable questions.",
+    "criteria": "Compare predictions with reference answers using F1 over the blind test and F1 restricted to answerable questions.",
+    "outcome": "measured",
+    "result": "The final adapted configuration scored 56.7 F1 overall and 32.1 answerable-only F1 on the study’s 0–100 scale.",
+    "constraints": {
+      "Corpus": "TechQA user support questions and a supplied candidate set of 50 documents per question.",
+      "Configuration": "RoBERTa Large with domain language modeling, a 10k-entry vocabulary extension, synthetic reading-comprehension pre-training, and task-specific fine-tuning with augmented data."
+    },
+    "limitations": "Evaluation was limited to supplied IBM Technotes. It does not show general technical source discovery, credibility assessment, or the effect of following the retrieved guidance."
+  },
+  {
+    "id": "roberta-large-zhang-techqa-dr-augmented-s0734",
+    "title": "Identify technical documents relevant to support questions",
+    "niceVersion": "2.2.0",
+    "niceId": "S0734",
+    "variantId": "roberta-large-zhang-techqa-dr-augmented",
+    "studyId": "zhang-et-al-2020-techqa-domain-adaptation",
+    "citation": {
+      "locator": "Sections 2, 4 and 5, Table 3, Test column, and Appendix Table 7"
+    },
+    "alignment": "partial",
+    "mappingRationale": "Ranking candidate technical notes by whether they contain the requested answer demonstrates identifying relevant technical source material.",
+    "method": "The domain-adapted model ranked candidate IBM Technotes for each question to surface the note containing the answer.",
+    "criteria": "Compare the top-ranked candidate documents with the reference answer-containing note using Match@1 and Match@5.",
+    "outcome": "measured",
+    "result": "The final adapted configuration scored 0.536 Match@1 and 0.808 Match@5 on the blind test.",
+    "constraints": {
+      "Corpus": "TechQA user support questions and a supplied candidate set of 50 documents per question.",
+      "Configuration": "RoBERTa Large with domain language modeling, a 10k-entry vocabulary extension, synthetic reading-comprehension pre-training, and task-specific fine-tuning with augmented data."
+    },
+    "limitations": "Evaluation was limited to supplied IBM Technotes. It does not show general technical source discovery, credibility assessment, or the effect of following the retrieved guidance."
   }
 ]
