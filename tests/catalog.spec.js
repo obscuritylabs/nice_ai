@@ -1,5 +1,6 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
+import models from "../data/models.json" with { type: "json" };
 import nice from "../data/nice.json" with { type: "json" };
 import studies from "../data/studies.json" with { type: "json" };
 
@@ -202,6 +203,7 @@ test("both browse paths and a standalone link open the same finding", async ({ p
     ["Models", "models", finding.variantId],
   ]) {
     await page.getByRole("link", { name: tab, exact: true }).click();
+    if (view === "models") await page.getByRole("combobox", { name: "Entry type" }).selectOption("variant");
     await page.getByRole("searchbox").fill(id);
     const path = `#/${view}/${id}`;
     await page.locator(`a:is([href="${path}"], [href^="${path}?"])`).click();
@@ -339,6 +341,63 @@ test("standalone offline catalog passes its embedded checks", async ({ context, 
     await expect(page.getByRole("heading", { name: "LLM-as-a-Judge summaries" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Source classification" })).toBeVisible();
   }
+});
+
+test("Models groups Astra configurations by family and preserves exact variant access", async ({ page, browser }) => {
+  const family = "gpt-6-2-astra";
+  const variant = `${family}-arc-agi-2-xhigh`;
+  const variantName = "GPT-6.2 Astra in ARC-AGI-2 (XHigh reasoning)";
+  const offline = await browser.newContext({ offline: true });
+  try {
+    const local = await offline.newPage();
+    await page.goto("./#/models");
+    await local.goto(new URL("../offline/index.html#models", import.meta.url).href);
+    for (const [tab, rows, prefix] of [
+      [page, page.locator(".entity-list > li"), "#/models/"],
+      [local, local.locator("#results > li"), "#models/"],
+    ]) {
+      const search = tab.getByRole("searchbox");
+      const entryType = tab.getByRole("combobox", { name: "Entry type" });
+      const familyLink = rows.locator(`a[href^="${prefix}${family}"]`);
+      await expect(entryType.locator("option:checked")).toHaveText("Model families");
+      await search.fill("Astra");
+      await expect(rows).toHaveCount(2);
+      await expect(familyLink).toContainText(`${models.find(model => model.id === family).variants.length} variants`);
+      await search.fill(variant);
+      await expect(rows).toHaveCount(1);
+      await expect(familyLink).toContainText("GPT-6.2 Astra");
+      await entryType.selectOption({ label: "Exact variants" });
+      await expect(rows).toHaveCount(1);
+      const variantLink = rows.getByRole("link");
+      await expect(variantLink).toHaveAttribute("href", `${prefix}${variant}${tab === page ? `?browseQ=${variant}&browseType=variant` : ""}`);
+      await expect(variantLink).toContainText(variantName);
+      await expect(variantLink).not.toContainText("GPT-6.2 Astra · GPT-6.2 Astra");
+    }
+
+    await page.getByRole("combobox", { name: "Entry type" }).selectOption({ label: "Model families" });
+    await page.locator(".entity-list a").click();
+    await page.getByRole("link", { name: variantName, exact: true }).click();
+    await expect(page.getByRole("complementary", { name: variantName, exact: true })).toBeVisible();
+    await page.getByRole("link", { name: "Close details" }).click();
+    await expect(page.getByRole("searchbox")).toHaveValue(variant);
+    await expect(page.locator(".entity-list > li")).toHaveCount(1);
+  } finally {
+    await offline.close();
+  }
+});
+
+test("Has evidence excludes families when only an unevaluated variant matches", async ({ page }) => {
+  const covered = new Set(evidence.map(record => record.variantId));
+  const family = models.find(model => model.variants.some(variant => covered.has(variant.id)) &&
+    model.variants.some(variant => !covered.has(variant.id)));
+  const variant = family.variants.find(variant => !covered.has(variant.id));
+  await page.goto(`./#/models?q=${encodeURIComponent(variant.id)}`);
+  const familyLink = page.locator(`.entity-list a[href^="#/models/${family.id}?"]`);
+  await expect(familyLink).toBeVisible();
+  await page.getByRole("checkbox", { name: "Has evidence" }).check();
+  await expect(familyLink).toHaveCount(0);
+  await page.getByRole("searchbox").fill(family.id);
+  await expect(familyLink).toBeVisible();
 });
 
 for (const [view, type] of [["nice", "task"], ["models", "variant"]]) {

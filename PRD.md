@@ -103,8 +103,16 @@ and cite published evidence.
 **Status:** Implemented
 
 - Search model and variant names or IDs, publishers, and variant quantization
-  or revision. Filter the hosted list by family or variant and by presence of
-  evidence.
+  or revision. In hosted and offline Models, default to one row per family.
+  A family appears when its own metadata or an individual variant matches.
+  The family row shows its variant count and links to the family details, which
+  list all its variants. Select Exact variants to search and open individual
+  configurations directly. Variant labels include the family name once when
+  the variant name already begins with it. Keep every existing family, variant,
+  and finding link addressable.
+- The hosted Has evidence filter applies to the row's family or exact variant.
+  When only a variant matches the search in the family view, at least one
+  matching variant must have evidence for its family to appear with this filter.
 - A family shows its publisher, source, model card when available, links to
   variants, and findings for those variants. A variant shows its parent family,
   publisher, format, quantization, revision, and source. Use the family source
@@ -212,8 +220,8 @@ and cite published evidence.
   findings table. Show the current and total page counts with Previous and Next
   controls below the results. Disable each control at its corresponding boundary.
 - Use the pinned NICE export's entry order for the NICE list. In Models, show
-  families first in catalog order, followed by variants in family and variant
-  catalog order. Apply filters without changing these relative orders.
+  families in catalog order and exact variants in family and variant catalog
+  order. Apply filters without changing these relative orders.
 - Default to the source catalog's finding order in Evidence and in a statement
   or variant scope. Family results follow variant order, then finding order
   within each variant. Grouped NICE results follow related entries by

@@ -111,7 +111,10 @@ export function nodeLabel(id: string, node: Node) {
 }
 
 export function variantLabel(variant: Variant, model: Model) {
-  return model.name === variant.name ? model.name : `${model.name} · ${variant.name}`;
+  const suffix = variant.name.slice(model.name.length);
+  const startsWithFamily = variant.name.toLowerCase().startsWith(model.name.toLowerCase()) &&
+    (!suffix || /^[\s·(]/.test(suffix));
+  return startsWithFamily ? variant.name : `${model.name} · ${variant.name}`;
 }
 
 export function matches(searchable: string, query: string) {

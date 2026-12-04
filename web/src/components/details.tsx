@@ -137,7 +137,7 @@ export function NiceDetails({ catalog, id }: { catalog: Catalog; id: string }) {
   </>;
 }
 
-export function ModelDetails({ catalog, id }: { catalog: Catalog; id: string }) {
+export function ModelDetails({ catalog, id, browseContext }: { catalog: Catalog; id: string; browseContext: string }) {
   const model = catalog.models.get(id);
   if (model) return <>
     <p className="muted">{model.publisher}</p>
@@ -150,7 +150,7 @@ export function ModelDetails({ catalog, id }: { catalog: Catalog; id: string }) 
       <ul className="detail-links">{model.variants.map(variantId => {
         const variant = catalog.variants.get(variantId)!;
         return <li key={variantId}>
-          <Link to={modelRoute(variantId)}>{variant.name}</Link>
+          <Link to={`${modelRoute(variantId)}${browseContext}`}>{variant.name}</Link>
           <span className="record-secondary">{variant.format} · {mappingLabel(catalog.variantCounts.get(variantId)!)}</span>
         </li>;
       })}</ul>
@@ -161,7 +161,7 @@ export function ModelDetails({ catalog, id }: { catalog: Catalog; id: string }) 
   const parent = catalog.models.get(variant.modelId)!;
   const statementIds = new Set((catalog.byVariant.get(id) ?? []).map(record => record.niceId));
   return <>
-    <p><Link to={modelRoute(variant.modelId)}>{parent.name}</Link> · {parent.publisher}</p>
+    <p><Link to={`${modelRoute(variant.modelId)}${browseContext}`}>{parent.name}</Link> · {parent.publisher}</p>
     <Facts entries={[
       ["Format", variant.format],
       ["Quantization", variant.quantization ?? "Unknown"],
