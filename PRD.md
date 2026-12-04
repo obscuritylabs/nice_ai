@@ -287,7 +287,7 @@ and cite published evidence.
 
 ### FR-014 — Grade observed performance on the reported scale
 
-**Status:** Planned
+**Status:** Implemented
 
 - Regrade every finding under one current versioned rubric. Preserve supported
   pass and fail verdicts and calibrated proficiency grades. Where a pass
