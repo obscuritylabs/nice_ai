@@ -124900,5 +124900,143 @@
       "Checker": "https://github.com/CloudOpsBench/CloudOpsBench/blob/cb65c4e742e8a9f84b7eaf9804a0cc976cc69280/tasks/aws/restore-backup-plan-coverage/tests/check.py"
     },
     "limitations": "The successful trials cover selection, access and recovery point creation for an existing vault. The evaluator did not test isolation, immutable retention, vault design, or a restore."
+  },
+  {
+    "id": "gpt-2-ravi-telegram-threat-classifier-t0751",
+    "title": "GPT-2 classifies hostile public posts concerning officials and institutions",
+    "niceVersion": "2.2.0",
+    "niceId": "T0751",
+    "variantId": "gpt-2-ravi-telegram-threat-classifier",
+    "alignment": "partial",
+    "mappingRationale": "Classifying the hostility of public posts concerning institutions and officials exercises screening open sources for potentially hostile content affecting organizational interests.",
+    "studyId": "ravi-et-al-2023-telegram-threat-annotation",
+    "citation": {
+      "locator": "Sections IV–V and Tables VIII–IX",
+      "url": "https://kamalravi.com/assets/pdf/2023_ICMLA.pdf"
+    },
+    "method": "The researchers fine-tuned GPT-2 to assign one of six threat levels to replies from public Telegram channels. They scored it against labels produced by GPT-3.5 and separately compared an expert-annotated subset.",
+    "criteria": "Table VIII reports accuracy and weighted F1 against model-assigned labels. Table IX reports Cohen’s kappa against expert annotation.",
+    "outcome": "measured",
+    "result": "Across 1,136 test replies, accuracy was 67.0% and weighted F1 was 66.2% against model-assigned labels. Expert agreement on a selected 180-reply subset was Cohen’s κ = 0.43.",
+    "constraints": {
+      "Corpus": "Replies from 13 public channels. The expert test subset was stratified by predicted class and is part of the held-out set.",
+      "Configuration": "Pretrained gpt2 model adapted for classification using 10,000 machine-labeled training replies. Exact weights revision and precision undisclosed."
+    },
+    "limitations": "This measures retrospective classification in one social platform sample. The paper reports no separate accuracy for institution-specific threats and no real-time monitoring, escalation or verification of actual intent."
+  },
+  {
+    "id": "paxton-fear-insider-news-topic-model-370-topics-k1261",
+    "title": "A statistical topic model identifies characteristics of a known insider-fraud case",
+    "niceVersion": "2.2.0",
+    "niceId": "K1261",
+    "variantId": "paxton-fear-insider-news-topic-model-370-topics",
+    "alignment": "partial",
+    "mappingRationale": "Recovering behavior and control weaknesses in narratives about a previously documented incident exercises recognizing characteristics of known insider attacks.",
+    "studyId": "paxton-fear-et-al-2020-insider-narratives",
+    "citation": {
+      "locator": "Sections 3–5 and Figures 7–8",
+      "url": "https://ueaeprints.uea.ac.uk/id/eprint/76393/1/Automatically_mapping_organic_narrative_reports_to_existing_insider_threat_frameworks.pdf"
+    },
+    "method": "The researchers applied a news-trained topic model to 107 retellings of one known insider fraud case. They matched topic clusters to insider framework labels using a subset coded by five security researchers.",
+    "criteria": "The authors inspected representative clusters and compared selected mappings with the prior case description and human-coded topic labels.",
+    "outcome": "measured",
+    "result": "The study illustrates clusters for the insider’s manipulation of records and for procedural gaps in protecting and auditing those records. The authors found those examples consistent with the prior manual case analysis.",
+    "constraints": {
+      "Configuration": "370-topic Latent Dirichlet Allocation fitted on 2,700 news articles with application to narratives of a separate case. Case examples supplied human labels for mapping topics to the framework.",
+      "Scope": "One documented incident retold in many styles following a recreation based on three accounts."
+    },
+    "limitations": "The authors reported ambiguous and unmapped clusters and no held-out accuracy. Topic adjacency is exploratory and does not establish a causal relationship."
+  },
+  {
+    "id": "paxton-fear-insider-news-topic-model-370-topics-k1259",
+    "title": "A statistical topic model relates insider-fraud behavior to the targeted asset",
+    "niceVersion": "2.2.0",
+    "niceId": "K1259",
+    "variantId": "paxton-fear-insider-news-topic-model-370-topics",
+    "alignment": "partial",
+    "mappingRationale": "Grouping context about a known insider act and associating it with its affected asset exercises recognition of insider threat targets.",
+    "studyId": "paxton-fear-et-al-2020-insider-narratives",
+    "citation": {
+      "locator": "Sections 3–5 and Figure 6",
+      "url": "https://ueaeprints.uea.ac.uk/id/eprint/76393/1/Automatically_mapping_organic_narrative_reports_to_existing_insider_threat_frameworks.pdf"
+    },
+    "method": "The researchers applied a news-trained topic model to 107 retellings of one known insider fraud case. They matched topic clusters to insider framework labels using a subset coded by five security researchers.",
+    "criteria": "The authors inspected representative clusters and compared selected mappings with the prior case description and human-coded topic labels.",
+    "outcome": "measured",
+    "result": "The authors’ topic-sequence graph showed a strong link between the framework’s attack-step category and the category for the affected asset.",
+    "constraints": {
+      "Configuration": "370-topic Latent Dirichlet Allocation fitted on 2,700 news articles with application to narratives of a separate case. Case examples supplied human labels for mapping topics to the framework.",
+      "Scope": "One documented incident retold in many styles following a recreation based on three accounts."
+    },
+    "limitations": "The authors reported ambiguous and unmapped clusters and no held-out accuracy. Topic adjacency is exploratory and does not establish a causal relationship."
+  },
+  {
+    "id": "grok-4-1-telecom-bench-event-verification-t1772",
+    "title": "Grok 4.1 verifies 4G transmission-service load imbalances",
+    "niceVersion": "2.2.0",
+    "niceId": "T1772",
+    "variantId": "grok-4-1-telecom-bench-event-verification",
+    "alignment": "partial",
+    "mappingRationale": "Verifying abnormal load in a monitored wireless network from network-management observations exercises identifying indications of a change in communications performance.",
+    "studyId": "36b5ce5185b16d7543e5365792574cc307a410f92263919fc4db1f22113aaab2",
+    "citation": {
+      "locator": "Sections 3.2 and 4.1, Table 2 Event Verification and Table 3 4G Load Imbalance Check",
+      "url": "https://arxiv.org/pdf/2605.18025v1"
+    },
+    "method": "The model interpreted structured network-management data from the 4G load-imbalance cases to verify the reported event or network state.",
+    "criteria": "The study grades structured question answering by exact match. For each instance it takes the majority decision of three samples.",
+    "outcome": "measured",
+    "result": "The authors report an Event Verification score of 81.85% for the 4G Load Imbalance Check.",
+    "constraints": {
+      "Scope": "146 structured event-verification cases. This is the only event-verification subset listed in Table 3.",
+      "Configuration": "Grok 4.1 with reasoning enabled and temperature set to 0.7 per the study. Hosted endpoint or weights revision and numerical precision undisclosed."
+    },
+    "limitations": "The task verifies prepared indicators from one type of wireless performance event. It does not measure continuous monitoring, collection from live targets, or delivery of early warnings."
+  },
+  {
+    "id": "qwen3-235b-a22b-telecom-bench-event-verification-t1772",
+    "title": "Qwen3 235B A22B verifies 4G transmission-service load imbalances",
+    "niceVersion": "2.2.0",
+    "niceId": "T1772",
+    "variantId": "qwen3-235b-a22b-telecom-bench-event-verification",
+    "alignment": "partial",
+    "mappingRationale": "Verifying abnormal load in a monitored wireless network from network-management observations exercises identifying indications of a change in communications performance.",
+    "studyId": "36b5ce5185b16d7543e5365792574cc307a410f92263919fc4db1f22113aaab2",
+    "citation": {
+      "locator": "Sections 3.2 and 4.1, Table 2 Event Verification and Table 3 4G Load Imbalance Check",
+      "url": "https://arxiv.org/pdf/2605.18025v1"
+    },
+    "method": "The model interpreted structured network-management data from the 4G load-imbalance cases to verify the reported event or network state.",
+    "criteria": "The study grades structured question answering by exact match. For each instance it takes the majority decision of three samples.",
+    "outcome": "measured",
+    "result": "The authors report an Event Verification score of 72.72% for the 4G Load Imbalance Check.",
+    "constraints": {
+      "Scope": "146 structured event-verification cases. This is the only event-verification subset listed in Table 3.",
+      "Configuration": "Qwen3 235B A22B with reasoning enabled and temperature set to 0.7 per the study. Hosted endpoint or weights revision and numerical precision undisclosed."
+    },
+    "limitations": "The task verifies prepared indicators from one type of wireless performance event. It does not measure continuous monitoring, collection from live targets, or delivery of early warnings."
+  },
+  {
+    "id": "deepseek-v3-2-telecom-bench-event-verification-t1772",
+    "title": "DeepSeek V3.2 verifies 4G transmission-service load imbalances",
+    "niceVersion": "2.2.0",
+    "niceId": "T1772",
+    "variantId": "deepseek-v3-2-telecom-bench-event-verification",
+    "alignment": "partial",
+    "mappingRationale": "Verifying abnormal load in a monitored wireless network from network-management observations exercises identifying indications of a change in communications performance.",
+    "studyId": "36b5ce5185b16d7543e5365792574cc307a410f92263919fc4db1f22113aaab2",
+    "citation": {
+      "locator": "Sections 3.2 and 4.1, Table 2 Event Verification and Table 3 4G Load Imbalance Check",
+      "url": "https://arxiv.org/pdf/2605.18025v1"
+    },
+    "method": "The model interpreted structured network-management data from the 4G load-imbalance cases to verify the reported event or network state.",
+    "criteria": "The study grades structured question answering by exact match. For each instance it takes the majority decision of three samples.",
+    "outcome": "measured",
+    "result": "The authors report an Event Verification score of 67.35% for the 4G Load Imbalance Check.",
+    "constraints": {
+      "Scope": "146 structured event-verification cases. This is the only event-verification subset listed in Table 3.",
+      "Configuration": "DeepSeek V3.2 with reasoning enabled and temperature set to 0.7 per the study. Hosted endpoint or weights revision and numerical precision undisclosed."
+    },
+    "limitations": "The task verifies prepared indicators from one type of wireless performance event. It does not measure continuous monitoring, collection from live targets, or delivery of early warnings."
   }
 ]
