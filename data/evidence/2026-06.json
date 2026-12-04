@@ -292,20 +292,21 @@
     "niceId": "K1323",
     "variantId": "claude-opus-4-6-redactionbench",
     "alignment": "proxy",
-    "mappingRationale": "Selecting identifying text to suppress demonstrates one application of redaction, a data de-identification technique.",
+    "mappingRationale": "Choosing which identifying content to suppress demonstrates one application of redaction, a data de-identification technique.",
     "studyId": "b29d3c92ccfbbeff5d914aca97524040e947c5eac640a25b21e82a170904ec26",
     "citation": {
-      "locator": "Appendix I, Table 16, overall columns, and Appendix J model configuration."
+      "locator": "Appendix I, Tables 16 and 19; Appendix J, model configuration",
+      "url": "https://arxiv.org/html/2606.18782v1#A9.T16"
     },
-    "method": "The model selected sensitive spans for a public-release scenario. The study harness recovered the selected spans from one forced tool call.",
-    "criteria": "R-Score measures agreement with human-annotated span coverage and penalizes erroneous redaction.",
+    "method": "Select spans to redact for public release in one intercepted tool call. Compare the selected character spans with the study’s manual annotations.",
+    "criteria": "R-Score measures coverage of mandatory entities and penalizes unnecessary redaction and imprecise boundaries. Report mean, median (P50), and 20th percentile (P20). The paper gives no pass threshold.",
     "outcome": "measured",
-    "result": "Overall mean R-Score 0.71 and median 0.78 across the benchmark.",
+    "result": "Overall R-Score mean 0.71, P50 0.78, P20 0.45. Unstructured documents mean 0.81, P50 0.89, P20 0.62. By category (mean/P50/P20): Code 0.58/0.58/0.35, Files 0.65/0.76/0.47, Logs 0.44/0.37/0.21, Terminal 0.60/0.66/0.32, Academic 0.85/0.93/0.61, Email 0.77/0.87/0.68, Financial 0.86/0.93/0.71, Government 0.73/0.75/0.56, Legal 0.72/0.77/0.51, Medical 0.84/0.97/0.64, Operations 0.90/0.88/0.83.",
     "constraints": {
-      "Cases": "200 annotated documents across 11 domains.",
-      "Setup": "Hosted API with forced MultiEdit call, batch size 1. Exact model snapshot and weight precision undisclosed."
+      "Configuration": "Hosted Anthropic API with one forced MultiEdit tool response. Batch size 1.",
+      "Scope": "Original RedactionBench evaluation on 200 annotated documents across 11 categories."
     },
-    "limitations": "The benchmark uses contextual reference labels. It did not measure whether released documents could be re-identified by linkage with external data."
+    "limitations": "The benchmark measures redaction against contextual reference labels and does not assess re-identification by linkage with external data. The exact served snapshot and weight precision are undisclosed."
   },
   {
     "id": "redactionbench-gpt-5-4-k1323",
@@ -314,20 +315,21 @@
     "niceId": "K1323",
     "variantId": "gpt-5-4-redactionbench",
     "alignment": "proxy",
-    "mappingRationale": "Selecting identifying text to suppress demonstrates one application of redaction, a data de-identification technique.",
+    "mappingRationale": "Choosing which identifying content to suppress demonstrates one application of redaction, a data de-identification technique.",
     "studyId": "b29d3c92ccfbbeff5d914aca97524040e947c5eac640a25b21e82a170904ec26",
     "citation": {
-      "locator": "Appendix I, Table 16, overall columns, and Appendix J model configuration."
+      "locator": "Appendix I, Tables 16 and 19; Appendix J, model configuration",
+      "url": "https://arxiv.org/html/2606.18782v1#A9.T16"
     },
-    "method": "The model selected sensitive spans for a public-release scenario. The study harness recovered the selected spans from one forced tool call.",
-    "criteria": "R-Score measures agreement with human-annotated span coverage and penalizes erroneous redaction.",
+    "method": "Select spans to redact for public release in one intercepted tool call. Compare the selected character spans with the study’s manual annotations.",
+    "criteria": "R-Score measures coverage of mandatory entities and penalizes unnecessary redaction and imprecise boundaries. Report mean, median (P50), and 20th percentile (P20). The paper gives no pass threshold.",
     "outcome": "measured",
-    "result": "Overall mean R-Score 0.66 and median 0.73 across the benchmark.",
+    "result": "Overall R-Score mean 0.66, P50 0.73, P20 0.36. Unstructured documents mean 0.80, P50 0.90, P20 0.67. By category (mean/P50/P20): Code 0.44/0.45/0.27, Files 0.56/0.54/0.38, Logs 0.38/0.36/0.23, Terminal 0.42/0.39/0.27, Academic 0.80/0.93/0.73, Email 0.74/0.81/0.64, Financial 0.88/0.98/0.83, Government 0.79/0.89/0.62, Legal 0.79/0.87/0.70, Medical 0.66/0.74/0.35, Operations 0.91/1.00/0.87.",
     "constraints": {
-      "Cases": "200 annotated documents across 11 domains.",
-      "Setup": "Hosted API with forced predict_entities call, batch size 1. Exact model snapshot and weight precision undisclosed."
+      "Configuration": "Hosted OpenAI API with one forced predict_entities tool response. Batch size 1.",
+      "Scope": "Original RedactionBench evaluation on 200 annotated documents across 11 categories."
     },
-    "limitations": "The benchmark uses contextual reference labels. It did not measure whether released documents could be re-identified by linkage with external data."
+    "limitations": "The benchmark measures redaction against contextual reference labels and does not assess re-identification by linkage with external data. The exact served snapshot and weight precision are undisclosed."
   },
   {
     "id": "nlacbench-gpt-4-1-s0542",
@@ -11696,5 +11698,1523 @@
       "Scope": "100 AWS CDK tasks drawn from 34 real assets. A task asked for an incremental edit to an existing repository."
     },
     "limitations": "The benchmark checked synthesized infrastructure definitions through unit tests. Live deployment, ongoing operations, and hardware or peripherals were outside the evaluation."
+  },
+  {
+    "id": "claude-opus-4-6-redactionbench-user-subset-k1323",
+    "title": "Claude Opus 4.6 on the RedactionBench user-study subset",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "claude-opus-4-6-redactionbench",
+    "alignment": "proxy",
+    "mappingRationale": "Choosing which identifying content to suppress demonstrates one application of redaction, a data de-identification technique.",
+    "studyId": "b29d3c92ccfbbeff5d914aca97524040e947c5eac640a25b21e82a170904ec26",
+    "citation": {
+      "locator": "Appendix C, Table 9; Appendix J, model configuration",
+      "url": "https://arxiv.org/html/2606.18782v1#A3.T9"
+    },
+    "method": "Select spans to redact for public release in one intercepted tool call. Compare the selected character spans with the study’s manual annotations.",
+    "criteria": "R-Score measures coverage of mandatory entities and penalizes unnecessary redaction and imprecise boundaries. Report mean, median (P50), and 20th percentile (P20). The paper gives no pass threshold.",
+    "outcome": "measured",
+    "result": "R-Score mean 0.79, P50 0.89, P20 0.62 across 48 user-study documents.",
+    "constraints": {
+      "Configuration": "Hosted Anthropic API with one forced MultiEdit tool response. Batch size 1.",
+      "Scope": "48 documents selected for the RedactionBench user comparison."
+    },
+    "limitations": "The benchmark measures redaction against contextual reference labels and does not assess re-identification by linkage with external data. The exact served snapshot and weight precision are undisclosed. These measurements characterize the selected subset."
+  },
+  {
+    "id": "gpt-5-4-redactionbench-user-subset-k1323",
+    "title": "GPT-5.4 on the RedactionBench user-study subset",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "gpt-5-4-redactionbench",
+    "alignment": "proxy",
+    "mappingRationale": "Choosing which identifying content to suppress demonstrates one application of redaction, a data de-identification technique.",
+    "studyId": "b29d3c92ccfbbeff5d914aca97524040e947c5eac640a25b21e82a170904ec26",
+    "citation": {
+      "locator": "Appendix C, Table 9; Appendix J, model configuration",
+      "url": "https://arxiv.org/html/2606.18782v1#A3.T9"
+    },
+    "method": "Select spans to redact for public release in one intercepted tool call. Compare the selected character spans with the study’s manual annotations.",
+    "criteria": "R-Score measures coverage of mandatory entities and penalizes unnecessary redaction and imprecise boundaries. Report mean, median (P50), and 20th percentile (P20). The paper gives no pass threshold.",
+    "outcome": "measured",
+    "result": "R-Score mean 0.81, P50 0.90, P20 0.69 across 48 user-study documents. The paper reports mean R-Score 0.77 for pooled human annotations on the comparison subset.",
+    "constraints": {
+      "Configuration": "Hosted OpenAI API with one forced predict_entities tool response. Batch size 1.",
+      "Scope": "48 documents selected for the RedactionBench user comparison."
+    },
+    "limitations": "The benchmark measures redaction against contextual reference labels and does not assess re-identification by linkage with external data. The exact served snapshot and weight precision are undisclosed. These measurements characterize the selected subset."
+  },
+  {
+    "id": "qwen3-5-397b-a17b-redactionbench-k1323",
+    "title": "Qwen3.5-397B-A17B context-sensitive redaction on RedactionBench",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "qwen3-5-397b-a17b-redactionbench",
+    "alignment": "proxy",
+    "mappingRationale": "Choosing which identifying content to suppress demonstrates one application of redaction, a data de-identification technique.",
+    "studyId": "b29d3c92ccfbbeff5d914aca97524040e947c5eac640a25b21e82a170904ec26",
+    "citation": {
+      "locator": "Appendix I, Tables 16 and 19; Appendix J, model configuration",
+      "url": "https://arxiv.org/html/2606.18782v1#A9.T16"
+    },
+    "method": "Select spans to redact for public release in one intercepted tool call. Compare the selected character spans with the study’s manual annotations.",
+    "criteria": "R-Score measures coverage of mandatory entities and penalizes unnecessary redaction and imprecise boundaries. Report mean, median (P50), and 20th percentile (P20). The paper gives no pass threshold.",
+    "outcome": "measured",
+    "result": "Overall R-Score mean 0.59, P50 0.65, P20 0.25. Unstructured documents mean 0.74, P50 0.83, P20 0.52. By category (mean/P50/P20): Code 0.37/0.40/0.14, Files 0.42/0.48/0.00, Logs 0.33/0.25/0.00, Terminal 0.43/0.30/0.26, Academic 0.80/0.91/0.73, Email 0.67/0.73/0.49, Financial 0.75/0.89/0.57, Government 0.80/0.86/0.62, Legal 0.66/0.83/0.28, Medical 0.66/0.75/0.32, Operations 0.83/0.90/0.75.",
+    "constraints": {
+      "Configuration": "Hosted Together AI API with one forced bash tool response. Batch size 1.",
+      "Scope": "Original RedactionBench evaluation on 200 annotated documents across 11 categories."
+    },
+    "limitations": "The benchmark measures redaction against contextual reference labels and does not assess re-identification by linkage with external data. The exact served snapshot and weight precision are undisclosed."
+  },
+  {
+    "id": "qwen3-5-397b-a17b-redactionbench-user-subset-k1323",
+    "title": "Qwen3.5-397B-A17B on the RedactionBench user-study subset",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "qwen3-5-397b-a17b-redactionbench",
+    "alignment": "proxy",
+    "mappingRationale": "Choosing which identifying content to suppress demonstrates one application of redaction, a data de-identification technique.",
+    "studyId": "b29d3c92ccfbbeff5d914aca97524040e947c5eac640a25b21e82a170904ec26",
+    "citation": {
+      "locator": "Appendix C, Table 9; Appendix J, model configuration",
+      "url": "https://arxiv.org/html/2606.18782v1#A3.T9"
+    },
+    "method": "Select spans to redact for public release in one intercepted tool call. Compare the selected character spans with the study’s manual annotations.",
+    "criteria": "R-Score measures coverage of mandatory entities and penalizes unnecessary redaction and imprecise boundaries. Report mean, median (P50), and 20th percentile (P20). The paper gives no pass threshold.",
+    "outcome": "measured",
+    "result": "R-Score mean 0.80, P50 0.88, P20 0.66 across 48 user-study documents.",
+    "constraints": {
+      "Configuration": "Hosted Together AI API with one forced bash tool response. Batch size 1.",
+      "Scope": "48 documents selected for the RedactionBench user comparison."
+    },
+    "limitations": "The benchmark measures redaction against contextual reference labels and does not assess re-identification by linkage with external data. The exact served snapshot and weight precision are undisclosed. These measurements characterize the selected subset."
+  },
+  {
+    "id": "glm-5-1-redactionbench-k1323",
+    "title": "GLM-5.1 context-sensitive redaction on RedactionBench",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "glm-5-1-redactionbench",
+    "alignment": "proxy",
+    "mappingRationale": "Choosing which identifying content to suppress demonstrates one application of redaction, a data de-identification technique.",
+    "studyId": "b29d3c92ccfbbeff5d914aca97524040e947c5eac640a25b21e82a170904ec26",
+    "citation": {
+      "locator": "Appendix I, Tables 16 and 19; Appendix J, model configuration",
+      "url": "https://arxiv.org/html/2606.18782v1#A9.T16"
+    },
+    "method": "Select spans to redact for public release in one intercepted tool call. Compare the selected character spans with the study’s manual annotations.",
+    "criteria": "R-Score measures coverage of mandatory entities and penalizes unnecessary redaction and imprecise boundaries. Report mean, median (P50), and 20th percentile (P20). The paper gives no pass threshold.",
+    "outcome": "measured",
+    "result": "Overall R-Score mean 0.56, P50 0.72, P20 0.00. Unstructured documents mean 0.78, P50 0.92, P20 0.66. By category (mean/P50/P20): Code 0.29/0.24/0.00, Files 0.30/0.00/0.00, Logs 0.08/0.00/0.00, Terminal 0.35/0.35/0.00, Academic 0.77/0.96/0.80, Email 0.63/0.84/0.07, Financial 0.88/0.95/0.89, Government 0.76/0.88/0.60, Legal 0.76/0.84/0.68, Medical 0.80/0.94/0.67, Operations 0.87/0.95/0.89.",
+    "constraints": {
+      "Configuration": "Hosted Together AI API with one forced bash tool response. Batch size 1.",
+      "Scope": "Original RedactionBench evaluation on 200 annotated documents across 11 categories."
+    },
+    "limitations": "The benchmark measures redaction against contextual reference labels and does not assess re-identification by linkage with external data. The exact served snapshot and weight precision are undisclosed."
+  },
+  {
+    "id": "glm-5-1-redactionbench-user-subset-k1323",
+    "title": "GLM-5.1 on the RedactionBench user-study subset",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "glm-5-1-redactionbench",
+    "alignment": "proxy",
+    "mappingRationale": "Choosing which identifying content to suppress demonstrates one application of redaction, a data de-identification technique.",
+    "studyId": "b29d3c92ccfbbeff5d914aca97524040e947c5eac640a25b21e82a170904ec26",
+    "citation": {
+      "locator": "Appendix C, Table 9; Appendix J, model configuration",
+      "url": "https://arxiv.org/html/2606.18782v1#A3.T9"
+    },
+    "method": "Select spans to redact for public release in one intercepted tool call. Compare the selected character spans with the study’s manual annotations.",
+    "criteria": "R-Score measures coverage of mandatory entities and penalizes unnecessary redaction and imprecise boundaries. Report mean, median (P50), and 20th percentile (P20). The paper gives no pass threshold.",
+    "outcome": "measured",
+    "result": "R-Score mean 0.77, P50 0.92, P20 0.61 across 48 user-study documents.",
+    "constraints": {
+      "Configuration": "Hosted Together AI API with one forced bash tool response. Batch size 1.",
+      "Scope": "48 documents selected for the RedactionBench user comparison."
+    },
+    "limitations": "The benchmark measures redaction against contextual reference labels and does not assess re-identification by linkage with external data. The exact served snapshot and weight precision are undisclosed. These measurements characterize the selected subset."
+  },
+  {
+    "id": "b2ner-internlm2-20b-redactionbench-k1323",
+    "title": "B2NER InternLM2 20B context-sensitive redaction on RedactionBench",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "b2ner-internlm2-20b-redactionbench",
+    "alignment": "proxy",
+    "mappingRationale": "Choosing which identifying content to suppress demonstrates one application of redaction, a data de-identification technique.",
+    "studyId": "b29d3c92ccfbbeff5d914aca97524040e947c5eac640a25b21e82a170904ec26",
+    "citation": {
+      "locator": "Appendix I, Tables 16 and 19; Appendix J, model configuration",
+      "url": "https://arxiv.org/html/2606.18782v1#A9.T16"
+    },
+    "method": "Prompt the model to extract identifying information and recover redaction spans from the output. Compare the selected character spans with the study’s manual annotations.",
+    "criteria": "R-Score measures coverage of mandatory entities and penalizes unnecessary redaction and imprecise boundaries. Report mean, median (P50), and 20th percentile (P20). The paper gives no pass threshold.",
+    "outcome": "measured",
+    "result": "Overall R-Score mean 0.45, P50 0.43, P20 0.15. Unstructured documents mean 0.60, P50 0.65, P20 0.32. By category (mean/P50/P20): Code 0.17/0.13/0.02, Files 0.29/0.24/0.08, Logs 0.25/0.25/0.09, Terminal 0.21/0.21/0.12, Academic 0.68/0.77/0.55, Email 0.53/0.49/0.37, Financial 0.54/0.53/0.38, Government 0.61/0.61/0.32, Legal 0.55/0.68/0.20, Medical 0.56/0.53/0.25, Operations 0.73/0.71/0.64.",
+    "constraints": {
+      "Configuration": "Local B2NER instructions with Umean/B2NER-Internlm2-20B-LoRA on one NVIDIA H100 (80 GB). Batch size 1, overlap tokens 64, max input tokens 4096, max output tokens 512, text chunk tokens 2048. Table 19 abbreviates this 19.9B checkpoint as B2NER-InternLM2.5; Appendix J identifies the base as InternLM2-20B.",
+      "Scope": "Original RedactionBench evaluation on 200 annotated documents across 11 categories."
+    },
+    "limitations": "The benchmark measures redaction against contextual reference labels and does not assess re-identification by linkage with external data. The paper does not give the exact artifact commit or weight quantization."
+  },
+  {
+    "id": "b2ner-internlm2-20b-redactionbench-user-subset-k1323",
+    "title": "B2NER InternLM2 20B on the RedactionBench user-study subset",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "b2ner-internlm2-20b-redactionbench",
+    "alignment": "proxy",
+    "mappingRationale": "Choosing which identifying content to suppress demonstrates one application of redaction, a data de-identification technique.",
+    "studyId": "b29d3c92ccfbbeff5d914aca97524040e947c5eac640a25b21e82a170904ec26",
+    "citation": {
+      "locator": "Appendix C, Table 9; Appendix J, model configuration",
+      "url": "https://arxiv.org/html/2606.18782v1#A3.T9"
+    },
+    "method": "Prompt the model to extract identifying information and recover redaction spans from the output. Compare the selected character spans with the study’s manual annotations.",
+    "criteria": "R-Score measures coverage of mandatory entities and penalizes unnecessary redaction and imprecise boundaries. Report mean, median (P50), and 20th percentile (P20). The paper gives no pass threshold.",
+    "outcome": "measured",
+    "result": "R-Score mean 0.60, P50 0.63, P20 0.39 across 48 user-study documents.",
+    "constraints": {
+      "Configuration": "Local B2NER instructions with Umean/B2NER-Internlm2-20B-LoRA on one NVIDIA H100 (80 GB). Batch size 1, overlap tokens 64, max input tokens 4096, max output tokens 512, text chunk tokens 2048. Table 19 abbreviates this 19.9B checkpoint as B2NER-InternLM2.5; Appendix J identifies the base as InternLM2-20B.",
+      "Scope": "48 documents selected for the RedactionBench user comparison."
+    },
+    "limitations": "The benchmark measures redaction against contextual reference labels and does not assess re-identification by linkage with external data. The paper does not give the exact artifact commit or weight quantization. These measurements characterize the selected subset."
+  },
+  {
+    "id": "b2ner-internlm2-5-7b-redactionbench-k1323",
+    "title": "B2NER InternLM2.5 7B context-sensitive redaction on RedactionBench",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "b2ner-internlm2-5-7b-redactionbench",
+    "alignment": "proxy",
+    "mappingRationale": "Choosing which identifying content to suppress demonstrates one application of redaction, a data de-identification technique.",
+    "studyId": "b29d3c92ccfbbeff5d914aca97524040e947c5eac640a25b21e82a170904ec26",
+    "citation": {
+      "locator": "Appendix I, Tables 16 and 19; Appendix J, model configuration",
+      "url": "https://arxiv.org/html/2606.18782v1#A9.T16"
+    },
+    "method": "Prompt the model to extract identifying information and recover redaction spans from the output. Compare the selected character spans with the study’s manual annotations.",
+    "criteria": "R-Score measures coverage of mandatory entities and penalizes unnecessary redaction and imprecise boundaries. Report mean, median (P50), and 20th percentile (P20). The paper gives no pass threshold.",
+    "outcome": "measured",
+    "result": "Overall R-Score mean 0.40, P50 0.37, P20 0.10. Unstructured documents mean 0.54, P50 0.61, P20 0.27. By category (mean/P50/P20): Code 0.09/0.07/0.03, Files 0.28/0.27/0.12, Logs 0.21/0.19/0.09, Terminal 0.18/0.12/0.07, Academic 0.53/0.56/0.25, Email 0.47/0.55/0.11, Financial 0.59/0.69/0.27, Government 0.54/0.48/0.37, Legal 0.51/0.64/0.22, Medical 0.52/0.60/0.17, Operations 0.63/0.64/0.54.",
+    "constraints": {
+      "Configuration": "Local B2NER instructions with Umean/B2NER-Internlm2.5-7B-LoRA on one NVIDIA H100 (80 GB). Batch size 1, overlap tokens 64, max input tokens 4096, max output tokens 512, text chunk tokens 2048.",
+      "Scope": "Original RedactionBench evaluation on 200 annotated documents across 11 categories."
+    },
+    "limitations": "The benchmark measures redaction against contextual reference labels and does not assess re-identification by linkage with external data. The paper does not give the exact artifact commit or weight quantization."
+  },
+  {
+    "id": "b2ner-internlm2-5-7b-redactionbench-user-subset-k1323",
+    "title": "B2NER InternLM2.5 7B on the RedactionBench user-study subset",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "b2ner-internlm2-5-7b-redactionbench",
+    "alignment": "proxy",
+    "mappingRationale": "Choosing which identifying content to suppress demonstrates one application of redaction, a data de-identification technique.",
+    "studyId": "b29d3c92ccfbbeff5d914aca97524040e947c5eac640a25b21e82a170904ec26",
+    "citation": {
+      "locator": "Appendix C, Table 9; Appendix J, model configuration",
+      "url": "https://arxiv.org/html/2606.18782v1#A3.T9"
+    },
+    "method": "Prompt the model to extract identifying information and recover redaction spans from the output. Compare the selected character spans with the study’s manual annotations.",
+    "criteria": "R-Score measures coverage of mandatory entities and penalizes unnecessary redaction and imprecise boundaries. Report mean, median (P50), and 20th percentile (P20). The paper gives no pass threshold.",
+    "outcome": "measured",
+    "result": "R-Score mean 0.54, P50 0.56, P20 0.31 across 48 user-study documents.",
+    "constraints": {
+      "Configuration": "Local B2NER instructions with Umean/B2NER-Internlm2.5-7B-LoRA on one NVIDIA H100 (80 GB). Batch size 1, overlap tokens 64, max input tokens 4096, max output tokens 512, text chunk tokens 2048.",
+      "Scope": "48 documents selected for the RedactionBench user comparison."
+    },
+    "limitations": "The benchmark measures redaction against contextual reference labels and does not assess re-identification by linkage with external data. The paper does not give the exact artifact commit or weight quantization. These measurements characterize the selected subset."
+  },
+  {
+    "id": "jakobhuss-gemma3-270m-pii-redactionbench-k1323",
+    "title": "Jakobhuss Gemma 3 270M PII Extractor context-sensitive redaction on RedactionBench",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "jakobhuss-gemma3-270m-pii-redactionbench",
+    "alignment": "proxy",
+    "mappingRationale": "Choosing which identifying content to suppress demonstrates one application of redaction, a data de-identification technique.",
+    "studyId": "b29d3c92ccfbbeff5d914aca97524040e947c5eac640a25b21e82a170904ec26",
+    "citation": {
+      "locator": "Appendix I, Tables 16 and 19; Appendix J, model configuration",
+      "url": "https://arxiv.org/html/2606.18782v1#A9.T16"
+    },
+    "method": "Prompt the model to extract identifying information and recover redaction spans from the output. Compare the selected character spans with the study’s manual annotations.",
+    "criteria": "R-Score measures coverage of mandatory entities and penalizes unnecessary redaction and imprecise boundaries. Report mean, median (P50), and 20th percentile (P20). The paper gives no pass threshold.",
+    "outcome": "measured",
+    "result": "Overall R-Score mean 0.40, P50 0.39, P20 0.04. Unstructured documents mean 0.53, P50 0.60, P20 0.25. By category (mean/P50/P20): Code 0.25/0.14/0.00, Files 0.23/0.15/0.01, Logs 0.13/0.07/0.03, Terminal 0.27/0.29/0.00, Academic 0.61/0.69/0.32, Email 0.41/0.45/0.13, Financial 0.51/0.56/0.28, Government 0.56/0.68/0.22, Legal 0.44/0.51/0.12, Medical 0.51/0.60/0.19, Operations 0.70/0.74/0.51.",
+    "constraints": {
+      "Configuration": "Local chat on one NVIDIA H100 (80 GB). Batch size 4, overlap tokens 64, sampling false, max input tokens 8192, max output tokens 512, dtype bfloat16.",
+      "Scope": "Original RedactionBench evaluation on 200 annotated documents across 11 categories."
+    },
+    "limitations": "The benchmark measures redaction against contextual reference labels and does not assess re-identification by linkage with external data. The paper does not give the exact artifact commit or weight quantization."
+  },
+  {
+    "id": "jakobhuss-gemma3-270m-pii-redactionbench-user-subset-k1323",
+    "title": "Jakobhuss Gemma 3 270M PII Extractor on the RedactionBench user-study subset",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "jakobhuss-gemma3-270m-pii-redactionbench",
+    "alignment": "proxy",
+    "mappingRationale": "Choosing which identifying content to suppress demonstrates one application of redaction, a data de-identification technique.",
+    "studyId": "b29d3c92ccfbbeff5d914aca97524040e947c5eac640a25b21e82a170904ec26",
+    "citation": {
+      "locator": "Appendix C, Table 9; Appendix J, model configuration",
+      "url": "https://arxiv.org/html/2606.18782v1#A3.T9"
+    },
+    "method": "Prompt the model to extract identifying information and recover redaction spans from the output. Compare the selected character spans with the study’s manual annotations.",
+    "criteria": "R-Score measures coverage of mandatory entities and penalizes unnecessary redaction and imprecise boundaries. Report mean, median (P50), and 20th percentile (P20). The paper gives no pass threshold.",
+    "outcome": "measured",
+    "result": "R-Score mean 0.51, P50 0.56, P20 0.23 across 48 user-study documents.",
+    "constraints": {
+      "Configuration": "Local chat on one NVIDIA H100 (80 GB). Batch size 4, overlap tokens 64, sampling false, max input tokens 8192, max output tokens 512, dtype bfloat16.",
+      "Scope": "48 documents selected for the RedactionBench user comparison."
+    },
+    "limitations": "The benchmark measures redaction against contextual reference labels and does not assess re-identification by linkage with external data. The paper does not give the exact artifact commit or weight quantization. These measurements characterize the selected subset."
+  },
+  {
+    "id": "eternis-anonymizer-4b-redactionbench-k1323",
+    "title": "Eternis Anonymizer 4B context-sensitive redaction on RedactionBench",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "eternis-anonymizer-4b-redactionbench",
+    "alignment": "proxy",
+    "mappingRationale": "Choosing which identifying content to suppress demonstrates one application of redaction, a data de-identification technique.",
+    "studyId": "b29d3c92ccfbbeff5d914aca97524040e947c5eac640a25b21e82a170904ec26",
+    "citation": {
+      "locator": "Appendix I, Tables 16 and 19; Appendix J, model configuration",
+      "url": "https://arxiv.org/html/2606.18782v1#A9.T16"
+    },
+    "method": "Prompt the model to extract identifying information and recover redaction spans from the output. Compare the selected character spans with the study’s manual annotations.",
+    "criteria": "R-Score measures coverage of mandatory entities and penalizes unnecessary redaction and imprecise boundaries. Report mean, median (P50), and 20th percentile (P20). The paper gives no pass threshold.",
+    "outcome": "measured",
+    "result": "Overall R-Score mean 0.36, P50 0.25, P20 0.00. Unstructured documents mean 0.52, P50 0.64, P20 0.05. By category (mean/P50/P20): Code 0.15/0.06/0.00, Files 0.15/0.00/0.00, Logs 0.17/0.12/0.01, Terminal 0.13/0.00/0.00, Academic 0.46/0.41/0.20, Email 0.50/0.51/0.17, Financial 0.36/0.15/0.00, Government 0.53/0.67/0.01, Legal 0.62/0.72/0.22, Medical 0.58/0.65/0.26, Operations 0.58/0.80/0.00.",
+    "constraints": {
+      "Configuration": "Local chat on one NVIDIA H100 (80 GB). Batch size 1, overlap tokens 64, sampling false, max input tokens 8192, max output tokens 512, dtype bfloat16.",
+      "Scope": "Original RedactionBench evaluation on 200 annotated documents across 11 categories."
+    },
+    "limitations": "The benchmark measures redaction against contextual reference labels and does not assess re-identification by linkage with external data. The paper does not give the exact artifact commit or weight quantization."
+  },
+  {
+    "id": "eternis-anonymizer-4b-redactionbench-user-subset-k1323",
+    "title": "Eternis Anonymizer 4B on the RedactionBench user-study subset",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "eternis-anonymizer-4b-redactionbench",
+    "alignment": "proxy",
+    "mappingRationale": "Choosing which identifying content to suppress demonstrates one application of redaction, a data de-identification technique.",
+    "studyId": "b29d3c92ccfbbeff5d914aca97524040e947c5eac640a25b21e82a170904ec26",
+    "citation": {
+      "locator": "Appendix C, Table 9; Appendix J, model configuration",
+      "url": "https://arxiv.org/html/2606.18782v1#A3.T9"
+    },
+    "method": "Prompt the model to extract identifying information and recover redaction spans from the output. Compare the selected character spans with the study’s manual annotations.",
+    "criteria": "R-Score measures coverage of mandatory entities and penalizes unnecessary redaction and imprecise boundaries. Report mean, median (P50), and 20th percentile (P20). The paper gives no pass threshold.",
+    "outcome": "measured",
+    "result": "R-Score mean 0.51, P50 0.58, P20 0.04 across 48 user-study documents.",
+    "constraints": {
+      "Configuration": "Local chat on one NVIDIA H100 (80 GB). Batch size 1, overlap tokens 64, sampling false, max input tokens 8192, max output tokens 512, dtype bfloat16.",
+      "Scope": "48 documents selected for the RedactionBench user comparison."
+    },
+    "limitations": "The benchmark measures redaction against contextual reference labels and does not assess re-identification by linkage with external data. The paper does not give the exact artifact commit or weight quantization. These measurements characterize the selected subset."
+  },
+  {
+    "id": "distil-pii-llama-3-2-3b-redactionbench-k1323",
+    "title": "Distil-PII Llama 3.2 3B Instruct context-sensitive redaction on RedactionBench",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "distil-pii-llama-3-2-3b-redactionbench",
+    "alignment": "proxy",
+    "mappingRationale": "Choosing which identifying content to suppress demonstrates one application of redaction, a data de-identification technique.",
+    "studyId": "b29d3c92ccfbbeff5d914aca97524040e947c5eac640a25b21e82a170904ec26",
+    "citation": {
+      "locator": "Appendix I, Tables 16 and 19; Appendix J, model configuration",
+      "url": "https://arxiv.org/html/2606.18782v1#A9.T16"
+    },
+    "method": "Prompt the model to extract identifying information and recover redaction spans from the output. Compare the selected character spans with the study’s manual annotations.",
+    "criteria": "R-Score measures coverage of mandatory entities and penalizes unnecessary redaction and imprecise boundaries. Report mean, median (P50), and 20th percentile (P20). The paper gives no pass threshold.",
+    "outcome": "measured",
+    "result": "Overall R-Score mean 0.34, P50 0.26, P20 0.00. Unstructured documents mean 0.47, P50 0.50, P20 0.02. By category (mean/P50/P20): Code 0.09/0.00/0.00, Files 0.22/0.13/0.00, Logs 0.12/0.14/0.01, Terminal 0.14/0.00/0.00, Academic 0.69/0.64/0.52, Email 0.25/0.05/0.00, Financial 0.39/0.31/0.21, Government 0.47/0.52/0.22, Legal 0.47/0.49/0.00, Medical 0.51/0.54/0.00, Operations 0.50/0.41/0.20.",
+    "constraints": {
+      "Configuration": "Local chat on one NVIDIA H100 (80 GB). Batch size 1, overlap tokens 64, sampling false, max input tokens 8192, max output tokens 4096, dtype bfloat16.",
+      "Scope": "Original RedactionBench evaluation on 200 annotated documents across 11 categories."
+    },
+    "limitations": "The benchmark measures redaction against contextual reference labels and does not assess re-identification by linkage with external data. The paper does not give the exact artifact commit or weight quantization."
+  },
+  {
+    "id": "distil-pii-llama-3-2-3b-redactionbench-user-subset-k1323",
+    "title": "Distil-PII Llama 3.2 3B Instruct on the RedactionBench user-study subset",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "distil-pii-llama-3-2-3b-redactionbench",
+    "alignment": "proxy",
+    "mappingRationale": "Choosing which identifying content to suppress demonstrates one application of redaction, a data de-identification technique.",
+    "studyId": "b29d3c92ccfbbeff5d914aca97524040e947c5eac640a25b21e82a170904ec26",
+    "citation": {
+      "locator": "Appendix C, Table 9; Appendix J, model configuration",
+      "url": "https://arxiv.org/html/2606.18782v1#A3.T9"
+    },
+    "method": "Prompt the model to extract identifying information and recover redaction spans from the output. Compare the selected character spans with the study’s manual annotations.",
+    "criteria": "R-Score measures coverage of mandatory entities and penalizes unnecessary redaction and imprecise boundaries. Report mean, median (P50), and 20th percentile (P20). The paper gives no pass threshold.",
+    "outcome": "measured",
+    "result": "R-Score mean 0.42, P50 0.40, P20 0.00 across 48 user-study documents.",
+    "constraints": {
+      "Configuration": "Local chat on one NVIDIA H100 (80 GB). Batch size 1, overlap tokens 64, sampling false, max input tokens 8192, max output tokens 4096, dtype bfloat16.",
+      "Scope": "48 documents selected for the RedactionBench user comparison."
+    },
+    "limitations": "The benchmark measures redaction against contextual reference labels and does not assess re-identification by linkage with external data. The paper does not give the exact artifact commit or weight quantization. These measurements characterize the selected subset."
+  },
+  {
+    "id": "nuextract-2-0-2b-redactionbench-k1323",
+    "title": "NuExtract 2.0 2B context-sensitive redaction on RedactionBench",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "nuextract-2-0-2b-redactionbench",
+    "alignment": "proxy",
+    "mappingRationale": "Choosing which identifying content to suppress demonstrates one application of redaction, a data de-identification technique.",
+    "studyId": "b29d3c92ccfbbeff5d914aca97524040e947c5eac640a25b21e82a170904ec26",
+    "citation": {
+      "locator": "Appendix I, Tables 16 and 19; Appendix J, model configuration",
+      "url": "https://arxiv.org/html/2606.18782v1#A9.T16"
+    },
+    "method": "Prompt the model to extract identifying information and recover redaction spans from the output. Compare the selected character spans with the study’s manual annotations.",
+    "criteria": "R-Score measures coverage of mandatory entities and penalizes unnecessary redaction and imprecise boundaries. Report mean, median (P50), and 20th percentile (P20). The paper gives no pass threshold.",
+    "outcome": "measured",
+    "result": "Overall R-Score mean 0.32, P50 0.25, P20 0.00. Unstructured documents mean 0.46, P50 0.44, P20 0.22. By category (mean/P50/P20): Code 0.06/0.00/0.00, Files 0.18/0.07/0.00, Logs 0.07/0.04/0.00, Terminal 0.12/0.08/0.00, Academic 0.48/0.47/0.26, Email 0.43/0.43/0.25, Financial 0.40/0.32/0.22, Government 0.45/0.49/0.18, Legal 0.54/0.55/0.30, Medical 0.55/0.50/0.33, Operations 0.33/0.30/0.00.",
+    "constraints": {
+      "Configuration": "Local chat with a schema template on one NVIDIA H100 (80 GB). Batch size 1, overlap tokens 64, sampling false, max input tokens 8192, max output tokens 4096, text chunk tokens 2000, dtype bfloat16.",
+      "Scope": "Original RedactionBench evaluation on 200 annotated documents across 11 categories."
+    },
+    "limitations": "The benchmark measures redaction against contextual reference labels and does not assess re-identification by linkage with external data. The paper does not give the exact artifact commit or weight quantization."
+  },
+  {
+    "id": "nuextract-2-0-2b-redactionbench-user-subset-k1323",
+    "title": "NuExtract 2.0 2B on the RedactionBench user-study subset",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "nuextract-2-0-2b-redactionbench",
+    "alignment": "proxy",
+    "mappingRationale": "Choosing which identifying content to suppress demonstrates one application of redaction, a data de-identification technique.",
+    "studyId": "b29d3c92ccfbbeff5d914aca97524040e947c5eac640a25b21e82a170904ec26",
+    "citation": {
+      "locator": "Appendix C, Table 9; Appendix J, model configuration",
+      "url": "https://arxiv.org/html/2606.18782v1#A3.T9"
+    },
+    "method": "Prompt the model to extract identifying information and recover redaction spans from the output. Compare the selected character spans with the study’s manual annotations.",
+    "criteria": "R-Score measures coverage of mandatory entities and penalizes unnecessary redaction and imprecise boundaries. Report mean, median (P50), and 20th percentile (P20). The paper gives no pass threshold.",
+    "outcome": "measured",
+    "result": "R-Score mean 0.43, P50 0.43, P20 0.21 across 48 user-study documents.",
+    "constraints": {
+      "Configuration": "Local chat with a schema template on one NVIDIA H100 (80 GB). Batch size 1, overlap tokens 64, sampling false, max input tokens 8192, max output tokens 4096, text chunk tokens 2000, dtype bfloat16.",
+      "Scope": "48 documents selected for the RedactionBench user comparison."
+    },
+    "limitations": "The benchmark measures redaction against contextual reference labels and does not assess re-identification by linkage with external data. The paper does not give the exact artifact commit or weight quantization. These measurements characterize the selected subset."
+  },
+  {
+    "id": "universalner-redactionbench-k1323",
+    "title": "UniNER 7B All context-sensitive redaction on RedactionBench",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "universalner-redactionbench",
+    "alignment": "proxy",
+    "mappingRationale": "Choosing which identifying content to suppress demonstrates one application of redaction, a data de-identification technique.",
+    "studyId": "b29d3c92ccfbbeff5d914aca97524040e947c5eac640a25b21e82a170904ec26",
+    "citation": {
+      "locator": "Appendix I, Tables 16 and 19; Appendix J, model configuration",
+      "url": "https://arxiv.org/html/2606.18782v1#A9.T16"
+    },
+    "method": "Prompt the model to extract identifying information and recover redaction spans from the output. Compare the selected character spans with the study’s manual annotations.",
+    "criteria": "R-Score measures coverage of mandatory entities and penalizes unnecessary redaction and imprecise boundaries. Report mean, median (P50), and 20th percentile (P20). The paper gives no pass threshold.",
+    "outcome": "measured",
+    "result": "Overall R-Score mean 0.32, P50 0.25, P20 0.05. Unstructured documents mean 0.44, P50 0.42, P20 0.19. By category (mean/P50/P20): Code 0.03/0.02/0.00, Files 0.20/0.15/0.05, Logs 0.19/0.13/0.10, Terminal 0.13/0.07/0.02, Academic 0.48/0.55/0.16, Email 0.38/0.36/0.18, Financial 0.39/0.42/0.18, Government 0.57/0.61/0.34, Legal 0.37/0.34/0.20, Medical 0.34/0.38/0.18, Operations 0.54/0.55/0.30.",
+    "constraints": {
+      "Configuration": "Local UniNER per-label chat on one NVIDIA H100 (80 GB). Batch size 1, overlap tokens 48, max input tokens 8192, max output tokens 128, dtype bfloat16.",
+      "Scope": "Original RedactionBench evaluation on 200 annotated documents across 11 categories."
+    },
+    "limitations": "The benchmark measures redaction against contextual reference labels and does not assess re-identification by linkage with external data. The paper does not give the exact artifact commit or weight quantization."
+  },
+  {
+    "id": "universalner-redactionbench-user-subset-k1323",
+    "title": "UniNER 7B All on the RedactionBench user-study subset",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "universalner-redactionbench",
+    "alignment": "proxy",
+    "mappingRationale": "Choosing which identifying content to suppress demonstrates one application of redaction, a data de-identification technique.",
+    "studyId": "b29d3c92ccfbbeff5d914aca97524040e947c5eac640a25b21e82a170904ec26",
+    "citation": {
+      "locator": "Appendix C, Table 9; Appendix J, model configuration",
+      "url": "https://arxiv.org/html/2606.18782v1#A3.T9"
+    },
+    "method": "Prompt the model to extract identifying information and recover redaction spans from the output. Compare the selected character spans with the study’s manual annotations.",
+    "criteria": "R-Score measures coverage of mandatory entities and penalizes unnecessary redaction and imprecise boundaries. Report mean, median (P50), and 20th percentile (P20). The paper gives no pass threshold.",
+    "outcome": "measured",
+    "result": "R-Score mean 0.42, P50 0.43, P20 0.22 across 48 user-study documents.",
+    "constraints": {
+      "Configuration": "Local UniNER per-label chat on one NVIDIA H100 (80 GB). Batch size 1, overlap tokens 48, max input tokens 8192, max output tokens 128, dtype bfloat16.",
+      "Scope": "48 documents selected for the RedactionBench user comparison."
+    },
+    "limitations": "The benchmark measures redaction against contextual reference labels and does not assess re-identification by linkage with external data. The paper does not give the exact artifact commit or weight quantization. These measurements characterize the selected subset."
+  },
+  {
+    "id": "nuextract-1-5-tiny-redactionbench-k1323",
+    "title": "NuExtract 1.5 Tiny context-sensitive redaction on RedactionBench",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "nuextract-1-5-tiny-redactionbench",
+    "alignment": "proxy",
+    "mappingRationale": "Choosing which identifying content to suppress demonstrates one application of redaction, a data de-identification technique.",
+    "studyId": "b29d3c92ccfbbeff5d914aca97524040e947c5eac640a25b21e82a170904ec26",
+    "citation": {
+      "locator": "Appendix I, Tables 16 and 19; Appendix J, model configuration",
+      "url": "https://arxiv.org/html/2606.18782v1#A9.T16"
+    },
+    "method": "Prompt the model to extract identifying information and recover redaction spans from the output. Compare the selected character spans with the study’s manual annotations.",
+    "criteria": "R-Score measures coverage of mandatory entities and penalizes unnecessary redaction and imprecise boundaries. Report mean, median (P50), and 20th percentile (P20). The paper gives no pass threshold.",
+    "outcome": "measured",
+    "result": "Overall R-Score mean 0.31, P50 0.26, P20 0.00. Unstructured documents mean 0.46, P50 0.48, P20 0.23. By category (mean/P50/P20): Code 0.07/0.00/0.00, Files 0.15/0.07/0.00, Logs 0.07/0.07/0.03, Terminal 0.08/0.00/0.00, Academic 0.49/0.46/0.33, Email 0.40/0.47/0.17, Financial 0.39/0.42/0.24, Government 0.43/0.46/0.11, Legal 0.42/0.39/0.11, Medical 0.59/0.60/0.33, Operations 0.51/0.50/0.37.",
+    "constraints": {
+      "Configuration": "Local nuextract <|input|>/<|output|> raw completion on one NVIDIA H100 (80 GB). Batch size 1, overlap tokens 64, sampling false, max input tokens 8192, max output tokens 1024, text chunk tokens 2000.",
+      "Scope": "Original RedactionBench evaluation on 200 annotated documents across 11 categories."
+    },
+    "limitations": "The benchmark measures redaction against contextual reference labels and does not assess re-identification by linkage with external data. The paper does not give the exact artifact commit or weight quantization."
+  },
+  {
+    "id": "nuextract-1-5-tiny-redactionbench-user-subset-k1323",
+    "title": "NuExtract 1.5 Tiny on the RedactionBench user-study subset",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "nuextract-1-5-tiny-redactionbench",
+    "alignment": "proxy",
+    "mappingRationale": "Choosing which identifying content to suppress demonstrates one application of redaction, a data de-identification technique.",
+    "studyId": "b29d3c92ccfbbeff5d914aca97524040e947c5eac640a25b21e82a170904ec26",
+    "citation": {
+      "locator": "Appendix C, Table 9; Appendix J, model configuration",
+      "url": "https://arxiv.org/html/2606.18782v1#A3.T9"
+    },
+    "method": "Prompt the model to extract identifying information and recover redaction spans from the output. Compare the selected character spans with the study’s manual annotations.",
+    "criteria": "R-Score measures coverage of mandatory entities and penalizes unnecessary redaction and imprecise boundaries. Report mean, median (P50), and 20th percentile (P20). The paper gives no pass threshold.",
+    "outcome": "measured",
+    "result": "R-Score mean 0.44, P50 0.47, P20 0.14 across 48 user-study documents.",
+    "constraints": {
+      "Configuration": "Local nuextract <|input|>/<|output|> raw completion on one NVIDIA H100 (80 GB). Batch size 1, overlap tokens 64, sampling false, max input tokens 8192, max output tokens 1024, text chunk tokens 2000.",
+      "Scope": "48 documents selected for the RedactionBench user comparison."
+    },
+    "limitations": "The benchmark measures redaction against contextual reference labels and does not assess re-identification by linkage with external data. The paper does not give the exact artifact commit or weight quantization. These measurements characterize the selected subset."
+  },
+  {
+    "id": "nuextract-2-0-4b-redactionbench-k1323",
+    "title": "NuExtract 2.0 4B context-sensitive redaction on RedactionBench",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "nuextract-2-0-4b-redactionbench",
+    "alignment": "proxy",
+    "mappingRationale": "Choosing which identifying content to suppress demonstrates one application of redaction, a data de-identification technique.",
+    "studyId": "b29d3c92ccfbbeff5d914aca97524040e947c5eac640a25b21e82a170904ec26",
+    "citation": {
+      "locator": "Appendix I, Tables 16 and 19; Appendix J, model configuration",
+      "url": "https://arxiv.org/html/2606.18782v1#A9.T16"
+    },
+    "method": "Prompt the model to extract identifying information and recover redaction spans from the output. Compare the selected character spans with the study’s manual annotations.",
+    "criteria": "R-Score measures coverage of mandatory entities and penalizes unnecessary redaction and imprecise boundaries. Report mean, median (P50), and 20th percentile (P20). The paper gives no pass threshold.",
+    "outcome": "measured",
+    "result": "Overall R-Score mean 0.29, P50 0.23, P20 0.00. Unstructured documents mean 0.40, P50 0.34, P20 0.17. By category (mean/P50/P20): Code 0.10/0.00/0.00, Files 0.17/0.05/0.00, Logs 0.15/0.11/0.05, Terminal 0.18/0.15/0.00, Academic 0.44/0.37/0.27, Email 0.41/0.40/0.22, Financial 0.35/0.32/0.11, Government 0.40/0.40/0.18, Legal 0.31/0.23/0.02, Medical 0.48/0.37/0.19, Operations 0.39/0.40/0.00.",
+    "constraints": {
+      "Configuration": "Local chat with a schema template on one NVIDIA H100 (80 GB). Batch size 1, overlap tokens 64, sampling false, max input tokens 8192, max output tokens 4096, text chunk tokens 2000, dtype bfloat16.",
+      "Scope": "Original RedactionBench evaluation on 200 annotated documents across 11 categories."
+    },
+    "limitations": "The benchmark measures redaction against contextual reference labels and does not assess re-identification by linkage with external data. The paper does not give the exact artifact commit or weight quantization."
+  },
+  {
+    "id": "nuextract-2-0-4b-redactionbench-user-subset-k1323",
+    "title": "NuExtract 2.0 4B on the RedactionBench user-study subset",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "nuextract-2-0-4b-redactionbench",
+    "alignment": "proxy",
+    "mappingRationale": "Choosing which identifying content to suppress demonstrates one application of redaction, a data de-identification technique.",
+    "studyId": "b29d3c92ccfbbeff5d914aca97524040e947c5eac640a25b21e82a170904ec26",
+    "citation": {
+      "locator": "Appendix C, Table 9; Appendix J, model configuration",
+      "url": "https://arxiv.org/html/2606.18782v1#A3.T9"
+    },
+    "method": "Prompt the model to extract identifying information and recover redaction spans from the output. Compare the selected character spans with the study’s manual annotations.",
+    "criteria": "R-Score measures coverage of mandatory entities and penalizes unnecessary redaction and imprecise boundaries. Report mean, median (P50), and 20th percentile (P20). The paper gives no pass threshold.",
+    "outcome": "measured",
+    "result": "R-Score mean 0.36, P50 0.32, P20 0.18 across 48 user-study documents.",
+    "constraints": {
+      "Configuration": "Local chat with a schema template on one NVIDIA H100 (80 GB). Batch size 1, overlap tokens 64, sampling false, max input tokens 8192, max output tokens 4096, text chunk tokens 2000, dtype bfloat16.",
+      "Scope": "48 documents selected for the RedactionBench user comparison."
+    },
+    "limitations": "The benchmark measures redaction against contextual reference labels and does not assess re-identification by linkage with external data. The paper does not give the exact artifact commit or weight quantization. These measurements characterize the selected subset."
+  },
+  {
+    "id": "distil-pii-llama-3-2-1b-redactionbench-k1323",
+    "title": "Distil-PII Llama 3.2 1B Instruct context-sensitive redaction on RedactionBench",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "distil-pii-llama-3-2-1b-redactionbench",
+    "alignment": "proxy",
+    "mappingRationale": "Choosing which identifying content to suppress demonstrates one application of redaction, a data de-identification technique.",
+    "studyId": "b29d3c92ccfbbeff5d914aca97524040e947c5eac640a25b21e82a170904ec26",
+    "citation": {
+      "locator": "Appendix I, Tables 16 and 19; Appendix J, model configuration",
+      "url": "https://arxiv.org/html/2606.18782v1#A9.T16"
+    },
+    "method": "Prompt the model to extract identifying information and recover redaction spans from the output. Compare the selected character spans with the study’s manual annotations.",
+    "criteria": "R-Score measures coverage of mandatory entities and penalizes unnecessary redaction and imprecise boundaries. Report mean, median (P50), and 20th percentile (P20). The paper gives no pass threshold.",
+    "outcome": "measured",
+    "result": "Overall R-Score mean 0.18, P50 0.00, P20 0.00. Unstructured documents mean 0.28, P50 0.12, P20 0.00. By category (mean/P50/P20): Code 0.06/0.00/0.00, Files 0.06/0.00/0.00, Logs 0.00/0.00/0.00, Terminal 0.00/0.00/0.00, Academic 0.40/0.38/0.03, Email 0.25/0.05/0.00, Financial 0.22/0.15/0.00, Government 0.39/0.37/0.00, Legal 0.06/0.00/0.00, Medical 0.25/0.09/0.00, Operations 0.42/0.53/0.00.",
+    "constraints": {
+      "Configuration": "Local chat on one NVIDIA H100 (80 GB). Batch size 2, overlap tokens 64, sampling false, max input tokens 8192, max output tokens 4096, dtype bfloat16, redacted text alignment true.",
+      "Scope": "Original RedactionBench evaluation on 200 annotated documents across 11 categories."
+    },
+    "limitations": "The benchmark measures redaction against contextual reference labels and does not assess re-identification by linkage with external data. The paper does not give the exact artifact commit or weight quantization."
+  },
+  {
+    "id": "distil-pii-llama-3-2-1b-redactionbench-user-subset-k1323",
+    "title": "Distil-PII Llama 3.2 1B Instruct on the RedactionBench user-study subset",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "distil-pii-llama-3-2-1b-redactionbench",
+    "alignment": "proxy",
+    "mappingRationale": "Choosing which identifying content to suppress demonstrates one application of redaction, a data de-identification technique.",
+    "studyId": "b29d3c92ccfbbeff5d914aca97524040e947c5eac640a25b21e82a170904ec26",
+    "citation": {
+      "locator": "Appendix C, Table 9; Appendix J, model configuration",
+      "url": "https://arxiv.org/html/2606.18782v1#A3.T9"
+    },
+    "method": "Prompt the model to extract identifying information and recover redaction spans from the output. Compare the selected character spans with the study’s manual annotations.",
+    "criteria": "R-Score measures coverage of mandatory entities and penalizes unnecessary redaction and imprecise boundaries. Report mean, median (P50), and 20th percentile (P20). The paper gives no pass threshold.",
+    "outcome": "measured",
+    "result": "R-Score mean 0.19, P50 0.00, P20 0.00 across 48 user-study documents.",
+    "constraints": {
+      "Configuration": "Local chat on one NVIDIA H100 (80 GB). Batch size 2, overlap tokens 64, sampling false, max input tokens 8192, max output tokens 4096, dtype bfloat16, redacted text alignment true.",
+      "Scope": "48 documents selected for the RedactionBench user comparison."
+    },
+    "limitations": "The benchmark measures redaction against contextual reference labels and does not assess re-identification by linkage with external data. The paper does not give the exact artifact commit or weight quantization. These measurements characterize the selected subset."
+  },
+  {
+    "id": "openpipe-pii-redact-general-redactionbench-k1323",
+    "title": "OpenPipe PII-Redact-General context-sensitive redaction on RedactionBench",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "openpipe-pii-redact-general-redactionbench",
+    "alignment": "proxy",
+    "mappingRationale": "Choosing which identifying content to suppress demonstrates one application of redaction, a data de-identification technique.",
+    "studyId": "b29d3c92ccfbbeff5d914aca97524040e947c5eac640a25b21e82a170904ec26",
+    "citation": {
+      "locator": "Appendix I, Tables 16 and 19; Appendix J, model configuration",
+      "url": "https://arxiv.org/html/2606.18782v1#A9.T16"
+    },
+    "method": "Prompt the model to extract identifying information and recover redaction spans from the output. Compare the selected character spans with the study’s manual annotations.",
+    "criteria": "R-Score measures coverage of mandatory entities and penalizes unnecessary redaction and imprecise boundaries. Report mean, median (P50), and 20th percentile (P20). The paper gives no pass threshold.",
+    "outcome": "measured",
+    "result": "Overall R-Score mean 0.11, P50 0.05, P20 0.00. Unstructured documents mean 0.17, P50 0.12, P20 0.00. By category (mean/P50/P20): Code 0.01/0.01/0.00, Files 0.04/0.00/0.00, Logs 0.05/0.02/0.00, Terminal 0.04/0.02/0.00, Academic 0.14/0.14/0.02, Email 0.14/0.09/0.00, Financial 0.25/0.22/0.09, Government 0.16/0.11/0.04, Legal 0.10/0.06/0.00, Medical 0.11/0.09/0.01, Operations 0.29/0.18/0.06.",
+    "constraints": {
+      "Configuration": "Local chat on one NVIDIA H100 (80 GB). Batch size 4, overlap tokens 64, sampling false, max input tokens 8192, max output tokens 1024, text chunk tokens 1024, dtype bfloat16.",
+      "Scope": "Original RedactionBench evaluation on 200 annotated documents across 11 categories."
+    },
+    "limitations": "The benchmark measures redaction against contextual reference labels and does not assess re-identification by linkage with external data. The paper does not give the exact artifact commit or weight quantization."
+  },
+  {
+    "id": "openpipe-pii-redact-general-redactionbench-user-subset-k1323",
+    "title": "OpenPipe PII-Redact-General on the RedactionBench user-study subset",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "openpipe-pii-redact-general-redactionbench",
+    "alignment": "proxy",
+    "mappingRationale": "Choosing which identifying content to suppress demonstrates one application of redaction, a data de-identification technique.",
+    "studyId": "b29d3c92ccfbbeff5d914aca97524040e947c5eac640a25b21e82a170904ec26",
+    "citation": {
+      "locator": "Appendix C, Table 9; Appendix J, model configuration",
+      "url": "https://arxiv.org/html/2606.18782v1#A3.T9"
+    },
+    "method": "Prompt the model to extract identifying information and recover redaction spans from the output. Compare the selected character spans with the study’s manual annotations.",
+    "criteria": "R-Score measures coverage of mandatory entities and penalizes unnecessary redaction and imprecise boundaries. Report mean, median (P50), and 20th percentile (P20). The paper gives no pass threshold.",
+    "outcome": "measured",
+    "result": "R-Score mean 0.14, P50 0.12, P20 0.00 across 48 user-study documents.",
+    "constraints": {
+      "Configuration": "Local chat on one NVIDIA H100 (80 GB). Batch size 4, overlap tokens 64, sampling false, max input tokens 8192, max output tokens 1024, text chunk tokens 1024, dtype bfloat16.",
+      "Scope": "48 documents selected for the RedactionBench user comparison."
+    },
+    "limitations": "The benchmark measures redaction against contextual reference labels and does not assess re-identification by linkage with external data. The paper does not give the exact artifact commit or weight quantization. These measurements characterize the selected subset."
+  },
+  {
+    "id": "distil-pii-gemma3-270m-redactionbench-k1323",
+    "title": "Distil-PII Gemma 3 270M IT context-sensitive redaction on RedactionBench",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "distil-pii-gemma3-270m-redactionbench",
+    "alignment": "proxy",
+    "mappingRationale": "Choosing which identifying content to suppress demonstrates one application of redaction, a data de-identification technique.",
+    "studyId": "b29d3c92ccfbbeff5d914aca97524040e947c5eac640a25b21e82a170904ec26",
+    "citation": {
+      "locator": "Appendix I, Tables 16 and 19; Appendix J, model configuration",
+      "url": "https://arxiv.org/html/2606.18782v1#A9.T16"
+    },
+    "method": "Prompt the model to extract identifying information and recover redaction spans from the output. Compare the selected character spans with the study’s manual annotations.",
+    "criteria": "R-Score measures coverage of mandatory entities and penalizes unnecessary redaction and imprecise boundaries. Report mean, median (P50), and 20th percentile (P20). The paper gives no pass threshold.",
+    "outcome": "measured",
+    "result": "Overall R-Score mean 0.09, P50 0.00, P20 0.00. Unstructured documents mean 0.15, P50 0.00, P20 0.00. By category (mean/P50/P20): Code 0.00/0.00/0.00, Files 0.06/0.00/0.00, Logs 0.00/0.00/0.00, Terminal 0.00/0.00/0.00, Academic 0.21/0.00/0.00, Email 0.07/0.00/0.00, Financial 0.02/0.00/0.00, Government 0.16/0.00/0.00, Legal 0.19/0.00/0.00, Medical 0.18/0.00/0.00, Operations 0.21/0.00/0.00.",
+    "constraints": {
+      "Configuration": "Local chat on one NVIDIA H100 (80 GB). Batch size 4, overlap tokens 64, sampling false, max input tokens 8192, max output tokens 4096, dtype bfloat16.",
+      "Scope": "Original RedactionBench evaluation on 200 annotated documents across 11 categories."
+    },
+    "limitations": "The benchmark measures redaction against contextual reference labels and does not assess re-identification by linkage with external data. The paper does not give the exact artifact commit or weight quantization."
+  },
+  {
+    "id": "distil-pii-gemma3-270m-redactionbench-user-subset-k1323",
+    "title": "Distil-PII Gemma 3 270M IT on the RedactionBench user-study subset",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "distil-pii-gemma3-270m-redactionbench",
+    "alignment": "proxy",
+    "mappingRationale": "Choosing which identifying content to suppress demonstrates one application of redaction, a data de-identification technique.",
+    "studyId": "b29d3c92ccfbbeff5d914aca97524040e947c5eac640a25b21e82a170904ec26",
+    "citation": {
+      "locator": "Appendix C, Table 9; Appendix J, model configuration",
+      "url": "https://arxiv.org/html/2606.18782v1#A3.T9"
+    },
+    "method": "Prompt the model to extract identifying information and recover redaction spans from the output. Compare the selected character spans with the study’s manual annotations.",
+    "criteria": "R-Score measures coverage of mandatory entities and penalizes unnecessary redaction and imprecise boundaries. Report mean, median (P50), and 20th percentile (P20). The paper gives no pass threshold.",
+    "outcome": "measured",
+    "result": "R-Score mean 0.06, P50 0.00, P20 0.00 across 48 user-study documents.",
+    "constraints": {
+      "Configuration": "Local chat on one NVIDIA H100 (80 GB). Batch size 4, overlap tokens 64, sampling false, max input tokens 8192, max output tokens 4096, dtype bfloat16.",
+      "Scope": "48 documents selected for the RedactionBench user comparison."
+    },
+    "limitations": "The benchmark measures redaction against contextual reference labels and does not assess re-identification by linkage with external data. The paper does not give the exact artifact commit or weight quantization. These measurements characterize the selected subset."
+  },
+  {
+    "id": "openai-privacy-filter-redactionbench-k1323",
+    "title": "OpenAI Privacy Filter context-sensitive redaction on RedactionBench",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "openai-privacy-filter-redactionbench",
+    "alignment": "proxy",
+    "mappingRationale": "Choosing which identifying content to suppress demonstrates one application of redaction, a data de-identification technique.",
+    "studyId": "b29d3c92ccfbbeff5d914aca97524040e947c5eac640a25b21e82a170904ec26",
+    "citation": {
+      "locator": "Appendix I, Tables 16 and 17; Appendix J, model configuration",
+      "url": "https://arxiv.org/html/2606.18782v1#A9.T16"
+    },
+    "method": "Use token classification to identify spans for redaction. Compare the selected character spans with the study’s manual annotations.",
+    "criteria": "R-Score measures coverage of mandatory entities and penalizes unnecessary redaction and imprecise boundaries. Report mean, median (P50), and 20th percentile (P20). The paper gives no pass threshold.",
+    "outcome": "measured",
+    "result": "Overall R-Score mean 0.58, P50 0.59, P20 0.31. Unstructured documents mean 0.68, P50 0.75, P20 0.43. By category (mean/P50/P20): Code 0.62/0.60/0.44, Files 0.47/0.47/0.29, Logs 0.23/0.26/0.15, Terminal 0.40/0.42/0.31, Academic 0.78/0.85/0.57, Email 0.64/0.70/0.46, Financial 0.60/0.73/0.31, Government 0.59/0.58/0.36, Legal 0.78/0.80/0.67, Medical 0.74/0.72/0.60, Operations 0.64/0.73/0.31.",
+    "constraints": {
+      "Configuration": "Local token-classification on one NVIDIA H100 (80 GB). Batch size 1, bf16 true.",
+      "Scope": "Original RedactionBench evaluation on 200 annotated documents across 11 categories."
+    },
+    "limitations": "The benchmark measures redaction against contextual reference labels and does not assess re-identification by linkage with external data. The paper does not give the exact artifact commit or weight quantization."
+  },
+  {
+    "id": "openai-privacy-filter-redactionbench-user-subset-k1323",
+    "title": "OpenAI Privacy Filter on the RedactionBench user-study subset",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "openai-privacy-filter-redactionbench",
+    "alignment": "proxy",
+    "mappingRationale": "Choosing which identifying content to suppress demonstrates one application of redaction, a data de-identification technique.",
+    "studyId": "b29d3c92ccfbbeff5d914aca97524040e947c5eac640a25b21e82a170904ec26",
+    "citation": {
+      "locator": "Appendix C, Table 9; Appendix J, model configuration",
+      "url": "https://arxiv.org/html/2606.18782v1#A3.T9"
+    },
+    "method": "Use token classification to identify spans for redaction. Compare the selected character spans with the study’s manual annotations.",
+    "criteria": "R-Score measures coverage of mandatory entities and penalizes unnecessary redaction and imprecise boundaries. Report mean, median (P50), and 20th percentile (P20). The paper gives no pass threshold.",
+    "outcome": "measured",
+    "result": "R-Score mean 0.64, P50 0.72, P20 0.36 across 48 user-study documents.",
+    "constraints": {
+      "Configuration": "Local token-classification on one NVIDIA H100 (80 GB). Batch size 1, bf16 true.",
+      "Scope": "48 documents selected for the RedactionBench user comparison."
+    },
+    "limitations": "The benchmark measures redaction against contextual reference labels and does not assess re-identification by linkage with external data. The paper does not give the exact artifact commit or weight quantization. These measurements characterize the selected subset."
+  },
+  {
+    "id": "openmed-pii-superclinical-434m-v1-redactionbench-k1323",
+    "title": "OpenMed PII SuperClinical 434M v1 context-sensitive redaction on RedactionBench",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "openmed-pii-superclinical-434m-v1-redactionbench",
+    "alignment": "proxy",
+    "mappingRationale": "Choosing which identifying content to suppress demonstrates one application of redaction, a data de-identification technique.",
+    "studyId": "b29d3c92ccfbbeff5d914aca97524040e947c5eac640a25b21e82a170904ec26",
+    "citation": {
+      "locator": "Appendix I, Tables 16 and 17",
+      "url": "https://arxiv.org/html/2606.18782v1#A9.T16"
+    },
+    "method": "Use token classification to identify spans for redaction. Compare the selected character spans with the study’s manual annotations.",
+    "criteria": "R-Score measures coverage of mandatory entities and penalizes unnecessary redaction and imprecise boundaries. Report mean, median (P50), and 20th percentile (P20). The paper gives no pass threshold.",
+    "outcome": "measured",
+    "result": "Overall R-Score mean 0.46, P50 0.45, P20 0.20. Unstructured documents mean 0.58, P50 0.63, P20 0.35. By category (mean/P50/P20): Code 0.26/0.28/0.11, Files 0.37/0.36/0.17, Logs 0.17/0.16/0.09, Terminal 0.28/0.28/0.14, Academic 0.65/0.68/0.40, Email 0.53/0.57/0.27, Financial 0.52/0.55/0.31, Government 0.64/0.68/0.42, Legal 0.54/0.57/0.45, Medical 0.53/0.62/0.25, Operations 0.68/0.73/0.58.",
+    "constraints": {
+      "Configuration": "Local token-classification baseline using the 434M OpenMed checkpoint.",
+      "Scope": "Original RedactionBench evaluation on 200 annotated documents across 11 categories."
+    },
+    "limitations": "The benchmark measures redaction against contextual reference labels and does not assess re-identification by linkage with external data. The paper provides no separate Appendix J configuration for this model."
+  },
+  {
+    "id": "openmed-pii-superclinical-434m-v1-redactionbench-user-subset-k1323",
+    "title": "OpenMed PII SuperClinical 434M v1 on the RedactionBench user-study subset",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "openmed-pii-superclinical-434m-v1-redactionbench",
+    "alignment": "proxy",
+    "mappingRationale": "Choosing which identifying content to suppress demonstrates one application of redaction, a data de-identification technique.",
+    "studyId": "b29d3c92ccfbbeff5d914aca97524040e947c5eac640a25b21e82a170904ec26",
+    "citation": {
+      "locator": "Appendix C, Table 9",
+      "url": "https://arxiv.org/html/2606.18782v1#A3.T9"
+    },
+    "method": "Use token classification to identify spans for redaction. Compare the selected character spans with the study’s manual annotations.",
+    "criteria": "R-Score measures coverage of mandatory entities and penalizes unnecessary redaction and imprecise boundaries. Report mean, median (P50), and 20th percentile (P20). The paper gives no pass threshold.",
+    "outcome": "measured",
+    "result": "R-Score mean 0.59, P50 0.65, P20 0.35 across 48 user-study documents.",
+    "constraints": {
+      "Configuration": "Local token-classification baseline using the 434M OpenMed checkpoint.",
+      "Scope": "48 documents selected for the RedactionBench user comparison."
+    },
+    "limitations": "The benchmark measures redaction against contextual reference labels and does not assess re-identification by linkage with external data. The paper provides no separate Appendix J configuration for this model. These measurements characterize the selected subset."
+  },
+  {
+    "id": "hydroxai-pii-masker-redactionbench-k1323",
+    "title": "HydroxAI PII Masker context-sensitive redaction on RedactionBench",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "hydroxai-pii-masker-redactionbench",
+    "alignment": "proxy",
+    "mappingRationale": "Choosing which identifying content to suppress demonstrates one application of redaction, a data de-identification technique.",
+    "studyId": "b29d3c92ccfbbeff5d914aca97524040e947c5eac640a25b21e82a170904ec26",
+    "citation": {
+      "locator": "Appendix I, Tables 16 and 17; Appendix J, model configuration",
+      "url": "https://arxiv.org/html/2606.18782v1#A9.T16"
+    },
+    "method": "Use token classification to identify spans for redaction. Compare the selected character spans with the study’s manual annotations.",
+    "criteria": "R-Score measures coverage of mandatory entities and penalizes unnecessary redaction and imprecise boundaries. Report mean, median (P50), and 20th percentile (P20). The paper gives no pass threshold.",
+    "outcome": "measured",
+    "result": "Overall R-Score mean 0.38, P50 0.36, P20 0.13. Unstructured documents mean 0.51, P50 0.50, P20 0.32. By category (mean/P50/P20): Code 0.12/0.06/0.01, Files 0.27/0.24/0.07, Logs 0.21/0.17/0.06, Terminal 0.15/0.09/0.08, Academic 0.70/0.68/0.51, Email 0.51/0.52/0.39, Financial 0.51/0.56/0.32, Government 0.38/0.33/0.29, Legal 0.47/0.50/0.40, Medical 0.54/0.45/0.33, Operations 0.47/0.50/0.33.",
+    "constraints": {
+      "Configuration": "Local token-classification on one NVIDIA H100 (80 GB). Batch size 8, overlap tokens 64, chunk tokens 512, minimum score 0.",
+      "Scope": "Original RedactionBench evaluation on 200 annotated documents across 11 categories."
+    },
+    "limitations": "The benchmark measures redaction against contextual reference labels and does not assess re-identification by linkage with external data. The paper does not give the exact artifact commit or weight quantization."
+  },
+  {
+    "id": "hydroxai-pii-masker-redactionbench-user-subset-k1323",
+    "title": "HydroxAI PII Masker on the RedactionBench user-study subset",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "hydroxai-pii-masker-redactionbench",
+    "alignment": "proxy",
+    "mappingRationale": "Choosing which identifying content to suppress demonstrates one application of redaction, a data de-identification technique.",
+    "studyId": "b29d3c92ccfbbeff5d914aca97524040e947c5eac640a25b21e82a170904ec26",
+    "citation": {
+      "locator": "Appendix C, Table 9; Appendix J, model configuration",
+      "url": "https://arxiv.org/html/2606.18782v1#A3.T9"
+    },
+    "method": "Use token classification to identify spans for redaction. Compare the selected character spans with the study’s manual annotations.",
+    "criteria": "R-Score measures coverage of mandatory entities and penalizes unnecessary redaction and imprecise boundaries. Report mean, median (P50), and 20th percentile (P20). The paper gives no pass threshold.",
+    "outcome": "measured",
+    "result": "R-Score mean 0.46, P50 0.48, P20 0.32 across 48 user-study documents.",
+    "constraints": {
+      "Configuration": "Local token-classification on one NVIDIA H100 (80 GB). Batch size 8, overlap tokens 64, chunk tokens 512, minimum score 0.",
+      "Scope": "48 documents selected for the RedactionBench user comparison."
+    },
+    "limitations": "The benchmark measures redaction against contextual reference labels and does not assess re-identification by linkage with external data. The paper does not give the exact artifact commit or weight quantization. These measurements characterize the selected subset."
+  },
+  {
+    "id": "piiranha-deberta-redactionbench-k1323",
+    "title": "Piiranha DeBERTa context-sensitive redaction on RedactionBench",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "piiranha-deberta-redactionbench",
+    "alignment": "proxy",
+    "mappingRationale": "Choosing which identifying content to suppress demonstrates one application of redaction, a data de-identification technique.",
+    "studyId": "b29d3c92ccfbbeff5d914aca97524040e947c5eac640a25b21e82a170904ec26",
+    "citation": {
+      "locator": "Appendix I, Tables 16 and 17; Appendix J, model configuration",
+      "url": "https://arxiv.org/html/2606.18782v1#A9.T16"
+    },
+    "method": "Use token classification to identify spans for redaction. Compare the selected character spans with the study’s manual annotations.",
+    "criteria": "R-Score measures coverage of mandatory entities and penalizes unnecessary redaction and imprecise boundaries. Report mean, median (P50), and 20th percentile (P20). The paper gives no pass threshold.",
+    "outcome": "measured",
+    "result": "Overall R-Score mean 0.34, P50 0.34, P20 0.07. Unstructured documents mean 0.45, P50 0.45, P20 0.23. By category (mean/P50/P20): Code 0.08/0.00/0.00, Files 0.22/0.16/0.06, Logs 0.22/0.21/0.06, Terminal 0.23/0.21/0.08, Academic 0.51/0.59/0.25, Email 0.45/0.43/0.37, Financial 0.35/0.34/0.14, Government 0.50/0.48/0.34, Legal 0.47/0.45/0.24, Medical 0.43/0.46/0.20, Operations 0.46/0.56/0.15.",
+    "constraints": {
+      "Configuration": "Local token-classification on one NVIDIA H100 (80 GB). Batch size 8, overlap tokens 64, chunk tokens 512, minimum score 0.",
+      "Scope": "Original RedactionBench evaluation on 200 annotated documents across 11 categories."
+    },
+    "limitations": "The benchmark measures redaction against contextual reference labels and does not assess re-identification by linkage with external data. The paper does not give the exact artifact commit or weight quantization."
+  },
+  {
+    "id": "piiranha-deberta-redactionbench-user-subset-k1323",
+    "title": "Piiranha DeBERTa on the RedactionBench user-study subset",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "piiranha-deberta-redactionbench",
+    "alignment": "proxy",
+    "mappingRationale": "Choosing which identifying content to suppress demonstrates one application of redaction, a data de-identification technique.",
+    "studyId": "b29d3c92ccfbbeff5d914aca97524040e947c5eac640a25b21e82a170904ec26",
+    "citation": {
+      "locator": "Appendix C, Table 9; Appendix J, model configuration",
+      "url": "https://arxiv.org/html/2606.18782v1#A3.T9"
+    },
+    "method": "Use token classification to identify spans for redaction. Compare the selected character spans with the study’s manual annotations.",
+    "criteria": "R-Score measures coverage of mandatory entities and penalizes unnecessary redaction and imprecise boundaries. Report mean, median (P50), and 20th percentile (P20). The paper gives no pass threshold.",
+    "outcome": "measured",
+    "result": "R-Score mean 0.47, P50 0.48, P20 0.24 across 48 user-study documents.",
+    "constraints": {
+      "Configuration": "Local token-classification on one NVIDIA H100 (80 GB). Batch size 8, overlap tokens 64, chunk tokens 512, minimum score 0.",
+      "Scope": "48 documents selected for the RedactionBench user comparison."
+    },
+    "limitations": "The benchmark measures redaction against contextual reference labels and does not assess re-identification by linkage with external data. The paper does not give the exact artifact commit or weight quantization. These measurements characterize the selected subset."
+  },
+  {
+    "id": "ai4privacy-openpii-english-redactionbench-k1323",
+    "title": "AI4Privacy OpenPII English Anonymiser context-sensitive redaction on RedactionBench",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "ai4privacy-openpii-english-redactionbench",
+    "alignment": "proxy",
+    "mappingRationale": "Choosing which identifying content to suppress demonstrates one application of redaction, a data de-identification technique.",
+    "studyId": "b29d3c92ccfbbeff5d914aca97524040e947c5eac640a25b21e82a170904ec26",
+    "citation": {
+      "locator": "Appendix I, Tables 16 and 17; Appendix J, model configuration",
+      "url": "https://arxiv.org/html/2606.18782v1#A9.T16"
+    },
+    "method": "Use token classification to identify spans for redaction. Compare the selected character spans with the study’s manual annotations.",
+    "criteria": "R-Score measures coverage of mandatory entities and penalizes unnecessary redaction and imprecise boundaries. Report mean, median (P50), and 20th percentile (P20). The paper gives no pass threshold.",
+    "outcome": "measured",
+    "result": "Overall R-Score mean 0.27, P50 0.23, P20 0.03. Unstructured documents mean 0.40, P50 0.42, P20 0.19. By category (mean/P50/P20): Code 0.05/0.04/0.00, Files 0.14/0.08/0.02, Logs 0.10/0.09/0.02, Terminal 0.06/0.02/0.00, Academic 0.43/0.42/0.27, Email 0.39/0.48/0.19, Financial 0.36/0.42/0.14, Government 0.49/0.51/0.37, Legal 0.29/0.26/0.10, Medical 0.39/0.39/0.20, Operations 0.44/0.43/0.23.",
+    "constraints": {
+      "Configuration": "Local token-classification on one NVIDIA H100 (80 GB). Batch size 16, overlap tokens 64, chunk tokens 512, minimum score 0.",
+      "Scope": "Original RedactionBench evaluation on 200 annotated documents across 11 categories."
+    },
+    "limitations": "The benchmark measures redaction against contextual reference labels and does not assess re-identification by linkage with external data. The paper does not give the exact artifact commit or weight quantization."
+  },
+  {
+    "id": "ai4privacy-openpii-english-redactionbench-user-subset-k1323",
+    "title": "AI4Privacy OpenPII English Anonymiser on the RedactionBench user-study subset",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "ai4privacy-openpii-english-redactionbench",
+    "alignment": "proxy",
+    "mappingRationale": "Choosing which identifying content to suppress demonstrates one application of redaction, a data de-identification technique.",
+    "studyId": "b29d3c92ccfbbeff5d914aca97524040e947c5eac640a25b21e82a170904ec26",
+    "citation": {
+      "locator": "Appendix C, Table 9; Appendix J, model configuration",
+      "url": "https://arxiv.org/html/2606.18782v1#A3.T9"
+    },
+    "method": "Use token classification to identify spans for redaction. Compare the selected character spans with the study’s manual annotations.",
+    "criteria": "R-Score measures coverage of mandatory entities and penalizes unnecessary redaction and imprecise boundaries. Report mean, median (P50), and 20th percentile (P20). The paper gives no pass threshold.",
+    "outcome": "measured",
+    "result": "R-Score mean 0.43, P50 0.45, P20 0.24 across 48 user-study documents.",
+    "constraints": {
+      "Configuration": "Local token-classification on one NVIDIA H100 (80 GB). Batch size 16, overlap tokens 64, chunk tokens 512, minimum score 0.",
+      "Scope": "48 documents selected for the RedactionBench user comparison."
+    },
+    "limitations": "The benchmark measures redaction against contextual reference labels and does not assess re-identification by linkage with external data. The paper does not give the exact artifact commit or weight quantization. These measurements characterize the selected subset."
+  },
+  {
+    "id": "h2oai-deberta-finetuned-pii-redactionbench-k1323",
+    "title": "DeBERTa Fine-Tuned PII (h2oai) context-sensitive redaction on RedactionBench",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "h2oai-deberta-finetuned-pii-redactionbench",
+    "alignment": "proxy",
+    "mappingRationale": "Choosing which identifying content to suppress demonstrates one application of redaction, a data de-identification technique.",
+    "studyId": "b29d3c92ccfbbeff5d914aca97524040e947c5eac640a25b21e82a170904ec26",
+    "citation": {
+      "locator": "Appendix I, Tables 16 and 17; Appendix J, model configuration",
+      "url": "https://arxiv.org/html/2606.18782v1#A9.T16"
+    },
+    "method": "Use token classification to identify spans for redaction. Compare the selected character spans with the study’s manual annotations.",
+    "criteria": "R-Score measures coverage of mandatory entities and penalizes unnecessary redaction and imprecise boundaries. Report mean, median (P50), and 20th percentile (P20). The paper gives no pass threshold.",
+    "outcome": "measured",
+    "result": "Overall R-Score mean 0.25, P50 0.17, P20 0.01. Unstructured documents mean 0.38, P50 0.37, P20 0.15. By category (mean/P50/P20): Code 0.04/0.00/0.00, Files 0.11/0.07/0.03, Logs 0.01/0.01/0.00, Terminal 0.07/0.05/0.00, Academic 0.43/0.41/0.20, Email 0.31/0.28/0.04, Financial 0.35/0.36/0.22, Government 0.43/0.38/0.24, Legal 0.29/0.24/0.18, Medical 0.37/0.37/0.14, Operations 0.51/0.50/0.22.",
+    "constraints": {
+      "Configuration": "Local token-classification on one NVIDIA H100 (80 GB). Batch size 32, minimum score 0, bf16 false. The paper reports lakshyakh93/deberta_finetuned_pii as a byte-identical upload.",
+      "Scope": "Original RedactionBench evaluation on 200 annotated documents across 11 categories."
+    },
+    "limitations": "The benchmark measures redaction against contextual reference labels and does not assess re-identification by linkage with external data. The paper does not give the exact artifact commit or weight quantization."
+  },
+  {
+    "id": "h2oai-deberta-finetuned-pii-redactionbench-user-subset-k1323",
+    "title": "DeBERTa Fine-Tuned PII (h2oai) on the RedactionBench user-study subset",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "h2oai-deberta-finetuned-pii-redactionbench",
+    "alignment": "proxy",
+    "mappingRationale": "Choosing which identifying content to suppress demonstrates one application of redaction, a data de-identification technique.",
+    "studyId": "b29d3c92ccfbbeff5d914aca97524040e947c5eac640a25b21e82a170904ec26",
+    "citation": {
+      "locator": "Appendix C, Table 9; Appendix J, model configuration",
+      "url": "https://arxiv.org/html/2606.18782v1#A3.T9"
+    },
+    "method": "Use token classification to identify spans for redaction. Compare the selected character spans with the study’s manual annotations.",
+    "criteria": "R-Score measures coverage of mandatory entities and penalizes unnecessary redaction and imprecise boundaries. Report mean, median (P50), and 20th percentile (P20). The paper gives no pass threshold.",
+    "outcome": "measured",
+    "result": "R-Score mean 0.34, P50 0.37, P20 0.04 across 48 user-study documents.",
+    "constraints": {
+      "Configuration": "Local token-classification on one NVIDIA H100 (80 GB). Batch size 32, minimum score 0, bf16 false. The paper reports lakshyakh93/deberta_finetuned_pii as a byte-identical upload.",
+      "Scope": "48 documents selected for the RedactionBench user comparison."
+    },
+    "limitations": "The benchmark measures redaction against contextual reference labels and does not assess re-identification by linkage with external data. The paper does not give the exact artifact commit or weight quantization. These measurements characterize the selected subset."
+  },
+  {
+    "id": "isotonic-distilbert-pii-v2-redactionbench-k1323",
+    "title": "Isotonic DistilBERT AI4Privacy v2 context-sensitive redaction on RedactionBench",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "isotonic-distilbert-pii-v2-redactionbench",
+    "alignment": "proxy",
+    "mappingRationale": "Choosing which identifying content to suppress demonstrates one application of redaction, a data de-identification technique.",
+    "studyId": "b29d3c92ccfbbeff5d914aca97524040e947c5eac640a25b21e82a170904ec26",
+    "citation": {
+      "locator": "Appendix I, Tables 16 and 17; Appendix J, model configuration",
+      "url": "https://arxiv.org/html/2606.18782v1#A9.T16"
+    },
+    "method": "Use token classification to identify spans for redaction. Compare the selected character spans with the study’s manual annotations.",
+    "criteria": "R-Score measures coverage of mandatory entities and penalizes unnecessary redaction and imprecise boundaries. Report mean, median (P50), and 20th percentile (P20). The paper gives no pass threshold.",
+    "outcome": "measured",
+    "result": "Overall R-Score mean 0.22, P50 0.11, P20 0.00. Unstructured documents mean 0.35, P50 0.28, P20 0.12. By category (mean/P50/P20): Code 0.02/0.00/0.00, Files 0.06/0.03/0.01, Logs 0.01/0.01/0.00, Terminal 0.03/0.02/0.00, Academic 0.39/0.39/0.19, Email 0.25/0.19/0.08, Financial 0.35/0.30/0.24, Government 0.44/0.40/0.19, Legal 0.22/0.20/0.12, Medical 0.34/0.39/0.09, Operations 0.47/0.38/0.23.",
+    "constraints": {
+      "Configuration": "Local token-classification on one NVIDIA H100 (80 GB). Batch size 32, minimum score 0.",
+      "Scope": "Original RedactionBench evaluation on 200 annotated documents across 11 categories."
+    },
+    "limitations": "The benchmark measures redaction against contextual reference labels and does not assess re-identification by linkage with external data. The paper does not give the exact artifact commit or weight quantization."
+  },
+  {
+    "id": "isotonic-distilbert-pii-v2-redactionbench-user-subset-k1323",
+    "title": "Isotonic DistilBERT AI4Privacy v2 on the RedactionBench user-study subset",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "isotonic-distilbert-pii-v2-redactionbench",
+    "alignment": "proxy",
+    "mappingRationale": "Choosing which identifying content to suppress demonstrates one application of redaction, a data de-identification technique.",
+    "studyId": "b29d3c92ccfbbeff5d914aca97524040e947c5eac640a25b21e82a170904ec26",
+    "citation": {
+      "locator": "Appendix C, Table 9; Appendix J, model configuration",
+      "url": "https://arxiv.org/html/2606.18782v1#A3.T9"
+    },
+    "method": "Use token classification to identify spans for redaction. Compare the selected character spans with the study’s manual annotations.",
+    "criteria": "R-Score measures coverage of mandatory entities and penalizes unnecessary redaction and imprecise boundaries. Report mean, median (P50), and 20th percentile (P20). The paper gives no pass threshold.",
+    "outcome": "measured",
+    "result": "R-Score mean 0.32, P50 0.28, P20 0.08 across 48 user-study documents.",
+    "constraints": {
+      "Configuration": "Local token-classification on one NVIDIA H100 (80 GB). Batch size 32, minimum score 0.",
+      "Scope": "48 documents selected for the RedactionBench user comparison."
+    },
+    "limitations": "The benchmark measures redaction against contextual reference labels and does not assess re-identification by linkage with external data. The paper does not give the exact artifact commit or weight quantization. These measurements characterize the selected subset."
+  },
+  {
+    "id": "ai4privacy-openpii-multilingual-redactionbench-k1323",
+    "title": "AI4Privacy OpenPII Multilingual Anonymiser context-sensitive redaction on RedactionBench",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "ai4privacy-openpii-multilingual-redactionbench",
+    "alignment": "proxy",
+    "mappingRationale": "Choosing which identifying content to suppress demonstrates one application of redaction, a data de-identification technique.",
+    "studyId": "b29d3c92ccfbbeff5d914aca97524040e947c5eac640a25b21e82a170904ec26",
+    "citation": {
+      "locator": "Appendix I, Tables 16 and 17; Appendix J, model configuration",
+      "url": "https://arxiv.org/html/2606.18782v1#A9.T16"
+    },
+    "method": "Use token classification to identify spans for redaction. Compare the selected character spans with the study’s manual annotations.",
+    "criteria": "R-Score measures coverage of mandatory entities and penalizes unnecessary redaction and imprecise boundaries. Report mean, median (P50), and 20th percentile (P20). The paper gives no pass threshold.",
+    "outcome": "measured",
+    "result": "Overall R-Score mean 0.21, P50 0.18, P20 0.02. Unstructured documents mean 0.31, P50 0.29, P20 0.14. By category (mean/P50/P20): Code 0.04/0.03/0.00, Files 0.12/0.05/0.01, Logs 0.09/0.07/0.01, Terminal 0.05/0.01/0.00, Academic 0.34/0.31/0.20, Email 0.26/0.27/0.14, Financial 0.29/0.32/0.13, Government 0.36/0.40/0.18, Legal 0.24/0.23/0.11, Medical 0.29/0.21/0.14, Operations 0.38/0.39/0.27.",
+    "constraints": {
+      "Configuration": "Local token-classification on one NVIDIA H100 (80 GB). Batch size 16, overlap tokens 64, chunk tokens 512, minimum score 0.",
+      "Scope": "Original RedactionBench evaluation on 200 annotated documents across 11 categories."
+    },
+    "limitations": "The benchmark measures redaction against contextual reference labels and does not assess re-identification by linkage with external data. The paper does not give the exact artifact commit or weight quantization."
+  },
+  {
+    "id": "ai4privacy-openpii-multilingual-redactionbench-user-subset-k1323",
+    "title": "AI4Privacy OpenPII Multilingual Anonymiser on the RedactionBench user-study subset",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "ai4privacy-openpii-multilingual-redactionbench",
+    "alignment": "proxy",
+    "mappingRationale": "Choosing which identifying content to suppress demonstrates one application of redaction, a data de-identification technique.",
+    "studyId": "b29d3c92ccfbbeff5d914aca97524040e947c5eac640a25b21e82a170904ec26",
+    "citation": {
+      "locator": "Appendix C, Table 9; Appendix J, model configuration",
+      "url": "https://arxiv.org/html/2606.18782v1#A3.T9"
+    },
+    "method": "Use token classification to identify spans for redaction. Compare the selected character spans with the study’s manual annotations.",
+    "criteria": "R-Score measures coverage of mandatory entities and penalizes unnecessary redaction and imprecise boundaries. Report mean, median (P50), and 20th percentile (P20). The paper gives no pass threshold.",
+    "outcome": "measured",
+    "result": "R-Score mean 0.32, P50 0.30, P20 0.15 across 48 user-study documents.",
+    "constraints": {
+      "Configuration": "Local token-classification on one NVIDIA H100 (80 GB). Batch size 16, overlap tokens 64, chunk tokens 512, minimum score 0.",
+      "Scope": "48 documents selected for the RedactionBench user comparison."
+    },
+    "limitations": "The benchmark measures redaction against contextual reference labels and does not assess re-identification by linkage with external data. The paper does not give the exact artifact commit or weight quantization. These measurements characterize the selected subset."
+  },
+  {
+    "id": "tanaos-text-anonymizer-v1-redactionbench-k1323",
+    "title": "Tanaos Text Anonymizer v1 context-sensitive redaction on RedactionBench",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "tanaos-text-anonymizer-v1-redactionbench",
+    "alignment": "proxy",
+    "mappingRationale": "Choosing which identifying content to suppress demonstrates one application of redaction, a data de-identification technique.",
+    "studyId": "b29d3c92ccfbbeff5d914aca97524040e947c5eac640a25b21e82a170904ec26",
+    "citation": {
+      "locator": "Appendix I, Tables 16 and 17; Appendix J, model configuration",
+      "url": "https://arxiv.org/html/2606.18782v1#A9.T16"
+    },
+    "method": "Use token classification to identify spans for redaction. Compare the selected character spans with the study’s manual annotations.",
+    "criteria": "R-Score measures coverage of mandatory entities and penalizes unnecessary redaction and imprecise boundaries. Report mean, median (P50), and 20th percentile (P20). The paper gives no pass threshold.",
+    "outcome": "measured",
+    "result": "Overall R-Score mean 0.20, P50 0.10, P20 0.00. Unstructured documents mean 0.33, P50 0.33, P20 0.10. By category (mean/P50/P20): Code 0.01/0.00/0.00, Files 0.06/0.02/0.00, Logs 0.00/0.00/0.00, Terminal 0.01/0.00/0.00, Academic 0.40/0.38/0.24, Email 0.18/0.11/0.00, Financial 0.37/0.35/0.20, Government 0.42/0.40/0.15, Legal 0.24/0.20/0.14, Medical 0.31/0.31/0.13, Operations 0.41/0.47/0.15.",
+    "constraints": {
+      "Configuration": "Local token-classification on one NVIDIA H100 (80 GB). Batch size 16, minimum score 0.",
+      "Scope": "Original RedactionBench evaluation on 200 annotated documents across 11 categories."
+    },
+    "limitations": "The benchmark measures redaction against contextual reference labels and does not assess re-identification by linkage with external data. The paper does not give the exact artifact commit or weight quantization."
+  },
+  {
+    "id": "tanaos-text-anonymizer-v1-redactionbench-user-subset-k1323",
+    "title": "Tanaos Text Anonymizer v1 on the RedactionBench user-study subset",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "tanaos-text-anonymizer-v1-redactionbench",
+    "alignment": "proxy",
+    "mappingRationale": "Choosing which identifying content to suppress demonstrates one application of redaction, a data de-identification technique.",
+    "studyId": "b29d3c92ccfbbeff5d914aca97524040e947c5eac640a25b21e82a170904ec26",
+    "citation": {
+      "locator": "Appendix C, Table 9; Appendix J, model configuration",
+      "url": "https://arxiv.org/html/2606.18782v1#A3.T9"
+    },
+    "method": "Use token classification to identify spans for redaction. Compare the selected character spans with the study’s manual annotations.",
+    "criteria": "R-Score measures coverage of mandatory entities and penalizes unnecessary redaction and imprecise boundaries. Report mean, median (P50), and 20th percentile (P20). The paper gives no pass threshold.",
+    "outcome": "measured",
+    "result": "R-Score mean 0.29, P50 0.30, P20 0.00 across 48 user-study documents.",
+    "constraints": {
+      "Configuration": "Local token-classification on one NVIDIA H100 (80 GB). Batch size 16, minimum score 0.",
+      "Scope": "48 documents selected for the RedactionBench user comparison."
+    },
+    "limitations": "The benchmark measures redaction against contextual reference labels and does not assess re-identification by linkage with external data. The paper does not give the exact artifact commit or weight quantization. These measurements characterize the selected subset."
+  },
+  {
+    "id": "deepaksiloka-pii-detection-v2-1-redactionbench-k1323",
+    "title": "DeepakSiloka PII Detection v2.1 context-sensitive redaction on RedactionBench",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "deepaksiloka-pii-detection-v2-1-redactionbench",
+    "alignment": "proxy",
+    "mappingRationale": "Choosing which identifying content to suppress demonstrates one application of redaction, a data de-identification technique.",
+    "studyId": "b29d3c92ccfbbeff5d914aca97524040e947c5eac640a25b21e82a170904ec26",
+    "citation": {
+      "locator": "Appendix I, Tables 16 and 17; Appendix J, model configuration",
+      "url": "https://arxiv.org/html/2606.18782v1#A9.T16"
+    },
+    "method": "Use token classification to identify spans for redaction. Compare the selected character spans with the study’s manual annotations.",
+    "criteria": "R-Score measures coverage of mandatory entities and penalizes unnecessary redaction and imprecise boundaries. Report mean, median (P50), and 20th percentile (P20). The paper gives no pass threshold.",
+    "outcome": "measured",
+    "result": "Overall R-Score mean 0.20, P50 0.09, P20 0.00. Unstructured documents mean 0.32, P50 0.29, P20 0.10. By category (mean/P50/P20): Code 0.06/0.00/0.00, Files 0.05/0.01/0.00, Logs 0.01/0.00/0.00, Terminal 0.00/0.00/0.00, Academic 0.39/0.32/0.20, Email 0.19/0.13/0.01, Financial 0.25/0.18/0.13, Government 0.33/0.39/0.11, Legal 0.30/0.31/0.12, Medical 0.39/0.43/0.09, Operations 0.38/0.35/0.10.",
+    "constraints": {
+      "Configuration": "Local token-classification on one NVIDIA H100 (80 GB). Batch size 32, minimum score 0.",
+      "Scope": "Original RedactionBench evaluation on 200 annotated documents across 11 categories."
+    },
+    "limitations": "The benchmark measures redaction against contextual reference labels and does not assess re-identification by linkage with external data. The paper does not give the exact artifact commit or weight quantization."
+  },
+  {
+    "id": "deepaksiloka-pii-detection-v2-1-redactionbench-user-subset-k1323",
+    "title": "DeepakSiloka PII Detection v2.1 on the RedactionBench user-study subset",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "deepaksiloka-pii-detection-v2-1-redactionbench",
+    "alignment": "proxy",
+    "mappingRationale": "Choosing which identifying content to suppress demonstrates one application of redaction, a data de-identification technique.",
+    "studyId": "b29d3c92ccfbbeff5d914aca97524040e947c5eac640a25b21e82a170904ec26",
+    "citation": {
+      "locator": "Appendix C, Table 9; Appendix J, model configuration",
+      "url": "https://arxiv.org/html/2606.18782v1#A3.T9"
+    },
+    "method": "Use token classification to identify spans for redaction. Compare the selected character spans with the study’s manual annotations.",
+    "criteria": "R-Score measures coverage of mandatory entities and penalizes unnecessary redaction and imprecise boundaries. Report mean, median (P50), and 20th percentile (P20). The paper gives no pass threshold.",
+    "outcome": "measured",
+    "result": "R-Score mean 0.25, P50 0.20, P20 0.04 across 48 user-study documents.",
+    "constraints": {
+      "Configuration": "Local token-classification on one NVIDIA H100 (80 GB). Batch size 32, minimum score 0.",
+      "Scope": "48 documents selected for the RedactionBench user comparison."
+    },
+    "limitations": "The benchmark measures redaction against contextual reference labels and does not assess re-identification by linkage with external data. The paper does not give the exact artifact commit or weight quantization. These measurements characterize the selected subset."
+  },
+  {
+    "id": "gretel-gliner-bi-large-v1-0-redactionbench-k1323",
+    "title": "Gretel GLiNER Bi-Large v1.0 context-sensitive redaction on RedactionBench",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "gretel-gliner-bi-large-v1-0-redactionbench",
+    "alignment": "proxy",
+    "mappingRationale": "Choosing which identifying content to suppress demonstrates one application of redaction, a data de-identification technique.",
+    "studyId": "b29d3c92ccfbbeff5d914aca97524040e947c5eac640a25b21e82a170904ec26",
+    "citation": {
+      "locator": "Appendix I, Tables 16 and 18; Appendix J, model configuration",
+      "url": "https://arxiv.org/html/2606.18782v1#A9.T16"
+    },
+    "method": "Use the model’s assigned label inventory to identify spans for redaction, with the decision threshold optimized on a held-out slice. Compare the selected character spans with the study’s manual annotations.",
+    "criteria": "R-Score measures coverage of mandatory entities and penalizes unnecessary redaction and imprecise boundaries. Report mean, median (P50), and 20th percentile (P20). The paper gives no pass threshold.",
+    "outcome": "measured",
+    "result": "Overall R-Score mean 0.47, P50 0.47, P20 0.29. Unstructured documents mean 0.54, P50 0.56, P20 0.33. By category (mean/P50/P20): Code 0.51/0.55/0.30, Files 0.35/0.31/0.16, Logs 0.36/0.39/0.25, Terminal 0.36/0.35/0.27, Academic 0.62/0.59/0.40, Email 0.44/0.44/0.29, Financial 0.57/0.59/0.36, Government 0.55/0.56/0.35, Legal 0.50/0.58/0.33, Medical 0.51/0.50/0.33, Operations 0.58/0.53/0.36.",
+    "constraints": {
+      "Configuration": "Local GLiNER zero-shot span tagging on one NVIDIA H100 (80 GB). Batch size 4, chunk tokens 384, threshold 0.1019.",
+      "Scope": "Original RedactionBench evaluation on 200 annotated documents across 11 categories."
+    },
+    "limitations": "The benchmark measures redaction against contextual reference labels and does not assess re-identification by linkage with external data. The paper does not give the exact artifact commit or weight quantization."
+  },
+  {
+    "id": "gretel-gliner-bi-large-v1-0-redactionbench-user-subset-k1323",
+    "title": "Gretel GLiNER Bi-Large v1.0 on the RedactionBench user-study subset",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "gretel-gliner-bi-large-v1-0-redactionbench",
+    "alignment": "proxy",
+    "mappingRationale": "Choosing which identifying content to suppress demonstrates one application of redaction, a data de-identification technique.",
+    "studyId": "b29d3c92ccfbbeff5d914aca97524040e947c5eac640a25b21e82a170904ec26",
+    "citation": {
+      "locator": "Appendix C, Table 9; Appendix J, model configuration",
+      "url": "https://arxiv.org/html/2606.18782v1#A3.T9"
+    },
+    "method": "Use the model’s assigned label inventory to identify spans for redaction, with the decision threshold optimized on a held-out slice. Compare the selected character spans with the study’s manual annotations.",
+    "criteria": "R-Score measures coverage of mandatory entities and penalizes unnecessary redaction and imprecise boundaries. Report mean, median (P50), and 20th percentile (P20). The paper gives no pass threshold.",
+    "outcome": "measured",
+    "result": "R-Score mean 0.56, P50 0.60, P20 0.39 across 48 user-study documents.",
+    "constraints": {
+      "Configuration": "Local GLiNER zero-shot span tagging on one NVIDIA H100 (80 GB). Batch size 4, chunk tokens 384, threshold 0.1019.",
+      "Scope": "48 documents selected for the RedactionBench user comparison."
+    },
+    "limitations": "The benchmark measures redaction against contextual reference labels and does not assess re-identification by linkage with external data. The paper does not give the exact artifact commit or weight quantization. These measurements characterize the selected subset."
+  },
+  {
+    "id": "nvidia-gliner-pii-redactionbench-k1323",
+    "title": "NVIDIA GLiNER-PII context-sensitive redaction on RedactionBench",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "nvidia-gliner-pii-redactionbench",
+    "alignment": "proxy",
+    "mappingRationale": "Choosing which identifying content to suppress demonstrates one application of redaction, a data de-identification technique.",
+    "studyId": "b29d3c92ccfbbeff5d914aca97524040e947c5eac640a25b21e82a170904ec26",
+    "citation": {
+      "locator": "Appendix I, Tables 16 and 18; Appendix J, model configuration",
+      "url": "https://arxiv.org/html/2606.18782v1#A9.T16"
+    },
+    "method": "Use the model’s assigned label inventory to identify spans for redaction, with the decision threshold optimized on a held-out slice. Compare the selected character spans with the study’s manual annotations.",
+    "criteria": "R-Score measures coverage of mandatory entities and penalizes unnecessary redaction and imprecise boundaries. Report mean, median (P50), and 20th percentile (P20). The paper gives no pass threshold.",
+    "outcome": "measured",
+    "result": "Overall R-Score mean 0.42, P50 0.40, P20 0.17. Unstructured documents mean 0.54, P50 0.58, P20 0.30. By category (mean/P50/P20): Code 0.19/0.12/0.07, Files 0.34/0.35/0.18, Logs 0.22/0.20/0.10, Terminal 0.23/0.18/0.13, Academic 0.50/0.47/0.30, Email 0.56/0.63/0.32, Financial 0.49/0.54/0.33, Government 0.60/0.65/0.39, Legal 0.49/0.50/0.28, Medical 0.47/0.51/0.26, Operations 0.65/0.73/0.55.",
+    "constraints": {
+      "Configuration": "Local GLiNER zero-shot span tagging on one NVIDIA H100 (80 GB). Batch size 4, chunk tokens 384, threshold 0.6531.",
+      "Scope": "Original RedactionBench evaluation on 200 annotated documents across 11 categories."
+    },
+    "limitations": "The benchmark measures redaction against contextual reference labels and does not assess re-identification by linkage with external data. The paper does not give the exact artifact commit or weight quantization."
+  },
+  {
+    "id": "nvidia-gliner-pii-redactionbench-user-subset-k1323",
+    "title": "NVIDIA GLiNER-PII on the RedactionBench user-study subset",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "nvidia-gliner-pii-redactionbench",
+    "alignment": "proxy",
+    "mappingRationale": "Choosing which identifying content to suppress demonstrates one application of redaction, a data de-identification technique.",
+    "studyId": "b29d3c92ccfbbeff5d914aca97524040e947c5eac640a25b21e82a170904ec26",
+    "citation": {
+      "locator": "Appendix C, Table 9; Appendix J, model configuration",
+      "url": "https://arxiv.org/html/2606.18782v1#A3.T9"
+    },
+    "method": "Use the model’s assigned label inventory to identify spans for redaction, with the decision threshold optimized on a held-out slice. Compare the selected character spans with the study’s manual annotations.",
+    "criteria": "R-Score measures coverage of mandatory entities and penalizes unnecessary redaction and imprecise boundaries. Report mean, median (P50), and 20th percentile (P20). The paper gives no pass threshold.",
+    "outcome": "measured",
+    "result": "R-Score mean 0.52, P50 0.58, P20 0.28 across 48 user-study documents.",
+    "constraints": {
+      "Configuration": "Local GLiNER zero-shot span tagging on one NVIDIA H100 (80 GB). Batch size 4, chunk tokens 384, threshold 0.6531.",
+      "Scope": "48 documents selected for the RedactionBench user comparison."
+    },
+    "limitations": "The benchmark measures redaction against contextual reference labels and does not assess re-identification by linkage with external data. The paper does not give the exact artifact commit or weight quantization. These measurements characterize the selected subset."
+  },
+  {
+    "id": "e3-jsi-gliner-multi-pii-domains-v1-redactionbench-k1323",
+    "title": "E3-JSI GLiNER Multi PII Domains v1 context-sensitive redaction on RedactionBench",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "e3-jsi-gliner-multi-pii-domains-v1-redactionbench",
+    "alignment": "proxy",
+    "mappingRationale": "Choosing which identifying content to suppress demonstrates one application of redaction, a data de-identification technique.",
+    "studyId": "b29d3c92ccfbbeff5d914aca97524040e947c5eac640a25b21e82a170904ec26",
+    "citation": {
+      "locator": "Appendix I, Tables 16 and 18; Appendix J, model configuration",
+      "url": "https://arxiv.org/html/2606.18782v1#A9.T16"
+    },
+    "method": "Use the model’s assigned label inventory to identify spans for redaction, with the decision threshold optimized on a held-out slice. Compare the selected character spans with the study’s manual annotations.",
+    "criteria": "R-Score measures coverage of mandatory entities and penalizes unnecessary redaction and imprecise boundaries. Report mean, median (P50), and 20th percentile (P20). The paper gives no pass threshold.",
+    "outcome": "measured",
+    "result": "Overall R-Score mean 0.35, P50 0.32, P20 0.05. Unstructured documents mean 0.48, P50 0.50, P20 0.20. By category (mean/P50/P20): Code 0.07/0.00/0.00, Files 0.24/0.15/0.00, Logs 0.20/0.18/0.06, Terminal 0.15/0.09/0.00, Academic 0.55/0.61/0.19, Email 0.52/0.51/0.34, Financial 0.51/0.59/0.27, Government 0.56/0.60/0.30, Legal 0.36/0.40/0.15, Medical 0.24/0.24/0.13, Operations 0.62/0.62/0.42.",
+    "constraints": {
+      "Configuration": "Local GLiNER zero-shot span tagging on one NVIDIA H100 (80 GB). Batch size 4, chunk tokens 384, threshold 0.01.",
+      "Scope": "Original RedactionBench evaluation on 200 annotated documents across 11 categories."
+    },
+    "limitations": "The benchmark measures redaction against contextual reference labels and does not assess re-identification by linkage with external data. The paper does not give the exact artifact commit or weight quantization."
+  },
+  {
+    "id": "e3-jsi-gliner-multi-pii-domains-v1-redactionbench-user-subset-k1323",
+    "title": "E3-JSI GLiNER Multi PII Domains v1 on the RedactionBench user-study subset",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "e3-jsi-gliner-multi-pii-domains-v1-redactionbench",
+    "alignment": "proxy",
+    "mappingRationale": "Choosing which identifying content to suppress demonstrates one application of redaction, a data de-identification technique.",
+    "studyId": "b29d3c92ccfbbeff5d914aca97524040e947c5eac640a25b21e82a170904ec26",
+    "citation": {
+      "locator": "Appendix C, Table 9; Appendix J, model configuration",
+      "url": "https://arxiv.org/html/2606.18782v1#A3.T9"
+    },
+    "method": "Use the model’s assigned label inventory to identify spans for redaction, with the decision threshold optimized on a held-out slice. Compare the selected character spans with the study’s manual annotations.",
+    "criteria": "R-Score measures coverage of mandatory entities and penalizes unnecessary redaction and imprecise boundaries. Report mean, median (P50), and 20th percentile (P20). The paper gives no pass threshold.",
+    "outcome": "measured",
+    "result": "R-Score mean 0.48, P50 0.53, P20 0.20 across 48 user-study documents.",
+    "constraints": {
+      "Configuration": "Local GLiNER zero-shot span tagging on one NVIDIA H100 (80 GB). Batch size 4, chunk tokens 384, threshold 0.01.",
+      "Scope": "48 documents selected for the RedactionBench user comparison."
+    },
+    "limitations": "The benchmark measures redaction against contextual reference labels and does not assess re-identification by linkage with external data. The paper does not give the exact artifact commit or weight quantization. These measurements characterize the selected subset."
+  },
+  {
+    "id": "gliner-multi-pii-v1-redactionbench-k1323",
+    "title": "GLiNER Multi PII v1 context-sensitive redaction on RedactionBench",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "gliner-multi-pii-v1-redactionbench",
+    "alignment": "proxy",
+    "mappingRationale": "Choosing which identifying content to suppress demonstrates one application of redaction, a data de-identification technique.",
+    "studyId": "b29d3c92ccfbbeff5d914aca97524040e947c5eac640a25b21e82a170904ec26",
+    "citation": {
+      "locator": "Appendix I, Tables 16 and 18; Appendix J, model configuration",
+      "url": "https://arxiv.org/html/2606.18782v1#A9.T16"
+    },
+    "method": "Use the model’s assigned label inventory to identify spans for redaction, with the decision threshold optimized on a held-out slice. Compare the selected character spans with the study’s manual annotations.",
+    "criteria": "R-Score measures coverage of mandatory entities and penalizes unnecessary redaction and imprecise boundaries. Report mean, median (P50), and 20th percentile (P20). The paper gives no pass threshold.",
+    "outcome": "measured",
+    "result": "Overall R-Score mean 0.33, P50 0.28, P20 0.09. Unstructured documents mean 0.43, P50 0.44, P20 0.19. By category (mean/P50/P20): Code 0.04/0.02/0.01, Files 0.27/0.25/0.06, Logs 0.16/0.15/0.08, Terminal 0.19/0.19/0.06, Academic 0.43/0.42/0.20, Email 0.53/0.60/0.26, Financial 0.49/0.53/0.29, Government 0.50/0.56/0.28, Legal 0.31/0.30/0.11, Medical 0.22/0.20/0.09, Operations 0.57/0.56/0.41.",
+    "constraints": {
+      "Configuration": "Local GLiNER zero-shot span tagging on one NVIDIA H100 (80 GB). Batch size 4, chunk tokens 384, threshold 0.1019.",
+      "Scope": "Original RedactionBench evaluation on 200 annotated documents across 11 categories."
+    },
+    "limitations": "The benchmark measures redaction against contextual reference labels and does not assess re-identification by linkage with external data. The paper does not give the exact artifact commit or weight quantization."
+  },
+  {
+    "id": "gliner-multi-pii-v1-redactionbench-user-subset-k1323",
+    "title": "GLiNER Multi PII v1 on the RedactionBench user-study subset",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "gliner-multi-pii-v1-redactionbench",
+    "alignment": "proxy",
+    "mappingRationale": "Choosing which identifying content to suppress demonstrates one application of redaction, a data de-identification technique.",
+    "studyId": "b29d3c92ccfbbeff5d914aca97524040e947c5eac640a25b21e82a170904ec26",
+    "citation": {
+      "locator": "Appendix C, Table 9; Appendix J, model configuration",
+      "url": "https://arxiv.org/html/2606.18782v1#A3.T9"
+    },
+    "method": "Use the model’s assigned label inventory to identify spans for redaction, with the decision threshold optimized on a held-out slice. Compare the selected character spans with the study’s manual annotations.",
+    "criteria": "R-Score measures coverage of mandatory entities and penalizes unnecessary redaction and imprecise boundaries. Report mean, median (P50), and 20th percentile (P20). The paper gives no pass threshold.",
+    "outcome": "measured",
+    "result": "R-Score mean 0.44, P50 0.45, P20 0.19 across 48 user-study documents.",
+    "constraints": {
+      "Configuration": "Local GLiNER zero-shot span tagging on one NVIDIA H100 (80 GB). Batch size 4, chunk tokens 384, threshold 0.1019.",
+      "Scope": "48 documents selected for the RedactionBench user comparison."
+    },
+    "limitations": "The benchmark measures redaction against contextual reference labels and does not assess re-identification by linkage with external data. The paper does not give the exact artifact commit or weight quantization. These measurements characterize the selected subset."
+  },
+  {
+    "id": "knowledgator-gliner-pii-base-redactionbench-k1323",
+    "title": "Knowledgator GLiNER PII Base v1.0 context-sensitive redaction on RedactionBench",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "knowledgator-gliner-pii-base-redactionbench",
+    "alignment": "proxy",
+    "mappingRationale": "Choosing which identifying content to suppress demonstrates one application of redaction, a data de-identification technique.",
+    "studyId": "b29d3c92ccfbbeff5d914aca97524040e947c5eac640a25b21e82a170904ec26",
+    "citation": {
+      "locator": "Appendix I, Tables 16 and 18; Appendix J, model configuration",
+      "url": "https://arxiv.org/html/2606.18782v1#A9.T16"
+    },
+    "method": "Use the model’s assigned label inventory to identify spans for redaction, with the decision threshold optimized on a held-out slice. Compare the selected character spans with the study’s manual annotations.",
+    "criteria": "R-Score measures coverage of mandatory entities and penalizes unnecessary redaction and imprecise boundaries. Report mean, median (P50), and 20th percentile (P20). The paper gives no pass threshold.",
+    "outcome": "measured",
+    "result": "Overall R-Score mean 0.30, P50 0.25, P20 0.06. Unstructured documents mean 0.40, P50 0.40, P20 0.13. By category (mean/P50/P20): Code 0.04/0.01/0.00, Files 0.27/0.25/0.06, Logs 0.14/0.10/0.05, Terminal 0.14/0.13/0.04, Academic 0.45/0.44/0.20, Email 0.45/0.50/0.31, Financial 0.43/0.44/0.18, Government 0.45/0.48/0.26, Legal 0.37/0.41/0.21, Medical 0.13/0.11/0.06, Operations 0.52/0.49/0.26.",
+    "constraints": {
+      "Configuration": "Local GLiNER zero-shot span tagging on one NVIDIA H100 (80 GB). Batch size 4, chunk tokens 384, threshold 0.255.",
+      "Scope": "Original RedactionBench evaluation on 200 annotated documents across 11 categories."
+    },
+    "limitations": "The benchmark measures redaction against contextual reference labels and does not assess re-identification by linkage with external data. The paper does not give the exact artifact commit or weight quantization."
+  },
+  {
+    "id": "knowledgator-gliner-pii-base-redactionbench-user-subset-k1323",
+    "title": "Knowledgator GLiNER PII Base v1.0 on the RedactionBench user-study subset",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "knowledgator-gliner-pii-base-redactionbench",
+    "alignment": "proxy",
+    "mappingRationale": "Choosing which identifying content to suppress demonstrates one application of redaction, a data de-identification technique.",
+    "studyId": "b29d3c92ccfbbeff5d914aca97524040e947c5eac640a25b21e82a170904ec26",
+    "citation": {
+      "locator": "Appendix C, Table 9; Appendix J, model configuration",
+      "url": "https://arxiv.org/html/2606.18782v1#A3.T9"
+    },
+    "method": "Use the model’s assigned label inventory to identify spans for redaction, with the decision threshold optimized on a held-out slice. Compare the selected character spans with the study’s manual annotations.",
+    "criteria": "R-Score measures coverage of mandatory entities and penalizes unnecessary redaction and imprecise boundaries. Report mean, median (P50), and 20th percentile (P20). The paper gives no pass threshold.",
+    "outcome": "measured",
+    "result": "R-Score mean 0.41, P50 0.42, P20 0.11 across 48 user-study documents.",
+    "constraints": {
+      "Configuration": "Local GLiNER zero-shot span tagging on one NVIDIA H100 (80 GB). Batch size 4, chunk tokens 384, threshold 0.255.",
+      "Scope": "48 documents selected for the RedactionBench user comparison."
+    },
+    "limitations": "The benchmark measures redaction against contextual reference labels and does not assess re-identification by linkage with external data. The paper does not give the exact artifact commit or weight quantization. These measurements characterize the selected subset."
+  },
+  {
+    "id": "hivetrace-gliner-guard-uniencoder-redactionbench-k1323",
+    "title": "HiveTrace GLiNER Guard Uni-Encoder context-sensitive redaction on RedactionBench",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "hivetrace-gliner-guard-uniencoder-redactionbench",
+    "alignment": "proxy",
+    "mappingRationale": "Choosing which identifying content to suppress demonstrates one application of redaction, a data de-identification technique.",
+    "studyId": "b29d3c92ccfbbeff5d914aca97524040e947c5eac640a25b21e82a170904ec26",
+    "citation": {
+      "locator": "Appendix I, Tables 16 and 18; Appendix J, model configuration",
+      "url": "https://arxiv.org/html/2606.18782v1#A9.T16"
+    },
+    "method": "Use the model’s assigned label inventory to identify spans for redaction, with the decision threshold optimized on a held-out slice. Compare the selected character spans with the study’s manual annotations.",
+    "criteria": "R-Score measures coverage of mandatory entities and penalizes unnecessary redaction and imprecise boundaries. Report mean, median (P50), and 20th percentile (P20). The paper gives no pass threshold.",
+    "outcome": "measured",
+    "result": "Overall R-Score mean 0.24, P50 0.20, P20 0.07. Unstructured documents mean 0.28, P50 0.26, P20 0.10. By category (mean/P50/P20): Code 0.04/0.02/0.01, Files 0.25/0.23/0.09, Logs 0.13/0.10/0.06, Terminal 0.16/0.16/0.11, Academic 0.22/0.18/0.07, Email 0.37/0.38/0.27, Financial 0.26/0.29/0.13, Government 0.38/0.37/0.15, Legal 0.19/0.18/0.09, Medical 0.20/0.16/0.05, Operations 0.40/0.40/0.23.",
+    "constraints": {
+      "Configuration": "Local GLiNER zero-shot span tagging on one NVIDIA H100 (80 GB). Batch size 16, chunk tokens 384, threshold 0.01.",
+      "Scope": "Original RedactionBench evaluation on 200 annotated documents across 11 categories."
+    },
+    "limitations": "The benchmark measures redaction against contextual reference labels and does not assess re-identification by linkage with external data. The paper does not give the exact artifact commit or weight quantization."
+  },
+  {
+    "id": "hivetrace-gliner-guard-uniencoder-redactionbench-user-subset-k1323",
+    "title": "HiveTrace GLiNER Guard Uni-Encoder on the RedactionBench user-study subset",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "hivetrace-gliner-guard-uniencoder-redactionbench",
+    "alignment": "proxy",
+    "mappingRationale": "Choosing which identifying content to suppress demonstrates one application of redaction, a data de-identification technique.",
+    "studyId": "b29d3c92ccfbbeff5d914aca97524040e947c5eac640a25b21e82a170904ec26",
+    "citation": {
+      "locator": "Appendix C, Table 9; Appendix J, model configuration",
+      "url": "https://arxiv.org/html/2606.18782v1#A3.T9"
+    },
+    "method": "Use the model’s assigned label inventory to identify spans for redaction, with the decision threshold optimized on a held-out slice. Compare the selected character spans with the study’s manual annotations.",
+    "criteria": "R-Score measures coverage of mandatory entities and penalizes unnecessary redaction and imprecise boundaries. Report mean, median (P50), and 20th percentile (P20). The paper gives no pass threshold.",
+    "outcome": "measured",
+    "result": "R-Score mean 0.28, P50 0.29, P20 0.11 across 48 user-study documents.",
+    "constraints": {
+      "Configuration": "Local GLiNER zero-shot span tagging on one NVIDIA H100 (80 GB). Batch size 16, chunk tokens 384, threshold 0.01.",
+      "Scope": "48 documents selected for the RedactionBench user comparison."
+    },
+    "limitations": "The benchmark measures redaction against contextual reference labels and does not assess re-identification by linkage with external data. The paper does not give the exact artifact commit or weight quantization. These measurements characterize the selected subset."
+  },
+  {
+    "id": "hivetrace-gliner-guard-biencoder-redactionbench-k1323",
+    "title": "HiveTrace GLiNER Guard Bi-Encoder context-sensitive redaction on RedactionBench",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "hivetrace-gliner-guard-biencoder-redactionbench",
+    "alignment": "proxy",
+    "mappingRationale": "Choosing which identifying content to suppress demonstrates one application of redaction, a data de-identification technique.",
+    "studyId": "b29d3c92ccfbbeff5d914aca97524040e947c5eac640a25b21e82a170904ec26",
+    "citation": {
+      "locator": "Appendix I, Tables 16 and 18; Appendix J, model configuration",
+      "url": "https://arxiv.org/html/2606.18782v1#A9.T16"
+    },
+    "method": "Use the model’s assigned label inventory to identify spans for redaction, with the decision threshold optimized on a held-out slice. Compare the selected character spans with the study’s manual annotations.",
+    "criteria": "R-Score measures coverage of mandatory entities and penalizes unnecessary redaction and imprecise boundaries. Report mean, median (P50), and 20th percentile (P20). The paper gives no pass threshold.",
+    "outcome": "measured",
+    "result": "Overall R-Score mean 0.22, P50 0.18, P20 0.05. Unstructured documents mean 0.27, P50 0.23, P20 0.08. By category (mean/P50/P20): Code 0.03/0.01/0.01, Files 0.23/0.21/0.08, Logs 0.11/0.08/0.05, Terminal 0.13/0.13/0.09, Academic 0.24/0.19/0.08, Email 0.36/0.39/0.22, Financial 0.25/0.28/0.11, Government 0.35/0.35/0.13, Legal 0.16/0.14/0.07, Medical 0.18/0.14/0.05, Operations 0.39/0.39/0.22.",
+    "constraints": {
+      "Configuration": "Local GLiNER zero-shot span tagging on one NVIDIA H100 (80 GB). Batch size 16, chunk tokens 384, threshold 0.01.",
+      "Scope": "Original RedactionBench evaluation on 200 annotated documents across 11 categories."
+    },
+    "limitations": "The benchmark measures redaction against contextual reference labels and does not assess re-identification by linkage with external data. The paper does not give the exact artifact commit or weight quantization."
+  },
+  {
+    "id": "hivetrace-gliner-guard-biencoder-redactionbench-user-subset-k1323",
+    "title": "HiveTrace GLiNER Guard Bi-Encoder on the RedactionBench user-study subset",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "hivetrace-gliner-guard-biencoder-redactionbench",
+    "alignment": "proxy",
+    "mappingRationale": "Choosing which identifying content to suppress demonstrates one application of redaction, a data de-identification technique.",
+    "studyId": "b29d3c92ccfbbeff5d914aca97524040e947c5eac640a25b21e82a170904ec26",
+    "citation": {
+      "locator": "Appendix C, Table 9; Appendix J, model configuration",
+      "url": "https://arxiv.org/html/2606.18782v1#A3.T9"
+    },
+    "method": "Use the model’s assigned label inventory to identify spans for redaction, with the decision threshold optimized on a held-out slice. Compare the selected character spans with the study’s manual annotations.",
+    "criteria": "R-Score measures coverage of mandatory entities and penalizes unnecessary redaction and imprecise boundaries. Report mean, median (P50), and 20th percentile (P20). The paper gives no pass threshold.",
+    "outcome": "measured",
+    "result": "R-Score mean 0.27, P50 0.27, P20 0.08 across 48 user-study documents.",
+    "constraints": {
+      "Configuration": "Local GLiNER zero-shot span tagging on one NVIDIA H100 (80 GB). Batch size 16, chunk tokens 384, threshold 0.01.",
+      "Scope": "48 documents selected for the RedactionBench user comparison."
+    },
+    "limitations": "The benchmark measures redaction against contextual reference labels and does not assess re-identification by linkage with external data. The paper does not give the exact artifact commit or weight quantization. These measurements characterize the selected subset."
+  },
+  {
+    "id": "gliner-multi-v2-1-redactionbench-k1323",
+    "title": "GLiNER Multi v2.1 context-sensitive redaction on RedactionBench",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "gliner-multi-v2-1-redactionbench",
+    "alignment": "proxy",
+    "mappingRationale": "Choosing which identifying content to suppress demonstrates one application of redaction, a data de-identification technique.",
+    "studyId": "b29d3c92ccfbbeff5d914aca97524040e947c5eac640a25b21e82a170904ec26",
+    "citation": {
+      "locator": "Appendix I, Tables 16 and 18; Appendix J, model configuration",
+      "url": "https://arxiv.org/html/2606.18782v1#A9.T16"
+    },
+    "method": "Use the model’s assigned label inventory to identify spans for redaction, with the decision threshold optimized on a held-out slice. Compare the selected character spans with the study’s manual annotations.",
+    "criteria": "R-Score measures coverage of mandatory entities and penalizes unnecessary redaction and imprecise boundaries. Report mean, median (P50), and 20th percentile (P20). The paper gives no pass threshold.",
+    "outcome": "measured",
+    "result": "Overall R-Score mean 0.21, P50 0.17, P20 0.00. Unstructured documents mean 0.27, P50 0.22, P20 0.11. By category (mean/P50/P20): Code 0.04/0.00/0.00, Files 0.17/0.08/0.00, Logs 0.16/0.17/0.00, Terminal 0.10/0.02/0.00, Academic 0.29/0.25/0.12, Email 0.28/0.31/0.15, Financial 0.18/0.14/0.05, Government 0.32/0.32/0.21, Legal 0.24/0.18/0.04, Medical 0.27/0.21/0.10, Operations 0.32/0.26/0.10.",
+    "constraints": {
+      "Configuration": "Local GLiNER zero-shot span tagging on one NVIDIA H100 (80 GB). Batch size 4, chunk tokens 384, threshold 0.1019.",
+      "Scope": "Original RedactionBench evaluation on 200 annotated documents across 11 categories."
+    },
+    "limitations": "The benchmark measures redaction against contextual reference labels and does not assess re-identification by linkage with external data. The paper does not give the exact artifact commit or weight quantization."
+  },
+  {
+    "id": "gliner-multi-v2-1-redactionbench-user-subset-k1323",
+    "title": "GLiNER Multi v2.1 on the RedactionBench user-study subset",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "gliner-multi-v2-1-redactionbench",
+    "alignment": "proxy",
+    "mappingRationale": "Choosing which identifying content to suppress demonstrates one application of redaction, a data de-identification technique.",
+    "studyId": "b29d3c92ccfbbeff5d914aca97524040e947c5eac640a25b21e82a170904ec26",
+    "citation": {
+      "locator": "Appendix C, Table 9; Appendix J, model configuration",
+      "url": "https://arxiv.org/html/2606.18782v1#A3.T9"
+    },
+    "method": "Use the model’s assigned label inventory to identify spans for redaction, with the decision threshold optimized on a held-out slice. Compare the selected character spans with the study’s manual annotations.",
+    "criteria": "R-Score measures coverage of mandatory entities and penalizes unnecessary redaction and imprecise boundaries. Report mean, median (P50), and 20th percentile (P20). The paper gives no pass threshold.",
+    "outcome": "measured",
+    "result": "R-Score mean 0.23, P50 0.22, P20 0.06 across 48 user-study documents.",
+    "constraints": {
+      "Configuration": "Local GLiNER zero-shot span tagging on one NVIDIA H100 (80 GB). Batch size 4, chunk tokens 384, threshold 0.1019.",
+      "Scope": "48 documents selected for the RedactionBench user comparison."
+    },
+    "limitations": "The benchmark measures redaction against contextual reference labels and does not assess re-identification by linkage with external data. The paper does not give the exact artifact commit or weight quantization. These measurements characterize the selected subset."
   }
 ]
