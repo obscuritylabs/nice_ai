@@ -18886,5 +18886,2190 @@
       "Scope": "23 humanitarian tables with 326 columns, including 9 synthesized tables annotated with expert input and 14 curated real tables from the Humanitarian Data Exchange."
     },
     "limitations": "Small humanitarian case study. This decision uses a single threshold and rules drawn from a specific domain. The report provides point estimates without intervals."
+  },
+  {
+    "id": "roberta-base-ekuni26-spedac1-official-train-k0866",
+    "title": "RoBERTa Base official labeled training split on SPeDaC1",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "roberta-base-ekuni26-spedac1-official-train",
+    "alignment": "partial",
+    "mappingRationale": "The experiment evaluates a classification technique for assigning binary sensitivity labels to text.",
+    "studyId": "ekuni-et-al-2026-contrastive-pii-classifiers",
+    "citation": {
+      "locator": "Section 5.1, Table 2, p. 4094",
+      "url": "https://aclanthology.org/2026.emnlp-industry.242.pdf#page=5"
+    },
+    "method": "Fine-tune RoBERTa on the complete labeled training split. This is a full-supervision reference. Select the RoBERTa-base checkpoint on the validation set and evaluate on the held-out test set.",
+    "criteria": "Binary sensitive versus non-sensitive sentence classification, measured by macro F1 and Matthews correlation coefficient. Report the mean and sample standard deviation over three runs on the same held-out split. The study specifies no pass threshold.",
+    "outcome": "measured",
+    "result": "Macro F1 97.49% (SD 0.34 percentage points). Matthews correlation coefficient .950 (SD .007).",
+    "constraints": {
+      "Configuration": "RoBERTa Base. Full supervision on 7,689 labeled training sentences.",
+      "Scope": "2,219 held-out English web-derived sentences (1,087 sensitive and 1,132 non-sensitive) from SPeDaC1."
+    },
+    "limitations": "The scores depend on each dataset’s binary labeling policy and hold-out split. The endpoint measures sentence sensitivity and does not evaluate typing or redacting exact spans."
+  },
+  {
+    "id": "roberta-base-ekuni26-spy-official-train-k0866",
+    "title": "RoBERTa Base official labeled training split on SPY",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "roberta-base-ekuni26-spy-official-train",
+    "alignment": "partial",
+    "mappingRationale": "The experiment evaluates a classification technique for assigning binary sensitivity labels to text.",
+    "studyId": "ekuni-et-al-2026-contrastive-pii-classifiers",
+    "citation": {
+      "locator": "Section 5.1, Table 2, p. 4094",
+      "url": "https://aclanthology.org/2026.emnlp-industry.242.pdf#page=5"
+    },
+    "method": "Fine-tune RoBERTa on the complete labeled training split. This is a full-supervision reference. Select the RoBERTa-base checkpoint on the validation set and evaluate on the held-out test set.",
+    "criteria": "Binary sensitive versus non-sensitive sentence classification, measured by macro F1 and Matthews correlation coefficient. Report the mean and sample standard deviation over three runs on the same held-out split. The study specifies no pass threshold.",
+    "outcome": "measured",
+    "result": "Macro F1 98.80% (SD 0.46 percentage points). Matthews correlation coefficient .976 (SD .009).",
+    "constraints": {
+      "Configuration": "RoBERTa Base. Full supervision on 10,000 labeled training sentences.",
+      "Scope": "1,000 held-out English sentences (500 per class) from the study’s processed, balanced SPY subset, with synthetic identifiers in legal and medical text."
+    },
+    "limitations": "The scores depend on each dataset’s binary labeling policy and hold-out split. The endpoint measures sentence sensitivity and does not evaluate typing or redacting exact spans."
+  },
+  {
+    "id": "roberta-base-ekuni26-spedac1-duplicate-k0866",
+    "title": "RoBERTa Base duplicated labeled seeds on SPeDaC1",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "roberta-base-ekuni26-spedac1-duplicate",
+    "alignment": "partial",
+    "mappingRationale": "The experiment evaluates a classification technique for assigning binary sensitivity labels to text.",
+    "studyId": "ekuni-et-al-2026-contrastive-pii-classifiers",
+    "citation": {
+      "locator": "Section 5.1, Table 2, p. 4094",
+      "url": "https://aclanthology.org/2026.emnlp-industry.242.pdf#page=5"
+    },
+    "method": "Duplicate the labeled seed sentences to fill the balanced training set. Select the RoBERTa-base checkpoint on the validation set and evaluate on the held-out test set.",
+    "criteria": "Binary sensitive versus non-sensitive sentence classification, measured by macro F1 and Matthews correlation coefficient. Report the mean and sample standard deviation over three runs on the same held-out split. The study specifies no pass threshold.",
+    "outcome": "measured",
+    "result": "Macro F1 73.61% (SD 5.26 percentage points). Matthews correlation coefficient .481 (SD .091).",
+    "constraints": {
+      "Configuration": "RoBERTa Base. Ten labeled seeds (five per class) and a target of 2,000 balanced training examples.",
+      "Scope": "2,219 held-out English web-derived sentences (1,087 sensitive and 1,132 non-sensitive) from SPeDaC1."
+    },
+    "limitations": "The scores depend on each dataset’s binary labeling policy and hold-out split. The endpoint measures sentence sensitivity and does not evaluate typing or redacting exact spans."
+  },
+  {
+    "id": "roberta-base-ekuni26-spy-duplicate-k0866",
+    "title": "RoBERTa Base duplicated labeled seeds on SPY",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "roberta-base-ekuni26-spy-duplicate",
+    "alignment": "partial",
+    "mappingRationale": "The experiment evaluates a classification technique for assigning binary sensitivity labels to text.",
+    "studyId": "ekuni-et-al-2026-contrastive-pii-classifiers",
+    "citation": {
+      "locator": "Section 5.1, Table 2, p. 4094",
+      "url": "https://aclanthology.org/2026.emnlp-industry.242.pdf#page=5"
+    },
+    "method": "Duplicate the labeled seed sentences to fill the balanced training set. Select the RoBERTa-base checkpoint on the validation set and evaluate on the held-out test set.",
+    "criteria": "Binary sensitive versus non-sensitive sentence classification, measured by macro F1 and Matthews correlation coefficient. Report the mean and sample standard deviation over three runs on the same held-out split. The study specifies no pass threshold.",
+    "outcome": "measured",
+    "result": "Macro F1 67.72% (SD 5.90 percentage points). Matthews correlation coefficient .374 (SD .101).",
+    "constraints": {
+      "Configuration": "RoBERTa Base. Ten labeled seeds (five per class) and a target of 2,000 balanced training examples.",
+      "Scope": "1,000 held-out English sentences (500 per class) from the study’s processed, balanced SPY subset, with synthetic identifiers in legal and medical text."
+    },
+    "limitations": "The scores depend on each dataset’s binary labeling policy and hold-out split. The endpoint measures sentence sensitivity and does not evaluate typing or redacting exact spans."
+  },
+  {
+    "id": "roberta-base-ekuni26-spedac1-paraphrase-qwen-k0866",
+    "title": "RoBERTa Base paraphrased seed sentences using Qwen3.5-9B on SPeDaC1",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "roberta-base-ekuni26-spedac1-paraphrase-qwen",
+    "alignment": "partial",
+    "mappingRationale": "The experiment evaluates a classification technique for assigning binary sensitivity labels to text.",
+    "studyId": "ekuni-et-al-2026-contrastive-pii-classifiers",
+    "citation": {
+      "locator": "Section 5.1, Table 2, p. 4094",
+      "url": "https://aclanthology.org/2026.emnlp-industry.242.pdf#page=5"
+    },
+    "method": "Use the generator to paraphrase labeled seed sentences for classifier training. Select the RoBERTa-base checkpoint on the validation set and evaluate on the held-out test set.",
+    "criteria": "Binary sensitive versus non-sensitive sentence classification, measured by macro F1 and Matthews correlation coefficient. Report the mean and sample standard deviation over three runs on the same held-out split. The study specifies no pass threshold.",
+    "outcome": "measured",
+    "result": "Macro F1 73.73% (SD 4.17 percentage points). Matthews correlation coefficient .481 (SD .084).",
+    "constraints": {
+      "Configuration": "RoBERTa Base. Ten labeled seeds (five per class) and a target of 2,000 balanced training examples. Generator: Qwen3.5-9B.",
+      "Scope": "2,219 held-out English web-derived sentences (1,087 sensitive and 1,132 non-sensitive) from SPeDaC1."
+    },
+    "limitations": "The scores depend on each dataset’s binary labeling policy and hold-out split. The endpoint measures sentence sensitivity and does not evaluate typing or redacting exact spans."
+  },
+  {
+    "id": "roberta-base-ekuni26-spy-paraphrase-qwen-k0866",
+    "title": "RoBERTa Base paraphrased seed sentences using Qwen3.5-9B on SPY",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "roberta-base-ekuni26-spy-paraphrase-qwen",
+    "alignment": "partial",
+    "mappingRationale": "The experiment evaluates a classification technique for assigning binary sensitivity labels to text.",
+    "studyId": "ekuni-et-al-2026-contrastive-pii-classifiers",
+    "citation": {
+      "locator": "Section 5.1, Table 2, p. 4094",
+      "url": "https://aclanthology.org/2026.emnlp-industry.242.pdf#page=5"
+    },
+    "method": "Use the generator to paraphrase labeled seed sentences for classifier training. Select the RoBERTa-base checkpoint on the validation set and evaluate on the held-out test set.",
+    "criteria": "Binary sensitive versus non-sensitive sentence classification, measured by macro F1 and Matthews correlation coefficient. Report the mean and sample standard deviation over three runs on the same held-out split. The study specifies no pass threshold.",
+    "outcome": "measured",
+    "result": "Macro F1 67.34% (SD 7.36 percentage points). Matthews correlation coefficient .375 (SD .118).",
+    "constraints": {
+      "Configuration": "RoBERTa Base. Ten labeled seeds (five per class) and a target of 2,000 balanced training examples. Generator: Qwen3.5-9B.",
+      "Scope": "1,000 held-out English sentences (500 per class) from the study’s processed, balanced SPY subset, with synthetic identifiers in legal and medical text."
+    },
+    "limitations": "The scores depend on each dataset’s binary labeling policy and hold-out split. The endpoint measures sentence sensitivity and does not evaluate typing or redacting exact spans."
+  },
+  {
+    "id": "roberta-base-ekuni26-spedac1-paraphrase-gemma-k0866",
+    "title": "RoBERTa Base paraphrased seed sentences using Gemma 4 26B A4B NVFP4 on SPeDaC1",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "roberta-base-ekuni26-spedac1-paraphrase-gemma",
+    "alignment": "partial",
+    "mappingRationale": "The experiment evaluates a classification technique for assigning binary sensitivity labels to text.",
+    "studyId": "ekuni-et-al-2026-contrastive-pii-classifiers",
+    "citation": {
+      "locator": "Section 5.1, Table 2, p. 4094",
+      "url": "https://aclanthology.org/2026.emnlp-industry.242.pdf#page=5"
+    },
+    "method": "Use the generator to paraphrase labeled seed sentences for classifier training. Select the RoBERTa-base checkpoint on the validation set and evaluate on the held-out test set.",
+    "criteria": "Binary sensitive versus non-sensitive sentence classification, measured by macro F1 and Matthews correlation coefficient. Report the mean and sample standard deviation over three runs on the same held-out split. The study specifies no pass threshold.",
+    "outcome": "measured",
+    "result": "Macro F1 73.45% (SD 4.37 percentage points). Matthews correlation coefficient .477 (SD .080).",
+    "constraints": {
+      "Configuration": "RoBERTa Base. Ten labeled seeds (five per class) and a target of 2,000 balanced training examples. Generator: Gemma 4 26B A4B NVFP4.",
+      "Scope": "2,219 held-out English web-derived sentences (1,087 sensitive and 1,132 non-sensitive) from SPeDaC1."
+    },
+    "limitations": "The scores depend on each dataset’s binary labeling policy and hold-out split. The endpoint measures sentence sensitivity and does not evaluate typing or redacting exact spans."
+  },
+  {
+    "id": "roberta-base-ekuni26-spy-paraphrase-gemma-k0866",
+    "title": "RoBERTa Base paraphrased seed sentences using Gemma 4 26B A4B NVFP4 on SPY",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "roberta-base-ekuni26-spy-paraphrase-gemma",
+    "alignment": "partial",
+    "mappingRationale": "The experiment evaluates a classification technique for assigning binary sensitivity labels to text.",
+    "studyId": "ekuni-et-al-2026-contrastive-pii-classifiers",
+    "citation": {
+      "locator": "Section 5.1, Table 2, p. 4094",
+      "url": "https://aclanthology.org/2026.emnlp-industry.242.pdf#page=5"
+    },
+    "method": "Use the generator to paraphrase labeled seed sentences for classifier training. Select the RoBERTa-base checkpoint on the validation set and evaluate on the held-out test set.",
+    "criteria": "Binary sensitive versus non-sensitive sentence classification, measured by macro F1 and Matthews correlation coefficient. Report the mean and sample standard deviation over three runs on the same held-out split. The study specifies no pass threshold.",
+    "outcome": "measured",
+    "result": "Macro F1 67.92% (SD 8.18 percentage points). Matthews correlation coefficient .387 (SD .132).",
+    "constraints": {
+      "Configuration": "RoBERTa Base. Ten labeled seeds (five per class) and a target of 2,000 balanced training examples. Generator: Gemma 4 26B A4B NVFP4.",
+      "Scope": "1,000 held-out English sentences (500 per class) from the study’s processed, balanced SPY subset, with synthetic identifiers in legal and medical text."
+    },
+    "limitations": "The scores depend on each dataset’s binary labeling policy and hold-out split. The endpoint measures sentence sensitivity and does not evaluate typing or redacting exact spans."
+  },
+  {
+    "id": "roberta-base-ekuni26-spedac1-one-shot-synthesis-qwen-k0866",
+    "title": "RoBERTa Base one-shot synthetic training using Qwen3.5-9B on SPeDaC1",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "roberta-base-ekuni26-spedac1-one-shot-synthesis-qwen",
+    "alignment": "partial",
+    "mappingRationale": "The experiment evaluates a classification technique for assigning binary sensitivity labels to text.",
+    "studyId": "ekuni-et-al-2026-contrastive-pii-classifiers",
+    "citation": {
+      "locator": "Section 5.1, Table 2, p. 4094",
+      "url": "https://aclanthology.org/2026.emnlp-industry.242.pdf#page=5"
+    },
+    "method": "Generate individually labeled training sentences using a one-shot example. Select the RoBERTa-base checkpoint on the validation set and evaluate on the held-out test set.",
+    "criteria": "Binary sensitive versus non-sensitive sentence classification, measured by macro F1 and Matthews correlation coefficient. Report the mean and sample standard deviation over three runs on the same held-out split. The study specifies no pass threshold.",
+    "outcome": "measured",
+    "result": "Macro F1 68.14% (SD 0.91 percentage points). Matthews correlation coefficient .373 (SD .030).",
+    "constraints": {
+      "Configuration": "RoBERTa Base. Ten labeled seeds (five per class) and a target of 2,000 balanced training examples. Generator: Qwen3.5-9B.",
+      "Scope": "2,219 held-out English web-derived sentences (1,087 sensitive and 1,132 non-sensitive) from SPeDaC1."
+    },
+    "limitations": "The scores depend on each dataset’s binary labeling policy and hold-out split. The endpoint measures sentence sensitivity and does not evaluate typing or redacting exact spans."
+  },
+  {
+    "id": "roberta-base-ekuni26-spy-one-shot-synthesis-qwen-k0866",
+    "title": "RoBERTa Base one-shot synthetic training using Qwen3.5-9B on SPY",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "roberta-base-ekuni26-spy-one-shot-synthesis-qwen",
+    "alignment": "partial",
+    "mappingRationale": "The experiment evaluates a classification technique for assigning binary sensitivity labels to text.",
+    "studyId": "ekuni-et-al-2026-contrastive-pii-classifiers",
+    "citation": {
+      "locator": "Section 5.1, Table 2, p. 4094",
+      "url": "https://aclanthology.org/2026.emnlp-industry.242.pdf#page=5"
+    },
+    "method": "Generate individually labeled training sentences using a one-shot example. Select the RoBERTa-base checkpoint on the validation set and evaluate on the held-out test set.",
+    "criteria": "Binary sensitive versus non-sensitive sentence classification, measured by macro F1 and Matthews correlation coefficient. Report the mean and sample standard deviation over three runs on the same held-out split. The study specifies no pass threshold.",
+    "outcome": "measured",
+    "result": "Macro F1 69.21% (SD 3.10 percentage points). Matthews correlation coefficient .436 (SD .045).",
+    "constraints": {
+      "Configuration": "RoBERTa Base. Ten labeled seeds (five per class) and a target of 2,000 balanced training examples. Generator: Qwen3.5-9B.",
+      "Scope": "1,000 held-out English sentences (500 per class) from the study’s processed, balanced SPY subset, with synthetic identifiers in legal and medical text."
+    },
+    "limitations": "The scores depend on each dataset’s binary labeling policy and hold-out split. The endpoint measures sentence sensitivity and does not evaluate typing or redacting exact spans."
+  },
+  {
+    "id": "roberta-base-ekuni26-spedac1-one-shot-synthesis-gemma-k0866",
+    "title": "RoBERTa Base one-shot synthetic training using Gemma 4 26B A4B NVFP4 on SPeDaC1",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "roberta-base-ekuni26-spedac1-one-shot-synthesis-gemma",
+    "alignment": "partial",
+    "mappingRationale": "The experiment evaluates a classification technique for assigning binary sensitivity labels to text.",
+    "studyId": "ekuni-et-al-2026-contrastive-pii-classifiers",
+    "citation": {
+      "locator": "Section 5.1, Table 2, p. 4094",
+      "url": "https://aclanthology.org/2026.emnlp-industry.242.pdf#page=5"
+    },
+    "method": "Generate individually labeled training sentences using a one-shot example. Select the RoBERTa-base checkpoint on the validation set and evaluate on the held-out test set.",
+    "criteria": "Binary sensitive versus non-sensitive sentence classification, measured by macro F1 and Matthews correlation coefficient. Report the mean and sample standard deviation over three runs on the same held-out split. The study specifies no pass threshold.",
+    "outcome": "measured",
+    "result": "Macro F1 76.23% (SD 2.89 percentage points). Matthews correlation coefficient .535 (SD .058).",
+    "constraints": {
+      "Configuration": "RoBERTa Base. Ten labeled seeds (five per class) and a target of 2,000 balanced training examples. Generator: Gemma 4 26B A4B NVFP4.",
+      "Scope": "2,219 held-out English web-derived sentences (1,087 sensitive and 1,132 non-sensitive) from SPeDaC1."
+    },
+    "limitations": "The scores depend on each dataset’s binary labeling policy and hold-out split. The endpoint measures sentence sensitivity and does not evaluate typing or redacting exact spans."
+  },
+  {
+    "id": "roberta-base-ekuni26-spy-one-shot-synthesis-gemma-k0866",
+    "title": "RoBERTa Base one-shot synthetic training using Gemma 4 26B A4B NVFP4 on SPY",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "roberta-base-ekuni26-spy-one-shot-synthesis-gemma",
+    "alignment": "partial",
+    "mappingRationale": "The experiment evaluates a classification technique for assigning binary sensitivity labels to text.",
+    "studyId": "ekuni-et-al-2026-contrastive-pii-classifiers",
+    "citation": {
+      "locator": "Section 5.1, Table 2, p. 4094",
+      "url": "https://aclanthology.org/2026.emnlp-industry.242.pdf#page=5"
+    },
+    "method": "Generate individually labeled training sentences using a one-shot example. Select the RoBERTa-base checkpoint on the validation set and evaluate on the held-out test set.",
+    "criteria": "Binary sensitive versus non-sensitive sentence classification, measured by macro F1 and Matthews correlation coefficient. Report the mean and sample standard deviation over three runs on the same held-out split. The study specifies no pass threshold.",
+    "outcome": "measured",
+    "result": "Macro F1 71.77% (SD 2.50 percentage points). Matthews correlation coefficient .494 (SD .061).",
+    "constraints": {
+      "Configuration": "RoBERTa Base. Ten labeled seeds (five per class) and a target of 2,000 balanced training examples. Generator: Gemma 4 26B A4B NVFP4.",
+      "Scope": "1,000 held-out English sentences (500 per class) from the study’s processed, balanced SPY subset, with synthetic identifiers in legal and medical text."
+    },
+    "limitations": "The scores depend on each dataset’s binary labeling policy and hold-out split. The endpoint measures sentence sensitivity and does not evaluate typing or redacting exact spans."
+  },
+  {
+    "id": "roberta-base-ekuni26-spedac1-few-shot-synthesis-qwen-k0866",
+    "title": "RoBERTa Base few-shot synthetic training using Qwen3.5-9B on SPeDaC1",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "roberta-base-ekuni26-spedac1-few-shot-synthesis-qwen",
+    "alignment": "partial",
+    "mappingRationale": "The experiment evaluates a classification technique for assigning binary sensitivity labels to text.",
+    "studyId": "ekuni-et-al-2026-contrastive-pii-classifiers",
+    "citation": {
+      "locator": "Section 5.1, Table 2, p. 4094",
+      "url": "https://aclanthology.org/2026.emnlp-industry.242.pdf#page=5"
+    },
+    "method": "Generate individually labeled training sentences from the ten-example seed pool. Select the RoBERTa-base checkpoint on the validation set and evaluate on the held-out test set.",
+    "criteria": "Binary sensitive versus non-sensitive sentence classification, measured by macro F1 and Matthews correlation coefficient. Report the mean and sample standard deviation over three runs on the same held-out split. The study specifies no pass threshold.",
+    "outcome": "measured",
+    "result": "Macro F1 75.24% (SD 5.94 percentage points). Matthews correlation coefficient .568 (SD .069).",
+    "constraints": {
+      "Configuration": "RoBERTa Base. Ten labeled seeds (five per class) and a target of 2,000 balanced training examples. Generator: Qwen3.5-9B.",
+      "Scope": "2,219 held-out English web-derived sentences (1,087 sensitive and 1,132 non-sensitive) from SPeDaC1."
+    },
+    "limitations": "The scores depend on each dataset’s binary labeling policy and hold-out split. The endpoint measures sentence sensitivity and does not evaluate typing or redacting exact spans."
+  },
+  {
+    "id": "roberta-base-ekuni26-spy-few-shot-synthesis-qwen-k0866",
+    "title": "RoBERTa Base few-shot synthetic training using Qwen3.5-9B on SPY",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "roberta-base-ekuni26-spy-few-shot-synthesis-qwen",
+    "alignment": "partial",
+    "mappingRationale": "The experiment evaluates a classification technique for assigning binary sensitivity labels to text.",
+    "studyId": "ekuni-et-al-2026-contrastive-pii-classifiers",
+    "citation": {
+      "locator": "Section 5.1, Table 2, p. 4094",
+      "url": "https://aclanthology.org/2026.emnlp-industry.242.pdf#page=5"
+    },
+    "method": "Generate individually labeled training sentences from the ten-example seed pool. Select the RoBERTa-base checkpoint on the validation set and evaluate on the held-out test set.",
+    "criteria": "Binary sensitive versus non-sensitive sentence classification, measured by macro F1 and Matthews correlation coefficient. Report the mean and sample standard deviation over three runs on the same held-out split. The study specifies no pass threshold.",
+    "outcome": "measured",
+    "result": "Macro F1 70.32% (SD 7.66 percentage points). Matthews correlation coefficient .468 (SD .127).",
+    "constraints": {
+      "Configuration": "RoBERTa Base. Ten labeled seeds (five per class) and a target of 2,000 balanced training examples. Generator: Qwen3.5-9B.",
+      "Scope": "1,000 held-out English sentences (500 per class) from the study’s processed, balanced SPY subset, with synthetic identifiers in legal and medical text."
+    },
+    "limitations": "The scores depend on each dataset’s binary labeling policy and hold-out split. The endpoint measures sentence sensitivity and does not evaluate typing or redacting exact spans."
+  },
+  {
+    "id": "roberta-base-ekuni26-spedac1-few-shot-synthesis-gemma-k0866",
+    "title": "RoBERTa Base few-shot synthetic training using Gemma 4 26B A4B NVFP4 on SPeDaC1",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "roberta-base-ekuni26-spedac1-few-shot-synthesis-gemma",
+    "alignment": "partial",
+    "mappingRationale": "The experiment evaluates a classification technique for assigning binary sensitivity labels to text.",
+    "studyId": "ekuni-et-al-2026-contrastive-pii-classifiers",
+    "citation": {
+      "locator": "Section 5.1, Table 2, p. 4094",
+      "url": "https://aclanthology.org/2026.emnlp-industry.242.pdf#page=5"
+    },
+    "method": "Generate individually labeled training sentences from the ten-example seed pool. Select the RoBERTa-base checkpoint on the validation set and evaluate on the held-out test set.",
+    "criteria": "Binary sensitive versus non-sensitive sentence classification, measured by macro F1 and Matthews correlation coefficient. Report the mean and sample standard deviation over three runs on the same held-out split. The study specifies no pass threshold.",
+    "outcome": "measured",
+    "result": "Macro F1 71.49% (SD 3.50 percentage points). Matthews correlation coefficient .504 (SD .052).",
+    "constraints": {
+      "Configuration": "RoBERTa Base. Ten labeled seeds (five per class) and a target of 2,000 balanced training examples. Generator: Gemma 4 26B A4B NVFP4.",
+      "Scope": "2,219 held-out English web-derived sentences (1,087 sensitive and 1,132 non-sensitive) from SPeDaC1."
+    },
+    "limitations": "The scores depend on each dataset’s binary labeling policy and hold-out split. The endpoint measures sentence sensitivity and does not evaluate typing or redacting exact spans."
+  },
+  {
+    "id": "roberta-base-ekuni26-spy-few-shot-synthesis-gemma-k0866",
+    "title": "RoBERTa Base few-shot synthetic training using Gemma 4 26B A4B NVFP4 on SPY",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "roberta-base-ekuni26-spy-few-shot-synthesis-gemma",
+    "alignment": "partial",
+    "mappingRationale": "The experiment evaluates a classification technique for assigning binary sensitivity labels to text.",
+    "studyId": "ekuni-et-al-2026-contrastive-pii-classifiers",
+    "citation": {
+      "locator": "Section 5.1, Table 2, p. 4094",
+      "url": "https://aclanthology.org/2026.emnlp-industry.242.pdf#page=5"
+    },
+    "method": "Generate individually labeled training sentences from the ten-example seed pool. Select the RoBERTa-base checkpoint on the validation set and evaluate on the held-out test set.",
+    "criteria": "Binary sensitive versus non-sensitive sentence classification, measured by macro F1 and Matthews correlation coefficient. Report the mean and sample standard deviation over three runs on the same held-out split. The study specifies no pass threshold.",
+    "outcome": "measured",
+    "result": "Macro F1 60.78% (SD 10.58 percentage points). Matthews correlation coefficient .364 (SD .075).",
+    "constraints": {
+      "Configuration": "RoBERTa Base. Ten labeled seeds (five per class) and a target of 2,000 balanced training examples. Generator: Gemma 4 26B A4B NVFP4.",
+      "Scope": "1,000 held-out English sentences (500 per class) from the study’s processed, balanced SPY subset, with synthetic identifiers in legal and medical text."
+    },
+    "limitations": "The scores depend on each dataset’s binary labeling policy and hold-out split. The endpoint measures sentence sensitivity and does not evaluate typing or redacting exact spans."
+  },
+  {
+    "id": "roberta-base-ekuni26-spedac1-self-instruct-qwen-k0866",
+    "title": "RoBERTa Base Self-Instruct-style synthetic training using Qwen3.5-9B on SPeDaC1",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "roberta-base-ekuni26-spedac1-self-instruct-qwen",
+    "alignment": "partial",
+    "mappingRationale": "The experiment evaluates a classification technique for assigning binary sensitivity labels to text.",
+    "studyId": "ekuni-et-al-2026-contrastive-pii-classifiers",
+    "citation": {
+      "locator": "Section 5.1, Table 2, p. 4094",
+      "url": "https://aclanthology.org/2026.emnlp-industry.242.pdf#page=5"
+    },
+    "method": "Generate individual labeled training sentences from a diverse set of instructions seeded by human-written privacy instructions. The prompts use the original ten labeled examples. Select the RoBERTa-base checkpoint on the validation set and evaluate on the held-out test set.",
+    "criteria": "Binary sensitive versus non-sensitive sentence classification, measured by macro F1 and Matthews correlation coefficient. Report the mean and sample standard deviation over three runs on the same held-out split. The study specifies no pass threshold.",
+    "outcome": "measured",
+    "result": "Macro F1 82.73% (SD 3.64 percentage points). Matthews correlation coefficient .657 (SD .072).",
+    "constraints": {
+      "Configuration": "RoBERTa Base. Ten labeled seeds (five per class) and a target of 2,000 balanced training examples. Generator: Qwen3.5-9B.",
+      "Scope": "2,219 held-out English web-derived sentences (1,087 sensitive and 1,132 non-sensitive) from SPeDaC1."
+    },
+    "limitations": "The scores depend on each dataset’s binary labeling policy and hold-out split. The endpoint measures sentence sensitivity and does not evaluate typing or redacting exact spans."
+  },
+  {
+    "id": "roberta-base-ekuni26-spy-self-instruct-qwen-k0866",
+    "title": "RoBERTa Base Self-Instruct-style synthetic training using Qwen3.5-9B on SPY",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "roberta-base-ekuni26-spy-self-instruct-qwen",
+    "alignment": "partial",
+    "mappingRationale": "The experiment evaluates a classification technique for assigning binary sensitivity labels to text.",
+    "studyId": "ekuni-et-al-2026-contrastive-pii-classifiers",
+    "citation": {
+      "locator": "Section 5.1, Table 2, p. 4094",
+      "url": "https://aclanthology.org/2026.emnlp-industry.242.pdf#page=5"
+    },
+    "method": "Generate individual labeled training sentences from a diverse set of instructions seeded by human-written privacy instructions. The prompts use the original ten labeled examples. Select the RoBERTa-base checkpoint on the validation set and evaluate on the held-out test set.",
+    "criteria": "Binary sensitive versus non-sensitive sentence classification, measured by macro F1 and Matthews correlation coefficient. Report the mean and sample standard deviation over three runs on the same held-out split. The study specifies no pass threshold.",
+    "outcome": "measured",
+    "result": "Macro F1 78.55% (SD 3.69 percentage points). Matthews correlation coefficient .592 (SD .073).",
+    "constraints": {
+      "Configuration": "RoBERTa Base. Ten labeled seeds (five per class) and a target of 2,000 balanced training examples. Generator: Qwen3.5-9B.",
+      "Scope": "1,000 held-out English sentences (500 per class) from the study’s processed, balanced SPY subset, with synthetic identifiers in legal and medical text."
+    },
+    "limitations": "The scores depend on each dataset’s binary labeling policy and hold-out split. The endpoint measures sentence sensitivity and does not evaluate typing or redacting exact spans."
+  },
+  {
+    "id": "roberta-base-ekuni26-spedac1-self-instruct-gemma-k0866",
+    "title": "RoBERTa Base Self-Instruct-style synthetic training using Gemma 4 26B A4B NVFP4 on SPeDaC1",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "roberta-base-ekuni26-spedac1-self-instruct-gemma",
+    "alignment": "partial",
+    "mappingRationale": "The experiment evaluates a classification technique for assigning binary sensitivity labels to text.",
+    "studyId": "ekuni-et-al-2026-contrastive-pii-classifiers",
+    "citation": {
+      "locator": "Section 5.1, Table 2, p. 4094",
+      "url": "https://aclanthology.org/2026.emnlp-industry.242.pdf#page=5"
+    },
+    "method": "Generate individual labeled training sentences from a diverse set of instructions seeded by human-written privacy instructions. The prompts use the original ten labeled examples. Select the RoBERTa-base checkpoint on the validation set and evaluate on the held-out test set.",
+    "criteria": "Binary sensitive versus non-sensitive sentence classification, measured by macro F1 and Matthews correlation coefficient. Report the mean and sample standard deviation over three runs on the same held-out split. The study specifies no pass threshold.",
+    "outcome": "measured",
+    "result": "Macro F1 83.23% (SD 2.47 percentage points). Matthews correlation coefficient .688 (SD .034).",
+    "constraints": {
+      "Configuration": "RoBERTa Base. Ten labeled seeds (five per class) and a target of 2,000 balanced training examples. Generator: Gemma 4 26B A4B NVFP4.",
+      "Scope": "2,219 held-out English web-derived sentences (1,087 sensitive and 1,132 non-sensitive) from SPeDaC1."
+    },
+    "limitations": "The scores depend on each dataset’s binary labeling policy and hold-out split. The endpoint measures sentence sensitivity and does not evaluate typing or redacting exact spans."
+  },
+  {
+    "id": "roberta-base-ekuni26-spy-self-instruct-gemma-k0866",
+    "title": "RoBERTa Base Self-Instruct-style synthetic training using Gemma 4 26B A4B NVFP4 on SPY",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "roberta-base-ekuni26-spy-self-instruct-gemma",
+    "alignment": "partial",
+    "mappingRationale": "The experiment evaluates a classification technique for assigning binary sensitivity labels to text.",
+    "studyId": "ekuni-et-al-2026-contrastive-pii-classifiers",
+    "citation": {
+      "locator": "Section 5.1, Table 2, p. 4094",
+      "url": "https://aclanthology.org/2026.emnlp-industry.242.pdf#page=5"
+    },
+    "method": "Generate individual labeled training sentences from a diverse set of instructions seeded by human-written privacy instructions. The prompts use the original ten labeled examples. Select the RoBERTa-base checkpoint on the validation set and evaluate on the held-out test set.",
+    "criteria": "Binary sensitive versus non-sensitive sentence classification, measured by macro F1 and Matthews correlation coefficient. Report the mean and sample standard deviation over three runs on the same held-out split. The study specifies no pass threshold.",
+    "outcome": "measured",
+    "result": "Macro F1 78.69% (SD 2.20 percentage points). Matthews correlation coefficient .604 (SD .020).",
+    "constraints": {
+      "Configuration": "RoBERTa Base. Ten labeled seeds (five per class) and a target of 2,000 balanced training examples. Generator: Gemma 4 26B A4B NVFP4.",
+      "Scope": "1,000 held-out English sentences (500 per class) from the study’s processed, balanced SPY subset, with synthetic identifiers in legal and medical text."
+    },
+    "limitations": "The scores depend on each dataset’s binary labeling policy and hold-out split. The endpoint measures sentence sensitivity and does not evaluate typing or redacting exact spans."
+  },
+  {
+    "id": "roberta-base-ekuni26-spedac1-contrastive-qwen-k0866",
+    "title": "RoBERTa Base rubric-guided contrastive training using Qwen3.5-9B on SPeDaC1",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "roberta-base-ekuni26-spedac1-contrastive-qwen",
+    "alignment": "partial",
+    "mappingRationale": "The experiment evaluates a classification technique for assigning binary sensitivity labels to text.",
+    "studyId": "ekuni-et-al-2026-contrastive-pii-classifiers",
+    "citation": {
+      "locator": "Section 5.1, Table 2, p. 4094",
+      "url": "https://aclanthology.org/2026.emnlp-industry.242.pdf#page=5"
+    },
+    "method": "Induce classification rubrics from seeds, generate paired sensitive and non-sensitive sentences, verify the pairs, and remove duplicates before classifier training. Select the RoBERTa-base checkpoint on the validation set and evaluate on the held-out test set.",
+    "criteria": "Binary sensitive versus non-sensitive sentence classification, measured by macro F1 and Matthews correlation coefficient. Report the mean and sample standard deviation over three runs on the same held-out split. The study specifies no pass threshold.",
+    "outcome": "measured",
+    "result": "Macro F1 83.15% (SD 4.69 percentage points). Matthews correlation coefficient .672 (SD .089). Paired change versus Self-Instruct-style: +0.43 macro-F1 points (95% CI −1.60, +2.24).",
+    "constraints": {
+      "Configuration": "RoBERTa Base. Ten labeled seeds (five per class) and a target of 2,000 balanced training examples. Generator: Qwen3.5-9B. The generation stage uses 25 rubrics.",
+      "Scope": "2,219 held-out English web-derived sentences (1,087 sensitive and 1,132 non-sensitive) from SPeDaC1."
+    },
+    "limitations": "The scores depend on each dataset’s binary labeling policy and hold-out split. The endpoint measures sentence sensitivity and does not evaluate typing or redacting exact spans."
+  },
+  {
+    "id": "roberta-base-ekuni26-spy-contrastive-qwen-k0866",
+    "title": "RoBERTa Base rubric-guided contrastive training using Qwen3.5-9B on SPY",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "roberta-base-ekuni26-spy-contrastive-qwen",
+    "alignment": "partial",
+    "mappingRationale": "The experiment evaluates a classification technique for assigning binary sensitivity labels to text.",
+    "studyId": "ekuni-et-al-2026-contrastive-pii-classifiers",
+    "citation": {
+      "locator": "Section 5.1, Table 2, p. 4094",
+      "url": "https://aclanthology.org/2026.emnlp-industry.242.pdf#page=5"
+    },
+    "method": "Induce classification rubrics from seeds, generate paired sensitive and non-sensitive sentences, verify the pairs, and remove duplicates before classifier training. Select the RoBERTa-base checkpoint on the validation set and evaluate on the held-out test set.",
+    "criteria": "Binary sensitive versus non-sensitive sentence classification, measured by macro F1 and Matthews correlation coefficient. Report the mean and sample standard deviation over three runs on the same held-out split. The study specifies no pass threshold.",
+    "outcome": "measured",
+    "result": "Macro F1 84.19% (SD 2.24 percentage points). Matthews correlation coefficient .692 (SD .043). Paired change versus Self-Instruct-style: +5.64 macro-F1 points (95% CI +3.07, +8.04).",
+    "constraints": {
+      "Configuration": "RoBERTa Base. Ten labeled seeds (five per class) and a target of 2,000 balanced training examples. Generator: Qwen3.5-9B. The generation stage uses 25 rubrics.",
+      "Scope": "1,000 held-out English sentences (500 per class) from the study’s processed, balanced SPY subset, with synthetic identifiers in legal and medical text."
+    },
+    "limitations": "The scores depend on each dataset’s binary labeling policy and hold-out split. The endpoint measures sentence sensitivity and does not evaluate typing or redacting exact spans."
+  },
+  {
+    "id": "roberta-base-ekuni26-spedac1-contrastive-gemma-k0866",
+    "title": "RoBERTa Base rubric-guided contrastive training using Gemma 4 26B A4B NVFP4 on SPeDaC1",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "roberta-base-ekuni26-spedac1-contrastive-gemma",
+    "alignment": "partial",
+    "mappingRationale": "The experiment evaluates a classification technique for assigning binary sensitivity labels to text.",
+    "studyId": "ekuni-et-al-2026-contrastive-pii-classifiers",
+    "citation": {
+      "locator": "Section 5.1, Table 2, p. 4094",
+      "url": "https://aclanthology.org/2026.emnlp-industry.242.pdf#page=5"
+    },
+    "method": "Induce classification rubrics from seeds, generate paired sensitive and non-sensitive sentences, verify the pairs, and remove duplicates before classifier training. Select the RoBERTa-base checkpoint on the validation set and evaluate on the held-out test set.",
+    "criteria": "Binary sensitive versus non-sensitive sentence classification, measured by macro F1 and Matthews correlation coefficient. Report the mean and sample standard deviation over three runs on the same held-out split. The study specifies no pass threshold.",
+    "outcome": "measured",
+    "result": "Macro F1 88.79% (SD 0.62 percentage points). Matthews correlation coefficient .778 (SD .014). Paired change versus Self-Instruct-style: +5.56 macro-F1 points (95% CI +3.05, +8.44).",
+    "constraints": {
+      "Configuration": "RoBERTa Base. Ten labeled seeds (five per class) and a target of 2,000 balanced training examples. Generator: Gemma 4 26B A4B NVFP4. The generation stage uses 25 rubrics.",
+      "Scope": "2,219 held-out English web-derived sentences (1,087 sensitive and 1,132 non-sensitive) from SPeDaC1."
+    },
+    "limitations": "The scores depend on each dataset’s binary labeling policy and hold-out split. The endpoint measures sentence sensitivity and does not evaluate typing or redacting exact spans."
+  },
+  {
+    "id": "roberta-base-ekuni26-spy-contrastive-gemma-k0866",
+    "title": "RoBERTa Base rubric-guided contrastive training using Gemma 4 26B A4B NVFP4 on SPY",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "roberta-base-ekuni26-spy-contrastive-gemma",
+    "alignment": "partial",
+    "mappingRationale": "The experiment evaluates a classification technique for assigning binary sensitivity labels to text.",
+    "studyId": "ekuni-et-al-2026-contrastive-pii-classifiers",
+    "citation": {
+      "locator": "Section 5.1, Table 2, p. 4094",
+      "url": "https://aclanthology.org/2026.emnlp-industry.242.pdf#page=5"
+    },
+    "method": "Induce classification rubrics from seeds, generate paired sensitive and non-sensitive sentences, verify the pairs, and remove duplicates before classifier training. Select the RoBERTa-base checkpoint on the validation set and evaluate on the held-out test set.",
+    "criteria": "Binary sensitive versus non-sensitive sentence classification, measured by macro F1 and Matthews correlation coefficient. Report the mean and sample standard deviation over three runs on the same held-out split. The study specifies no pass threshold.",
+    "outcome": "measured",
+    "result": "Macro F1 85.95% (SD 2.60 percentage points). Matthews correlation coefficient .721 (SD .053). Paired change versus Self-Instruct-style: +7.25 macro-F1 points (95% CI +2.21, +11.92).",
+    "constraints": {
+      "Configuration": "RoBERTa Base. Ten labeled seeds (five per class) and a target of 2,000 balanced training examples. Generator: Gemma 4 26B A4B NVFP4. The generation stage uses 25 rubrics.",
+      "Scope": "1,000 held-out English sentences (500 per class) from the study’s processed, balanced SPY subset, with synthetic identifiers in legal and medical text."
+    },
+    "limitations": "The scores depend on each dataset’s binary labeling policy and hold-out split. The endpoint measures sentence sensitivity and does not evaluate typing or redacting exact spans."
+  },
+  {
+    "id": "qwen3-5-9b-ekuni26-spedac1-direct-one-shot-qwen-k0866",
+    "title": "Qwen3.5-9B direct one-shot prompting on SPeDaC1",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "qwen3-5-9b-ekuni26-spedac1-direct-one-shot-qwen",
+    "alignment": "partial",
+    "mappingRationale": "The experiment evaluates a classification technique for assigning binary sensitivity labels to text.",
+    "studyId": "ekuni-et-al-2026-contrastive-pii-classifiers",
+    "citation": {
+      "locator": "Section 5.1, Table 2, p. 4094",
+      "url": "https://aclanthology.org/2026.emnlp-industry.242.pdf#page=5"
+    },
+    "method": "Prompt the model with one labeled demonstration to classify each held-out sentence.",
+    "criteria": "Binary sensitive versus non-sensitive sentence classification, measured by macro F1. Report the mean and sample standard deviation over three runs on the same held-out split. The study specifies no pass threshold.",
+    "outcome": "measured",
+    "result": "Macro F1 50.83% (SD 1.42 percentage points).",
+    "constraints": {
+      "Configuration": "Qwen3.5-9B. Direct binary classification with task-specific in-context examples.",
+      "Scope": "2,219 held-out English web-derived sentences (1,087 sensitive and 1,132 non-sensitive) from SPeDaC1."
+    },
+    "limitations": "The scores depend on each dataset’s binary labeling policy and hold-out split. The endpoint measures sentence sensitivity and does not evaluate typing or redacting exact spans."
+  },
+  {
+    "id": "qwen3-5-9b-ekuni26-spy-direct-one-shot-qwen-k0866",
+    "title": "Qwen3.5-9B direct one-shot prompting on SPY",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "qwen3-5-9b-ekuni26-spy-direct-one-shot-qwen",
+    "alignment": "partial",
+    "mappingRationale": "The experiment evaluates a classification technique for assigning binary sensitivity labels to text.",
+    "studyId": "ekuni-et-al-2026-contrastive-pii-classifiers",
+    "citation": {
+      "locator": "Section 5.1, Table 2, p. 4094",
+      "url": "https://aclanthology.org/2026.emnlp-industry.242.pdf#page=5"
+    },
+    "method": "Prompt the model with one labeled demonstration to classify each held-out sentence.",
+    "criteria": "Binary sensitive versus non-sensitive sentence classification, measured by macro F1. Report the mean and sample standard deviation over three runs on the same held-out split. The study specifies no pass threshold.",
+    "outcome": "measured",
+    "result": "Macro F1 70.55% (SD 0.96 percentage points).",
+    "constraints": {
+      "Configuration": "Qwen3.5-9B. Direct binary classification with task-specific in-context examples.",
+      "Scope": "1,000 held-out English sentences (500 per class) from the study’s processed, balanced SPY subset, with synthetic identifiers in legal and medical text."
+    },
+    "limitations": "The scores depend on each dataset’s binary labeling policy and hold-out split. The endpoint measures sentence sensitivity and does not evaluate typing or redacting exact spans."
+  },
+  {
+    "id": "gemma-4-26b-a4b-ekuni26-spedac1-direct-one-shot-gemma-k0866",
+    "title": "Gemma 4 26B A4B NVFP4 direct one-shot prompting on SPeDaC1",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "gemma-4-26b-a4b-ekuni26-spedac1-direct-one-shot-gemma",
+    "alignment": "partial",
+    "mappingRationale": "The experiment evaluates a classification technique for assigning binary sensitivity labels to text.",
+    "studyId": "ekuni-et-al-2026-contrastive-pii-classifiers",
+    "citation": {
+      "locator": "Section 5.1, Table 2, p. 4094",
+      "url": "https://aclanthology.org/2026.emnlp-industry.242.pdf#page=5"
+    },
+    "method": "Prompt the model with one labeled demonstration to classify each held-out sentence.",
+    "criteria": "Binary sensitive versus non-sensitive sentence classification, measured by macro F1. Report the mean and sample standard deviation over three runs on the same held-out split. The study specifies no pass threshold.",
+    "outcome": "measured",
+    "result": "Macro F1 58.72% (SD 0.50 percentage points).",
+    "constraints": {
+      "Configuration": "Gemma 4 26B A4B NVFP4. Direct binary classification with task-specific in-context examples.",
+      "Scope": "2,219 held-out English web-derived sentences (1,087 sensitive and 1,132 non-sensitive) from SPeDaC1."
+    },
+    "limitations": "The scores depend on each dataset’s binary labeling policy and hold-out split. The endpoint measures sentence sensitivity and does not evaluate typing or redacting exact spans."
+  },
+  {
+    "id": "gemma-4-26b-a4b-ekuni26-spy-direct-one-shot-gemma-k0866",
+    "title": "Gemma 4 26B A4B NVFP4 direct one-shot prompting on SPY",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "gemma-4-26b-a4b-ekuni26-spy-direct-one-shot-gemma",
+    "alignment": "partial",
+    "mappingRationale": "The experiment evaluates a classification technique for assigning binary sensitivity labels to text.",
+    "studyId": "ekuni-et-al-2026-contrastive-pii-classifiers",
+    "citation": {
+      "locator": "Section 5.1, Table 2, p. 4094",
+      "url": "https://aclanthology.org/2026.emnlp-industry.242.pdf#page=5"
+    },
+    "method": "Prompt the model with one labeled demonstration to classify each held-out sentence.",
+    "criteria": "Binary sensitive versus non-sensitive sentence classification, measured by macro F1. Report the mean and sample standard deviation over three runs on the same held-out split. The study specifies no pass threshold.",
+    "outcome": "measured",
+    "result": "Macro F1 81.05% (SD 0.56 percentage points).",
+    "constraints": {
+      "Configuration": "Gemma 4 26B A4B NVFP4. Direct binary classification with task-specific in-context examples.",
+      "Scope": "1,000 held-out English sentences (500 per class) from the study’s processed, balanced SPY subset, with synthetic identifiers in legal and medical text."
+    },
+    "limitations": "The scores depend on each dataset’s binary labeling policy and hold-out split. The endpoint measures sentence sensitivity and does not evaluate typing or redacting exact spans."
+  },
+  {
+    "id": "qwen3-5-9b-ekuni26-spedac1-direct-few-shot-qwen-k0866",
+    "title": "Qwen3.5-9B direct few-shot prompting on SPeDaC1",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "qwen3-5-9b-ekuni26-spedac1-direct-few-shot-qwen",
+    "alignment": "partial",
+    "mappingRationale": "The experiment evaluates a classification technique for assigning binary sensitivity labels to text.",
+    "studyId": "ekuni-et-al-2026-contrastive-pii-classifiers",
+    "citation": {
+      "locator": "Section 5.1, Table 2, p. 4094",
+      "url": "https://aclanthology.org/2026.emnlp-industry.242.pdf#page=5"
+    },
+    "method": "Prompt the model with the labeled seed examples to classify each held-out sentence.",
+    "criteria": "Binary sensitive versus non-sensitive sentence classification, measured by macro F1. Report the mean and sample standard deviation over three runs on the same held-out split. The study specifies no pass threshold.",
+    "outcome": "measured",
+    "result": "Macro F1 54.65% (SD 3.14 percentage points).",
+    "constraints": {
+      "Configuration": "Qwen3.5-9B. Direct binary classification with task-specific in-context examples.",
+      "Scope": "2,219 held-out English web-derived sentences (1,087 sensitive and 1,132 non-sensitive) from SPeDaC1."
+    },
+    "limitations": "The scores depend on each dataset’s binary labeling policy and hold-out split. The endpoint measures sentence sensitivity and does not evaluate typing or redacting exact spans."
+  },
+  {
+    "id": "qwen3-5-9b-ekuni26-spy-direct-few-shot-qwen-k0866",
+    "title": "Qwen3.5-9B direct few-shot prompting on SPY",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "qwen3-5-9b-ekuni26-spy-direct-few-shot-qwen",
+    "alignment": "partial",
+    "mappingRationale": "The experiment evaluates a classification technique for assigning binary sensitivity labels to text.",
+    "studyId": "ekuni-et-al-2026-contrastive-pii-classifiers",
+    "citation": {
+      "locator": "Section 5.1, Table 2, p. 4094",
+      "url": "https://aclanthology.org/2026.emnlp-industry.242.pdf#page=5"
+    },
+    "method": "Prompt the model with the labeled seed examples to classify each held-out sentence.",
+    "criteria": "Binary sensitive versus non-sensitive sentence classification, measured by macro F1. Report the mean and sample standard deviation over three runs on the same held-out split. The study specifies no pass threshold.",
+    "outcome": "measured",
+    "result": "Macro F1 74.12% (SD 4.10 percentage points).",
+    "constraints": {
+      "Configuration": "Qwen3.5-9B. Direct binary classification with task-specific in-context examples.",
+      "Scope": "1,000 held-out English sentences (500 per class) from the study’s processed, balanced SPY subset, with synthetic identifiers in legal and medical text."
+    },
+    "limitations": "The scores depend on each dataset’s binary labeling policy and hold-out split. The endpoint measures sentence sensitivity and does not evaluate typing or redacting exact spans."
+  },
+  {
+    "id": "gemma-4-26b-a4b-ekuni26-spedac1-direct-few-shot-gemma-k0866",
+    "title": "Gemma 4 26B A4B NVFP4 direct few-shot prompting on SPeDaC1",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "gemma-4-26b-a4b-ekuni26-spedac1-direct-few-shot-gemma",
+    "alignment": "partial",
+    "mappingRationale": "The experiment evaluates a classification technique for assigning binary sensitivity labels to text.",
+    "studyId": "ekuni-et-al-2026-contrastive-pii-classifiers",
+    "citation": {
+      "locator": "Section 5.1, Table 2, p. 4094",
+      "url": "https://aclanthology.org/2026.emnlp-industry.242.pdf#page=5"
+    },
+    "method": "Prompt the model with the labeled seed examples to classify each held-out sentence.",
+    "criteria": "Binary sensitive versus non-sensitive sentence classification, measured by macro F1. Report the mean and sample standard deviation over three runs on the same held-out split. The study specifies no pass threshold.",
+    "outcome": "measured",
+    "result": "Macro F1 65.56% (SD 5.25 percentage points).",
+    "constraints": {
+      "Configuration": "Gemma 4 26B A4B NVFP4. Direct binary classification with task-specific in-context examples.",
+      "Scope": "2,219 held-out English web-derived sentences (1,087 sensitive and 1,132 non-sensitive) from SPeDaC1."
+    },
+    "limitations": "The scores depend on each dataset’s binary labeling policy and hold-out split. The endpoint measures sentence sensitivity and does not evaluate typing or redacting exact spans."
+  },
+  {
+    "id": "gemma-4-26b-a4b-ekuni26-spy-direct-few-shot-gemma-k0866",
+    "title": "Gemma 4 26B A4B NVFP4 direct few-shot prompting on SPY",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "gemma-4-26b-a4b-ekuni26-spy-direct-few-shot-gemma",
+    "alignment": "partial",
+    "mappingRationale": "The experiment evaluates a classification technique for assigning binary sensitivity labels to text.",
+    "studyId": "ekuni-et-al-2026-contrastive-pii-classifiers",
+    "citation": {
+      "locator": "Section 5.1, Table 2, p. 4094",
+      "url": "https://aclanthology.org/2026.emnlp-industry.242.pdf#page=5"
+    },
+    "method": "Prompt the model with the labeled seed examples to classify each held-out sentence.",
+    "criteria": "Binary sensitive versus non-sensitive sentence classification, measured by macro F1. Report the mean and sample standard deviation over three runs on the same held-out split. The study specifies no pass threshold.",
+    "outcome": "measured",
+    "result": "Macro F1 84.10% (SD 1.11 percentage points).",
+    "constraints": {
+      "Configuration": "Gemma 4 26B A4B NVFP4. Direct binary classification with task-specific in-context examples.",
+      "Scope": "1,000 held-out English sentences (500 per class) from the study’s processed, balanced SPY subset, with synthetic identifiers in legal and medical text."
+    },
+    "limitations": "The scores depend on each dataset’s binary labeling policy and hold-out split. The endpoint measures sentence sensitivity and does not evaluate typing or redacting exact spans."
+  },
+  {
+    "id": "roberta-base-ekuni26-spedac1-gen-single-stage-pairs-k0866",
+    "title": "RoBERTa Base single-stage pair generation on SPeDaC1",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "roberta-base-ekuni26-spedac1-gen-single-stage-pairs",
+    "alignment": "partial",
+    "mappingRationale": "The experiment evaluates a classification technique for assigning binary sensitivity labels to text.",
+    "studyId": "ekuni-et-al-2026-contrastive-pii-classifiers",
+    "citation": {
+      "locator": "Appendix C, Table 10, p. 4100",
+      "url": "https://aclanthology.org/2026.emnlp-industry.242.pdf#page=11"
+    },
+    "method": "Train the classifier on the synthetic output of the tested generation structure. Select the RoBERTa-base checkpoint on the validation set and evaluate on the held-out test set.",
+    "criteria": "Binary sensitive versus non-sensitive sentence classification, measured by macro F1 and Matthews correlation coefficient. Report the mean and sample standard deviation over three runs on the same held-out split. The study specifies no pass threshold.",
+    "outcome": "measured",
+    "result": "Macro F1 63.72% (SD 8.99 percentage points). Matthews correlation coefficient .320 (SD .182).",
+    "constraints": {
+      "Configuration": "RoBERTa Base. Qwen3.5-9B generator and 1,000 synthetic examples. No rubric stage.",
+      "Scope": "2,219 held-out English web-derived sentences (1,087 sensitive and 1,132 non-sensitive) from SPeDaC1."
+    },
+    "limitations": "The scores depend on each dataset’s binary labeling policy and hold-out split. The endpoint measures sentence sensitivity and does not evaluate typing or redacting exact spans."
+  },
+  {
+    "id": "roberta-base-ekuni26-spedac1-gen-rubrics-single-sentences-k0866",
+    "title": "RoBERTa Base rubrics with single-sentence generation on SPeDaC1",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "roberta-base-ekuni26-spedac1-gen-rubrics-single-sentences",
+    "alignment": "partial",
+    "mappingRationale": "The experiment evaluates a classification technique for assigning binary sensitivity labels to text.",
+    "studyId": "ekuni-et-al-2026-contrastive-pii-classifiers",
+    "citation": {
+      "locator": "Appendix C, Table 10, p. 4100",
+      "url": "https://aclanthology.org/2026.emnlp-industry.242.pdf#page=11"
+    },
+    "method": "Train the classifier on the synthetic output of the tested generation structure. Select the RoBERTa-base checkpoint on the validation set and evaluate on the held-out test set.",
+    "criteria": "Binary sensitive versus non-sensitive sentence classification, measured by macro F1 and Matthews correlation coefficient. Report the mean and sample standard deviation over three runs on the same held-out split. The study specifies no pass threshold.",
+    "outcome": "measured",
+    "result": "Macro F1 79.85% (SD 1.43 percentage points). Matthews correlation coefficient .608 (SD .026).",
+    "constraints": {
+      "Configuration": "RoBERTa Base. Qwen3.5-9B generator and 1,000 synthetic examples. 100 rubrics.",
+      "Scope": "2,219 held-out English web-derived sentences (1,087 sensitive and 1,132 non-sensitive) from SPeDaC1."
+    },
+    "limitations": "The scores depend on each dataset’s binary labeling policy and hold-out split. The endpoint measures sentence sensitivity and does not evaluate typing or redacting exact spans."
+  },
+  {
+    "id": "roberta-base-ekuni26-spedac1-gen-rubrics-contrastive-pairs-k0866",
+    "title": "RoBERTa Base rubrics with contrastive pair generation on SPeDaC1",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "roberta-base-ekuni26-spedac1-gen-rubrics-contrastive-pairs",
+    "alignment": "partial",
+    "mappingRationale": "The experiment evaluates a classification technique for assigning binary sensitivity labels to text.",
+    "studyId": "ekuni-et-al-2026-contrastive-pii-classifiers",
+    "citation": {
+      "locator": "Appendix C, Table 10, p. 4100",
+      "url": "https://aclanthology.org/2026.emnlp-industry.242.pdf#page=11"
+    },
+    "method": "Train the classifier on the synthetic output of the tested generation structure. Select the RoBERTa-base checkpoint on the validation set and evaluate on the held-out test set.",
+    "criteria": "Binary sensitive versus non-sensitive sentence classification, measured by macro F1 and Matthews correlation coefficient. Report the mean and sample standard deviation over three runs on the same held-out split. The study specifies no pass threshold.",
+    "outcome": "measured",
+    "result": "Macro F1 82.02% (SD 5.83 percentage points). Matthews correlation coefficient .669 (SD .087).",
+    "constraints": {
+      "Configuration": "RoBERTa Base. Qwen3.5-9B generator and 1,000 synthetic examples. 10 rubrics.",
+      "Scope": "2,219 held-out English web-derived sentences (1,087 sensitive and 1,132 non-sensitive) from SPeDaC1."
+    },
+    "limitations": "The scores depend on each dataset’s binary labeling policy and hold-out split. The endpoint measures sentence sensitivity and does not evaluate typing or redacting exact spans."
+  },
+  {
+    "id": "roberta-base-ekuni26-spy-gen-single-stage-pairs-k0866",
+    "title": "RoBERTa Base single-stage pair generation on SPY",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "roberta-base-ekuni26-spy-gen-single-stage-pairs",
+    "alignment": "partial",
+    "mappingRationale": "The experiment evaluates a classification technique for assigning binary sensitivity labels to text.",
+    "studyId": "ekuni-et-al-2026-contrastive-pii-classifiers",
+    "citation": {
+      "locator": "Appendix C, Table 10, p. 4100",
+      "url": "https://aclanthology.org/2026.emnlp-industry.242.pdf#page=11"
+    },
+    "method": "Train the classifier on the synthetic output of the tested generation structure. Select the RoBERTa-base checkpoint on the validation set and evaluate on the held-out test set.",
+    "criteria": "Binary sensitive versus non-sensitive sentence classification, measured by macro F1 and Matthews correlation coefficient. Report the mean and sample standard deviation over three runs on the same held-out split. The study specifies no pass threshold.",
+    "outcome": "measured",
+    "result": "Macro F1 72.11% (SD 6.95 percentage points). Matthews correlation coefficient .455 (SD .135).",
+    "constraints": {
+      "Configuration": "RoBERTa Base. Qwen3.5-9B generator and 1,000 synthetic examples. No rubric stage.",
+      "Scope": "1,000 held-out English sentences (500 per class) from the study’s processed, balanced SPY subset, with synthetic identifiers in legal and medical text."
+    },
+    "limitations": "The scores depend on each dataset’s binary labeling policy and hold-out split. The endpoint measures sentence sensitivity and does not evaluate typing or redacting exact spans."
+  },
+  {
+    "id": "roberta-base-ekuni26-spy-gen-rubrics-single-sentences-k0866",
+    "title": "RoBERTa Base rubrics with single-sentence generation on SPY",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "roberta-base-ekuni26-spy-gen-rubrics-single-sentences",
+    "alignment": "partial",
+    "mappingRationale": "The experiment evaluates a classification technique for assigning binary sensitivity labels to text.",
+    "studyId": "ekuni-et-al-2026-contrastive-pii-classifiers",
+    "citation": {
+      "locator": "Appendix C, Table 10, p. 4100",
+      "url": "https://aclanthology.org/2026.emnlp-industry.242.pdf#page=11"
+    },
+    "method": "Train the classifier on the synthetic output of the tested generation structure. Select the RoBERTa-base checkpoint on the validation set and evaluate on the held-out test set.",
+    "criteria": "Binary sensitive versus non-sensitive sentence classification, measured by macro F1 and Matthews correlation coefficient. Report the mean and sample standard deviation over three runs on the same held-out split. The study specifies no pass threshold.",
+    "outcome": "measured",
+    "result": "Macro F1 72.80% (SD 6.22 percentage points). Matthews correlation coefficient .463 (SD .122).",
+    "constraints": {
+      "Configuration": "RoBERTa Base. Qwen3.5-9B generator and 1,000 synthetic examples. 100 rubrics.",
+      "Scope": "1,000 held-out English sentences (500 per class) from the study’s processed, balanced SPY subset, with synthetic identifiers in legal and medical text."
+    },
+    "limitations": "The scores depend on each dataset’s binary labeling policy and hold-out split. The endpoint measures sentence sensitivity and does not evaluate typing or redacting exact spans."
+  },
+  {
+    "id": "roberta-base-ekuni26-spy-gen-rubrics-contrastive-pairs-k0866",
+    "title": "RoBERTa Base rubrics with contrastive pair generation on SPY",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "roberta-base-ekuni26-spy-gen-rubrics-contrastive-pairs",
+    "alignment": "partial",
+    "mappingRationale": "The experiment evaluates a classification technique for assigning binary sensitivity labels to text.",
+    "studyId": "ekuni-et-al-2026-contrastive-pii-classifiers",
+    "citation": {
+      "locator": "Appendix C, Table 10, p. 4100",
+      "url": "https://aclanthology.org/2026.emnlp-industry.242.pdf#page=11"
+    },
+    "method": "Train the classifier on the synthetic output of the tested generation structure. Select the RoBERTa-base checkpoint on the validation set and evaluate on the held-out test set.",
+    "criteria": "Binary sensitive versus non-sensitive sentence classification, measured by macro F1 and Matthews correlation coefficient. Report the mean and sample standard deviation over three runs on the same held-out split. The study specifies no pass threshold.",
+    "outcome": "measured",
+    "result": "Macro F1 83.25% (SD 2.13 percentage points). Matthews correlation coefficient .672 (SD .033).",
+    "constraints": {
+      "Configuration": "RoBERTa Base. Qwen3.5-9B generator and 1,000 synthetic examples. 10 rubrics.",
+      "Scope": "1,000 held-out English sentences (500 per class) from the study’s processed, balanced SPY subset, with synthetic identifiers in legal and medical text."
+    },
+    "limitations": "The scores depend on each dataset’s binary labeling policy and hold-out split. The endpoint measures sentence sensitivity and does not evaluate typing or redacting exact spans."
+  },
+  {
+    "id": "roberta-base-ekuni26-spedac1-rubric-count-1-k0866",
+    "title": "RoBERTa Base contrastive training with 1 rubrics on SPeDaC1",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "roberta-base-ekuni26-spedac1-rubric-count-1",
+    "alignment": "partial",
+    "mappingRationale": "The experiment evaluates a classification technique for assigning binary sensitivity labels to text.",
+    "studyId": "ekuni-et-al-2026-contrastive-pii-classifiers",
+    "citation": {
+      "locator": "Appendix C, Table 10, p. 4100",
+      "url": "https://aclanthology.org/2026.emnlp-industry.242.pdf#page=11"
+    },
+    "method": "Use the tested number of rubrics to generate training pairs. Reject repeated sentences using normalized exact match. Select the RoBERTa-base checkpoint on the validation set and evaluate on the held-out test set.",
+    "criteria": "Binary sensitive versus non-sensitive sentence classification, measured by macro F1 and Matthews correlation coefficient. Report the mean and sample standard deviation over three runs on the same held-out split. The study specifies no pass threshold.",
+    "outcome": "measured",
+    "result": "Macro F1 82.43% (SD 1.06 percentage points). Matthews correlation coefficient .664 (SD .009).",
+    "constraints": {
+      "Configuration": "RoBERTa Base. Qwen3.5-9B generator and 1,000 synthetic examples.",
+      "Scope": "2,219 held-out English web-derived sentences (1,087 sensitive and 1,132 non-sensitive) from SPeDaC1."
+    },
+    "limitations": "The scores depend on each dataset’s binary labeling policy and hold-out split. The endpoint measures sentence sensitivity and does not evaluate typing or redacting exact spans."
+  },
+  {
+    "id": "roberta-base-ekuni26-spedac1-rubric-count-5-k0866",
+    "title": "RoBERTa Base contrastive training with 5 rubrics on SPeDaC1",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "roberta-base-ekuni26-spedac1-rubric-count-5",
+    "alignment": "partial",
+    "mappingRationale": "The experiment evaluates a classification technique for assigning binary sensitivity labels to text.",
+    "studyId": "ekuni-et-al-2026-contrastive-pii-classifiers",
+    "citation": {
+      "locator": "Appendix C, Table 10, p. 4100",
+      "url": "https://aclanthology.org/2026.emnlp-industry.242.pdf#page=11"
+    },
+    "method": "Use the tested number of rubrics to generate training pairs. Reject repeated sentences using normalized exact match. Select the RoBERTa-base checkpoint on the validation set and evaluate on the held-out test set.",
+    "criteria": "Binary sensitive versus non-sensitive sentence classification, measured by macro F1 and Matthews correlation coefficient. Report the mean and sample standard deviation over three runs on the same held-out split. The study specifies no pass threshold.",
+    "outcome": "measured",
+    "result": "Macro F1 80.14% (SD 4.90 percentage points). Matthews correlation coefficient .637 (SD .070).",
+    "constraints": {
+      "Configuration": "RoBERTa Base. Qwen3.5-9B generator and 1,000 synthetic examples.",
+      "Scope": "2,219 held-out English web-derived sentences (1,087 sensitive and 1,132 non-sensitive) from SPeDaC1."
+    },
+    "limitations": "The scores depend on each dataset’s binary labeling policy and hold-out split. The endpoint measures sentence sensitivity and does not evaluate typing or redacting exact spans."
+  },
+  {
+    "id": "roberta-base-ekuni26-spedac1-rubric-count-25-k0866",
+    "title": "RoBERTa Base contrastive training with 25 rubrics on SPeDaC1",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "roberta-base-ekuni26-spedac1-rubric-count-25",
+    "alignment": "partial",
+    "mappingRationale": "The experiment evaluates a classification technique for assigning binary sensitivity labels to text.",
+    "studyId": "ekuni-et-al-2026-contrastive-pii-classifiers",
+    "citation": {
+      "locator": "Appendix C, Table 10, p. 4100",
+      "url": "https://aclanthology.org/2026.emnlp-industry.242.pdf#page=11"
+    },
+    "method": "Use the tested number of rubrics to generate training pairs. Reject repeated sentences using normalized exact match. Select the RoBERTa-base checkpoint on the validation set and evaluate on the held-out test set.",
+    "criteria": "Binary sensitive versus non-sensitive sentence classification, measured by macro F1 and Matthews correlation coefficient. Report the mean and sample standard deviation over three runs on the same held-out split. The study specifies no pass threshold.",
+    "outcome": "measured",
+    "result": "Macro F1 83.21% (SD 4.68 percentage points). Matthews correlation coefficient .687 (SD .074).",
+    "constraints": {
+      "Configuration": "RoBERTa Base. Qwen3.5-9B generator and 1,000 synthetic examples.",
+      "Scope": "2,219 held-out English web-derived sentences (1,087 sensitive and 1,132 non-sensitive) from SPeDaC1."
+    },
+    "limitations": "The scores depend on each dataset’s binary labeling policy and hold-out split. The endpoint measures sentence sensitivity and does not evaluate typing or redacting exact spans."
+  },
+  {
+    "id": "roberta-base-ekuni26-spedac1-rubric-count-50-k0866",
+    "title": "RoBERTa Base contrastive training with 50 rubrics on SPeDaC1",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "roberta-base-ekuni26-spedac1-rubric-count-50",
+    "alignment": "partial",
+    "mappingRationale": "The experiment evaluates a classification technique for assigning binary sensitivity labels to text.",
+    "studyId": "ekuni-et-al-2026-contrastive-pii-classifiers",
+    "citation": {
+      "locator": "Appendix C, Table 10, p. 4100",
+      "url": "https://aclanthology.org/2026.emnlp-industry.242.pdf#page=11"
+    },
+    "method": "Use the tested number of rubrics to generate training pairs. Reject repeated sentences using normalized exact match. Select the RoBERTa-base checkpoint on the validation set and evaluate on the held-out test set.",
+    "criteria": "Binary sensitive versus non-sensitive sentence classification, measured by macro F1 and Matthews correlation coefficient. Report the mean and sample standard deviation over three runs on the same held-out split. The study specifies no pass threshold.",
+    "outcome": "measured",
+    "result": "Macro F1 84.12% (SD 4.65 percentage points). Matthews correlation coefficient .705 (SD .075).",
+    "constraints": {
+      "Configuration": "RoBERTa Base. Qwen3.5-9B generator and 1,000 synthetic examples.",
+      "Scope": "2,219 held-out English web-derived sentences (1,087 sensitive and 1,132 non-sensitive) from SPeDaC1."
+    },
+    "limitations": "The scores depend on each dataset’s binary labeling policy and hold-out split. The endpoint measures sentence sensitivity and does not evaluate typing or redacting exact spans."
+  },
+  {
+    "id": "roberta-base-ekuni26-spy-rubric-count-1-k0866",
+    "title": "RoBERTa Base contrastive training with 1 rubrics on SPY",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "roberta-base-ekuni26-spy-rubric-count-1",
+    "alignment": "partial",
+    "mappingRationale": "The experiment evaluates a classification technique for assigning binary sensitivity labels to text.",
+    "studyId": "ekuni-et-al-2026-contrastive-pii-classifiers",
+    "citation": {
+      "locator": "Appendix C, Table 10, p. 4100",
+      "url": "https://aclanthology.org/2026.emnlp-industry.242.pdf#page=11"
+    },
+    "method": "Use the tested number of rubrics to generate training pairs. Reject repeated sentences using normalized exact match. Select the RoBERTa-base checkpoint on the validation set and evaluate on the held-out test set.",
+    "criteria": "Binary sensitive versus non-sensitive sentence classification, measured by macro F1 and Matthews correlation coefficient. Report the mean and sample standard deviation over three runs on the same held-out split. The study specifies no pass threshold.",
+    "outcome": "measured",
+    "result": "Macro F1 76.25% (SD 6.15 percentage points). Matthews correlation coefficient .545 (SD .107).",
+    "constraints": {
+      "Configuration": "RoBERTa Base. Qwen3.5-9B generator and 1,000 synthetic examples.",
+      "Scope": "1,000 held-out English sentences (500 per class) from the study’s processed, balanced SPY subset, with synthetic identifiers in legal and medical text."
+    },
+    "limitations": "The scores depend on each dataset’s binary labeling policy and hold-out split. The endpoint measures sentence sensitivity and does not evaluate typing or redacting exact spans."
+  },
+  {
+    "id": "roberta-base-ekuni26-spy-rubric-count-5-k0866",
+    "title": "RoBERTa Base contrastive training with 5 rubrics on SPY",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "roberta-base-ekuni26-spy-rubric-count-5",
+    "alignment": "partial",
+    "mappingRationale": "The experiment evaluates a classification technique for assigning binary sensitivity labels to text.",
+    "studyId": "ekuni-et-al-2026-contrastive-pii-classifiers",
+    "citation": {
+      "locator": "Appendix C, Table 10, p. 4100",
+      "url": "https://aclanthology.org/2026.emnlp-industry.242.pdf#page=11"
+    },
+    "method": "Use the tested number of rubrics to generate training pairs. Reject repeated sentences using normalized exact match. Select the RoBERTa-base checkpoint on the validation set and evaluate on the held-out test set.",
+    "criteria": "Binary sensitive versus non-sensitive sentence classification, measured by macro F1 and Matthews correlation coefficient. Report the mean and sample standard deviation over three runs on the same held-out split. The study specifies no pass threshold.",
+    "outcome": "measured",
+    "result": "Macro F1 81.94% (SD 1.49 percentage points). Matthews correlation coefficient .648 (SD .034).",
+    "constraints": {
+      "Configuration": "RoBERTa Base. Qwen3.5-9B generator and 1,000 synthetic examples.",
+      "Scope": "1,000 held-out English sentences (500 per class) from the study’s processed, balanced SPY subset, with synthetic identifiers in legal and medical text."
+    },
+    "limitations": "The scores depend on each dataset’s binary labeling policy and hold-out split. The endpoint measures sentence sensitivity and does not evaluate typing or redacting exact spans."
+  },
+  {
+    "id": "roberta-base-ekuni26-spy-rubric-count-25-k0866",
+    "title": "RoBERTa Base contrastive training with 25 rubrics on SPY",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "roberta-base-ekuni26-spy-rubric-count-25",
+    "alignment": "partial",
+    "mappingRationale": "The experiment evaluates a classification technique for assigning binary sensitivity labels to text.",
+    "studyId": "ekuni-et-al-2026-contrastive-pii-classifiers",
+    "citation": {
+      "locator": "Appendix C, Table 10, p. 4100",
+      "url": "https://aclanthology.org/2026.emnlp-industry.242.pdf#page=11"
+    },
+    "method": "Use the tested number of rubrics to generate training pairs. Reject repeated sentences using normalized exact match. Select the RoBERTa-base checkpoint on the validation set and evaluate on the held-out test set.",
+    "criteria": "Binary sensitive versus non-sensitive sentence classification, measured by macro F1 and Matthews correlation coefficient. Report the mean and sample standard deviation over three runs on the same held-out split. The study specifies no pass threshold.",
+    "outcome": "measured",
+    "result": "Macro F1 84.54% (SD 0.58 percentage points). Matthews correlation coefficient .705 (SD .009).",
+    "constraints": {
+      "Configuration": "RoBERTa Base. Qwen3.5-9B generator and 1,000 synthetic examples.",
+      "Scope": "1,000 held-out English sentences (500 per class) from the study’s processed, balanced SPY subset, with synthetic identifiers in legal and medical text."
+    },
+    "limitations": "The scores depend on each dataset’s binary labeling policy and hold-out split. The endpoint measures sentence sensitivity and does not evaluate typing or redacting exact spans."
+  },
+  {
+    "id": "roberta-base-ekuni26-spy-rubric-count-50-k0866",
+    "title": "RoBERTa Base contrastive training with 50 rubrics on SPY",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "roberta-base-ekuni26-spy-rubric-count-50",
+    "alignment": "partial",
+    "mappingRationale": "The experiment evaluates a classification technique for assigning binary sensitivity labels to text.",
+    "studyId": "ekuni-et-al-2026-contrastive-pii-classifiers",
+    "citation": {
+      "locator": "Appendix C, Table 10, p. 4100",
+      "url": "https://aclanthology.org/2026.emnlp-industry.242.pdf#page=11"
+    },
+    "method": "Use the tested number of rubrics to generate training pairs. Reject repeated sentences using normalized exact match. Select the RoBERTa-base checkpoint on the validation set and evaluate on the held-out test set.",
+    "criteria": "Binary sensitive versus non-sensitive sentence classification, measured by macro F1 and Matthews correlation coefficient. Report the mean and sample standard deviation over three runs on the same held-out split. The study specifies no pass threshold.",
+    "outcome": "measured",
+    "result": "Macro F1 79.45% (SD 3.82 percentage points). Matthews correlation coefficient .593 (SD .078).",
+    "constraints": {
+      "Configuration": "RoBERTa Base. Qwen3.5-9B generator and 1,000 synthetic examples.",
+      "Scope": "1,000 held-out English sentences (500 per class) from the study’s processed, balanced SPY subset, with synthetic identifiers in legal and medical text."
+    },
+    "limitations": "The scores depend on each dataset’s binary labeling policy and hold-out split. The endpoint measures sentence sensitivity and does not evaluate typing or redacting exact spans."
+  },
+  {
+    "id": "roberta-base-ekuni26-spedac1-rubric-count-25-single-k0866",
+    "title": "RoBERTa Base single-sentence training with 25 rubrics on SPeDaC1",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "roberta-base-ekuni26-spedac1-rubric-count-25-single",
+    "alignment": "partial",
+    "mappingRationale": "The experiment evaluates a classification technique for assigning binary sensitivity labels to text.",
+    "studyId": "ekuni-et-al-2026-contrastive-pii-classifiers",
+    "citation": {
+      "locator": "Appendix C, Table 10, p. 4100",
+      "url": "https://aclanthology.org/2026.emnlp-industry.242.pdf#page=11"
+    },
+    "method": "Generate separate training sentences with the tested rubric count, then train the classifier. Select the RoBERTa-base checkpoint on the validation set and evaluate on the held-out test set.",
+    "criteria": "Binary sensitive versus non-sensitive sentence classification, measured by macro F1 and Matthews correlation coefficient. Report the mean and sample standard deviation over three runs on the same held-out split. The study specifies no pass threshold.",
+    "outcome": "measured",
+    "result": "Macro F1 79.81% (SD 1.71 percentage points). Matthews correlation coefficient .600 (SD .033).",
+    "constraints": {
+      "Configuration": "RoBERTa Base. Qwen3.5-9B generator, 25 rubrics and 1,000 synthetic examples.",
+      "Scope": "2,219 held-out English web-derived sentences (1,087 sensitive and 1,132 non-sensitive) from SPeDaC1."
+    },
+    "limitations": "The scores depend on each dataset’s binary labeling policy and hold-out split. The endpoint measures sentence sensitivity and does not evaluate typing or redacting exact spans."
+  },
+  {
+    "id": "roberta-base-ekuni26-spy-rubric-count-25-single-k0866",
+    "title": "RoBERTa Base single-sentence training with 25 rubrics on SPY",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "roberta-base-ekuni26-spy-rubric-count-25-single",
+    "alignment": "partial",
+    "mappingRationale": "The experiment evaluates a classification technique for assigning binary sensitivity labels to text.",
+    "studyId": "ekuni-et-al-2026-contrastive-pii-classifiers",
+    "citation": {
+      "locator": "Appendix C, Table 10, p. 4100",
+      "url": "https://aclanthology.org/2026.emnlp-industry.242.pdf#page=11"
+    },
+    "method": "Generate separate training sentences with the tested rubric count, then train the classifier. Select the RoBERTa-base checkpoint on the validation set and evaluate on the held-out test set.",
+    "criteria": "Binary sensitive versus non-sensitive sentence classification, measured by macro F1 and Matthews correlation coefficient. Report the mean and sample standard deviation over three runs on the same held-out split. The study specifies no pass threshold.",
+    "outcome": "measured",
+    "result": "Macro F1 74.21% (SD 4.92 percentage points). Matthews correlation coefficient .499 (SD .083).",
+    "constraints": {
+      "Configuration": "RoBERTa Base. Qwen3.5-9B generator, 25 rubrics and 1,000 synthetic examples.",
+      "Scope": "1,000 held-out English sentences (500 per class) from the study’s processed, balanced SPY subset, with synthetic identifiers in legal and medical text."
+    },
+    "limitations": "The scores depend on each dataset’s binary labeling policy and hold-out split. The endpoint measures sentence sensitivity and does not evaluate typing or redacting exact spans."
+  },
+  {
+    "id": "roberta-base-ekuni26-spedac1-seed-pool-qwen-4-k0866",
+    "title": "RoBERTa Base contrastive training from 4 seeds using Qwen3.5-9B on SPeDaC1",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "roberta-base-ekuni26-spedac1-seed-pool-qwen-4",
+    "alignment": "partial",
+    "mappingRationale": "The experiment evaluates a classification technique for assigning binary sensitivity labels to text.",
+    "studyId": "ekuni-et-al-2026-contrastive-pii-classifiers",
+    "citation": {
+      "locator": "Appendix C, Table 11, p. 4101",
+      "url": "https://aclanthology.org/2026.emnlp-industry.242.pdf#page=12"
+    },
+    "method": "Vary the labeled seed pool size before learning rubrics and synthesizing contrastive training data. Select the RoBERTa-base checkpoint on the validation set and evaluate on the held-out test set.",
+    "criteria": "Binary sensitive versus non-sensitive sentence classification, measured by macro F1 and Matthews correlation coefficient. Report the mean and sample standard deviation over three runs on the same held-out split. The study specifies no pass threshold.",
+    "outcome": "measured",
+    "result": "Macro F1 72.92% (SD 17.39 percentage points). Matthews correlation coefficient .529 (SD .243).",
+    "constraints": {
+      "Configuration": "RoBERTa Base. Qwen3.5-9B generator and 1,000 synthetic examples.",
+      "Scope": "2,219 held-out English web-derived sentences (1,087 sensitive and 1,132 non-sensitive) from SPeDaC1."
+    },
+    "limitations": "The scores depend on each dataset’s binary labeling policy and hold-out split. The endpoint measures sentence sensitivity and does not evaluate typing or redacting exact spans."
+  },
+  {
+    "id": "roberta-base-ekuni26-spedac1-seed-pool-gemma-4-k0866",
+    "title": "RoBERTa Base contrastive training from 4 seeds using Gemma 4 26B A4B NVFP4 on SPeDaC1",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "roberta-base-ekuni26-spedac1-seed-pool-gemma-4",
+    "alignment": "partial",
+    "mappingRationale": "The experiment evaluates a classification technique for assigning binary sensitivity labels to text.",
+    "studyId": "ekuni-et-al-2026-contrastive-pii-classifiers",
+    "citation": {
+      "locator": "Appendix C, Table 11, p. 4101",
+      "url": "https://aclanthology.org/2026.emnlp-industry.242.pdf#page=12"
+    },
+    "method": "Vary the labeled seed pool size before learning rubrics and synthesizing contrastive training data. Select the RoBERTa-base checkpoint on the validation set and evaluate on the held-out test set.",
+    "criteria": "Binary sensitive versus non-sensitive sentence classification, measured by macro F1 and Matthews correlation coefficient. Report the mean and sample standard deviation over three runs on the same held-out split. The study specifies no pass threshold.",
+    "outcome": "measured",
+    "result": "Macro F1 79.16% (SD 11.10 percentage points). Matthews correlation coefficient .620 (SD .189).",
+    "constraints": {
+      "Configuration": "RoBERTa Base. Gemma 4 26B A4B NVFP4 generator and 1,000 synthetic examples.",
+      "Scope": "2,219 held-out English web-derived sentences (1,087 sensitive and 1,132 non-sensitive) from SPeDaC1."
+    },
+    "limitations": "The scores depend on each dataset’s binary labeling policy and hold-out split. The endpoint measures sentence sensitivity and does not evaluate typing or redacting exact spans."
+  },
+  {
+    "id": "roberta-base-ekuni26-spedac1-seed-pool-qwen-10-k0866",
+    "title": "RoBERTa Base contrastive training from 10 seeds using Qwen3.5-9B on SPeDaC1",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "roberta-base-ekuni26-spedac1-seed-pool-qwen-10",
+    "alignment": "partial",
+    "mappingRationale": "The experiment evaluates a classification technique for assigning binary sensitivity labels to text.",
+    "studyId": "ekuni-et-al-2026-contrastive-pii-classifiers",
+    "citation": {
+      "locator": "Appendix C, Table 11, p. 4101",
+      "url": "https://aclanthology.org/2026.emnlp-industry.242.pdf#page=12"
+    },
+    "method": "Vary the labeled seed pool size before learning rubrics and synthesizing contrastive training data. Select the RoBERTa-base checkpoint on the validation set and evaluate on the held-out test set.",
+    "criteria": "Binary sensitive versus non-sensitive sentence classification, measured by macro F1 and Matthews correlation coefficient. Report the mean and sample standard deviation over three runs on the same held-out split. The study specifies no pass threshold.",
+    "outcome": "measured",
+    "result": "Macro F1 85.96% (SD 2.65 percentage points). Matthews correlation coefficient .725 (SD .047).",
+    "constraints": {
+      "Configuration": "RoBERTa Base. Qwen3.5-9B generator and 1,000 synthetic examples.",
+      "Scope": "2,219 held-out English web-derived sentences (1,087 sensitive and 1,132 non-sensitive) from SPeDaC1."
+    },
+    "limitations": "The scores depend on each dataset’s binary labeling policy and hold-out split. The endpoint measures sentence sensitivity and does not evaluate typing or redacting exact spans."
+  },
+  {
+    "id": "roberta-base-ekuni26-spedac1-seed-pool-gemma-10-k0866",
+    "title": "RoBERTa Base contrastive training from 10 seeds using Gemma 4 26B A4B NVFP4 on SPeDaC1",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "roberta-base-ekuni26-spedac1-seed-pool-gemma-10",
+    "alignment": "partial",
+    "mappingRationale": "The experiment evaluates a classification technique for assigning binary sensitivity labels to text.",
+    "studyId": "ekuni-et-al-2026-contrastive-pii-classifiers",
+    "citation": {
+      "locator": "Appendix C, Table 11, p. 4101",
+      "url": "https://aclanthology.org/2026.emnlp-industry.242.pdf#page=12"
+    },
+    "method": "Vary the labeled seed pool size before learning rubrics and synthesizing contrastive training data. Select the RoBERTa-base checkpoint on the validation set and evaluate on the held-out test set.",
+    "criteria": "Binary sensitive versus non-sensitive sentence classification, measured by macro F1 and Matthews correlation coefficient. Report the mean and sample standard deviation over three runs on the same held-out split. The study specifies no pass threshold.",
+    "outcome": "measured",
+    "result": "Macro F1 88.12% (SD 5.04 percentage points). Matthews correlation coefficient .766 (SD .098).",
+    "constraints": {
+      "Configuration": "RoBERTa Base. Gemma 4 26B A4B NVFP4 generator and 1,000 synthetic examples.",
+      "Scope": "2,219 held-out English web-derived sentences (1,087 sensitive and 1,132 non-sensitive) from SPeDaC1."
+    },
+    "limitations": "The scores depend on each dataset’s binary labeling policy and hold-out split. The endpoint measures sentence sensitivity and does not evaluate typing or redacting exact spans."
+  },
+  {
+    "id": "roberta-base-ekuni26-spedac1-seed-pool-qwen-20-k0866",
+    "title": "RoBERTa Base contrastive training from 20 seeds using Qwen3.5-9B on SPeDaC1",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "roberta-base-ekuni26-spedac1-seed-pool-qwen-20",
+    "alignment": "partial",
+    "mappingRationale": "The experiment evaluates a classification technique for assigning binary sensitivity labels to text.",
+    "studyId": "ekuni-et-al-2026-contrastive-pii-classifiers",
+    "citation": {
+      "locator": "Appendix C, Table 11, p. 4101",
+      "url": "https://aclanthology.org/2026.emnlp-industry.242.pdf#page=12"
+    },
+    "method": "Vary the labeled seed pool size before learning rubrics and synthesizing contrastive training data. Select the RoBERTa-base checkpoint on the validation set and evaluate on the held-out test set.",
+    "criteria": "Binary sensitive versus non-sensitive sentence classification, measured by macro F1 and Matthews correlation coefficient. Report the mean and sample standard deviation over three runs on the same held-out split. The study specifies no pass threshold.",
+    "outcome": "measured",
+    "result": "Macro F1 81.07% (SD 2.16 percentage points). Matthews correlation coefficient .639 (SD .040).",
+    "constraints": {
+      "Configuration": "RoBERTa Base. Qwen3.5-9B generator and 1,000 synthetic examples.",
+      "Scope": "2,219 held-out English web-derived sentences (1,087 sensitive and 1,132 non-sensitive) from SPeDaC1."
+    },
+    "limitations": "The scores depend on each dataset’s binary labeling policy and hold-out split. The endpoint measures sentence sensitivity and does not evaluate typing or redacting exact spans."
+  },
+  {
+    "id": "roberta-base-ekuni26-spedac1-seed-pool-gemma-20-k0866",
+    "title": "RoBERTa Base contrastive training from 20 seeds using Gemma 4 26B A4B NVFP4 on SPeDaC1",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "roberta-base-ekuni26-spedac1-seed-pool-gemma-20",
+    "alignment": "partial",
+    "mappingRationale": "The experiment evaluates a classification technique for assigning binary sensitivity labels to text.",
+    "studyId": "ekuni-et-al-2026-contrastive-pii-classifiers",
+    "citation": {
+      "locator": "Appendix C, Table 11, p. 4101",
+      "url": "https://aclanthology.org/2026.emnlp-industry.242.pdf#page=12"
+    },
+    "method": "Vary the labeled seed pool size before learning rubrics and synthesizing contrastive training data. Select the RoBERTa-base checkpoint on the validation set and evaluate on the held-out test set.",
+    "criteria": "Binary sensitive versus non-sensitive sentence classification, measured by macro F1 and Matthews correlation coefficient. Report the mean and sample standard deviation over three runs on the same held-out split. The study specifies no pass threshold.",
+    "outcome": "measured",
+    "result": "Macro F1 90.84% (SD 1.90 percentage points). Matthews correlation coefficient .817 (SD .038).",
+    "constraints": {
+      "Configuration": "RoBERTa Base. Gemma 4 26B A4B NVFP4 generator and 1,000 synthetic examples.",
+      "Scope": "2,219 held-out English web-derived sentences (1,087 sensitive and 1,132 non-sensitive) from SPeDaC1."
+    },
+    "limitations": "The scores depend on each dataset’s binary labeling policy and hold-out split. The endpoint measures sentence sensitivity and does not evaluate typing or redacting exact spans."
+  },
+  {
+    "id": "roberta-base-ekuni26-spedac1-seed-pool-qwen-40-k0866",
+    "title": "RoBERTa Base contrastive training from 40 seeds using Qwen3.5-9B on SPeDaC1",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "roberta-base-ekuni26-spedac1-seed-pool-qwen-40",
+    "alignment": "partial",
+    "mappingRationale": "The experiment evaluates a classification technique for assigning binary sensitivity labels to text.",
+    "studyId": "ekuni-et-al-2026-contrastive-pii-classifiers",
+    "citation": {
+      "locator": "Appendix C, Table 11, p. 4101",
+      "url": "https://aclanthology.org/2026.emnlp-industry.242.pdf#page=12"
+    },
+    "method": "Vary the labeled seed pool size before learning rubrics and synthesizing contrastive training data. Select the RoBERTa-base checkpoint on the validation set and evaluate on the held-out test set.",
+    "criteria": "Binary sensitive versus non-sensitive sentence classification, measured by macro F1 and Matthews correlation coefficient. Report the mean and sample standard deviation over three runs on the same held-out split. The study specifies no pass threshold.",
+    "outcome": "measured",
+    "result": "Macro F1 90.87% (SD 0.30 percentage points). Matthews correlation coefficient .818 (SD .006).",
+    "constraints": {
+      "Configuration": "RoBERTa Base. Qwen3.5-9B generator and 1,000 synthetic examples.",
+      "Scope": "2,219 held-out English web-derived sentences (1,087 sensitive and 1,132 non-sensitive) from SPeDaC1."
+    },
+    "limitations": "The scores depend on each dataset’s binary labeling policy and hold-out split. The endpoint measures sentence sensitivity and does not evaluate typing or redacting exact spans."
+  },
+  {
+    "id": "roberta-base-ekuni26-spedac1-seed-pool-gemma-40-k0866",
+    "title": "RoBERTa Base contrastive training from 40 seeds using Gemma 4 26B A4B NVFP4 on SPeDaC1",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "roberta-base-ekuni26-spedac1-seed-pool-gemma-40",
+    "alignment": "partial",
+    "mappingRationale": "The experiment evaluates a classification technique for assigning binary sensitivity labels to text.",
+    "studyId": "ekuni-et-al-2026-contrastive-pii-classifiers",
+    "citation": {
+      "locator": "Appendix C, Table 11, p. 4101",
+      "url": "https://aclanthology.org/2026.emnlp-industry.242.pdf#page=12"
+    },
+    "method": "Vary the labeled seed pool size before learning rubrics and synthesizing contrastive training data. Select the RoBERTa-base checkpoint on the validation set and evaluate on the held-out test set.",
+    "criteria": "Binary sensitive versus non-sensitive sentence classification, measured by macro F1 and Matthews correlation coefficient. Report the mean and sample standard deviation over three runs on the same held-out split. The study specifies no pass threshold.",
+    "outcome": "measured",
+    "result": "Macro F1 92.49% (SD 0.68 percentage points). Matthews correlation coefficient .850 (SD .014).",
+    "constraints": {
+      "Configuration": "RoBERTa Base. Gemma 4 26B A4B NVFP4 generator and 1,000 synthetic examples.",
+      "Scope": "2,219 held-out English web-derived sentences (1,087 sensitive and 1,132 non-sensitive) from SPeDaC1."
+    },
+    "limitations": "The scores depend on each dataset’s binary labeling policy and hold-out split. The endpoint measures sentence sensitivity and does not evaluate typing or redacting exact spans."
+  },
+  {
+    "id": "roberta-base-ekuni26-spy-seed-pool-qwen-4-k0866",
+    "title": "RoBERTa Base contrastive training from 4 seeds using Qwen3.5-9B on SPY",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "roberta-base-ekuni26-spy-seed-pool-qwen-4",
+    "alignment": "partial",
+    "mappingRationale": "The experiment evaluates a classification technique for assigning binary sensitivity labels to text.",
+    "studyId": "ekuni-et-al-2026-contrastive-pii-classifiers",
+    "citation": {
+      "locator": "Appendix C, Table 11, p. 4101",
+      "url": "https://aclanthology.org/2026.emnlp-industry.242.pdf#page=12"
+    },
+    "method": "Vary the labeled seed pool size before learning rubrics and synthesizing contrastive training data. Select the RoBERTa-base checkpoint on the validation set and evaluate on the held-out test set.",
+    "criteria": "Binary sensitive versus non-sensitive sentence classification, measured by macro F1 and Matthews correlation coefficient. Report the mean and sample standard deviation over three runs on the same held-out split. The study specifies no pass threshold.",
+    "outcome": "measured",
+    "result": "Macro F1 63.94% (SD 14.65 percentage points). Matthews correlation coefficient .340 (SD .205).",
+    "constraints": {
+      "Configuration": "RoBERTa Base. Qwen3.5-9B generator and 1,000 synthetic examples.",
+      "Scope": "1,000 held-out English sentences (500 per class) from the study’s processed, balanced SPY subset, with synthetic identifiers in legal and medical text."
+    },
+    "limitations": "The scores depend on each dataset’s binary labeling policy and hold-out split. The endpoint measures sentence sensitivity and does not evaluate typing or redacting exact spans."
+  },
+  {
+    "id": "roberta-base-ekuni26-spy-seed-pool-gemma-4-k0866",
+    "title": "RoBERTa Base contrastive training from 4 seeds using Gemma 4 26B A4B NVFP4 on SPY",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "roberta-base-ekuni26-spy-seed-pool-gemma-4",
+    "alignment": "partial",
+    "mappingRationale": "The experiment evaluates a classification technique for assigning binary sensitivity labels to text.",
+    "studyId": "ekuni-et-al-2026-contrastive-pii-classifiers",
+    "citation": {
+      "locator": "Appendix C, Table 11, p. 4101",
+      "url": "https://aclanthology.org/2026.emnlp-industry.242.pdf#page=12"
+    },
+    "method": "Vary the labeled seed pool size before learning rubrics and synthesizing contrastive training data. Select the RoBERTa-base checkpoint on the validation set and evaluate on the held-out test set.",
+    "criteria": "Binary sensitive versus non-sensitive sentence classification, measured by macro F1 and Matthews correlation coefficient. Report the mean and sample standard deviation over three runs on the same held-out split. The study specifies no pass threshold.",
+    "outcome": "measured",
+    "result": "Macro F1 75.84% (SD 9.80 percentage points). Matthews correlation coefficient .529 (SD .178).",
+    "constraints": {
+      "Configuration": "RoBERTa Base. Gemma 4 26B A4B NVFP4 generator and 1,000 synthetic examples.",
+      "Scope": "1,000 held-out English sentences (500 per class) from the study’s processed, balanced SPY subset, with synthetic identifiers in legal and medical text."
+    },
+    "limitations": "The scores depend on each dataset’s binary labeling policy and hold-out split. The endpoint measures sentence sensitivity and does not evaluate typing or redacting exact spans."
+  },
+  {
+    "id": "roberta-base-ekuni26-spy-seed-pool-qwen-10-k0866",
+    "title": "RoBERTa Base contrastive training from 10 seeds using Qwen3.5-9B on SPY",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "roberta-base-ekuni26-spy-seed-pool-qwen-10",
+    "alignment": "partial",
+    "mappingRationale": "The experiment evaluates a classification technique for assigning binary sensitivity labels to text.",
+    "studyId": "ekuni-et-al-2026-contrastive-pii-classifiers",
+    "citation": {
+      "locator": "Appendix C, Table 11, p. 4101",
+      "url": "https://aclanthology.org/2026.emnlp-industry.242.pdf#page=12"
+    },
+    "method": "Vary the labeled seed pool size before learning rubrics and synthesizing contrastive training data. Select the RoBERTa-base checkpoint on the validation set and evaluate on the held-out test set.",
+    "criteria": "Binary sensitive versus non-sensitive sentence classification, measured by macro F1 and Matthews correlation coefficient. Report the mean and sample standard deviation over three runs on the same held-out split. The study specifies no pass threshold.",
+    "outcome": "measured",
+    "result": "Macro F1 83.04% (SD 0.98 percentage points). Matthews correlation coefficient .666 (SD .014).",
+    "constraints": {
+      "Configuration": "RoBERTa Base. Qwen3.5-9B generator and 1,000 synthetic examples.",
+      "Scope": "1,000 held-out English sentences (500 per class) from the study’s processed, balanced SPY subset, with synthetic identifiers in legal and medical text."
+    },
+    "limitations": "The scores depend on each dataset’s binary labeling policy and hold-out split. The endpoint measures sentence sensitivity and does not evaluate typing or redacting exact spans."
+  },
+  {
+    "id": "roberta-base-ekuni26-spy-seed-pool-gemma-10-k0866",
+    "title": "RoBERTa Base contrastive training from 10 seeds using Gemma 4 26B A4B NVFP4 on SPY",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "roberta-base-ekuni26-spy-seed-pool-gemma-10",
+    "alignment": "partial",
+    "mappingRationale": "The experiment evaluates a classification technique for assigning binary sensitivity labels to text.",
+    "studyId": "ekuni-et-al-2026-contrastive-pii-classifiers",
+    "citation": {
+      "locator": "Appendix C, Table 11, p. 4101",
+      "url": "https://aclanthology.org/2026.emnlp-industry.242.pdf#page=12"
+    },
+    "method": "Vary the labeled seed pool size before learning rubrics and synthesizing contrastive training data. Select the RoBERTa-base checkpoint on the validation set and evaluate on the held-out test set.",
+    "criteria": "Binary sensitive versus non-sensitive sentence classification, measured by macro F1 and Matthews correlation coefficient. Report the mean and sample standard deviation over three runs on the same held-out split. The study specifies no pass threshold.",
+    "outcome": "measured",
+    "result": "Macro F1 85.06% (SD 1.87 percentage points). Matthews correlation coefficient .702 (SD .037).",
+    "constraints": {
+      "Configuration": "RoBERTa Base. Gemma 4 26B A4B NVFP4 generator and 1,000 synthetic examples.",
+      "Scope": "1,000 held-out English sentences (500 per class) from the study’s processed, balanced SPY subset, with synthetic identifiers in legal and medical text."
+    },
+    "limitations": "The scores depend on each dataset’s binary labeling policy and hold-out split. The endpoint measures sentence sensitivity and does not evaluate typing or redacting exact spans."
+  },
+  {
+    "id": "roberta-base-ekuni26-spy-seed-pool-qwen-20-k0866",
+    "title": "RoBERTa Base contrastive training from 20 seeds using Qwen3.5-9B on SPY",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "roberta-base-ekuni26-spy-seed-pool-qwen-20",
+    "alignment": "partial",
+    "mappingRationale": "The experiment evaluates a classification technique for assigning binary sensitivity labels to text.",
+    "studyId": "ekuni-et-al-2026-contrastive-pii-classifiers",
+    "citation": {
+      "locator": "Appendix C, Table 11, p. 4101",
+      "url": "https://aclanthology.org/2026.emnlp-industry.242.pdf#page=12"
+    },
+    "method": "Vary the labeled seed pool size before learning rubrics and synthesizing contrastive training data. Select the RoBERTa-base checkpoint on the validation set and evaluate on the held-out test set.",
+    "criteria": "Binary sensitive versus non-sensitive sentence classification, measured by macro F1 and Matthews correlation coefficient. Report the mean and sample standard deviation over three runs on the same held-out split. The study specifies no pass threshold.",
+    "outcome": "measured",
+    "result": "Macro F1 82.71% (SD 5.46 percentage points). Matthews correlation coefficient .663 (SD .110).",
+    "constraints": {
+      "Configuration": "RoBERTa Base. Qwen3.5-9B generator and 1,000 synthetic examples.",
+      "Scope": "1,000 held-out English sentences (500 per class) from the study’s processed, balanced SPY subset, with synthetic identifiers in legal and medical text."
+    },
+    "limitations": "The scores depend on each dataset’s binary labeling policy and hold-out split. The endpoint measures sentence sensitivity and does not evaluate typing or redacting exact spans."
+  },
+  {
+    "id": "roberta-base-ekuni26-spy-seed-pool-gemma-20-k0866",
+    "title": "RoBERTa Base contrastive training from 20 seeds using Gemma 4 26B A4B NVFP4 on SPY",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "roberta-base-ekuni26-spy-seed-pool-gemma-20",
+    "alignment": "partial",
+    "mappingRationale": "The experiment evaluates a classification technique for assigning binary sensitivity labels to text.",
+    "studyId": "ekuni-et-al-2026-contrastive-pii-classifiers",
+    "citation": {
+      "locator": "Appendix C, Table 11, p. 4101",
+      "url": "https://aclanthology.org/2026.emnlp-industry.242.pdf#page=12"
+    },
+    "method": "Vary the labeled seed pool size before learning rubrics and synthesizing contrastive training data. Select the RoBERTa-base checkpoint on the validation set and evaluate on the held-out test set.",
+    "criteria": "Binary sensitive versus non-sensitive sentence classification, measured by macro F1 and Matthews correlation coefficient. Report the mean and sample standard deviation over three runs on the same held-out split. The study specifies no pass threshold.",
+    "outcome": "measured",
+    "result": "Macro F1 84.14% (SD 5.21 percentage points). Matthews correlation coefficient .692 (SD .101).",
+    "constraints": {
+      "Configuration": "RoBERTa Base. Gemma 4 26B A4B NVFP4 generator and 1,000 synthetic examples.",
+      "Scope": "1,000 held-out English sentences (500 per class) from the study’s processed, balanced SPY subset, with synthetic identifiers in legal and medical text."
+    },
+    "limitations": "The scores depend on each dataset’s binary labeling policy and hold-out split. The endpoint measures sentence sensitivity and does not evaluate typing or redacting exact spans."
+  },
+  {
+    "id": "roberta-base-ekuni26-spy-seed-pool-qwen-40-k0866",
+    "title": "RoBERTa Base contrastive training from 40 seeds using Qwen3.5-9B on SPY",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "roberta-base-ekuni26-spy-seed-pool-qwen-40",
+    "alignment": "partial",
+    "mappingRationale": "The experiment evaluates a classification technique for assigning binary sensitivity labels to text.",
+    "studyId": "ekuni-et-al-2026-contrastive-pii-classifiers",
+    "citation": {
+      "locator": "Appendix C, Table 11, p. 4101",
+      "url": "https://aclanthology.org/2026.emnlp-industry.242.pdf#page=12"
+    },
+    "method": "Vary the labeled seed pool size before learning rubrics and synthesizing contrastive training data. Select the RoBERTa-base checkpoint on the validation set and evaluate on the held-out test set.",
+    "criteria": "Binary sensitive versus non-sensitive sentence classification, measured by macro F1 and Matthews correlation coefficient. Report the mean and sample standard deviation over three runs on the same held-out split. The study specifies no pass threshold.",
+    "outcome": "measured",
+    "result": "Macro F1 85.29% (SD 3.07 percentage points). Matthews correlation coefficient .711 (SD .058).",
+    "constraints": {
+      "Configuration": "RoBERTa Base. Qwen3.5-9B generator and 1,000 synthetic examples.",
+      "Scope": "1,000 held-out English sentences (500 per class) from the study’s processed, balanced SPY subset, with synthetic identifiers in legal and medical text."
+    },
+    "limitations": "The scores depend on each dataset’s binary labeling policy and hold-out split. The endpoint measures sentence sensitivity and does not evaluate typing or redacting exact spans."
+  },
+  {
+    "id": "roberta-base-ekuni26-spy-seed-pool-gemma-40-k0866",
+    "title": "RoBERTa Base contrastive training from 40 seeds using Gemma 4 26B A4B NVFP4 on SPY",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "roberta-base-ekuni26-spy-seed-pool-gemma-40",
+    "alignment": "partial",
+    "mappingRationale": "The experiment evaluates a classification technique for assigning binary sensitivity labels to text.",
+    "studyId": "ekuni-et-al-2026-contrastive-pii-classifiers",
+    "citation": {
+      "locator": "Appendix C, Table 11, p. 4101",
+      "url": "https://aclanthology.org/2026.emnlp-industry.242.pdf#page=12"
+    },
+    "method": "Vary the labeled seed pool size before learning rubrics and synthesizing contrastive training data. Select the RoBERTa-base checkpoint on the validation set and evaluate on the held-out test set.",
+    "criteria": "Binary sensitive versus non-sensitive sentence classification, measured by macro F1 and Matthews correlation coefficient. Report the mean and sample standard deviation over three runs on the same held-out split. The study specifies no pass threshold.",
+    "outcome": "measured",
+    "result": "Macro F1 86.75% (SD 0.90 percentage points). Matthews correlation coefficient .737 (SD .018).",
+    "constraints": {
+      "Configuration": "RoBERTa Base. Gemma 4 26B A4B NVFP4 generator and 1,000 synthetic examples.",
+      "Scope": "1,000 held-out English sentences (500 per class) from the study’s processed, balanced SPY subset, with synthetic identifiers in legal and medical text."
+    },
+    "limitations": "The scores depend on each dataset’s binary labeling policy and hold-out split. The endpoint measures sentence sensitivity and does not evaluate typing or redacting exact spans."
+  },
+  {
+    "id": "roberta-base-ekuni26-spedac1-synthetic-count-500-k0866",
+    "title": "RoBERTa Base contrastive training on 500 synthetic examples on SPeDaC1",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "roberta-base-ekuni26-spedac1-synthetic-count-500",
+    "alignment": "partial",
+    "mappingRationale": "The experiment evaluates a classification technique for assigning binary sensitivity labels to text.",
+    "studyId": "ekuni-et-al-2026-contrastive-pii-classifiers",
+    "citation": {
+      "locator": "Appendix C, Table 11, p. 4101",
+      "url": "https://aclanthology.org/2026.emnlp-industry.242.pdf#page=12"
+    },
+    "method": "Train on the first indicated number of examples from one common generated sequence per seed pool. Select the RoBERTa-base checkpoint on the validation set and evaluate on the held-out test set.",
+    "criteria": "Binary sensitive versus non-sensitive sentence classification, measured by macro F1 and Matthews correlation coefficient. Report the mean and sample standard deviation over three runs on the same held-out split. The study specifies no pass threshold.",
+    "outcome": "measured",
+    "result": "Macro F1 85.17% (SD 4.05 percentage points). Matthews correlation coefficient .713 (SD .070).",
+    "constraints": {
+      "Configuration": "RoBERTa Base. Qwen3.5-9B generator and 25 rubrics.",
+      "Scope": "2,219 held-out English web-derived sentences (1,087 sensitive and 1,132 non-sensitive) from SPeDaC1."
+    },
+    "limitations": "The scores depend on each dataset’s binary labeling policy and hold-out split. The endpoint measures sentence sensitivity and does not evaluate typing or redacting exact spans."
+  },
+  {
+    "id": "roberta-base-ekuni26-spedac1-synthetic-count-1000-k0866",
+    "title": "RoBERTa Base contrastive training on 1,000 synthetic examples on SPeDaC1",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "roberta-base-ekuni26-spedac1-synthetic-count-1000",
+    "alignment": "partial",
+    "mappingRationale": "The experiment evaluates a classification technique for assigning binary sensitivity labels to text.",
+    "studyId": "ekuni-et-al-2026-contrastive-pii-classifiers",
+    "citation": {
+      "locator": "Appendix C, Table 11, p. 4101",
+      "url": "https://aclanthology.org/2026.emnlp-industry.242.pdf#page=12"
+    },
+    "method": "Train on the first indicated number of examples from one common generated sequence per seed pool. Select the RoBERTa-base checkpoint on the validation set and evaluate on the held-out test set.",
+    "criteria": "Binary sensitive versus non-sensitive sentence classification, measured by macro F1 and Matthews correlation coefficient. Report the mean and sample standard deviation over three runs on the same held-out split. The study specifies no pass threshold.",
+    "outcome": "measured",
+    "result": "Macro F1 84.63% (SD 2.70 percentage points). Matthews correlation coefficient .707 (SD .046).",
+    "constraints": {
+      "Configuration": "RoBERTa Base. Qwen3.5-9B generator and 25 rubrics.",
+      "Scope": "2,219 held-out English web-derived sentences (1,087 sensitive and 1,132 non-sensitive) from SPeDaC1."
+    },
+    "limitations": "The scores depend on each dataset’s binary labeling policy and hold-out split. The endpoint measures sentence sensitivity and does not evaluate typing or redacting exact spans."
+  },
+  {
+    "id": "roberta-base-ekuni26-spedac1-synthetic-count-3000-k0866",
+    "title": "RoBERTa Base contrastive training on 3,000 synthetic examples on SPeDaC1",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "roberta-base-ekuni26-spedac1-synthetic-count-3000",
+    "alignment": "partial",
+    "mappingRationale": "The experiment evaluates a classification technique for assigning binary sensitivity labels to text.",
+    "studyId": "ekuni-et-al-2026-contrastive-pii-classifiers",
+    "citation": {
+      "locator": "Appendix C, Table 11, p. 4101",
+      "url": "https://aclanthology.org/2026.emnlp-industry.242.pdf#page=12"
+    },
+    "method": "Train on the first indicated number of examples from one common generated sequence per seed pool. Select the RoBERTa-base checkpoint on the validation set and evaluate on the held-out test set.",
+    "criteria": "Binary sensitive versus non-sensitive sentence classification, measured by macro F1 and Matthews correlation coefficient. Report the mean and sample standard deviation over three runs on the same held-out split. The study specifies no pass threshold.",
+    "outcome": "measured",
+    "result": "Macro F1 78.89% (SD 3.80 percentage points). Matthews correlation coefficient .620 (SD .056).",
+    "constraints": {
+      "Configuration": "RoBERTa Base. Qwen3.5-9B generator and 25 rubrics.",
+      "Scope": "2,219 held-out English web-derived sentences (1,087 sensitive and 1,132 non-sensitive) from SPeDaC1."
+    },
+    "limitations": "The scores depend on each dataset’s binary labeling policy and hold-out split. The endpoint measures sentence sensitivity and does not evaluate typing or redacting exact spans."
+  },
+  {
+    "id": "roberta-base-ekuni26-spedac1-synthetic-count-4000-k0866",
+    "title": "RoBERTa Base contrastive training on 4,000 synthetic examples on SPeDaC1",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "roberta-base-ekuni26-spedac1-synthetic-count-4000",
+    "alignment": "partial",
+    "mappingRationale": "The experiment evaluates a classification technique for assigning binary sensitivity labels to text.",
+    "studyId": "ekuni-et-al-2026-contrastive-pii-classifiers",
+    "citation": {
+      "locator": "Appendix C, Table 11, p. 4101",
+      "url": "https://aclanthology.org/2026.emnlp-industry.242.pdf#page=12"
+    },
+    "method": "Train on the first indicated number of examples from one common generated sequence per seed pool. Select the RoBERTa-base checkpoint on the validation set and evaluate on the held-out test set.",
+    "criteria": "Binary sensitive versus non-sensitive sentence classification, measured by macro F1 and Matthews correlation coefficient. Report the mean and sample standard deviation over three runs on the same held-out split. The study specifies no pass threshold.",
+    "outcome": "measured",
+    "result": "Macro F1 79.12% (SD 5.84 percentage points). Matthews correlation coefficient .623 (SD .097).",
+    "constraints": {
+      "Configuration": "RoBERTa Base. Qwen3.5-9B generator and 25 rubrics.",
+      "Scope": "2,219 held-out English web-derived sentences (1,087 sensitive and 1,132 non-sensitive) from SPeDaC1."
+    },
+    "limitations": "The scores depend on each dataset’s binary labeling policy and hold-out split. The endpoint measures sentence sensitivity and does not evaluate typing or redacting exact spans."
+  },
+  {
+    "id": "roberta-base-ekuni26-spedac1-synthetic-count-5000-k0866",
+    "title": "RoBERTa Base contrastive training on 5,000 synthetic examples on SPeDaC1",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "roberta-base-ekuni26-spedac1-synthetic-count-5000",
+    "alignment": "partial",
+    "mappingRationale": "The experiment evaluates a classification technique for assigning binary sensitivity labels to text.",
+    "studyId": "ekuni-et-al-2026-contrastive-pii-classifiers",
+    "citation": {
+      "locator": "Appendix C, Table 11, p. 4101",
+      "url": "https://aclanthology.org/2026.emnlp-industry.242.pdf#page=12"
+    },
+    "method": "Train on the first indicated number of examples from one common generated sequence per seed pool. Select the RoBERTa-base checkpoint on the validation set and evaluate on the held-out test set.",
+    "criteria": "Binary sensitive versus non-sensitive sentence classification, measured by macro F1 and Matthews correlation coefficient. Report the mean and sample standard deviation over three runs on the same held-out split. The study specifies no pass threshold.",
+    "outcome": "measured",
+    "result": "Macro F1 80.65% (SD 1.96 percentage points). Matthews correlation coefficient .630 (SD .034).",
+    "constraints": {
+      "Configuration": "RoBERTa Base. Qwen3.5-9B generator and 25 rubrics.",
+      "Scope": "2,219 held-out English web-derived sentences (1,087 sensitive and 1,132 non-sensitive) from SPeDaC1."
+    },
+    "limitations": "The scores depend on each dataset’s binary labeling policy and hold-out split. The endpoint measures sentence sensitivity and does not evaluate typing or redacting exact spans."
+  },
+  {
+    "id": "roberta-base-ekuni26-spy-synthetic-count-500-k0866",
+    "title": "RoBERTa Base contrastive training on 500 synthetic examples on SPY",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "roberta-base-ekuni26-spy-synthetic-count-500",
+    "alignment": "partial",
+    "mappingRationale": "The experiment evaluates a classification technique for assigning binary sensitivity labels to text.",
+    "studyId": "ekuni-et-al-2026-contrastive-pii-classifiers",
+    "citation": {
+      "locator": "Appendix C, Table 11, p. 4101",
+      "url": "https://aclanthology.org/2026.emnlp-industry.242.pdf#page=12"
+    },
+    "method": "Train on the first indicated number of examples from one common generated sequence per seed pool. Select the RoBERTa-base checkpoint on the validation set and evaluate on the held-out test set.",
+    "criteria": "Binary sensitive versus non-sensitive sentence classification, measured by macro F1 and Matthews correlation coefficient. Report the mean and sample standard deviation over three runs on the same held-out split. The study specifies no pass threshold.",
+    "outcome": "measured",
+    "result": "Macro F1 80.63% (SD 3.78 percentage points). Matthews correlation coefficient .616 (SD .079).",
+    "constraints": {
+      "Configuration": "RoBERTa Base. Qwen3.5-9B generator and 25 rubrics.",
+      "Scope": "1,000 held-out English sentences (500 per class) from the study’s processed, balanced SPY subset, with synthetic identifiers in legal and medical text."
+    },
+    "limitations": "The scores depend on each dataset’s binary labeling policy and hold-out split. The endpoint measures sentence sensitivity and does not evaluate typing or redacting exact spans."
+  },
+  {
+    "id": "roberta-base-ekuni26-spy-synthetic-count-1000-k0866",
+    "title": "RoBERTa Base contrastive training on 1,000 synthetic examples on SPY",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "roberta-base-ekuni26-spy-synthetic-count-1000",
+    "alignment": "partial",
+    "mappingRationale": "The experiment evaluates a classification technique for assigning binary sensitivity labels to text.",
+    "studyId": "ekuni-et-al-2026-contrastive-pii-classifiers",
+    "citation": {
+      "locator": "Appendix C, Table 11, p. 4101",
+      "url": "https://aclanthology.org/2026.emnlp-industry.242.pdf#page=12"
+    },
+    "method": "Train on the first indicated number of examples from one common generated sequence per seed pool. Select the RoBERTa-base checkpoint on the validation set and evaluate on the held-out test set.",
+    "criteria": "Binary sensitive versus non-sensitive sentence classification, measured by macro F1 and Matthews correlation coefficient. Report the mean and sample standard deviation over three runs on the same held-out split. The study specifies no pass threshold.",
+    "outcome": "measured",
+    "result": "Macro F1 83.57% (SD 1.18 percentage points). Matthews correlation coefficient .681 (SD .022).",
+    "constraints": {
+      "Configuration": "RoBERTa Base. Qwen3.5-9B generator and 25 rubrics.",
+      "Scope": "1,000 held-out English sentences (500 per class) from the study’s processed, balanced SPY subset, with synthetic identifiers in legal and medical text."
+    },
+    "limitations": "The scores depend on each dataset’s binary labeling policy and hold-out split. The endpoint measures sentence sensitivity and does not evaluate typing or redacting exact spans."
+  },
+  {
+    "id": "roberta-base-ekuni26-spy-synthetic-count-3000-k0866",
+    "title": "RoBERTa Base contrastive training on 3,000 synthetic examples on SPY",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "roberta-base-ekuni26-spy-synthetic-count-3000",
+    "alignment": "partial",
+    "mappingRationale": "The experiment evaluates a classification technique for assigning binary sensitivity labels to text.",
+    "studyId": "ekuni-et-al-2026-contrastive-pii-classifiers",
+    "citation": {
+      "locator": "Appendix C, Table 11, p. 4101",
+      "url": "https://aclanthology.org/2026.emnlp-industry.242.pdf#page=12"
+    },
+    "method": "Train on the first indicated number of examples from one common generated sequence per seed pool. Select the RoBERTa-base checkpoint on the validation set and evaluate on the held-out test set.",
+    "criteria": "Binary sensitive versus non-sensitive sentence classification, measured by macro F1 and Matthews correlation coefficient. Report the mean and sample standard deviation over three runs on the same held-out split. The study specifies no pass threshold.",
+    "outcome": "measured",
+    "result": "Macro F1 84.59% (SD 1.89 percentage points). Matthews correlation coefficient .696 (SD .035).",
+    "constraints": {
+      "Configuration": "RoBERTa Base. Qwen3.5-9B generator and 25 rubrics.",
+      "Scope": "1,000 held-out English sentences (500 per class) from the study’s processed, balanced SPY subset, with synthetic identifiers in legal and medical text."
+    },
+    "limitations": "The scores depend on each dataset’s binary labeling policy and hold-out split. The endpoint measures sentence sensitivity and does not evaluate typing or redacting exact spans."
+  },
+  {
+    "id": "roberta-base-ekuni26-spy-synthetic-count-4000-k0866",
+    "title": "RoBERTa Base contrastive training on 4,000 synthetic examples on SPY",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "roberta-base-ekuni26-spy-synthetic-count-4000",
+    "alignment": "partial",
+    "mappingRationale": "The experiment evaluates a classification technique for assigning binary sensitivity labels to text.",
+    "studyId": "ekuni-et-al-2026-contrastive-pii-classifiers",
+    "citation": {
+      "locator": "Appendix C, Table 11, p. 4101",
+      "url": "https://aclanthology.org/2026.emnlp-industry.242.pdf#page=12"
+    },
+    "method": "Train on the first indicated number of examples from one common generated sequence per seed pool. Select the RoBERTa-base checkpoint on the validation set and evaluate on the held-out test set.",
+    "criteria": "Binary sensitive versus non-sensitive sentence classification, measured by macro F1 and Matthews correlation coefficient. Report the mean and sample standard deviation over three runs on the same held-out split. The study specifies no pass threshold.",
+    "outcome": "measured",
+    "result": "Macro F1 84.81% (SD 2.82 percentage points). Matthews correlation coefficient .698 (SD .055).",
+    "constraints": {
+      "Configuration": "RoBERTa Base. Qwen3.5-9B generator and 25 rubrics.",
+      "Scope": "1,000 held-out English sentences (500 per class) from the study’s processed, balanced SPY subset, with synthetic identifiers in legal and medical text."
+    },
+    "limitations": "The scores depend on each dataset’s binary labeling policy and hold-out split. The endpoint measures sentence sensitivity and does not evaluate typing or redacting exact spans."
+  },
+  {
+    "id": "roberta-base-ekuni26-spy-synthetic-count-5000-k0866",
+    "title": "RoBERTa Base contrastive training on 5,000 synthetic examples on SPY",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "roberta-base-ekuni26-spy-synthetic-count-5000",
+    "alignment": "partial",
+    "mappingRationale": "The experiment evaluates a classification technique for assigning binary sensitivity labels to text.",
+    "studyId": "ekuni-et-al-2026-contrastive-pii-classifiers",
+    "citation": {
+      "locator": "Appendix C, Table 11, p. 4101",
+      "url": "https://aclanthology.org/2026.emnlp-industry.242.pdf#page=12"
+    },
+    "method": "Train on the first indicated number of examples from one common generated sequence per seed pool. Select the RoBERTa-base checkpoint on the validation set and evaluate on the held-out test set.",
+    "criteria": "Binary sensitive versus non-sensitive sentence classification, measured by macro F1 and Matthews correlation coefficient. Report the mean and sample standard deviation over three runs on the same held-out split. The study specifies no pass threshold.",
+    "outcome": "measured",
+    "result": "Macro F1 83.07% (SD 2.31 percentage points). Matthews correlation coefficient .664 (SD .042).",
+    "constraints": {
+      "Configuration": "RoBERTa Base. Qwen3.5-9B generator and 25 rubrics.",
+      "Scope": "1,000 held-out English sentences (500 per class) from the study’s processed, balanced SPY subset, with synthetic identifiers in legal and medical text."
+    },
+    "limitations": "The scores depend on each dataset’s binary labeling policy and hold-out split. The endpoint measures sentence sensitivity and does not evaluate typing or redacting exact spans."
+  },
+  {
+    "id": "roberta-base-ekuni26-spedac1-duplicate-seed-pool-4-k0866",
+    "title": "RoBERTa Base training with 4 duplicated seeds on SPeDaC1",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "roberta-base-ekuni26-spedac1-duplicate-seed-pool-4",
+    "alignment": "partial",
+    "mappingRationale": "The experiment evaluates a classification technique for assigning binary sensitivity labels to text.",
+    "studyId": "ekuni-et-al-2026-contrastive-pii-classifiers",
+    "citation": {
+      "locator": "Section 5.2, Table 5, p. 4095",
+      "url": "https://aclanthology.org/2026.emnlp-industry.242.pdf#page=6"
+    },
+    "method": "Vary the labeled seed pool size and duplicate its sentences to train a balanced text classifier. Select the RoBERTa-base checkpoint on the validation set and evaluate on the held-out test set.",
+    "criteria": "Binary sensitive versus non-sensitive sentence classification, measured by macro F1. Report the mean and sample standard deviation over three runs on the same held-out split. The study specifies no pass threshold.",
+    "outcome": "measured",
+    "result": "Macro F1 62.25% (SD 4.27 percentage points).",
+    "constraints": {
+      "Configuration": "RoBERTa Base. No synthetic generator. The training set contains 1,000 examples.",
+      "Scope": "2,219 held-out English web-derived sentences (1,087 sensitive and 1,132 non-sensitive) from SPeDaC1."
+    },
+    "limitations": "The scores depend on each dataset’s binary labeling policy and hold-out split. The endpoint measures sentence sensitivity and does not evaluate typing or redacting exact spans."
+  },
+  {
+    "id": "roberta-base-ekuni26-spedac1-duplicate-seed-pool-10-k0866",
+    "title": "RoBERTa Base training with 10 duplicated seeds on SPeDaC1",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "roberta-base-ekuni26-spedac1-duplicate-seed-pool-10",
+    "alignment": "partial",
+    "mappingRationale": "The experiment evaluates a classification technique for assigning binary sensitivity labels to text.",
+    "studyId": "ekuni-et-al-2026-contrastive-pii-classifiers",
+    "citation": {
+      "locator": "Section 5.2, Table 5, p. 4095",
+      "url": "https://aclanthology.org/2026.emnlp-industry.242.pdf#page=6"
+    },
+    "method": "Vary the labeled seed pool size and duplicate its sentences to train a balanced text classifier. Select the RoBERTa-base checkpoint on the validation set and evaluate on the held-out test set.",
+    "criteria": "Binary sensitive versus non-sensitive sentence classification, measured by macro F1. Report the mean and sample standard deviation over three runs on the same held-out split. The study specifies no pass threshold.",
+    "outcome": "measured",
+    "result": "Macro F1 70.69% (SD 4.77 percentage points).",
+    "constraints": {
+      "Configuration": "RoBERTa Base. No synthetic generator. The training set contains 1,000 examples.",
+      "Scope": "2,219 held-out English web-derived sentences (1,087 sensitive and 1,132 non-sensitive) from SPeDaC1."
+    },
+    "limitations": "The scores depend on each dataset’s binary labeling policy and hold-out split. The endpoint measures sentence sensitivity and does not evaluate typing or redacting exact spans."
+  },
+  {
+    "id": "roberta-base-ekuni26-spedac1-duplicate-seed-pool-20-k0866",
+    "title": "RoBERTa Base training with 20 duplicated seeds on SPeDaC1",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "roberta-base-ekuni26-spedac1-duplicate-seed-pool-20",
+    "alignment": "partial",
+    "mappingRationale": "The experiment evaluates a classification technique for assigning binary sensitivity labels to text.",
+    "studyId": "ekuni-et-al-2026-contrastive-pii-classifiers",
+    "citation": {
+      "locator": "Section 5.2, Table 5, p. 4095",
+      "url": "https://aclanthology.org/2026.emnlp-industry.242.pdf#page=6"
+    },
+    "method": "Vary the labeled seed pool size and duplicate its sentences to train a balanced text classifier. Select the RoBERTa-base checkpoint on the validation set and evaluate on the held-out test set.",
+    "criteria": "Binary sensitive versus non-sensitive sentence classification, measured by macro F1. Report the mean and sample standard deviation over three runs on the same held-out split. The study specifies no pass threshold.",
+    "outcome": "measured",
+    "result": "Macro F1 82.86% (SD 0.64 percentage points).",
+    "constraints": {
+      "Configuration": "RoBERTa Base. No synthetic generator. The training set contains 1,000 examples.",
+      "Scope": "2,219 held-out English web-derived sentences (1,087 sensitive and 1,132 non-sensitive) from SPeDaC1."
+    },
+    "limitations": "The scores depend on each dataset’s binary labeling policy and hold-out split. The endpoint measures sentence sensitivity and does not evaluate typing or redacting exact spans."
+  },
+  {
+    "id": "roberta-base-ekuni26-spedac1-duplicate-seed-pool-40-k0866",
+    "title": "RoBERTa Base training with 40 duplicated seeds on SPeDaC1",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "roberta-base-ekuni26-spedac1-duplicate-seed-pool-40",
+    "alignment": "partial",
+    "mappingRationale": "The experiment evaluates a classification technique for assigning binary sensitivity labels to text.",
+    "studyId": "ekuni-et-al-2026-contrastive-pii-classifiers",
+    "citation": {
+      "locator": "Section 5.2, Table 5, p. 4095",
+      "url": "https://aclanthology.org/2026.emnlp-industry.242.pdf#page=6"
+    },
+    "method": "Vary the labeled seed pool size and duplicate its sentences to train a balanced text classifier. Select the RoBERTa-base checkpoint on the validation set and evaluate on the held-out test set.",
+    "criteria": "Binary sensitive versus non-sensitive sentence classification, measured by macro F1. Report the mean and sample standard deviation over three runs on the same held-out split. The study specifies no pass threshold.",
+    "outcome": "measured",
+    "result": "Macro F1 86.29% (SD 3.14 percentage points).",
+    "constraints": {
+      "Configuration": "RoBERTa Base. No synthetic generator. The training set contains 1,000 examples.",
+      "Scope": "2,219 held-out English web-derived sentences (1,087 sensitive and 1,132 non-sensitive) from SPeDaC1."
+    },
+    "limitations": "The scores depend on each dataset’s binary labeling policy and hold-out split. The endpoint measures sentence sensitivity and does not evaluate typing or redacting exact spans."
+  },
+  {
+    "id": "roberta-base-ekuni26-spy-duplicate-seed-pool-4-k0866",
+    "title": "RoBERTa Base training with 4 duplicated seeds on SPY",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "roberta-base-ekuni26-spy-duplicate-seed-pool-4",
+    "alignment": "partial",
+    "mappingRationale": "The experiment evaluates a classification technique for assigning binary sensitivity labels to text.",
+    "studyId": "ekuni-et-al-2026-contrastive-pii-classifiers",
+    "citation": {
+      "locator": "Section 5.2, Table 5, p. 4095",
+      "url": "https://aclanthology.org/2026.emnlp-industry.242.pdf#page=6"
+    },
+    "method": "Vary the labeled seed pool size and duplicate its sentences to train a balanced text classifier. Select the RoBERTa-base checkpoint on the validation set and evaluate on the held-out test set.",
+    "criteria": "Binary sensitive versus non-sensitive sentence classification, measured by macro F1. Report the mean and sample standard deviation over three runs on the same held-out split. The study specifies no pass threshold.",
+    "outcome": "measured",
+    "result": "Macro F1 65.47% (SD 11.67 percentage points).",
+    "constraints": {
+      "Configuration": "RoBERTa Base. No synthetic generator. The training set contains 1,000 examples.",
+      "Scope": "1,000 held-out English sentences (500 per class) from the study’s processed, balanced SPY subset, with synthetic identifiers in legal and medical text."
+    },
+    "limitations": "The scores depend on each dataset’s binary labeling policy and hold-out split. The endpoint measures sentence sensitivity and does not evaluate typing or redacting exact spans."
+  },
+  {
+    "id": "roberta-base-ekuni26-spy-duplicate-seed-pool-10-k0866",
+    "title": "RoBERTa Base training with 10 duplicated seeds on SPY",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "roberta-base-ekuni26-spy-duplicate-seed-pool-10",
+    "alignment": "partial",
+    "mappingRationale": "The experiment evaluates a classification technique for assigning binary sensitivity labels to text.",
+    "studyId": "ekuni-et-al-2026-contrastive-pii-classifiers",
+    "citation": {
+      "locator": "Section 5.2, Table 5, p. 4095",
+      "url": "https://aclanthology.org/2026.emnlp-industry.242.pdf#page=6"
+    },
+    "method": "Vary the labeled seed pool size and duplicate its sentences to train a balanced text classifier. Select the RoBERTa-base checkpoint on the validation set and evaluate on the held-out test set.",
+    "criteria": "Binary sensitive versus non-sensitive sentence classification, measured by macro F1. Report the mean and sample standard deviation over three runs on the same held-out split. The study specifies no pass threshold.",
+    "outcome": "measured",
+    "result": "Macro F1 67.76% (SD 4.79 percentage points).",
+    "constraints": {
+      "Configuration": "RoBERTa Base. No synthetic generator. The training set contains 1,000 examples.",
+      "Scope": "1,000 held-out English sentences (500 per class) from the study’s processed, balanced SPY subset, with synthetic identifiers in legal and medical text."
+    },
+    "limitations": "The scores depend on each dataset’s binary labeling policy and hold-out split. The endpoint measures sentence sensitivity and does not evaluate typing or redacting exact spans."
+  },
+  {
+    "id": "roberta-base-ekuni26-spy-duplicate-seed-pool-20-k0866",
+    "title": "RoBERTa Base training with 20 duplicated seeds on SPY",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "roberta-base-ekuni26-spy-duplicate-seed-pool-20",
+    "alignment": "partial",
+    "mappingRationale": "The experiment evaluates a classification technique for assigning binary sensitivity labels to text.",
+    "studyId": "ekuni-et-al-2026-contrastive-pii-classifiers",
+    "citation": {
+      "locator": "Section 5.2, Table 5, p. 4095",
+      "url": "https://aclanthology.org/2026.emnlp-industry.242.pdf#page=6"
+    },
+    "method": "Vary the labeled seed pool size and duplicate its sentences to train a balanced text classifier. Select the RoBERTa-base checkpoint on the validation set and evaluate on the held-out test set.",
+    "criteria": "Binary sensitive versus non-sensitive sentence classification, measured by macro F1. Report the mean and sample standard deviation over three runs on the same held-out split. The study specifies no pass threshold.",
+    "outcome": "measured",
+    "result": "Macro F1 70.75% (SD 4.30 percentage points).",
+    "constraints": {
+      "Configuration": "RoBERTa Base. No synthetic generator. The training set contains 1,000 examples.",
+      "Scope": "1,000 held-out English sentences (500 per class) from the study’s processed, balanced SPY subset, with synthetic identifiers in legal and medical text."
+    },
+    "limitations": "The scores depend on each dataset’s binary labeling policy and hold-out split. The endpoint measures sentence sensitivity and does not evaluate typing or redacting exact spans."
+  },
+  {
+    "id": "roberta-base-ekuni26-spy-duplicate-seed-pool-40-k0866",
+    "title": "RoBERTa Base training with 40 duplicated seeds on SPY",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "roberta-base-ekuni26-spy-duplicate-seed-pool-40",
+    "alignment": "partial",
+    "mappingRationale": "The experiment evaluates a classification technique for assigning binary sensitivity labels to text.",
+    "studyId": "ekuni-et-al-2026-contrastive-pii-classifiers",
+    "citation": {
+      "locator": "Section 5.2, Table 5, p. 4095",
+      "url": "https://aclanthology.org/2026.emnlp-industry.242.pdf#page=6"
+    },
+    "method": "Vary the labeled seed pool size and duplicate its sentences to train a balanced text classifier. Select the RoBERTa-base checkpoint on the validation set and evaluate on the held-out test set.",
+    "criteria": "Binary sensitive versus non-sensitive sentence classification, measured by macro F1. Report the mean and sample standard deviation over three runs on the same held-out split. The study specifies no pass threshold.",
+    "outcome": "measured",
+    "result": "Macro F1 81.30% (SD 3.99 percentage points).",
+    "constraints": {
+      "Configuration": "RoBERTa Base. No synthetic generator. The training set contains 1,000 examples.",
+      "Scope": "1,000 held-out English sentences (500 per class) from the study’s processed, balanced SPY subset, with synthetic identifiers in legal and medical text."
+    },
+    "limitations": "The scores depend on each dataset’s binary labeling policy and hold-out split. The endpoint measures sentence sensitivity and does not evaluate typing or redacting exact spans."
+  },
+  {
+    "id": "ekuni-tfidf-linear-svm-ekuni26-spedac1-self-instruct-qwen-k0866",
+    "title": "Ekuni et al. TF-IDF and linear SVM Self-Instruct-style synthetic training using Qwen3.5-9B on SPeDaC1",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "ekuni-tfidf-linear-svm-ekuni26-spedac1-self-instruct-qwen",
+    "alignment": "partial",
+    "mappingRationale": "The experiment evaluates a classification technique for assigning binary sensitivity labels to text.",
+    "studyId": "ekuni-et-al-2026-contrastive-pii-classifiers",
+    "citation": {
+      "locator": "Appendix B, Table 8, p. 4100",
+      "url": "https://aclanthology.org/2026.emnlp-industry.242.pdf#page=11"
+    },
+    "method": "Generate individual labeled training sentences from a diverse set of instructions seeded by human-written privacy instructions. The prompts use the original ten labeled examples. Train a linear support vector machine on the resulting text features.",
+    "criteria": "Binary sensitive versus non-sensitive sentence classification, measured by macro F1 and Matthews correlation coefficient. Report the mean and sample standard deviation over three runs on the same held-out split. The study specifies no pass threshold.",
+    "outcome": "measured",
+    "result": "Macro F1 .735 (SD .021). Matthews correlation coefficient .487 (SD .030).",
+    "constraints": {
+      "Configuration": "Ekuni et al. TF-IDF and linear SVM. Fixed word and character TF-IDF, linear SVM with C=1 and balanced class weights. Generator: Qwen3.5-9B.",
+      "Scope": "2,219 held-out English web-derived sentences (1,087 sensitive and 1,132 non-sensitive) from SPeDaC1."
+    },
+    "limitations": "The scores depend on each dataset’s binary labeling policy and hold-out split. The endpoint measures sentence sensitivity and does not evaluate typing or redacting exact spans."
+  },
+  {
+    "id": "ekuni-tfidf-linear-svm-ekuni26-spedac1-contrastive-qwen-k0866",
+    "title": "Ekuni et al. TF-IDF and linear SVM rubric-guided contrastive training using Qwen3.5-9B on SPeDaC1",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "ekuni-tfidf-linear-svm-ekuni26-spedac1-contrastive-qwen",
+    "alignment": "partial",
+    "mappingRationale": "The experiment evaluates a classification technique for assigning binary sensitivity labels to text.",
+    "studyId": "ekuni-et-al-2026-contrastive-pii-classifiers",
+    "citation": {
+      "locator": "Appendix B, Table 8, p. 4100",
+      "url": "https://aclanthology.org/2026.emnlp-industry.242.pdf#page=11"
+    },
+    "method": "Induce classification rubrics from seeds, generate paired sensitive and non-sensitive sentences, verify the pairs, and remove duplicates before classifier training. Train a linear support vector machine on the resulting text features.",
+    "criteria": "Binary sensitive versus non-sensitive sentence classification, measured by macro F1 and Matthews correlation coefficient. Report the mean and sample standard deviation over three runs on the same held-out split. The study specifies no pass threshold.",
+    "outcome": "measured",
+    "result": "Macro F1 .729 (SD .041). Matthews correlation coefficient .517 (SD .057). The paired macro-F1 change versus Self-Instruct-style has a 95% CI of [−.045, .026] on the 0–1 scale.",
+    "constraints": {
+      "Configuration": "Ekuni et al. TF-IDF and linear SVM. Fixed word and character TF-IDF, linear SVM with C=1 and balanced class weights. Generator: Qwen3.5-9B.",
+      "Scope": "2,219 held-out English web-derived sentences (1,087 sensitive and 1,132 non-sensitive) from SPeDaC1."
+    },
+    "limitations": "The scores depend on each dataset’s binary labeling policy and hold-out split. The endpoint measures sentence sensitivity and does not evaluate typing or redacting exact spans."
+  },
+  {
+    "id": "ekuni-tfidf-linear-svm-ekuni26-spy-self-instruct-qwen-k0866",
+    "title": "Ekuni et al. TF-IDF and linear SVM Self-Instruct-style synthetic training using Qwen3.5-9B on SPY",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "ekuni-tfidf-linear-svm-ekuni26-spy-self-instruct-qwen",
+    "alignment": "partial",
+    "mappingRationale": "The experiment evaluates a classification technique for assigning binary sensitivity labels to text.",
+    "studyId": "ekuni-et-al-2026-contrastive-pii-classifiers",
+    "citation": {
+      "locator": "Appendix B, Table 8, p. 4100",
+      "url": "https://aclanthology.org/2026.emnlp-industry.242.pdf#page=11"
+    },
+    "method": "Generate individual labeled training sentences from a diverse set of instructions seeded by human-written privacy instructions. The prompts use the original ten labeled examples. Train a linear support vector machine on the resulting text features.",
+    "criteria": "Binary sensitive versus non-sensitive sentence classification, measured by macro F1 and Matthews correlation coefficient. Report the mean and sample standard deviation over three runs on the same held-out split. The study specifies no pass threshold.",
+    "outcome": "measured",
+    "result": "Macro F1 .619 (SD .032). Matthews correlation coefficient .265 (SD .078).",
+    "constraints": {
+      "Configuration": "Ekuni et al. TF-IDF and linear SVM. Fixed word and character TF-IDF, linear SVM with C=1 and balanced class weights. Generator: Qwen3.5-9B.",
+      "Scope": "1,000 held-out English sentences (500 per class) from the study’s processed, balanced SPY subset, with synthetic identifiers in legal and medical text."
+    },
+    "limitations": "The scores depend on each dataset’s binary labeling policy and hold-out split. The endpoint measures sentence sensitivity and does not evaluate typing or redacting exact spans."
+  },
+  {
+    "id": "ekuni-tfidf-linear-svm-ekuni26-spy-contrastive-qwen-k0866",
+    "title": "Ekuni et al. TF-IDF and linear SVM rubric-guided contrastive training using Qwen3.5-9B on SPY",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "ekuni-tfidf-linear-svm-ekuni26-spy-contrastive-qwen",
+    "alignment": "partial",
+    "mappingRationale": "The experiment evaluates a classification technique for assigning binary sensitivity labels to text.",
+    "studyId": "ekuni-et-al-2026-contrastive-pii-classifiers",
+    "citation": {
+      "locator": "Appendix B, Table 8, p. 4100",
+      "url": "https://aclanthology.org/2026.emnlp-industry.242.pdf#page=11"
+    },
+    "method": "Induce classification rubrics from seeds, generate paired sensitive and non-sensitive sentences, verify the pairs, and remove duplicates before classifier training. Train a linear support vector machine on the resulting text features.",
+    "criteria": "Binary sensitive versus non-sensitive sentence classification, measured by macro F1 and Matthews correlation coefficient. Report the mean and sample standard deviation over three runs on the same held-out split. The study specifies no pass threshold.",
+    "outcome": "measured",
+    "result": "Macro F1 .663 (SD .036). Matthews correlation coefficient .361 (SD .065). The paired macro-F1 change versus Self-Instruct-style has a 95% CI of [.016, .072] on the 0–1 scale.",
+    "constraints": {
+      "Configuration": "Ekuni et al. TF-IDF and linear SVM. Fixed word and character TF-IDF, linear SVM with C=1 and balanced class weights. Generator: Qwen3.5-9B.",
+      "Scope": "1,000 held-out English sentences (500 per class) from the study’s processed, balanced SPY subset, with synthetic identifiers in legal and medical text."
+    },
+    "limitations": "The scores depend on each dataset’s binary labeling policy and hold-out split. The endpoint measures sentence sensitivity and does not evaluate typing or redacting exact spans."
+  },
+  {
+    "id": "ekuni-tfidf-linear-svm-ekuni26-spedac1-self-instruct-gemma-k0866",
+    "title": "Ekuni et al. TF-IDF and linear SVM Self-Instruct-style synthetic training using Gemma 4 26B A4B NVFP4 on SPeDaC1",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "ekuni-tfidf-linear-svm-ekuni26-spedac1-self-instruct-gemma",
+    "alignment": "partial",
+    "mappingRationale": "The experiment evaluates a classification technique for assigning binary sensitivity labels to text.",
+    "studyId": "ekuni-et-al-2026-contrastive-pii-classifiers",
+    "citation": {
+      "locator": "Appendix B, Table 8, p. 4100",
+      "url": "https://aclanthology.org/2026.emnlp-industry.242.pdf#page=11"
+    },
+    "method": "Generate individual labeled training sentences from a diverse set of instructions seeded by human-written privacy instructions. The prompts use the original ten labeled examples. Train a linear support vector machine on the resulting text features.",
+    "criteria": "Binary sensitive versus non-sensitive sentence classification, measured by macro F1 and Matthews correlation coefficient. Report the mean and sample standard deviation over three runs on the same held-out split. The study specifies no pass threshold.",
+    "outcome": "measured",
+    "result": "Macro F1 .710 (SD .030). Matthews correlation coefficient .464 (SD .032).",
+    "constraints": {
+      "Configuration": "Ekuni et al. TF-IDF and linear SVM. Fixed word and character TF-IDF, linear SVM with C=1 and balanced class weights. Generator: Gemma 4 26B A4B NVFP4.",
+      "Scope": "2,219 held-out English web-derived sentences (1,087 sensitive and 1,132 non-sensitive) from SPeDaC1."
+    },
+    "limitations": "The scores depend on each dataset’s binary labeling policy and hold-out split. The endpoint measures sentence sensitivity and does not evaluate typing or redacting exact spans."
+  },
+  {
+    "id": "ekuni-tfidf-linear-svm-ekuni26-spedac1-contrastive-gemma-k0866",
+    "title": "Ekuni et al. TF-IDF and linear SVM rubric-guided contrastive training using Gemma 4 26B A4B NVFP4 on SPeDaC1",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "ekuni-tfidf-linear-svm-ekuni26-spedac1-contrastive-gemma",
+    "alignment": "partial",
+    "mappingRationale": "The experiment evaluates a classification technique for assigning binary sensitivity labels to text.",
+    "studyId": "ekuni-et-al-2026-contrastive-pii-classifiers",
+    "citation": {
+      "locator": "Appendix B, Table 8, p. 4100",
+      "url": "https://aclanthology.org/2026.emnlp-industry.242.pdf#page=11"
+    },
+    "method": "Induce classification rubrics from seeds, generate paired sensitive and non-sensitive sentences, verify the pairs, and remove duplicates before classifier training. Train a linear support vector machine on the resulting text features.",
+    "criteria": "Binary sensitive versus non-sensitive sentence classification, measured by macro F1 and Matthews correlation coefficient. Report the mean and sample standard deviation over three runs on the same held-out split. The study specifies no pass threshold.",
+    "outcome": "measured",
+    "result": "Macro F1 .770 (SD .019). Matthews correlation coefficient .571 (SD .026). The paired macro-F1 change versus Self-Instruct-style has a 95% CI of [.027, .098] on the 0–1 scale.",
+    "constraints": {
+      "Configuration": "Ekuni et al. TF-IDF and linear SVM. Fixed word and character TF-IDF, linear SVM with C=1 and balanced class weights. Generator: Gemma 4 26B A4B NVFP4.",
+      "Scope": "2,219 held-out English web-derived sentences (1,087 sensitive and 1,132 non-sensitive) from SPeDaC1."
+    },
+    "limitations": "The scores depend on each dataset’s binary labeling policy and hold-out split. The endpoint measures sentence sensitivity and does not evaluate typing or redacting exact spans."
+  },
+  {
+    "id": "ekuni-tfidf-linear-svm-ekuni26-spy-self-instruct-gemma-k0866",
+    "title": "Ekuni et al. TF-IDF and linear SVM Self-Instruct-style synthetic training using Gemma 4 26B A4B NVFP4 on SPY",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "ekuni-tfidf-linear-svm-ekuni26-spy-self-instruct-gemma",
+    "alignment": "partial",
+    "mappingRationale": "The experiment evaluates a classification technique for assigning binary sensitivity labels to text.",
+    "studyId": "ekuni-et-al-2026-contrastive-pii-classifiers",
+    "citation": {
+      "locator": "Appendix B, Table 8, p. 4100",
+      "url": "https://aclanthology.org/2026.emnlp-industry.242.pdf#page=11"
+    },
+    "method": "Generate individual labeled training sentences from a diverse set of instructions seeded by human-written privacy instructions. The prompts use the original ten labeled examples. Train a linear support vector machine on the resulting text features.",
+    "criteria": "Binary sensitive versus non-sensitive sentence classification, measured by macro F1 and Matthews correlation coefficient. Report the mean and sample standard deviation over three runs on the same held-out split. The study specifies no pass threshold.",
+    "outcome": "measured",
+    "result": "Macro F1 .661 (SD .044). Matthews correlation coefficient .328 (SD .091).",
+    "constraints": {
+      "Configuration": "Ekuni et al. TF-IDF and linear SVM. Fixed word and character TF-IDF, linear SVM with C=1 and balanced class weights. Generator: Gemma 4 26B A4B NVFP4.",
+      "Scope": "1,000 held-out English sentences (500 per class) from the study’s processed, balanced SPY subset, with synthetic identifiers in legal and medical text."
+    },
+    "limitations": "The scores depend on each dataset’s binary labeling policy and hold-out split. The endpoint measures sentence sensitivity and does not evaluate typing or redacting exact spans."
+  },
+  {
+    "id": "ekuni-tfidf-linear-svm-ekuni26-spy-contrastive-gemma-k0866",
+    "title": "Ekuni et al. TF-IDF and linear SVM rubric-guided contrastive training using Gemma 4 26B A4B NVFP4 on SPY",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "ekuni-tfidf-linear-svm-ekuni26-spy-contrastive-gemma",
+    "alignment": "partial",
+    "mappingRationale": "The experiment evaluates a classification technique for assigning binary sensitivity labels to text.",
+    "studyId": "ekuni-et-al-2026-contrastive-pii-classifiers",
+    "citation": {
+      "locator": "Appendix B, Table 8, p. 4100",
+      "url": "https://aclanthology.org/2026.emnlp-industry.242.pdf#page=11"
+    },
+    "method": "Induce classification rubrics from seeds, generate paired sensitive and non-sensitive sentences, verify the pairs, and remove duplicates before classifier training. Train a linear support vector machine on the resulting text features.",
+    "criteria": "Binary sensitive versus non-sensitive sentence classification, measured by macro F1 and Matthews correlation coefficient. Report the mean and sample standard deviation over three runs on the same held-out split. The study specifies no pass threshold.",
+    "outcome": "measured",
+    "result": "Macro F1 .643 (SD .031). Matthews correlation coefficient .350 (SD .032). The paired macro-F1 change versus Self-Instruct-style has a 95% CI of [−.051, .014] on the 0–1 scale.",
+    "constraints": {
+      "Configuration": "Ekuni et al. TF-IDF and linear SVM. Fixed word and character TF-IDF, linear SVM with C=1 and balanced class weights. Generator: Gemma 4 26B A4B NVFP4.",
+      "Scope": "1,000 held-out English sentences (500 per class) from the study’s processed, balanced SPY subset, with synthetic identifiers in legal and medical text."
+    },
+    "limitations": "The scores depend on each dataset’s binary labeling policy and hold-out split. The endpoint measures sentence sensitivity and does not evaluate typing or redacting exact spans."
+  },
+  {
+    "id": "ekuni-tfidf-linear-svm-ekuni26-spedac1-official-train-k0866",
+    "title": "Ekuni et al. TF-IDF and linear SVM official labeled training split on SPeDaC1",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "ekuni-tfidf-linear-svm-ekuni26-spedac1-official-train",
+    "alignment": "partial",
+    "mappingRationale": "The experiment evaluates a classification technique for assigning binary sensitivity labels to text.",
+    "studyId": "ekuni-et-al-2026-contrastive-pii-classifiers",
+    "citation": {
+      "locator": "Appendix B, additional baseline checks, p. 4099",
+      "url": "https://aclanthology.org/2026.emnlp-industry.242.pdf#page=10"
+    },
+    "method": "Train the same fixed TF-IDF and linear SVM pipeline on the complete official training split.",
+    "criteria": "Binary sensitive versus non-sensitive sentence classification, measured by macro F1. Report the published point estimate on the held-out split. The study specifies no pass threshold.",
+    "outcome": "measured",
+    "result": "Macro F1 0.958.",
+    "constraints": {
+      "Configuration": "Ekuni et al. TF-IDF and linear SVM. Fixed TF-IDF and balanced linear SVM using the official labeled training data.",
+      "Scope": "2,219 held-out English web-derived sentences (1,087 sensitive and 1,132 non-sensitive) from SPeDaC1."
+    },
+    "limitations": "The scores depend on each dataset’s binary labeling policy and hold-out split. The endpoint measures sentence sensitivity and does not evaluate typing or redacting exact spans."
+  },
+  {
+    "id": "microsoft-presidio-ekuni26-spedac1-pretrained-sensitive-label-k0866",
+    "title": "Microsoft Presidio entity-triggered sensitivity classification on SPeDaC1",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "microsoft-presidio-ekuni26-spedac1-pretrained-sensitive-label",
+    "alignment": "partial",
+    "mappingRationale": "The experiment evaluates a classification technique for assigning binary sensitivity labels to text.",
+    "studyId": "ekuni-et-al-2026-contrastive-pii-classifiers",
+    "citation": {
+      "locator": "Appendix B, additional baseline checks, p. 4099",
+      "url": "https://aclanthology.org/2026.emnlp-industry.242.pdf#page=10"
+    },
+    "method": "Run Presidio on sentence text and label the sentence sensitive if any detected entity meets the confidence threshold.",
+    "criteria": "Binary sensitive versus non-sensitive sentence classification, measured by macro F1 and Matthews correlation coefficient. Report the published point estimate on the held-out split. The study specifies no pass threshold.",
+    "outcome": "measured",
+    "result": "Macro F1 .510. Matthews correlation coefficient .025.",
+    "constraints": {
+      "Configuration": "Microsoft Presidio. Presidio with a spaCy backend and confidence threshold 0.5. Versions are undisclosed.",
+      "Scope": "2,219 held-out English web-derived sentences (1,087 sensitive and 1,132 non-sensitive) from SPeDaC1."
+    },
+    "limitations": "The scores depend on each dataset’s binary labeling policy and hold-out split. The endpoint measures sentence sensitivity and does not evaluate typing or redacting exact spans."
+  },
+  {
+    "id": "ekuni-tfidf-linear-svm-ekuni26-spy-official-train-k0866",
+    "title": "Ekuni et al. TF-IDF and linear SVM official labeled training split on SPY",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "ekuni-tfidf-linear-svm-ekuni26-spy-official-train",
+    "alignment": "partial",
+    "mappingRationale": "The experiment evaluates a classification technique for assigning binary sensitivity labels to text.",
+    "studyId": "ekuni-et-al-2026-contrastive-pii-classifiers",
+    "citation": {
+      "locator": "Appendix B, additional baseline checks, p. 4099",
+      "url": "https://aclanthology.org/2026.emnlp-industry.242.pdf#page=10"
+    },
+    "method": "Train the same fixed TF-IDF and linear SVM pipeline on the complete official training split.",
+    "criteria": "Binary sensitive versus non-sensitive sentence classification, measured by macro F1. Report the published point estimate on the held-out split. The study specifies no pass threshold.",
+    "outcome": "measured",
+    "result": "Macro F1 0.932.",
+    "constraints": {
+      "Configuration": "Ekuni et al. TF-IDF and linear SVM. Fixed TF-IDF and balanced linear SVM using the official labeled training data.",
+      "Scope": "1,000 held-out English sentences (500 per class) from the study’s processed, balanced SPY subset, with synthetic identifiers in legal and medical text."
+    },
+    "limitations": "The scores depend on each dataset’s binary labeling policy and hold-out split. The endpoint measures sentence sensitivity and does not evaluate typing or redacting exact spans."
+  },
+  {
+    "id": "microsoft-presidio-ekuni26-spy-pretrained-sensitive-label-k0866",
+    "title": "Microsoft Presidio entity-triggered sensitivity classification on SPY",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "microsoft-presidio-ekuni26-spy-pretrained-sensitive-label",
+    "alignment": "partial",
+    "mappingRationale": "The experiment evaluates a classification technique for assigning binary sensitivity labels to text.",
+    "studyId": "ekuni-et-al-2026-contrastive-pii-classifiers",
+    "citation": {
+      "locator": "Appendix B, additional baseline checks, p. 4099",
+      "url": "https://aclanthology.org/2026.emnlp-industry.242.pdf#page=10"
+    },
+    "method": "Run Presidio on sentence text and label the sentence sensitive if any detected entity meets the confidence threshold.",
+    "criteria": "Binary sensitive versus non-sensitive sentence classification, measured by macro F1 and Matthews correlation coefficient. Report the published point estimate on the held-out split. The study specifies no pass threshold.",
+    "outcome": "measured",
+    "result": "Macro F1 .702. Matthews correlation coefficient .408.",
+    "constraints": {
+      "Configuration": "Microsoft Presidio. Presidio with a spaCy backend and confidence threshold 0.5. Versions are undisclosed.",
+      "Scope": "1,000 held-out English sentences (500 per class) from the study’s processed, balanced SPY subset, with synthetic identifiers in legal and medical text."
+    },
+    "limitations": "The scores depend on each dataset’s binary labeling policy and hold-out split. The endpoint measures sentence sensitivity and does not evaluate typing or redacting exact spans."
+  },
+  {
+    "id": "ekuni-pii-regex-baseline-ekuni26-spy-sensitive-label-k0866",
+    "title": "Ekuni et al. PII pattern baseline entity-pattern sensitivity classification on SPY",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "ekuni-pii-regex-baseline-ekuni26-spy-sensitive-label",
+    "alignment": "partial",
+    "mappingRationale": "The experiment evaluates a classification technique for assigning binary sensitivity labels to text.",
+    "studyId": "ekuni-et-al-2026-contrastive-pii-classifiers",
+    "citation": {
+      "locator": "Appendix B, additional baseline checks, p. 4099",
+      "url": "https://aclanthology.org/2026.emnlp-industry.242.pdf#page=10"
+    },
+    "method": "Apply a fixed set of identifier patterns to sentence text and classify by the presence of a match.",
+    "criteria": "Binary sensitive versus non-sensitive sentence classification, measured by macro F1 and Matthews correlation coefficient. Report the published point estimate on the held-out split. The study specifies no pass threshold.",
+    "outcome": "measured",
+    "result": "Macro F1 0.719. Matthews correlation coefficient 0.449.",
+    "constraints": {
+      "Configuration": "Ekuni et al. PII pattern baseline. Study-authored fixed patterns operating on text only.",
+      "Scope": "1,000 held-out English sentences (500 per class) from the study’s processed, balanced SPY subset, with synthetic identifiers in legal and medical text."
+    },
+    "limitations": "The scores depend on each dataset’s binary labeling policy and hold-out split. The endpoint measures sentence sensitivity and does not evaluate typing or redacting exact spans."
   }
 ]
