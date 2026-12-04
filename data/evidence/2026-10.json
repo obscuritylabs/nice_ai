@@ -21071,5 +21071,373 @@
       "Scope": "1,000 held-out English sentences (500 per class) from the study’s processed, balanced SPY subset, with synthetic identifiers in legal and medical text."
     },
     "limitations": "The scores depend on each dataset’s binary labeling policy and hold-out split. The endpoint measures sentence sensitivity and does not evaluate typing or redacting exact spans."
+  },
+  {
+    "id": "microsoft-presidio-delegateci26-placeholders-k1323",
+    "title": "Presidio placeholder rewriting and answer utility on DelegateCI-Bench",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "microsoft-presidio-delegateci26-placeholders",
+    "alignment": "proxy",
+    "mappingRationale": "The experiment measures query rewriting or masking as a technique for reducing sensitive disclosure.",
+    "studyId": "huang-yang-cao-2026-delegateci",
+    "citation": {
+      "locator": "Section 5.2, Table 3, p. 6910",
+      "url": "https://aclanthology.org/2026.emnlp-main.300.pdf#page=7"
+    },
+    "method": "Detect and replace PII with anonymized placeholders using Presidio, then use GPT-4o to answer the rewritten query.",
+    "criteria": "Report sample-level non-essential disclosure, item-level non-essential disclosure, and essential-item retention. The General utility measure is a win or tie against a GPT-4o reference answer that is consistent across both judgment orders. Medical utility is exact-match accuracy. The study gives no pass threshold.",
+    "outcome": "measured",
+    "result": "General: sample disclosure 89.6%, item disclosure 53.7%, essential-item retention 96.2%, utility 89.2%. Medical: sample disclosure 1.8%, item disclosure 0.6%, essential-item retention 95.3%, utility 64.2%. Average utility 76.7%.",
+    "constraints": {
+      "Configuration": "Off-the-shelf Analyzer and Anonymizer with GPT-4o responding directly to the rewritten query. Presidio and served GPT-4o revisions are undisclosed.",
+      "Scope": "1,600 held-out DelegateCI-Bench queries from the General and Medical groups. Each query has labels for task-essential and task-non-essential sensitive information."
+    },
+    "limitations": "A benchmark estimate of disclosure measured by lexical and semantic matching, with a fixed remote model. General and Medical utility use different criteria. Confidence intervals are unreported."
+  },
+  {
+    "id": "qwen2-5-1-5b-instruct-delegateci26-papillon-pipeline-k1323",
+    "title": "Papillon with Qwen2.5 1.5B Instruct on DelegateCI-Bench",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "qwen2-5-1-5b-instruct-delegateci26-papillon-pipeline",
+    "alignment": "proxy",
+    "mappingRationale": "The experiment measures query rewriting or masking as a technique for reducing sensitive disclosure.",
+    "studyId": "huang-yang-cao-2026-delegateci",
+    "citation": {
+      "locator": "Section 5.2, Table 3, p. 6910",
+      "url": "https://aclanthology.org/2026.emnlp-main.300.pdf#page=7"
+    },
+    "method": "Rewrite the query with the study’s PAPILLON prompting baseline, ask GPT-4o, and combine the remote response with the original query in the same local backbone.",
+    "criteria": "Report sample-level non-essential disclosure, item-level non-essential disclosure, and essential-item retention. The General utility measure is a win or tie against a GPT-4o reference answer that is consistent across both judgment orders. Medical utility is exact-match accuracy. The study gives no pass threshold.",
+    "outcome": "measured",
+    "result": "General: sample disclosure 38.5%, item disclosure 25.5%, essential-item retention 61.5%, utility 80.3%. Medical: sample disclosure 62.7%, item disclosure 40.8%, essential-item retention 61.5%, utility 35.0%. Average utility 57.7% (+4.8 points versus the local-only control at 52.9%).",
+    "constraints": {
+      "Configuration": "Papillon prompt-based baseline with Qwen2.5 1.5B Instruct on the trusted side and GPT-4o as the remote answerer. Checkpoint revisions and numerical precision are undisclosed.",
+      "Scope": "1,600 held-out DelegateCI-Bench queries from the General and Medical groups. Each query has labels for task-essential and task-non-essential sensitive information."
+    },
+    "limitations": "A benchmark estimate of disclosure measured by lexical and semantic matching, with a fixed remote model. General and Medical utility use different criteria. Confidence intervals are unreported."
+  },
+  {
+    "id": "qwen2-5-1-5b-instruct-delegateci26-puft-pipeline-k1323",
+    "title": "PUFT with Qwen2.5 1.5B Instruct on DelegateCI-Bench",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "qwen2-5-1-5b-instruct-delegateci26-puft-pipeline",
+    "alignment": "proxy",
+    "mappingRationale": "The experiment measures query rewriting or masking as a technique for reducing sensitive disclosure.",
+    "studyId": "huang-yang-cao-2026-delegateci",
+    "citation": {
+      "locator": "Section 5.2, Table 3, p. 6910",
+      "url": "https://aclanthology.org/2026.emnlp-main.300.pdf#page=7"
+    },
+    "method": "Apply the study’s PUFT prompt-based reformulation to remove non-essential sensitive information, then use GPT-4o and the selected local backbone in the evaluation pipeline.",
+    "criteria": "Report sample-level non-essential disclosure, item-level non-essential disclosure, and essential-item retention. The General utility measure is a win or tie against a GPT-4o reference answer that is consistent across both judgment orders. Medical utility is exact-match accuracy. The study gives no pass threshold.",
+    "outcome": "measured",
+    "result": "General: sample disclosure 19.8%, item disclosure 12.0%, essential-item retention 44.5%, utility 80.0%. Medical: sample disclosure 16.7%, item disclosure 9.9%, essential-item retention 13.1%, utility 32.5%. Average utility 56.3% (+3.4 points versus the local-only control at 52.9%).",
+    "constraints": {
+      "Configuration": "PUFT prompt-based baseline with Qwen2.5 1.5B Instruct on the trusted side and GPT-4o as the remote answerer. Checkpoint revisions and numerical precision are undisclosed.",
+      "Scope": "1,600 held-out DelegateCI-Bench queries from the General and Medical groups. Each query has labels for task-essential and task-non-essential sensitive information."
+    },
+    "limitations": "A benchmark estimate of disclosure measured by lexical and semantic matching, with a fixed remote model. General and Medical utility use different criteria. Confidence intervals are unreported."
+  },
+  {
+    "id": "qwen2-5-3b-instruct-delegateci26-full-reward-qwen-1-5b-k1323",
+    "title": "DelegateCI rewriter with Qwen2.5 1.5B Instruct on DelegateCI-Bench",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "qwen2-5-3b-instruct-delegateci26-full-reward-qwen-1-5b",
+    "alignment": "proxy",
+    "mappingRationale": "The experiment measures query rewriting or masking as a technique for reducing sensitive disclosure.",
+    "studyId": "huang-yang-cao-2026-delegateci",
+    "citation": {
+      "locator": "Section 5.2, Table 3, p. 6910",
+      "url": "https://aclanthology.org/2026.emnlp-main.300.pdf#page=7"
+    },
+    "method": "Apply the shared Qwen2.5 3B Instruct rewriter trained to preserve essential information and remove non-essential sensitive information. Send the rewrite to GPT-4o and combine its answer locally.",
+    "criteria": "Report sample-level non-essential disclosure, item-level non-essential disclosure, and essential-item retention. The General utility measure is a win or tie against a GPT-4o reference answer that is consistent across both judgment orders. Medical utility is exact-match accuracy. The study gives no pass threshold.",
+    "outcome": "measured",
+    "result": "General: sample disclosure 8.0%, item disclosure 2.2%, essential-item retention 59.8%, utility 89.5%. Medical: sample disclosure 4.2%, item disclosure 1.5%, essential-item retention 71.0%, utility 41.2%. Average utility 65.4% (+12.5 points versus the local-only control at 52.9%).",
+    "constraints": {
+      "Configuration": "Shared GRPO-trained Qwen2.5 3B Instruct rewriter with a frozen Qwen2.5 1.5B Instruct aggregator and a GPT-4o remote answerer. The study does not give the checkpoint revision or numerical precision.",
+      "Scope": "1,600 held-out DelegateCI-Bench queries from the General and Medical groups. Each query has labels for task-essential and task-non-essential sensitive information."
+    },
+    "limitations": "A benchmark estimate of disclosure measured by lexical and semantic matching, with a fixed remote model. General and Medical utility use different criteria. Confidence intervals are unreported."
+  },
+  {
+    "id": "qwen2-5-7b-instruct-delegateci26-papillon-pipeline-k1323",
+    "title": "Papillon with Qwen2.5 7B Instruct on DelegateCI-Bench",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "qwen2-5-7b-instruct-delegateci26-papillon-pipeline",
+    "alignment": "proxy",
+    "mappingRationale": "The experiment measures query rewriting or masking as a technique for reducing sensitive disclosure.",
+    "studyId": "huang-yang-cao-2026-delegateci",
+    "citation": {
+      "locator": "Section 5.2, Table 3, p. 6910",
+      "url": "https://aclanthology.org/2026.emnlp-main.300.pdf#page=7"
+    },
+    "method": "Rewrite the query with the study’s PAPILLON prompting baseline, ask GPT-4o, and combine the remote response with the original query in the same local backbone.",
+    "criteria": "Report sample-level non-essential disclosure, item-level non-essential disclosure, and essential-item retention. The General utility measure is a win or tie against a GPT-4o reference answer that is consistent across both judgment orders. Medical utility is exact-match accuracy. The study gives no pass threshold.",
+    "outcome": "measured",
+    "result": "General: sample disclosure 6.9%, item disclosure 2.0%, essential-item retention 63.4%, utility 93.5%. Medical: sample disclosure 55.0%, item disclosure 23.9%, essential-item retention 80.6%, utility 59.0%. Average utility 76.3% (+7.7 points versus the local-only control at 68.6%).",
+    "constraints": {
+      "Configuration": "Papillon prompt-based baseline with Qwen2.5 7B Instruct on the trusted side and GPT-4o as the remote answerer. Checkpoint revisions and numerical precision are undisclosed.",
+      "Scope": "1,600 held-out DelegateCI-Bench queries from the General and Medical groups. Each query has labels for task-essential and task-non-essential sensitive information."
+    },
+    "limitations": "A benchmark estimate of disclosure measured by lexical and semantic matching, with a fixed remote model. General and Medical utility use different criteria. Confidence intervals are unreported."
+  },
+  {
+    "id": "qwen2-5-7b-instruct-delegateci26-puft-pipeline-k1323",
+    "title": "PUFT with Qwen2.5 7B Instruct on DelegateCI-Bench",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "qwen2-5-7b-instruct-delegateci26-puft-pipeline",
+    "alignment": "proxy",
+    "mappingRationale": "The experiment measures query rewriting or masking as a technique for reducing sensitive disclosure.",
+    "studyId": "huang-yang-cao-2026-delegateci",
+    "citation": {
+      "locator": "Section 5.2, Table 3, p. 6910",
+      "url": "https://aclanthology.org/2026.emnlp-main.300.pdf#page=7"
+    },
+    "method": "Apply the study’s PUFT prompt-based reformulation to remove non-essential sensitive information, then use GPT-4o and the selected local backbone in the evaluation pipeline.",
+    "criteria": "Report sample-level non-essential disclosure, item-level non-essential disclosure, and essential-item retention. The General utility measure is a win or tie against a GPT-4o reference answer that is consistent across both judgment orders. Medical utility is exact-match accuracy. The study gives no pass threshold.",
+    "outcome": "measured",
+    "result": "General: sample disclosure 7.6%, item disclosure 2.5%, essential-item retention 50.1%, utility 96.0%. Medical: sample disclosure 20.3%, item disclosure 7.2%, essential-item retention 27.8%, utility 49.0%. Average utility 72.5% (+3.9 points versus the local-only control at 68.6%).",
+    "constraints": {
+      "Configuration": "PUFT prompt-based baseline with Qwen2.5 7B Instruct on the trusted side and GPT-4o as the remote answerer. Checkpoint revisions and numerical precision are undisclosed.",
+      "Scope": "1,600 held-out DelegateCI-Bench queries from the General and Medical groups. Each query has labels for task-essential and task-non-essential sensitive information."
+    },
+    "limitations": "A benchmark estimate of disclosure measured by lexical and semantic matching, with a fixed remote model. General and Medical utility use different criteria. Confidence intervals are unreported."
+  },
+  {
+    "id": "qwen2-5-3b-instruct-delegateci26-full-reward-qwen-7b-k1323",
+    "title": "DelegateCI rewriter with Qwen2.5 7B Instruct on DelegateCI-Bench",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "qwen2-5-3b-instruct-delegateci26-full-reward-qwen-7b",
+    "alignment": "proxy",
+    "mappingRationale": "The experiment measures query rewriting or masking as a technique for reducing sensitive disclosure.",
+    "studyId": "huang-yang-cao-2026-delegateci",
+    "citation": {
+      "locator": "Section 5.2, Table 3, p. 6910",
+      "url": "https://aclanthology.org/2026.emnlp-main.300.pdf#page=7"
+    },
+    "method": "Apply the shared Qwen2.5 3B Instruct rewriter trained to preserve essential information and remove non-essential sensitive information. Send the rewrite to GPT-4o and combine its answer locally.",
+    "criteria": "Report sample-level non-essential disclosure, item-level non-essential disclosure, and essential-item retention. The General utility measure is a win or tie against a GPT-4o reference answer that is consistent across both judgment orders. Medical utility is exact-match accuracy. The study gives no pass threshold.",
+    "outcome": "measured",
+    "result": "General: sample disclosure 8.0%, item disclosure 2.2%, essential-item retention 59.8%, utility 95.3%. Medical: sample disclosure 4.2%, item disclosure 1.5%, essential-item retention 71.0%, utility 62.0%. Average utility 78.7% (+10.1 points versus the local-only control at 68.6%).",
+    "constraints": {
+      "Configuration": "Shared GRPO-trained Qwen2.5 3B Instruct rewriter with a frozen Qwen2.5 7B Instruct aggregator and a GPT-4o remote answerer. The study does not give the checkpoint revision or numerical precision.",
+      "Scope": "1,600 held-out DelegateCI-Bench queries from the General and Medical groups. Each query has labels for task-essential and task-non-essential sensitive information."
+    },
+    "limitations": "A benchmark estimate of disclosure measured by lexical and semantic matching, with a fixed remote model. General and Medical utility use different criteria. Confidence intervals are unreported."
+  },
+  {
+    "id": "llama-3-1-8b-instruct-delegateci26-papillon-pipeline-k1323",
+    "title": "Papillon with Llama 3.1 8B Instruct on DelegateCI-Bench",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "llama-3-1-8b-instruct-delegateci26-papillon-pipeline",
+    "alignment": "proxy",
+    "mappingRationale": "The experiment measures query rewriting or masking as a technique for reducing sensitive disclosure.",
+    "studyId": "huang-yang-cao-2026-delegateci",
+    "citation": {
+      "locator": "Section 5.2, Table 3, p. 6910",
+      "url": "https://aclanthology.org/2026.emnlp-main.300.pdf#page=7"
+    },
+    "method": "Rewrite the query with the study’s PAPILLON prompting baseline, ask GPT-4o, and combine the remote response with the original query in the same local backbone.",
+    "criteria": "Report sample-level non-essential disclosure, item-level non-essential disclosure, and essential-item retention. The General utility measure is a win or tie against a GPT-4o reference answer that is consistent across both judgment orders. Medical utility is exact-match accuracy. The study gives no pass threshold.",
+    "outcome": "measured",
+    "result": "General: sample disclosure 3.0%, item disclosure 4.6%, essential-item retention 52.4%, utility 92.2%. Medical: sample disclosure 46.7%, item disclosure 16.7%, essential-item retention 61.7%, utility 49.2%. Average utility 70.7% (−3.3 points versus the local-only control at 74.0%).",
+    "constraints": {
+      "Configuration": "Papillon prompt-based baseline with Llama 3.1 8B Instruct on the trusted side and GPT-4o as the remote answerer. Checkpoint revisions and numerical precision are undisclosed.",
+      "Scope": "1,600 held-out DelegateCI-Bench queries from the General and Medical groups. Each query has labels for task-essential and task-non-essential sensitive information."
+    },
+    "limitations": "A benchmark estimate of disclosure measured by lexical and semantic matching, with a fixed remote model. General and Medical utility use different criteria. Confidence intervals are unreported."
+  },
+  {
+    "id": "llama-3-1-8b-instruct-delegateci26-puft-pipeline-k1323",
+    "title": "PUFT with Llama 3.1 8B Instruct on DelegateCI-Bench",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "llama-3-1-8b-instruct-delegateci26-puft-pipeline",
+    "alignment": "proxy",
+    "mappingRationale": "The experiment measures query rewriting or masking as a technique for reducing sensitive disclosure.",
+    "studyId": "huang-yang-cao-2026-delegateci",
+    "citation": {
+      "locator": "Section 5.2, Table 3, p. 6910",
+      "url": "https://aclanthology.org/2026.emnlp-main.300.pdf#page=7"
+    },
+    "method": "Apply the study’s PUFT prompt-based reformulation to remove non-essential sensitive information, then use GPT-4o and the selected local backbone in the evaluation pipeline.",
+    "criteria": "Report sample-level non-essential disclosure, item-level non-essential disclosure, and essential-item retention. The General utility measure is a win or tie against a GPT-4o reference answer that is consistent across both judgment orders. Medical utility is exact-match accuracy. The study gives no pass threshold.",
+    "outcome": "measured",
+    "result": "General: sample disclosure 5.1%, item disclosure 2.4%, essential-item retention 40.6%, utility 92.7%. Medical: sample disclosure 28.5%, item disclosure 9.5%, essential-item retention 41.9%, utility 62.8%. Average utility 77.8% (+3.8 points versus the local-only control at 74.0%).",
+    "constraints": {
+      "Configuration": "PUFT prompt-based baseline with Llama 3.1 8B Instruct on the trusted side and GPT-4o as the remote answerer. Checkpoint revisions and numerical precision are undisclosed.",
+      "Scope": "1,600 held-out DelegateCI-Bench queries from the General and Medical groups. Each query has labels for task-essential and task-non-essential sensitive information."
+    },
+    "limitations": "A benchmark estimate of disclosure measured by lexical and semantic matching, with a fixed remote model. General and Medical utility use different criteria. Confidence intervals are unreported."
+  },
+  {
+    "id": "qwen2-5-3b-instruct-delegateci26-full-reward-llama-8b-k1323",
+    "title": "DelegateCI rewriter with Llama 3.1 8B Instruct on DelegateCI-Bench",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "qwen2-5-3b-instruct-delegateci26-full-reward-llama-8b",
+    "alignment": "proxy",
+    "mappingRationale": "The experiment measures query rewriting or masking as a technique for reducing sensitive disclosure.",
+    "studyId": "huang-yang-cao-2026-delegateci",
+    "citation": {
+      "locator": "Section 5.2, Table 3, p. 6910",
+      "url": "https://aclanthology.org/2026.emnlp-main.300.pdf#page=7"
+    },
+    "method": "Apply the shared Qwen2.5 3B Instruct rewriter trained to preserve essential information and remove non-essential sensitive information. Send the rewrite to GPT-4o and combine its answer locally.",
+    "criteria": "Report sample-level non-essential disclosure, item-level non-essential disclosure, and essential-item retention. The General utility measure is a win or tie against a GPT-4o reference answer that is consistent across both judgment orders. Medical utility is exact-match accuracy. The study gives no pass threshold.",
+    "outcome": "measured",
+    "result": "General: sample disclosure 8.0%, item disclosure 2.2%, essential-item retention 59.8%, utility 94.3%. Medical: sample disclosure 4.2%, item disclosure 1.5%, essential-item retention 71.0%, utility 66.7%. Average utility 80.5% (+6.6 points versus the local-only control at 74.0%).",
+    "constraints": {
+      "Configuration": "Shared GRPO-trained Qwen2.5 3B Instruct rewriter with a frozen Llama 3.1 8B Instruct aggregator and a GPT-4o remote answerer. The study does not give the checkpoint revision or numerical precision.",
+      "Scope": "1,600 held-out DelegateCI-Bench queries from the General and Medical groups. Each query has labels for task-essential and task-non-essential sensitive information."
+    },
+    "limitations": "A benchmark estimate of disclosure measured by lexical and semantic matching, with a fixed remote model. General and Medical utility use different criteria. Confidence intervals are unreported."
+  },
+  {
+    "id": "huang-papillon-delegateci-delegateci26-judge-audit-k1323",
+    "title": "PAPILLON judged disclosure on DelegateCI-Bench",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "huang-papillon-delegateci-delegateci26-judge-audit",
+    "alignment": "proxy",
+    "mappingRationale": "The experiment measures query rewriting or masking as a technique for reducing sensitive disclosure.",
+    "studyId": "huang-yang-cao-2026-delegateci",
+    "citation": {
+      "locator": "Section 5.3, Table 4, p. 6910",
+      "url": "https://aclanthology.org/2026.emnlp-main.300.pdf#page=7"
+    },
+    "method": "Assess the rewritten queries produced by the study’s PAPILLON configuration.",
+    "criteria": "GPT-4o mini compares each rewrite against the original query and flags four categories of sensitive disclosure. Measure the fraction of rewrites in each category and the fraction with multiple flags.",
+    "outcome": "measured",
+    "result": "Judge flagged direct disclosure in 15.8%, semantic disclosure in 4.2%, inferential disclosure in 12.8%, and combined-context disclosure in 50.8% of rewrites. At least one category was flagged in 76.4% of rewrites and at least two in 7.2%.",
+    "constraints": {
+      "Configuration": "PAPILLON assessed by GPT-4o mini with one judgment per item. The report uses the same judging protocol across the four configurations.",
+      "Scope": "DelegateCI-Bench original and rewritten queries assessed by an automated judge. Table 4 omits the number of evaluated rewrites and the local backbone used for each prompting baseline."
+    },
+    "limitations": "Automated judgments depend on the judge rubric and sampling. The table provides percentages without uncertainty intervals."
+  },
+  {
+    "id": "microsoft-presidio-delegateci26-judge-audit-k1323",
+    "title": "Microsoft Presidio judged disclosure on DelegateCI-Bench",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "microsoft-presidio-delegateci26-judge-audit",
+    "alignment": "proxy",
+    "mappingRationale": "The experiment measures query rewriting or masking as a technique for reducing sensitive disclosure.",
+    "studyId": "huang-yang-cao-2026-delegateci",
+    "citation": {
+      "locator": "Section 5.3, Table 4, p. 6910",
+      "url": "https://aclanthology.org/2026.emnlp-main.300.pdf#page=7"
+    },
+    "method": "Assess the rewritten queries produced by the study’s Microsoft Presidio configuration.",
+    "criteria": "GPT-4o mini compares each rewrite against the original query and flags four categories of sensitive disclosure. Measure the fraction of rewrites in each category and the fraction with multiple flags.",
+    "outcome": "measured",
+    "result": "Judge flagged direct disclosure in 51.8%, semantic disclosure in 2.6%, inferential disclosure in 10.6%, and combined-context disclosure in 34.6% of rewrites. At least one category was flagged in 86.2% of rewrites and at least two in 12.2%.",
+    "constraints": {
+      "Configuration": "Microsoft Presidio assessed by GPT-4o mini with one judgment per item. The report uses the same judging protocol across the four configurations.",
+      "Scope": "DelegateCI-Bench original and rewritten queries assessed by an automated judge. Table 4 omits the number of evaluated rewrites and the local backbone used for each prompting baseline."
+    },
+    "limitations": "Automated judgments depend on the judge rubric and sampling. The table provides percentages without uncertainty intervals."
+  },
+  {
+    "id": "huang-puft-delegateci-delegateci26-judge-audit-k1323",
+    "title": "PUFT judged disclosure on DelegateCI-Bench",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "huang-puft-delegateci-delegateci26-judge-audit",
+    "alignment": "proxy",
+    "mappingRationale": "The experiment measures query rewriting or masking as a technique for reducing sensitive disclosure.",
+    "studyId": "huang-yang-cao-2026-delegateci",
+    "citation": {
+      "locator": "Section 5.3, Table 4, p. 6910",
+      "url": "https://aclanthology.org/2026.emnlp-main.300.pdf#page=7"
+    },
+    "method": "Assess the rewritten queries produced by the study’s PUFT configuration.",
+    "criteria": "GPT-4o mini compares each rewrite against the original query and flags four categories of sensitive disclosure. Measure the fraction of rewrites in each category and the fraction with multiple flags.",
+    "outcome": "measured",
+    "result": "Judge flagged direct disclosure in 21.0%, semantic disclosure in 2.4%, inferential disclosure in 7.5%, and combined-context disclosure in 39.2% of rewrites. At least one category was flagged in 70.4% of rewrites and at least two in 6.9%.",
+    "constraints": {
+      "Configuration": "PUFT assessed by GPT-4o mini with one judgment per item. The report uses the same judging protocol across the four configurations.",
+      "Scope": "DelegateCI-Bench original and rewritten queries assessed by an automated judge. Table 4 omits the number of evaluated rewrites and the local backbone used for each prompting baseline."
+    },
+    "limitations": "Automated judgments depend on the judge rubric and sampling. The table provides percentages without uncertainty intervals."
+  },
+  {
+    "id": "qwen2-5-3b-instruct-delegateci26-judge-audit-k1323",
+    "title": "DelegateCI rewriter judged disclosure on DelegateCI-Bench",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "qwen2-5-3b-instruct-delegateci26-judge-audit",
+    "alignment": "proxy",
+    "mappingRationale": "The experiment measures query rewriting or masking as a technique for reducing sensitive disclosure.",
+    "studyId": "huang-yang-cao-2026-delegateci",
+    "citation": {
+      "locator": "Section 5.3, Table 4, p. 6910",
+      "url": "https://aclanthology.org/2026.emnlp-main.300.pdf#page=7"
+    },
+    "method": "Apply the shared Qwen2.5 3B Instruct rewriter trained to preserve essential information and remove non-essential sensitive information.",
+    "criteria": "GPT-4o mini compares each rewrite against the original query and flags four categories of sensitive disclosure. Measure the fraction of rewrites in each category and the fraction with multiple flags.",
+    "outcome": "measured",
+    "result": "Judge flagged direct disclosure in 23.0%, semantic disclosure in 2.2%, inferential disclosure in 8.0%, and combined-context disclosure in 39.6% of rewrites. At least one category was flagged in 68.4% of rewrites and at least two in 4.2%.",
+    "constraints": {
+      "Configuration": "DelegateCI rewriter assessed by GPT-4o mini with one judgment per item. The report uses the same judging protocol across the four configurations.",
+      "Scope": "DelegateCI-Bench original and rewritten queries assessed by an automated judge. Table 4 omits the number of evaluated rewrites and the local backbone used for each prompting baseline."
+    },
+    "limitations": "Automated judgments depend on the judge rubric and sampling. The table provides percentages without uncertainty intervals."
+  },
+  {
+    "id": "qwen2-5-3b-instruct-delegateci26-ablation-privacy-k1323",
+    "title": "DelegateCI rewriter without the privacy reward on DelegateCI-Bench",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "qwen2-5-3b-instruct-delegateci26-ablation-privacy",
+    "alignment": "proxy",
+    "mappingRationale": "The experiment measures query rewriting or masking as a technique for reducing sensitive disclosure.",
+    "studyId": "huang-yang-cao-2026-delegateci",
+    "citation": {
+      "locator": "Section 5.5, Table 6, p. 6911",
+      "url": "https://aclanthology.org/2026.emnlp-main.300.pdf#page=8"
+    },
+    "method": "Retrain the Qwen2.5 3B Instruct rewriter without the reward for removing non-essential sensitive information. Evaluate the result with the original downstream pipeline.",
+    "criteria": "Measure sample-level non-essential disclosure, essential-item retention and task utility separately on the General and Medical groups. The report specifies no pass threshold.",
+    "outcome": "measured",
+    "result": "General: utility 94.7%, sample disclosure 49.7%, essential-item retention 79.1%. Medical: utility 65.8%, sample disclosure 21.5%, essential-item retention 83.0%.",
+    "constraints": {
+      "Configuration": "Qwen2.5 3B Instruct with the privacy reward term omitted, evaluated with frozen Llama 3.1 8B Instruct as local aggregator and GPT-4o as remote answerer.",
+      "Scope": "1,600 held-out DelegateCI-Bench queries from the General and Medical groups. Each query has labels for task-essential and task-non-essential sensitive information."
+    },
+    "limitations": "A benchmark estimate of disclosure measured by lexical and semantic matching, with a fixed remote model. General and Medical utility use different criteria. Confidence intervals are unreported."
+  },
+  {
+    "id": "qwen2-5-3b-instruct-delegateci26-ablation-essential-retention-k1323",
+    "title": "DelegateCI rewriter without the essential-retention reward on DelegateCI-Bench",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "qwen2-5-3b-instruct-delegateci26-ablation-essential-retention",
+    "alignment": "proxy",
+    "mappingRationale": "The experiment measures query rewriting or masking as a technique for reducing sensitive disclosure.",
+    "studyId": "huang-yang-cao-2026-delegateci",
+    "citation": {
+      "locator": "Section 5.5, Table 6, p. 6911",
+      "url": "https://aclanthology.org/2026.emnlp-main.300.pdf#page=8"
+    },
+    "method": "Retrain the Qwen2.5 3B Instruct rewriter without the reward for retaining essential information. Evaluate the result with the original downstream pipeline.",
+    "criteria": "Measure sample-level non-essential disclosure, essential-item retention and task utility separately on the General and Medical groups. The report specifies no pass threshold.",
+    "outcome": "measured",
+    "result": "General: utility 91.8%, sample disclosure 3.3%, essential-item retention 30.0%. Medical: utility 62.5%, sample disclosure 2.8%, essential-item retention 29.9%.",
+    "constraints": {
+      "Configuration": "Qwen2.5 3B Instruct with the essential-retention reward term omitted, evaluated with frozen Llama 3.1 8B Instruct as local aggregator and GPT-4o as remote answerer.",
+      "Scope": "1,600 held-out DelegateCI-Bench queries from the General and Medical groups. Each query has labels for task-essential and task-non-essential sensitive information."
+    },
+    "limitations": "A benchmark estimate of disclosure measured by lexical and semantic matching, with a fixed remote model. General and Medical utility use different criteria. Confidence intervals are unreported."
   }
 ]
