@@ -19189,5 +19189,49 @@
       "Inference": "Claude Opus 5.5 in Claude Code with the named study configuration."
     },
     "limitations": "The authors selected and refined setups using results on the same seven Vue tasks. A benchmark model judge contributes to the outcome, and the study does not establish transfer to other repositories."
+  },
+  {
+    "id": "lu-ddmr26-gpt-4o-baseline-t1097",
+    "title": "GPT-4o drafting a TLA+ specification with initial generation",
+    "niceVersion": "2.2.0",
+    "niceId": "T1097",
+    "variantId": "gpt-4o-ddmr26-baseline",
+    "alignment": "partial",
+    "mappingRationale": "Translating a supplied system requirement into a machine-readable specification exercises specification drafting within the broader task of determining functional requirements and specifications.",
+    "studyId": "lu-nasa-ddmr26-tla-verifier-repair-2026",
+    "citation": {
+      "locator": "Sections IV–VI, Tables I and II"
+    },
+    "method": "Use GPT-4o to translate the supplied requirement into TLA+ within a hand-engineered module scaffold.",
+    "criteria": "A property pass requires TLC exploration and passing both TypeOK and the encoded DDMR26 invariant in the authors' re-check. Executability alone is reported separately.",
+    "outcome": "measured",
+    "result": "The property check passed in 19/100 trials. The original executability check passed in 20/100 trials.",
+    "constraints": {
+      "Data": "100 paired trials for a single NASA requirement. State-space bound of three modeled instances.",
+      "Inference": "GPT-4o through a shared enterprise API in August 2026, temperature zero and top-p one. The snapshot was not recorded."
+    },
+    "limitations": "The experiment used one supplied requirement and a custom scaffold. The registry persisted across trials, and no diagnostic-only repair control was tested. Passing encoded invariants does not establish equivalence to the natural-language requirement."
+  },
+  {
+    "id": "lu-ddmr26-gpt-4o-conditional-repair-t1097",
+    "title": "GPT-4o drafting a TLA+ specification with conditional verifier-guided repair",
+    "niceVersion": "2.2.0",
+    "niceId": "T1097",
+    "variantId": "gpt-4o-ddmr26-conditional-repair",
+    "alignment": "partial",
+    "mappingRationale": "Translating a supplied system requirement into a machine-readable specification exercises specification drafting within the broader task of determining functional requirements and specifications.",
+    "studyId": "lu-nasa-ddmr26-tla-verifier-repair-2026",
+    "citation": {
+      "locator": "Sections IV–VI, Tables I and II"
+    },
+    "method": "Generate the same initial modules. For each that fails the initial model checker, regenerate once using its diagnostics and a matching registry entry.",
+    "criteria": "A property pass requires TLC exploration and passing both TypeOK and the encoded DDMR26 invariant in the authors' re-check. Executability alone is reported separately.",
+    "outcome": "measured",
+    "result": "The property check passed in 75/100 trials. The original executability check passed in 88/100 trials.",
+    "constraints": {
+      "Data": "100 paired trials for a single NASA requirement. State-space bound of three modeled instances.",
+      "Inference": "GPT-4o through a shared enterprise API in August 2026, temperature zero and top-p one. The snapshot was not recorded."
+    },
+    "limitations": "The experiment used one supplied requirement and a custom scaffold. The registry persisted across trials, and no diagnostic-only repair control was tested. Passing encoded invariants does not establish equivalence to the natural-language requirement."
   }
 ]
