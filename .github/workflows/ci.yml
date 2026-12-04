@@ -72,7 +72,9 @@ jobs:
         if: steps.changes.outputs.validation != 'docs' && steps.changes.outputs.validation != 'data'
       - run: npm run build:offline
         if: steps.changes.outputs.validation != 'docs' && steps.changes.outputs.validation != 'data'
-      - run: npx playwright install --with-deps chromium
+      - name: Install Playwright's Chromium headless shell
         if: steps.changes.outputs.validation != 'docs' && steps.changes.outputs.validation != 'data'
+        # The GitHub-hosted Ubuntu runner already provides Chromium's system libraries.
+        run: npx playwright install --only-shell chromium
       - run: npm run test:browser
         if: steps.changes.outputs.validation != 'docs' && steps.changes.outputs.validation != 'data'
