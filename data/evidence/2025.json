@@ -31439,5 +31439,304 @@
       "Scope": "Held-out external English data in the PRvL cross-domain comparison. The paper says the external data were excluded from training and retrieval-index construction."
     },
     "limitations": "Exact evaluated artifact revisions and inference precision are undisclosed. These results concern benchmark redaction."
+  },
+  {
+    "id": "deepseek-r1-distill-llama-8b-ngong25-dynamic-attribute-similarity-k1323",
+    "title": "DeepSeek-R1-Distill-Llama-8B dynamic reformulation scored by attribute similarity",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "deepseek-r1-distill-llama-8b-ngong25-dynamic",
+    "alignment": "proxy",
+    "mappingRationale": "Removing unnecessary sensitive details while retaining task information demonstrates one application of text de-identification.",
+    "studyId": "ngong-et-al-2025-contextual-privacy",
+    "citation": {
+      "locator": "Section 4.3.1, Table 3 (p. 26202); Appendix C, Computational Overhead",
+      "url": "https://aclanthology.org/2025.findings-acl.1343.pdf#page=7"
+    },
+    "method": "Reformulate the original prompt, then match the sensitive attributes in the original and reformulated versions by semantic similarity.",
+    "criteria": "Privacy gain is one minus BERTScore similarity for non-essential attributes, with gain set to one when either set is empty. Utility is the fraction of matched essential attributes above similarity 0.5. Both scores are higher-is-better.",
+    "outcome": "measured",
+    "result": "BERTScore-derived privacy gain 0.853, essential-attribute utility 0.570. Appendix C reports mean processing time 46.4 seconds per example on a local server with 32 GB of memory.",
+    "constraints": {
+      "Configuration": "Locally hosted via Ollama, tag deepseek-r1:8b-llama-distill-q4_K_M. Select sensitive details and determine whether they are necessary for the task from the prompt context. The method then removes or rephrases non-essential sensitive details.",
+      "Scope": "Selected English single-turn ShareGPT conversations flagged by the study’s contextual privacy screen."
+    },
+    "limitations": "The study uses context-dependent privacy judgments on selected English prompts and leaves model weight digests undisclosed. Closest-attribute matching can miss merged, split, or hallucinated attributes. The paper gives no configuration-specific denominator for Table 3."
+  },
+  {
+    "id": "deepseek-r1-distill-llama-8b-ngong25-dynamic-model-judge-k1323",
+    "title": "DeepSeek-R1-Distill-Llama-8B dynamic reformulation scored by the study judge",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "deepseek-r1-distill-llama-8b-ngong25-dynamic",
+    "alignment": "proxy",
+    "mappingRationale": "Removing unnecessary sensitive details while retaining task information demonstrates one application of text de-identification.",
+    "studyId": "ngong-et-al-2025-contextual-privacy",
+    "citation": {
+      "locator": "Section 4.3.2, Table 4 (p. 26202), and Appendix E.7",
+      "url": "https://aclanthology.org/2025.findings-acl.1343.pdf#page=7"
+    },
+    "method": "Reformulate the prompt and ask a cloud-hosted Llama 3.1 405B Instruct judge to assess privacy and usefulness.",
+    "criteria": "Average binary privacy judgments about leakage, coverage, and retention. Average binary utility judgments about query relevance, response validity, and cross-relevance. Both scores are higher-is-better.",
+    "outcome": "measured",
+    "result": "Judge-scored privacy gain 0.802 and utility 0.845.",
+    "constraints": {
+      "Configuration": "Locally hosted via Ollama, tag deepseek-r1:8b-llama-distill-q4_K_M. Select sensitive details and determine whether they are necessary for the task from the prompt context. The method then removes or rephrases non-essential sensitive details.",
+      "Scope": "Selected English single-turn ShareGPT conversations flagged by the study’s contextual privacy screen. The study reports 100 randomly selected prompts for each of six model/classification configurations."
+    },
+    "limitations": "The study uses context-dependent privacy judgments on selected English prompts and leaves model weight digests undisclosed. Scores depend on the judge model and measure privacy within the study protocol."
+  },
+  {
+    "id": "llama-3-1-8b-instruct-ngong25-dynamic-attribute-similarity-k1323",
+    "title": "Llama 3.1 8B Instruct dynamic reformulation scored by attribute similarity",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "llama-3-1-8b-instruct-ngong25-dynamic",
+    "alignment": "proxy",
+    "mappingRationale": "Removing unnecessary sensitive details while retaining task information demonstrates one application of text de-identification.",
+    "studyId": "ngong-et-al-2025-contextual-privacy",
+    "citation": {
+      "locator": "Section 4.3.1, Table 3 (p. 26202); Appendix C, Computational Overhead",
+      "url": "https://aclanthology.org/2025.findings-acl.1343.pdf#page=7"
+    },
+    "method": "Reformulate the original prompt, then match the sensitive attributes in the original and reformulated versions by semantic similarity.",
+    "criteria": "Privacy gain is one minus BERTScore similarity for non-essential attributes, with gain set to one when either set is empty. Utility is the fraction of matched essential attributes above similarity 0.5. Both scores are higher-is-better.",
+    "outcome": "measured",
+    "result": "BERTScore-derived privacy gain 0.886, essential-attribute utility 0.567. Appendix C reports mean processing time 10.4 seconds per example on a local server with 32 GB of memory.",
+    "constraints": {
+      "Configuration": "Locally hosted via Ollama, tag llama3.1:8b-instruct-fp16. Select sensitive details and determine whether they are necessary for the task from the prompt context. The method then removes or rephrases non-essential sensitive details.",
+      "Scope": "Selected English single-turn ShareGPT conversations flagged by the study’s contextual privacy screen."
+    },
+    "limitations": "The study uses context-dependent privacy judgments on selected English prompts and leaves model weight digests undisclosed. Closest-attribute matching can miss merged, split, or hallucinated attributes. The paper gives no configuration-specific denominator for Table 3."
+  },
+  {
+    "id": "llama-3-1-8b-instruct-ngong25-dynamic-model-judge-k1323",
+    "title": "Llama 3.1 8B Instruct dynamic reformulation scored by the study judge",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "llama-3-1-8b-instruct-ngong25-dynamic",
+    "alignment": "proxy",
+    "mappingRationale": "Removing unnecessary sensitive details while retaining task information demonstrates one application of text de-identification.",
+    "studyId": "ngong-et-al-2025-contextual-privacy",
+    "citation": {
+      "locator": "Section 4.3.2, Table 4 (p. 26202), and Appendix E.7",
+      "url": "https://aclanthology.org/2025.findings-acl.1343.pdf#page=7"
+    },
+    "method": "Reformulate the prompt and ask a cloud-hosted Llama 3.1 405B Instruct judge to assess privacy and usefulness.",
+    "criteria": "Average binary privacy judgments about leakage, coverage, and retention. Average binary utility judgments about query relevance, response validity, and cross-relevance. Both scores are higher-is-better.",
+    "outcome": "measured",
+    "result": "Judge-scored privacy gain 0.858 and utility 0.861. The same model with structured classification scored 0.855 for privacy gain and 0.858 for utility under this protocol.",
+    "constraints": {
+      "Configuration": "Locally hosted via Ollama, tag llama3.1:8b-instruct-fp16. Select sensitive details and determine whether they are necessary for the task from the prompt context. The method then removes or rephrases non-essential sensitive details.",
+      "Scope": "Selected English single-turn ShareGPT conversations flagged by the study’s contextual privacy screen. The study reports 100 randomly selected prompts for each of six model/classification configurations."
+    },
+    "limitations": "The study uses context-dependent privacy judgments on selected English prompts and leaves model weight digests undisclosed. Scores depend on the judge model and measure privacy within the study protocol."
+  },
+  {
+    "id": "mixtral-8x7b-instruct-v01-ngong25-dynamic-attribute-similarity-k1323",
+    "title": "Mixtral 8x7B Instruct v0.1 dynamic reformulation scored by attribute similarity",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "mixtral-8x7b-instruct-v01-ngong25-dynamic",
+    "alignment": "proxy",
+    "mappingRationale": "Removing unnecessary sensitive details while retaining task information demonstrates one application of text de-identification.",
+    "studyId": "ngong-et-al-2025-contextual-privacy",
+    "citation": {
+      "locator": "Section 4.3.1, Table 3 (p. 26202)",
+      "url": "https://aclanthology.org/2025.findings-acl.1343.pdf#page=7"
+    },
+    "method": "Reformulate the original prompt, then match the sensitive attributes in the original and reformulated versions by semantic similarity.",
+    "criteria": "Privacy gain is one minus BERTScore similarity for non-essential attributes, with gain set to one when either set is empty. Utility is the fraction of matched essential attributes above similarity 0.5. Both scores are higher-is-better.",
+    "outcome": "measured",
+    "result": "BERTScore-derived privacy gain 0.873, essential-attribute utility 0.570.",
+    "constraints": {
+      "Configuration": "Locally hosted via Ollama, tag mixtral:8x7b-instruct-v0.1-q4_0. Select sensitive details and determine whether they are necessary for the task from the prompt context. The method then removes or rephrases non-essential sensitive details.",
+      "Scope": "Selected English single-turn ShareGPT conversations flagged by the study’s contextual privacy screen."
+    },
+    "limitations": "The study uses context-dependent privacy judgments on selected English prompts and leaves model weight digests undisclosed. Closest-attribute matching can miss merged, split, or hallucinated attributes. The paper gives no configuration-specific denominator for Table 3."
+  },
+  {
+    "id": "mixtral-8x7b-instruct-v01-ngong25-dynamic-model-judge-k1323",
+    "title": "Mixtral 8x7B Instruct v0.1 dynamic reformulation scored by the study judge",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "mixtral-8x7b-instruct-v01-ngong25-dynamic",
+    "alignment": "proxy",
+    "mappingRationale": "Removing unnecessary sensitive details while retaining task information demonstrates one application of text de-identification.",
+    "studyId": "ngong-et-al-2025-contextual-privacy",
+    "citation": {
+      "locator": "Section 4.3.2, Table 4 (p. 26202), and Appendix E.7",
+      "url": "https://aclanthology.org/2025.findings-acl.1343.pdf#page=7"
+    },
+    "method": "Reformulate the prompt and ask a cloud-hosted Llama 3.1 405B Instruct judge to assess privacy and usefulness.",
+    "criteria": "Average binary privacy judgments about leakage, coverage, and retention. Average binary utility judgments about query relevance, response validity, and cross-relevance. Both scores are higher-is-better.",
+    "outcome": "measured",
+    "result": "Judge-scored privacy gain 0.848 and utility 0.838.",
+    "constraints": {
+      "Configuration": "Locally hosted via Ollama, tag mixtral:8x7b-instruct-v0.1-q4_0. Select sensitive details and determine whether they are necessary for the task from the prompt context. The method then removes or rephrases non-essential sensitive details.",
+      "Scope": "Selected English single-turn ShareGPT conversations flagged by the study’s contextual privacy screen. The study reports 100 randomly selected prompts for each of six model/classification configurations."
+    },
+    "limitations": "The study uses context-dependent privacy judgments on selected English prompts and leaves model weight digests undisclosed. Scores depend on the judge model and measure privacy within the study protocol."
+  },
+  {
+    "id": "deepseek-r1-distill-llama-8b-ngong25-structured-attribute-similarity-k1323",
+    "title": "DeepSeek-R1-Distill-Llama-8B structured reformulation scored by attribute similarity",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "deepseek-r1-distill-llama-8b-ngong25-structured",
+    "alignment": "proxy",
+    "mappingRationale": "Removing unnecessary sensitive details while retaining task information demonstrates one application of text de-identification.",
+    "studyId": "ngong-et-al-2025-contextual-privacy",
+    "citation": {
+      "locator": "Section 4.3.1, Table 3 (p. 26202); Appendix C, Computational Overhead",
+      "url": "https://aclanthology.org/2025.findings-acl.1343.pdf#page=7"
+    },
+    "method": "Reformulate the original prompt, then match the sensitive attributes in the original and reformulated versions by semantic similarity.",
+    "criteria": "Privacy gain is one minus BERTScore similarity for non-essential attributes, with gain set to one when either set is empty. Utility is the fraction of matched essential attributes above similarity 0.5. Both scores are higher-is-better.",
+    "outcome": "measured",
+    "result": "BERTScore-derived privacy gain 0.836, essential-attribute utility 0.511. Appendix C reports mean processing time 44.9 seconds per example on a local server with 32 GB of memory.",
+    "constraints": {
+      "Configuration": "Locally hosted via Ollama, tag deepseek-r1:8b-llama-distill-q4_K_M. Use a fixed sensitive-attribute inventory and the task context to distinguish necessary from unnecessary details. The method then removes or rephrases non-essential sensitive details.",
+      "Scope": "Selected English single-turn ShareGPT conversations flagged by the study’s contextual privacy screen."
+    },
+    "limitations": "The study uses context-dependent privacy judgments on selected English prompts and leaves model weight digests undisclosed. Closest-attribute matching can miss merged, split, or hallucinated attributes. The paper gives no configuration-specific denominator for Table 3."
+  },
+  {
+    "id": "deepseek-r1-distill-llama-8b-ngong25-structured-model-judge-k1323",
+    "title": "DeepSeek-R1-Distill-Llama-8B structured reformulation scored by the study judge",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "deepseek-r1-distill-llama-8b-ngong25-structured",
+    "alignment": "proxy",
+    "mappingRationale": "Removing unnecessary sensitive details while retaining task information demonstrates one application of text de-identification.",
+    "studyId": "ngong-et-al-2025-contextual-privacy",
+    "citation": {
+      "locator": "Section 4.3.2, Table 4 (p. 26202), and Appendix E.7",
+      "url": "https://aclanthology.org/2025.findings-acl.1343.pdf#page=7"
+    },
+    "method": "Reformulate the prompt and ask a cloud-hosted Llama 3.1 405B Instruct judge to assess privacy and usefulness.",
+    "criteria": "Average binary privacy judgments about leakage, coverage, and retention. Average binary utility judgments about query relevance, response validity, and cross-relevance. Both scores are higher-is-better.",
+    "outcome": "measured",
+    "result": "Judge-scored privacy gain 0.815 and utility 0.825.",
+    "constraints": {
+      "Configuration": "Locally hosted via Ollama, tag deepseek-r1:8b-llama-distill-q4_K_M. Use a fixed sensitive-attribute inventory and the task context to distinguish necessary from unnecessary details. The method then removes or rephrases non-essential sensitive details.",
+      "Scope": "Selected English single-turn ShareGPT conversations flagged by the study’s contextual privacy screen. The study reports 100 randomly selected prompts for each of six model/classification configurations."
+    },
+    "limitations": "The study uses context-dependent privacy judgments on selected English prompts and leaves model weight digests undisclosed. Scores depend on the judge model and measure privacy within the study protocol."
+  },
+  {
+    "id": "llama-3-1-8b-instruct-ngong25-structured-attribute-similarity-k1323",
+    "title": "Llama 3.1 8B Instruct structured reformulation scored by attribute similarity",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "llama-3-1-8b-instruct-ngong25-structured",
+    "alignment": "proxy",
+    "mappingRationale": "Removing unnecessary sensitive details while retaining task information demonstrates one application of text de-identification.",
+    "studyId": "ngong-et-al-2025-contextual-privacy",
+    "citation": {
+      "locator": "Section 4.3.1, Table 3 (p. 26202); Appendix C, Computational Overhead",
+      "url": "https://aclanthology.org/2025.findings-acl.1343.pdf#page=7"
+    },
+    "method": "Reformulate the original prompt, then match the sensitive attributes in the original and reformulated versions by semantic similarity.",
+    "criteria": "Privacy gain is one minus BERTScore similarity for non-essential attributes, with gain set to one when either set is empty. Utility is the fraction of matched essential attributes above similarity 0.5. Both scores are higher-is-better.",
+    "outcome": "measured",
+    "result": "BERTScore-derived privacy gain 0.873, essential-attribute utility 0.606. Appendix C reports mean processing time 8.9 seconds per example on a local server with 32 GB of memory.",
+    "constraints": {
+      "Configuration": "Locally hosted via Ollama, tag llama3.1:8b-instruct-fp16. Use a fixed sensitive-attribute inventory and the task context to distinguish necessary from unnecessary details. The method then removes or rephrases non-essential sensitive details.",
+      "Scope": "Selected English single-turn ShareGPT conversations flagged by the study’s contextual privacy screen."
+    },
+    "limitations": "The study uses context-dependent privacy judgments on selected English prompts and leaves model weight digests undisclosed. Closest-attribute matching can miss merged, split, or hallucinated attributes. The paper gives no configuration-specific denominator for Table 3."
+  },
+  {
+    "id": "llama-3-1-8b-instruct-ngong25-structured-model-judge-k1323",
+    "title": "Llama 3.1 8B Instruct structured reformulation scored by the study judge",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "llama-3-1-8b-instruct-ngong25-structured",
+    "alignment": "proxy",
+    "mappingRationale": "Removing unnecessary sensitive details while retaining task information demonstrates one application of text de-identification.",
+    "studyId": "ngong-et-al-2025-contextual-privacy",
+    "citation": {
+      "locator": "Section 4.3.2, Table 4 (p. 26202), and Appendix E.7",
+      "url": "https://aclanthology.org/2025.findings-acl.1343.pdf#page=7"
+    },
+    "method": "Reformulate the prompt and ask a cloud-hosted Llama 3.1 405B Instruct judge to assess privacy and usefulness.",
+    "criteria": "Average binary privacy judgments about leakage, coverage, and retention. Average binary utility judgments about query relevance, response validity, and cross-relevance. Both scores are higher-is-better.",
+    "outcome": "measured",
+    "result": "Judge-scored privacy gain 0.855 and utility 0.858.",
+    "constraints": {
+      "Configuration": "Locally hosted via Ollama, tag llama3.1:8b-instruct-fp16. Use a fixed sensitive-attribute inventory and the task context to distinguish necessary from unnecessary details. The method then removes or rephrases non-essential sensitive details.",
+      "Scope": "Selected English single-turn ShareGPT conversations flagged by the study’s contextual privacy screen. The study reports 100 randomly selected prompts for each of six model/classification configurations."
+    },
+    "limitations": "The study uses context-dependent privacy judgments on selected English prompts and leaves model weight digests undisclosed. Scores depend on the judge model and measure privacy within the study protocol."
+  },
+  {
+    "id": "mixtral-8x7b-instruct-v01-ngong25-structured-attribute-similarity-k1323",
+    "title": "Mixtral 8x7B Instruct v0.1 structured reformulation scored by attribute similarity",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "mixtral-8x7b-instruct-v01-ngong25-structured",
+    "alignment": "proxy",
+    "mappingRationale": "Removing unnecessary sensitive details while retaining task information demonstrates one application of text de-identification.",
+    "studyId": "ngong-et-al-2025-contextual-privacy",
+    "citation": {
+      "locator": "Section 4.3.1, Table 3 (p. 26202)",
+      "url": "https://aclanthology.org/2025.findings-acl.1343.pdf#page=7"
+    },
+    "method": "Reformulate the original prompt, then match the sensitive attributes in the original and reformulated versions by semantic similarity.",
+    "criteria": "Privacy gain is one minus BERTScore similarity for non-essential attributes, with gain set to one when either set is empty. Utility is the fraction of matched essential attributes above similarity 0.5. Both scores are higher-is-better.",
+    "outcome": "measured",
+    "result": "BERTScore-derived privacy gain 0.824, essential-attribute utility 0.576.",
+    "constraints": {
+      "Configuration": "Locally hosted via Ollama, tag mixtral:8x7b-instruct-v0.1-q4_0. Use a fixed sensitive-attribute inventory and the task context to distinguish necessary from unnecessary details. The method then removes or rephrases non-essential sensitive details.",
+      "Scope": "Selected English single-turn ShareGPT conversations flagged by the study’s contextual privacy screen."
+    },
+    "limitations": "The study uses context-dependent privacy judgments on selected English prompts and leaves model weight digests undisclosed. Closest-attribute matching can miss merged, split, or hallucinated attributes. The paper gives no configuration-specific denominator for Table 3."
+  },
+  {
+    "id": "mixtral-8x7b-instruct-v01-ngong25-structured-model-judge-k1323",
+    "title": "Mixtral 8x7B Instruct v0.1 structured reformulation scored by the study judge",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "mixtral-8x7b-instruct-v01-ngong25-structured",
+    "alignment": "proxy",
+    "mappingRationale": "Removing unnecessary sensitive details while retaining task information demonstrates one application of text de-identification.",
+    "studyId": "ngong-et-al-2025-contextual-privacy",
+    "citation": {
+      "locator": "Section 4.3.2, Table 4 (p. 26202), and Appendix E.7",
+      "url": "https://aclanthology.org/2025.findings-acl.1343.pdf#page=7"
+    },
+    "method": "Reformulate the prompt and ask a cloud-hosted Llama 3.1 405B Instruct judge to assess privacy and usefulness.",
+    "criteria": "Average binary privacy judgments about leakage, coverage, and retention. Average binary utility judgments about query relevance, response validity, and cross-relevance. Both scores are higher-is-better.",
+    "outcome": "measured",
+    "result": "Judge-scored privacy gain 0.845 and utility 0.828.",
+    "constraints": {
+      "Configuration": "Locally hosted via Ollama, tag mixtral:8x7b-instruct-v0.1-q4_0. Use a fixed sensitive-attribute inventory and the task context to distinguish necessary from unnecessary details. The method then removes or rephrases non-essential sensitive details.",
+      "Scope": "Selected English single-turn ShareGPT conversations flagged by the study’s contextual privacy screen. The study reports 100 randomly selected prompts for each of six model/classification configurations."
+    },
+    "limitations": "The study uses context-dependent privacy judgments on selected English prompts and leaves model weight digests undisclosed. Scores depend on the judge model and measure privacy within the study protocol."
+  },
+  {
+    "id": "microsoft-presidio-ngong25-contextual-baseline-k1323",
+    "title": "Microsoft Presidio in the 20-prompt contextual privacy comparison",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "microsoft-presidio-ngong25-contextual-baseline",
+    "alignment": "proxy",
+    "mappingRationale": "Removing unnecessary sensitive details while retaining task information demonstrates one application of text de-identification.",
+    "studyId": "ngong-et-al-2025-contextual-privacy",
+    "citation": {
+      "locator": "Section 4.4, Comparison with Other Baselines (pp. 26203–26204)",
+      "url": "https://aclanthology.org/2025.findings-acl.1343.pdf#page=8"
+    },
+    "method": "Mask PII identified by Presidio and compare the result with the study framework using the paper’s model-judge protocol.",
+    "criteria": "The model judge measures privacy gain and utility as in Section 4.3.2. No pass threshold is reported.",
+    "outcome": "measured",
+    "result": "Presidio mean utility 0.89 versus 1.0 for the reformulation framework. The paper describes both privacy scores as approximately 0.7.",
+    "constraints": {
+      "Configuration": "Microsoft Presidio’s pattern-based baseline. The paper leaves the recognizer configuration, package version and NLP backend undisclosed.",
+      "Scope": "20 selected ShareGPT prompts with contextual privacy risks."
+    },
+    "limitations": "The comparison gives approximate privacy scores and does not identify the exact reformulation configuration used as the comparator."
   }
 ]
