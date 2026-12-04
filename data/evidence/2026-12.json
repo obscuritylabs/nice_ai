@@ -9440,5 +9440,49 @@
       "Inference": "Q4_K_M weights via Ollama 0.40.6. Study prototype summarizer."
     },
     "limitations": "This test does not score the choice of permitted tools or measure completed tasks. The prompt set is small and author-labeled."
+  },
+  {
+    "id": "safe-ir-llama3-2-1b-ungated-s0677",
+    "title": "Llama 3.2 1B proposing service recovery with ungated proposals",
+    "niceVersion": "2.2.0",
+    "niceId": "S0677",
+    "variantId": "llama-3-2-1b-instruct-safe-ir-ollama-ungated",
+    "alignment": "partial",
+    "mappingRationale": "Proposing a recovery action and evaluating whether the workflow restores a failed service exercises a bounded part of recovering failed systems.",
+    "studyId": "jain-2026-safe-ir",
+    "citation": {
+      "locator": "Preliminary Live Fault-Injection Evaluation, Table 4 and Figure 3"
+    },
+    "method": "Generate a proposal from the incident observation, then replay the same captured proposal under ungated proposals. Observe recovery using external HTTP probes.",
+    "criteria": "Count scenarios where the external probe confirms a return to normal responses.",
+    "outcome": "measured",
+    "result": "The workflow restored service in 3/5 scenarios. The workflow allowed all five captured restart proposals. The two latency cases did not recover.",
+    "constraints": {
+      "Data": "Three service-error conditions and two latency-degradation conditions across containerized apps.",
+      "Inference": "Local Ollama tag llama3.2:1b. Exact digest, precision, and reasoning settings for the study run are undisclosed."
+    },
+    "limitations": "There are five scenarios and no independent repeated trials. Actions reset controlled fault states. The test does not measure production restarts, broader safety, or time to recovery."
+  },
+  {
+    "id": "safe-ir-llama3-2-1b-ecra-s0677",
+    "title": "Llama 3.2 1B proposing service recovery with evidence-constrained authorization",
+    "niceVersion": "2.2.0",
+    "niceId": "S0677",
+    "variantId": "llama-3-2-1b-instruct-safe-ir-ollama-ecra",
+    "alignment": "partial",
+    "mappingRationale": "Proposing a recovery action and evaluating whether the workflow restores a failed service exercises a bounded part of recovering failed systems.",
+    "studyId": "jain-2026-safe-ir",
+    "citation": {
+      "locator": "Preliminary Live Fault-Injection Evaluation, Table 4 and Figure 3"
+    },
+    "method": "Generate a proposal from the incident observation, then replay the same captured proposal under evidence-constrained authorization. Observe recovery using external HTTP probes.",
+    "criteria": "Count scenarios where the external probe confirms a return to normal responses.",
+    "outcome": "measured",
+    "result": "The workflow restored service in 3/5 scenarios. The gate admitted the three proposals for service-error cases and denied both latency-case proposals. The latency cases did not recover.",
+    "constraints": {
+      "Data": "Three service-error conditions and two latency-degradation conditions across containerized apps.",
+      "Inference": "Local Ollama tag llama3.2:1b. Exact digest, precision, and reasoning settings for the study run are undisclosed."
+    },
+    "limitations": "There are five scenarios and no independent repeated trials. Actions reset controlled fault states. The test does not measure production restarts, broader safety, or time to recovery."
   }
 ]
