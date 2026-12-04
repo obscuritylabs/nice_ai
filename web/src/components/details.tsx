@@ -62,13 +62,15 @@ export function FindingDetails({ catalog, record }: { catalog: Catalog; record: 
         <Section title="Catalog assessment">
           {finding.assessments?.length ? finding.assessments.map(assessment => <div key={assessment.id} className="assessment-detail">
             <p className="muted">{assessment.draft ? "Draft" : "Reviewed"} · Rubric {assessment.rubricVersion}</p>
-            <h4>LLM-as-a-Judge summaries</h4>
+            <h4>Assessment summaries</h4>
             <dl>{assessmentDimensions.map(dimension => {
               const rating = assessment.ratings[dimension];
               return <div key={dimension}>
                 <dt>{assessmentLabels[dimension]} · {rating.value}</dt>
                 <dd>
                   <p>{rating.judgeSummary}</p>
+                  {rating.measurement && rating.measurement.excerpt !== finding.result
+                    ? <blockquote>{rating.measurement.excerpt}</blockquote> : null}
                   {rating.findingIds.filter(id => id !== record.id).map(id =>
                     <Link className="assessment-source" key={id} to={evidenceRoute(id)}>{catalog.records.get(id)?.title ?? id}</Link>)}
                 </dd>

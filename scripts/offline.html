@@ -571,11 +571,14 @@ function renderEvidence(record) {
     const status = assessment.draft ? "Draft" : "Reviewed";
     detail.append(
       element("p", `${status} · Rubric ${assessment.rubricVersion}`),
-      element("h4", "LLM-as-a-Judge summaries"),
+      element("h4", "Assessment summaries"),
     );
     for (const dimension of assessmentDimensions) {
       const rating = assessment.ratings[dimension];
       detail.append(element("h5", `${assessmentLabels[dimension]} · ${rating.value}`), element("p", rating.judgeSummary));
+      if (rating.measurement && rating.measurement.excerpt !== record.result) {
+        detail.append(element("blockquote", rating.measurement.excerpt));
+      }
       const sources = rating.findingIds.filter(id => id !== record.id).map(id => ({
         label: data.records.get(id)?.title ?? id,
         href: path("evidence", id),
