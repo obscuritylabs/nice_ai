@@ -6794,5 +6794,49 @@
       "Scope": "Mixed-domain technology ranking against the same reference set used for the equal-weight configuration."
     },
     "limitations": "The reference list is incomplete and skewed toward computing. Metrics apply to the entire technology list and do not establish category-specific accuracy. The authors tuned weights with reference to these results. Independent validation is needed to assess transfer."
+  },
+  {
+    "id": "lin-et-al-auto-idas-td3-capacity-allocator-t1056",
+    "title": "Auto-IDaS sizes compute capacity for an intrusion detection service",
+    "niceVersion": "2.2.0",
+    "niceId": "T1056",
+    "variantId": "lin-et-al-auto-idas-td3-capacity-allocator",
+    "alignment": "proxy",
+    "mappingRationale": "Sizing the compute capacity needed for an intrusion detection service supports decisions about resources for a cybersecurity program.",
+    "studyId": "lin-et-al-2024-auto-idas",
+    "citation": {
+      "locator": "Section 5.5 and Figures 10–11"
+    },
+    "method": "The authors evaluated a trained capacity-allocation policy against simulated annealing for assigning compute capacity across service tiers as traffic varied.",
+    "criteria": "The analysis compared allocation decision time and modeled compute cost under service delay constraints.",
+    "outcome": "measured",
+    "result": "The TD3 policy took about 0.000042 seconds to make an allocation decision versus about 230 seconds for simulated annealing. Its allocations incurred about 10% higher modeled cost.",
+    "constraints": {
+      "Configuration": "Twin Delayed Deep Deterministic policy evaluated for assigning capacity to a tiered intrusion detection service.",
+      "Scope": "Experimental service model. Capacity was allocated across edge, fog and cloud tiers."
+    },
+    "limitations": "The study measured allocation decisions in a modeled environment. It did not measure actual purchasing, deployment or program-wide resources."
+  },
+  {
+    "id": "lin-et-al-auto-idas-dqn-selector-t1056",
+    "title": "Auto-IDaS selects intrusion detection models as workloads change",
+    "niceVersion": "2.2.0",
+    "niceId": "T1056",
+    "variantId": "lin-et-al-auto-idas-dqn-selector",
+    "alignment": "proxy",
+    "mappingRationale": "Selecting which detection model to run helps estimate computation needs when planning resources for a cybersecurity service.",
+    "studyId": "lin-et-al-2024-auto-idas",
+    "citation": {
+      "locator": "Section 5.4 and Figures 6–7"
+    },
+    "method": "The authors compared a dynamic detector-selection policy with fixed detectors and detector pairs under fluctuating network traffic.",
+    "criteria": "The evaluation reward combined F1, detection time and computation cost.",
+    "outcome": "measured",
+    "result": "The dynamic selector achieved 0.29% to 27.04% higher composite reward across the reported scenario and comparator combinations.",
+    "constraints": {
+      "Configuration": "Deep Q-Network selector evaluated against fixed single-stage and two-stage detector configurations.",
+      "Scope": "CICIDS-2017 traffic and study-generated variations in traffic mix and traffic rate."
+    },
+    "limitations": "The reward depends on the study’s weights and combines multiple outcomes. Procurement outcomes were outside the evaluation."
   }
 ]
