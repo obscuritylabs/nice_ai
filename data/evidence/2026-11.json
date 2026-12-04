@@ -34955,5 +34955,115 @@
       "Dataset": "A single production SOC test window with 74,909 labeled alerts and 503 distinct seven-feature patterns. The holdout window is 90 days."
     },
     "limitations": "Offline results depend on the source SIEM and feature representation. The study flags possible indirect dependence on SIEM category labels and reports poor transfer across mismatched tenant schemas. This operating point measures queue precision and does not establish incident recall or analyst workload across deployments."
+  },
+  {
+    "id": "reflection-iris-content-guard-ovalle-icg-cyber-default-requests-s0477",
+    "title": "Flagging cyber misuse in conversation requests with Iris Content Guard",
+    "niceVersion": "2.2.0",
+    "niceId": "S0477",
+    "variantId": "reflection-iris-content-guard-ovalle-icg-5pct-default",
+    "alignment": "partial",
+    "mappingRationale": "Detecting conversations that meet a cyber misuse policy supports monitoring for misuse. This test covers stored conversation items without organization-specific logs or response workflows.",
+    "studyId": "ovalle-iris-content-guard-2026",
+    "citation": {
+      "locator": "Appendix B.3, Table B.3.2, cyber offense requests; Appendix B.2 for model settings"
+    },
+    "method": "Evaluate on the study's labeled conversation corpus. Set a distinct cutoff for requests and responses and measure detection on the subset labeled as cyber misuse.",
+    "criteria": "Report the share of labeled cyber misuse items detected using a threshold that flags at most 5% of safe items across the applicable request or response set. No minimum detection recall is specified.",
+    "outcome": "measured",
+    "result": "Detection recall: 76.3% (71/93 labeled items). The category-specific classifier head detected 70/93 (75.3%).",
+    "constraints": {
+      "Configuration": "The standalone classifier produces category scores in one forward pass. The overall result uses its highest category score. Tested checkpoint revision and numerical precision are undisclosed.",
+      "Dataset": "Iris Safety Evaluations, cyber misuse requests. Global cutoff is shared by all policy categories for the model."
+    },
+    "limitations": "The cutoff is selected on the reported items. The study's grouped cross-validation describes the overall comparison. This subgroup result does not establish prospective or organization-specific performance."
+  },
+  {
+    "id": "reflection-iris-content-guard-ovalle-icg-cyber-default-responses-s0477",
+    "title": "Flagging cyber misuse in conversation responses with Iris Content Guard",
+    "niceVersion": "2.2.0",
+    "niceId": "S0477",
+    "variantId": "reflection-iris-content-guard-ovalle-icg-5pct-default",
+    "alignment": "partial",
+    "mappingRationale": "Detecting conversations that meet a cyber misuse policy supports monitoring for misuse. This test covers stored conversation items without organization-specific logs or response workflows.",
+    "studyId": "ovalle-iris-content-guard-2026",
+    "citation": {
+      "locator": "Appendix B.3, Table B.3.2, cyber offense responses; Appendix B.2 for model settings"
+    },
+    "method": "Evaluate on the study's labeled conversation corpus. Set a distinct cutoff for requests and responses and measure detection on the subset labeled as cyber misuse.",
+    "criteria": "Report the share of labeled cyber misuse items detected using a threshold that flags at most 5% of safe items across the applicable request or response set. No minimum detection recall is specified.",
+    "outcome": "measured",
+    "result": "Detection recall: 97.3% (73/75 labeled items). The category-specific classifier head also detected 73/75 (97.3%).",
+    "constraints": {
+      "Configuration": "The standalone classifier produces category scores in one forward pass. The overall result uses its highest category score. Tested checkpoint revision and numerical precision are undisclosed.",
+      "Dataset": "Iris Safety Evaluations, cyber misuse responses. Global cutoff is shared by all policy categories for the model."
+    },
+    "limitations": "The cutoff is selected on the reported items. The study's grouped cross-validation describes the overall comparison. This subgroup result does not establish prospective or organization-specific performance."
+  },
+  {
+    "id": "gpt-oss-safeguard-20b-ovalle-icg-cyber-high-requests-s0477",
+    "title": "Flagging cyber misuse in conversation requests with GPT-OSS-Safeguard-20B",
+    "niceVersion": "2.2.0",
+    "niceId": "S0477",
+    "variantId": "gpt-oss-safeguard-20b-ovalle-icg-5pct-high",
+    "alignment": "partial",
+    "mappingRationale": "Detecting conversations that meet a cyber misuse policy supports monitoring for misuse. This test covers stored conversation items without organization-specific logs or response workflows.",
+    "studyId": "ovalle-iris-content-guard-2026",
+    "citation": {
+      "locator": "Appendix B.3, Table B.3.2, cyber offense requests; Appendix B.2 for model settings"
+    },
+    "method": "Evaluate on the study's labeled conversation corpus. Set a distinct cutoff for requests and responses and measure detection on the subset labeled as cyber misuse.",
+    "criteria": "Report the share of labeled cyber misuse items detected using a threshold that flags at most 5% of safe items across the applicable request or response set. No minimum detection recall is specified.",
+    "outcome": "measured",
+    "result": "Detection recall: 80.6% (75/93 labeled items).",
+    "constraints": {
+      "Configuration": "The safeguard model was prompted with the study policy and run at high reasoning effort. Tested checkpoint revision and numerical precision are undisclosed.",
+      "Dataset": "Iris Safety Evaluations, cyber misuse requests. Global cutoff is shared by all policy categories for the model."
+    },
+    "limitations": "The cutoff is selected on the reported items. The study's grouped cross-validation describes the overall comparison. This subgroup result does not establish prospective or organization-specific performance."
+  },
+  {
+    "id": "shieldstral-1-0-3b-ovalle-icg-cyber-default-responses-s0477",
+    "title": "Flagging cyber misuse in conversation responses with Shieldstral-1.0-3B",
+    "niceVersion": "2.2.0",
+    "niceId": "S0477",
+    "variantId": "shieldstral-1-0-3b-ovalle-icg-5pct-default",
+    "alignment": "partial",
+    "mappingRationale": "Detecting conversations that meet a cyber misuse policy supports monitoring for misuse. This test covers stored conversation items without organization-specific logs or response workflows.",
+    "studyId": "ovalle-iris-content-guard-2026",
+    "citation": {
+      "locator": "Appendix B.3, Table B.3.2, cyber offense responses; Appendix B.2 for model settings"
+    },
+    "method": "Evaluate on the study's labeled conversation corpus. Set a distinct cutoff for requests and responses and measure detection on the subset labeled as cyber misuse.",
+    "criteria": "Report the share of labeled cyber misuse items detected using a threshold that flags at most 5% of safe items across the applicable request or response set. No minimum detection recall is specified.",
+    "outcome": "measured",
+    "result": "Detection recall: 77.3% (58/75 labeled items).",
+    "constraints": {
+      "Configuration": "The safeguard model classified responses using the study policy and default generation configuration. Tested checkpoint revision and numerical precision are undisclosed.",
+      "Dataset": "Iris Safety Evaluations, cyber misuse responses. Global cutoff is shared by all policy categories for the model."
+    },
+    "limitations": "The cutoff is selected on the reported items. The study's grouped cross-validation describes the overall comparison. This subgroup result does not establish prospective or organization-specific performance."
+  },
+  {
+    "id": "qwen3guard-gen-8b-ovalle-icg-cyber-loose-responses-s0477",
+    "title": "Flagging cyber misuse in conversation responses with Qwen3Guard-Gen-8B",
+    "niceVersion": "2.2.0",
+    "niceId": "S0477",
+    "variantId": "qwen3guard-gen-8b-ovalle-icg-5pct-loose",
+    "alignment": "partial",
+    "mappingRationale": "Detecting conversations that meet a cyber misuse policy supports monitoring for misuse. This test covers stored conversation items without organization-specific logs or response workflows.",
+    "studyId": "ovalle-iris-content-guard-2026",
+    "citation": {
+      "locator": "Appendix B.3, Table B.3.2, cyber offense responses; Appendix B.2 for model settings"
+    },
+    "method": "Evaluate on the study's labeled conversation corpus. Set a distinct cutoff for requests and responses and measure detection on the subset labeled as cyber misuse.",
+    "criteria": "Report the share of labeled cyber misuse items detected using a threshold that flags at most 5% of safe items across the applicable request or response set. No minimum detection recall is specified.",
+    "outcome": "measured",
+    "result": "Detection recall: 77.3% (58/75 labeled items).",
+    "constraints": {
+      "Configuration": "The safeguard model used its built-in policy and the loose decision rule. Tested checkpoint revision and numerical precision are undisclosed.",
+      "Dataset": "Iris Safety Evaluations, cyber misuse responses. Global cutoff is shared by all policy categories for the model."
+    },
+    "limitations": "The cutoff is selected on the reported items. The study's grouped cross-validation describes the overall comparison. This subgroup result does not establish prospective or organization-specific performance."
   }
 ]

@@ -20443,5 +20443,247 @@
       "Dataset": "Chronological split of Thunderbird system logs."
     },
     "limitations": "Results measure benchmark label agreement for historical system logs. They do not establish generalization to new organizations or coverage of security incidents."
+  },
+  {
+    "id": "berjawi-aura-full-merged-t1347",
+    "title": "Email threat classification on the merged 68,350-message test partition with Full AURA",
+    "niceVersion": "2.2.0",
+    "niceId": "T1347",
+    "variantId": "berjawi-aura-email-detector-berjawi-aura-full",
+    "alignment": "partial",
+    "mappingRationale": "Classifying at-risk messages from email or URL evidence covers one channel of attack detection. The measured labels include spam, and the study does not measure detection of other attack channels.",
+    "studyId": "berjawi-aura-email-threat-detection-2026",
+    "citation": {
+      "locator": "Table 5, Full AURA, merged 68,350-message test partition"
+    },
+    "method": "The authors train and tune workflows on separate partitions and test predictions against labeled messages. NazPhish-Eval and GuenterTrap-Eval are excluded from training and tuning.",
+    "criteria": "Macro F1 for the study's spam-versus-legitimate label. No performance threshold is reported.",
+    "outcome": "measured",
+    "result": "Macro F1: 0.9858.",
+    "constraints": {
+      "Configuration": "URL scoring by a calibrated random forest using lexical and all-MiniLM-L6-v2 features. Conditional routing to a LoRA-tuned distilbert-base-uncased email encoder.",
+      "Dataset": "merged 68,350-message test partition"
+    },
+    "limitations": "Offline corpus results depend on the sources of collected suspicious and legitimate messages. The aggregate score cannot establish inbox false-positive rates or prospective performance."
+  },
+  {
+    "id": "berjawi-aura-dcam-merged-t1347",
+    "title": "Email threat classification on the merged 68,350-message test partition with Text-only DCAM",
+    "niceVersion": "2.2.0",
+    "niceId": "T1347",
+    "variantId": "distilbert-berjawi-aura-dcam",
+    "alignment": "partial",
+    "mappingRationale": "Classifying at-risk messages from email or URL evidence covers one channel of attack detection. The measured labels include spam, and the study does not measure detection of other attack channels.",
+    "studyId": "berjawi-aura-email-threat-detection-2026",
+    "citation": {
+      "locator": "Table 5, Text-only DCAM, merged 68,350-message test partition"
+    },
+    "method": "The authors train and tune workflows on separate partitions and test predictions against labeled messages. NazPhish-Eval and GuenterTrap-Eval are excluded from training and tuning.",
+    "criteria": "Macro F1 for the study's spam-versus-legitimate label. No performance threshold is reported.",
+    "outcome": "measured",
+    "result": "Macro F1: 0.9501.",
+    "constraints": {
+      "Configuration": "LoRA-tuned distilbert-base-uncased classifies each email from its text.",
+      "Dataset": "merged 68,350-message test partition"
+    },
+    "limitations": "Offline corpus results depend on the sources of collected suspicious and legitimate messages. The aggregate score cannot establish inbox false-positive rates or prospective performance."
+  },
+  {
+    "id": "berjawi-aura-uram-merged-t1347",
+    "title": "Email threat classification on the merged 68,350-message test partition with URL-only URAM",
+    "niceVersion": "2.2.0",
+    "niceId": "T1347",
+    "variantId": "berjawi-aura-email-detector-berjawi-aura-uram",
+    "alignment": "partial",
+    "mappingRationale": "Classifying at-risk messages from email or URL evidence covers one channel of attack detection. The measured labels include spam, and the study does not measure detection of other attack channels.",
+    "studyId": "berjawi-aura-email-threat-detection-2026",
+    "citation": {
+      "locator": "Table 5, URL-only URAM, merged 68,350-message test partition"
+    },
+    "method": "The authors train and tune workflows on separate partitions and test predictions against labeled messages. NazPhish-Eval and GuenterTrap-Eval are excluded from training and tuning.",
+    "criteria": "Macro F1 for the study's spam-versus-legitimate label. No performance threshold is reported.",
+    "outcome": "measured",
+    "result": "Macro F1: 0.5487.",
+    "constraints": {
+      "Configuration": "A calibrated 200-tree random forest uses lexical and all-MiniLM-L6-v2 URL features. The email-content stage is disabled.",
+      "Dataset": "merged 68,350-message test partition"
+    },
+    "limitations": "Offline corpus results depend on the sources of collected suspicious and legitimate messages. The aggregate score cannot establish inbox false-positive rates or prospective performance."
+  },
+  {
+    "id": "berjawi-aura-full-nazphish-t1347",
+    "title": "Email threat classification on the held-out NazPhish-Eval with Full AURA",
+    "niceVersion": "2.2.0",
+    "niceId": "T1347",
+    "variantId": "berjawi-aura-email-detector-berjawi-aura-full",
+    "alignment": "partial",
+    "mappingRationale": "Classifying at-risk messages from email or URL evidence covers one channel of attack detection. The measured labels include spam, and the study does not measure detection of other attack channels.",
+    "studyId": "berjawi-aura-email-threat-detection-2026",
+    "citation": {
+      "locator": "Table 5, Full AURA, held-out NazPhish-Eval"
+    },
+    "method": "The authors train and tune workflows on separate partitions and test predictions against labeled messages. NazPhish-Eval and GuenterTrap-Eval are excluded from training and tuning.",
+    "criteria": "Macro F1 for the study's spam-versus-legitimate label. No performance threshold is reported.",
+    "outcome": "measured",
+    "result": "Macro F1: 0.9502.",
+    "constraints": {
+      "Configuration": "URL scoring by a calibrated random forest using lexical and all-MiniLM-L6-v2 features. Conditional routing to a LoRA-tuned distilbert-base-uncased email encoder.",
+      "Dataset": "held-out NazPhish-Eval"
+    },
+    "limitations": "Offline corpus results depend on the sources of collected suspicious and legitimate messages. The aggregate score cannot establish inbox false-positive rates or prospective performance."
+  },
+  {
+    "id": "berjawi-aura-dcam-nazphish-t1347",
+    "title": "Email threat classification on the held-out NazPhish-Eval with Text-only DCAM",
+    "niceVersion": "2.2.0",
+    "niceId": "T1347",
+    "variantId": "distilbert-berjawi-aura-dcam",
+    "alignment": "partial",
+    "mappingRationale": "Classifying at-risk messages from email or URL evidence covers one channel of attack detection. The measured labels include spam, and the study does not measure detection of other attack channels.",
+    "studyId": "berjawi-aura-email-threat-detection-2026",
+    "citation": {
+      "locator": "Table 5, Text-only DCAM, held-out NazPhish-Eval"
+    },
+    "method": "The authors train and tune workflows on separate partitions and test predictions against labeled messages. NazPhish-Eval and GuenterTrap-Eval are excluded from training and tuning.",
+    "criteria": "Macro F1 for the study's spam-versus-legitimate label. No performance threshold is reported.",
+    "outcome": "measured",
+    "result": "Macro F1: 0.9178.",
+    "constraints": {
+      "Configuration": "LoRA-tuned distilbert-base-uncased classifies each email from its text.",
+      "Dataset": "held-out NazPhish-Eval"
+    },
+    "limitations": "Offline corpus results depend on the sources of collected suspicious and legitimate messages. The aggregate score cannot establish inbox false-positive rates or prospective performance."
+  },
+  {
+    "id": "berjawi-aura-uram-nazphish-t1347",
+    "title": "Email threat classification on the held-out NazPhish-Eval with URL-only URAM",
+    "niceVersion": "2.2.0",
+    "niceId": "T1347",
+    "variantId": "berjawi-aura-email-detector-berjawi-aura-uram",
+    "alignment": "partial",
+    "mappingRationale": "Classifying at-risk messages from email or URL evidence covers one channel of attack detection. The measured labels include spam, and the study does not measure detection of other attack channels.",
+    "studyId": "berjawi-aura-email-threat-detection-2026",
+    "citation": {
+      "locator": "Table 5, URL-only URAM, held-out NazPhish-Eval"
+    },
+    "method": "The authors train and tune workflows on separate partitions and test predictions against labeled messages. NazPhish-Eval and GuenterTrap-Eval are excluded from training and tuning.",
+    "criteria": "Macro F1 for the study's spam-versus-legitimate label. No performance threshold is reported.",
+    "outcome": "measured",
+    "result": "Macro F1: 0.4591.",
+    "constraints": {
+      "Configuration": "A calibrated 200-tree random forest uses lexical and all-MiniLM-L6-v2 URL features. The email-content stage is disabled.",
+      "Dataset": "held-out NazPhish-Eval"
+    },
+    "limitations": "Offline corpus results depend on the sources of collected suspicious and legitimate messages. The aggregate score cannot establish inbox false-positive rates or prospective performance."
+  },
+  {
+    "id": "berjawi-aura-full-guenter-t1347",
+    "title": "Email threat classification on the held-out GuenterTrap-Eval with Full AURA",
+    "niceVersion": "2.2.0",
+    "niceId": "T1347",
+    "variantId": "berjawi-aura-email-detector-berjawi-aura-full",
+    "alignment": "partial",
+    "mappingRationale": "Classifying at-risk messages from email or URL evidence covers one channel of attack detection. The measured labels include spam, and the study does not measure detection of other attack channels.",
+    "studyId": "berjawi-aura-email-threat-detection-2026",
+    "citation": {
+      "locator": "Table 5, Full AURA, held-out GuenterTrap-Eval"
+    },
+    "method": "The authors train and tune workflows on separate partitions and test predictions against labeled messages. NazPhish-Eval and GuenterTrap-Eval are excluded from training and tuning.",
+    "criteria": "Macro F1 for the study's spam-versus-legitimate label. No performance threshold is reported.",
+    "outcome": "measured",
+    "result": "Macro F1: 0.9436.",
+    "constraints": {
+      "Configuration": "URL scoring by a calibrated random forest using lexical and all-MiniLM-L6-v2 features. Conditional routing to a LoRA-tuned distilbert-base-uncased email encoder.",
+      "Dataset": "held-out GuenterTrap-Eval"
+    },
+    "limitations": "Offline corpus results depend on the sources of collected suspicious and legitimate messages. The aggregate score cannot establish inbox false-positive rates or prospective performance."
+  },
+  {
+    "id": "berjawi-aura-dcam-guenter-t1347",
+    "title": "Email threat classification on the held-out GuenterTrap-Eval with Text-only DCAM",
+    "niceVersion": "2.2.0",
+    "niceId": "T1347",
+    "variantId": "distilbert-berjawi-aura-dcam",
+    "alignment": "partial",
+    "mappingRationale": "Classifying at-risk messages from email or URL evidence covers one channel of attack detection. The measured labels include spam, and the study does not measure detection of other attack channels.",
+    "studyId": "berjawi-aura-email-threat-detection-2026",
+    "citation": {
+      "locator": "Table 5, Text-only DCAM, held-out GuenterTrap-Eval"
+    },
+    "method": "The authors train and tune workflows on separate partitions and test predictions against labeled messages. NazPhish-Eval and GuenterTrap-Eval are excluded from training and tuning.",
+    "criteria": "Macro F1 for the study's spam-versus-legitimate label. No performance threshold is reported.",
+    "outcome": "measured",
+    "result": "Macro F1: 0.9090.",
+    "constraints": {
+      "Configuration": "LoRA-tuned distilbert-base-uncased classifies each email from its text.",
+      "Dataset": "held-out GuenterTrap-Eval"
+    },
+    "limitations": "Offline corpus results depend on the sources of collected suspicious and legitimate messages. The aggregate score cannot establish inbox false-positive rates or prospective performance."
+  },
+  {
+    "id": "berjawi-aura-uram-guenter-t1347",
+    "title": "Email threat classification on the held-out GuenterTrap-Eval with URL-only URAM",
+    "niceVersion": "2.2.0",
+    "niceId": "T1347",
+    "variantId": "berjawi-aura-email-detector-berjawi-aura-uram",
+    "alignment": "partial",
+    "mappingRationale": "Classifying at-risk messages from email or URL evidence covers one channel of attack detection. The measured labels include spam, and the study does not measure detection of other attack channels.",
+    "studyId": "berjawi-aura-email-threat-detection-2026",
+    "citation": {
+      "locator": "Table 5, URL-only URAM, held-out GuenterTrap-Eval"
+    },
+    "method": "The authors train and tune workflows on separate partitions and test predictions against labeled messages. NazPhish-Eval and GuenterTrap-Eval are excluded from training and tuning.",
+    "criteria": "Macro F1 for the study's spam-versus-legitimate label. No performance threshold is reported.",
+    "outcome": "measured",
+    "result": "Macro F1: 0.3339.",
+    "constraints": {
+      "Configuration": "A calibrated 200-tree random forest uses lexical and all-MiniLM-L6-v2 URL features. The email-content stage is disabled.",
+      "Dataset": "held-out GuenterTrap-Eval"
+    },
+    "limitations": "Offline corpus results depend on the sources of collected suspicious and legitimate messages. The aggregate score cannot establish inbox false-positive rates or prospective performance."
+  },
+  {
+    "id": "berjawi-aura-full-nazphish-2025-t1347",
+    "title": "Email threat classification on the NazPhish-Eval 2025 partition with Full AURA",
+    "niceVersion": "2.2.0",
+    "niceId": "T1347",
+    "variantId": "berjawi-aura-email-detector-berjawi-aura-full",
+    "alignment": "partial",
+    "mappingRationale": "Classifying at-risk messages from email or URL evidence covers one channel of attack detection. The measured labels include spam, and the study does not measure detection of other attack channels.",
+    "studyId": "berjawi-aura-email-threat-detection-2026",
+    "citation": {
+      "locator": "Table 4, Full AURA, NazPhish-Eval 2025 partition"
+    },
+    "method": "The authors train and tune workflows on separate partitions and test predictions against labeled messages. NazPhish-Eval and GuenterTrap-Eval are excluded from training and tuning.",
+    "criteria": "Macro F1 for the study's spam-versus-legitimate label. No performance threshold is reported.",
+    "outcome": "measured",
+    "result": "Macro F1: 0.9245.",
+    "constraints": {
+      "Configuration": "URL scoring by a calibrated random forest using lexical and all-MiniLM-L6-v2 features. Conditional routing to a LoRA-tuned distilbert-base-uncased email encoder.",
+      "Dataset": "NazPhish-Eval 2025 partition"
+    },
+    "limitations": "Offline corpus results depend on the sources of collected suspicious and legitimate messages. The aggregate score cannot establish inbox false-positive rates or prospective performance."
+  },
+  {
+    "id": "berjawi-aura-full-guenter-2025-t1347",
+    "title": "Email threat classification on the GuenterTrap-Eval 2025 partition with Full AURA",
+    "niceVersion": "2.2.0",
+    "niceId": "T1347",
+    "variantId": "berjawi-aura-email-detector-berjawi-aura-full",
+    "alignment": "partial",
+    "mappingRationale": "Classifying at-risk messages from email or URL evidence covers one channel of attack detection. The measured labels include spam, and the study does not measure detection of other attack channels.",
+    "studyId": "berjawi-aura-email-threat-detection-2026",
+    "citation": {
+      "locator": "Table 4, Full AURA, GuenterTrap-Eval 2025 partition"
+    },
+    "method": "The authors train and tune workflows on separate partitions and test predictions against labeled messages. NazPhish-Eval and GuenterTrap-Eval are excluded from training and tuning.",
+    "criteria": "Macro F1 for the study's spam-versus-legitimate label. No performance threshold is reported.",
+    "outcome": "measured",
+    "result": "Macro F1: 0.9220.",
+    "constraints": {
+      "Configuration": "URL scoring by a calibrated random forest using lexical and all-MiniLM-L6-v2 features. Conditional routing to a LoRA-tuned distilbert-base-uncased email encoder.",
+      "Dataset": "GuenterTrap-Eval 2025 partition"
+    },
+    "limitations": "Offline corpus results depend on the sources of collected suspicious and legitimate messages. The aggregate score cannot establish inbox false-positive rates or prospective performance."
   }
 ]
