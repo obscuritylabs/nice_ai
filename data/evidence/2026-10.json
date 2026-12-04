@@ -27101,5 +27101,97 @@
       "Harness": "50-turn analyst budget and Voyage rerank-2.5 for retrieval reranking."
     },
     "limitations": "One product and one self-selected public feedback corpus. Outputs from 28 of the 30 questions informed the rubric. The composite also scores synthesis and evidence traceability, with no exhaustive feedback recall reference."
+  },
+  {
+    "id": "multilingual-privacy-tagging-o4-operating-point-k1323",
+    "title": "XLM-R large O4 identifying text regions for multilingual privacy redaction",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "xlm-roberta-large-graehl-multilingual-redaction-o4-operating-point",
+    "alignment": "partial",
+    "mappingRationale": "Identifying sensitive spans to mask exercises the span-tagging component of a de-identification technique.",
+    "studyId": "graehl-2026-multilingual-privacy-tagging-v3",
+    "citation": {
+      "locator": "Sections 5.1 and 5.4, Figure 4 and Table 2, Gold-7"
+    },
+    "method": "Apply the encoder-based model to document text and decode spans for redaction using the reported checkpoint and operating point.",
+    "criteria": "Reference-overlap matching requires at least 80% overlap in each direction for an untyped redaction region.",
+    "outcome": "measured",
+    "result": "Redaction F1 score was 88.2%. The architecture processed 675 labeled input tokens per second on the reported 16-thread CPU setup.",
+    "constraints": {
+      "Data": "Gold-7 human-annotated evaluation in seven languages.",
+      "Model": "O4 trained on mapped human annotations and prompted model annotations, using development-fixed decoding bias. Exact evaluated checkpoint hash and quantization undisclosed.",
+      "Scoring": "Measurements refer to the configured overlap or exact-boundary metric and the benchmark's sensitivity labels."
+    },
+    "limitations": "Span agreement does not establish anonymity or prove that useful content was retained. Published GLiNER2 supports a narrower label inventory than the trained XLM-R configuration."
+  },
+  {
+    "id": "multilingual-privacy-tagging-o3-exact-k1323",
+    "title": "XLM-R large O3 identifying text regions for multilingual privacy redaction",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "xlm-roberta-large-graehl-multilingual-redaction-o3-exact",
+    "alignment": "partial",
+    "mappingRationale": "Identifying sensitive spans to mask exercises the span-tagging component of a de-identification technique.",
+    "studyId": "graehl-2026-multilingual-privacy-tagging-v3",
+    "citation": {
+      "locator": "Section 5.2 and Appendix A.7, Gold-7"
+    },
+    "method": "Apply the encoder-based model to document text and decode spans for redaction using the reported checkpoint and operating point.",
+    "criteria": "Exact-boundary F1 counts a match only when the predicted and annotated redaction boundaries coincide.",
+    "outcome": "measured",
+    "result": "Redaction F1 score was 86.5%. The exact-boundary comparison is paired with the O4 result at the same bias.",
+    "constraints": {
+      "Data": "Gold-7 human-annotated evaluation in seven languages.",
+      "Model": "O3 with mapped human and model labels, evaluated at zero outside-label bias. Exact evaluated checkpoint hash and quantization undisclosed.",
+      "Scoring": "Measurements refer to the configured overlap or exact-boundary metric and the benchmark's sensitivity labels."
+    },
+    "limitations": "Span agreement does not establish anonymity or prove that useful content was retained. Published GLiNER2 supports a narrower label inventory than the trained XLM-R configuration."
+  },
+  {
+    "id": "multilingual-privacy-tagging-o4-exact-k1323",
+    "title": "XLM-R large O4 identifying text regions for multilingual privacy redaction",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "xlm-roberta-large-graehl-multilingual-redaction-o4-exact",
+    "alignment": "partial",
+    "mappingRationale": "Identifying sensitive spans to mask exercises the span-tagging component of a de-identification technique.",
+    "studyId": "graehl-2026-multilingual-privacy-tagging-v3",
+    "citation": {
+      "locator": "Section 5.2 and Appendix A.7, Gold-7"
+    },
+    "method": "Apply the encoder-based model to document text and decode spans for redaction using the reported checkpoint and operating point.",
+    "criteria": "Exact-boundary F1 counts a match only when the predicted and annotated redaction boundaries coincide.",
+    "outcome": "measured",
+    "result": "Redaction F1 score was 87.8%. The paired improvement over O3 was 1.25 points, with a 95% document-bootstrap interval of 0.19 to 2.34.",
+    "constraints": {
+      "Data": "Gold-7 human-annotated evaluation in seven languages.",
+      "Model": "O4 with additional prompted-model annotations, evaluated at zero outside-label bias. Exact evaluated checkpoint hash and quantization undisclosed.",
+      "Scoring": "Measurements refer to the configured overlap or exact-boundary metric and the benchmark's sensitivity labels."
+    },
+    "limitations": "Span agreement does not establish anonymity or prove that useful content was retained. Published GLiNER2 supports a narrower label inventory than the trained XLM-R configuration."
+  },
+  {
+    "id": "multilingual-privacy-tagging-gliner2-operating-point-k1323",
+    "title": "GLiNER2-PII identifying text regions for multilingual privacy redaction",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "fastino-gliner2-pii-graehl-multilingual-redaction-gliner2-operating-point",
+    "alignment": "partial",
+    "mappingRationale": "Identifying sensitive spans to mask exercises the span-tagging component of a de-identification technique.",
+    "studyId": "graehl-2026-multilingual-privacy-tagging-v3",
+    "citation": {
+      "locator": "Section 5.1 and Appendix A.9, Figure 4 and Table 2, Gold-7"
+    },
+    "method": "Apply the encoder-based model to document text and decode spans for redaction using the reported checkpoint and operating point.",
+    "criteria": "Reference-overlap matching requires at least 80% overlap in each direction. GLiNER2 is scored only for categories the checkpoint supports.",
+    "outcome": "measured",
+    "result": "Redaction F1 score was 69.1%. The architecture processed 138 labeled input tokens per second on the reported 16-thread CPU setup.",
+    "constraints": {
+      "Data": "Gold-7 human-annotated evaluation in seven languages.",
+      "Model": "Published GLiNER2 with its operating threshold fixed using the development set. Exact evaluated checkpoint hash and quantization undisclosed.",
+      "Scoring": "Measurements refer to the configured overlap or exact-boundary metric and the benchmark's sensitivity labels."
+    },
+    "limitations": "Span agreement does not establish anonymity or prove that useful content was retained. Published GLiNER2 supports a narrower label inventory than the trained XLM-R configuration."
   }
 ]

@@ -6282,5 +6282,258 @@
       "Review": "The follow-up arm incorporates review and corrective iterations."
     },
     "limitations": "One evaluation at each scope. Review feedback and additional attempts contribute to follow-up results, and the 350 adapters share one migration contract."
+  },
+  {
+    "id": "releasesynth-qwen3-6-35b-a3b-deepswe-v11-t0067",
+    "title": "Qwen3.6 35B A3B with ReleaseSynth training implementing new repository features",
+    "niceVersion": "2.2.0",
+    "niceId": "T0067",
+    "variantId": "qwen3-6-35b-a3b-releasesynth-claude-code-deepswe-v11",
+    "alignment": "partial",
+    "mappingRationale": "Implementing requested features in existing codebases while maintaining tested behavior exercises bounded development against technical specifications.",
+    "studyId": "lam-2026-releasesynth",
+    "citation": {
+      "locator": "Sections 3 and 4.1–4.3, Tables 1 and 3, DeepSWE v1.1"
+    },
+    "method": "Use a ReleaseSynth-trained coding agent to implement features in benchmark repositories. Submit a patch against the requested behavior.",
+    "criteria": "A task passes when all held-out feature tests and existing behavior tests pass. Report mean Pass@1 over three runs.",
+    "outcome": "measured",
+    "result": "Mean Pass@1 was 13.9%, with a standard deviation of 2.2 percentage points across three runs. The average new-feature test pass rate was 72.7%. Pass@3 was 30.1%.",
+    "constraints": {
+      "Data": "DeepSWE v1.1, version pinned by the paper.",
+      "Model": "Qwen3.6 35B A3B with all language-model parameters supervised fine-tuned for three epochs on ReleaseSynth rollouts, with the vision encoder frozen. Evaluation quantization undisclosed.",
+      "Harness": "Claude Code 2.1.210, maximum output 64K tokens per response, with agent delegation, web search, and web fetch disabled."
+    },
+    "limitations": "Reference tests cover selected feature and existing behaviors. The paper cites external base-model measurements and those evaluations do not establish a controlled before-and-after comparison in the same harness."
+  },
+  {
+    "id": "releasesynth-qwen3-6-27b-deepswe-v11-t0067",
+    "title": "Qwen3.6 27B with ReleaseSynth training implementing new repository features",
+    "niceVersion": "2.2.0",
+    "niceId": "T0067",
+    "variantId": "qwen3-6-27b-releasesynth-claude-code-deepswe-v11",
+    "alignment": "partial",
+    "mappingRationale": "Implementing requested features in existing codebases while maintaining tested behavior exercises bounded development against technical specifications.",
+    "studyId": "lam-2026-releasesynth",
+    "citation": {
+      "locator": "Sections 3 and 4.1–4.3, Tables 1 and 3, DeepSWE v1.1"
+    },
+    "method": "Use a ReleaseSynth-trained coding agent to implement features in benchmark repositories. Submit a patch against the requested behavior.",
+    "criteria": "A task passes when all held-out feature tests and existing behavior tests pass. Report mean Pass@1 over three runs.",
+    "outcome": "measured",
+    "result": "Mean Pass@1 was 33.3%, with a standard deviation of 2.2 percentage points across three runs. The average new-feature test pass rate was 84.1%. Pass@3 was 57.5%.",
+    "constraints": {
+      "Data": "DeepSWE v1.1, version pinned by the paper.",
+      "Model": "Qwen3.6 27B with all language-model parameters supervised fine-tuned for three epochs on ReleaseSynth rollouts, with the vision encoder frozen. Evaluation quantization undisclosed.",
+      "Harness": "Claude Code 2.1.210, maximum output 64K tokens per response, with agent delegation, web search, and web fetch disabled."
+    },
+    "limitations": "Reference tests cover selected feature and existing behaviors. The paper cites external base-model measurements and those evaluations do not establish a controlled before-and-after comparison in the same harness."
+  },
+  {
+    "id": "releasesynth-qwen3-8-27b-deepswe-v11-t0067",
+    "title": "Qwen3.8 27B with ReleaseSynth training implementing new repository features",
+    "niceVersion": "2.2.0",
+    "niceId": "T0067",
+    "variantId": "qwen3-8-27b-releasesynth-claude-code-deepswe-v11",
+    "alignment": "partial",
+    "mappingRationale": "Implementing requested features in existing codebases while maintaining tested behavior exercises bounded development against technical specifications.",
+    "studyId": "lam-2026-releasesynth",
+    "citation": {
+      "locator": "Sections 3 and 4.1–4.3, Tables 1 and 3, DeepSWE v1.1"
+    },
+    "method": "Use a ReleaseSynth-trained coding agent to implement features in benchmark repositories. Submit a patch against the requested behavior.",
+    "criteria": "A task passes when all held-out feature tests and existing behavior tests pass. Report mean Pass@1 over three runs.",
+    "outcome": "measured",
+    "result": "Mean Pass@1 was 46.3%, with a standard deviation of 2.0 percentage points across three runs. The average new-feature test pass rate was 87.4%. Pass@3 was 74.3%.",
+    "constraints": {
+      "Data": "DeepSWE v1.1, version pinned by the paper.",
+      "Model": "Qwen3.8 27B with all language-model parameters supervised fine-tuned for three epochs on ReleaseSynth rollouts, with the vision encoder frozen. Evaluation quantization undisclosed.",
+      "Harness": "Claude Code 2.1.210, maximum output 64K tokens per response, with agent delegation, web search, and web fetch disabled."
+    },
+    "limitations": "Reference tests cover selected feature and existing behaviors. The paper cites external base-model measurements and those evaluations do not establish a controlled before-and-after comparison in the same harness."
+  },
+  {
+    "id": "code-judges-deepseek-v4-pro-listwise-t1073",
+    "title": "DeepSeek V4 Pro evaluating candidate programs (listwise)",
+    "niceVersion": "2.2.0",
+    "niceId": "T1073",
+    "variantId": "deepseek-v4-pro-code-judges-prospective-listwise",
+    "alignment": "proxy",
+    "mappingRationale": "Inspecting candidate programs to choose a solution likely to meet the task is a proxy for part of code review. The benchmark measures selection, with no review findings required.",
+    "studyId": "alhajji-he-2026-code-judges",
+    "citation": {
+      "locator": "Sections 3.2–3.3 and 4.2, Table 2, All tasks column, and Appendix G, Table 14"
+    },
+    "method": "Rank the public-test passers on two presentations of the same candidate set, with reversed presentation order. The workflow falls back to the baseline when a usable judgment is absent.",
+    "criteria": "Measure hidden-test acceptance for the selected candidate compared with uniform selection from the public-test passers. Include fallback cases in the full-frame comparison.",
+    "outcome": "measured",
+    "result": "Hidden-test acceptance gain was 3.05–3.47 percentage points. The paired 95% interval was 2.39 to 4.22 percentage points.",
+    "constraints": {
+      "Data": "1,450 prospective Codeforces or contest-jury tasks with fixed candidate pools.",
+      "Model": "DeepSeek V4 Pro, low reasoning requested, thinking enabled, 32,768 output-token cap, and up to 2 requests per ballot. Served checkpoint and quantization undisclosed.",
+      "Harness": "Same candidate pool and public-test results per chooser; generator identity and hidden outcomes are withheld."
+    },
+    "limitations": "Contest tasks do not test reviewing real pull requests or writing actionable findings. The reported identification range reflects uncertainty about hidden outcomes and runtime boundaries."
+  },
+  {
+    "id": "code-judges-gpt-6-1-sol-listwise-t1073",
+    "title": "GPT-6.1 Sol evaluating candidate programs (listwise)",
+    "niceVersion": "2.2.0",
+    "niceId": "T1073",
+    "variantId": "gpt-6-1-sol-code-judges-prospective-listwise",
+    "alignment": "proxy",
+    "mappingRationale": "Inspecting candidate programs to choose a solution likely to meet the task is a proxy for part of code review. The benchmark measures selection, with no review findings required.",
+    "studyId": "alhajji-he-2026-code-judges",
+    "citation": {
+      "locator": "Sections 3.2–3.3 and 4.2, Table 2, All tasks column, and Appendix G, Table 14"
+    },
+    "method": "Rank the public-test passers on two presentations of the same candidate set, with reversed presentation order. The workflow falls back to the baseline when a usable judgment is absent.",
+    "criteria": "Measure hidden-test acceptance for the selected candidate compared with uniform selection from the public-test passers. Include fallback cases in the full-frame comparison.",
+    "outcome": "measured",
+    "result": "Hidden-test acceptance gain was 2.99–3.54 percentage points. The paired 95% interval was 2.31 to 4.30 percentage points.",
+    "constraints": {
+      "Data": "1,450 prospective Codeforces or contest-jury tasks with fixed candidate pools.",
+      "Model": "GPT-6.1 Sol, medium reasoning requested, 32,768 output-token cap, and up to 12 requests per ballot. Served checkpoint and quantization undisclosed.",
+      "Harness": "Same candidate pool and public-test results per chooser; generator identity and hidden outcomes are withheld."
+    },
+    "limitations": "Contest tasks do not test reviewing real pull requests or writing actionable findings. The reported identification range reflects uncertainty about hidden outcomes and runtime boundaries."
+  },
+  {
+    "id": "code-judges-qwen3-8-max-listwise-t1073",
+    "title": "Qwen3.8 Max evaluating candidate programs (listwise)",
+    "niceVersion": "2.2.0",
+    "niceId": "T1073",
+    "variantId": "qwen3-8-max-code-judges-prospective-listwise",
+    "alignment": "proxy",
+    "mappingRationale": "Inspecting candidate programs to choose a solution likely to meet the task is a proxy for part of code review. The benchmark measures selection, with no review findings required.",
+    "studyId": "alhajji-he-2026-code-judges",
+    "citation": {
+      "locator": "Sections 3.2–3.3 and 4.2, Table 2, All tasks column, and Appendix G, Table 14"
+    },
+    "method": "Rank the public-test passers on two presentations of the same candidate set, with reversed presentation order. The workflow falls back to the baseline when a usable judgment is absent.",
+    "criteria": "Measure hidden-test acceptance for the selected candidate compared with uniform selection from the public-test passers. Include fallback cases in the full-frame comparison.",
+    "outcome": "measured",
+    "result": "Hidden-test acceptance gain was 2.84–3.50 percentage points. The paired 95% interval was 2.16 to 4.26 percentage points.",
+    "constraints": {
+      "Data": "1,450 prospective Codeforces or contest-jury tasks with fixed candidate pools.",
+      "Model": "Qwen3.8 Max, provider-default reasoning, 32,768 output-token cap, and up to 2 requests per ballot. Served checkpoint and quantization undisclosed.",
+      "Harness": "Same candidate pool and public-test results per chooser; generator identity and hidden outcomes are withheld."
+    },
+    "limitations": "Contest tasks do not test reviewing real pull requests or writing actionable findings. The reported identification range reflects uncertainty about hidden outcomes and runtime boundaries."
+  },
+  {
+    "id": "code-judges-glm-5-2-listwise-t1073",
+    "title": "GLM-5.2 evaluating candidate programs (listwise)",
+    "niceVersion": "2.2.0",
+    "niceId": "T1073",
+    "variantId": "glm-5-2-code-judges-prospective-listwise",
+    "alignment": "proxy",
+    "mappingRationale": "Inspecting candidate programs to choose a solution likely to meet the task is a proxy for part of code review. The benchmark measures selection, with no review findings required.",
+    "studyId": "alhajji-he-2026-code-judges",
+    "citation": {
+      "locator": "Sections 3.2–3.3 and 4.2, Table 2, All tasks column, and Appendix G, Table 14"
+    },
+    "method": "Rank the public-test passers on two presentations of the same candidate set, with reversed presentation order. The workflow falls back to the baseline when a usable judgment is absent.",
+    "criteria": "Measure hidden-test acceptance for the selected candidate compared with uniform selection from the public-test passers. Include fallback cases in the full-frame comparison.",
+    "outcome": "measured",
+    "result": "Hidden-test acceptance gain was 2.76–3.13 percentage points. The paired 95% interval was 2.14 to 3.81 percentage points.",
+    "constraints": {
+      "Data": "1,450 prospective Codeforces or contest-jury tasks with fixed candidate pools.",
+      "Model": "GLM-5.2, provider-default reasoning, 65,536 output-token cap, and up to 2 requests per ballot. Served checkpoint and quantization undisclosed.",
+      "Harness": "Same candidate pool and public-test results per chooser; generator identity and hidden outcomes are withheld."
+    },
+    "limitations": "Contest tasks do not test reviewing real pull requests or writing actionable findings. The reported identification range reflects uncertainty about hidden outcomes and runtime boundaries."
+  },
+  {
+    "id": "code-judges-gpt-6-1-sol-solve-and-agree-t1073",
+    "title": "GPT-6.1 Sol evaluating candidate programs (solve-and-agree)",
+    "niceVersion": "2.2.0",
+    "niceId": "T1073",
+    "variantId": "gpt-6-1-sol-code-judges-prospective-solve-and-agree",
+    "alignment": "proxy",
+    "mappingRationale": "Inspecting candidate programs to choose a solution likely to meet the task is a proxy for part of code review. The benchmark measures selection, with no review findings required.",
+    "studyId": "alhajji-he-2026-code-judges",
+    "citation": {
+      "locator": "Sections 3.2–3.3 and 4.2, Table 2, All tasks column, and Appendix G, Table 14"
+    },
+    "method": "Independently produce a candidate solution and test inputs, then use output agreement to rank the existing public-test passers. The workflow falls back to the baseline when a usable judgment is absent.",
+    "criteria": "Measure hidden-test acceptance for the selected candidate compared with uniform selection from the public-test passers. Include fallback cases in the full-frame comparison.",
+    "outcome": "measured",
+    "result": "Hidden-test acceptance gain was 1.88 percentage points. The paired 95% interval was 1.44 to 2.36 percentage points.",
+    "constraints": {
+      "Data": "1,450 prospective Codeforces or contest-jury tasks with fixed candidate pools.",
+      "Model": "GPT-6.1 Sol, medium reasoning requested, 32,768 output-token cap, and up to 12 requests per ballot. Served checkpoint and quantization undisclosed.",
+      "Harness": "Same candidate pool and public-test results per chooser; generator identity and hidden outcomes are withheld."
+    },
+    "limitations": "Contest tasks do not test reviewing real pull requests or writing actionable findings. The reported identification range reflects uncertainty about hidden outcomes and runtime boundaries."
+  },
+  {
+    "id": "trace-comparison-opus-4-6-cuga-s0560",
+    "title": "Claude Opus 4.6 diagnosing CUGA failures from execution traces (cuga)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0560",
+    "variantId": "claude-opus-4-6-agmentor-appworld-cuga-diagnostics",
+    "alignment": "proxy",
+    "mappingRationale": "Finding recurring failures in software execution traces and proposing repairs exercises part of debugging. Task success after implementing changes is an indirect measure of the analysis.",
+    "studyId": "zeltyn-2026-trace-comparison",
+    "citation": {
+      "locator": "Evaluation, Experimental Setup and Backbone Migration results, Table 1"
+    },
+    "method": "Compare successful and failed runs of the same task, cluster early divergences, and recommend changes for implementation and re-testing.",
+    "criteria": "Compare the target agent's AppWorld task success before and after applying trace-based recommendations to the system.",
+    "outcome": "measured",
+    "result": "Post-change task success rate was 45.3%, compared with 35.9% before the changes. Seventeen tasks switched to success and five regressed. The comparison used separate reports by difficulty.",
+    "constraints": {
+      "Data": "128 AppWorld CUGA regression tasks used for diagnosis and rerun",
+      "Model": "Claude Opus 4.6 as trace analyst. The target and reference are separate model roles. Exact analyst checkpoint and quantization undisclosed.",
+      "Workflow": "Claude Code implements the selected changes at max effort. GPT-OSS-120B is the target backbone before and after the changes."
+    },
+    "limitations": "Task success credits the full analysis, implementation, and verification workflow. The study does not score diagnostic correctness independently, and some evaluation tasks also inform diagnosis."
+  },
+  {
+    "id": "trace-comparison-opus-4-6-react-normal-s0560",
+    "title": "Claude Opus 4.6 diagnosing ReAct failures from execution traces (react normal)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0560",
+    "variantId": "claude-opus-4-6-agmentor-appworld-react-diagnostics",
+    "alignment": "proxy",
+    "mappingRationale": "Finding recurring failures in software execution traces and proposing repairs exercises part of debugging. Task success after implementing changes is an indirect measure of the analysis.",
+    "studyId": "zeltyn-2026-trace-comparison",
+    "citation": {
+      "locator": "Evaluation, Experimental Setup and Backbone Migration results, Table 1"
+    },
+    "method": "Compare successful and failed runs of the same task, cluster early divergences, and recommend changes for implementation and re-testing.",
+    "criteria": "Compare the target agent's AppWorld task success before and after applying trace-based recommendations to the system.",
+    "outcome": "measured",
+    "result": "Post-change task success rate was 55.4%, compared with 45.0% before the changes. The diagnostic analysis used 43 Test-Easy tasks that overlap with the Normal and Challenge evaluation sets.",
+    "constraints": {
+      "Data": "168 AppWorld Test-Normal tasks",
+      "Model": "Claude Opus 4.6 as trace analyst. The target and reference are separate model roles. Exact analyst checkpoint and quantization undisclosed.",
+      "Workflow": "Claude Code implements the selected changes at max effort. GPT-OSS-120B is the target backbone before and after the changes."
+    },
+    "limitations": "Task success credits the full analysis, implementation, and verification workflow. The study does not score diagnostic correctness independently, and some evaluation tasks also inform diagnosis."
+  },
+  {
+    "id": "trace-comparison-opus-4-6-react-challenge-s0560",
+    "title": "Claude Opus 4.6 diagnosing ReAct failures from execution traces (react challenge)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0560",
+    "variantId": "claude-opus-4-6-agmentor-appworld-react-diagnostics",
+    "alignment": "proxy",
+    "mappingRationale": "Finding recurring failures in software execution traces and proposing repairs exercises part of debugging. Task success after implementing changes is an indirect measure of the analysis.",
+    "studyId": "zeltyn-2026-trace-comparison",
+    "citation": {
+      "locator": "Evaluation, Experimental Setup and Backbone Migration results, Table 1"
+    },
+    "method": "Compare successful and failed runs of the same task, cluster early divergences, and recommend changes for implementation and re-testing.",
+    "criteria": "Compare the target agent's AppWorld task success before and after applying trace-based recommendations to the system.",
+    "outcome": "measured",
+    "result": "Post-change task success rate was 34.0%, compared with 26.0% before the changes. The diagnostic analysis used 43 Test-Easy tasks that overlap with the Normal and Challenge evaluation sets.",
+    "constraints": {
+      "Data": "417 AppWorld Test-Challenge tasks",
+      "Model": "Claude Opus 4.6 as trace analyst. The target and reference are separate model roles. Exact analyst checkpoint and quantization undisclosed.",
+      "Workflow": "Claude Code implements the selected changes at max effort. GPT-OSS-120B is the target backbone before and after the changes."
+    },
+    "limitations": "Task success credits the full analysis, implementation, and verification workflow. The study does not score diagnostic correctness independently, and some evaluation tasks also inform diagnosis."
   }
 ]
