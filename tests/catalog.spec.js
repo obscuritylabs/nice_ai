@@ -2,6 +2,7 @@ import { expect, test } from "@playwright/test";
 import evidence from "../data/evidence.json" with { type: "json" };
 
 import nice from "../data/nice.json" with { type: "json" };
+import studies from "../data/studies.json" with { type: "json" };
 
 const finding = evidence.find(record => record.id === "talos-log-review-medium");
 
@@ -72,6 +73,58 @@ test("both browse paths and a standalone link open the same finding", async ({ p
   await freshTab.goto(`./#/evidence/${finding.id}`);
   await expectFinding(freshTab);
   expect(unexpected).toEqual([]);
+});
+
+test("static lookups discover and cite the same finding from both indexes", async ({ page, request, baseURL }) => {
+  async function getJson(url) {
+    const response = await request.get(url.href);
+    expect(response.ok(), url.href).toBe(true);
+    expect(response.headers()["content-type"]).toContain("application/json");
+    return response.json();
+  }
+
+  const guideUrl = new URL("llms.txt", baseURL);
+  const guide = await request.get(guideUrl.href);
+  expect(guide.ok()).toBe(true);
+  const manifestLink = (await guide.text()).match(/\[Catalog manifest\]\(([^)]+)\)/);
+  expect(manifestLink).not.toBeNull();
+  const manifestUrl = new URL(manifestLink[1], guideUrl);
+  const manifest = await getJson(manifestUrl);
+  expect(manifest).toMatchObject({ schemaVersion: 1, niceVersion: nice.documents[0].version });
+  expect(manifest.catalogRevision).toMatch(/^[a-f0-9]{64}$/);
+
+  const findingUrl = new URL(manifest.lookups.finding.replace("{findingId}", finding.id), manifestUrl);
+  const record = await getJson(findingUrl);
+  for (const [collection, id, lookup, placeholder] of [
+    ["statements", finding.niceId, "statement", "{niceId}"],
+    ["variants", finding.variantId, "variant", "{variantId}"],
+  ]) {
+    const indexUrl = new URL(manifest.indexes[collection], manifestUrl);
+    const entries = await getJson(indexUrl);
+    const entry = entries.find(row => row.id === id);
+    const detailUrl = new URL(entry.url, indexUrl);
+    expect(detailUrl.href).toBe(new URL(manifest.lookups[lookup].replace(placeholder, id), manifestUrl).href);
+    const detail = await getJson(detailUrl);
+    expect(detail.id).toBe(id);
+    expect(detail.findings).toHaveLength(entry.findingCount);
+    const summary = detail.findings.find(row => row.id === finding.id);
+    expect(summary).toMatchObject({ alignment: finding.alignment, outcome: finding.outcome });
+    expect(new URL(summary.url, detailUrl).href).toBe(findingUrl.href);
+    expect(new URL(record[`${lookup}Url`], findingUrl).href).toBe(detailUrl.href);
+  }
+
+  const findingsUrl = new URL(manifest.indexes.findings, manifestUrl);
+  const findings = await getJson(findingsUrl);
+  expect(findings).toHaveLength(evidence.length);
+  expect(new URL(findings.find(row => row.id === finding.id).url, findingsUrl).href).toBe(findingUrl.href);
+
+  const study = studies.find(row => row.id === finding.studyId);
+  expect(record).toMatchObject({
+    ...finding,
+    citation: { title: study.title, url: finding.citation.url ?? study.url, locator: finding.citation.locator },
+  });
+  await page.goto(new URL(record.appUrl, findingUrl).href);
+  await expectFinding(page);
 });
 
 test("standalone offline catalog passes its embedded checks", async ({ context, page }) => {

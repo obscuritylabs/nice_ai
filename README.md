@@ -45,6 +45,28 @@ Edit the source files under `data/`. Run `npm run data` to refresh a running
 development app after data edits, then reload. The build generates a catalog
 index for local search and separate files for finding details and model cards.
 
+## Use the catalog from an LLM or script
+
+Start at `llms.txt` in the deployed site root or fetch
+`catalog/v1/manifest.json` directly. The manifest lists the schema version,
+pinned NICE release, source data revision, lookup templates, and three JSON
+indexes. Filter the indexes locally by statement text, variant or model name,
+or finding metadata. The app build generates these files from the validated
+source data.
+
+| Static path | Contents |
+| --- | --- |
+| `catalog/v1/statements/{niceId}.json` | The NICE Task, Knowledge, or Skill statement and its finding summaries |
+| `catalog/v1/variants/{variantId}.json` | The exact variant configuration, model source, and its finding summaries |
+| `catalog/v1/findings/{findingId}.json` | The full finding with evaluation conditions, limitations, study citation, and browser link |
+
+Resolve links and lookup templates relative to their containing URL so they
+work under the repository subpath. For example, resolve a finding summary's
+`url` against the statement, variant, or index URL you fetched it from. Open
+the full finding for its `citation.url` and `citation.locator`. Use `outcome`
+for the study result and `alignment` for the strength of the NICE mapping.
+An empty findings array means the catalog has no findings for that ID.
+
 ## Deploy
 
 In the GitHub repository's Pages settings, select **GitHub Actions** as the
