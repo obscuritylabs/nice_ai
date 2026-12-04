@@ -20,36 +20,59 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - name: Check for documentation-only changes
+      - name: Classify pull request changes
         id: changes
         shell: bash
+        env:
+          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: |
-          # The first parent of the PR merge commit is the base used for this check.
-          git diff --name-only --no-renames -z HEAD^1 HEAD > "$RUNNER_TEMP/changed-paths"
-          while IFS= read -r -d '' path; do
-            case "$path" in
-              AGENTS.md|PRD.md|README.md) ;;
+          # Compare the checked-out merge result with the base GitHub merged it into.
+          # Disabling rename detection exposes both paths when files cross directories.
+          if ! merge_head=$(git rev-parse --verify HEAD^2) ||
+             [[ "$merge_head" != "$PR_HEAD_SHA" ]] ||
+             ! git diff --raw --no-renames --ignore-submodules=none -z HEAD^1 HEAD > "$RUNNER_TEMP/changed-paths"; then
+            echo 'Could not verify the PR merge diff. Running full validation.'
+            exit 0
+          fi
+
+          validation=
+          while IFS= read -r -d '' change; do
+            IFS= read -r -d '' path || exit 0
+            # Only regular, non-executable files qualify for either fast path.
+            case "$change" in
+              ":100644 100644 "*|":000000 100644 "*|":100644 000000 "*) ;;
               *) exit 0 ;;
             esac
+            case "$path" in
+              AGENTS.md|PRD.md|README.md) kind=docs ;;
+              data/*.json) kind=data ;;
+              *) exit 0 ;;
+            esac
+            [[ -z "$validation" || "$validation" == "$kind" ]] || exit 0
+            validation=$kind
           done < "$RUNNER_TEMP/changed-paths"
-          echo 'docs_only=true' >> "$GITHUB_OUTPUT"
-          echo 'No build or catalog inputs changed.'
+          echo "validation=${validation:-docs}" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
-        if: steps.changes.outputs.docs_only != 'true'
+        if: steps.changes.outputs.validation != 'docs' && steps.changes.outputs.validation != 'data'
         with:
           node-version: 24
           cache: npm
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
-        if: steps.changes.outputs.docs_only != 'true'
+        if: steps.changes.outputs.validation != 'docs'
         with:
           python-version: '3.13'
+      - name: Validate and generate hosted and offline catalogs
+        if: steps.changes.outputs.validation == 'data'
+        run: |
+          python3 scripts/build_data.py
+          python3 scripts/build_data.py --offline
       - run: npm ci
-        if: steps.changes.outputs.docs_only != 'true'
+        if: steps.changes.outputs.validation != 'docs' && steps.changes.outputs.validation != 'data'
       - run: npm run build
-        if: steps.changes.outputs.docs_only != 'true'
+        if: steps.changes.outputs.validation != 'docs' && steps.changes.outputs.validation != 'data'
       - run: npm run build:offline
-        if: steps.changes.outputs.docs_only != 'true'
+        if: steps.changes.outputs.validation != 'docs' && steps.changes.outputs.validation != 'data'
       - run: npx playwright install --with-deps chromium
-        if: steps.changes.outputs.docs_only != 'true'
+        if: steps.changes.outputs.validation != 'docs' && steps.changes.outputs.validation != 'data'
       - run: npm run test:browser
-        if: steps.changes.outputs.docs_only != 'true'
+        if: steps.changes.outputs.validation != 'docs' && steps.changes.outputs.validation != 'data'
