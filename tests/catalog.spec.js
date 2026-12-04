@@ -17,8 +17,15 @@ async function expectFinding(page) {
 }
 
 test("catalog overview summarizes the loaded data and links to each browse view", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 750 });
   await page.goto("./");
   await expect(page.getByRole("heading", { name: "Catalog overview" })).toBeVisible();
+  const timeline = page.getByRole("region", { name: "NICE evaluation outcomes over time" });
+  const coverage = page.getByRole("heading", { name: "Statement coverage", exact: true }).locator("..");
+  await expect(timeline.getByRole("slider", { name: "Select publication month" })).toBeAttached();
+  await expect(page.getByRole("heading", { name: "Explore the catalog" })).toHaveCount(0);
+  expect((await coverage.boundingBox()).width).toBe((await timeline.boundingBox()).width);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
   const covered = new Set(evidence.map(record => record.niceId));
   for (const [kind, name] of [["task", "Tasks"], ["knowledge", "Knowledge"], ["skill", "Skills"]]) {
     const statements = nice.elements.filter(node => node.element_type === kind);
@@ -35,14 +42,67 @@ test("catalog overview summarizes the loaded data and links to each browse view"
       .toHaveText(count.toLocaleString("en-US"));
   }
   for (const [link, heading] of [
-    ["Browse NICE statements", "NICE framework"],
-    ["Find a model variant", "Models"],
-    ["Read findings", "Evaluation evidence"],
+    ["NICE framework", "NICE framework"],
+    ["Models", "Models"],
+    ["Evidence", "Evaluation evidence"],
   ]) {
-    await page.getByRole("link", { name: link }).click();
+    await page.getByRole("link", { name: link, exact: true }).click();
     await expect(page.getByRole("heading", { name: heading, exact: true, level: 1 })).toBeVisible();
     await page.getByRole("link", { name: "Overview", exact: true }).click();
   }
+});
+
+test("monthly coverage preserves the strongest outcome and uses a dated snapshot only as fallback", async ({ page }) => {
+  await page.clock.setFixedTime(new Date("2020-07-15T12:00:00Z"));
+  await page.route("**/catalog/index.json", async route => {
+    const response = await route.fetch();
+    const index = await response.json();
+    const original = index.evidence.find(record => record.id === finding.id);
+    const variants = [
+      original.variantId,
+      Object.keys(index.variants).find(id => id !== original.variantId),
+    ];
+    index.variants[variants[0]].revision = "snapshot-2020-06-04";
+    index.variants[variants[1]].revision = null;
+    const statements = Object.keys(index.nodes).filter(id => index.nodes[id].kind === "task");
+    const observations = [
+      ["2019-09", "measured", 0, 0],
+      ["2020-03", "not met", 0, 0],
+      ["2020-03-31", "mixed", 0, 1],
+      ["2020-04", "met", 0, 1],
+      ["2020-05", "not met", 0, 0],
+      ["2020", "measured", 1, 0],
+      ["Undated", "met", 2, 1],
+      ["2020-07-20", "met", 1, 0],
+    ];
+    index.studies = observations.map(([date], id) => ({ id, date, title: "Example", publisher: "Example", authors: ["Author"] }));
+    index.evidence = observations.map(([, outcome, statement, variant], i) => ({
+      ...original, id: `example-${i}`, niceId: statements[statement], variantId: variants[variant], outcome, study: i,
+    }));
+    await route.fulfill({ response, json: index });
+  });
+
+  await page.goto("./");
+  const timeline = page.getByRole("region", { name: "NICE evaluation outcomes over time" });
+  const month = timeline.getByRole("slider");
+  const taskCounts = timeline.getByRole("row", { name: /^Tasks / }).getByRole("cell");
+  await expect(month).toHaveAttribute("aria-valuetext", "June 2020");
+  await expect(taskCounts).toHaveText(["1", "0", "0", "1", "0"]);
+  await expect(timeline.getByText("1 finding uses a dated model snapshot. 1 finding without a usable month is omitted from the timeline.")).toBeVisible();
+  await timeline.locator(".timeline-met-plot").hover({ position: { x: 12, y: 12 } });
+  await expect(month).toHaveAttribute("aria-valuetext", "Through January 2020");
+  await month.focus();
+  await month.press("Home");
+  await expect(month).toHaveAttribute("aria-valuetext", "Through January 2020");
+  await expect(taskCounts).toHaveText(["1", "0", "0", "0", "—"]);
+  await month.press("ArrowRight");
+  await expect(taskCounts).toHaveText(["1", "0", "0", "0", "0"]);
+  await month.press("ArrowRight");
+  await expect(taskCounts).toHaveText(["0", "0", "1", "0", "1"]);
+  await month.press("ArrowRight");
+  await expect(taskCounts).toHaveText(["0", "0", "0", "1", "1"]);
+  await month.press("ArrowRight");
+  await expect(taskCounts).toHaveText(["0", "0", "0", "1", "0"]);
 });
 
 test("both browse paths and a standalone link open the same finding", async ({ page, context, baseURL }) => {
