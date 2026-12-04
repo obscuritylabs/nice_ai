@@ -316,6 +316,14 @@ and cite published evidence.
 
 **Status:** Planned
 
+- The **Build and validate** check uses the PR merge result to select its
+  validation steps. Documentation-only changes to `AGENTS.md`, `PRD.md`, or
+  `README.md` skip build and catalog work. PRs limited to regular catalog JSON
+  files under `data/` validate and generate both catalog formats without Node
+  dependencies, TypeScript checks, or browser tests. Mixed changes and
+  uncertain diffs use full validation.
+- Pages pushes to `main` publish the app from the pushed revision and its
+  validated catalog, including for catalog-only updates.
 - PR validation averages under 60 seconds of elapsed time from opening a PR
   targeting `main` to completion of its initial **Build and validate** check.
 - GitHub Pages delivery averages under 60 seconds of elapsed time from creation
