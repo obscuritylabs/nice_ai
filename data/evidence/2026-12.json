@@ -10996,5 +10996,188 @@
       "Final fusion": "The PostShare coefficient was 0.50."
     },
     "limitations": "The benchmark is offline, uses complete series at scoring time, and evaluates the resulting validated program and fixed fusion together. It does not establish online alert performance."
+  },
+  {
+    "id": "tracewitness-deepseek-v4-1-flash-1017-judge-s0619",
+    "title": "DeepSeek V4.1 Flash 1017 auditing agent execution summaries",
+    "niceVersion": "2.2.0",
+    "niceId": "S0619",
+    "variantId": "deepseek-v4-1-flash-tracewitness-1017-observable-judge",
+    "alignment": "proxy",
+    "mappingRationale": "Checking a written account against system execution records models a narrow evidence-review activity within auditing technical systems.",
+    "studyId": "wang-tracewitness-2026",
+    "citation": {
+      "locator": "Sections 3.3 and 5.4, Table 5, individual DeepSeek judge row"
+    },
+    "method": "Give the judge a candidate reconstruction, a frozen Web-Bench execution, and evaluation items. Review twice with the reference labels withheld and validate the review against the recorded evidence.",
+    "criteria": "Compute exact-label agreement with frozen reference labels, weighted 45% for decision alignment, 30% for coverage of tool evidence and 25% for candidate fidelity. Evaluate test–retest agreement and valid-review availability separately.",
+    "outcome": "measured",
+    "result": "The weighted exact-label agreement was 95.60% against the frozen reference. Test–retest stability was 96.87%. Final availability was 99.50% of the 200 planned review slots.",
+    "constraints": {
+      "Benchmark": "100 candidates from agent Web-Bench executions and two reviews per candidate.",
+      "Inference": "DeepSeek V4.1 Flash 1017 as the individual replacement judge under the fixed scoring protocol."
+    },
+    "limitations": "The score reflects a frozen evaluation of technical traces and the verification framework. It does not measure field auditing or human agreement on independent production data."
+  },
+  {
+    "id": "doremi-gpt-6-2-astra-main-repair-s0672",
+    "title": "GPT-6.2 Astra repairing faulty classification components",
+    "niceVersion": "2.2.0",
+    "niceId": "S0672",
+    "variantId": "gpt-6-2-astra-bench-doremi-disclosed-fault-write-code",
+    "alignment": "partial",
+    "mappingRationale": "Editing known-fault classifier components and checking whether their faulty behavior is restored exercises a bounded software component troubleshooting activity.",
+    "studyId": "gao-bench-doremi-2026",
+    "citation": {
+      "locator": "Section 4.2, Table 2, GPT-6.2 Astra column, and Appendix F.1, Table 12"
+    },
+    "method": "Given a description of each fault, produce a candidate edit to a pretrained classifier, which the evaluation harness scores against the faulty and clean versions.",
+    "criteria": "A repair passes if it changes at least one weight, recovers at least half the gap to the clean model on the fault metric, and keeps other accuracy within two percentage points of the lower reference accuracy. Judge the edited model on held-out subsets.",
+    "outcome": "measured",
+    "result": "The editor passed 12/23 tasks. The mean repair gain was 54.6 percentage points.",
+    "constraints": {
+      "Benchmark": "Main evaluation, 23 constructed classifier faults and one run per editor and task.",
+      "Access": "Fault disclosed. The editor could write code over weights; the main task did not provide labeled examples or target-model execution.",
+      "Inference": "Reported editor identifier gpt-6.2-astra."
+    },
+    "limitations": "Small classifiers with constructed faults and one run per task. Rankings on organizational software troubleshooting or larger deployed components require separate evidence."
+  },
+  {
+    "id": "doremi-gpt-6-2-sol-main-repair-s0672",
+    "title": "GPT-6.2 Sol repairing faulty classification components",
+    "niceVersion": "2.2.0",
+    "niceId": "S0672",
+    "variantId": "gpt-6-2-sol-bench-doremi-disclosed-fault-write-code",
+    "alignment": "partial",
+    "mappingRationale": "Editing known-fault classifier components and checking whether their faulty behavior is restored exercises a bounded software component troubleshooting activity.",
+    "studyId": "gao-bench-doremi-2026",
+    "citation": {
+      "locator": "Section 4.2, Table 2, GPT-6.2 Sol column, and Appendix F.1, Table 12"
+    },
+    "method": "Given a description of each fault, produce a candidate edit to a pretrained classifier, which the evaluation harness scores against the faulty and clean versions.",
+    "criteria": "A repair passes if it changes at least one weight, recovers at least half the gap to the clean model on the fault metric, and keeps other accuracy within two percentage points of the lower reference accuracy. Judge the edited model on held-out subsets.",
+    "outcome": "measured",
+    "result": "The editor passed 12/23 tasks. The mean repair gain was 55.3 percentage points.",
+    "constraints": {
+      "Benchmark": "Main evaluation, 23 constructed classifier faults and one run per editor and task.",
+      "Access": "Fault disclosed. The editor could write code over weights; the main task did not provide labeled examples or target-model execution.",
+      "Inference": "Reported editor identifier gpt-6.2-sol."
+    },
+    "limitations": "Small classifiers with constructed faults and one run per task. Rankings on organizational software troubleshooting or larger deployed components require separate evidence."
+  },
+  {
+    "id": "doremi-gpt-6-1-sol-main-repair-s0672",
+    "title": "GPT-6.1 Sol repairing faulty classification components",
+    "niceVersion": "2.2.0",
+    "niceId": "S0672",
+    "variantId": "gpt-6-1-sol-bench-doremi-disclosed-fault-write-code",
+    "alignment": "partial",
+    "mappingRationale": "Editing known-fault classifier components and checking whether their faulty behavior is restored exercises a bounded software component troubleshooting activity.",
+    "studyId": "gao-bench-doremi-2026",
+    "citation": {
+      "locator": "Section 4.2, Table 2, GPT-6.1 Sol column, and Appendix F.1, Table 12"
+    },
+    "method": "Given a description of each fault, produce a candidate edit to a pretrained classifier, which the evaluation harness scores against the faulty and clean versions.",
+    "criteria": "A repair passes if it changes at least one weight, recovers at least half the gap to the clean model on the fault metric, and keeps other accuracy within two percentage points of the lower reference accuracy. Judge the edited model on held-out subsets.",
+    "outcome": "measured",
+    "result": "The editor passed 6/23 tasks. The mean repair gain was 26.1 percentage points.",
+    "constraints": {
+      "Benchmark": "Main evaluation, 23 constructed classifier faults and one run per editor and task.",
+      "Access": "Fault disclosed. The editor could write code over weights; the main task did not provide labeled examples or target-model execution.",
+      "Inference": "Reported editor identifier gpt-6.1-sol."
+    },
+    "limitations": "Small classifiers with constructed faults and one run per task. Rankings on organizational software troubleshooting or larger deployed components require separate evidence."
+  },
+  {
+    "id": "doremi-gpt-6-astra-main-repair-s0672",
+    "title": "GPT-6 Astra repairing faulty classification components",
+    "niceVersion": "2.2.0",
+    "niceId": "S0672",
+    "variantId": "gpt-6-astra-bench-doremi-disclosed-fault-write-code",
+    "alignment": "partial",
+    "mappingRationale": "Editing known-fault classifier components and checking whether their faulty behavior is restored exercises a bounded software component troubleshooting activity.",
+    "studyId": "gao-bench-doremi-2026",
+    "citation": {
+      "locator": "Section 4.2, Table 2, GPT-6 Astra column, and Appendix F.1, Table 12"
+    },
+    "method": "Given a description of each fault, produce a candidate edit to a pretrained classifier, which the evaluation harness scores against the faulty and clean versions.",
+    "criteria": "A repair passes if it changes at least one weight, recovers at least half the gap to the clean model on the fault metric, and keeps other accuracy within two percentage points of the lower reference accuracy. Judge the edited model on held-out subsets.",
+    "outcome": "measured",
+    "result": "The editor passed 6/23 tasks. The mean repair gain was 27.5 percentage points.",
+    "constraints": {
+      "Benchmark": "Main evaluation, 23 constructed classifier faults and one run per editor and task.",
+      "Access": "Fault disclosed. The editor could write code over weights; the main task did not provide labeled examples or target-model execution.",
+      "Inference": "Reported editor identifier gpt-6-astra."
+    },
+    "limitations": "Small classifiers with constructed faults and one run per task. Rankings on organizational software troubleshooting or larger deployed components require separate evidence."
+  },
+  {
+    "id": "doremi-claude-opus-5-5-main-repair-s0672",
+    "title": "Claude Opus 5.5 repairing faulty classification components",
+    "niceVersion": "2.2.0",
+    "niceId": "S0672",
+    "variantId": "claude-opus-5-5-bench-doremi-disclosed-fault-write-code",
+    "alignment": "partial",
+    "mappingRationale": "Editing known-fault classifier components and checking whether their faulty behavior is restored exercises a bounded software component troubleshooting activity.",
+    "studyId": "gao-bench-doremi-2026",
+    "citation": {
+      "locator": "Section 4.2, Table 2, Claude Opus 5.5 column, and Appendix F.1, Table 12"
+    },
+    "method": "Given a description of each fault, produce a candidate edit to a pretrained classifier, which the evaluation harness scores against the faulty and clean versions.",
+    "criteria": "A repair passes if it changes at least one weight, recovers at least half the gap to the clean model on the fault metric, and keeps other accuracy within two percentage points of the lower reference accuracy. Judge the edited model on held-out subsets.",
+    "outcome": "measured",
+    "result": "The editor passed 10/23 tasks. The mean repair gain was 43.0 percentage points.",
+    "constraints": {
+      "Benchmark": "Main evaluation, 23 constructed classifier faults and one run per editor and task.",
+      "Access": "Fault disclosed. The editor could write code over weights; the main task did not provide labeled examples or target-model execution.",
+      "Inference": "Reported editor identifier claude-opus-5-5."
+    },
+    "limitations": "Small classifiers with constructed faults and one run per task. Rankings on organizational software troubleshooting or larger deployed components require separate evidence."
+  },
+  {
+    "id": "doremi-qwen4-max-main-repair-s0672",
+    "title": "Qwen4 Max repairing faulty classification components",
+    "niceVersion": "2.2.0",
+    "niceId": "S0672",
+    "variantId": "qwen4-max-bench-doremi-disclosed-fault-write-code",
+    "alignment": "partial",
+    "mappingRationale": "Editing known-fault classifier components and checking whether their faulty behavior is restored exercises a bounded software component troubleshooting activity.",
+    "studyId": "gao-bench-doremi-2026",
+    "citation": {
+      "locator": "Section 4.2, Table 2, Qwen4 Max column, and Appendix F.1, Table 12"
+    },
+    "method": "Given a description of each fault, produce a candidate edit to a pretrained classifier, which the evaluation harness scores against the faulty and clean versions.",
+    "criteria": "A repair passes if it changes at least one weight, recovers at least half the gap to the clean model on the fault metric, and keeps other accuracy within two percentage points of the lower reference accuracy. Judge the edited model on held-out subsets.",
+    "outcome": "measured",
+    "result": "The editor passed 7/23 tasks. The mean repair gain was 35.5 percentage points.",
+    "constraints": {
+      "Benchmark": "Main evaluation, 23 constructed classifier faults and one run per editor and task.",
+      "Access": "Fault disclosed. The editor could write code over weights; the main task did not provide labeled examples or target-model execution.",
+      "Inference": "Reported editor identifier qwen4-max."
+    },
+    "limitations": "Small classifiers with constructed faults and one run per task. Rankings on organizational software troubleshooting or larger deployed components require separate evidence."
+  },
+  {
+    "id": "doremi-deepseek-v4-pro-main-repair-s0672",
+    "title": "DeepSeek V4 Pro repairing faulty classification components",
+    "niceVersion": "2.2.0",
+    "niceId": "S0672",
+    "variantId": "deepseek-v4-pro-bench-doremi-disclosed-fault-write-code",
+    "alignment": "partial",
+    "mappingRationale": "Editing known-fault classifier components and checking whether their faulty behavior is restored exercises a bounded software component troubleshooting activity.",
+    "studyId": "gao-bench-doremi-2026",
+    "citation": {
+      "locator": "Section 4.2, Table 2, DeepSeek V4 Pro column, and Appendix F.1, Table 12"
+    },
+    "method": "Given a description of each fault, produce a candidate edit to a pretrained classifier, which the evaluation harness scores against the faulty and clean versions.",
+    "criteria": "A repair passes if it changes at least one weight, recovers at least half the gap to the clean model on the fault metric, and keeps other accuracy within two percentage points of the lower reference accuracy. Judge the edited model on held-out subsets.",
+    "outcome": "measured",
+    "result": "The editor passed 2/23 tasks. The mean repair gain was 10.2 percentage points.",
+    "constraints": {
+      "Benchmark": "Main evaluation, 23 constructed classifier faults and one run per editor and task.",
+      "Access": "Fault disclosed. The editor could write code over weights; the main task did not provide labeled examples or target-model execution.",
+      "Inference": "Reported editor identifier deepseek-v4-pro."
+    },
+    "limitations": "Small classifiers with constructed faults and one run per task. Rankings on organizational software troubleshooting or larger deployed components require separate evidence."
   }
 ]
