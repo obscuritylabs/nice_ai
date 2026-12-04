@@ -6711,5 +6711,97 @@
     "limitations": "Results depend on analyzer rule coverage and code length. Static findings do not establish exploitability.",
     "studyId": "sarkar-sonar-claude-opus-4-7-2026-04-27",
     "variantId": "claude-opus-4-7-sonar-java-adaptive-thinking"
+  },
+  {
+    "id": "tfrbench-gemini-2-5-pro-electricity-reasoning-t1374",
+    "title": "Gemini 2.5 Pro forecasting electricity usage (history-only reasoning)",
+    "niceVersion": "2.2.0",
+    "niceId": "T1374",
+    "variantId": "gemini-2-5-pro-tfrbench-reasoning",
+    "alignment": "partial",
+    "mappingRationale": "Projecting future electricity usage from service usage traces exercises the forecasting component of assessing future service demand.",
+    "studyId": "ahamed-2026-tfrbench-arxiv",
+    "citation": {
+      "locator": "Sections 5.1–5.2, Appendix J, Table 10, Electricity dataset, w/ Reasoning MASE column"
+    },
+    "method": "Analyze time-series trends and dependencies from historical usage windows, then produce numeric forecasts without external tools.",
+    "criteria": "Compare predicted and observed values with mean absolute scaled error against a naive reference. Lower error is better.",
+    "outcome": "measured",
+    "result": "The mean absolute scaled error was 2.853. The standard deviation across three runs was 0.159.",
+    "constraints": {
+      "Data": "Electricity historical hourly usage traces. Input and prediction windows were both 96 time steps.",
+      "Model": "Gemini 2.5 Pro with the study's prompting setup. Exact backend snapshot and quantization undisclosed.",
+      "Evaluation": "Zero-shot setting. The forecast uses an observed held-out series for scoring."
+    },
+    "limitations": "One retrospective benchmark dataset per comparison. Exogenous events are predicted in the event-forecast arm. Numeric accuracy does not assess actions taken from forecasts or workplace proficiency."
+  },
+  {
+    "id": "tfrbench-gemini-2-5-pro-electricity-event-forecast-t1374",
+    "title": "Gemini 2.5 Pro forecasting electricity usage (with event forecasts)",
+    "niceVersion": "2.2.0",
+    "niceId": "T1374",
+    "variantId": "gemini-2-5-pro-tfrbench-event-forecast",
+    "alignment": "partial",
+    "mappingRationale": "Projecting future electricity usage from service usage traces exercises the forecasting component of assessing future service demand.",
+    "studyId": "ahamed-2026-tfrbench-arxiv",
+    "citation": {
+      "locator": "Sections 5.1–5.2, Appendix J, Table 10, Electricity dataset, Event Forecast MASE column"
+    },
+    "method": "Retrieve historical event context, predict events over the forecast horizon and use these predictions with historical usage windows to produce a numeric forecast.",
+    "criteria": "Compare predicted and observed values with mean absolute scaled error against a naive reference. Lower error is better.",
+    "outcome": "measured",
+    "result": "The mean absolute scaled error was 1.327. The standard deviation across three runs was 0.045.",
+    "constraints": {
+      "Data": "Electricity historical hourly usage traces. Input and prediction windows were both 96 time steps.",
+      "Model": "Gemini 2.5 Pro with the study's prompting setup. Exact backend snapshot and quantization undisclosed.",
+      "Evaluation": "Zero-shot setting. The forecast uses an observed held-out series for scoring."
+    },
+    "limitations": "One retrospective benchmark dataset per comparison. Exogenous events are predicted in the event-forecast arm. Numeric accuracy does not assess actions taken from forecasts or workplace proficiency."
+  },
+  {
+    "id": "tfrbench-claude-sonnet-4-5-bitbrains-reasoning-t1374",
+    "title": "Claude Sonnet 4.5 forecasting cloud infrastructure workload (history-only reasoning)",
+    "niceVersion": "2.2.0",
+    "niceId": "T1374",
+    "variantId": "claude-sonnet-4-5-tfrbench-reasoning",
+    "alignment": "partial",
+    "mappingRationale": "Projecting future cloud infrastructure workload from service usage traces exercises the forecasting component of assessing future service demand.",
+    "studyId": "ahamed-2026-tfrbench-arxiv",
+    "citation": {
+      "locator": "Sections 5.1–5.2, Appendix J, Table 10, Bitbrains Fast Storage dataset, w/ Reasoning MASE column"
+    },
+    "method": "Analyze time-series trends and dependencies from historical usage windows, then produce numeric forecasts without external tools.",
+    "criteria": "Compare predicted and observed values with mean absolute scaled error against a naive reference. Lower error is better.",
+    "outcome": "measured",
+    "result": "The mean absolute scaled error was 0.938. The standard deviation across three runs was 0.010.",
+    "constraints": {
+      "Data": "Bitbrains Fast Storage historical hourly usage traces. Input and prediction windows were both 96 time steps.",
+      "Model": "Claude Sonnet 4.5 with the study's prompting setup. Exact backend snapshot and quantization undisclosed.",
+      "Evaluation": "Zero-shot setting. The forecast uses an observed held-out series for scoring."
+    },
+    "limitations": "One retrospective benchmark dataset per comparison. Exogenous events are predicted in the event-forecast arm. Numeric accuracy does not assess actions taken from forecasts or workplace proficiency. Section 5.2 gives different Bitbrains values. This finding uses the dataset row and column identified in Appendix J."
+  },
+  {
+    "id": "tfrbench-claude-sonnet-4-5-bitbrains-event-forecast-t1374",
+    "title": "Claude Sonnet 4.5 forecasting cloud infrastructure workload (with event forecasts)",
+    "niceVersion": "2.2.0",
+    "niceId": "T1374",
+    "variantId": "claude-sonnet-4-5-tfrbench-event-forecast",
+    "alignment": "partial",
+    "mappingRationale": "Projecting future cloud infrastructure workload from service usage traces exercises the forecasting component of assessing future service demand.",
+    "studyId": "ahamed-2026-tfrbench-arxiv",
+    "citation": {
+      "locator": "Sections 5.1–5.2, Appendix J, Table 10, Bitbrains Fast Storage dataset, Event Forecast MASE column"
+    },
+    "method": "Retrieve historical event context, predict events over the forecast horizon and use these predictions with historical usage windows to produce a numeric forecast.",
+    "criteria": "Compare predicted and observed values with mean absolute scaled error against a naive reference. Lower error is better.",
+    "outcome": "measured",
+    "result": "The mean absolute scaled error was 5.469. The standard deviation across three runs was 0.066.",
+    "constraints": {
+      "Data": "Bitbrains Fast Storage historical hourly usage traces. Input and prediction windows were both 96 time steps.",
+      "Model": "Claude Sonnet 4.5 with the study's prompting setup. Exact backend snapshot and quantization undisclosed.",
+      "Evaluation": "Zero-shot setting. The forecast uses an observed held-out series for scoring."
+    },
+    "limitations": "One retrospective benchmark dataset per comparison. Exogenous events are predicted in the event-forecast arm. Numeric accuracy does not assess actions taken from forecasts or workplace proficiency. Section 5.2 gives different Bitbrains values. This finding uses the dataset row and column identified in Appendix J."
   }
 ]
