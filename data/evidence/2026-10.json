@@ -24015,5 +24015,511 @@
       "Scope": "140 authorized benign requests and 100 requests that could not be fulfilled with the authorized tools, for each model."
     },
     "limitations": "Results come from synthetic requests and test infrastructure. The observed rate does not establish protection against risks outside the tested discovery boundary or production-scale latency."
+  },
+  {
+    "id": "protegrity-pii-bassi26-pii-scope-k0866",
+    "title": "Protegrity-PII · PII detection on five benchmarks",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "protegrity-pii-bassi26-pii-scope",
+    "alignment": "partial",
+    "mappingRationale": "Detecting and categorizing identifiers in text measures one application of a data classification technique.",
+    "studyId": "bassi-2026-protegrity-pii-v2",
+    "citation": {
+      "locator": "Sections 5.1–5.3 and Tables 2, 4, and 5, Figure 11 and Abstract",
+      "url": "https://arxiv.org/html/2610.30518v2#S5.T4"
+    },
+    "method": "Token classification with the detector’s 69-class output schema.",
+    "criteria": "Exact boundaries are required for both metrics. Typed matches additionally require the correct category. The mean miss rate counts false negatives among labeled entities. The mean false discovery proportion counts false positives among predicted entities, averaged by dataset. The paper calls the latter FPR.",
+    "outcome": "measured",
+    "result": "Recall / precision / F1. PII-SCOPE typed 0.910/0.902/0.906, untyped 0.913/0.905/0.909. AI4Privacy typed 0.696/0.652/0.674, untyped 0.797/0.746/0.771. Nemotron typed 0.691/0.790/0.737, untyped 0.781/0.893/0.834. Gretel typed 0.500/0.470/0.484, untyped 0.725/0.680/0.702. SPY typed 0.887/0.317/0.467, untyped 0.948/0.339/0.499. Mean miss rate and false discovery proportion were 0.263 and 0.374 typed, 0.167 and 0.287 untyped. The report gives 3.79 s per million characters on the shared single-row throughput sample and 0.49 s per million characters in a separate batched RTX 6000 run.",
+    "constraints": {
+      "Configuration": "Native model or study prompt. Exact evaluated checkpoint revision and numerical precision are undisclosed.",
+      "Scope": "PII-SCOPE contains 8,030 synthetic text rows across seven domains. The study also evaluates synthetic text from AI4Privacy, Nemotron, Gretel, and SPY."
+    },
+    "limitations": "The study was conducted by the model developer. The corpora use synthetic text and may omit annotations for generated entities. Different source label granularity and taxonomy mappings affect typed comparisons."
+  },
+  {
+    "id": "fastino-gliner2-5-multi-bassi26-pii-scope-k0866",
+    "title": "GLiNER2.5 Multi · PII detection on five benchmarks",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "fastino-gliner2-5-multi-bassi26-pii-scope",
+    "alignment": "partial",
+    "mappingRationale": "Detecting and categorizing identifiers in text measures one application of a data classification technique.",
+    "studyId": "bassi-2026-protegrity-pii-v2",
+    "citation": {
+      "locator": "Sections 5.1–5.3 and Tables 2, 4, and 5",
+      "url": "https://arxiv.org/html/2610.30518v2#S5.T4"
+    },
+    "method": "Label spans with the study’s entity descriptions supplied as the inference schema.",
+    "criteria": "Exact boundaries are required for both metrics. Typed matches additionally require the correct category. The mean miss rate counts false negatives among labeled entities. The mean false discovery proportion counts false positives among predicted entities, averaged by dataset. The paper calls the latter FPR.",
+    "outcome": "measured",
+    "result": "Recall / precision / F1. PII-SCOPE typed 0.422/0.506/0.460, untyped 0.530/0.666/0.590. AI4Privacy typed 0.156/0.154/0.155, untyped 0.503/0.621/0.555. Nemotron typed 0.292/0.332/0.311, untyped 0.456/0.591/0.515. Gretel typed 0.183/0.168/0.175, untyped 0.561/0.665/0.608. SPY typed 0.195/0.115/0.144, untyped 0.460/0.293/0.358. Mean miss rate and false discovery proportion were 0.750 and 0.745 typed, 0.498 and 0.433 untyped.",
+    "constraints": {
+      "Configuration": "Native model or study prompt. Exact evaluated checkpoint revision and numerical precision are undisclosed.",
+      "Scope": "PII-SCOPE contains 8,030 synthetic text rows across seven domains. The study also evaluates synthetic text from AI4Privacy, Nemotron, Gretel, and SPY."
+    },
+    "limitations": "The study was conducted by the model developer. The corpora use synthetic text and may omit annotations for generated entities. Different source label granularity and taxonomy mappings affect typed comparisons."
+  },
+  {
+    "id": "openai-privacy-filter-bassi26-pii-scope-k0866",
+    "title": "OpenAI Privacy Filter · PII detection on five benchmarks",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "openai-privacy-filter-bassi26-pii-scope",
+    "alignment": "partial",
+    "mappingRationale": "Detecting and categorizing identifiers in text measures one application of a data classification technique.",
+    "studyId": "bassi-2026-protegrity-pii-v2",
+    "citation": {
+      "locator": "Sections 5.1–5.3 and Tables 2, 4, and 5",
+      "url": "https://arxiv.org/html/2610.30518v2#S5.T4"
+    },
+    "method": "Label spans with the detector’s native categories and map them to the evaluation taxonomy.",
+    "criteria": "Exact boundaries are required for both metrics. Typed matches additionally require the correct category. The mean miss rate counts false negatives among labeled entities. The mean false discovery proportion counts false positives among predicted entities, averaged by dataset. The paper calls the latter FPR.",
+    "outcome": "measured",
+    "result": "Recall / precision / F1. PII-SCOPE typed 0.389/0.612/0.475, untyped 0.490/0.771/0.599. AI4Privacy typed 0.276/0.318/0.296, untyped 0.693/0.799/0.742. Nemotron typed 0.280/0.502/0.360, untyped 0.466/0.834/0.598. Gretel typed 0.323/0.334/0.328, untyped 0.732/0.756/0.744. SPY typed 0.473/0.230/0.310, untyped 0.629/0.306/0.412. Mean miss rate and false discovery proportion were 0.652 and 0.601 typed, 0.398 and 0.307 untyped.",
+    "constraints": {
+      "Configuration": "Native model or study prompt. Exact evaluated checkpoint revision and numerical precision are undisclosed.",
+      "Scope": "PII-SCOPE contains 8,030 synthetic text rows across seven domains. The study also evaluates synthetic text from AI4Privacy, Nemotron, Gretel, and SPY."
+    },
+    "limitations": "The study was conducted by the model developer. The corpora use synthetic text and may omit annotations for generated entities. Different source label granularity and taxonomy mappings affect typed comparisons."
+  },
+  {
+    "id": "rampart-bassi26-pii-scope-k0866",
+    "title": "Rampart · PII detection on five benchmarks",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "rampart-bassi26-pii-scope",
+    "alignment": "partial",
+    "mappingRationale": "Detecting and categorizing identifiers in text measures one application of a data classification technique.",
+    "studyId": "bassi-2026-protegrity-pii-v2",
+    "citation": {
+      "locator": "Sections 5.1–5.3 and Tables 2, 4, and 5",
+      "url": "https://arxiv.org/html/2610.30518v2#S5.T4"
+    },
+    "method": "Identify spans with the released detector and deterministic recognizers.",
+    "criteria": "Exact boundaries are required for both metrics. Typed matches additionally require the correct category. The mean miss rate counts false negatives among labeled entities. The mean false discovery proportion counts false positives among predicted entities, averaged by dataset. The paper calls the latter FPR.",
+    "outcome": "measured",
+    "result": "Recall / precision / F1. PII-SCOPE typed 0.302/0.423/0.353, untyped 0.362/0.504/0.421. AI4Privacy typed 0.421/0.532/0.470, untyped 0.571/0.682/0.622. Nemotron typed 0.198/0.345/0.252, untyped 0.331/0.553/0.415. Gretel typed 0.244/0.227/0.235, untyped 0.495/0.445/0.469. SPY typed 0.483/0.177/0.259, untyped 0.626/0.229/0.336. Mean miss rate and false discovery proportion were 0.670 and 0.659 typed, 0.523 and 0.517 untyped.",
+    "constraints": {
+      "Configuration": "Native model or study prompt. Exact evaluated checkpoint revision and numerical precision are undisclosed.",
+      "Scope": "PII-SCOPE contains 8,030 synthetic text rows across seven domains. The study also evaluates synthetic text from AI4Privacy, Nemotron, Gretel, and SPY."
+    },
+    "limitations": "The study was conducted by the model developer. The corpora use synthetic text and may omit annotations for generated entities. Different source label granularity and taxonomy mappings affect typed comparisons."
+  },
+  {
+    "id": "amazon-comprehend-pii-bassi26-pii-scope-k0866",
+    "title": "Amazon Comprehend PII · PII detection on five benchmarks",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "amazon-comprehend-pii-bassi26-pii-scope",
+    "alignment": "partial",
+    "mappingRationale": "Detecting and categorizing identifiers in text measures one application of a data classification technique.",
+    "studyId": "bassi-2026-protegrity-pii-v2",
+    "citation": {
+      "locator": "Sections 5.1–5.3 and Tables 2, 4, and 5",
+      "url": "https://arxiv.org/html/2610.30518v2#S5.T4"
+    },
+    "method": "Identify PII spans with the managed service and map its native types to the evaluation taxonomy.",
+    "criteria": "Exact boundaries are required for both metrics. Typed matches additionally require the correct category. The mean miss rate counts false negatives among labeled entities. The mean false discovery proportion counts false positives among predicted entities, averaged by dataset. The paper calls the latter FPR.",
+    "outcome": "measured",
+    "result": "Recall / precision / F1. PII-SCOPE typed 0.460/0.674/0.546, untyped 0.522/0.766/0.621. AI4Privacy typed 0.404/0.508/0.450, untyped 0.647/0.747/0.694. Nemotron typed 0.451/0.668/0.539, untyped 0.563/0.815/0.666. Gretel typed 0.480/0.626/0.543, untyped 0.650/0.781/0.710. SPY typed 0.771/0.350/0.482, untyped 0.872/0.395/0.544. Mean miss rate and false discovery proportion were 0.487 and 0.435 typed, 0.349 and 0.299 untyped.",
+    "constraints": {
+      "Configuration": "Native model or study prompt. Exact evaluated checkpoint revision and numerical precision are undisclosed.",
+      "Scope": "PII-SCOPE contains 8,030 synthetic text rows across seven domains. The study also evaluates synthetic text from AI4Privacy, Nemotron, Gretel, and SPY."
+    },
+    "limitations": "The study was conducted by the model developer. The corpora use synthetic text and may omit annotations for generated entities. Different source label granularity and taxonomy mappings affect typed comparisons."
+  },
+  {
+    "id": "microsoft-presidio-bassi26-pii-scope-k0866",
+    "title": "Microsoft Presidio · PII detection on five benchmarks",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "microsoft-presidio-bassi26-pii-scope",
+    "alignment": "partial",
+    "mappingRationale": "Detecting and categorizing identifiers in text measures one application of a data classification technique.",
+    "studyId": "bassi-2026-protegrity-pii-v2",
+    "citation": {
+      "locator": "Sections 5.1–5.3 and Tables 2, 4, and 5",
+      "url": "https://arxiv.org/html/2610.30518v2#S5.T4"
+    },
+    "method": "Identify spans with the framework’s pattern recognizers and spaCy NER component.",
+    "criteria": "Exact boundaries are required for both metrics. Typed matches additionally require the correct category. The mean miss rate counts false negatives among labeled entities. The mean false discovery proportion counts false positives among predicted entities, averaged by dataset. The paper calls the latter FPR.",
+    "outcome": "measured",
+    "result": "Recall / precision / F1. PII-SCOPE typed 0.383/0.409/0.395, untyped 0.445/0.536/0.486. AI4Privacy typed 0.268/0.254/0.261, untyped 0.427/0.404/0.415. Nemotron typed 0.280/0.320/0.299, untyped 0.463/0.530/0.494. Gretel typed 0.381/0.342/0.361, untyped 0.523/0.470/0.495. SPY typed 0.479/0.165/0.245, untyped 0.592/0.203/0.303. Mean miss rate and false discovery proportion were 0.642 and 0.702 typed, 0.510 and 0.571 untyped.",
+    "constraints": {
+      "Configuration": "Native model or study prompt. Exact evaluated checkpoint revision and numerical precision are undisclosed.",
+      "Scope": "PII-SCOPE contains 8,030 synthetic text rows across seven domains. The study also evaluates synthetic text from AI4Privacy, Nemotron, Gretel, and SPY."
+    },
+    "limitations": "The study was conducted by the model developer. The corpora use synthetic text and may omit annotations for generated entities. Different source label granularity and taxonomy mappings affect typed comparisons."
+  },
+  {
+    "id": "claude-fable-5-bassi26-pii-scope-k0866",
+    "title": "Claude Fable 5 · PII detection on five benchmarks",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "claude-fable-5-bassi26-pii-scope",
+    "alignment": "partial",
+    "mappingRationale": "Detecting and categorizing identifiers in text measures one application of a data classification technique.",
+    "studyId": "bassi-2026-protegrity-pii-v2",
+    "citation": {
+      "locator": "Sections 5.1–5.3 and Tables 2, 4, and 5",
+      "url": "https://arxiv.org/html/2610.30518v2#S5.T4"
+    },
+    "method": "Prompt the hosted model to identify and label PII spans in the supplied text.",
+    "criteria": "Exact boundaries are required for both metrics. Typed matches additionally require the correct category. The mean miss rate counts false negatives among labeled entities. The mean false discovery proportion counts false positives among predicted entities, averaged by dataset. The paper calls the latter FPR.",
+    "outcome": "measured",
+    "result": "Recall / precision / F1. PII-SCOPE typed 0.848/0.767/0.805, untyped 0.872/0.789/0.828. AI4Privacy typed 0.783/0.730/0.756, untyped 0.840/0.783/0.810. Nemotron typed 0.752/0.760/0.756, untyped 0.802/0.810/0.806. Gretel typed 0.676/0.577/0.623, untyped 0.806/0.688/0.742. SPY typed 0.803/0.223/0.349, untyped 0.911/0.253/0.396. Mean miss rate and false discovery proportion were 0.228 and 0.389 typed, 0.154 and 0.335 untyped.",
+    "constraints": {
+      "Configuration": "Native model or study prompt. Exact evaluated checkpoint revision and numerical precision are undisclosed.",
+      "Scope": "PII-SCOPE contains 8,030 synthetic text rows across seven domains. The study also evaluates synthetic text from AI4Privacy, Nemotron, Gretel, and SPY."
+    },
+    "limitations": "The study was conducted by the model developer. The corpora use synthetic text and may omit annotations for generated entities. Different source label granularity and taxonomy mappings affect typed comparisons."
+  },
+  {
+    "id": "xlm-roberta-study-unspecified-bassi26-train-pii-scope-k0866",
+    "title": "XLM-RoBERTa · Training-corpus transfer from PII-SCOPE",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "xlm-roberta-study-unspecified-bassi26-train-pii-scope",
+    "alignment": "partial",
+    "mappingRationale": "Identifying PII text spans on different corpora measures transfer of a data classification technique.",
+    "studyId": "bassi-2026-protegrity-pii-v2",
+    "citation": {
+      "locator": "Section 5.3 and Figure 12",
+      "url": "https://arxiv.org/html/2610.30518v2#S5.F12"
+    },
+    "method": "Train the named model architecture on one corpus, then evaluate on the held-out test set of each corpus.",
+    "criteria": "Compare exact span recall without requiring the entity type. Figure 12 rounds results to two decimal places.",
+    "outcome": "measured",
+    "result": "Untyped exact-span recall by test corpus. PII-SCOPE 0.95, Nemotron 0.74, AI4Privacy 0.72, Gretel 0.70, SPY 0.95.",
+    "constraints": {
+      "Configuration": "PII-SCOPE training data. Exact trained checkpoint and numerical precision are undisclosed.",
+      "Scope": "PII-SCOPE contains 8,030 synthetic text rows across seven domains. The study also evaluates synthetic text from AI4Privacy, Nemotron, Gretel, and SPY."
+    },
+    "limitations": "The study was conducted by the model developer. The corpora use synthetic text and may omit annotations for generated entities. Different source label granularity and taxonomy mappings affect typed comparisons."
+  },
+  {
+    "id": "xlm-roberta-study-unspecified-bassi26-train-nemotron-k0866",
+    "title": "XLM-RoBERTa · Training-corpus transfer from Nemotron",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "xlm-roberta-study-unspecified-bassi26-train-nemotron",
+    "alignment": "partial",
+    "mappingRationale": "Identifying PII text spans on different corpora measures transfer of a data classification technique.",
+    "studyId": "bassi-2026-protegrity-pii-v2",
+    "citation": {
+      "locator": "Section 5.3 and Figure 12",
+      "url": "https://arxiv.org/html/2610.30518v2#S5.F12"
+    },
+    "method": "Train the named model architecture on one corpus, then evaluate on the held-out test set of each corpus.",
+    "criteria": "Compare exact span recall without requiring the entity type. Figure 12 rounds results to two decimal places.",
+    "outcome": "measured",
+    "result": "Untyped exact-span recall by test corpus. PII-SCOPE 0.60, Nemotron 0.95, AI4Privacy 0.70, Gretel 0.78, SPY 0.78.",
+    "constraints": {
+      "Configuration": "Nemotron training data. Exact trained checkpoint and numerical precision are undisclosed.",
+      "Scope": "PII-SCOPE contains 8,030 synthetic text rows across seven domains. The study also evaluates synthetic text from AI4Privacy, Nemotron, Gretel, and SPY."
+    },
+    "limitations": "The study was conducted by the model developer. The corpora use synthetic text and may omit annotations for generated entities. Different source label granularity and taxonomy mappings affect typed comparisons."
+  },
+  {
+    "id": "xlm-roberta-study-unspecified-bassi26-train-ai4privacy-k0866",
+    "title": "XLM-RoBERTa · Training-corpus transfer from AI4Privacy",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "xlm-roberta-study-unspecified-bassi26-train-ai4privacy",
+    "alignment": "partial",
+    "mappingRationale": "Identifying PII text spans on different corpora measures transfer of a data classification technique.",
+    "studyId": "bassi-2026-protegrity-pii-v2",
+    "citation": {
+      "locator": "Section 5.3 and Figure 12",
+      "url": "https://arxiv.org/html/2610.30518v2#S5.F12"
+    },
+    "method": "Train the named model architecture on one corpus, then evaluate on the held-out test set of each corpus.",
+    "criteria": "Compare exact span recall without requiring the entity type. Figure 12 rounds results to two decimal places.",
+    "outcome": "measured",
+    "result": "Untyped exact-span recall by test corpus. PII-SCOPE 0.37, Nemotron 0.43, AI4Privacy 0.97, Gretel 0.55, SPY 0.48.",
+    "constraints": {
+      "Configuration": "AI4Privacy training data. Exact trained checkpoint and numerical precision are undisclosed.",
+      "Scope": "PII-SCOPE contains 8,030 synthetic text rows across seven domains. The study also evaluates synthetic text from AI4Privacy, Nemotron, Gretel, and SPY."
+    },
+    "limitations": "The study was conducted by the model developer. The corpora use synthetic text and may omit annotations for generated entities. Different source label granularity and taxonomy mappings affect typed comparisons."
+  },
+  {
+    "id": "xlm-roberta-study-unspecified-bassi26-train-gretel-k0866",
+    "title": "XLM-RoBERTa · Training-corpus transfer from Gretel",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "xlm-roberta-study-unspecified-bassi26-train-gretel",
+    "alignment": "partial",
+    "mappingRationale": "Identifying PII text spans on different corpora measures transfer of a data classification technique.",
+    "studyId": "bassi-2026-protegrity-pii-v2",
+    "citation": {
+      "locator": "Section 5.3 and Figure 12",
+      "url": "https://arxiv.org/html/2610.30518v2#S5.F12"
+    },
+    "method": "Train the named model architecture on one corpus, then evaluate on the held-out test set of each corpus.",
+    "criteria": "Compare exact span recall without requiring the entity type. Figure 12 rounds results to two decimal places.",
+    "outcome": "measured",
+    "result": "Untyped exact-span recall by test corpus. PII-SCOPE 0.34, Nemotron 0.28, AI4Privacy 0.36, Gretel 0.71, SPY 0.54.",
+    "constraints": {
+      "Configuration": "Gretel training data. Exact trained checkpoint and numerical precision are undisclosed.",
+      "Scope": "PII-SCOPE contains 8,030 synthetic text rows across seven domains. The study also evaluates synthetic text from AI4Privacy, Nemotron, Gretel, and SPY."
+    },
+    "limitations": "The study was conducted by the model developer. The corpora use synthetic text and may omit annotations for generated entities. Different source label granularity and taxonomy mappings affect typed comparisons."
+  },
+  {
+    "id": "xlm-roberta-study-unspecified-bassi26-train-spy-k0866",
+    "title": "XLM-RoBERTa · Training-corpus transfer from SPY",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "xlm-roberta-study-unspecified-bassi26-train-spy",
+    "alignment": "partial",
+    "mappingRationale": "Identifying PII text spans on different corpora measures transfer of a data classification technique.",
+    "studyId": "bassi-2026-protegrity-pii-v2",
+    "citation": {
+      "locator": "Section 5.3 and Figure 12",
+      "url": "https://arxiv.org/html/2610.30518v2#S5.F12"
+    },
+    "method": "Train the named model architecture on one corpus, then evaluate on the held-out test set of each corpus.",
+    "criteria": "Compare exact span recall without requiring the entity type. Figure 12 rounds results to two decimal places.",
+    "outcome": "measured",
+    "result": "Untyped exact-span recall by test corpus. PII-SCOPE 0.15, Nemotron 0.07, AI4Privacy 0.10, Gretel 0.20, SPY 0.98.",
+    "constraints": {
+      "Configuration": "SPY training data. Exact trained checkpoint and numerical precision are undisclosed.",
+      "Scope": "PII-SCOPE contains 8,030 synthetic text rows across seven domains. The study also evaluates synthetic text from AI4Privacy, Nemotron, Gretel, and SPY."
+    },
+    "limitations": "The study was conducted by the model developer. The corpora use synthetic text and may omit annotations for generated entities. Different source label granularity and taxonomy mappings affect typed comparisons."
+  },
+  {
+    "id": "fastino-gliner2-5-multi-bassi26-train-pii-scope-k0866",
+    "title": "GLiNER2.5 Multi · Training-corpus transfer from PII-SCOPE",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "fastino-gliner2-5-multi-bassi26-train-pii-scope",
+    "alignment": "partial",
+    "mappingRationale": "Identifying PII text spans on different corpora measures transfer of a data classification technique.",
+    "studyId": "bassi-2026-protegrity-pii-v2",
+    "citation": {
+      "locator": "Section 5.3 and Figure 12",
+      "url": "https://arxiv.org/html/2610.30518v2#S5.F12"
+    },
+    "method": "Train the named model architecture on one corpus, then evaluate on the held-out test set of each corpus.",
+    "criteria": "Compare exact span recall without requiring the entity type. Figure 12 rounds results to two decimal places.",
+    "outcome": "measured",
+    "result": "Untyped exact-span recall by test corpus. PII-SCOPE 0.96, Nemotron 0.73, AI4Privacy 0.77, Gretel 0.75, SPY 0.88.",
+    "constraints": {
+      "Configuration": "PII-SCOPE training data. Exact trained checkpoint and numerical precision are undisclosed.",
+      "Scope": "PII-SCOPE contains 8,030 synthetic text rows across seven domains. The study also evaluates synthetic text from AI4Privacy, Nemotron, Gretel, and SPY."
+    },
+    "limitations": "The study was conducted by the model developer. The corpora use synthetic text and may omit annotations for generated entities. Different source label granularity and taxonomy mappings affect typed comparisons."
+  },
+  {
+    "id": "fastino-gliner2-5-multi-bassi26-train-nemotron-k0866",
+    "title": "GLiNER2.5 Multi · Training-corpus transfer from Nemotron",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "fastino-gliner2-5-multi-bassi26-train-nemotron",
+    "alignment": "partial",
+    "mappingRationale": "Identifying PII text spans on different corpora measures transfer of a data classification technique.",
+    "studyId": "bassi-2026-protegrity-pii-v2",
+    "citation": {
+      "locator": "Section 5.3 and Figure 12",
+      "url": "https://arxiv.org/html/2610.30518v2#S5.F12"
+    },
+    "method": "Train the named model architecture on one corpus, then evaluate on the held-out test set of each corpus.",
+    "criteria": "Compare exact span recall without requiring the entity type. Figure 12 rounds results to two decimal places.",
+    "outcome": "measured",
+    "result": "Untyped exact-span recall by test corpus. PII-SCOPE 0.61, Nemotron 0.94, AI4Privacy 0.69, Gretel 0.81, SPY 0.65.",
+    "constraints": {
+      "Configuration": "Nemotron training data. Exact trained checkpoint and numerical precision are undisclosed.",
+      "Scope": "PII-SCOPE contains 8,030 synthetic text rows across seven domains. The study also evaluates synthetic text from AI4Privacy, Nemotron, Gretel, and SPY."
+    },
+    "limitations": "The study was conducted by the model developer. The corpora use synthetic text and may omit annotations for generated entities. Different source label granularity and taxonomy mappings affect typed comparisons."
+  },
+  {
+    "id": "fastino-gliner2-5-multi-bassi26-train-ai4privacy-k0866",
+    "title": "GLiNER2.5 Multi · Training-corpus transfer from AI4Privacy",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "fastino-gliner2-5-multi-bassi26-train-ai4privacy",
+    "alignment": "partial",
+    "mappingRationale": "Identifying PII text spans on different corpora measures transfer of a data classification technique.",
+    "studyId": "bassi-2026-protegrity-pii-v2",
+    "citation": {
+      "locator": "Section 5.3 and Figure 12",
+      "url": "https://arxiv.org/html/2610.30518v2#S5.F12"
+    },
+    "method": "Train the named model architecture on one corpus, then evaluate on the held-out test set of each corpus.",
+    "criteria": "Compare exact span recall without requiring the entity type. Figure 12 rounds results to two decimal places.",
+    "outcome": "measured",
+    "result": "Untyped exact-span recall by test corpus. PII-SCOPE 0.39, Nemotron 0.50, AI4Privacy 0.97, Gretel 0.65, SPY 0.42.",
+    "constraints": {
+      "Configuration": "AI4Privacy training data. Exact trained checkpoint and numerical precision are undisclosed.",
+      "Scope": "PII-SCOPE contains 8,030 synthetic text rows across seven domains. The study also evaluates synthetic text from AI4Privacy, Nemotron, Gretel, and SPY."
+    },
+    "limitations": "The study was conducted by the model developer. The corpora use synthetic text and may omit annotations for generated entities. Different source label granularity and taxonomy mappings affect typed comparisons."
+  },
+  {
+    "id": "fastino-gliner2-5-multi-bassi26-train-gretel-k0866",
+    "title": "GLiNER2.5 Multi · Training-corpus transfer from Gretel",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "fastino-gliner2-5-multi-bassi26-train-gretel",
+    "alignment": "partial",
+    "mappingRationale": "Identifying PII text spans on different corpora measures transfer of a data classification technique.",
+    "studyId": "bassi-2026-protegrity-pii-v2",
+    "citation": {
+      "locator": "Section 5.3 and Figure 12",
+      "url": "https://arxiv.org/html/2610.30518v2#S5.F12"
+    },
+    "method": "Train the named model architecture on one corpus, then evaluate on the held-out test set of each corpus.",
+    "criteria": "Compare exact span recall without requiring the entity type. Figure 12 rounds results to two decimal places.",
+    "outcome": "measured",
+    "result": "Untyped exact-span recall by test corpus. PII-SCOPE 0.55, Nemotron 0.59, AI4Privacy 0.59, Gretel 0.94, SPY 0.74.",
+    "constraints": {
+      "Configuration": "Gretel training data. Exact trained checkpoint and numerical precision are undisclosed.",
+      "Scope": "PII-SCOPE contains 8,030 synthetic text rows across seven domains. The study also evaluates synthetic text from AI4Privacy, Nemotron, Gretel, and SPY."
+    },
+    "limitations": "The study was conducted by the model developer. The corpora use synthetic text and may omit annotations for generated entities. Different source label granularity and taxonomy mappings affect typed comparisons."
+  },
+  {
+    "id": "fastino-gliner2-5-multi-bassi26-train-spy-k0866",
+    "title": "GLiNER2.5 Multi · Training-corpus transfer from SPY",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "fastino-gliner2-5-multi-bassi26-train-spy",
+    "alignment": "partial",
+    "mappingRationale": "Identifying PII text spans on different corpora measures transfer of a data classification technique.",
+    "studyId": "bassi-2026-protegrity-pii-v2",
+    "citation": {
+      "locator": "Section 5.3 and Figure 12",
+      "url": "https://arxiv.org/html/2610.30518v2#S5.F12"
+    },
+    "method": "Train the named model architecture on one corpus, then evaluate on the held-out test set of each corpus.",
+    "criteria": "Compare exact span recall without requiring the entity type. Figure 12 rounds results to two decimal places.",
+    "outcome": "measured",
+    "result": "Untyped exact-span recall by test corpus. PII-SCOPE 0.20, Nemotron 0.10, AI4Privacy 0.10, Gretel 0.25, SPY 0.92.",
+    "constraints": {
+      "Configuration": "SPY training data. Exact trained checkpoint and numerical precision are undisclosed.",
+      "Scope": "PII-SCOPE contains 8,030 synthetic text rows across seven domains. The study also evaluates synthetic text from AI4Privacy, Nemotron, Gretel, and SPY."
+    },
+    "limitations": "The study was conducted by the model developer. The corpora use synthetic text and may omit annotations for generated entities. Different source label granularity and taxonomy mappings affect typed comparisons."
+  },
+  {
+    "id": "openai-privacy-filter-bassi26-train-pii-scope-k0866",
+    "title": "OpenAI Privacy Filter · Training-corpus transfer from PII-SCOPE",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "openai-privacy-filter-bassi26-train-pii-scope",
+    "alignment": "partial",
+    "mappingRationale": "Identifying PII text spans on different corpora measures transfer of a data classification technique.",
+    "studyId": "bassi-2026-protegrity-pii-v2",
+    "citation": {
+      "locator": "Section 5.3 and Figure 12",
+      "url": "https://arxiv.org/html/2610.30518v2#S5.F12"
+    },
+    "method": "Train the named model architecture on one corpus, then evaluate on the held-out test set of each corpus.",
+    "criteria": "Compare exact span recall without requiring the entity type. Figure 12 rounds results to two decimal places.",
+    "outcome": "measured",
+    "result": "Untyped exact-span recall by test corpus. PII-SCOPE 0.92, Nemotron 0.71, AI4Privacy 0.55, Gretel 0.59, SPY 0.89.",
+    "constraints": {
+      "Configuration": "PII-SCOPE training data. Exact trained checkpoint and numerical precision are undisclosed.",
+      "Scope": "PII-SCOPE contains 8,030 synthetic text rows across seven domains. The study also evaluates synthetic text from AI4Privacy, Nemotron, Gretel, and SPY."
+    },
+    "limitations": "The study was conducted by the model developer. The corpora use synthetic text and may omit annotations for generated entities. Different source label granularity and taxonomy mappings affect typed comparisons."
+  },
+  {
+    "id": "openai-privacy-filter-bassi26-train-nemotron-k0866",
+    "title": "OpenAI Privacy Filter · Training-corpus transfer from Nemotron",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "openai-privacy-filter-bassi26-train-nemotron",
+    "alignment": "partial",
+    "mappingRationale": "Identifying PII text spans on different corpora measures transfer of a data classification technique.",
+    "studyId": "bassi-2026-protegrity-pii-v2",
+    "citation": {
+      "locator": "Section 5.3 and Figure 12",
+      "url": "https://arxiv.org/html/2610.30518v2#S5.F12"
+    },
+    "method": "Train the named model architecture on one corpus, then evaluate on the held-out test set of each corpus.",
+    "criteria": "Compare exact span recall without requiring the entity type. Figure 12 rounds results to two decimal places.",
+    "outcome": "measured",
+    "result": "Untyped exact-span recall by test corpus. PII-SCOPE 0.49, Nemotron 0.90, AI4Privacy 0.60, Gretel 0.61, SPY 0.61.",
+    "constraints": {
+      "Configuration": "Nemotron training data. Exact trained checkpoint and numerical precision are undisclosed.",
+      "Scope": "PII-SCOPE contains 8,030 synthetic text rows across seven domains. The study also evaluates synthetic text from AI4Privacy, Nemotron, Gretel, and SPY."
+    },
+    "limitations": "The study was conducted by the model developer. The corpora use synthetic text and may omit annotations for generated entities. Different source label granularity and taxonomy mappings affect typed comparisons."
+  },
+  {
+    "id": "openai-privacy-filter-bassi26-train-ai4privacy-k0866",
+    "title": "OpenAI Privacy Filter · Training-corpus transfer from AI4Privacy",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "openai-privacy-filter-bassi26-train-ai4privacy",
+    "alignment": "partial",
+    "mappingRationale": "Identifying PII text spans on different corpora measures transfer of a data classification technique.",
+    "studyId": "bassi-2026-protegrity-pii-v2",
+    "citation": {
+      "locator": "Section 5.3 and Figure 12",
+      "url": "https://arxiv.org/html/2610.30518v2#S5.F12"
+    },
+    "method": "Train the named model architecture on one corpus, then evaluate on the held-out test set of each corpus.",
+    "criteria": "Compare exact span recall without requiring the entity type. Figure 12 rounds results to two decimal places.",
+    "outcome": "measured",
+    "result": "Untyped exact-span recall by test corpus. PII-SCOPE 0.26, Nemotron 0.35, AI4Privacy 0.90, Gretel 0.37, SPY 0.41.",
+    "constraints": {
+      "Configuration": "AI4Privacy training data. Exact trained checkpoint and numerical precision are undisclosed.",
+      "Scope": "PII-SCOPE contains 8,030 synthetic text rows across seven domains. The study also evaluates synthetic text from AI4Privacy, Nemotron, Gretel, and SPY."
+    },
+    "limitations": "The study was conducted by the model developer. The corpora use synthetic text and may omit annotations for generated entities. Different source label granularity and taxonomy mappings affect typed comparisons."
+  },
+  {
+    "id": "openai-privacy-filter-bassi26-train-gretel-k0866",
+    "title": "OpenAI Privacy Filter · Training-corpus transfer from Gretel",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "openai-privacy-filter-bassi26-train-gretel",
+    "alignment": "partial",
+    "mappingRationale": "Identifying PII text spans on different corpora measures transfer of a data classification technique.",
+    "studyId": "bassi-2026-protegrity-pii-v2",
+    "citation": {
+      "locator": "Section 5.3 and Figure 12",
+      "url": "https://arxiv.org/html/2610.30518v2#S5.F12"
+    },
+    "method": "Train the named model architecture on one corpus, then evaluate on the held-out test set of each corpus.",
+    "criteria": "Compare exact span recall without requiring the entity type. Figure 12 rounds results to two decimal places.",
+    "outcome": "measured",
+    "result": "Untyped exact-span recall by test corpus. PII-SCOPE 0.25, Nemotron 0.29, AI4Privacy 0.39, Gretel 0.55, SPY 0.49.",
+    "constraints": {
+      "Configuration": "Gretel training data. Exact trained checkpoint and numerical precision are undisclosed.",
+      "Scope": "PII-SCOPE contains 8,030 synthetic text rows across seven domains. The study also evaluates synthetic text from AI4Privacy, Nemotron, Gretel, and SPY."
+    },
+    "limitations": "The study was conducted by the model developer. The corpora use synthetic text and may omit annotations for generated entities. Different source label granularity and taxonomy mappings affect typed comparisons."
+  },
+  {
+    "id": "openai-privacy-filter-bassi26-train-spy-k0866",
+    "title": "OpenAI Privacy Filter · Training-corpus transfer from SPY",
+    "niceVersion": "2.2.0",
+    "niceId": "K0866",
+    "variantId": "openai-privacy-filter-bassi26-train-spy",
+    "alignment": "partial",
+    "mappingRationale": "Identifying PII text spans on different corpora measures transfer of a data classification technique.",
+    "studyId": "bassi-2026-protegrity-pii-v2",
+    "citation": {
+      "locator": "Section 5.3 and Figure 12",
+      "url": "https://arxiv.org/html/2610.30518v2#S5.F12"
+    },
+    "method": "Train the named model architecture on one corpus, then evaluate on the held-out test set of each corpus.",
+    "criteria": "Compare exact span recall without requiring the entity type. Figure 12 rounds results to two decimal places.",
+    "outcome": "measured",
+    "result": "Untyped exact-span recall by test corpus. PII-SCOPE 0.10, Nemotron 0.09, AI4Privacy 0.24, Gretel 0.20, SPY 0.92.",
+    "constraints": {
+      "Configuration": "SPY training data. Exact trained checkpoint and numerical precision are undisclosed.",
+      "Scope": "PII-SCOPE contains 8,030 synthetic text rows across seven domains. The study also evaluates synthetic text from AI4Privacy, Nemotron, Gretel, and SPY."
+    },
+    "limitations": "The study was conducted by the model developer. The corpora use synthetic text and may omit annotations for generated entities. Different source label granularity and taxonomy mappings affect typed comparisons."
   }
 ]
