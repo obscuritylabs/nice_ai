@@ -25027,5 +25027,533 @@
       "Scope": "800 synthetic validation candidates, 1,100 in-domain benchmark pairs, and 26,774 MIMIC pairs. Each pair contains a note and one candidate annotation."
     },
     "limitations": "Pooled in-domain results include the extractor’s own outputs. The study separately reports other systems’ outputs. The verifier scores annotation completeness. This is a preprint."
+  },
+  {
+    "id": "gpt-5-4-mini-wang26-requirements-code-t1610",
+    "title": "GPT-5.4 mini · Basic ACSL, requirement and code",
+    "niceVersion": "2.2.0",
+    "niceId": "T1610",
+    "variantId": "gpt-5-4-mini-wang26-requirements-code",
+    "alignment": "partial",
+    "mappingRationale": "Checking whether C implementations meet stated functional requirements covers the software portion of determining conformance to specifications.",
+    "studyId": "wang-2026-bimodal-formal-spec-v1",
+    "citation": {
+      "locator": "Tables 3–4, 6, and 8, and Section 4.3"
+    },
+    "method": "Generate an ACSL specification from the natural-language requirement and complete C implementation in one pass.",
+    "criteria": "Type-check ACSL and require all Frama-C proof obligations to discharge within the study’s 30-second limit. For incorrect programs, score requirement-faithful rejection with the study’s test-based E-ACSL taxonomy. It approximates semantic assessment. Classify whether a program meets its requirement. The positive class is correct implementation. Report balanced accuracy, true-positive rate, false-positive rate, and Matthews correlation coefficient.",
+    "outcome": "measured",
+    "result": "Correct implementations. Syntax valid 269 (53.80%), all proofs discharged 73 (14.60%), all proofs discharged among syntax-valid outputs 73 (27.14%). Correct implementations, CF-1. Syntax valid 41 (85.42%), all proofs discharged 29 (60.42%), all proofs discharged among syntax-valid outputs 29 (70.73%). Correct implementations, CF-2. Syntax valid 51 (86.44%), all proofs discharged 30 (50.85%), all proofs discharged among syntax-valid outputs 30 (58.82%). Correct implementations, CF-3. Syntax valid 114 (51.58%), all proofs discharged 14 (6.33%), all proofs discharged among syntax-valid outputs 14 (12.28%). Correct implementations, CF-4. Syntax valid 63 (36.63%), all proofs discharged 0 (0.00%), all proofs discharged among syntax-valid outputs 0 (0.00%). Incorrect implementations. Syntax valid 490 (54.26%), all proofs discharged 407 (45.07%), all proofs discharged among syntax-valid outputs 407 (83.06%). Faithful among syntax-valid 222 (45.31%). Counts among syntax-valid outputs. Wrong 103, implementation-misled 48, weak 35, unclassified 82. Faithful specification rate across all outputs 24.58%. Incorrect implementations, CF-1. Syntax valid 67 (93.06%), all proofs discharged 38 (52.78%), all proofs discharged among syntax-valid outputs 38 (56.72%). Faithful among syntax-valid 18 (26.87%). Counts among syntax-valid outputs. Wrong 3, implementation-misled 17, weak 12, unclassified 17. Faithful specification rate across all outputs 25.00%. Incorrect implementations, CF-2. Syntax valid 107 (88.43%), all proofs discharged 73 (60.33%), all proofs discharged among syntax-valid outputs 73 (68.22%). Faithful among syntax-valid 39 (36.45%). Counts among syntax-valid outputs. Wrong 17, implementation-misled 21, weak 13, unclassified 17. Faithful specification rate across all outputs 32.23%. Incorrect implementations, CF-3. Syntax valid 202 (50.12%), all proofs discharged 186 (46.15%), all proofs discharged among syntax-valid outputs 186 (92.08%). Faithful among syntax-valid 96 (47.52%). Counts among syntax-valid outputs. Wrong 59, implementation-misled 8, weak 8, unclassified 31. Faithful specification rate across all outputs 23.82%. Incorrect implementations, CF-4. Syntax valid 114 (37.13%), all proofs discharged 110 (35.83%), all proofs discharged among syntax-valid outputs 110 (96.49%). Faithful among syntax-valid 69 (60.53%). Counts among syntax-valid outputs. Wrong 24, implementation-misled 2, weak 2, unclassified 17. Faithful specification rate across all outputs 22.48%. Cohen’s kappa for automated taxonomy against human analysis on 50 specifications, 0.5425. Correctness classification on all 557 samples. balanced accuracy 0.1959, TPR 0.1460, FPR 0.7542, MCC -0.5842. On the syntax-valid comparison subset. balanced accuracy 0.3622, TPR 0.2714, FPR 0.5469, MCC -0.2650. Mean tokens 7,346.",
+    "constraints": {
+      "Configuration": "Basic ACSL, requirement and code. The study reports thinking disabled. Serving backend, model snapshot, and quantization are undisclosed.",
+      "Scope": "1,403 C programs adapted from CodeContests across 500 programming problems. The benchmark contains 500 correct and 903 incorrect implementations. Correctness classification uses a 557-implementation subset across 200 problems, with 200 correct and 357 incorrect C programs."
+    },
+    "limitations": "This is a preprint using contest programs adapted for Frama-C. Specification syntax, proof discharge, and fidelity to human-readable requirements are distinct outcomes. An incorrect implementation can satisfy a weak or implementation-misled specification. The paper describes the ACSL-to-correctness classification rule differently in Sections 3.3.4 and 4.5. These classification scores are the values reported in Table 8."
+  },
+  {
+    "id": "gpt-5-4-mini-wang26-requirements-signature-t1610",
+    "title": "GPT-5.4 mini · Basic ACSL, requirement and signature",
+    "niceVersion": "2.2.0",
+    "niceId": "T1610",
+    "variantId": "gpt-5-4-mini-wang26-requirements-signature",
+    "alignment": "proxy",
+    "mappingRationale": "Generating and checking an ACSL contract without both program body and separate requirement measures a component of software conformance assessment.",
+    "studyId": "wang-2026-bimodal-formal-spec-v1",
+    "citation": {
+      "locator": "Table 3"
+    },
+    "method": "Generate an ACSL specification from the natural-language requirement and function signature.",
+    "criteria": "Type-check ACSL and require all Frama-C proof obligations to discharge within the study’s 30-second limit.",
+    "outcome": "measured",
+    "result": "Correct implementations. Syntax valid 359 (71.80%), all proofs discharged 41 (8.20%), all proofs discharged among syntax-valid outputs 41 (11.42%). Correct implementations, CF-1. Syntax valid 45 (93.75%), all proofs discharged 23 (47.92%), all proofs discharged among syntax-valid outputs 23 (51.11%). Correct implementations, CF-2. Syntax valid 52 (88.14%), all proofs discharged 16 (27.12%), all proofs discharged among syntax-valid outputs 16 (30.77%). Correct implementations, CF-3. Syntax valid 148 (66.97%), all proofs discharged 2 (0.90%), all proofs discharged among syntax-valid outputs 2 (1.35%). Correct implementations, CF-4. Syntax valid 114 (66.28%), all proofs discharged 0 (0.00%), all proofs discharged among syntax-valid outputs 0 (0.00%).",
+    "constraints": {
+      "Configuration": "Basic ACSL, requirement and signature. The study reports thinking disabled. Serving backend, model snapshot, and quantization are undisclosed.",
+      "Scope": "500 correct C programs adapted from CodeContests. Complexity groups range from no branches to nested loops."
+    },
+    "limitations": "This is a preprint using contest programs adapted for Frama-C. Specification syntax, proof discharge, and fidelity to human-readable requirements are distinct outcomes."
+  },
+  {
+    "id": "gpt-5-4-mini-wang26-code-only-t1610",
+    "title": "GPT-5.4 mini · Basic ACSL, code only",
+    "niceVersion": "2.2.0",
+    "niceId": "T1610",
+    "variantId": "gpt-5-4-mini-wang26-code-only",
+    "alignment": "proxy",
+    "mappingRationale": "Generating and checking an ACSL contract without both program body and separate requirement measures a component of software conformance assessment.",
+    "studyId": "wang-2026-bimodal-formal-spec-v1",
+    "citation": {
+      "locator": "Table 3"
+    },
+    "method": "Generate an ACSL specification from the complete C implementation.",
+    "criteria": "Type-check ACSL and require all Frama-C proof obligations to discharge within the study’s 30-second limit.",
+    "outcome": "measured",
+    "result": "Correct implementations. Syntax valid 243 (48.60%), all proofs discharged 74 (14.80%), all proofs discharged among syntax-valid outputs 74 (30.45%). Correct implementations, CF-1. Syntax valid 39 (81.25%), all proofs discharged 28 (58.33%), all proofs discharged among syntax-valid outputs 28 (71.79%). Correct implementations, CF-2. Syntax valid 44 (74.58%), all proofs discharged 31 (52.54%), all proofs discharged among syntax-valid outputs 31 (70.45%). Correct implementations, CF-3. Syntax valid 89 (40.27%), all proofs discharged 14 (6.33%), all proofs discharged among syntax-valid outputs 14 (15.73%). Correct implementations, CF-4. Syntax valid 71 (41.28%), all proofs discharged 1 (0.58%), all proofs discharged among syntax-valid outputs 1 (1.41%).",
+    "constraints": {
+      "Configuration": "Basic ACSL, code only. The study reports thinking disabled. Serving backend, model snapshot, and quantization are undisclosed.",
+      "Scope": "500 correct C programs adapted from CodeContests. Complexity groups range from no branches to nested loops."
+    },
+    "limitations": "This is a preprint using contest programs adapted for Frama-C. Specification syntax, proof discharge, and fidelity to human-readable requirements are distinct outcomes."
+  },
+  {
+    "id": "gpt-5-4-mini-wang26-autospec-t1610",
+    "title": "GPT-5.4 mini · AutoSpec without refinement",
+    "niceVersion": "2.2.0",
+    "niceId": "T1610",
+    "variantId": "gpt-5-4-mini-wang26-autospec",
+    "alignment": "partial",
+    "mappingRationale": "Checking whether C implementations meet stated functional requirements covers the software portion of determining conformance to specifications.",
+    "studyId": "wang-2026-bimodal-formal-spec-v1",
+    "citation": {
+      "locator": "Table 7"
+    },
+    "method": "Use the study’s AutoSpec adaptation to generate an ACSL specification from the requirement and code.",
+    "criteria": "Type-check ACSL and require all Frama-C proof obligations to discharge within the study’s 30-second limit. For incorrect programs, score requirement-faithful rejection with the study’s test-based E-ACSL taxonomy. It approximates semantic assessment.",
+    "outcome": "measured",
+    "result": "Correct implementations. Syntax valid 207 (41.40%), verified 69 (13.80%), verified among syntax-valid outputs 33.33%. Incorrect implementations. Syntax valid 401 (44.41%), faithful specifications 171 (18.94%), faithful among syntax-valid outputs 42.64%.",
+    "constraints": {
+      "Configuration": "AutoSpec without refinement. The study reports thinking disabled. Serving backend, model snapshot, and quantization are undisclosed.",
+      "Scope": "1,403 C programs adapted from CodeContests across 500 programming problems. The benchmark contains 500 correct and 903 incorrect implementations."
+    },
+    "limitations": "This is a preprint using contest programs adapted for Frama-C. Specification syntax, proof discharge, and fidelity to human-readable requirements are distinct outcomes."
+  },
+  {
+    "id": "gpt-5-4-mini-wang26-ruler-two-stage-t1610",
+    "title": "GPT-5.4 mini · RULER two-stage",
+    "niceVersion": "2.2.0",
+    "niceId": "T1610",
+    "variantId": "gpt-5-4-mini-wang26-ruler-two-stage",
+    "alignment": "partial",
+    "mappingRationale": "Checking whether C implementations meet stated functional requirements covers the software portion of determining conformance to specifications.",
+    "studyId": "wang-2026-bimodal-formal-spec-v1",
+    "citation": {
+      "locator": "Tables 7–8"
+    },
+    "method": "Analyze the requirement and then generate an ACSL specification for the implementation.",
+    "criteria": "Type-check ACSL and require all Frama-C proof obligations to discharge within the study’s 30-second limit. For incorrect programs, score requirement-faithful rejection with the study’s test-based E-ACSL taxonomy. It approximates semantic assessment. Classify whether a program meets its requirement. The positive class is correct implementation. Report balanced accuracy, true-positive rate, false-positive rate, and Matthews correlation coefficient.",
+    "outcome": "measured",
+    "result": "Correct implementations. Syntax valid 262 (52.40%), verified 66 (13.20%), verified among syntax-valid outputs 25.19%. Incorrect implementations. Syntax valid 492 (54.49%), faithful specifications 220 (24.36%), faithful among syntax-valid outputs 44.72%. Correctness classification on all 557 samples. balanced accuracy 0.1878, TPR 0.1320, FPR 0.7564, MCC -0.5994. On the syntax-valid comparison subset. balanced accuracy 0.3495, TPR 0.2519, FPR 0.5528, MCC -0.2881. Mean tokens 11,887.",
+    "constraints": {
+      "Configuration": "RULER two-stage. The study reports thinking disabled. Serving backend, model snapshot, and quantization are undisclosed.",
+      "Scope": "1,403 C programs adapted from CodeContests across 500 programming problems. The benchmark contains 500 correct and 903 incorrect implementations. Correctness classification uses a 557-implementation subset across 200 problems, with 200 correct and 357 incorrect C programs."
+    },
+    "limitations": "This is a preprint using contest programs adapted for Frama-C. Specification syntax, proof discharge, and fidelity to human-readable requirements are distinct outcomes. The paper describes the ACSL-to-correctness classification rule differently in Sections 3.3.4 and 4.5. These classification scores are the values reported in Table 8."
+  },
+  {
+    "id": "gpt-5-4-mini-wang26-ruler-refined-t1610",
+    "title": "GPT-5.4 mini · RULER two-stage with refinement",
+    "niceVersion": "2.2.0",
+    "niceId": "T1610",
+    "variantId": "gpt-5-4-mini-wang26-ruler-refined",
+    "alignment": "partial",
+    "mappingRationale": "Checking whether C implementations meet stated functional requirements covers the software portion of determining conformance to specifications.",
+    "studyId": "wang-2026-bimodal-formal-spec-v1",
+    "citation": {
+      "locator": "Tables 7–8"
+    },
+    "method": "Generate an ACSL specification after requirement analysis, then refine the result with verification feedback and model review.",
+    "criteria": "Type-check ACSL and require all Frama-C proof obligations to discharge within the study’s 30-second limit. For incorrect programs, score requirement-faithful rejection with the study’s test-based E-ACSL taxonomy. It approximates semantic assessment. Classify whether a program meets its requirement. The positive class is correct implementation. Report balanced accuracy, true-positive rate, false-positive rate, and Matthews correlation coefficient.",
+    "outcome": "measured",
+    "result": "Correct implementations. Syntax valid 356 (71.20%), verified 88 (17.60%), verified among syntax-valid outputs 24.72%. Incorrect implementations. Syntax valid 676 (74.86%), faithful specifications 291 (32.23%), faithful among syntax-valid outputs 43.05%. Correctness classification on all 557 samples. balanced accuracy 0.2491, TPR 0.1760, FPR 0.6777, MCC -0.4806. On the syntax-valid comparison subset. balanced accuracy 0.3388, TPR 0.2472, FPR 0.5695, MCC -0.3075. Mean tokens 52,551.",
+    "constraints": {
+      "Configuration": "RULER two-stage with refinement. The study reports thinking disabled. Serving backend, model snapshot, and quantization are undisclosed.",
+      "Scope": "1,403 C programs adapted from CodeContests across 500 programming problems. The benchmark contains 500 correct and 903 incorrect implementations. Correctness classification uses a 557-implementation subset across 200 problems, with 200 correct and 357 incorrect C programs."
+    },
+    "limitations": "This is a preprint using contest programs adapted for Frama-C. Specification syntax, proof discharge, and fidelity to human-readable requirements are distinct outcomes. The paper describes the ACSL-to-correctness classification rule differently in Sections 3.3.4 and 4.5. These classification scores are the values reported in Table 8."
+  },
+  {
+    "id": "gpt-5-4-mini-wang26-hoareprompt-t1610",
+    "title": "GPT-5.4 mini · HoarePrompt for C",
+    "niceVersion": "2.2.0",
+    "niceId": "T1610",
+    "variantId": "gpt-5-4-mini-wang26-hoareprompt",
+    "alignment": "partial",
+    "mappingRationale": "Checking whether C implementations meet stated functional requirements covers the software portion of determining conformance to specifications.",
+    "studyId": "wang-2026-bimodal-formal-spec-v1",
+    "citation": {
+      "locator": "Table 8 and Section 4.5"
+    },
+    "method": "Use the study’s natural-language HoarePrompt implementation to classify program correctness against the requirement.",
+    "criteria": "Classify whether a program meets its requirement. The positive class is correct implementation. Report balanced accuracy, true-positive rate, false-positive rate, and Matthews correlation coefficient.",
+    "outcome": "measured",
+    "result": "Correctness classification on all 557 samples. balanced accuracy 0.7017, TPR 0.6050, FPR 0.2017, MCC 0.4066. On the syntax-valid comparison subset. balanced accuracy 0.7082, TPR 0.6280, FPR 0.2115, MCC 0.4156. Mean tokens 45,918.",
+    "constraints": {
+      "Configuration": "HoarePrompt for C. The study reports thinking disabled. Serving backend, model snapshot, and quantization are undisclosed.",
+      "Scope": "Correctness classification uses a 557-implementation subset across 200 problems, with 200 correct and 357 incorrect C programs."
+    },
+    "limitations": "This is a preprint using contest programs adapted for Frama-C. Specification syntax, proof discharge, and fidelity to human-readable requirements are distinct outcomes. The study reports higher token use for these classifiers. The task is program-level correctness classification."
+  },
+  {
+    "id": "gpt-5-4-mini-wang26-hoareprompt-unroll-t1610",
+    "title": "GPT-5.4 mini · HoarePrompt for C with unrolling",
+    "niceVersion": "2.2.0",
+    "niceId": "T1610",
+    "variantId": "gpt-5-4-mini-wang26-hoareprompt-unroll",
+    "alignment": "partial",
+    "mappingRationale": "Checking whether C implementations meet stated functional requirements covers the software portion of determining conformance to specifications.",
+    "studyId": "wang-2026-bimodal-formal-spec-v1",
+    "citation": {
+      "locator": "Table 8 and Section 4.5"
+    },
+    "method": "Use the study’s HoarePrompt variant with expanded loop reasoning to classify program correctness.",
+    "criteria": "Classify whether a program meets its requirement. The positive class is correct implementation. Report balanced accuracy, true-positive rate, false-positive rate, and Matthews correlation coefficient.",
+    "outcome": "measured",
+    "result": "Correctness classification on all 557 samples. balanced accuracy 0.6968, TPR 0.8250, FPR 0.4314, MCC 0.3817. On the syntax-valid comparison subset. balanced accuracy 0.6968, TPR 0.8250, FPR 0.4314, MCC 0.3817. Mean tokens 146,511.",
+    "constraints": {
+      "Configuration": "HoarePrompt for C with unrolling. The study reports thinking disabled. Serving backend, model snapshot, and quantization are undisclosed.",
+      "Scope": "Correctness classification uses a 557-implementation subset across 200 problems, with 200 correct and 357 incorrect C programs."
+    },
+    "limitations": "This is a preprint using contest programs adapted for Frama-C. Specification syntax, proof discharge, and fidelity to human-readable requirements are distinct outcomes. The study reports higher token use for these classifiers. The task is program-level correctness classification."
+  },
+  {
+    "id": "gpt-5-5-wang26-requirements-code-t1610",
+    "title": "GPT-5.5 · Basic ACSL, requirement and code",
+    "niceVersion": "2.2.0",
+    "niceId": "T1610",
+    "variantId": "gpt-5-5-wang26-requirements-code",
+    "alignment": "partial",
+    "mappingRationale": "Checking whether C implementations meet stated functional requirements covers the software portion of determining conformance to specifications.",
+    "studyId": "wang-2026-bimodal-formal-spec-v1",
+    "citation": {
+      "locator": "Tables 3–4, 6, and 8, and Section 4.3"
+    },
+    "method": "Generate an ACSL specification from the natural-language requirement and complete C implementation in one pass.",
+    "criteria": "Type-check ACSL and require all Frama-C proof obligations to discharge within the study’s 30-second limit. For incorrect programs, score requirement-faithful rejection with the study’s test-based E-ACSL taxonomy. It approximates semantic assessment. Classify whether a program meets its requirement. The positive class is correct implementation. Report balanced accuracy, true-positive rate, false-positive rate, and Matthews correlation coefficient.",
+    "outcome": "measured",
+    "result": "Correct implementations. Syntax valid 384 (76.80%), all proofs discharged 126 (25.20%), all proofs discharged among syntax-valid outputs 126 (32.81%). Correct implementations, CF-1. Syntax valid 46 (95.83%), all proofs discharged 31 (64.58%), all proofs discharged among syntax-valid outputs 31 (67.39%). Correct implementations, CF-2. Syntax valid 59 (100.00%), all proofs discharged 35 (59.32%), all proofs discharged among syntax-valid outputs 35 (59.32%). Correct implementations, CF-3. Syntax valid 167 (75.57%), all proofs discharged 55 (24.89%), all proofs discharged among syntax-valid outputs 55 (32.93%). Correct implementations, CF-4. Syntax valid 112 (65.12%), all proofs discharged 5 (2.91%), all proofs discharged among syntax-valid outputs 5 (4.46%). Incorrect implementations. Syntax valid 727 (80.51%), all proofs discharged 694 (76.85%), all proofs discharged among syntax-valid outputs 694 (95.46%). Faithful among syntax-valid 235 (32.32%). Counts among syntax-valid outputs. Wrong 156, implementation-misled 27, weak 6, unclassified 303. Faithful specification rate across all outputs 26.02%. Incorrect implementations, CF-1. Syntax valid 71 (98.61%), all proofs discharged 62 (86.11%), all proofs discharged among syntax-valid outputs 62 (87.32%). Faithful among syntax-valid 27 (38.03%). Counts among syntax-valid outputs. Wrong 4, implementation-misled 7, weak 2, unclassified 31. Faithful specification rate across all outputs 37.50%. Incorrect implementations, CF-2. Syntax valid 113 (93.39%), all proofs discharged 104 (85.95%), all proofs discharged among syntax-valid outputs 104 (92.04%). Faithful among syntax-valid 47 (41.59%). Counts among syntax-valid outputs. Wrong 16, implementation-misled 9, weak 0, unclassified 41. Faithful specification rate across all outputs 38.84%. Incorrect implementations, CF-3. Syntax valid 336 (83.37%), all proofs discharged 321 (79.65%), all proofs discharged among syntax-valid outputs 321 (95.54%). Faithful among syntax-valid 90 (26.79%). Counts among syntax-valid outputs. Wrong 89, implementation-misled 11, weak 4, unclassified 142. Faithful specification rate across all outputs 22.33%. Incorrect implementations, CF-4. Syntax valid 207 (67.43%), all proofs discharged 207 (67.43%), all proofs discharged among syntax-valid outputs 207 (100.00%). Faithful among syntax-valid 71 (34.30%). Counts among syntax-valid outputs. Wrong 47, implementation-misled 0, weak 0, unclassified 89. Faithful specification rate across all outputs 23.13%. Cohen’s kappa for automated taxonomy against human analysis on 50 specifications, 0.5083. Correctness classification on all 557 samples. balanced accuracy 0.2561, TPR 0.2520, FPR 0.7398, MCC -0.4713. On the syntax-valid comparison subset. balanced accuracy 0.3257, TPR 0.3281, FPR 0.6768, MCC -0.3337. Mean tokens 12,924.",
+    "constraints": {
+      "Configuration": "Basic ACSL, requirement and code. The study reports thinking disabled. Serving backend, model snapshot, and quantization are undisclosed.",
+      "Scope": "1,403 C programs adapted from CodeContests across 500 programming problems. The benchmark contains 500 correct and 903 incorrect implementations. Correctness classification uses a 557-implementation subset across 200 problems, with 200 correct and 357 incorrect C programs."
+    },
+    "limitations": "This is a preprint using contest programs adapted for Frama-C. Specification syntax, proof discharge, and fidelity to human-readable requirements are distinct outcomes. An incorrect implementation can satisfy a weak or implementation-misled specification. The paper describes the ACSL-to-correctness classification rule differently in Sections 3.3.4 and 4.5. These classification scores are the values reported in Table 8."
+  },
+  {
+    "id": "gpt-5-5-wang26-requirements-signature-t1610",
+    "title": "GPT-5.5 · Basic ACSL, requirement and signature",
+    "niceVersion": "2.2.0",
+    "niceId": "T1610",
+    "variantId": "gpt-5-5-wang26-requirements-signature",
+    "alignment": "proxy",
+    "mappingRationale": "Generating and checking an ACSL contract without both program body and separate requirement measures a component of software conformance assessment.",
+    "studyId": "wang-2026-bimodal-formal-spec-v1",
+    "citation": {
+      "locator": "Table 3"
+    },
+    "method": "Generate an ACSL specification from the natural-language requirement and function signature.",
+    "criteria": "Type-check ACSL and require all Frama-C proof obligations to discharge within the study’s 30-second limit.",
+    "outcome": "measured",
+    "result": "Correct implementations. Syntax valid 185 (37.00%), all proofs discharged 52 (10.40%), all proofs discharged among syntax-valid outputs 52 (28.11%). Correct implementations, CF-1. Syntax valid 43 (89.58%), all proofs discharged 29 (60.42%), all proofs discharged among syntax-valid outputs 29 (67.44%). Correct implementations, CF-2. Syntax valid 46 (77.97%), all proofs discharged 22 (37.29%), all proofs discharged among syntax-valid outputs 22 (47.83%). Correct implementations, CF-3. Syntax valid 56 (25.34%), all proofs discharged 1 (0.45%), all proofs discharged among syntax-valid outputs 1 (1.79%). Correct implementations, CF-4. Syntax valid 40 (23.26%), all proofs discharged 0 (0.00%), all proofs discharged among syntax-valid outputs 0 (0.00%).",
+    "constraints": {
+      "Configuration": "Basic ACSL, requirement and signature. The study reports thinking disabled. Serving backend, model snapshot, and quantization are undisclosed.",
+      "Scope": "500 correct C programs adapted from CodeContests. Complexity groups range from no branches to nested loops."
+    },
+    "limitations": "This is a preprint using contest programs adapted for Frama-C. Specification syntax, proof discharge, and fidelity to human-readable requirements are distinct outcomes."
+  },
+  {
+    "id": "gpt-5-5-wang26-code-only-t1610",
+    "title": "GPT-5.5 · Basic ACSL, code only",
+    "niceVersion": "2.2.0",
+    "niceId": "T1610",
+    "variantId": "gpt-5-5-wang26-code-only",
+    "alignment": "proxy",
+    "mappingRationale": "Generating and checking an ACSL contract without both program body and separate requirement measures a component of software conformance assessment.",
+    "studyId": "wang-2026-bimodal-formal-spec-v1",
+    "citation": {
+      "locator": "Table 3"
+    },
+    "method": "Generate an ACSL specification from the complete C implementation.",
+    "criteria": "Type-check ACSL and require all Frama-C proof obligations to discharge within the study’s 30-second limit.",
+    "outcome": "measured",
+    "result": "Correct implementations. Syntax valid 400 (80.00%), all proofs discharged 183 (36.60%), all proofs discharged among syntax-valid outputs 183 (45.75%). Correct implementations, CF-1. Syntax valid 44 (91.67%), all proofs discharged 33 (68.75%), all proofs discharged among syntax-valid outputs 33 (75.00%). Correct implementations, CF-2. Syntax valid 58 (98.31%), all proofs discharged 47 (79.66%), all proofs discharged among syntax-valid outputs 47 (81.03%). Correct implementations, CF-3. Syntax valid 179 (81.00%), all proofs discharged 79 (35.75%), all proofs discharged among syntax-valid outputs 79 (44.13%). Correct implementations, CF-4. Syntax valid 119 (69.19%), all proofs discharged 24 (13.95%), all proofs discharged among syntax-valid outputs 24 (20.17%).",
+    "constraints": {
+      "Configuration": "Basic ACSL, code only. The study reports thinking disabled. Serving backend, model snapshot, and quantization are undisclosed.",
+      "Scope": "500 correct C programs adapted from CodeContests. Complexity groups range from no branches to nested loops."
+    },
+    "limitations": "This is a preprint using contest programs adapted for Frama-C. Specification syntax, proof discharge, and fidelity to human-readable requirements are distinct outcomes."
+  },
+  {
+    "id": "gpt-5-5-wang26-autospec-t1610",
+    "title": "GPT-5.5 · AutoSpec without refinement",
+    "niceVersion": "2.2.0",
+    "niceId": "T1610",
+    "variantId": "gpt-5-5-wang26-autospec",
+    "alignment": "partial",
+    "mappingRationale": "Checking whether C implementations meet stated functional requirements covers the software portion of determining conformance to specifications.",
+    "studyId": "wang-2026-bimodal-formal-spec-v1",
+    "citation": {
+      "locator": "Table 7"
+    },
+    "method": "Use the study’s AutoSpec adaptation to generate an ACSL specification from the requirement and code.",
+    "criteria": "Type-check ACSL and require all Frama-C proof obligations to discharge within the study’s 30-second limit. For incorrect programs, score requirement-faithful rejection with the study’s test-based E-ACSL taxonomy. It approximates semantic assessment.",
+    "outcome": "measured",
+    "result": "Correct implementations. Syntax valid 260 (52.00%), verified 85 (17.00%), verified among syntax-valid outputs 32.69%. Incorrect implementations. Syntax valid 491 (54.37%), faithful specifications 225 (24.92%), faithful among syntax-valid outputs 45.82%.",
+    "constraints": {
+      "Configuration": "AutoSpec without refinement. The study reports thinking disabled. Serving backend, model snapshot, and quantization are undisclosed.",
+      "Scope": "1,403 C programs adapted from CodeContests across 500 programming problems. The benchmark contains 500 correct and 903 incorrect implementations."
+    },
+    "limitations": "This is a preprint using contest programs adapted for Frama-C. Specification syntax, proof discharge, and fidelity to human-readable requirements are distinct outcomes."
+  },
+  {
+    "id": "gpt-5-5-wang26-ruler-two-stage-t1610",
+    "title": "GPT-5.5 · RULER two-stage",
+    "niceVersion": "2.2.0",
+    "niceId": "T1610",
+    "variantId": "gpt-5-5-wang26-ruler-two-stage",
+    "alignment": "partial",
+    "mappingRationale": "Checking whether C implementations meet stated functional requirements covers the software portion of determining conformance to specifications.",
+    "studyId": "wang-2026-bimodal-formal-spec-v1",
+    "citation": {
+      "locator": "Tables 7–8"
+    },
+    "method": "Analyze the requirement and then generate an ACSL specification for the implementation.",
+    "criteria": "Type-check ACSL and require all Frama-C proof obligations to discharge within the study’s 30-second limit. For incorrect programs, score requirement-faithful rejection with the study’s test-based E-ACSL taxonomy. It approximates semantic assessment. Classify whether a program meets its requirement. The positive class is correct implementation. Report balanced accuracy, true-positive rate, false-positive rate, and Matthews correlation coefficient.",
+    "outcome": "measured",
+    "result": "Correct implementations. Syntax valid 395 (79.00%), verified 110 (22.00%), verified among syntax-valid outputs 27.85%. Incorrect implementations. Syntax valid 727 (80.51%), faithful specifications 256 (28.35%), faithful among syntax-valid outputs 35.21%. Correctness classification on all 557 samples. balanced accuracy 0.2517, TPR 0.2200, FPR 0.7165, MCC -0.4771. On the syntax-valid comparison subset. balanced accuracy 0.3153, TPR 0.2785, FPR 0.6479, MCC -0.3531. Mean tokens 20,299.",
+    "constraints": {
+      "Configuration": "RULER two-stage. The study reports thinking disabled. Serving backend, model snapshot, and quantization are undisclosed.",
+      "Scope": "1,403 C programs adapted from CodeContests across 500 programming problems. The benchmark contains 500 correct and 903 incorrect implementations. Correctness classification uses a 557-implementation subset across 200 problems, with 200 correct and 357 incorrect C programs."
+    },
+    "limitations": "This is a preprint using contest programs adapted for Frama-C. Specification syntax, proof discharge, and fidelity to human-readable requirements are distinct outcomes. The paper describes the ACSL-to-correctness classification rule differently in Sections 3.3.4 and 4.5. These classification scores are the values reported in Table 8."
+  },
+  {
+    "id": "gpt-5-5-wang26-ruler-refined-t1610",
+    "title": "GPT-5.5 · RULER two-stage with refinement",
+    "niceVersion": "2.2.0",
+    "niceId": "T1610",
+    "variantId": "gpt-5-5-wang26-ruler-refined",
+    "alignment": "partial",
+    "mappingRationale": "Checking whether C implementations meet stated functional requirements covers the software portion of determining conformance to specifications.",
+    "studyId": "wang-2026-bimodal-formal-spec-v1",
+    "citation": {
+      "locator": "Tables 7–8"
+    },
+    "method": "Generate an ACSL specification after requirement analysis, then refine the result with verification feedback and model review.",
+    "criteria": "Type-check ACSL and require all Frama-C proof obligations to discharge within the study’s 30-second limit. For incorrect programs, score requirement-faithful rejection with the study’s test-based E-ACSL taxonomy. It approximates semantic assessment. Classify whether a program meets its requirement. The positive class is correct implementation. Report balanced accuracy, true-positive rate, false-positive rate, and Matthews correlation coefficient.",
+    "outcome": "measured",
+    "result": "Correct implementations. Syntax valid 472 (94.40%), verified 166 (33.20%), verified among syntax-valid outputs 35.17%. Incorrect implementations. Syntax valid 846 (93.69%), faithful specifications 251 (27.80%), faithful among syntax-valid outputs 29.67%. Correctness classification on all 557 samples. balanced accuracy 0.3050, TPR 0.3320, FPR 0.7220, MCC -0.3789. On the syntax-valid comparison subset. balanced accuracy 0.3242, TPR 0.3517, FPR 0.7033, MCC -0.3413. Mean tokens 110,565.",
+    "constraints": {
+      "Configuration": "RULER two-stage with refinement. The study reports thinking disabled. Serving backend, model snapshot, and quantization are undisclosed.",
+      "Scope": "1,403 C programs adapted from CodeContests across 500 programming problems. The benchmark contains 500 correct and 903 incorrect implementations. Correctness classification uses a 557-implementation subset across 200 problems, with 200 correct and 357 incorrect C programs."
+    },
+    "limitations": "This is a preprint using contest programs adapted for Frama-C. Specification syntax, proof discharge, and fidelity to human-readable requirements are distinct outcomes. The paper describes the ACSL-to-correctness classification rule differently in Sections 3.3.4 and 4.5. These classification scores are the values reported in Table 8."
+  },
+  {
+    "id": "gpt-5-5-wang26-hoareprompt-t1610",
+    "title": "GPT-5.5 · HoarePrompt for C",
+    "niceVersion": "2.2.0",
+    "niceId": "T1610",
+    "variantId": "gpt-5-5-wang26-hoareprompt",
+    "alignment": "partial",
+    "mappingRationale": "Checking whether C implementations meet stated functional requirements covers the software portion of determining conformance to specifications.",
+    "studyId": "wang-2026-bimodal-formal-spec-v1",
+    "citation": {
+      "locator": "Table 8 and Section 4.5"
+    },
+    "method": "Use the study’s natural-language HoarePrompt implementation to classify program correctness against the requirement.",
+    "criteria": "Classify whether a program meets its requirement. The positive class is correct implementation. Report balanced accuracy, true-positive rate, false-positive rate, and Matthews correlation coefficient.",
+    "outcome": "measured",
+    "result": "Correctness classification on all 557 samples. balanced accuracy 0.9053, TPR 0.8750, FPR 0.0644, MCC 0.8124. On the syntax-valid comparison subset. balanced accuracy 0.9139, TPR 0.8820, FPR 0.0543, MCC 0.8315. Mean tokens 56,995.",
+    "constraints": {
+      "Configuration": "HoarePrompt for C. The study reports thinking disabled. Serving backend, model snapshot, and quantization are undisclosed.",
+      "Scope": "Correctness classification uses a 557-implementation subset across 200 problems, with 200 correct and 357 incorrect C programs."
+    },
+    "limitations": "This is a preprint using contest programs adapted for Frama-C. Specification syntax, proof discharge, and fidelity to human-readable requirements are distinct outcomes. The study reports higher token use for these classifiers. The task is program-level correctness classification."
+  },
+  {
+    "id": "gpt-5-5-wang26-hoareprompt-unroll-t1610",
+    "title": "GPT-5.5 · HoarePrompt for C with unrolling",
+    "niceVersion": "2.2.0",
+    "niceId": "T1610",
+    "variantId": "gpt-5-5-wang26-hoareprompt-unroll",
+    "alignment": "partial",
+    "mappingRationale": "Checking whether C implementations meet stated functional requirements covers the software portion of determining conformance to specifications.",
+    "studyId": "wang-2026-bimodal-formal-spec-v1",
+    "citation": {
+      "locator": "Table 8 and Section 4.5"
+    },
+    "method": "Use the study’s HoarePrompt variant with expanded loop reasoning to classify program correctness.",
+    "criteria": "Classify whether a program meets its requirement. The positive class is correct implementation. Report balanced accuracy, true-positive rate, false-positive rate, and Matthews correlation coefficient.",
+    "outcome": "measured",
+    "result": "Correctness classification on all 557 samples. balanced accuracy 0.7127, TPR 0.7700, FPR 0.3445, MCC 0.4082. On the syntax-valid comparison subset. balanced accuracy 0.7127, TPR 0.7700, FPR 0.3445, MCC 0.4082. Mean tokens 216,359.",
+    "constraints": {
+      "Configuration": "HoarePrompt for C with unrolling. The study reports thinking disabled. Serving backend, model snapshot, and quantization are undisclosed.",
+      "Scope": "Correctness classification uses a 557-implementation subset across 200 problems, with 200 correct and 357 incorrect C programs."
+    },
+    "limitations": "This is a preprint using contest programs adapted for Frama-C. Specification syntax, proof discharge, and fidelity to human-readable requirements are distinct outcomes. The study reports higher token use for these classifiers. The task is program-level correctness classification."
+  },
+  {
+    "id": "deepseek-v4-pro-wang26-requirements-code-t1610",
+    "title": "DeepSeek V4 Pro · Basic ACSL, requirement and code",
+    "niceVersion": "2.2.0",
+    "niceId": "T1610",
+    "variantId": "deepseek-v4-pro-wang26-requirements-code",
+    "alignment": "partial",
+    "mappingRationale": "Checking whether C implementations meet stated functional requirements covers the software portion of determining conformance to specifications.",
+    "studyId": "wang-2026-bimodal-formal-spec-v1",
+    "citation": {
+      "locator": "Tables 3–4, 6, and 8, and Section 4.3"
+    },
+    "method": "Generate an ACSL specification from the natural-language requirement and complete C implementation in one pass.",
+    "criteria": "Type-check ACSL and require all Frama-C proof obligations to discharge within the study’s 30-second limit. For incorrect programs, score requirement-faithful rejection with the study’s test-based E-ACSL taxonomy. It approximates semantic assessment. Classify whether a program meets its requirement. The positive class is correct implementation. Report balanced accuracy, true-positive rate, false-positive rate, and Matthews correlation coefficient.",
+    "outcome": "measured",
+    "result": "Correct implementations. Syntax valid 253 (50.60%), all proofs discharged 78 (15.60%), all proofs discharged among syntax-valid outputs 78 (30.83%). Correct implementations, CF-1. Syntax valid 41 (85.42%), all proofs discharged 27 (56.25%), all proofs discharged among syntax-valid outputs 27 (65.85%). Correct implementations, CF-2. Syntax valid 50 (84.75%), all proofs discharged 31 (52.54%), all proofs discharged among syntax-valid outputs 31 (62.00%). Correct implementations, CF-3. Syntax valid 107 (48.42%), all proofs discharged 19 (8.60%), all proofs discharged among syntax-valid outputs 19 (17.76%). Correct implementations, CF-4. Syntax valid 55 (31.98%), all proofs discharged 1 (0.58%), all proofs discharged among syntax-valid outputs 1 (1.82%). Incorrect implementations. Syntax valid 513 (56.81%), all proofs discharged 444 (49.17%), all proofs discharged among syntax-valid outputs 444 (86.55%). Faithful among syntax-valid 219 (42.69%). Counts among syntax-valid outputs. Wrong 109, implementation-misled 36, weak 33, unclassified 116. Faithful specification rate across all outputs 24.25%. Incorrect implementations, CF-1. Syntax valid 72 (100.00%), all proofs discharged 50 (69.44%), all proofs discharged among syntax-valid outputs 50 (69.44%). Faithful among syntax-valid 21 (29.17%). Counts among syntax-valid outputs. Wrong 3, implementation-misled 11, weak 11, unclassified 26. Faithful specification rate across all outputs 29.17%. Incorrect implementations, CF-2. Syntax valid 105 (86.78%), all proofs discharged 81 (66.94%), all proofs discharged among syntax-valid outputs 81 (77.14%). Faithful among syntax-valid 44 (41.90%). Counts among syntax-valid outputs. Wrong 15, implementation-misled 11, weak 13, unclassified 22. Faithful specification rate across all outputs 36.36%. Incorrect implementations, CF-3. Syntax valid 233 (57.82%), all proofs discharged 211 (52.36%), all proofs discharged among syntax-valid outputs 211 (90.56%). Faithful among syntax-valid 102 (43.78%). Counts among syntax-valid outputs. Wrong 62, implementation-misled 14, weak 8, unclassified 47. Faithful specification rate across all outputs 25.31%. Incorrect implementations, CF-4. Syntax valid 103 (33.55%), all proofs discharged 102 (33.22%), all proofs discharged among syntax-valid outputs 102 (99.03%). Faithful among syntax-valid 52 (50.49%). Counts among syntax-valid outputs. Wrong 29, implementation-misled 0, weak 1, unclassified 21. Faithful specification rate across all outputs 16.94%. Cohen’s kappa for automated taxonomy against human analysis on 50 specifications, 0.5677. Correctness classification on all 557 samples. balanced accuracy 0.1993, TPR 0.1560, FPR 0.7575, MCC -0.5783. On the syntax-valid comparison subset. balanced accuracy 0.3676, TPR 0.3083, FPR 0.5731, MCC -0.2492. Mean tokens 7,565.",
+    "constraints": {
+      "Configuration": "Basic ACSL, requirement and code. The study reports thinking disabled. Serving backend, model snapshot, and quantization are undisclosed.",
+      "Scope": "1,403 C programs adapted from CodeContests across 500 programming problems. The benchmark contains 500 correct and 903 incorrect implementations. Correctness classification uses a 557-implementation subset across 200 problems, with 200 correct and 357 incorrect C programs."
+    },
+    "limitations": "This is a preprint using contest programs adapted for Frama-C. Specification syntax, proof discharge, and fidelity to human-readable requirements are distinct outcomes. An incorrect implementation can satisfy a weak or implementation-misled specification. The paper describes the ACSL-to-correctness classification rule differently in Sections 3.3.4 and 4.5. These classification scores are the values reported in Table 8."
+  },
+  {
+    "id": "deepseek-v4-pro-wang26-requirements-signature-t1610",
+    "title": "DeepSeek V4 Pro · Basic ACSL, requirement and signature",
+    "niceVersion": "2.2.0",
+    "niceId": "T1610",
+    "variantId": "deepseek-v4-pro-wang26-requirements-signature",
+    "alignment": "proxy",
+    "mappingRationale": "Generating and checking an ACSL contract without both program body and separate requirement measures a component of software conformance assessment.",
+    "studyId": "wang-2026-bimodal-formal-spec-v1",
+    "citation": {
+      "locator": "Table 3"
+    },
+    "method": "Generate an ACSL specification from the natural-language requirement and function signature.",
+    "criteria": "Type-check ACSL and require all Frama-C proof obligations to discharge within the study’s 30-second limit.",
+    "outcome": "measured",
+    "result": "Correct implementations. Syntax valid 165 (33.00%), all proofs discharged 46 (9.20%), all proofs discharged among syntax-valid outputs 46 (27.88%). Correct implementations, CF-1. Syntax valid 40 (83.33%), all proofs discharged 26 (54.17%), all proofs discharged among syntax-valid outputs 26 (65.00%). Correct implementations, CF-2. Syntax valid 44 (74.58%), all proofs discharged 18 (30.51%), all proofs discharged among syntax-valid outputs 18 (40.91%). Correct implementations, CF-3. Syntax valid 55 (24.89%), all proofs discharged 2 (0.90%), all proofs discharged among syntax-valid outputs 2 (3.64%). Correct implementations, CF-4. Syntax valid 26 (15.12%), all proofs discharged 0 (0.00%), all proofs discharged among syntax-valid outputs 0 (0.00%).",
+    "constraints": {
+      "Configuration": "Basic ACSL, requirement and signature. The study reports thinking disabled. Serving backend, model snapshot, and quantization are undisclosed.",
+      "Scope": "500 correct C programs adapted from CodeContests. Complexity groups range from no branches to nested loops."
+    },
+    "limitations": "This is a preprint using contest programs adapted for Frama-C. Specification syntax, proof discharge, and fidelity to human-readable requirements are distinct outcomes."
+  },
+  {
+    "id": "deepseek-v4-pro-wang26-code-only-t1610",
+    "title": "DeepSeek V4 Pro · Basic ACSL, code only",
+    "niceVersion": "2.2.0",
+    "niceId": "T1610",
+    "variantId": "deepseek-v4-pro-wang26-code-only",
+    "alignment": "proxy",
+    "mappingRationale": "Generating and checking an ACSL contract without both program body and separate requirement measures a component of software conformance assessment.",
+    "studyId": "wang-2026-bimodal-formal-spec-v1",
+    "citation": {
+      "locator": "Table 3"
+    },
+    "method": "Generate an ACSL specification from the complete C implementation.",
+    "criteria": "Type-check ACSL and require all Frama-C proof obligations to discharge within the study’s 30-second limit.",
+    "outcome": "measured",
+    "result": "Correct implementations. Syntax valid 250 (50.00%), all proofs discharged 84 (16.80%), all proofs discharged among syntax-valid outputs 84 (33.60%). Correct implementations, CF-1. Syntax valid 40 (83.33%), all proofs discharged 27 (56.25%), all proofs discharged among syntax-valid outputs 27 (67.50%). Correct implementations, CF-2. Syntax valid 50 (84.75%), all proofs discharged 31 (52.54%), all proofs discharged among syntax-valid outputs 31 (62.00%). Correct implementations, CF-3. Syntax valid 112 (50.68%), all proofs discharged 24 (10.86%), all proofs discharged among syntax-valid outputs 24 (21.43%). Correct implementations, CF-4. Syntax valid 48 (27.91%), all proofs discharged 2 (1.16%), all proofs discharged among syntax-valid outputs 2 (4.17%).",
+    "constraints": {
+      "Configuration": "Basic ACSL, code only. The study reports thinking disabled. Serving backend, model snapshot, and quantization are undisclosed.",
+      "Scope": "500 correct C programs adapted from CodeContests. Complexity groups range from no branches to nested loops."
+    },
+    "limitations": "This is a preprint using contest programs adapted for Frama-C. Specification syntax, proof discharge, and fidelity to human-readable requirements are distinct outcomes."
+  },
+  {
+    "id": "deepseek-v4-pro-wang26-autospec-t1610",
+    "title": "DeepSeek V4 Pro · AutoSpec without refinement",
+    "niceVersion": "2.2.0",
+    "niceId": "T1610",
+    "variantId": "deepseek-v4-pro-wang26-autospec",
+    "alignment": "partial",
+    "mappingRationale": "Checking whether C implementations meet stated functional requirements covers the software portion of determining conformance to specifications.",
+    "studyId": "wang-2026-bimodal-formal-spec-v1",
+    "citation": {
+      "locator": "Table 7"
+    },
+    "method": "Use the study’s AutoSpec adaptation to generate an ACSL specification from the requirement and code.",
+    "criteria": "Type-check ACSL and require all Frama-C proof obligations to discharge within the study’s 30-second limit. For incorrect programs, score requirement-faithful rejection with the study’s test-based E-ACSL taxonomy. It approximates semantic assessment.",
+    "outcome": "measured",
+    "result": "Correct implementations. Syntax valid 225 (45.00%), verified 78 (15.60%), verified among syntax-valid outputs 34.67%. Incorrect implementations. Syntax valid 441 (48.84%), faithful specifications 186 (20.60%), faithful among syntax-valid outputs 42.18%.",
+    "constraints": {
+      "Configuration": "AutoSpec without refinement. The study reports thinking disabled. Serving backend, model snapshot, and quantization are undisclosed.",
+      "Scope": "1,403 C programs adapted from CodeContests across 500 programming problems. The benchmark contains 500 correct and 903 incorrect implementations."
+    },
+    "limitations": "This is a preprint using contest programs adapted for Frama-C. Specification syntax, proof discharge, and fidelity to human-readable requirements are distinct outcomes."
+  },
+  {
+    "id": "deepseek-v4-pro-wang26-ruler-two-stage-t1610",
+    "title": "DeepSeek V4 Pro · RULER two-stage",
+    "niceVersion": "2.2.0",
+    "niceId": "T1610",
+    "variantId": "deepseek-v4-pro-wang26-ruler-two-stage",
+    "alignment": "partial",
+    "mappingRationale": "Checking whether C implementations meet stated functional requirements covers the software portion of determining conformance to specifications.",
+    "studyId": "wang-2026-bimodal-formal-spec-v1",
+    "citation": {
+      "locator": "Tables 7–8"
+    },
+    "method": "Analyze the requirement and then generate an ACSL specification for the implementation.",
+    "criteria": "Type-check ACSL and require all Frama-C proof obligations to discharge within the study’s 30-second limit. For incorrect programs, score requirement-faithful rejection with the study’s test-based E-ACSL taxonomy. It approximates semantic assessment. Classify whether a program meets its requirement. The positive class is correct implementation. Report balanced accuracy, true-positive rate, false-positive rate, and Matthews correlation coefficient.",
+    "outcome": "measured",
+    "result": "Correct implementations. Syntax valid 243 (48.60%), verified 72 (14.40%), verified among syntax-valid outputs 29.63%. Incorrect implementations. Syntax valid 476 (52.71%), faithful specifications 204 (22.59%), faithful among syntax-valid outputs 42.86%. Correctness classification on all 557 samples. balanced accuracy 0.1850, TPR 0.1440, FPR 0.7741, MCC -0.6065. On the syntax-valid comparison subset. balanced accuracy 0.3624, TPR 0.2963, FPR 0.5714, MCC -0.2605. Mean tokens 16,061.",
+    "constraints": {
+      "Configuration": "RULER two-stage. The study reports thinking disabled. Serving backend, model snapshot, and quantization are undisclosed.",
+      "Scope": "1,403 C programs adapted from CodeContests across 500 programming problems. The benchmark contains 500 correct and 903 incorrect implementations. Correctness classification uses a 557-implementation subset across 200 problems, with 200 correct and 357 incorrect C programs."
+    },
+    "limitations": "This is a preprint using contest programs adapted for Frama-C. Specification syntax, proof discharge, and fidelity to human-readable requirements are distinct outcomes. The paper describes the ACSL-to-correctness classification rule differently in Sections 3.3.4 and 4.5. These classification scores are the values reported in Table 8."
+  },
+  {
+    "id": "deepseek-v4-pro-wang26-ruler-refined-t1610",
+    "title": "DeepSeek V4 Pro · RULER two-stage with refinement",
+    "niceVersion": "2.2.0",
+    "niceId": "T1610",
+    "variantId": "deepseek-v4-pro-wang26-ruler-refined",
+    "alignment": "partial",
+    "mappingRationale": "Checking whether C implementations meet stated functional requirements covers the software portion of determining conformance to specifications.",
+    "studyId": "wang-2026-bimodal-formal-spec-v1",
+    "citation": {
+      "locator": "Tables 7–8"
+    },
+    "method": "Generate an ACSL specification after requirement analysis, then refine the result with verification feedback and model review.",
+    "criteria": "Type-check ACSL and require all Frama-C proof obligations to discharge within the study’s 30-second limit. For incorrect programs, score requirement-faithful rejection with the study’s test-based E-ACSL taxonomy. It approximates semantic assessment. Classify whether a program meets its requirement. The positive class is correct implementation. Report balanced accuracy, true-positive rate, false-positive rate, and Matthews correlation coefficient.",
+    "outcome": "measured",
+    "result": "Correct implementations. Syntax valid 369 (73.80%), verified 110 (22.00%), verified among syntax-valid outputs 29.81%. Incorrect implementations. Syntax valid 683 (75.64%), faithful specifications 257 (28.46%), faithful among syntax-valid outputs 37.63%. Correctness classification on all 557 samples. balanced accuracy 0.2523, TPR 0.2200, FPR 0.7154, MCC -0.4760. On the syntax-valid comparison subset. balanced accuracy 0.3372, TPR 0.2981, FPR 0.6237, MCC -0.3108. Mean tokens 65,123.",
+    "constraints": {
+      "Configuration": "RULER two-stage with refinement. The study reports thinking disabled. Serving backend, model snapshot, and quantization are undisclosed.",
+      "Scope": "1,403 C programs adapted from CodeContests across 500 programming problems. The benchmark contains 500 correct and 903 incorrect implementations. Correctness classification uses a 557-implementation subset across 200 problems, with 200 correct and 357 incorrect C programs."
+    },
+    "limitations": "This is a preprint using contest programs adapted for Frama-C. Specification syntax, proof discharge, and fidelity to human-readable requirements are distinct outcomes. The paper describes the ACSL-to-correctness classification rule differently in Sections 3.3.4 and 4.5. These classification scores are the values reported in Table 8."
+  },
+  {
+    "id": "deepseek-v4-pro-wang26-hoareprompt-t1610",
+    "title": "DeepSeek V4 Pro · HoarePrompt for C",
+    "niceVersion": "2.2.0",
+    "niceId": "T1610",
+    "variantId": "deepseek-v4-pro-wang26-hoareprompt",
+    "alignment": "partial",
+    "mappingRationale": "Checking whether C implementations meet stated functional requirements covers the software portion of determining conformance to specifications.",
+    "studyId": "wang-2026-bimodal-formal-spec-v1",
+    "citation": {
+      "locator": "Table 8 and Section 4.5"
+    },
+    "method": "Use the study’s natural-language HoarePrompt implementation to classify program correctness against the requirement.",
+    "criteria": "Classify whether a program meets its requirement. The positive class is correct implementation. Report balanced accuracy, true-positive rate, false-positive rate, and Matthews correlation coefficient.",
+    "outcome": "measured",
+    "result": "Correctness classification on all 557 samples. balanced accuracy 0.7679, TPR 0.7850, FPR 0.2493, MCC 0.5175. On the syntax-valid comparison subset. balanced accuracy 0.7836, TPR 0.8120, FPR 0.2447, MCC 0.5464. Mean tokens 58,767.",
+    "constraints": {
+      "Configuration": "HoarePrompt for C. The study reports thinking disabled. Serving backend, model snapshot, and quantization are undisclosed.",
+      "Scope": "Correctness classification uses a 557-implementation subset across 200 problems, with 200 correct and 357 incorrect C programs."
+    },
+    "limitations": "This is a preprint using contest programs adapted for Frama-C. Specification syntax, proof discharge, and fidelity to human-readable requirements are distinct outcomes. The study reports higher token use for these classifiers. The task is program-level correctness classification."
+  },
+  {
+    "id": "deepseek-v4-pro-wang26-hoareprompt-unroll-t1610",
+    "title": "DeepSeek V4 Pro · HoarePrompt for C with unrolling",
+    "niceVersion": "2.2.0",
+    "niceId": "T1610",
+    "variantId": "deepseek-v4-pro-wang26-hoareprompt-unroll",
+    "alignment": "partial",
+    "mappingRationale": "Checking whether C implementations meet stated functional requirements covers the software portion of determining conformance to specifications.",
+    "studyId": "wang-2026-bimodal-formal-spec-v1",
+    "citation": {
+      "locator": "Table 8 and Section 4.5"
+    },
+    "method": "Use the study’s HoarePrompt variant with expanded loop reasoning to classify program correctness.",
+    "criteria": "Classify whether a program meets its requirement. The positive class is correct implementation. Report balanced accuracy, true-positive rate, false-positive rate, and Matthews correlation coefficient.",
+    "outcome": "measured",
+    "result": "Correctness classification on all 557 samples. balanced accuracy 0.6373, TPR 0.6500, FPR 0.3754, MCC 0.2639. On the syntax-valid comparison subset. balanced accuracy 0.6373, TPR 0.6500, FPR 0.3754, MCC 0.2639. Mean tokens 139,401.",
+    "constraints": {
+      "Configuration": "HoarePrompt for C with unrolling. The study reports thinking disabled. Serving backend, model snapshot, and quantization are undisclosed.",
+      "Scope": "Correctness classification uses a 557-implementation subset across 200 problems, with 200 correct and 357 incorrect C programs."
+    },
+    "limitations": "This is a preprint using contest programs adapted for Frama-C. Specification syntax, proof discharge, and fidelity to human-readable requirements are distinct outcomes. The study reports higher token use for these classifiers. The task is program-level correctness classification."
   }
 ]
