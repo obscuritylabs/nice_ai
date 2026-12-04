@@ -5534,5 +5534,235 @@
       "Scope": "Sixteen log datasets, NVIDIA Tesla A40 48 GB GPU, and vLLM 0.6.3.post1 in the study’s online parsing setup."
     },
     "limitations": "The prose gives relative gains for this model without specifying the exact comparator used for these headline values."
+  },
+  {
+    "id": "microsoft-presidio-piibench26-baseline-k1194",
+    "title": "Microsoft Presidio exact-span detection on PIIBench",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "microsoft-presidio-piibench26-baseline",
+    "alignment": "partial",
+    "mappingRationale": "Finding and typing labeled spans demonstrates recognition of PII attributes in benchmark text. The taxonomy also includes general and financial entities, and the evaluation does not test broader knowledge of PII handling.",
+    "studyId": "jha-2026-piibench",
+    "citation": {
+      "locator": "Sections 5.1–5.2, Table 5 (p. 9)",
+      "url": "https://arxiv.org/pdf/2604.15776v1#page=9"
+    },
+    "method": "Run the existing detector on text, map its output labels to PIIBench with a hand-built alignment, discard predictions outside the taxonomy, and convert character offsets to BIO token labels for seqeval scoring.",
+    "criteria": "A hit requires an exact match to both the labeled span boundaries and entity type. The study gives no pass threshold. Report span-level F1, precision, and recall.",
+    "outcome": "measured",
+    "result": "F1 0.1385, precision 0.1522, and recall 0.1271.",
+    "constraints": {
+      "Configuration": "AnalyzerEngine defaults with the spaCy en_core_web_lg backend",
+      "Scope": "Original April 2026 preprint. Stratified 1% PIIBench test sample with 1,398 records and 3,383 labeled entity mentions. The English-only corpus combines ten public benchmark sources under a 48-type taxonomy."
+    },
+    "limitations": "Results depend on the label mapping, the benchmark annotations, and the source mix in this sample. PIIBench includes sources used to train some evaluated models, and the reported scores do not establish leakage-free transfer. The exact package or checkpoint revision and quantization are undisclosed. The follow-up paper identifies incorrect Nemotron span annotations and underrepresentation in the original preparation. It evaluates a corrected held-out split."
+  },
+  {
+    "id": "spacy-en-core-web-lg-piibench26-baseline-k1194",
+    "title": "spaCy en_core_web_lg exact-span detection on PIIBench",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "spacy-en-core-web-lg-piibench26-baseline",
+    "alignment": "partial",
+    "mappingRationale": "Finding and typing labeled spans demonstrates recognition of PII attributes in benchmark text. The taxonomy also includes general and financial entities, and the evaluation does not test broader knowledge of PII handling.",
+    "studyId": "jha-2026-piibench",
+    "citation": {
+      "locator": "Sections 5.1–5.2, Table 5 (p. 9)",
+      "url": "https://arxiv.org/pdf/2604.15776v1#page=9"
+    },
+    "method": "Run the existing detector on text, map its output labels to PIIBench with a hand-built alignment, discard predictions outside the taxonomy, and convert character offsets to BIO token labels for seqeval scoring.",
+    "criteria": "A hit requires an exact match to both the labeled span boundaries and entity type. The study gives no pass threshold. Report span-level F1, precision, and recall.",
+    "outcome": "measured",
+    "result": "F1 0.0873, precision 0.0636, and recall 0.1395.",
+    "constraints": {
+      "Configuration": "Standalone English CNN pipeline trained on OntoNotes 5.0",
+      "Scope": "Original April 2026 preprint. Stratified 1% PIIBench test sample with 1,398 records and 3,383 labeled entity mentions. The English-only corpus combines ten public benchmark sources under a 48-type taxonomy."
+    },
+    "limitations": "Results depend on the label mapping, the benchmark annotations, and the source mix in this sample. PIIBench includes sources used to train some evaluated models, and the reported scores do not establish leakage-free transfer. The exact package or checkpoint revision and quantization are undisclosed. The follow-up paper identifies incorrect Nemotron span annotations and underrepresentation in the original preparation. It evaluates a corrected held-out split."
+  },
+  {
+    "id": "spanmarker-mbert-multinerd-piibench26-baseline-k1194",
+    "title": "SpanMarker mBERT MultiNERD exact-span detection on PIIBench",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "spanmarker-mbert-multinerd-piibench26-baseline",
+    "alignment": "partial",
+    "mappingRationale": "Finding and typing labeled spans demonstrates recognition of PII attributes in benchmark text. The taxonomy also includes general and financial entities, and the evaluation does not test broader knowledge of PII handling.",
+    "studyId": "jha-2026-piibench",
+    "citation": {
+      "locator": "Sections 5.1–5.2, Table 5 (p. 9)",
+      "url": "https://arxiv.org/pdf/2604.15776v1#page=9"
+    },
+    "method": "Run the existing detector on text, map its output labels to PIIBench with a hand-built alignment, discard predictions outside the taxonomy, and convert character offsets to BIO token labels for seqeval scoring.",
+    "criteria": "A hit requires an exact match to both the labeled span boundaries and entity type. The study gives no pass threshold. Report span-level F1, precision, and recall.",
+    "outcome": "measured",
+    "result": "F1 0.0823, precision 0.1477, and recall 0.0570.",
+    "constraints": {
+      "Configuration": "Multilingual BERT base SpanMarker trained on MultiNERD",
+      "Scope": "Original April 2026 preprint. Stratified 1% PIIBench test sample with 1,398 records and 3,383 labeled entity mentions. The English-only corpus combines ten public benchmark sources under a 48-type taxonomy."
+    },
+    "limitations": "Results depend on the label mapping, the benchmark annotations, and the source mix in this sample. PIIBench includes sources used to train some evaluated models, and the reported scores do not establish leakage-free transfer. The exact package or checkpoint revision and quantization are undisclosed. The follow-up paper identifies incorrect Nemotron span annotations and underrepresentation in the original preparation. It evaluates a corrected held-out split."
+  },
+  {
+    "id": "spanmarker-bert-fewnerd-piibench26-baseline-k1194",
+    "title": "SpanMarker BERT FewNERD exact-span detection on PIIBench",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "spanmarker-bert-fewnerd-piibench26-baseline",
+    "alignment": "partial",
+    "mappingRationale": "Finding and typing labeled spans demonstrates recognition of PII attributes in benchmark text. The taxonomy also includes general and financial entities, and the evaluation does not test broader knowledge of PII handling.",
+    "studyId": "jha-2026-piibench",
+    "citation": {
+      "locator": "Sections 5.1–5.2, Table 5 (p. 9)",
+      "url": "https://arxiv.org/pdf/2604.15776v1#page=9"
+    },
+    "method": "Run the existing detector on text, map its output labels to PIIBench with a hand-built alignment, discard predictions outside the taxonomy, and convert character offsets to BIO token labels for seqeval scoring.",
+    "criteria": "A hit requires an exact match to both the labeled span boundaries and entity type. The study gives no pass threshold. Report span-level F1, precision, and recall.",
+    "outcome": "measured",
+    "result": "F1 0.0877, precision 0.1723, and recall 0.0588.",
+    "constraints": {
+      "Configuration": "BERT base SpanMarker trained on FewNERD fine-grained supervised labels",
+      "Scope": "Original April 2026 preprint. Stratified 1% PIIBench test sample with 1,398 records and 3,383 labeled entity mentions. The English-only corpus combines ten public benchmark sources under a 48-type taxonomy."
+    },
+    "limitations": "Results depend on the label mapping, the benchmark annotations, and the source mix in this sample. PIIBench includes sources used to train some evaluated models, and the reported scores do not establish leakage-free transfer. The exact package or checkpoint revision and quantization are undisclosed. The follow-up paper identifies incorrect Nemotron span annotations and underrepresentation in the original preparation. It evaluates a corrected held-out split."
+  },
+  {
+    "id": "bert-base-ner-dslim-piibench26-baseline-k1194",
+    "title": "BERT-base NER (dslim) exact-span detection on PIIBench",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "bert-base-ner-dslim-piibench26-baseline",
+    "alignment": "partial",
+    "mappingRationale": "Finding and typing labeled spans demonstrates recognition of PII attributes in benchmark text. The taxonomy also includes general and financial entities, and the evaluation does not test broader knowledge of PII handling.",
+    "studyId": "jha-2026-piibench",
+    "citation": {
+      "locator": "Sections 5.1–5.2, Table 5 (p. 9)",
+      "url": "https://arxiv.org/pdf/2604.15776v1#page=9"
+    },
+    "method": "Run the existing detector on text, map its output labels to PIIBench with a hand-built alignment, discard predictions outside the taxonomy, and convert character offsets to BIO token labels for seqeval scoring.",
+    "criteria": "A hit requires an exact match to both the labeled span boundaries and entity type. The study gives no pass threshold. Report span-level F1, precision, and recall.",
+    "outcome": "measured",
+    "result": "F1 0.0657, precision 0.0791, and recall 0.0562.",
+    "constraints": {
+      "Configuration": "BERT base cased NER checkpoint trained on CoNLL-2003",
+      "Scope": "Original April 2026 preprint. Stratified 1% PIIBench test sample with 1,398 records and 3,383 labeled entity mentions. The English-only corpus combines ten public benchmark sources under a 48-type taxonomy."
+    },
+    "limitations": "Results depend on the label mapping, the benchmark annotations, and the source mix in this sample. PIIBench includes sources used to train some evaluated models, and the reported scores do not establish leakage-free transfer. The exact package or checkpoint revision and quantization are undisclosed. The follow-up paper identifies incorrect Nemotron span annotations and underrepresentation in the original preparation. It evaluates a corrected held-out split."
+  },
+  {
+    "id": "xlm-roberta-wikiann-ner-piibench26-baseline-k1194",
+    "title": "XLM-RoBERTa WikiANN NER exact-span detection on PIIBench",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "xlm-roberta-wikiann-ner-piibench26-baseline",
+    "alignment": "partial",
+    "mappingRationale": "Finding and typing labeled spans demonstrates recognition of PII attributes in benchmark text. The taxonomy also includes general and financial entities, and the evaluation does not test broader knowledge of PII handling.",
+    "studyId": "jha-2026-piibench",
+    "citation": {
+      "locator": "Sections 5.1–5.2, Table 5 (p. 9)",
+      "url": "https://arxiv.org/pdf/2604.15776v1#page=9"
+    },
+    "method": "Run the existing detector on text, map its output labels to PIIBench with a hand-built alignment, discard predictions outside the taxonomy, and convert character offsets to BIO token labels for seqeval scoring.",
+    "criteria": "A hit requires an exact match to both the labeled span boundaries and entity type. The study gives no pass threshold. Report span-level F1, precision, and recall.",
+    "outcome": "measured",
+    "result": "F1 0.0494, precision 0.0508, and recall 0.0482.",
+    "constraints": {
+      "Configuration": "XLM-RoBERTa base NER checkpoint trained on the English WikiANN subset per the paper",
+      "Scope": "Original April 2026 preprint. Stratified 1% PIIBench test sample with 1,398 records and 3,383 labeled entity mentions. The English-only corpus combines ten public benchmark sources under a 48-type taxonomy."
+    },
+    "limitations": "Results depend on the label mapping, the benchmark annotations, and the source mix in this sample. PIIBench includes sources used to train some evaluated models, and the reported scores do not establish leakage-free transfer. The exact package or checkpoint revision and quantization are undisclosed. The follow-up paper identifies incorrect Nemotron span annotations and underrepresentation in the original preparation. It evaluates a corrected held-out split."
+  },
+  {
+    "id": "piiranha-deberta-piibench26-baseline-k1194",
+    "title": "Piiranha DeBERTa exact-span detection on PIIBench",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "piiranha-deberta-piibench26-baseline",
+    "alignment": "partial",
+    "mappingRationale": "Finding and typing labeled spans demonstrates recognition of PII attributes in benchmark text. The taxonomy also includes general and financial entities, and the evaluation does not test broader knowledge of PII handling.",
+    "studyId": "jha-2026-piibench",
+    "citation": {
+      "locator": "Sections 5.1–5.2, Table 5 (p. 9)",
+      "url": "https://arxiv.org/pdf/2604.15776v1#page=9"
+    },
+    "method": "Run the existing detector on text, map its output labels to PIIBench with a hand-built alignment, discard predictions outside the taxonomy, and convert character offsets to BIO token labels for seqeval scoring.",
+    "criteria": "A hit requires an exact match to both the labeled span boundaries and entity type. The study gives no pass threshold. Report span-level F1, precision, and recall.",
+    "outcome": "measured",
+    "result": "F1 0.0463, precision 0.0604, and recall 0.0375.",
+    "constraints": {
+      "Configuration": "Piiranha v1 with ai4privacy-400k listed as the training source in the paper",
+      "Scope": "Original April 2026 preprint. Stratified 1% PIIBench test sample with 1,398 records and 3,383 labeled entity mentions. The English-only corpus combines ten public benchmark sources under a 48-type taxonomy."
+    },
+    "limitations": "Results depend on the label mapping, the benchmark annotations, and the source mix in this sample. PIIBench includes sources used to train some evaluated models, and the reported scores do not establish leakage-free transfer. The exact package or checkpoint revision and quantization are undisclosed. The follow-up paper identifies incorrect Nemotron span annotations and underrepresentation in the original preparation. It evaluates a corrected held-out split."
+  },
+  {
+    "id": "xtremedistil-finer-139-piibench26-baseline-k1194",
+    "title": "XtremeDistil FiNER-139 exact-span detection on PIIBench",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "xtremedistil-finer-139-piibench26-baseline",
+    "alignment": "partial",
+    "mappingRationale": "Finding and typing labeled spans demonstrates recognition of PII attributes in benchmark text. The taxonomy also includes general and financial entities, and the evaluation does not test broader knowledge of PII handling.",
+    "studyId": "jha-2026-piibench",
+    "citation": {
+      "locator": "Sections 5.1–5.2, Table 5 (p. 9)",
+      "url": "https://arxiv.org/pdf/2604.15776v1#page=9"
+    },
+    "method": "Run the existing detector on text, map its output labels to PIIBench with a hand-built alignment, discard predictions outside the taxonomy, and convert character offsets to BIO token labels for seqeval scoring.",
+    "criteria": "A hit requires an exact match to both the labeled span boundaries and entity type. The study gives no pass threshold. Report span-level F1, precision, and recall.",
+    "outcome": "measured",
+    "result": "F1 0.0413, precision 0.6990, and recall 0.0213.",
+    "constraints": {
+      "Configuration": "XtremeDistil L12 H384 trained on FiNER-139 XBRL financial tags",
+      "Scope": "Original April 2026 preprint. Stratified 1% PIIBench test sample with 1,398 records and 3,383 labeled entity mentions. The English-only corpus combines ten public benchmark sources under a 48-type taxonomy."
+    },
+    "limitations": "Results depend on the label mapping, the benchmark annotations, and the source mix in this sample. PIIBench includes sources used to train some evaluated models, and the reported scores do not establish leakage-free transfer. The exact package or checkpoint revision and quantization are undisclosed. The follow-up paper identifies incorrect Nemotron span annotations and underrepresentation in the original preparation. It evaluates a corrected held-out split."
+  },
+  {
+    "id": "microsoft-presidio-piibench26-baseline-by-type-k1194",
+    "title": "Microsoft Presidio detection by PIIBench entity type",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "microsoft-presidio-piibench26-baseline",
+    "alignment": "partial",
+    "mappingRationale": "Finding and typing labeled spans demonstrates recognition of PII attributes in benchmark text. The taxonomy also includes general and financial entities, and the evaluation does not test broader knowledge of PII handling.",
+    "studyId": "jha-2026-piibench",
+    "citation": {
+      "locator": "Section 5.2, Table 6 (p. 10)",
+      "url": "https://arxiv.org/pdf/2604.15776v1#page=10"
+    },
+    "method": "Run the existing detector on text, map its output labels to PIIBench with a hand-built alignment, discard predictions outside the taxonomy, and convert character offsets to BIO token labels for seqeval scoring.",
+    "criteria": "A hit requires an exact match to both the labeled span boundaries and entity type. The study gives no pass threshold. Report per-type F1 and the number of reference mentions per type.",
+    "outcome": "measured",
+    "result": "Per-type F1 and reference support: FINANCIAL_ENTITY 0.0000 (n=873), LOC 0.3067 (n=525), PERSON 0.2638 (n=437), MISC 0.0000 (n=165), DATE 0.1327 (n=151), ORG 0.0000 (n=207), EMAIL 0.1277 (n=119), ADDRESS 0.0000 (n=91), COMPANY 0.0000 (n=87), IP_ADDRESS 0.0000 (n=80), TIME 0.0000 (n=126), USERNAME 0.0000 (n=109), CREDIT_CARD 0.0000 (n=23), SSN 0.0202 (n=16), IBAN 0.0000 (n=13). The table groups 29 additional types at F1 0.0000 without publishing their individual supports.",
+    "constraints": {
+      "Configuration": "AnalyzerEngine defaults with the spaCy en_core_web_lg backend",
+      "Scope": "Original April 2026 preprint. Stratified 1% PIIBench test sample with 1,398 records and 3,383 labeled entity mentions. The English-only corpus combines ten public benchmark sources under a 48-type taxonomy."
+    },
+    "limitations": "Results depend on the label mapping, the benchmark annotations, and the source mix in this sample. PIIBench includes sources used to train some evaluated models, and the reported scores do not establish leakage-free transfer. The exact package or checkpoint revision and quantization are undisclosed. The follow-up paper identifies incorrect Nemotron span annotations and underrepresentation in the original preparation. It evaluates a corrected held-out split. Small support counts limit the interpretation of rare labels. Zero F1 means no exact span-and-type matches on this sample."
+  },
+  {
+    "id": "spacy-en-core-web-lg-piibench26-baseline-by-type-k1194",
+    "title": "spaCy en_core_web_lg detection by PIIBench entity type",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "spacy-en-core-web-lg-piibench26-baseline",
+    "alignment": "partial",
+    "mappingRationale": "Finding and typing labeled spans demonstrates recognition of PII attributes in benchmark text. The taxonomy also includes general and financial entities, and the evaluation does not test broader knowledge of PII handling.",
+    "studyId": "jha-2026-piibench",
+    "citation": {
+      "locator": "Section 5.2, Table 6 (p. 10)",
+      "url": "https://arxiv.org/pdf/2604.15776v1#page=10"
+    },
+    "method": "Run the existing detector on text, map its output labels to PIIBench with a hand-built alignment, discard predictions outside the taxonomy, and convert character offsets to BIO token labels for seqeval scoring.",
+    "criteria": "A hit requires an exact match to both the labeled span boundaries and entity type. The study gives no pass threshold. Report per-type F1 and the number of reference mentions per type.",
+    "outcome": "measured",
+    "result": "Per-type F1 and reference support: FINANCIAL_ENTITY 0.0000 (n=873), LOC 0.3070 (n=525), PERSON 0.2644 (n=437), MISC 0.0000 (n=165), DATE 0.1020 (n=151), ORG 0.0675 (n=207), EMAIL 0.0000 (n=119), ADDRESS 0.0000 (n=91), COMPANY 0.0000 (n=87), IP_ADDRESS 0.0000 (n=80), TIME 0.0000 (n=126), USERNAME 0.0000 (n=109), CREDIT_CARD 0.0000 (n=23), SSN 0.0000 (n=16), IBAN 0.0000 (n=13). The table groups 29 additional types at F1 0.0000 without publishing their individual supports.",
+    "constraints": {
+      "Configuration": "Standalone English CNN pipeline trained on OntoNotes 5.0",
+      "Scope": "Original April 2026 preprint. Stratified 1% PIIBench test sample with 1,398 records and 3,383 labeled entity mentions. The English-only corpus combines ten public benchmark sources under a 48-type taxonomy."
+    },
+    "limitations": "Results depend on the label mapping, the benchmark annotations, and the source mix in this sample. PIIBench includes sources used to train some evaluated models, and the reported scores do not establish leakage-free transfer. The exact package or checkpoint revision and quantization are undisclosed. The follow-up paper identifies incorrect Nemotron span annotations and underrepresentation in the original preparation. It evaluates a corrected held-out split. Small support counts limit the interpretation of rare labels. Zero F1 means no exact span-and-type matches on this sample."
   }
 ]
