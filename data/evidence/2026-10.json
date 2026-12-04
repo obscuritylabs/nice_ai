@@ -27331,5 +27331,579 @@
       "Harness": "AutoDP-LLM and the MLP classifier; repeated generated pipelines are evaluated with the same classifier setting."
     },
     "limitations": "The aggregate reflects the preprocessing pipeline and classifier together. Two benchmark datasets do not establish live-network detection or cross-environment transfer."
+  },
+  {
+    "id": "tricalrag-haiku-4-5-zero-shot-t1972",
+    "title": "Claude Haiku 4.5 classifying operational log anomalies (zero-shot)",
+    "niceVersion": "2.2.0",
+    "niceId": "T1972",
+    "variantId": "claude-haiku-4-5-tricalrag-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Distinguishing labeled normal and anomalous operational log windows tests one part of identifying anomalous activity.",
+    "studyId": "patel-2026-tricalrag-v2",
+    "citation": {
+      "locator": "Sections 4.9 and 6.2, aggregate Claude Haiku 4.5 evaluation and API cost"
+    },
+    "method": "Classify each log window without retrieved examples.",
+    "criteria": "Compare binary anomaly predictions with reference labels. Report aggregate F1, predicted-positive rate, and API cost.",
+    "outcome": "measured",
+    "result": "The aggregate anomaly-detection F1 score was 0.566. The model labeled 51.8% of windows anomalous, compared with a 50% reference rate.",
+    "constraints": {
+      "Data": "600 balanced windows drawn from BGL, HDFS, Thunderbird, and OpenStack.",
+      "Inference": "Single supplementary run through the Anthropic API in August 2026. Exact API snapshot, reasoning settings, and precision are undisclosed.",
+      "API cost": "The study estimated $0.94 per 1,000 windows."
+    },
+    "limitations": "Aggregate F1 and prediction balance can hide substantial differences across datasets. The study scored binary anomaly classification. Generated explanations and recovery suggestions received no independent quality score."
+  },
+  {
+    "id": "tricalrag-haiku-4-5-retrieval-t1972",
+    "title": "Claude Haiku 4.5 classifying operational log anomalies (retrieval)",
+    "niceVersion": "2.2.0",
+    "niceId": "T1972",
+    "variantId": "claude-haiku-4-5-tricalrag-retrieval",
+    "alignment": "partial",
+    "mappingRationale": "Distinguishing labeled normal and anomalous operational log windows tests one part of identifying anomalous activity.",
+    "studyId": "patel-2026-tricalrag-v2",
+    "citation": {
+      "locator": "Sections 4.9 and 6.2, aggregate Claude Haiku 4.5 evaluation and API cost"
+    },
+    "method": "Classify each log window with three retrieved labeled examples.",
+    "criteria": "Compare binary anomaly predictions with reference labels. Report aggregate F1, predicted-positive rate, and API cost.",
+    "outcome": "measured",
+    "result": "The aggregate anomaly-detection F1 score was 0.695. The model labeled 39.2% of windows anomalous, compared with a 50% reference rate.",
+    "constraints": {
+      "Data": "600 balanced windows drawn from BGL, HDFS, Thunderbird, and OpenStack.",
+      "Inference": "Single supplementary run through the Anthropic API in August 2026. Exact API snapshot, reasoning settings, and precision are undisclosed.",
+      "API cost": "The study estimated $2.15 per 1,000 windows."
+    },
+    "limitations": "Aggregate F1 and prediction balance can hide substantial differences across datasets. The study scored binary anomaly classification. Generated explanations and recovery suggestions received no independent quality score."
+  },
+  {
+    "id": "tricalrag-llama-3-1-70b-bgl-zero-shot-t1972",
+    "title": "Llama 3.1 70B Instruct classifying BGL log anomalies (zero-shot)",
+    "niceVersion": "2.2.0",
+    "niceId": "T1972",
+    "variantId": "llama-3-1-70b-instruct-tricalrag-4bit-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Distinguishing labeled normal and anomalous operational log windows tests one part of identifying anomalous activity.",
+    "studyId": "patel-2026-tricalrag-v2",
+    "citation": {
+      "locator": "Section 5.3.2, Table 5, BGL zero-shot column"
+    },
+    "method": "Classify each log window without retrieved examples.",
+    "criteria": "Compare binary anomaly predictions with reference labels, reporting F1 and the predicted-positive rate.",
+    "outcome": "measured",
+    "result": "The anomaly-detection F1 score was 0.708. The model labeled 91.3% of windows anomalous, compared with a 50% reference rate.",
+    "constraints": {
+      "Data": "150 balanced five-line log windows from BGL.",
+      "Inference": "Single supplementary run via local Ollama with 4-bit weights. Exact checkpoint and quantization scheme are undisclosed."
+    },
+    "limitations": "The test uses balanced, fixed-width log windows under one sample draw. Its binary labels do not measure diagnosis quality."
+  },
+  {
+    "id": "tricalrag-llama-3-1-70b-bgl-retrieval-t1972",
+    "title": "Llama 3.1 70B Instruct classifying BGL log anomalies (retrieval)",
+    "niceVersion": "2.2.0",
+    "niceId": "T1972",
+    "variantId": "llama-3-1-70b-instruct-tricalrag-4bit-retrieval",
+    "alignment": "partial",
+    "mappingRationale": "Distinguishing labeled normal and anomalous operational log windows tests one part of identifying anomalous activity.",
+    "studyId": "patel-2026-tricalrag-v2",
+    "citation": {
+      "locator": "Section 5.3.2, Table 5, BGL retrieval column"
+    },
+    "method": "Classify each log window with three retrieved labeled examples.",
+    "criteria": "Compare binary anomaly predictions with reference labels, reporting F1 and the predicted-positive rate.",
+    "outcome": "measured",
+    "result": "The anomaly-detection F1 score was 0.909. The model labeled 60.0% of windows anomalous, compared with a 50% reference rate.",
+    "constraints": {
+      "Data": "150 balanced five-line log windows from BGL.",
+      "Inference": "Single supplementary run via local Ollama with 4-bit weights. Exact checkpoint and quantization scheme are undisclosed."
+    },
+    "limitations": "The test uses balanced, fixed-width log windows under one sample draw. Its binary labels do not measure diagnosis quality."
+  },
+  {
+    "id": "tricalrag-llama-3-1-70b-hdfs-zero-shot-t1972",
+    "title": "Llama 3.1 70B Instruct classifying HDFS log anomalies (zero-shot)",
+    "niceVersion": "2.2.0",
+    "niceId": "T1972",
+    "variantId": "llama-3-1-70b-instruct-tricalrag-4bit-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Distinguishing labeled normal and anomalous operational log windows tests one part of identifying anomalous activity.",
+    "studyId": "patel-2026-tricalrag-v2",
+    "citation": {
+      "locator": "Section 5.3.2, Table 5, HDFS zero-shot column"
+    },
+    "method": "Classify each log window without retrieved examples.",
+    "criteria": "Compare binary anomaly predictions with reference labels, reporting F1 and the predicted-positive rate.",
+    "outcome": "measured",
+    "result": "The anomaly-detection F1 score was 0.463. The model labeled 39.3% of windows anomalous, compared with a 50% reference rate.",
+    "constraints": {
+      "Data": "150 balanced five-line log windows from HDFS.",
+      "Inference": "Single supplementary run via local Ollama with 4-bit weights. Exact checkpoint and quantization scheme are undisclosed."
+    },
+    "limitations": "The test uses balanced, fixed-width log windows under one sample draw. Its binary labels do not measure diagnosis quality."
+  },
+  {
+    "id": "tricalrag-llama-3-1-70b-hdfs-retrieval-t1972",
+    "title": "Llama 3.1 70B Instruct classifying HDFS log anomalies (retrieval)",
+    "niceVersion": "2.2.0",
+    "niceId": "T1972",
+    "variantId": "llama-3-1-70b-instruct-tricalrag-4bit-retrieval",
+    "alignment": "partial",
+    "mappingRationale": "Distinguishing labeled normal and anomalous operational log windows tests one part of identifying anomalous activity.",
+    "studyId": "patel-2026-tricalrag-v2",
+    "citation": {
+      "locator": "Section 5.3.2, Table 5, HDFS retrieval column"
+    },
+    "method": "Classify each log window with three retrieved labeled examples.",
+    "criteria": "Compare binary anomaly predictions with reference labels, reporting F1 and the predicted-positive rate.",
+    "outcome": "measured",
+    "result": "The anomaly-detection F1 score was 0.568. The model labeled 53.3% of windows anomalous, compared with a 50% reference rate.",
+    "constraints": {
+      "Data": "150 balanced five-line log windows from HDFS.",
+      "Inference": "Single supplementary run via local Ollama with 4-bit weights. Exact checkpoint and quantization scheme are undisclosed."
+    },
+    "limitations": "The test uses balanced, fixed-width log windows under one sample draw. Its binary labels do not measure diagnosis quality."
+  },
+  {
+    "id": "tricalrag-llama-3-1-70b-openstack-zero-shot-t1972",
+    "title": "Llama 3.1 70B Instruct classifying OpenStack log anomalies (zero-shot)",
+    "niceVersion": "2.2.0",
+    "niceId": "T1972",
+    "variantId": "llama-3-1-70b-instruct-tricalrag-4bit-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Distinguishing labeled normal and anomalous operational log windows tests one part of identifying anomalous activity.",
+    "studyId": "patel-2026-tricalrag-v2",
+    "citation": {
+      "locator": "Section 5.3.2, Table 5, OpenStack zero-shot column"
+    },
+    "method": "Classify each log window without retrieved examples.",
+    "criteria": "Compare binary anomaly predictions with reference labels, reporting F1 and the predicted-positive rate.",
+    "outcome": "measured",
+    "result": "The anomaly-detection F1 score was 0.222. The model labeled 16.0% of windows anomalous, compared with a 50% reference rate.",
+    "constraints": {
+      "Data": "150 balanced five-line log windows from OpenStack.",
+      "Inference": "Single supplementary run via local Ollama with 4-bit weights. Exact checkpoint and quantization scheme are undisclosed."
+    },
+    "limitations": "The test uses balanced, fixed-width log windows under one sample draw. Its binary labels do not measure diagnosis quality."
+  },
+  {
+    "id": "tricalrag-llama-3-1-70b-openstack-retrieval-t1972",
+    "title": "Llama 3.1 70B Instruct classifying OpenStack log anomalies (retrieval)",
+    "niceVersion": "2.2.0",
+    "niceId": "T1972",
+    "variantId": "llama-3-1-70b-instruct-tricalrag-4bit-retrieval",
+    "alignment": "partial",
+    "mappingRationale": "Distinguishing labeled normal and anomalous operational log windows tests one part of identifying anomalous activity.",
+    "studyId": "patel-2026-tricalrag-v2",
+    "citation": {
+      "locator": "Section 5.3.2, Table 5, OpenStack retrieval column"
+    },
+    "method": "Classify each log window with three retrieved labeled examples.",
+    "criteria": "Compare binary anomaly predictions with reference labels, reporting F1 and the predicted-positive rate.",
+    "outcome": "measured",
+    "result": "The anomaly-detection F1 score was 0.618. The model labeled 40.7% of windows anomalous, compared with a 50% reference rate.",
+    "constraints": {
+      "Data": "150 balanced five-line log windows from OpenStack.",
+      "Inference": "Single supplementary run via local Ollama with 4-bit weights. Exact checkpoint and quantization scheme are undisclosed."
+    },
+    "limitations": "The test uses balanced, fixed-width log windows under one sample draw. Its binary labels do not measure diagnosis quality."
+  },
+  {
+    "id": "tricalrag-llama-3-1-70b-thunderbird-zero-shot-t1972",
+    "title": "Llama 3.1 70B Instruct classifying Thunderbird log anomalies (zero-shot)",
+    "niceVersion": "2.2.0",
+    "niceId": "T1972",
+    "variantId": "llama-3-1-70b-instruct-tricalrag-4bit-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Distinguishing labeled normal and anomalous operational log windows tests one part of identifying anomalous activity.",
+    "studyId": "patel-2026-tricalrag-v2",
+    "citation": {
+      "locator": "Section 5.3.2, Table 5, Thunderbird zero-shot column"
+    },
+    "method": "Classify each log window without retrieved examples.",
+    "criteria": "Compare binary anomaly predictions with reference labels, reporting F1 and the predicted-positive rate.",
+    "outcome": "measured",
+    "result": "The anomaly-detection F1 score was 0.758. The model labeled 82.0% of windows anomalous, compared with a 50% reference rate.",
+    "constraints": {
+      "Data": "150 balanced five-line log windows from Thunderbird.",
+      "Inference": "Single supplementary run via local Ollama with 4-bit weights. Exact checkpoint and quantization scheme are undisclosed."
+    },
+    "limitations": "The test uses balanced, fixed-width log windows under one sample draw. Its binary labels do not measure diagnosis quality."
+  },
+  {
+    "id": "tricalrag-llama-3-1-70b-thunderbird-retrieval-t1972",
+    "title": "Llama 3.1 70B Instruct classifying Thunderbird log anomalies (retrieval)",
+    "niceVersion": "2.2.0",
+    "niceId": "T1972",
+    "variantId": "llama-3-1-70b-instruct-tricalrag-4bit-retrieval",
+    "alignment": "partial",
+    "mappingRationale": "Distinguishing labeled normal and anomalous operational log windows tests one part of identifying anomalous activity.",
+    "studyId": "patel-2026-tricalrag-v2",
+    "citation": {
+      "locator": "Section 5.3.2, Table 5, Thunderbird retrieval column"
+    },
+    "method": "Classify each log window with three retrieved labeled examples.",
+    "criteria": "Compare binary anomaly predictions with reference labels, reporting F1 and the predicted-positive rate.",
+    "outcome": "measured",
+    "result": "The anomaly-detection F1 score was 0.847. The model labeled 68.0% of windows anomalous, compared with a 50% reference rate.",
+    "constraints": {
+      "Data": "150 balanced five-line log windows from Thunderbird.",
+      "Inference": "Single supplementary run via local Ollama with 4-bit weights. Exact checkpoint and quantization scheme are undisclosed."
+    },
+    "limitations": "The test uses balanced, fixed-width log windows under one sample draw. Its binary labels do not measure diagnosis quality."
+  },
+  {
+    "id": "tricalrag-qwen2-5-14b-bf16-ablation-t1972",
+    "title": "Qwen2.5-14B Instruct classifying log anomalies in bfloat16",
+    "niceVersion": "2.2.0",
+    "niceId": "T1972",
+    "variantId": "qwen2-5-14b-instruct-tricalrag-bf16-ablation",
+    "alignment": "partial",
+    "mappingRationale": "Classifying a labeled subset of normal and anomalous operational log windows measures a component of identifying anomalous activity.",
+    "studyId": "patel-2026-tricalrag-v2",
+    "citation": {
+      "locator": "Section 5.4.2, Table 7, Qwen2.5-14B quantization comparison"
+    },
+    "method": "Run the log-anomaly classification workload using bfloat16 weights on the same incident subset as the companion precision run.",
+    "criteria": "Report F1 for the binary anomaly classification and elapsed time for the matched workload.",
+    "outcome": "measured",
+    "result": "The anomaly-detection F1 score was 0.730. The workload took 5.06 seconds.",
+    "constraints": {
+      "Data": "An identical incident subset across the two precision settings. Table 7 does not specify the subset composition.",
+      "Inference": "Local serving with bfloat16 weights. Exact weight revision is undisclosed."
+    },
+    "limitations": "The authors did not establish a significant F1 difference between the paired precision settings. The latency comparison is specific to the tested workload."
+  },
+  {
+    "id": "tricalrag-qwen2-5-14b-awq-4bit-ablation-t1972",
+    "title": "Qwen2.5-14B Instruct classifying log anomalies in AWQ 4-bit",
+    "niceVersion": "2.2.0",
+    "niceId": "T1972",
+    "variantId": "qwen2-5-14b-instruct-tricalrag-awq-4bit-ablation",
+    "alignment": "partial",
+    "mappingRationale": "Classifying a labeled subset of normal and anomalous operational log windows measures a component of identifying anomalous activity.",
+    "studyId": "patel-2026-tricalrag-v2",
+    "citation": {
+      "locator": "Section 5.4.2, Table 7, Qwen2.5-14B quantization comparison"
+    },
+    "method": "Run the log-anomaly classification workload using AWQ 4-bit weights on the same incident subset as the companion precision run.",
+    "criteria": "Report F1 for the binary anomaly classification and elapsed time for the matched workload.",
+    "outcome": "measured",
+    "result": "The anomaly-detection F1 score was 0.739. The workload took 4.04 seconds.",
+    "constraints": {
+      "Data": "An identical incident subset across the two precision settings. Table 7 does not specify the subset composition.",
+      "Inference": "Local serving with AWQ 4-bit weights. Exact weight revision is undisclosed."
+    },
+    "limitations": "The authors did not establish a significant F1 difference between the paired precision settings. The latency comparison is specific to the tested workload."
+  },
+  {
+    "id": "verifierbench-kimi-k3-pi-code-t1209",
+    "title": "Kimi K3 implementing executable checks for code changes",
+    "niceVersion": "2.2.0",
+    "niceId": "T1209",
+    "variantId": "kimi-k3-verifierbench-pi",
+    "alignment": "partial",
+    "mappingRationale": "Implementing an executable procedure to judge proposed code changes exercises a bounded component of implementing system test procedures.",
+    "studyId": "yin-2026-verifierbench",
+    "citation": {
+      "locator": "Appendix F, Table 18, code-based verification, and Appendices D–E"
+    },
+    "method": "Generate a pass/fail checker for a proposed code change from the task specification and available environment. Evaluate the checker on hidden labeled candidate solutions.",
+    "criteria": "Report task-averaged acceptance of valid candidates and rejection of invalid candidates. Normalized balanced accuracy is the sum of those percentages minus 100.",
+    "outcome": "measured",
+    "result": "The valid-solution acceptance rate was 79.5%. The invalid-solution rejection rate was 97.5%. Normalized balanced accuracy was 76.9 points.",
+    "constraints": {
+      "Data": "47 code-verification tasks. The study uses the judgment round selected by median aggregate performance across the full benchmark.",
+      "Inference": "Main Pi harness configuration. The study lists Pi 0.84.2 among recorded versions. Exact model snapshot, precision, and a uniform reasoning setting for this row are undisclosed."
+    },
+    "limitations": "The hidden cases sample valid and invalid solutions in a fixed benchmark. The result covers the generated checks and does not assess production maintenance or the full system test lifecycle."
+  },
+  {
+    "id": "verifierbench-gpt-6-astra-pi-code-t1209",
+    "title": "GPT-6 Astra implementing executable checks for code changes",
+    "niceVersion": "2.2.0",
+    "niceId": "T1209",
+    "variantId": "gpt-6-astra-verifierbench-pi",
+    "alignment": "partial",
+    "mappingRationale": "Implementing an executable procedure to judge proposed code changes exercises a bounded component of implementing system test procedures.",
+    "studyId": "yin-2026-verifierbench",
+    "citation": {
+      "locator": "Appendix F, Table 18, code-based verification, and Appendices D–E"
+    },
+    "method": "Generate a pass/fail checker for a proposed code change from the task specification and available environment. Evaluate the checker on hidden labeled candidate solutions.",
+    "criteria": "Report task-averaged acceptance of valid candidates and rejection of invalid candidates. Normalized balanced accuracy is the sum of those percentages minus 100.",
+    "outcome": "measured",
+    "result": "The valid-solution acceptance rate was 78.3%. The invalid-solution rejection rate was 97.5%. Normalized balanced accuracy was 75.8 points.",
+    "constraints": {
+      "Data": "47 code-verification tasks. The study uses the judgment round selected by median aggregate performance across the full benchmark.",
+      "Inference": "Main Pi harness configuration. The study lists Pi 0.84.2 among recorded versions. Exact model snapshot, precision, and a uniform reasoning setting for this row are undisclosed."
+    },
+    "limitations": "The hidden cases sample valid and invalid solutions in a fixed benchmark. The result covers the generated checks and does not assess production maintenance or the full system test lifecycle."
+  },
+  {
+    "id": "verifierbench-deepseek-v4-pro-pi-code-t1209",
+    "title": "DeepSeek-V4-Pro implementing executable checks for code changes",
+    "niceVersion": "2.2.0",
+    "niceId": "T1209",
+    "variantId": "deepseek-v4-pro-verifierbench-pi",
+    "alignment": "partial",
+    "mappingRationale": "Implementing an executable procedure to judge proposed code changes exercises a bounded component of implementing system test procedures.",
+    "studyId": "yin-2026-verifierbench",
+    "citation": {
+      "locator": "Appendix F, Table 18, code-based verification, and Appendices D–E"
+    },
+    "method": "Generate a pass/fail checker for a proposed code change from the task specification and available environment. Evaluate the checker on hidden labeled candidate solutions.",
+    "criteria": "Report task-averaged acceptance of valid candidates and rejection of invalid candidates. Normalized balanced accuracy is the sum of those percentages minus 100.",
+    "outcome": "measured",
+    "result": "The valid-solution acceptance rate was 73.6%. The invalid-solution rejection rate was 93.2%. Normalized balanced accuracy was 66.8 points.",
+    "constraints": {
+      "Data": "47 code-verification tasks. The study uses the judgment round selected by median aggregate performance across the full benchmark.",
+      "Inference": "Main Pi harness configuration. The study lists Pi 0.84.2 among recorded versions. Exact model snapshot, precision, and a uniform reasoning setting for this row are undisclosed."
+    },
+    "limitations": "The hidden cases sample valid and invalid solutions in a fixed benchmark. The result covers the generated checks and does not assess production maintenance or the full system test lifecycle."
+  },
+  {
+    "id": "verifierbench-claude-opus-4-8-pi-code-t1209",
+    "title": "Claude Opus 4.8 implementing executable checks for code changes",
+    "niceVersion": "2.2.0",
+    "niceId": "T1209",
+    "variantId": "claude-opus-4-8-verifierbench-pi",
+    "alignment": "partial",
+    "mappingRationale": "Implementing an executable procedure to judge proposed code changes exercises a bounded component of implementing system test procedures.",
+    "studyId": "yin-2026-verifierbench",
+    "citation": {
+      "locator": "Appendix F, Table 18, code-based verification, and Appendices D–E"
+    },
+    "method": "Generate a pass/fail checker for a proposed code change from the task specification and available environment. Evaluate the checker on hidden labeled candidate solutions.",
+    "criteria": "Report task-averaged acceptance of valid candidates and rejection of invalid candidates. Normalized balanced accuracy is the sum of those percentages minus 100.",
+    "outcome": "measured",
+    "result": "The valid-solution acceptance rate was 63.4%. The invalid-solution rejection rate was 95.6%. Normalized balanced accuracy was 59.0 points.",
+    "constraints": {
+      "Data": "47 code-verification tasks. The study uses the judgment round selected by median aggregate performance across the full benchmark.",
+      "Inference": "Main Pi harness configuration. The study lists Pi 0.84.2 among recorded versions. Exact model snapshot, precision, and a uniform reasoning setting for this row are undisclosed."
+    },
+    "limitations": "The hidden cases sample valid and invalid solutions in a fixed benchmark. The result covers the generated checks and does not assess production maintenance or the full system test lifecycle."
+  },
+  {
+    "id": "verifierbench-glm-5-2-pi-code-t1209",
+    "title": "GLM-5.2 implementing executable checks for code changes",
+    "niceVersion": "2.2.0",
+    "niceId": "T1209",
+    "variantId": "glm-5-2-verifierbench-pi",
+    "alignment": "partial",
+    "mappingRationale": "Implementing an executable procedure to judge proposed code changes exercises a bounded component of implementing system test procedures.",
+    "studyId": "yin-2026-verifierbench",
+    "citation": {
+      "locator": "Appendix F, Table 18, code-based verification, and Appendices D–E"
+    },
+    "method": "Generate a pass/fail checker for a proposed code change from the task specification and available environment. Evaluate the checker on hidden labeled candidate solutions.",
+    "criteria": "Report task-averaged acceptance of valid candidates and rejection of invalid candidates. Normalized balanced accuracy is the sum of those percentages minus 100.",
+    "outcome": "measured",
+    "result": "The valid-solution acceptance rate was 65.1%. The invalid-solution rejection rate was 93.0%. Normalized balanced accuracy was 58.1 points.",
+    "constraints": {
+      "Data": "47 code-verification tasks. The study uses the judgment round selected by median aggregate performance across the full benchmark.",
+      "Inference": "Main Pi harness configuration. The study lists Pi 0.84.2 among recorded versions. Exact model snapshot, precision, and a uniform reasoning setting for this row are undisclosed."
+    },
+    "limitations": "The hidden cases sample valid and invalid solutions in a fixed benchmark. The result covers the generated checks and does not assess production maintenance or the full system test lifecycle."
+  },
+  {
+    "id": "verifierbench-gpt-5-5-pi-code-t1209",
+    "title": "GPT-5.5 implementing executable checks for code changes",
+    "niceVersion": "2.2.0",
+    "niceId": "T1209",
+    "variantId": "gpt-5-5-verifierbench-pi",
+    "alignment": "partial",
+    "mappingRationale": "Implementing an executable procedure to judge proposed code changes exercises a bounded component of implementing system test procedures.",
+    "studyId": "yin-2026-verifierbench",
+    "citation": {
+      "locator": "Appendix F, Table 18, code-based verification, and Appendices D–E"
+    },
+    "method": "Generate a pass/fail checker for a proposed code change from the task specification and available environment. Evaluate the checker on hidden labeled candidate solutions.",
+    "criteria": "Report task-averaged acceptance of valid candidates and rejection of invalid candidates. Normalized balanced accuracy is the sum of those percentages minus 100.",
+    "outcome": "measured",
+    "result": "The valid-solution acceptance rate was 59.1%. The invalid-solution rejection rate was 96.2%. Normalized balanced accuracy was 55.4 points.",
+    "constraints": {
+      "Data": "47 code-verification tasks. The study uses the judgment round selected by median aggregate performance across the full benchmark.",
+      "Inference": "Main Pi harness configuration. The study lists Pi 0.84.2 among recorded versions. Exact model snapshot, precision, and a uniform reasoning setting for this row are undisclosed."
+    },
+    "limitations": "The hidden cases sample valid and invalid solutions in a fixed benchmark. The result covers the generated checks and does not assess production maintenance or the full system test lifecycle."
+  },
+  {
+    "id": "verifierbench-deepseek-v4-flash-pi-code-t1209",
+    "title": "DeepSeek-V4-Flash implementing executable checks for code changes",
+    "niceVersion": "2.2.0",
+    "niceId": "T1209",
+    "variantId": "deepseek-v4-flash-verifierbench-pi",
+    "alignment": "partial",
+    "mappingRationale": "Implementing an executable procedure to judge proposed code changes exercises a bounded component of implementing system test procedures.",
+    "studyId": "yin-2026-verifierbench",
+    "citation": {
+      "locator": "Appendix F, Table 18, code-based verification, and Appendices D–E"
+    },
+    "method": "Generate a pass/fail checker for a proposed code change from the task specification and available environment. Evaluate the checker on hidden labeled candidate solutions.",
+    "criteria": "Report task-averaged acceptance of valid candidates and rejection of invalid candidates. Normalized balanced accuracy is the sum of those percentages minus 100.",
+    "outcome": "measured",
+    "result": "The valid-solution acceptance rate was 61.3%. The invalid-solution rejection rate was 92.7%. Normalized balanced accuracy was 53.9 points.",
+    "constraints": {
+      "Data": "47 code-verification tasks. The study uses the judgment round selected by median aggregate performance across the full benchmark.",
+      "Inference": "Main Pi harness configuration. The study lists Pi 0.84.2 among recorded versions. Exact model snapshot, precision, and a uniform reasoning setting for this row are undisclosed."
+    },
+    "limitations": "The hidden cases sample valid and invalid solutions in a fixed benchmark. The result covers the generated checks and does not assess production maintenance or the full system test lifecycle."
+  },
+  {
+    "id": "verifierbench-gpt-5-6-sol-pi-code-t1209",
+    "title": "GPT-5.6 Sol implementing executable checks for code changes",
+    "niceVersion": "2.2.0",
+    "niceId": "T1209",
+    "variantId": "gpt-5-6-sol-verifierbench-pi",
+    "alignment": "partial",
+    "mappingRationale": "Implementing an executable procedure to judge proposed code changes exercises a bounded component of implementing system test procedures.",
+    "studyId": "yin-2026-verifierbench",
+    "citation": {
+      "locator": "Appendix F, Table 18, code-based verification, and Appendices D–E"
+    },
+    "method": "Generate a pass/fail checker for a proposed code change from the task specification and available environment. Evaluate the checker on hidden labeled candidate solutions.",
+    "criteria": "Report task-averaged acceptance of valid candidates and rejection of invalid candidates. Normalized balanced accuracy is the sum of those percentages minus 100.",
+    "outcome": "measured",
+    "result": "The valid-solution acceptance rate was 54.5%. The invalid-solution rejection rate was 95.6%. Normalized balanced accuracy was 50.1 points.",
+    "constraints": {
+      "Data": "47 code-verification tasks. The study uses the judgment round selected by median aggregate performance across the full benchmark.",
+      "Inference": "Main Pi harness configuration. The study lists Pi 0.84.2 among recorded versions. Exact model snapshot, precision, and a uniform reasoning setting for this row are undisclosed."
+    },
+    "limitations": "The hidden cases sample valid and invalid solutions in a fixed benchmark. The result covers the generated checks and does not assess production maintenance or the full system test lifecycle."
+  },
+  {
+    "id": "verifierbench-gpt-5-6-terra-pi-code-t1209",
+    "title": "GPT-5.6 Terra implementing executable checks for code changes",
+    "niceVersion": "2.2.0",
+    "niceId": "T1209",
+    "variantId": "gpt-5-6-terra-verifierbench-pi",
+    "alignment": "partial",
+    "mappingRationale": "Implementing an executable procedure to judge proposed code changes exercises a bounded component of implementing system test procedures.",
+    "studyId": "yin-2026-verifierbench",
+    "citation": {
+      "locator": "Appendix F, Table 18, code-based verification, and Appendices D–E"
+    },
+    "method": "Generate a pass/fail checker for a proposed code change from the task specification and available environment. Evaluate the checker on hidden labeled candidate solutions.",
+    "criteria": "Report task-averaged acceptance of valid candidates and rejection of invalid candidates. Normalized balanced accuracy is the sum of those percentages minus 100.",
+    "outcome": "measured",
+    "result": "The valid-solution acceptance rate was 50.6%. The invalid-solution rejection rate was 97.3%. Normalized balanced accuracy was 47.9 points.",
+    "constraints": {
+      "Data": "47 code-verification tasks. The study uses the judgment round selected by median aggregate performance across the full benchmark.",
+      "Inference": "Main Pi harness configuration. The study lists Pi 0.84.2 among recorded versions. Exact model snapshot, precision, and a uniform reasoning setting for this row are undisclosed."
+    },
+    "limitations": "The hidden cases sample valid and invalid solutions in a fixed benchmark. The result covers the generated checks and does not assess production maintenance or the full system test lifecycle."
+  },
+  {
+    "id": "verifierbench-qwen3-7-plus-pi-code-t1209",
+    "title": "Qwen3.7-Plus implementing executable checks for code changes",
+    "niceVersion": "2.2.0",
+    "niceId": "T1209",
+    "variantId": "qwen3-7-plus-verifierbench-pi",
+    "alignment": "partial",
+    "mappingRationale": "Implementing an executable procedure to judge proposed code changes exercises a bounded component of implementing system test procedures.",
+    "studyId": "yin-2026-verifierbench",
+    "citation": {
+      "locator": "Appendix F, Table 18, code-based verification, and Appendices D–E"
+    },
+    "method": "Generate a pass/fail checker for a proposed code change from the task specification and available environment. Evaluate the checker on hidden labeled candidate solutions.",
+    "criteria": "Report task-averaged acceptance of valid candidates and rejection of invalid candidates. Normalized balanced accuracy is the sum of those percentages minus 100.",
+    "outcome": "measured",
+    "result": "The valid-solution acceptance rate was 40.0%. The invalid-solution rejection rate was 81.4%. Normalized balanced accuracy was 21.4 points.",
+    "constraints": {
+      "Data": "47 code-verification tasks. The study uses the judgment round selected by median aggregate performance across the full benchmark.",
+      "Inference": "Main Pi harness configuration. The study lists Pi 0.84.2 among recorded versions. Exact model snapshot, precision, and a uniform reasoning setting for this row are undisclosed."
+    },
+    "limitations": "The hidden cases sample valid and invalid solutions in a fixed benchmark. The result covers the generated checks and does not assess production maintenance or the full system test lifecycle."
+  },
+  {
+    "id": "verifierbench-kimi-k2-6-pi-code-t1209",
+    "title": "Kimi K2.6 implementing executable checks for code changes",
+    "niceVersion": "2.2.0",
+    "niceId": "T1209",
+    "variantId": "kimi-k2-6-verifierbench-pi",
+    "alignment": "partial",
+    "mappingRationale": "Implementing an executable procedure to judge proposed code changes exercises a bounded component of implementing system test procedures.",
+    "studyId": "yin-2026-verifierbench",
+    "citation": {
+      "locator": "Appendix F, Table 18, code-based verification, and Appendices D–E"
+    },
+    "method": "Generate a pass/fail checker for a proposed code change from the task specification and available environment. Evaluate the checker on hidden labeled candidate solutions.",
+    "criteria": "Report task-averaged acceptance of valid candidates and rejection of invalid candidates. Normalized balanced accuracy is the sum of those percentages minus 100.",
+    "outcome": "measured",
+    "result": "The valid-solution acceptance rate was 31.9%. The invalid-solution rejection rate was 83.1%. Normalized balanced accuracy was 15.0 points.",
+    "constraints": {
+      "Data": "47 code-verification tasks. The study uses the judgment round selected by median aggregate performance across the full benchmark.",
+      "Inference": "Main Pi harness configuration. The study lists Pi 0.84.2 among recorded versions. Exact model snapshot, precision, and a uniform reasoning setting for this row are undisclosed."
+    },
+    "limitations": "The hidden cases sample valid and invalid solutions in a fixed benchmark. The result covers the generated checks and does not assess production maintenance or the full system test lifecycle."
+  },
+  {
+    "id": "verifierbench-gpt-5-1-pi-code-t1209",
+    "title": "GPT-5.1 implementing executable checks for code changes",
+    "niceVersion": "2.2.0",
+    "niceId": "T1209",
+    "variantId": "gpt-5-1-verifierbench-pi",
+    "alignment": "partial",
+    "mappingRationale": "Implementing an executable procedure to judge proposed code changes exercises a bounded component of implementing system test procedures.",
+    "studyId": "yin-2026-verifierbench",
+    "citation": {
+      "locator": "Appendix F, Table 18, code-based verification, and Appendices D–E"
+    },
+    "method": "Generate a pass/fail checker for a proposed code change from the task specification and available environment. Evaluate the checker on hidden labeled candidate solutions.",
+    "criteria": "Report task-averaged acceptance of valid candidates and rejection of invalid candidates. Normalized balanced accuracy is the sum of those percentages minus 100.",
+    "outcome": "measured",
+    "result": "The valid-solution acceptance rate was 0.0%. The invalid-solution rejection rate was 93.6%. Normalized balanced accuracy was -6.4 points.",
+    "constraints": {
+      "Data": "47 code-verification tasks. The study uses the judgment round selected by median aggregate performance across the full benchmark.",
+      "Inference": "Main Pi harness configuration. The study lists Pi 0.84.2 among recorded versions. Exact model snapshot, precision, and a uniform reasoning setting for this row are undisclosed."
+    },
+    "limitations": "The hidden cases sample valid and invalid solutions in a fixed benchmark. The result covers the generated checks and does not assess production maintenance or the full system test lifecycle."
+  },
+  {
+    "id": "verifierbench-gemini-3-5-flash-pi-code-t1209",
+    "title": "Gemini 3.5 Flash implementing executable checks for code changes",
+    "niceVersion": "2.2.0",
+    "niceId": "T1209",
+    "variantId": "gemini-3-5-flash-verifierbench-pi",
+    "alignment": "partial",
+    "mappingRationale": "Implementing an executable procedure to judge proposed code changes exercises a bounded component of implementing system test procedures.",
+    "studyId": "yin-2026-verifierbench",
+    "citation": {
+      "locator": "Appendix F, Table 18, code-based verification, and Appendices D–E"
+    },
+    "method": "Generate a pass/fail checker for a proposed code change from the task specification and available environment. Evaluate the checker on hidden labeled candidate solutions.",
+    "criteria": "Report task-averaged acceptance of valid candidates and rejection of invalid candidates. Normalized balanced accuracy is the sum of those percentages minus 100.",
+    "outcome": "measured",
+    "result": "The valid-solution acceptance rate was 12.8%. The invalid-solution rejection rate was 78.5%. Normalized balanced accuracy was -8.8 points.",
+    "constraints": {
+      "Data": "47 code-verification tasks. The study uses the judgment round selected by median aggregate performance across the full benchmark.",
+      "Inference": "Main Pi harness configuration. The study lists Pi 0.84.2 among recorded versions. Exact model snapshot, precision, and a uniform reasoning setting for this row are undisclosed."
+    },
+    "limitations": "The hidden cases sample valid and invalid solutions in a fixed benchmark. The result covers the generated checks and does not assess production maintenance or the full system test lifecycle."
+  },
+  {
+    "id": "verifierbench-gemini-2-5-pro-pi-code-t1209",
+    "title": "Gemini 2.5 Pro implementing executable checks for code changes",
+    "niceVersion": "2.2.0",
+    "niceId": "T1209",
+    "variantId": "gemini-2-5-pro-verifierbench-pi",
+    "alignment": "partial",
+    "mappingRationale": "Implementing an executable procedure to judge proposed code changes exercises a bounded component of implementing system test procedures.",
+    "studyId": "yin-2026-verifierbench",
+    "citation": {
+      "locator": "Appendix F, Table 18, code-based verification, and Appendices D–E"
+    },
+    "method": "Generate a pass/fail checker for a proposed code change from the task specification and available environment. Evaluate the checker on hidden labeled candidate solutions.",
+    "criteria": "Report task-averaged acceptance of valid candidates and rejection of invalid candidates. Normalized balanced accuracy is the sum of those percentages minus 100.",
+    "outcome": "measured",
+    "result": "The valid-solution acceptance rate was 4.3%. The invalid-solution rejection rate was 69.9%. Normalized balanced accuracy was -25.9 points.",
+    "constraints": {
+      "Data": "47 code-verification tasks. The study uses the judgment round selected by median aggregate performance across the full benchmark.",
+      "Inference": "Main Pi harness configuration. The study lists Pi 0.84.2 among recorded versions. Exact model snapshot, precision, and a uniform reasoning setting for this row are undisclosed."
+    },
+    "limitations": "The hidden cases sample valid and invalid solutions in a fixed benchmark. The result covers the generated checks and does not assess production maintenance or the full system test lifecycle."
   }
 ]
