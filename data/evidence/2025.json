@@ -27851,5 +27851,281 @@
       "Scope": "LogHub-2.0 HDFS (11.2 million messages) and BGL (4.6 million messages)."
     },
     "limitations": "Runtime is specific to these datasets, hardware and API access. This experiment measures processing cost independently of template accuracy."
+  },
+  {
+    "id": "ael-log-parser-librelog25-ael-s0866",
+    "title": "AEL on full-size LogHub-2.0",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "ael-log-parser-librelog25-ael",
+    "alignment": "partial",
+    "mappingRationale": "Grouping and extracting variable fields prepares logs for further investigation and covers one part of log file analysis.",
+    "studyId": "ma-et-al-2025-librelog-icse",
+    "citation": {
+      "locator": "Tables I–II, Average accuracy and Total runtime, and §IV. Runtime cross-check in results/AEL.csv in the authors’ artifact.",
+      "url": "https://zeyang919.github.io/paper/LibreLog.pdf#page=7"
+    },
+    "method": "The authors ran the named parser, compared its templates against the benchmark references, and timed parsing on the common study host.",
+    "criteria": "Grouping accuracy (GA) counts messages assigned to the correct reference template group. Parsing accuracy (PA) counts messages whose static text and variable fields match the reference. Where shown, runtime is elapsed processing time. The study specified no passing cutoff.",
+    "outcome": "measured",
+    "result": "Mean GA 0.8559 and PA 0.4418. Total parsing time 17.66 hours. The authors stopped the Spark run after ten days and excluded it from the accuracy and completed-time totals.",
+    "constraints": {
+      "Configuration": "AEL with the study baseline defaults. Study host: Ubuntu, NVIDIA Tesla A100, AMD EPYC 7763 64-core CPU and 256 GB RAM.",
+      "Scope": "13 completed public LogHub-2.0 systems with 34,341,503 messages. Spark was attempted as a 14th system."
+    },
+    "limitations": "The benchmark reports structural parsing performance for open-source system logs. Timing depends on the benchmark host. The exact implementation revision was unspecified. The released AEL CSV sums to 3.67 hours for the same 13 systems. This finding follows the 17.66 hours in Table II."
+  },
+  {
+    "id": "drain-log-parser-librelog25-drain-s0866",
+    "title": "Drain on full-size LogHub-2.0",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "drain-log-parser-librelog25-drain",
+    "alignment": "partial",
+    "mappingRationale": "Grouping and extracting variable fields prepares logs for further investigation and covers one part of log file analysis.",
+    "studyId": "ma-et-al-2025-librelog-icse",
+    "citation": {
+      "locator": "Tables I–II, Average accuracy and Total runtime, and §IV",
+      "url": "https://zeyang919.github.io/paper/LibreLog.pdf#page=7"
+    },
+    "method": "The authors ran the named parser, compared its templates against the benchmark references, and timed parsing on the common study host.",
+    "criteria": "Grouping accuracy (GA) counts messages assigned to the correct reference template group. Parsing accuracy (PA) counts messages whose static text and variable fields match the reference. Where shown, runtime is elapsed processing time. The study specified no passing cutoff.",
+    "outcome": "measured",
+    "result": "Mean GA 0.8432 and PA 0.4681. Total parsing time 1.60 hours.",
+    "constraints": {
+      "Configuration": "Drain with the study baseline defaults. Study host: Ubuntu, NVIDIA Tesla A100, AMD EPYC 7763 64-core CPU and 256 GB RAM.",
+      "Scope": "50,416,620 messages across 14 public LogHub-2.0 systems."
+    },
+    "limitations": "The benchmark reports structural parsing performance for open-source system logs. Timing depends on the benchmark host. The exact implementation revision was unspecified."
+  },
+  {
+    "id": "llama-3-8b-instruct-librelog25-lilac-s0866",
+    "title": "LILAC with Llama 3 8B Instruct on full-size LogHub-2.0",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "llama-3-8b-instruct-librelog25-lilac",
+    "alignment": "partial",
+    "mappingRationale": "Grouping and extracting variable fields prepares logs for further investigation and covers one part of log file analysis.",
+    "studyId": "ma-et-al-2025-librelog-icse",
+    "citation": {
+      "locator": "Tables I–II, Average accuracy and Total runtime, and §IV. CSV cross-check in results/LILAC.csv in the authors' artifact.",
+      "url": "https://zeyang919.github.io/paper/LibreLog.pdf#page=7"
+    },
+    "method": "The authors ran the named parser, compared its templates against the benchmark references, and timed parsing on the common study host.",
+    "criteria": "Grouping accuracy (GA) counts messages assigned to the correct reference template group. Parsing accuracy (PA) counts messages whose static text and variable fields match the reference. Where shown, runtime is elapsed processing time. The study specified no passing cutoff.",
+    "outcome": "measured",
+    "result": "Mean GA 0.8289 and PA 0.6783. Total parsing time 16.38 hours.",
+    "constraints": {
+      "Configuration": "LILAC with labeled demonstrations following its paper. Authors replaced its original ChatGPT backbone with the same Llama checkpoint used by LibreLog. Study host: Ubuntu, NVIDIA Tesla A100, AMD EPYC 7763 64-core CPU and 256 GB RAM.",
+      "Scope": "50,416,620 messages across 14 public LogHub-2.0 systems."
+    },
+    "limitations": "The benchmark reports structural parsing performance for open-source system logs. Timing depends on the benchmark host. The exact checkpoint hash and quantization were unspecified. Published Table I averages differ from the released per-system CSV averages (GA 0.8284 and PA 0.6764). This finding uses Table I."
+  },
+  {
+    "id": "flan-t5-base-librelog25-llmparser-s0866",
+    "title": "LLMParser with Flan-T5 Base on full-size LogHub-2.0",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "flan-t5-base-librelog25-llmparser",
+    "alignment": "partial",
+    "mappingRationale": "Grouping and extracting variable fields prepares logs for further investigation and covers one part of log file analysis.",
+    "studyId": "ma-et-al-2025-librelog-icse",
+    "citation": {
+      "locator": "Tables I–II, Average accuracy and Total runtime, and §IV",
+      "url": "https://zeyang919.github.io/paper/LibreLog.pdf#page=7"
+    },
+    "method": "The authors ran the named parser, compared its templates against the benchmark references, and timed parsing on the common study host.",
+    "criteria": "Grouping accuracy (GA) counts messages assigned to the correct reference template group. Parsing accuracy (PA) counts messages whose static text and variable fields match the reference. Where shown, runtime is elapsed processing time. The study specified no passing cutoff.",
+    "outcome": "measured",
+    "result": "Mean GA 0.6345 and PA 0.7514. Total parsing time 258.20 hours.",
+    "constraints": {
+      "Configuration": "T5 Base labeled with the Flan-T5 paper and the prior LLMParser setup. Few-shot fine-tuning uses samples from the target system. Study host: Ubuntu, NVIDIA Tesla A100, AMD EPYC 7763 64-core CPU and 256 GB RAM.",
+      "Scope": "50,416,620 messages across 14 public LogHub-2.0 systems."
+    },
+    "limitations": "The benchmark reports structural parsing performance for open-source system logs. Timing depends on the benchmark host. The exact checkpoint hash and quantization were unspecified."
+  },
+  {
+    "id": "llama-3-8b-instruct-librelog25-full-s0866",
+    "title": "LibreLog with Llama 3 8B Instruct on full-size LogHub-2.0",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "llama-3-8b-instruct-librelog25-full",
+    "alignment": "partial",
+    "mappingRationale": "Grouping and extracting variable fields prepares logs for further investigation and covers one part of log file analysis.",
+    "studyId": "ma-et-al-2025-librelog-icse",
+    "citation": {
+      "locator": "Tables I–II, Average accuracy and Total runtime, and §IV. Checkpoint documented in the authors' model README and evaluator defaults.",
+      "url": "https://zeyang919.github.io/paper/LibreLog.pdf#page=7"
+    },
+    "method": "The authors ran the named parser, compared its templates against the benchmark references, and timed parsing on the common study host.",
+    "criteria": "Grouping accuracy (GA) counts messages assigned to the correct reference template group. Parsing accuracy (PA) counts messages whose static text and variable fields match the reference. Where shown, runtime is elapsed processing time. The study specified no passing cutoff.",
+    "outcome": "measured",
+    "result": "Mean GA 0.8720 and PA 0.8538. Total parsing time 5.94 hours. The reported components were 4.28 hours of LLM querying, 0.99 hours of grouping and 0.68 hours of memory search.",
+    "constraints": {
+      "Configuration": "LibreLog with three diverse log messages per group, Jaccard-based selection, self-reflection and a template cache. Temperature 0. Study host: Ubuntu, NVIDIA Tesla A100, AMD EPYC 7763 64-core CPU and 256 GB RAM.",
+      "Scope": "50,416,620 messages across 14 public LogHub-2.0 systems."
+    },
+    "limitations": "The benchmark reports structural parsing performance for open-source system logs. Timing depends on the benchmark host. The exact checkpoint hash and quantization were unspecified. Table III gives a different PA for the full configuration. This finding follows Table I and the released per-system scores."
+  },
+  {
+    "id": "llama-3-8b-instruct-librelog25-cosine-s0866",
+    "title": "LibreLog with cosine log selection",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "llama-3-8b-instruct-librelog25-cosine",
+    "alignment": "partial",
+    "mappingRationale": "Grouping and extracting variable fields prepares logs for further investigation and covers one part of log file analysis.",
+    "studyId": "ma-et-al-2025-librelog-icse",
+    "citation": {
+      "locator": "Table III, named ablation row",
+      "url": "https://zeyang919.github.io/paper/LibreLog.pdf#page=9"
+    },
+    "method": "The authors changed one part of the LibreLog pipeline and measured accuracy against the same reference templates.",
+    "criteria": "Grouping accuracy (GA) counts messages assigned to the correct reference template group. Parsing accuracy (PA) counts messages whose static text and variable fields match the reference. Where shown, runtime is elapsed processing time. The study specified no passing cutoff.",
+    "outcome": "measured",
+    "result": "Mean GA 0.85 and PA 0.818. Total parsing time 5.745 hours.",
+    "constraints": {
+      "Configuration": "Cosine similarity replaces Jaccard similarity for within-group selection. Full-size LogHub-2.0 evaluation with Llama 3 8B Instruct. Study host: Ubuntu, NVIDIA Tesla A100, AMD EPYC 7763 64-core CPU and 256 GB RAM.",
+      "Scope": "50,416,620 messages across 14 public LogHub-2.0 systems."
+    },
+    "limitations": "The benchmark reports structural parsing performance for open-source system logs. Timing depends on the benchmark host. The exact checkpoint hash and quantization were unspecified."
+  },
+  {
+    "id": "llama-3-8b-instruct-librelog25-random-s0866",
+    "title": "LibreLog with random log selection",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "llama-3-8b-instruct-librelog25-random",
+    "alignment": "partial",
+    "mappingRationale": "Grouping and extracting variable fields prepares logs for further investigation and covers one part of log file analysis.",
+    "studyId": "ma-et-al-2025-librelog-icse",
+    "citation": {
+      "locator": "Table III, named ablation row",
+      "url": "https://zeyang919.github.io/paper/LibreLog.pdf#page=9"
+    },
+    "method": "The authors changed one part of the LibreLog pipeline and measured accuracy against the same reference templates.",
+    "criteria": "Grouping accuracy (GA) counts messages assigned to the correct reference template group. Parsing accuracy (PA) counts messages whose static text and variable fields match the reference. Where shown, runtime is elapsed processing time. The study specified no passing cutoff.",
+    "outcome": "measured",
+    "result": "Mean GA 0.849 and PA 0.806. Total parsing time 5.458 hours.",
+    "constraints": {
+      "Configuration": "Random sampling replaces similarity-based selection. Full-size LogHub-2.0 evaluation with Llama 3 8B Instruct. Study host: Ubuntu, NVIDIA Tesla A100, AMD EPYC 7763 64-core CPU and 256 GB RAM.",
+      "Scope": "50,416,620 messages across 14 public LogHub-2.0 systems."
+    },
+    "limitations": "The benchmark reports structural parsing performance for open-source system logs. Timing depends on the benchmark host. The exact checkpoint hash and quantization were unspecified."
+  },
+  {
+    "id": "llama-3-8b-instruct-librelog25-without-reflection-s0866",
+    "title": "LibreLog with self-reflection removed",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "llama-3-8b-instruct-librelog25-without-reflection",
+    "alignment": "partial",
+    "mappingRationale": "Grouping and extracting variable fields prepares logs for further investigation and covers one part of log file analysis.",
+    "studyId": "ma-et-al-2025-librelog-icse",
+    "citation": {
+      "locator": "Table III, named ablation row",
+      "url": "https://zeyang919.github.io/paper/LibreLog.pdf#page=9"
+    },
+    "method": "The authors changed one part of the LibreLog pipeline and measured accuracy against the same reference templates.",
+    "criteria": "Grouping accuracy (GA) counts messages assigned to the correct reference template group. Parsing accuracy (PA) counts messages whose static text and variable fields match the reference. Where shown, runtime is elapsed processing time. The study specified no passing cutoff.",
+    "outcome": "measured",
+    "result": "Mean GA 0.81 and PA 0.777. Total parsing time 3.292 hours.",
+    "constraints": {
+      "Configuration": "The authors disabled the template refinement step. Full-size LogHub-2.0 evaluation with Llama 3 8B Instruct. Study host: Ubuntu, NVIDIA Tesla A100, AMD EPYC 7763 64-core CPU and 256 GB RAM.",
+      "Scope": "50,416,620 messages across 14 public LogHub-2.0 systems."
+    },
+    "limitations": "The benchmark reports structural parsing performance for open-source system logs. Timing depends on the benchmark host. The exact checkpoint hash and quantization were unspecified."
+  },
+  {
+    "id": "mistral-7b-study-unspecified-librelog25-mistral-s0866",
+    "title": "LibreLog with Mistral 7B",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "mistral-7b-study-unspecified-librelog25-mistral",
+    "alignment": "partial",
+    "mappingRationale": "Grouping and extracting variable fields prepares logs for further investigation and covers one part of log file analysis.",
+    "studyId": "ma-et-al-2025-librelog-icse",
+    "citation": {
+      "locator": "Table IV, named model row",
+      "url": "https://zeyang919.github.io/paper/LibreLog.pdf#page=10"
+    },
+    "method": "The authors swapped the backbone in LibreLog and measured end-to-end parsing accuracy and time.",
+    "criteria": "Grouping accuracy (GA) counts messages assigned to the correct reference template group. Parsing accuracy (PA) counts messages whose static text and variable fields match the reference. Where shown, runtime is elapsed processing time. The study specified no passing cutoff.",
+    "outcome": "measured",
+    "result": "Mean GA 0.876 and PA 0.729. Total parsing time 6.78 hours.",
+    "constraints": {
+      "Configuration": "LibreLog with the named replacement backbone in the LogHub-2.0 evaluation. Study host: Ubuntu, NVIDIA Tesla A100, AMD EPYC 7763 64-core CPU and 256 GB RAM.",
+      "Scope": "50,416,620 messages across 14 public LogHub-2.0 systems."
+    },
+    "limitations": "The benchmark reports structural parsing performance for open-source system logs. Timing depends on the benchmark host. The Mistral release and instruction-tuning checkpoint were unspecified. The exact checkpoint hash and quantization were unspecified."
+  },
+  {
+    "id": "codegemma-7b-study-unspecified-librelog25-codegemma-s0866",
+    "title": "LibreLog with CodeGemma 7B",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "codegemma-7b-study-unspecified-librelog25-codegemma",
+    "alignment": "partial",
+    "mappingRationale": "Grouping and extracting variable fields prepares logs for further investigation and covers one part of log file analysis.",
+    "studyId": "ma-et-al-2025-librelog-icse",
+    "citation": {
+      "locator": "Table IV, named model row",
+      "url": "https://zeyang919.github.io/paper/LibreLog.pdf#page=10"
+    },
+    "method": "The authors swapped the backbone in LibreLog and measured end-to-end parsing accuracy and time.",
+    "criteria": "Grouping accuracy (GA) counts messages assigned to the correct reference template group. Parsing accuracy (PA) counts messages whose static text and variable fields match the reference. Where shown, runtime is elapsed processing time. The study specified no passing cutoff.",
+    "outcome": "measured",
+    "result": "Mean GA 0.814 and PA 0.752. Total parsing time 4.25 hours.",
+    "constraints": {
+      "Configuration": "LibreLog with the named replacement backbone in the LogHub-2.0 evaluation. Study host: Ubuntu, NVIDIA Tesla A100, AMD EPYC 7763 64-core CPU and 256 GB RAM.",
+      "Scope": "50,416,620 messages across 14 public LogHub-2.0 systems."
+    },
+    "limitations": "The benchmark reports structural parsing performance for open-source system logs. Timing depends on the benchmark host. The CodeGemma pretrained versus instruction-tuned checkpoint was unspecified. The exact checkpoint hash and quantization were unspecified."
+  },
+  {
+    "id": "chatglm3-6b-librelog25-chatglm3-s0866",
+    "title": "LibreLog with ChatGLM3-6B",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "chatglm3-6b-librelog25-chatglm3",
+    "alignment": "partial",
+    "mappingRationale": "Grouping and extracting variable fields prepares logs for further investigation and covers one part of log file analysis.",
+    "studyId": "ma-et-al-2025-librelog-icse",
+    "citation": {
+      "locator": "Table IV, named model row",
+      "url": "https://zeyang919.github.io/paper/LibreLog.pdf#page=10"
+    },
+    "method": "The authors swapped the backbone in LibreLog and measured end-to-end parsing accuracy and time.",
+    "criteria": "Grouping accuracy (GA) counts messages assigned to the correct reference template group. Parsing accuracy (PA) counts messages whose static text and variable fields match the reference. Where shown, runtime is elapsed processing time. The study specified no passing cutoff.",
+    "outcome": "measured",
+    "result": "Mean GA 0.837 and PA 0.600. Total parsing time 14.56 hours.",
+    "constraints": {
+      "Configuration": "LibreLog with the named replacement backbone in the LogHub-2.0 evaluation. Study host: Ubuntu, NVIDIA Tesla A100, AMD EPYC 7763 64-core CPU and 256 GB RAM.",
+      "Scope": "50,416,620 messages across 14 public LogHub-2.0 systems."
+    },
+    "limitations": "The benchmark reports structural parsing performance for open-source system logs. Timing depends on the benchmark host. The author evaluator documents the ChatGLM3-6B checkpoint path. The exact checkpoint hash and quantization were unspecified."
+  },
+  {
+    "id": "llama-3-8b-instruct-librelog25-one-message-s0866",
+    "title": "LibreLog with one selected message per group",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "llama-3-8b-instruct-librelog25-one-message",
+    "alignment": "partial",
+    "mappingRationale": "Grouping and extracting variable fields prepares logs for further investigation and covers one part of log file analysis.",
+    "studyId": "ma-et-al-2025-librelog-icse",
+    "citation": {
+      "locator": "Figure 4 and the accompanying RQ3 text",
+      "url": "https://zeyang919.github.io/paper/LibreLog.pdf#page=9"
+    },
+    "method": "The authors varied the number of representative messages supplied to the parser within a group.",
+    "criteria": "Grouping accuracy (GA) counts messages assigned to the correct reference template group. Parsing accuracy (PA) counts messages whose static text and variable fields match the reference. Where shown, runtime is elapsed processing time. The study specified no passing cutoff.",
+    "outcome": "measured",
+    "result": "With one message, mean GA was 0.80 and mean PA was 0.70, at the precision reported in the text.",
+    "constraints": {
+      "Configuration": "Llama 3 8B Instruct with one selected input message per group in the LibreLog sampling sweep.",
+      "Scope": "50,416,620 messages across 14 public LogHub-2.0 systems."
+    },
+    "limitations": "The benchmark reports structural parsing performance for open-source system logs. Timing depends on the benchmark host. The exact checkpoint hash and quantization were unspecified."
   }
 ]
