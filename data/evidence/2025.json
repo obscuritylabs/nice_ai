@@ -24402,5 +24402,28 @@
       "Setup": "GPT-4o mini used supplied category definitions and examples. The precise serving snapshot was not reported."
     },
     "limitations": "These taxonomy-wide scores include reports from multiple domains. The study did not report a separate cybersecurity use-case score or test the suitability of the depicted applications."
+  },
+  {
+    "id": "gpt-4o-weboperator-webarena-t1831",
+    "niceVersion": "2.2.0",
+    "niceId": "T1831",
+    "variantId": "gpt-4o-weboperator-webarena",
+    "studyId": "dihan-et-al-2025-weboperator",
+    "alignment": "partial",
+    "outcome": "measured",
+    "title": "Look up and report the current status of tracked requests",
+    "citation": {
+      "locator": "Section 4.1; released WebArena score file and task evaluations 173–182",
+      "url": "https://huggingface.co/datasets/mahirlabibdihan/weboperator-experiments/blob/04283654597bdc11bd78d0966a57c3ec6cc68bcb/webarena/main/summary.json"
+    },
+    "mappingRationale": "Finding the requested issue record and checking whether it is open or closed exercises the status lookup portion of tracking requests in a shared system.",
+    "method": "GPT-4o with WebOperator searched a simulated GitLab issue tracker for the latest matching issue and reported its current state. The catalog aggregates the ten released runs that ask to check whether a matched issue is closed.",
+    "criteria": "Full credit required both the expected issue page and a status response matching the reference answer. The released evaluator awards fractional credit when just one check passes.",
+    "result": "Seven of ten tasks earned full credit. One earned half credit and two earned zero. The half-credit run reported the expected state for a different issue.",
+    "constraints": {
+      "Evaluation": "Ten issue-status tasks from WebArena, each with one scored run in the release. The set includes both open and closed reference states.",
+      "Configuration": "WebOperator and BrowserGym using hosted GPT-4o. The paper reports the label gpt-4o-2025-01-01. The run configuration names GPT-4o via Azure and leaves numeric precision undisclosed."
+    },
+    "limitations": "This measures a point-in-time status lookup in a simulated issue tracker. Formal information request queues, reassignment, monitoring status changes over time, and follow-up deadlines were outside the evaluation."
   }
 ]
