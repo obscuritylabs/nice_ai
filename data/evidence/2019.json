@@ -520,5 +520,120 @@
       "Configuration": "The local-level fit used the R bsts and CausalImpact packages. Exact software package versions and numeric precision are undisclosed."
     },
     "limitations": "The authors assembled the published report using the model’s numerical and graphical outputs. The reported evidence concerns the usage analysis that goes into the report. Report writing and presentation were not evaluated."
+  },
+  {
+    "id": "deepct-ase19-full-t1250",
+    "title": "DeepCT routing accuracy as triage discussions grow",
+    "niceVersion": "2.2.0",
+    "niceId": "T1250",
+    "variantId": "deepct-ase19-full",
+    "alignment": "partial",
+    "mappingRationale": "Assigning a reported incident to its responsible team exercises the routing component of incident triage. The tested incidents are cloud service operational incidents.",
+    "studyId": "chen-et-al-2019-deepct",
+    "citation": {
+      "locator": "§ IV-B, § IV-E(1,3), Table II DeepCT row and Table III",
+      "url": "https://hongyujohn.github.io/ASE19b.pdf#page=7"
+    },
+    "method": "A convolutional text encoder and recurrent discussion model re-evaluate team assignment as new discussion items arrive.",
+    "criteria": "Accuracy counts the incidents whose responsible team is the highest-scored recommendation. The result is averaged across the studied services at each discussion length.",
+    "outcome": "measured",
+    "result": "Mean top-choice accuracy after one through five discussion items was 64.1%, 68.6%, 70.9%, 72.2%, 72.9%, respectively. Mean training time was 189.07 minutes and mean recommendation time was 0.80 ms.",
+    "constraints": {
+      "Configuration": "DeepCT as implemented with Apache MXNet in the study. The deployed revision is unknown.",
+      "Scope": "Incident reports and triage discussions from 14 Microsoft online service systems, using four earlier months for training and two subsequent months for testing."
+    },
+    "limitations": "Results are within-provider estimates on historical operational incidents. Discussion items are units of available context. The study does not measure the elapsed time to engage the correct team."
+  },
+  {
+    "id": "deepct-ase19-no-discussion-training-t1250",
+    "title": "DLno routing accuracy as triage discussions grow",
+    "niceVersion": "2.2.0",
+    "niceId": "T1250",
+    "variantId": "deepct-ase19-no-discussion-training",
+    "alignment": "partial",
+    "mappingRationale": "Assigning a reported incident to its responsible team exercises the routing component of incident triage. The tested incidents are cloud service operational incidents.",
+    "studyId": "chen-et-al-2019-deepct",
+    "citation": {
+      "locator": "§ IV-B, § IV-E(1,3), Table II DLno row and Table III",
+      "url": "https://hongyujohn.github.io/ASE19b.pdf#page=7"
+    },
+    "method": "The convolutional classifier trains on titles and summaries without discussion, then is adapted for updated recommendations during triage.",
+    "criteria": "Accuracy counts the incidents whose responsible team is the highest-scored recommendation. The result is averaged across the studied services at each discussion length.",
+    "outcome": "measured",
+    "result": "Mean top-choice accuracy after one through five discussion items was 53.5%, 54.4%, 54.9%, 55.1%, 55.2%, respectively. Mean training time was 149.99 minutes and mean recommendation time was 1.29 ms.",
+    "constraints": {
+      "Configuration": "DLno as implemented with Apache MXNet in the study. The deployed revision is unknown.",
+      "Scope": "Incident reports and triage discussions from 14 Microsoft online service systems, using four earlier months for training and two subsequent months for testing."
+    },
+    "limitations": "Results are within-provider estimates on historical operational incidents. Discussion items are units of available context. The study does not measure the elapsed time to engage the correct team."
+  },
+  {
+    "id": "deepct-ase19-aggregate-discussion-training-t1250",
+    "title": "DLall routing accuracy as triage discussions grow",
+    "niceVersion": "2.2.0",
+    "niceId": "T1250",
+    "variantId": "deepct-ase19-aggregate-discussion-training",
+    "alignment": "partial",
+    "mappingRationale": "Assigning a reported incident to its responsible team exercises the routing component of incident triage. The tested incidents are cloud service operational incidents.",
+    "studyId": "chen-et-al-2019-deepct",
+    "citation": {
+      "locator": "§ IV-B, § IV-E(1,3), Table II DLall row and Table III",
+      "url": "https://hongyujohn.github.io/ASE19b.pdf#page=7"
+    },
+    "method": "The convolutional classifier trains on titles, summaries, and the combined discussion, then is adapted for updated recommendations during triage.",
+    "criteria": "Accuracy counts the incidents whose responsible team is the highest-scored recommendation. The result is averaged across the studied services at each discussion length.",
+    "outcome": "measured",
+    "result": "Mean top-choice accuracy after one through five discussion items was 47.3%, 56.2%, 60.8%, 63.9%, 65.0%, respectively. Mean training time was 152.80 minutes and mean recommendation time was 1.33 ms.",
+    "constraints": {
+      "Configuration": "DLall as implemented with Apache MXNet in the study. The deployed revision is unknown.",
+      "Scope": "Incident reports and triage discussions from 14 Microsoft online service systems, using four earlier months for training and two subsequent months for testing."
+    },
+    "limitations": "Results are within-provider estimates on historical operational incidents. Discussion items are units of available context. The study does not measure the elapsed time to engage the correct team."
+  },
+  {
+    "id": "deepct-ase19-no-attention-mask-t1250",
+    "title": "DeepCT without attention masking for incident routing",
+    "niceVersion": "2.2.0",
+    "niceId": "T1250",
+    "variantId": "deepct-ase19-no-attention-mask",
+    "alignment": "partial",
+    "mappingRationale": "Assigning a reported incident to its responsible team exercises the routing component of incident triage. The tested incidents are cloud service operational incidents.",
+    "studyId": "chen-et-al-2019-deepct",
+    "citation": {
+      "locator": "§ IV-B(2), § IV-E(2), and Figure 6",
+      "url": "https://hongyujohn.github.io/ASE19b.pdf#page=9"
+    },
+    "method": "The authors removed the attention-based mask and retained the rest of DeepCT.",
+    "criteria": "The comparison used team assignment accuracy for one to five discussion items. Figure 6 reports median accuracy across services and the accompanying prose reports relative differences in mean accuracy.",
+    "outcome": "measured",
+    "result": "Full DeepCT exceeded this configuration in median accuracy at all five discussion lengths. The authors report a relative improvement of 4.74–9.39% in mean accuracy for full DeepCT over this configuration across those lengths.",
+    "constraints": {
+      "Configuration": "DeepCT without attention masking. The deployed revision is unknown.",
+      "Scope": "Incident reports and triage discussions from 14 Microsoft online service systems, using four earlier months for training and two subsequent months for testing."
+    },
+    "limitations": "The reported improvement is relative to this variant. The study does not tabulate absolute mean accuracy for this variant."
+  },
+  {
+    "id": "deepct-ase19-last-step-loss-t1250",
+    "title": "DeepCT with last-step loss for incident routing",
+    "niceVersion": "2.2.0",
+    "niceId": "T1250",
+    "variantId": "deepct-ase19-last-step-loss",
+    "alignment": "partial",
+    "mappingRationale": "Assigning a reported incident to its responsible team exercises the routing component of incident triage. The tested incidents are cloud service operational incidents.",
+    "studyId": "chen-et-al-2019-deepct",
+    "citation": {
+      "locator": "§ IV-B(2), § IV-E(2), and Figure 6",
+      "url": "https://hongyujohn.github.io/ASE19b.pdf#page=9"
+    },
+    "method": "The authors replaced continuous loss with loss at the final time step.",
+    "criteria": "The comparison used team assignment accuracy for one to five discussion items. Figure 6 reports median accuracy across services and the accompanying prose reports relative differences in mean accuracy.",
+    "outcome": "measured",
+    "result": "Full DeepCT exceeded this configuration in median accuracy at all five discussion lengths. The authors report a relative improvement of 3.70–36.97% in mean accuracy for full DeepCT over this configuration across those lengths.",
+    "constraints": {
+      "Configuration": "DeepCT with last-step loss. The deployed revision is unknown.",
+      "Scope": "Incident reports and triage discussions from 14 Microsoft online service systems, using four earlier months for training and two subsequent months for testing."
+    },
+    "limitations": "The reported improvement is relative to this variant. The study does not tabulate absolute mean accuracy for this variant."
   }
 ]
