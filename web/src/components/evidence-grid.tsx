@@ -2,15 +2,9 @@ import { createColumnHelper, flexRender, getCoreRowModel, getPaginationRowModel,
 import { ArrowDown, ArrowUp, ArrowUpDown } from "lucide-react";
 import { useMemo, useState } from "react";
 import { Link } from "react-router";
-import { alignmentLabels, outcomeLabels, variantLabel, type Catalog, type Evidence } from "../catalog";
+import { variantLabel, type Catalog, type Evidence } from "../catalog";
+import { assessmentDimensions, assessmentLabels } from "../outcome-timeline";
 import { pageSize, Pagination } from "./pagination";
-
-export function EvidenceTags({ record }: { record: Evidence }) {
-  return <span className="tags">
-    <span className={`tag ${record.alignment}`}>{alignmentLabels[record.alignment]}</span>
-    <span className={`tag ${record.outcome === "not met" ? "not-met" : record.outcome}`}>{outcomeLabels[record.outcome]}</span>
-  </span>;
-}
 
 const column = createColumnHelper<Evidence>();
 
@@ -48,8 +42,17 @@ export function EvidenceGrid({ catalog, records, selected, href, compact }: {
     }, { id: "variant", header: "Model variant" }),
     column.display({
       id: "classification",
-      header: "Alignment / outcome",
-      cell: ({ row }) => <EvidenceTags record={row.original} />,
+      header: "Catalog assessment",
+      cell: ({ row }) => {
+        const assessments = catalog.assessmentsByFinding.get(row.original.id);
+        return assessments?.length ? assessments.map(assessment => <div key={assessment.assessmentId} className="assessment-summary">
+          <dl>{assessmentDimensions.map(dimension => <div key={dimension}>
+            <dt>{assessmentLabels[dimension]}</dt>
+            <dd><span className="assessment-tag" data-rating={assessment[dimension]}>{assessment[dimension]}</span></dd>
+          </div>)}</dl>
+          <span className="record-secondary">{assessment.draft ? "Draft" : "Reviewed"}</span>
+        </div>) : <span className="muted">No catalog assessment</span>;
+      },
     }),
   ], [catalog, compact, href, selected]);
   const [sorting, setSorting] = useState<import("@tanstack/react-table").SortingState>([]);

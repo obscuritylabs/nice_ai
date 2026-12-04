@@ -283,7 +283,7 @@ def evidence_month(value):
 
 def catalog_assessments(path, evidence, catalog):
     if not path.exists():
-        return []
+        return [], {}
     packet = json.loads(path.read_bytes())
     require(packet.get("schemaVersion") == 1, "Unsupported evaluations schema")
     records = index(evidence, "id")
@@ -292,6 +292,7 @@ def catalog_assessments(path, evidence, catalog):
     judges = index(packet["judges"], "id")
     assessments = index(packet["evaluations"], "id")
     summaries = []
+    details = defaultdict(list)
     for identifier, assessment in assessments.items():
         nice_id = assessment["niceId"]
         variant_id = assessment["variantId"]
@@ -309,7 +310,8 @@ def catalog_assessments(path, evidence, catalog):
                 and cutoff <= evaluated, f"Invalid cutoff or evaluation date for {identifier}")
         dated = assessment["evidenceDate"]
         require(dated is None or (evidence_month(dated) and dated <= cutoff), f"Invalid evidence date for {identifier}")
-        finding_ids = {assessment["scope"]["findingId"]}
+        scope_finding = assessment["scope"]["findingId"]
+        finding_ids = {scope_finding}
         ratings = {}
         for field, values in RATING_VALUES.items():
             rating = assessment[field]
@@ -333,8 +335,16 @@ def catalog_assessments(path, evidence, catalog):
             "after-cutoff" if assessment["performance"].get("basis") == "after-cutoff" else "undated"
         )
         summaries.append({"id": nice_id, "kind": node["kind"], "date": dated, "dateSource": source,
+                          "assessmentId": identifier, "findingId": scope_finding,
                           "draft": status == "draft", **ratings})
-    return summaries
+        details[scope_finding].append({
+            "id": identifier, "draft": status == "draft", "rubricVersion": assessment["rubricVersion"],
+            "ratings": {
+                field: {key: assessment[field][key] for key in ("value", "judgeSummary", "findingIds")}
+                for field in RATING_VALUES
+            },
+        })
+    return summaries, details
 
 
 def write_json(path, data):
@@ -441,9 +451,15 @@ def main():
     data = {"nice": json.loads(nice_raw), "models": json.loads(models_raw),
             "evidence": evidence, "alignments": json.loads(alignments_raw)}
     catalog = make_catalog(data["nice"], data["models"], data["evidence"], data["alignments"])
-    assessments = catalog_assessments(SOURCES / "evaluations.json", evidence, catalog)
+    assessments, assessment_details = catalog_assessments(SOURCES / "evaluations.json", evidence, catalog)
     data["assessments"] = catalog["assessments"] = assessments
+
+    def finding_detail(record):
+        details = assessment_details.get(record["id"])
+        return {**record, "assessments": details} if details else record
+
     if args.offline:
+        data["evidence"] = [finding_detail(record) for record in evidence]
         template = (ROOT / "scripts" / "offline.html").read_bytes()
         for extension in ("css", "js"):
             timeline_file = ROOT / "web" / "src" / f"outcome-timeline.{extension}"
@@ -466,7 +482,7 @@ def main():
             stale.unlink()
         chunks = []
         for start in range(0, len(evidence), CHUNK_SIZE):
-            chunk = {record["id"]: record for record in evidence[start:start + CHUNK_SIZE]}
+            chunk = {record["id"]: finding_detail(record) for record in evidence[start:start + CHUNK_SIZE]}
             payload = json.dumps(chunk, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
             filename = f"evidence-{hashlib.sha256(payload).hexdigest()[:20]}.json"
             (PUBLIC / filename).write_bytes(payload)

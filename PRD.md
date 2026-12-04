@@ -121,10 +121,16 @@ and cite published evidence.
 - Browse all findings in Evidence or within a selected NICE entry, model family,
   or variant. Search finding identifiers and titles, NICE text or IDs, model and
   variant metadata, and study metadata. Combine free-text search with filters
-  for statement type, mapping strength, and outcome.
+  for statement type and catalog Fit, Performance, and Proficiency on the
+  hosted site. If several ratings are selected, one assessment of the finding
+  must match all selected ratings. Existing hosted links with source-alignment
+  or study-outcome filters continue to apply them and allow readers to clear them.
 - Show the matching finding count and the number of distinct studies represented
   by the matches. Each result identifies the finding, study, NICE statement,
-  exact variant, mapping strength, and outcome.
+  exact variant, and its catalog assessment ratings. Identify draft
+  assessments and findings without a catalog assessment. The standalone
+  offline Evidence view shows the same ratings and offers the three rating
+  filters.
 - Paginate the hosted finding list and support sorting by finding, NICE ID, and
   model variant in the full table. Clearly indicate when no findings match.
 
@@ -141,6 +147,10 @@ and cite published evidence.
   threshold.
 - Show authors, title, publisher, publication date, source URL, locator within
   the source, and DOI when available.
+- In hosted and offline finding details, show each catalog assessment with its
+  draft or reviewed status, rubric version, and an LLM-as-a-Judge summary for
+  each of the three ratings. Show the source alignment and study-reported
+  outcome separately.
 
 ### FR-007 — Preserve browsing context and shared links
 
@@ -206,10 +216,10 @@ and cite published evidence.
   identifier, following related roles for categories and keeping the first
   occurrence of each finding. Clearing the table sort restores this order.
 - With the detail panel closed, use the full results width for the table. The
-  columns are Finding, NICE, Model variant, and Alignment / outcome, in that
+  columns are Finding, NICE, Model variant, and Catalog assessment, in that
   order. The study title appears below the finding title. With the panel open,
   put the NICE ID and variant below the study title and use two columns,
-  Finding and Alignment / outcome.
+  Finding and Catalog assessment.
 - Above 850 CSS pixels, keep results on the left and the sticky, independently
   scrollable detail panel on the right, with a 1.45-to-1 column ratio. At
   850 CSS pixels and below, stack the detail panel above the results and let

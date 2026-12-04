@@ -2,13 +2,13 @@
 
 export const statementTypes = /** @type {const} */ (["task", "knowledge", "skill"]);
 export const statementLabels = { task: "Tasks", knowledge: "Knowledge", skill: "Skills" };
-const ratings = {
+export const assessmentRatings = {
   fit: ["Proxy", "Partial", "Full"],
   performance: ["Insufficient", "Inconclusive", "Unsatisfactory", "Satisfactory"],
   proficiency: ["Unrated", "Developing", "Proficient", "Advanced"],
 };
-const dimensions = /** @type {const} */ (["fit", "performance", "proficiency"]);
-const dimensionsLabels = { fit: "Fit", performance: "Performance", proficiency: "Proficiency" };
+export const assessmentDimensions = /** @type {const} */ (["fit", "performance", "proficiency"]);
+export const assessmentLabels = { fit: "Fit", performance: "Performance", proficiency: "Proficiency" };
 const milestones = {
   fit: "Full fit",
   performance: "Full fit + Satisfactory",
@@ -24,9 +24,20 @@ const shortMonth = new Intl.DateTimeFormat(undefined, { month: "short", year: "n
 const fullMonth = new Intl.DateTimeFormat(undefined, { month: "long", year: "numeric", timeZone: "UTC" });
 
 /** @typedef {typeof statementTypes[number]} StatementType */
-/** @typedef {typeof dimensions[number]} Dimension */
+/** @typedef {typeof assessmentDimensions[number]} Dimension */
 /** @typedef {{ id: string, kind: StatementType, date: string | null, dateSource: "publication" | "snapshot" | "undated" | "after-cutoff", draft: boolean, fit: string, performance: string, proficiency: string }} AssessmentObservation */
 /** @typedef {Record<StatementType, { covered: number, total: number }>} StatementCoverage */
+
+/**
+ * @param {ReadonlyArray<Pick<AssessmentObservation, Dimension>> | undefined} observations
+ * @param {Partial<Record<Dimension,string>>} filters
+ */
+export function matchesAssessment(observations, filters) {
+  if (!assessmentDimensions.some(dimension => filters[dimension])) return true;
+  return observations?.some(observation => assessmentDimensions.every(dimension =>
+    !filters[dimension] || observation[dimension] === filters[dimension],
+  )) ?? false;
+}
 
 function emptyCounts() {
   return { task: [0, 0, 0, 0], knowledge: [0, 0, 0, 0], skill: [0, 0, 0, 0] };
@@ -75,8 +86,8 @@ function coverageTimeline(observations, asOf = new Date()) {
         if (performance === "Satisfactory") reached.performance.add(id);
       }
       if (proficiency !== "Unrated") reached.proficiency.add(id);
-      for (const dimension of dimensions) {
-        const rank = ratings[dimension].indexOf(observation[dimension]);
+      for (const dimension of assessmentDimensions) {
+        const rank = assessmentRatings[dimension].indexOf(observation[dimension]);
         const previous = best[dimension].get(id) ?? -1;
         if (rank <= previous) continue;
         if (previous >= 0) cumulative[dimension][kind][previous]--;
@@ -133,7 +144,7 @@ export function renderOutcomeTimeline(container, observations, coverage) {
   const x = index => 100 * (index + .5) / months.length;
   /** @param {number} value */
   const y = value => 100 * (1 - value / max);
-  const paths = dimensions.map(dimension => {
+  const paths = assessmentDimensions.map(dimension => {
     const path = months.map(({ milestones: counts }, i) =>
       i ? `H${x(i)} V${y(counts[dimension])}` : `M0 ${y(counts[dimension])}`
     ).join(" ");
@@ -155,14 +166,14 @@ export function renderOutcomeTimeline(container, observations, coverage) {
         <input id="timeline-month-slider" type="range" min="0" max="${last}" step="1" aria-label="Select evidence month">
       </div>
     </div>
-    <ul class="timeline-line-legend" aria-label="Cumulative milestones">${dimensions.map(dimension =>
+    <ul class="timeline-line-legend" aria-label="Cumulative milestones">${assessmentDimensions.map(dimension =>
       `<li><i class="timeline-${dimension}" aria-hidden="true"></i>${milestones[dimension]} <strong></strong></li>`).join("")}</ul>
     <div class="timeline-plot" role="img">
       <div aria-hidden="true">${[max, max / 2, 0].map(value =>
         `<div class="timeline-gridline" style="top:${y(value)}%"><span>${number.format(value)}</span></div>`).join("")}</div>
       <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${paths}</svg>
       <i class="timeline-guide" aria-hidden="true"></i>
-      <div aria-hidden="true">${dimensions.map(dimension => `<i class="timeline-marker timeline-${dimension}"></i>`).join("")}</div>
+      <div aria-hidden="true">${assessmentDimensions.map(dimension => `<i class="timeline-marker timeline-${dimension}"></i>`).join("")}</div>
     </div>
     <div class="timeline-axis" aria-hidden="true">${ticks}</div>
     <div class="timeline-readout">
@@ -197,34 +208,34 @@ export function renderOutcomeTimeline(container, observations, coverage) {
     slider.setAttribute("aria-valuetext", label);
     output.value = label;
     plot.style.setProperty("--timeline-month", `${x(index)}%`);
-    dimensions.forEach((dimension, position) => {
+    assessmentDimensions.forEach((dimension, position) => {
       const count = month.milestones[dimension];
       legendCounts[position].textContent = number.format(count);
       markers[position].style.top = `${y(count)}%`;
     });
-    plot.setAttribute("aria-label", `Cumulative milestones for ${label}. ${dimensions
+    plot.setAttribute("aria-label", `Cumulative milestones for ${label}. ${assessmentDimensions
       .map(dimension => `${milestones[dimension]}: ${number.format(month.milestones[dimension])}`).join(". ")}.`);
 
     const evaluated = statementTypes.reduce((sum, kind) => sum + month.counts.fit[kind].reduce((a, b) => a + b, 0), 0);
     undated.textContent = `${number.format(total - evaluated)} of ${number.format(total)} statements had no dated rating by this month.`;
-    ratingRows.innerHTML = dimensions.map(dimension => {
-      const categories = ratings[dimension].map((rating, i) => ({
+    ratingRows.innerHTML = assessmentDimensions.map(dimension => {
+      const categories = assessmentRatings[dimension].map((rating, i) => ({
         rating,
         color: colors[dimension][i],
         count: statementTypes.reduce((sum, kind) => sum + month.counts[dimension][kind][i], 0),
       })).reverse();
       const summary = categories.map(({ rating, count }) => `${rating}: ${number.format(count)}`).join(". ");
       return `<div class="timeline-rating">
-        <h4>${dimensionsLabels[dimension]}</h4>
-        <div class="timeline-bar" role="img" aria-label="${dimensionsLabels[dimension]}. ${summary}. Without dated rating: ${number.format(total - evaluated)}.">
+        <h4>${assessmentLabels[dimension]}</h4>
+        <div class="timeline-bar" role="img" aria-label="${assessmentLabels[dimension]}. ${summary}. Without dated rating: ${number.format(total - evaluated)}.">
           ${categories.map(({ color, count }) => `<i class="${color}" style="width:${100 * count / (total || 1)}%" aria-hidden="true"></i>`).join("")}
         </div>
-        <ul class="timeline-counts" aria-label="${dimensionsLabels[dimension]} counts">${categories.map(({ rating, color, count }) =>
+        <ul class="timeline-counts" aria-label="${assessmentLabels[dimension]} counts">${categories.map(({ rating, color, count }) =>
           `<li><i class="${color}" aria-hidden="true"></i>${rating} <strong>${number.format(count)}</strong></li>`).join("")}</ul>
       </div>`;
     }).join("");
-    parts.innerHTML = dimensions.map(dimension => `<tr class="timeline-dimension"><th colspan="4">${dimensionsLabels[dimension]}</th></tr>
-      ${ratings[dimension].map((rating, i) => ({ rating, i })).reverse().map(({ rating, i }) => `<tr>
+    parts.innerHTML = assessmentDimensions.map(dimension => `<tr class="timeline-dimension"><th colspan="4">${assessmentLabels[dimension]}</th></tr>
+      ${assessmentRatings[dimension].map((rating, i) => ({ rating, i })).reverse().map(({ rating, i }) => `<tr>
         <th scope="row">${rating}</th>${statementTypes.map(kind => `<td>${number.format(month.counts[dimension][kind][i])}</td>`).join("")}</tr>`).join("")}`).join("");
   }
 

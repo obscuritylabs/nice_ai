@@ -2,11 +2,11 @@ import { ExternalLink } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
 import { Link } from "react-router";
 import {
-  groupKinds, kinds, mappingLabel, nodeLabel, variantLabel,
+  alignmentLabels, groupKinds, kinds, mappingLabel, nodeLabel, outcomeLabels, variantLabel,
   type Catalog, type Evidence, type Finding, type ModelCard,
 } from "../catalog";
 import { Button } from "./button";
-import { EvidenceTags } from "./evidence-grid";
+import { assessmentDimensions, assessmentLabels } from "../outcome-timeline";
 
 export const niceRoute = (id: string) => `/nice/${encodeURIComponent(id)}`;
 export const modelRoute = (id: string) => `/models/${encodeURIComponent(id)}`;
@@ -53,13 +53,32 @@ export function FindingDetails({ catalog, record }: { catalog: Catalog; record: 
   const variant = catalog.variants.get(record.variantId)!;
   const model = catalog.models.get(variant.modelId)!;
   return <>
-    <EvidenceTags record={record} />
     <ul className="detail-links">
       <li><Link to={niceRoute(record.niceId)}>{record.niceId} · {nodeLabel(record.niceId, catalog.nodes.get(record.niceId)!)}</Link></li>
       <li><Link to={modelRoute(record.variantId)}>{variantLabel(variant, model)}</Link></li>
     </ul>
     <Resource<Finding> key={record.id} load={() => catalog.loadFinding(record)}>
       {finding => <>
+        <Section title="Catalog assessment">
+          {finding.assessments?.length ? finding.assessments.map(assessment => <div key={assessment.id} className="assessment-detail">
+            <p className="muted">{assessment.draft ? "Draft" : "Reviewed"} · Rubric {assessment.rubricVersion}</p>
+            <h4>LLM-as-a-Judge summaries</h4>
+            <dl>{assessmentDimensions.map(dimension => {
+              const rating = assessment.ratings[dimension];
+              return <div key={dimension}>
+                <dt>{assessmentLabels[dimension]} · {rating.value}</dt>
+                <dd>
+                  <p>{rating.judgeSummary}</p>
+                  {rating.findingIds.filter(id => id !== record.id).map(id =>
+                    <Link className="assessment-source" key={id} to={evidenceRoute(id)}>{catalog.records.get(id)?.title ?? id}</Link>)}
+                </dd>
+              </div>;
+            })}</dl>
+          </div>) : <p className="muted">No catalog assessment</p>}
+        </Section>
+        <Section title="Source classification"><Facts entries={[
+          ["Alignment", alignmentLabels[finding.alignment]], ["Study outcome", outcomeLabels[finding.outcome]],
+        ]} /></Section>
         <Section title="Observed result"><p>{finding.result}</p></Section>
         <Section title="Success criteria"><p>{finding.criteria}</p></Section>
         <Section title="Evaluation method"><p>{finding.method}</p></Section>

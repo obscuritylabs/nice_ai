@@ -1,4 +1,4 @@
-import type { AssessmentObservation } from "./outcome-timeline";
+import type { AssessmentObservation, Dimension } from "./outcome-timeline";
 
 export const kinds = {
   category: "Category",
@@ -60,6 +60,14 @@ export function mappingLabel(counts: ReturnType<typeof mappingCounts>) {
     `${counts.direct.toLocaleString()} direct · ${counts.partial.toLocaleString()} partial · ${counts.proxy.toLocaleString()} proxy`;
 }
 
+export type FindingAssessment = {
+  id: string;
+  draft: boolean;
+  rubricVersion: string;
+  ratings: Record<Dimension, { value: string; judgeSummary: string; findingIds: string[] }>;
+};
+export type AssessmentSummary = AssessmentObservation & { assessmentId: string; findingId: string };
+
 export type Finding = Pick<Evidence, "id" | "title" | "niceId" | "variantId" | "alignment" | "outcome"> & {
   niceVersion: string;
   citation: Citation;
@@ -69,6 +77,7 @@ export type Finding = Pick<Evidence, "id" | "title" | "niceId" | "variantId" | "
   constraints: Record<string, string>;
   limitations: string;
   mappingRationale: string;
+  assessments?: FindingAssessment[];
 };
 export type ModelCard = { url: string; summary: string };
 
@@ -82,7 +91,7 @@ type CatalogIndex = {
   studies: (Study & { id: string })[];
   alignments: Alignment[];
   evidence: Evidence[];
-  assessments?: AssessmentObservation[];
+  assessments?: AssessmentSummary[];
   chunks: string[];
 };
 
@@ -138,6 +147,8 @@ export async function loadCatalog() {
   const models = new Map(Object.entries(raw.models));
   const variants = new Map(Object.entries(raw.variants));
   const records = new Map(raw.evidence.map(record => [record.id, record]));
+  const assessments = raw.assessments ?? [];
+  const assessmentsByFinding = groupBy(assessments, assessment => assessment.findingId);
   const byStatement = groupBy(raw.evidence, record => record.niceId);
   const byVariant = groupBy(raw.evidence, record => record.variantId);
   const byTaskAlignment = groupBy(raw.alignments, record => record.taskId);
@@ -213,7 +224,7 @@ export async function loadCatalog() {
 
   return {
     version: raw.version, niceSource: raw.niceSource, workbookSource: raw.workbookSource, studies: raw.studies,
-    assessments: raw.assessments ?? [],
+    assessments, assessmentsByFinding,
     nodes, legacyNiceLinks, models, variants, records, byStatement, byVariant, byTaskAlignment, byStatementAlignment,
     relatedEvidence, coverageByKind, uncovered, proxyOnly, nodeCounts, modelCounts, variantCounts, evidenceTerms, loadFinding, loadCard,
   };
