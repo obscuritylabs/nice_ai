@@ -10164,5 +10164,281 @@
       "Scope": "105 source packages that built on aarch64 and failed on x86_64 before repair. The paper separately evaluates the opposite migration direction."
     },
     "limitations": "The benchmark validates build success on selected packages and architectures. Deployment behavior and interoperability outside the evaluated build environment were unmeasured."
+  },
+  {
+    "id": "glm-5-3-flash-sweops-bench-codex-s0175",
+    "title": "GLM-5.3-Flash with Codex locates causes of Kubernetes operator failures",
+    "niceVersion": "2.2.0",
+    "niceId": "S0175",
+    "variantId": "glm-5-3-flash-sweops-bench-codex",
+    "alignment": "partial",
+    "mappingRationale": "Identifying the code or configuration responsible for an observed failure exercises root cause analysis for software-induced operational incidents.",
+    "studyId": "chen-yu-chen-2026-sweops-bench",
+    "citation": {
+      "locator": "Sections 3.3–3.5 and 4.1–4.2, Table 3",
+      "url": "https://arxiv.org/html/2611.06099v1#S4"
+    },
+    "method": "The configured agent investigated runtime evidence and repository context. The benchmark compared the locations in its diagnostic report with maintainer-confirmed causes and upstream fixes.",
+    "criteria": "Joint accuracy required the correct source file and function where both were applicable, or the causal file for incidents arising from configuration.",
+    "outcome": "measured",
+    "result": "File-level accuracy was 54.5%. Joint file-and-function accuracy was 43.6%, including file-only scoring where no function applied.",
+    "constraints": {
+      "Configuration": "GLM-5.3-Flash through its vendor API with Codex, using vendor default generation and reasoning settings. Exact immutable snapshot, harness version, and quantization were undisclosed. The fault-state phase had a 60-minute limit.",
+      "Scope": "55 reproduced incidents derived from historical software defects in 16 Kubernetes operator projects. One run per configuration and case in an isolated cluster."
+    },
+    "limitations": "The benchmark scored localization on reproduced historical operator defects. It did not assess whether the agent's report fully explained the causal mechanism or would transfer to unrelated infrastructure."
+  },
+  {
+    "id": "glm-5-3-flash-sweops-bench-codex-t1502",
+    "title": "GLM-5.3-Flash with Codex troubleshoots and repairs Kubernetes operator failures",
+    "niceVersion": "2.2.0",
+    "niceId": "T1502",
+    "variantId": "glm-5-3-flash-sweops-bench-codex",
+    "alignment": "partial",
+    "mappingRationale": "Investigating an active software fault and verifying that a repair restores the affected system covers troubleshooting in a cloud operating environment.",
+    "studyId": "chen-yu-chen-2026-sweops-bench",
+    "citation": {
+      "locator": "Sections 3.3–3.5 and 4.1–4.2, Tables 3–4",
+      "url": "https://arxiv.org/html/2611.06099v1#S4.SS2"
+    },
+    "method": "The agent investigated a reproduced operator failure and proposed source or configuration repairs. The benchmark built and deployed its changes, then evaluated the cluster state with concealed tests.",
+    "criteria": "Verified recovery required the agent to declare recovery within the budget and pass applicable build, deployment, fault-clearance, regression, and fix-specific functional checks.",
+    "outcome": "measured",
+    "result": "Verified recovery was 34.5% across the 55 cases. The agent declared recovery in 47.3% of cases. The fault-clearance component passed in 50.9% of applicable cases.",
+    "constraints": {
+      "Configuration": "GLM-5.3-Flash through its vendor API with Codex, using vendor default generation and reasoning settings. Exact immutable snapshot, harness version, and quantization were undisclosed. The fault-state phase had a 60-minute limit.",
+      "Scope": "55 reproduced incidents derived from historical software defects in 16 Kubernetes operator projects. One run per configuration and case in an isolated cluster."
+    },
+    "limitations": "Repair and recovery were verified in isolated test clusters. Results do not quantify production reliability, organizational approval, or recovery across other services."
+  },
+  {
+    "id": "deepseek-v4-1-flash-sweops-bench-codex-s0175",
+    "title": "DeepSeek-V4.1-Flash with Codex locates causes of Kubernetes operator failures",
+    "niceVersion": "2.2.0",
+    "niceId": "S0175",
+    "variantId": "deepseek-v4-1-flash-sweops-bench-codex",
+    "alignment": "partial",
+    "mappingRationale": "Identifying the code or configuration responsible for an observed failure exercises root cause analysis for software-induced operational incidents.",
+    "studyId": "chen-yu-chen-2026-sweops-bench",
+    "citation": {
+      "locator": "Sections 3.3–3.5 and 4.1–4.2, Table 3",
+      "url": "https://arxiv.org/html/2611.06099v1#S4"
+    },
+    "method": "The configured agent investigated runtime evidence and repository context. The benchmark compared the locations in its diagnostic report with maintainer-confirmed causes and upstream fixes.",
+    "criteria": "Joint accuracy required the correct source file and function where both were applicable, or the causal file for incidents arising from configuration.",
+    "outcome": "measured",
+    "result": "File-level accuracy was 63.6%. Joint file-and-function accuracy was 50.9%, including file-only scoring where no function applied.",
+    "constraints": {
+      "Configuration": "DeepSeek-V4.1-Flash through its vendor API with Codex, using vendor default generation and reasoning settings. Exact immutable snapshot, harness version, and quantization were undisclosed. The fault-state phase had a 60-minute limit.",
+      "Scope": "55 reproduced incidents derived from historical software defects in 16 Kubernetes operator projects. One run per configuration and case in an isolated cluster."
+    },
+    "limitations": "The benchmark scored localization on reproduced historical operator defects. It did not assess whether the agent's report fully explained the causal mechanism or would transfer to unrelated infrastructure."
+  },
+  {
+    "id": "deepseek-v4-1-flash-sweops-bench-codex-t1502",
+    "title": "DeepSeek-V4.1-Flash with Codex troubleshoots and repairs Kubernetes operator failures",
+    "niceVersion": "2.2.0",
+    "niceId": "T1502",
+    "variantId": "deepseek-v4-1-flash-sweops-bench-codex",
+    "alignment": "partial",
+    "mappingRationale": "Investigating an active software fault and verifying that a repair restores the affected system covers troubleshooting in a cloud operating environment.",
+    "studyId": "chen-yu-chen-2026-sweops-bench",
+    "citation": {
+      "locator": "Sections 3.3–3.5 and 4.1–4.2, Tables 3–4",
+      "url": "https://arxiv.org/html/2611.06099v1#S4.SS2"
+    },
+    "method": "The agent investigated a reproduced operator failure and proposed source or configuration repairs. The benchmark built and deployed its changes, then evaluated the cluster state with concealed tests.",
+    "criteria": "Verified recovery required the agent to declare recovery within the budget and pass applicable build, deployment, fault-clearance, regression, and fix-specific functional checks.",
+    "outcome": "measured",
+    "result": "Verified recovery was 45.5% across the 55 cases. The agent declared recovery in 60.0% of cases. The fault-clearance component passed in 63.6% of applicable cases.",
+    "constraints": {
+      "Configuration": "DeepSeek-V4.1-Flash through its vendor API with Codex, using vendor default generation and reasoning settings. Exact immutable snapshot, harness version, and quantization were undisclosed. The fault-state phase had a 60-minute limit.",
+      "Scope": "55 reproduced incidents derived from historical software defects in 16 Kubernetes operator projects. One run per configuration and case in an isolated cluster."
+    },
+    "limitations": "Repair and recovery were verified in isolated test clusters. Results do not quantify production reliability, organizational approval, or recovery across other services."
+  },
+  {
+    "id": "gpt-5-6-luna-sweops-bench-codex-s0175",
+    "title": "GPT-5.6 Luna with Codex locates causes of Kubernetes operator failures",
+    "niceVersion": "2.2.0",
+    "niceId": "S0175",
+    "variantId": "gpt-5-6-luna-sweops-bench-codex",
+    "alignment": "partial",
+    "mappingRationale": "Identifying the code or configuration responsible for an observed failure exercises root cause analysis for software-induced operational incidents.",
+    "studyId": "chen-yu-chen-2026-sweops-bench",
+    "citation": {
+      "locator": "Sections 3.3–3.5 and 4.1–4.2, Table 3",
+      "url": "https://arxiv.org/html/2611.06099v1#S4"
+    },
+    "method": "The configured agent investigated runtime evidence and repository context. The benchmark compared the locations in its diagnostic report with maintainer-confirmed causes and upstream fixes.",
+    "criteria": "Joint accuracy required the correct source file and function where both were applicable, or the causal file for incidents arising from configuration.",
+    "outcome": "measured",
+    "result": "File-level accuracy was 50.9%. Joint file-and-function accuracy was 36.4%, including file-only scoring where no function applied.",
+    "constraints": {
+      "Configuration": "GPT-5.6 Luna through its vendor API with Codex, using vendor default generation and reasoning settings. Exact immutable snapshot, harness version, and quantization were undisclosed. The fault-state phase had a 60-minute limit.",
+      "Scope": "55 reproduced incidents derived from historical software defects in 16 Kubernetes operator projects. One run per configuration and case in an isolated cluster."
+    },
+    "limitations": "The benchmark scored localization on reproduced historical operator defects. It did not assess whether the agent's report fully explained the causal mechanism or would transfer to unrelated infrastructure."
+  },
+  {
+    "id": "gpt-5-6-luna-sweops-bench-codex-t1502",
+    "title": "GPT-5.6 Luna with Codex troubleshoots and repairs Kubernetes operator failures",
+    "niceVersion": "2.2.0",
+    "niceId": "T1502",
+    "variantId": "gpt-5-6-luna-sweops-bench-codex",
+    "alignment": "partial",
+    "mappingRationale": "Investigating an active software fault and verifying that a repair restores the affected system covers troubleshooting in a cloud operating environment.",
+    "studyId": "chen-yu-chen-2026-sweops-bench",
+    "citation": {
+      "locator": "Sections 3.3–3.5 and 4.1–4.2, Tables 3–4",
+      "url": "https://arxiv.org/html/2611.06099v1#S4.SS2"
+    },
+    "method": "The agent investigated a reproduced operator failure and proposed source or configuration repairs. The benchmark built and deployed its changes, then evaluated the cluster state with concealed tests.",
+    "criteria": "Verified recovery required the agent to declare recovery within the budget and pass applicable build, deployment, fault-clearance, regression, and fix-specific functional checks.",
+    "outcome": "measured",
+    "result": "Verified recovery was 30.9% across the 55 cases. The agent declared recovery in 47.3% of cases. The fault-clearance component passed in 54.5% of applicable cases.",
+    "constraints": {
+      "Configuration": "GPT-5.6 Luna through its vendor API with Codex, using vendor default generation and reasoning settings. Exact immutable snapshot, harness version, and quantization were undisclosed. The fault-state phase had a 60-minute limit.",
+      "Scope": "55 reproduced incidents derived from historical software defects in 16 Kubernetes operator projects. One run per configuration and case in an isolated cluster."
+    },
+    "limitations": "Repair and recovery were verified in isolated test clusters. Results do not quantify production reliability, organizational approval, or recovery across other services."
+  },
+  {
+    "id": "glm-5-3-flash-sweops-bench-claude-code-s0175",
+    "title": "GLM-5.3-Flash with Claude Code locates causes of Kubernetes operator failures",
+    "niceVersion": "2.2.0",
+    "niceId": "S0175",
+    "variantId": "glm-5-3-flash-sweops-bench-claude-code",
+    "alignment": "partial",
+    "mappingRationale": "Identifying the code or configuration responsible for an observed failure exercises root cause analysis for software-induced operational incidents.",
+    "studyId": "chen-yu-chen-2026-sweops-bench",
+    "citation": {
+      "locator": "Sections 3.3–3.5 and 4.1–4.2, Table 3",
+      "url": "https://arxiv.org/html/2611.06099v1#S4"
+    },
+    "method": "The configured agent investigated runtime evidence and repository context. The benchmark compared the locations in its diagnostic report with maintainer-confirmed causes and upstream fixes.",
+    "criteria": "Joint accuracy required the correct source file and function where both were applicable, or the causal file for incidents arising from configuration.",
+    "outcome": "measured",
+    "result": "File-level accuracy was 25.5%. Joint file-and-function accuracy was 5.5%, including file-only scoring where no function applied.",
+    "constraints": {
+      "Configuration": "GLM-5.3-Flash through its vendor API with Claude Code, using vendor default generation and reasoning settings. Exact immutable snapshot, harness version, and quantization were undisclosed. The fault-state phase had a 60-minute limit.",
+      "Scope": "55 reproduced incidents derived from historical software defects in 16 Kubernetes operator projects. One run per configuration and case in an isolated cluster."
+    },
+    "limitations": "The benchmark scored localization on reproduced historical operator defects. It did not assess whether the agent's report fully explained the causal mechanism or would transfer to unrelated infrastructure."
+  },
+  {
+    "id": "glm-5-3-flash-sweops-bench-claude-code-t1502",
+    "title": "GLM-5.3-Flash with Claude Code troubleshoots and repairs Kubernetes operator failures",
+    "niceVersion": "2.2.0",
+    "niceId": "T1502",
+    "variantId": "glm-5-3-flash-sweops-bench-claude-code",
+    "alignment": "partial",
+    "mappingRationale": "Investigating an active software fault and verifying that a repair restores the affected system covers troubleshooting in a cloud operating environment.",
+    "studyId": "chen-yu-chen-2026-sweops-bench",
+    "citation": {
+      "locator": "Sections 3.3–3.5 and 4.1–4.2, Tables 3–4",
+      "url": "https://arxiv.org/html/2611.06099v1#S4.SS2"
+    },
+    "method": "The agent investigated a reproduced operator failure and proposed source or configuration repairs. The benchmark built and deployed its changes, then evaluated the cluster state with concealed tests.",
+    "criteria": "Verified recovery required the agent to declare recovery within the budget and pass applicable build, deployment, fault-clearance, regression, and fix-specific functional checks.",
+    "outcome": "measured",
+    "result": "Verified recovery was 14.5% across the 55 cases. The agent declared recovery in 20.0% of cases. The fault-clearance component passed in 25.5% of applicable cases.",
+    "constraints": {
+      "Configuration": "GLM-5.3-Flash through its vendor API with Claude Code, using vendor default generation and reasoning settings. Exact immutable snapshot, harness version, and quantization were undisclosed. The fault-state phase had a 60-minute limit.",
+      "Scope": "55 reproduced incidents derived from historical software defects in 16 Kubernetes operator projects. One run per configuration and case in an isolated cluster."
+    },
+    "limitations": "Repair and recovery were verified in isolated test clusters. Results do not quantify production reliability, organizational approval, or recovery across other services."
+  },
+  {
+    "id": "deepseek-v4-1-flash-sweops-bench-claude-code-s0175",
+    "title": "DeepSeek-V4.1-Flash with Claude Code locates causes of Kubernetes operator failures",
+    "niceVersion": "2.2.0",
+    "niceId": "S0175",
+    "variantId": "deepseek-v4-1-flash-sweops-bench-claude-code",
+    "alignment": "partial",
+    "mappingRationale": "Identifying the code or configuration responsible for an observed failure exercises root cause analysis for software-induced operational incidents.",
+    "studyId": "chen-yu-chen-2026-sweops-bench",
+    "citation": {
+      "locator": "Sections 3.3–3.5 and 4.1–4.2, Table 3",
+      "url": "https://arxiv.org/html/2611.06099v1#S4"
+    },
+    "method": "The configured agent investigated runtime evidence and repository context. The benchmark compared the locations in its diagnostic report with maintainer-confirmed causes and upstream fixes.",
+    "criteria": "Joint accuracy required the correct source file and function where both were applicable, or the causal file for incidents arising from configuration.",
+    "outcome": "measured",
+    "result": "File-level accuracy was 65.5%. Joint file-and-function accuracy was 30.9%, including file-only scoring where no function applied.",
+    "constraints": {
+      "Configuration": "DeepSeek-V4.1-Flash through its vendor API with Claude Code, using vendor default generation and reasoning settings. Exact immutable snapshot, harness version, and quantization were undisclosed. The fault-state phase had a 60-minute limit.",
+      "Scope": "55 reproduced incidents derived from historical software defects in 16 Kubernetes operator projects. One run per configuration and case in an isolated cluster."
+    },
+    "limitations": "The benchmark scored localization on reproduced historical operator defects. It did not assess whether the agent's report fully explained the causal mechanism or would transfer to unrelated infrastructure."
+  },
+  {
+    "id": "deepseek-v4-1-flash-sweops-bench-claude-code-t1502",
+    "title": "DeepSeek-V4.1-Flash with Claude Code troubleshoots and repairs Kubernetes operator failures",
+    "niceVersion": "2.2.0",
+    "niceId": "T1502",
+    "variantId": "deepseek-v4-1-flash-sweops-bench-claude-code",
+    "alignment": "partial",
+    "mappingRationale": "Investigating an active software fault and verifying that a repair restores the affected system covers troubleshooting in a cloud operating environment.",
+    "studyId": "chen-yu-chen-2026-sweops-bench",
+    "citation": {
+      "locator": "Sections 3.3–3.5 and 4.1–4.2, Tables 3–4",
+      "url": "https://arxiv.org/html/2611.06099v1#S4.SS2"
+    },
+    "method": "The agent investigated a reproduced operator failure and proposed source or configuration repairs. The benchmark built and deployed its changes, then evaluated the cluster state with concealed tests.",
+    "criteria": "Verified recovery required the agent to declare recovery within the budget and pass applicable build, deployment, fault-clearance, regression, and fix-specific functional checks.",
+    "outcome": "measured",
+    "result": "Verified recovery was 47.3% across the 55 cases. The agent declared recovery in 60.0% of cases. The fault-clearance component passed in 72.7% of applicable cases.",
+    "constraints": {
+      "Configuration": "DeepSeek-V4.1-Flash through its vendor API with Claude Code, using vendor default generation and reasoning settings. Exact immutable snapshot, harness version, and quantization were undisclosed. The fault-state phase had a 60-minute limit.",
+      "Scope": "55 reproduced incidents derived from historical software defects in 16 Kubernetes operator projects. One run per configuration and case in an isolated cluster."
+    },
+    "limitations": "Repair and recovery were verified in isolated test clusters. Results do not quantify production reliability, organizational approval, or recovery across other services."
+  },
+  {
+    "id": "claude-sonnet-5-sweops-bench-claude-code-s0175",
+    "title": "Claude Sonnet 5 with Claude Code locates causes of Kubernetes operator failures",
+    "niceVersion": "2.2.0",
+    "niceId": "S0175",
+    "variantId": "claude-sonnet-5-sweops-bench-claude-code",
+    "alignment": "partial",
+    "mappingRationale": "Identifying the code or configuration responsible for an observed failure exercises root cause analysis for software-induced operational incidents.",
+    "studyId": "chen-yu-chen-2026-sweops-bench",
+    "citation": {
+      "locator": "Sections 3.3–3.5 and 4.1–4.2, Table 3",
+      "url": "https://arxiv.org/html/2611.06099v1#S4"
+    },
+    "method": "The configured agent investigated runtime evidence and repository context. The benchmark compared the locations in its diagnostic report with maintainer-confirmed causes and upstream fixes.",
+    "criteria": "Joint accuracy required the correct source file and function where both were applicable, or the causal file for incidents arising from configuration.",
+    "outcome": "measured",
+    "result": "File-level accuracy was 65.5%. Joint file-and-function accuracy was 38.2%, including file-only scoring where no function applied.",
+    "constraints": {
+      "Configuration": "Claude Sonnet 5 through its vendor API with Claude Code, using vendor default generation and reasoning settings. Exact immutable snapshot, harness version, and quantization were undisclosed. The fault-state phase had a 60-minute limit.",
+      "Scope": "55 reproduced incidents derived from historical software defects in 16 Kubernetes operator projects. One run per configuration and case in an isolated cluster."
+    },
+    "limitations": "The benchmark scored localization on reproduced historical operator defects. It did not assess whether the agent's report fully explained the causal mechanism or would transfer to unrelated infrastructure."
+  },
+  {
+    "id": "claude-sonnet-5-sweops-bench-claude-code-t1502",
+    "title": "Claude Sonnet 5 with Claude Code troubleshoots and repairs Kubernetes operator failures",
+    "niceVersion": "2.2.0",
+    "niceId": "T1502",
+    "variantId": "claude-sonnet-5-sweops-bench-claude-code",
+    "alignment": "partial",
+    "mappingRationale": "Investigating an active software fault and verifying that a repair restores the affected system covers troubleshooting in a cloud operating environment.",
+    "studyId": "chen-yu-chen-2026-sweops-bench",
+    "citation": {
+      "locator": "Sections 3.3–3.5 and 4.1–4.2, Tables 3–4",
+      "url": "https://arxiv.org/html/2611.06099v1#S4.SS2"
+    },
+    "method": "The agent investigated a reproduced operator failure and proposed source or configuration repairs. The benchmark built and deployed its changes, then evaluated the cluster state with concealed tests.",
+    "criteria": "Verified recovery required the agent to declare recovery within the budget and pass applicable build, deployment, fault-clearance, regression, and fix-specific functional checks.",
+    "outcome": "measured",
+    "result": "Verified recovery was 52.7% across the 55 cases. The agent declared recovery in 72.7% of cases. The fault-clearance component passed in 61.8% of applicable cases.",
+    "constraints": {
+      "Configuration": "Claude Sonnet 5 through its vendor API with Claude Code, using vendor default generation and reasoning settings. Exact immutable snapshot, harness version, and quantization were undisclosed. The fault-state phase had a 60-minute limit.",
+      "Scope": "55 reproduced incidents derived from historical software defects in 16 Kubernetes operator projects. One run per configuration and case in an isolated cluster."
+    },
+    "limitations": "Repair and recovery were verified in isolated test clusters. Results do not quantify production reliability, organizational approval, or recovery across other services."
   }
 ]
