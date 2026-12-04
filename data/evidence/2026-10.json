@@ -15666,5 +15666,580 @@
       "Scope": "The RCAtlas core evaluation uses 90 validated microservice cases selected from eight public datasets."
     },
     "limitations": "The study maps outputs to a shared component inventory. Its dataset and implementation may differ from the agents’ original evaluations."
+  },
+  {
+    "id": "plelog-sun26-log-anomaly-loghub-original-s0477",
+    "title": "PLELog on original parsed LogHub logs",
+    "niceVersion": "2.2.0",
+    "niceId": "S0477",
+    "variantId": "plelog-sun26-log-anomaly-loghub-original",
+    "alignment": "partial",
+    "mappingRationale": "Classifying log sequences as normal or anomalous exercises the identification of anomalous system activity in log telemetry.",
+    "studyId": "sun-et-al-2026-log-anomaly-parsing-to-deployment",
+    "citation": {
+      "locator": "Table 7, PLELog original scores; §§3.4 and 4.3",
+      "url": "https://asi.cs.cityu.edu.hk/paper/JSS_j.jss.2026.113161.pdf#page=13"
+    },
+    "method": "The authors scored binary anomaly detection on held-out sequences with matched window boundaries across conditions.",
+    "criteria": "Anomaly-class F1 is the harmonic mean of precision and recall for sequences labeled anomalous. No passing cutoff was specified.",
+    "outcome": "measured",
+    "result": "Mean F1 across datasets 63.51% (calculated). Dataset F1: HDFS 78.6%, Hadoop 74.3%, Spark 69.1%, Zookeeper 72.5%, OpenStack 61.8%, BGL 66.4%, HPC 58.7%, Thunderbird 52.1%, Windows 63.5%, Linux 65.0%, Mac 60.3%, Android 62.7%, HealthApp 48.9%, Apache 67.8%, OpenSSH 59.6%, Proxifier 54.8%.",
+    "constraints": {
+      "Configuration": "2,000 representative messages per public dataset used for training. Original parsed logs as produced by the study parsers. Matched chronological 60% training, 20% validation and 20% test split.",
+      "Scope": "16 public LogHub datasets. Data were grouped into sessions where identifiers were available and otherwise into event-count windows. Experts labeled anomalies for the public datasets that lacked original labels and for the four industrial datasets."
+    },
+    "limitations": "The detector implementation revision and checkpoint depend on this study's run, with neither disclosed. The study labels the detector PLELog and cites Lin and Chiang (2022). The original PLELog paper is by Yang et al. (2021), so the implementation could not be independently confirmed."
+  },
+  {
+    "id": "plelog-sun26-log-anomaly-loghub-corrected-s0477",
+    "title": "PLELog on corrected parsed LogHub logs",
+    "niceVersion": "2.2.0",
+    "niceId": "S0477",
+    "variantId": "plelog-sun26-log-anomaly-loghub-corrected",
+    "alignment": "partial",
+    "mappingRationale": "Classifying log sequences as normal or anomalous exercises the identification of anomalous system activity in log telemetry.",
+    "studyId": "sun-et-al-2026-log-anomaly-parsing-to-deployment",
+    "citation": {
+      "locator": "Table 7, PLELog corrected scores; §§3.4 and 4.3",
+      "url": "https://asi.cs.cityu.edu.hk/paper/JSS_j.jss.2026.113161.pdf#page=13"
+    },
+    "method": "The authors scored binary anomaly detection on held-out sequences with matched window boundaries across conditions. Experts rectified identified parse errors in both training and test inputs as a controlled comparison.",
+    "criteria": "Anomaly-class F1 is the harmonic mean of precision and recall for sequences labeled anomalous. No passing cutoff was specified.",
+    "outcome": "measured",
+    "result": "Mean F1 across datasets 67.26% (calculated). Mean change from the matched baseline +3.75 percentage points. Dataset F1: HDFS 81.2%, Hadoop 77.1%, Spark 72.8%, Zookeeper 75.0%, OpenStack 65.7%, BGL 70.2%, HPC 62.9%, Thunderbird 56.9%, Windows 67.4%, Linux 68.8%, Mac 64.2%, Android 66.5%, HealthApp 52.8%, Apache 71.6%, OpenSSH 63.7%, Proxifier 59.3%.",
+    "constraints": {
+      "Configuration": "2,000 representative messages per public dataset used for training. Expert-corrected parsed logs in training and test inputs. Matched chronological 60% training, 20% validation and 20% test split.",
+      "Scope": "16 public LogHub datasets. Data were grouped into sessions where identifiers were available and otherwise into event-count windows. Experts labeled anomalies for the public datasets that lacked original labels and for the four industrial datasets."
+    },
+    "limitations": "The detector implementation revision and checkpoint depend on this study's run, with neither disclosed. The study labels the detector PLELog and cites Lin and Chiang (2022). The original PLELog paper is by Yang et al. (2021), so the implementation could not be independently confirmed. Expert corrections represent an oracle-style comparison, with error identification and correction carried out within the same protocol."
+  },
+  {
+    "id": "plelog-sun26-log-anomaly-industrial-original-s0477",
+    "title": "PLELog on original parsed industrial logs",
+    "niceVersion": "2.2.0",
+    "niceId": "S0477",
+    "variantId": "plelog-sun26-log-anomaly-industrial-original",
+    "alignment": "partial",
+    "mappingRationale": "Classifying log sequences as normal or anomalous exercises the identification of anomalous system activity in log telemetry.",
+    "studyId": "sun-et-al-2026-log-anomaly-parsing-to-deployment",
+    "citation": {
+      "locator": "Table 7, PLELog original scores; §§3.4 and 4.3",
+      "url": "https://asi.cs.cityu.edu.hk/paper/JSS_j.jss.2026.113161.pdf#page=13"
+    },
+    "method": "The authors scored binary anomaly detection on held-out sequences with matched window boundaries across conditions.",
+    "criteria": "Anomaly-class F1 is the harmonic mean of precision and recall for sequences labeled anomalous. No passing cutoff was specified.",
+    "outcome": "measured",
+    "result": "Mean F1 across datasets 42.40% (calculated). Dataset F1: FALL 44.9%, PIMS 39.8%, SCADA-X 31.2%, BOSS 53.7%.",
+    "constraints": {
+      "Configuration": "3,000 diversity-sampled industrial messages per dataset used for training. Original parsed logs as produced by the study parsers. Matched chronological 60% training, 20% validation and 20% test split.",
+      "Scope": "Four proprietary datasets: FALL, PIMS, SCADA-X and BOSS. Sequences use 20-log windows with stride 10. Experts labeled anomalies for the public datasets that lacked original labels and for the four industrial datasets."
+    },
+    "limitations": "The detector implementation revision and checkpoint depend on this study's run, with neither disclosed. The study labels the detector PLELog and cites Lin and Chiang (2022). The original PLELog paper is by Yang et al. (2021), so the implementation could not be independently confirmed. The datasets are proprietary and the study states that data are available on request."
+  },
+  {
+    "id": "plelog-sun26-log-anomaly-industrial-corrected-s0477",
+    "title": "PLELog on corrected parsed industrial logs",
+    "niceVersion": "2.2.0",
+    "niceId": "S0477",
+    "variantId": "plelog-sun26-log-anomaly-industrial-corrected",
+    "alignment": "partial",
+    "mappingRationale": "Classifying log sequences as normal or anomalous exercises the identification of anomalous system activity in log telemetry.",
+    "studyId": "sun-et-al-2026-log-anomaly-parsing-to-deployment",
+    "citation": {
+      "locator": "Table 7, PLELog corrected scores; §§3.4 and 4.3",
+      "url": "https://asi.cs.cityu.edu.hk/paper/JSS_j.jss.2026.113161.pdf#page=13"
+    },
+    "method": "The authors scored binary anomaly detection on held-out sequences with matched window boundaries across conditions. Experts rectified identified parse errors in both training and test inputs as a controlled comparison.",
+    "criteria": "Anomaly-class F1 is the harmonic mean of precision and recall for sequences labeled anomalous. No passing cutoff was specified.",
+    "outcome": "measured",
+    "result": "Mean F1 across datasets 45.62% (calculated). Mean change from the matched baseline +3.22 percentage points. Dataset F1: FALL 48.2%, PIMS 42.9%, SCADA-X 34.6%, BOSS 56.8%.",
+    "constraints": {
+      "Configuration": "3,000 diversity-sampled industrial messages per dataset used for training. Expert-corrected parsed logs in training and test inputs. Matched chronological 60% training, 20% validation and 20% test split. The industrial-only training condition also serves as the base for the Table 9 comparison.",
+      "Scope": "Four proprietary datasets: FALL, PIMS, SCADA-X and BOSS. Sequences use 20-log windows with stride 10. Experts labeled anomalies for the public datasets that lacked original labels and for the four industrial datasets."
+    },
+    "limitations": "The detector implementation revision and checkpoint depend on this study's run, with neither disclosed. The study labels the detector PLELog and cites Lin and Chiang (2022). The original PLELog paper is by Yang et al. (2021), so the implementation could not be independently confirmed. The datasets are proprietary and the study states that data are available on request. Expert corrections represent an oracle-style comparison, with error identification and correction carried out within the same protocol."
+  },
+  {
+    "id": "plelog-sun26-log-anomaly-industrial-public-augmentation-s0477",
+    "title": "PLELog with public-log training augmentation",
+    "niceVersion": "2.2.0",
+    "niceId": "S0477",
+    "variantId": "plelog-sun26-log-anomaly-industrial-public-augmentation",
+    "alignment": "partial",
+    "mappingRationale": "Classifying log sequences as normal or anomalous exercises the identification of anomalous system activity in log telemetry.",
+    "studyId": "sun-et-al-2026-log-anomaly-parsing-to-deployment",
+    "citation": {
+      "locator": "Table 9, PLELog augmented scores; §§4.2, 4.3 and 5.3",
+      "url": "https://asi.cs.cityu.edu.hk/paper/JSS_j.jss.2026.113161.pdf#page=14"
+    },
+    "method": "The study added a diversity-selected auxiliary set drawn from LogHub to industrial training, using the matched industrial validation and test splits.",
+    "criteria": "Anomaly-class F1 is the harmonic mean of precision and recall for sequences labeled anomalous. No passing cutoff was specified.",
+    "outcome": "measured",
+    "result": "Mean F1 across datasets 54.20% (calculated). Mean change from the matched baseline +8.58 percentage points. Dataset F1: FALL 56.8%, PIMS 48.3%, SCADA-X 49.3%, BOSS 62.4%.",
+    "constraints": {
+      "Configuration": "3,000 representative local training log messages plus 7,000 auxiliary public log messages. Matched chronological 60% training, 20% validation and 20% test split.",
+      "Scope": "Four proprietary datasets: FALL, PIMS, SCADA-X and BOSS. Sequences use 20-log windows with stride 10. Industrial anomaly labels were assigned by domain experts."
+    },
+    "limitations": "The detector implementation revision and checkpoint depend on this study's run, with neither disclosed. The study labels the detector PLELog and cites Lin and Chiang (2022). The original PLELog paper is by Yang et al. (2021), so the implementation could not be independently confirmed. The datasets are proprietary and the study states that data are available on request. Results are specific to the selected auxiliary set and target domains."
+  },
+  {
+    "id": "logbert-sun26-log-anomaly-loghub-original-s0477",
+    "title": "LogBERT on original parsed LogHub logs",
+    "niceVersion": "2.2.0",
+    "niceId": "S0477",
+    "variantId": "logbert-sun26-log-anomaly-loghub-original",
+    "alignment": "partial",
+    "mappingRationale": "Classifying log sequences as normal or anomalous exercises the identification of anomalous system activity in log telemetry.",
+    "studyId": "sun-et-al-2026-log-anomaly-parsing-to-deployment",
+    "citation": {
+      "locator": "Table 7, LogBERT original scores; §§3.4 and 4.3",
+      "url": "https://asi.cs.cityu.edu.hk/paper/JSS_j.jss.2026.113161.pdf#page=13"
+    },
+    "method": "The authors scored binary anomaly detection on held-out sequences with matched window boundaries across conditions.",
+    "criteria": "Anomaly-class F1 is the harmonic mean of precision and recall for sequences labeled anomalous. No passing cutoff was specified.",
+    "outcome": "measured",
+    "result": "Mean F1 across datasets 71.63% (calculated). Dataset F1: HDFS 85.1%, Hadoop 82.6%, Spark 78.4%, Zookeeper 81.9%, OpenStack 70.4%, BGL 75.8%, HPC 67.9%, Thunderbird 61.7%, Windows 72.2%, Linux 63.9%, Mac 69.5%, Android 71.1%, HealthApp 57.4%, Apache 76.5%, OpenSSH 68.2%, Proxifier 63.5%.",
+    "constraints": {
+      "Configuration": "2,000 representative messages per public dataset used for training. Original parsed logs as produced by the study parsers. Matched chronological 60% training, 20% validation and 20% test split.",
+      "Scope": "16 public LogHub datasets. Data were grouped into sessions where identifiers were available and otherwise into event-count windows. Experts labeled anomalies for the public datasets that lacked original labels and for the four industrial datasets."
+    },
+    "limitations": "The detector implementation revision and checkpoint depend on this study's run, with neither disclosed."
+  },
+  {
+    "id": "logbert-sun26-log-anomaly-loghub-corrected-s0477",
+    "title": "LogBERT on corrected parsed LogHub logs",
+    "niceVersion": "2.2.0",
+    "niceId": "S0477",
+    "variantId": "logbert-sun26-log-anomaly-loghub-corrected",
+    "alignment": "partial",
+    "mappingRationale": "Classifying log sequences as normal or anomalous exercises the identification of anomalous system activity in log telemetry.",
+    "studyId": "sun-et-al-2026-log-anomaly-parsing-to-deployment",
+    "citation": {
+      "locator": "Table 7, LogBERT corrected scores; §§3.4 and 4.3",
+      "url": "https://asi.cs.cityu.edu.hk/paper/JSS_j.jss.2026.113161.pdf#page=13"
+    },
+    "method": "The authors scored binary anomaly detection on held-out sequences with matched window boundaries across conditions. Experts rectified identified parse errors in both training and test inputs as a controlled comparison.",
+    "criteria": "Anomaly-class F1 is the harmonic mean of precision and recall for sequences labeled anomalous. No passing cutoff was specified.",
+    "outcome": "measured",
+    "result": "Mean F1 across datasets 75.89% (calculated). Mean change from the matched baseline +4.26 percentage points. Dataset F1: HDFS 88.0%, Hadoop 85.7%, Spark 82.6%, Zookeeper 84.7%, OpenStack 75.0%, BGL 79.9%, HPC 72.5%, Thunderbird 67.3%, Windows 76.5%, Linux 68.1%, Mac 74.0%, Android 75.4%, HealthApp 62.1%, Apache 80.7%, OpenSSH 72.9%, Proxifier 68.8%.",
+    "constraints": {
+      "Configuration": "2,000 representative messages per public dataset used for training. Expert-corrected parsed logs in training and test inputs. Matched chronological 60% training, 20% validation and 20% test split.",
+      "Scope": "16 public LogHub datasets. Data were grouped into sessions where identifiers were available and otherwise into event-count windows. Experts labeled anomalies for the public datasets that lacked original labels and for the four industrial datasets."
+    },
+    "limitations": "The detector implementation revision and checkpoint depend on this study's run, with neither disclosed. Expert corrections represent an oracle-style comparison, with error identification and correction carried out within the same protocol."
+  },
+  {
+    "id": "logbert-sun26-log-anomaly-industrial-original-s0477",
+    "title": "LogBERT on original parsed industrial logs",
+    "niceVersion": "2.2.0",
+    "niceId": "S0477",
+    "variantId": "logbert-sun26-log-anomaly-industrial-original",
+    "alignment": "partial",
+    "mappingRationale": "Classifying log sequences as normal or anomalous exercises the identification of anomalous system activity in log telemetry.",
+    "studyId": "sun-et-al-2026-log-anomaly-parsing-to-deployment",
+    "citation": {
+      "locator": "Table 7, LogBERT original scores; §§3.4 and 4.3",
+      "url": "https://asi.cs.cityu.edu.hk/paper/JSS_j.jss.2026.113161.pdf#page=13"
+    },
+    "method": "The authors scored binary anomaly detection on held-out sequences with matched window boundaries across conditions.",
+    "criteria": "Anomaly-class F1 is the harmonic mean of precision and recall for sequences labeled anomalous. No passing cutoff was specified.",
+    "outcome": "measured",
+    "result": "Mean F1 across datasets 52.10% (calculated). Dataset F1: FALL 52.8%, PIMS 48.6%, SCADA-X 46.9%, BOSS 60.1%.",
+    "constraints": {
+      "Configuration": "3,000 diversity-sampled industrial messages per dataset used for training. Original parsed logs as produced by the study parsers. Matched chronological 60% training, 20% validation and 20% test split.",
+      "Scope": "Four proprietary datasets: FALL, PIMS, SCADA-X and BOSS. Sequences use 20-log windows with stride 10. Experts labeled anomalies for the public datasets that lacked original labels and for the four industrial datasets."
+    },
+    "limitations": "The detector implementation revision and checkpoint depend on this study's run, with neither disclosed. The datasets are proprietary and the study states that data are available on request."
+  },
+  {
+    "id": "logbert-sun26-log-anomaly-industrial-corrected-s0477",
+    "title": "LogBERT on corrected parsed industrial logs",
+    "niceVersion": "2.2.0",
+    "niceId": "S0477",
+    "variantId": "logbert-sun26-log-anomaly-industrial-corrected",
+    "alignment": "partial",
+    "mappingRationale": "Classifying log sequences as normal or anomalous exercises the identification of anomalous system activity in log telemetry.",
+    "studyId": "sun-et-al-2026-log-anomaly-parsing-to-deployment",
+    "citation": {
+      "locator": "Table 7, LogBERT corrected scores; §§3.4 and 4.3",
+      "url": "https://asi.cs.cityu.edu.hk/paper/JSS_j.jss.2026.113161.pdf#page=13"
+    },
+    "method": "The authors scored binary anomaly detection on held-out sequences with matched window boundaries across conditions. Experts rectified identified parse errors in both training and test inputs as a controlled comparison.",
+    "criteria": "Anomaly-class F1 is the harmonic mean of precision and recall for sequences labeled anomalous. No passing cutoff was specified.",
+    "outcome": "measured",
+    "result": "Mean F1 across datasets 55.75% (calculated). Mean change from the matched baseline +3.65 percentage points. Dataset F1: FALL 56.1%, PIMS 52.1%, SCADA-X 51.3%, BOSS 63.5%.",
+    "constraints": {
+      "Configuration": "3,000 diversity-sampled industrial messages per dataset used for training. Expert-corrected parsed logs in training and test inputs. Matched chronological 60% training, 20% validation and 20% test split. The industrial-only training condition also serves as the base for the Table 9 comparison.",
+      "Scope": "Four proprietary datasets: FALL, PIMS, SCADA-X and BOSS. Sequences use 20-log windows with stride 10. Experts labeled anomalies for the public datasets that lacked original labels and for the four industrial datasets."
+    },
+    "limitations": "The detector implementation revision and checkpoint depend on this study's run, with neither disclosed. The datasets are proprietary and the study states that data are available on request. Expert corrections represent an oracle-style comparison, with error identification and correction carried out within the same protocol."
+  },
+  {
+    "id": "logbert-sun26-log-anomaly-industrial-public-augmentation-s0477",
+    "title": "LogBERT with public-log training augmentation",
+    "niceVersion": "2.2.0",
+    "niceId": "S0477",
+    "variantId": "logbert-sun26-log-anomaly-industrial-public-augmentation",
+    "alignment": "partial",
+    "mappingRationale": "Classifying log sequences as normal or anomalous exercises the identification of anomalous system activity in log telemetry.",
+    "studyId": "sun-et-al-2026-log-anomaly-parsing-to-deployment",
+    "citation": {
+      "locator": "Table 9, LogBERT augmented scores; §§4.2, 4.3 and 5.3",
+      "url": "https://asi.cs.cityu.edu.hk/paper/JSS_j.jss.2026.113161.pdf#page=14"
+    },
+    "method": "The study added a diversity-selected auxiliary set drawn from LogHub to industrial training, using the matched industrial validation and test splits.",
+    "criteria": "Anomaly-class F1 is the harmonic mean of precision and recall for sequences labeled anomalous. No passing cutoff was specified.",
+    "outcome": "measured",
+    "result": "Mean F1 across datasets 60.10% (calculated). Mean change from the matched baseline +4.35 percentage points. Declines in percentage points: SCADA-X -2.1, BOSS -1.9. Dataset F1: FALL 71.2%, PIMS 58.4%, SCADA-X 49.2%, BOSS 61.6%.",
+    "constraints": {
+      "Configuration": "3,000 representative local training log messages plus 7,000 auxiliary public log messages. Matched chronological 60% training, 20% validation and 20% test split.",
+      "Scope": "Four proprietary datasets: FALL, PIMS, SCADA-X and BOSS. Sequences use 20-log windows with stride 10. Industrial anomaly labels were assigned by domain experts."
+    },
+    "limitations": "The detector implementation revision and checkpoint depend on this study's run, with neither disclosed. The datasets are proprietary and the study states that data are available on request. Results are specific to the selected auxiliary set and target domains."
+  },
+  {
+    "id": "semirald-sun26-log-anomaly-loghub-original-s0477",
+    "title": "SemiRALD on original parsed LogHub logs",
+    "niceVersion": "2.2.0",
+    "niceId": "S0477",
+    "variantId": "semirald-sun26-log-anomaly-loghub-original",
+    "alignment": "partial",
+    "mappingRationale": "Classifying log sequences as normal or anomalous exercises the identification of anomalous system activity in log telemetry.",
+    "studyId": "sun-et-al-2026-log-anomaly-parsing-to-deployment",
+    "citation": {
+      "locator": "Table 7, SemiRALD original scores; §§3.4 and 4.3",
+      "url": "https://asi.cs.cityu.edu.hk/paper/JSS_j.jss.2026.113161.pdf#page=13"
+    },
+    "method": "The authors scored binary anomaly detection on held-out sequences with matched window boundaries across conditions.",
+    "criteria": "Anomaly-class F1 is the harmonic mean of precision and recall for sequences labeled anomalous. No passing cutoff was specified.",
+    "outcome": "measured",
+    "result": "Mean F1 across datasets 88.92% (calculated). Dataset F1: HDFS 93.8%, Hadoop 94.2%, Spark 91.0%, Zookeeper 94.6%, OpenStack 88.2%, BGL 90.1%, HPC 86.3%, Thunderbird 83.5%, Windows 88.9%, Linux 89.6%, Mac 87.2%, Android 88.0%, HealthApp 82.4%, Apache 91.2%, OpenSSH 88.7%, Proxifier 85.1%.",
+    "constraints": {
+      "Configuration": "2,000 representative messages per public dataset used for training. Original parsed logs as produced by the study parsers. Matched chronological 60% training, 20% validation and 20% test split.",
+      "Scope": "16 public LogHub datasets. Data were grouped into sessions where identifiers were available and otherwise into event-count windows. Experts labeled anomalies for the public datasets that lacked original labels and for the four industrial datasets."
+    },
+    "limitations": "The detector implementation revision and checkpoint depend on this study's run, with neither disclosed. The benchmark does not identify which implementation subvariant was used."
+  },
+  {
+    "id": "semirald-sun26-log-anomaly-loghub-corrected-s0477",
+    "title": "SemiRALD on corrected parsed LogHub logs",
+    "niceVersion": "2.2.0",
+    "niceId": "S0477",
+    "variantId": "semirald-sun26-log-anomaly-loghub-corrected",
+    "alignment": "partial",
+    "mappingRationale": "Classifying log sequences as normal or anomalous exercises the identification of anomalous system activity in log telemetry.",
+    "studyId": "sun-et-al-2026-log-anomaly-parsing-to-deployment",
+    "citation": {
+      "locator": "Table 7, SemiRALD corrected scores; §§3.4 and 4.3",
+      "url": "https://asi.cs.cityu.edu.hk/paper/JSS_j.jss.2026.113161.pdf#page=13"
+    },
+    "method": "The authors scored binary anomaly detection on held-out sequences with matched window boundaries across conditions. Experts rectified identified parse errors in both training and test inputs as a controlled comparison.",
+    "criteria": "Anomaly-class F1 is the harmonic mean of precision and recall for sequences labeled anomalous. No passing cutoff was specified.",
+    "outcome": "measured",
+    "result": "Mean F1 across datasets 91.89% (calculated). Mean change from the matched baseline +2.96 percentage points. Dataset F1: HDFS 95.4%, Hadoop 95.8%, Spark 93.6%, Zookeeper 96.0%, OpenStack 91.0%, BGL 92.9%, HPC 89.8%, Thunderbird 87.9%, Windows 91.7%, Linux 92.4%, Mac 90.3%, Android 91.2%, HealthApp 86.9%, Apache 93.8%, OpenSSH 91.9%, Proxifier 89.6%.",
+    "constraints": {
+      "Configuration": "2,000 representative messages per public dataset used for training. Expert-corrected parsed logs in training and test inputs. Matched chronological 60% training, 20% validation and 20% test split.",
+      "Scope": "16 public LogHub datasets. Data were grouped into sessions where identifiers were available and otherwise into event-count windows. Experts labeled anomalies for the public datasets that lacked original labels and for the four industrial datasets."
+    },
+    "limitations": "The detector implementation revision and checkpoint depend on this study's run, with neither disclosed. The benchmark does not identify which implementation subvariant was used. Expert corrections represent an oracle-style comparison, with error identification and correction carried out within the same protocol."
+  },
+  {
+    "id": "semirald-sun26-log-anomaly-industrial-original-s0477",
+    "title": "SemiRALD on original parsed industrial logs",
+    "niceVersion": "2.2.0",
+    "niceId": "S0477",
+    "variantId": "semirald-sun26-log-anomaly-industrial-original",
+    "alignment": "partial",
+    "mappingRationale": "Classifying log sequences as normal or anomalous exercises the identification of anomalous system activity in log telemetry.",
+    "studyId": "sun-et-al-2026-log-anomaly-parsing-to-deployment",
+    "citation": {
+      "locator": "Table 7, SemiRALD original scores; §§3.4 and 4.3",
+      "url": "https://asi.cs.cityu.edu.hk/paper/JSS_j.jss.2026.113161.pdf#page=13"
+    },
+    "method": "The authors scored binary anomaly detection on held-out sequences with matched window boundaries across conditions.",
+    "criteria": "Anomaly-class F1 is the harmonic mean of precision and recall for sequences labeled anomalous. No passing cutoff was specified.",
+    "outcome": "measured",
+    "result": "Mean F1 across datasets 64.20% (calculated). Dataset F1: FALL 65.7%, PIMS 61.9%, SCADA-X 58.4%, BOSS 70.8%.",
+    "constraints": {
+      "Configuration": "3,000 diversity-sampled industrial messages per dataset used for training. Original parsed logs as produced by the study parsers. Matched chronological 60% training, 20% validation and 20% test split.",
+      "Scope": "Four proprietary datasets: FALL, PIMS, SCADA-X and BOSS. Sequences use 20-log windows with stride 10. Experts labeled anomalies for the public datasets that lacked original labels and for the four industrial datasets."
+    },
+    "limitations": "The detector implementation revision and checkpoint depend on this study's run, with neither disclosed. The benchmark does not identify which implementation subvariant was used. The datasets are proprietary and the study states that data are available on request."
+  },
+  {
+    "id": "semirald-sun26-log-anomaly-industrial-corrected-s0477",
+    "title": "SemiRALD on corrected parsed industrial logs",
+    "niceVersion": "2.2.0",
+    "niceId": "S0477",
+    "variantId": "semirald-sun26-log-anomaly-industrial-corrected",
+    "alignment": "partial",
+    "mappingRationale": "Classifying log sequences as normal or anomalous exercises the identification of anomalous system activity in log telemetry.",
+    "studyId": "sun-et-al-2026-log-anomaly-parsing-to-deployment",
+    "citation": {
+      "locator": "Table 7, SemiRALD corrected scores; §§3.4 and 4.3",
+      "url": "https://asi.cs.cityu.edu.hk/paper/JSS_j.jss.2026.113161.pdf#page=13"
+    },
+    "method": "The authors scored binary anomaly detection on held-out sequences with matched window boundaries across conditions. Experts rectified identified parse errors in both training and test inputs as a controlled comparison.",
+    "criteria": "Anomaly-class F1 is the harmonic mean of precision and recall for sequences labeled anomalous. No passing cutoff was specified.",
+    "outcome": "measured",
+    "result": "Mean F1 across datasets 67.58% (calculated). Mean change from the matched baseline +3.38 percentage points. Dataset F1: FALL 68.9%, PIMS 65.2%, SCADA-X 62.6%, BOSS 73.6%.",
+    "constraints": {
+      "Configuration": "3,000 diversity-sampled industrial messages per dataset used for training. Expert-corrected parsed logs in training and test inputs. Matched chronological 60% training, 20% validation and 20% test split. The industrial-only training condition also serves as the base for the Table 9 comparison.",
+      "Scope": "Four proprietary datasets: FALL, PIMS, SCADA-X and BOSS. Sequences use 20-log windows with stride 10. Experts labeled anomalies for the public datasets that lacked original labels and for the four industrial datasets."
+    },
+    "limitations": "The detector implementation revision and checkpoint depend on this study's run, with neither disclosed. The benchmark does not identify which implementation subvariant was used. The datasets are proprietary and the study states that data are available on request. Expert corrections represent an oracle-style comparison, with error identification and correction carried out within the same protocol."
+  },
+  {
+    "id": "semirald-sun26-log-anomaly-industrial-public-augmentation-s0477",
+    "title": "SemiRALD with public-log training augmentation",
+    "niceVersion": "2.2.0",
+    "niceId": "S0477",
+    "variantId": "semirald-sun26-log-anomaly-industrial-public-augmentation",
+    "alignment": "partial",
+    "mappingRationale": "Classifying log sequences as normal or anomalous exercises the identification of anomalous system activity in log telemetry.",
+    "studyId": "sun-et-al-2026-log-anomaly-parsing-to-deployment",
+    "citation": {
+      "locator": "Table 9, SemiRALD augmented scores; §§4.2, 4.3 and 5.3",
+      "url": "https://asi.cs.cityu.edu.hk/paper/JSS_j.jss.2026.113161.pdf#page=14"
+    },
+    "method": "The study added a diversity-selected auxiliary set drawn from LogHub to industrial training, using the matched industrial validation and test splits.",
+    "criteria": "Anomaly-class F1 is the harmonic mean of precision and recall for sequences labeled anomalous. No passing cutoff was specified.",
+    "outcome": "measured",
+    "result": "Mean F1 across datasets 70.60% (calculated). Mean change from the matched baseline +3.02 percentage points. Declines in percentage points: BOSS -0.5. Dataset F1: FALL 74.2%, PIMS 68.1%, SCADA-X 67.0%, BOSS 73.1%.",
+    "constraints": {
+      "Configuration": "3,000 representative local training log messages plus 7,000 auxiliary public log messages. Matched chronological 60% training, 20% validation and 20% test split.",
+      "Scope": "Four proprietary datasets: FALL, PIMS, SCADA-X and BOSS. Sequences use 20-log windows with stride 10. Industrial anomaly labels were assigned by domain experts."
+    },
+    "limitations": "The detector implementation revision and checkpoint depend on this study's run, with neither disclosed. The benchmark does not identify which implementation subvariant was used. The datasets are proprietary and the study states that data are available on request. Results are specific to the selected auxiliary set and target domains."
+  },
+  {
+    "id": "semismac-sun26-log-anomaly-loghub-original-s0477",
+    "title": "SemiSMAC on original parsed LogHub logs",
+    "niceVersion": "2.2.0",
+    "niceId": "S0477",
+    "variantId": "semismac-sun26-log-anomaly-loghub-original",
+    "alignment": "partial",
+    "mappingRationale": "Classifying log sequences as normal or anomalous exercises the identification of anomalous system activity in log telemetry.",
+    "studyId": "sun-et-al-2026-log-anomaly-parsing-to-deployment",
+    "citation": {
+      "locator": "Table 7, SemiSMAC original scores; §§3.4 and 4.3",
+      "url": "https://asi.cs.cityu.edu.hk/paper/JSS_j.jss.2026.113161.pdf#page=13"
+    },
+    "method": "The authors scored binary anomaly detection on held-out sequences with matched window boundaries across conditions.",
+    "criteria": "Anomaly-class F1 is the harmonic mean of precision and recall for sequences labeled anomalous. No passing cutoff was specified.",
+    "outcome": "measured",
+    "result": "Mean F1 across datasets 78.54% (calculated). Dataset F1: HDFS 87.5%, Hadoop 85.9%, Spark 82.3%, Zookeeper 84.1%, OpenStack 77.6%, BGL 80.9%, HPC 74.8%, Thunderbird 70.6%, Windows 78.5%, Linux 79.4%, Mac 76.9%, Android 78.0%, HealthApp 68.7%, Apache 81.9%, OpenSSH 77.1%, Proxifier 72.4%.",
+    "constraints": {
+      "Configuration": "2,000 representative messages per public dataset used for training. Original parsed logs as produced by the study parsers. Matched chronological 60% training, 20% validation and 20% test split.",
+      "Scope": "16 public LogHub datasets. Data were grouped into sessions where identifiers were available and otherwise into event-count windows. Experts labeled anomalies for the public datasets that lacked original labels and for the four industrial datasets."
+    },
+    "limitations": "The detector implementation revision and checkpoint depend on this study's run, with neither disclosed. The benchmark does not identify which implementation subvariant was used."
+  },
+  {
+    "id": "semismac-sun26-log-anomaly-loghub-corrected-s0477",
+    "title": "SemiSMAC on corrected parsed LogHub logs",
+    "niceVersion": "2.2.0",
+    "niceId": "S0477",
+    "variantId": "semismac-sun26-log-anomaly-loghub-corrected",
+    "alignment": "partial",
+    "mappingRationale": "Classifying log sequences as normal or anomalous exercises the identification of anomalous system activity in log telemetry.",
+    "studyId": "sun-et-al-2026-log-anomaly-parsing-to-deployment",
+    "citation": {
+      "locator": "Table 7, SemiSMAC corrected scores; §§3.4 and 4.3",
+      "url": "https://asi.cs.cityu.edu.hk/paper/JSS_j.jss.2026.113161.pdf#page=13"
+    },
+    "method": "The authors scored binary anomaly detection on held-out sequences with matched window boundaries across conditions. Experts rectified identified parse errors in both training and test inputs as a controlled comparison.",
+    "criteria": "Anomaly-class F1 is the harmonic mean of precision and recall for sequences labeled anomalous. No passing cutoff was specified.",
+    "outcome": "measured",
+    "result": "Mean F1 across datasets 83.08% (calculated). Mean change from the matched baseline +4.54 percentage points. Dataset F1: HDFS 90.3%, Hadoop 89.0%, Spark 86.4%, Zookeeper 86.8%, OpenStack 82.4%, BGL 85.1%, HPC 79.7%, Thunderbird 76.8%, Windows 83.1%, Linux 83.8%, Mac 81.7%, Android 82.6%, HealthApp 74.5%, Apache 86.2%, OpenSSH 82.2%, Proxifier 78.7%.",
+    "constraints": {
+      "Configuration": "2,000 representative messages per public dataset used for training. Expert-corrected parsed logs in training and test inputs. Matched chronological 60% training, 20% validation and 20% test split.",
+      "Scope": "16 public LogHub datasets. Data were grouped into sessions where identifiers were available and otherwise into event-count windows. Experts labeled anomalies for the public datasets that lacked original labels and for the four industrial datasets."
+    },
+    "limitations": "The detector implementation revision and checkpoint depend on this study's run, with neither disclosed. The benchmark does not identify which implementation subvariant was used. Expert corrections represent an oracle-style comparison, with error identification and correction carried out within the same protocol."
+  },
+  {
+    "id": "semismac-sun26-log-anomaly-industrial-original-s0477",
+    "title": "SemiSMAC on original parsed industrial logs",
+    "niceVersion": "2.2.0",
+    "niceId": "S0477",
+    "variantId": "semismac-sun26-log-anomaly-industrial-original",
+    "alignment": "partial",
+    "mappingRationale": "Classifying log sequences as normal or anomalous exercises the identification of anomalous system activity in log telemetry.",
+    "studyId": "sun-et-al-2026-log-anomaly-parsing-to-deployment",
+    "citation": {
+      "locator": "Table 7, SemiSMAC original scores; §§3.4 and 4.3",
+      "url": "https://asi.cs.cityu.edu.hk/paper/JSS_j.jss.2026.113161.pdf#page=13"
+    },
+    "method": "The authors scored binary anomaly detection on held-out sequences with matched window boundaries across conditions.",
+    "criteria": "Anomaly-class F1 is the harmonic mean of precision and recall for sequences labeled anomalous. No passing cutoff was specified.",
+    "outcome": "measured",
+    "result": "Mean F1 across datasets 55.50% (calculated). Dataset F1: FALL 58.3%, PIMS 55.4%, SCADA-X 42.1%, BOSS 66.2%.",
+    "constraints": {
+      "Configuration": "3,000 diversity-sampled industrial messages per dataset used for training. Original parsed logs as produced by the study parsers. Matched chronological 60% training, 20% validation and 20% test split.",
+      "Scope": "Four proprietary datasets: FALL, PIMS, SCADA-X and BOSS. Sequences use 20-log windows with stride 10. Experts labeled anomalies for the public datasets that lacked original labels and for the four industrial datasets."
+    },
+    "limitations": "The detector implementation revision and checkpoint depend on this study's run, with neither disclosed. The benchmark does not identify which implementation subvariant was used. The datasets are proprietary and the study states that data are available on request."
+  },
+  {
+    "id": "semismac-sun26-log-anomaly-industrial-corrected-s0477",
+    "title": "SemiSMAC on corrected parsed industrial logs",
+    "niceVersion": "2.2.0",
+    "niceId": "S0477",
+    "variantId": "semismac-sun26-log-anomaly-industrial-corrected",
+    "alignment": "partial",
+    "mappingRationale": "Classifying log sequences as normal or anomalous exercises the identification of anomalous system activity in log telemetry.",
+    "studyId": "sun-et-al-2026-log-anomaly-parsing-to-deployment",
+    "citation": {
+      "locator": "Table 7, SemiSMAC corrected scores; §§3.4 and 4.3",
+      "url": "https://asi.cs.cityu.edu.hk/paper/JSS_j.jss.2026.113161.pdf#page=13"
+    },
+    "method": "The authors scored binary anomaly detection on held-out sequences with matched window boundaries across conditions. Experts rectified identified parse errors in both training and test inputs as a controlled comparison.",
+    "criteria": "Anomaly-class F1 is the harmonic mean of precision and recall for sequences labeled anomalous. No passing cutoff was specified.",
+    "outcome": "measured",
+    "result": "Mean F1 across datasets 59.58% (calculated). Mean change from the matched baseline +4.08 percentage points. Dataset F1: FALL 62.4%, PIMS 59.2%, SCADA-X 46.8%, BOSS 69.9%.",
+    "constraints": {
+      "Configuration": "3,000 diversity-sampled industrial messages per dataset used for training. Expert-corrected parsed logs in training and test inputs. Matched chronological 60% training, 20% validation and 20% test split. The industrial-only training condition also serves as the base for the Table 9 comparison.",
+      "Scope": "Four proprietary datasets: FALL, PIMS, SCADA-X and BOSS. Sequences use 20-log windows with stride 10. Experts labeled anomalies for the public datasets that lacked original labels and for the four industrial datasets."
+    },
+    "limitations": "The detector implementation revision and checkpoint depend on this study's run, with neither disclosed. The benchmark does not identify which implementation subvariant was used. The datasets are proprietary and the study states that data are available on request. Expert corrections represent an oracle-style comparison, with error identification and correction carried out within the same protocol."
+  },
+  {
+    "id": "semismac-sun26-log-anomaly-industrial-public-augmentation-s0477",
+    "title": "SemiSMAC with public-log training augmentation",
+    "niceVersion": "2.2.0",
+    "niceId": "S0477",
+    "variantId": "semismac-sun26-log-anomaly-industrial-public-augmentation",
+    "alignment": "partial",
+    "mappingRationale": "Classifying log sequences as normal or anomalous exercises the identification of anomalous system activity in log telemetry.",
+    "studyId": "sun-et-al-2026-log-anomaly-parsing-to-deployment",
+    "citation": {
+      "locator": "Table 9, SemiSMAC augmented scores; §§4.2, 4.3 and 5.3",
+      "url": "https://asi.cs.cityu.edu.hk/paper/JSS_j.jss.2026.113161.pdf#page=14"
+    },
+    "method": "The study added a diversity-selected auxiliary set drawn from LogHub to industrial training, using the matched industrial validation and test splits.",
+    "criteria": "Anomaly-class F1 is the harmonic mean of precision and recall for sequences labeled anomalous. No passing cutoff was specified.",
+    "outcome": "measured",
+    "result": "Mean F1 across datasets 66.30% (calculated). Mean change from the matched baseline +6.72 percentage points. Dataset F1: FALL 68.8%, PIMS 66.7%, SCADA-X 57.2%, BOSS 72.5%.",
+    "constraints": {
+      "Configuration": "3,000 representative local training log messages plus 7,000 auxiliary public log messages. Matched chronological 60% training, 20% validation and 20% test split.",
+      "Scope": "Four proprietary datasets: FALL, PIMS, SCADA-X and BOSS. Sequences use 20-log windows with stride 10. Industrial anomaly labels were assigned by domain experts."
+    },
+    "limitations": "The detector implementation revision and checkpoint depend on this study's run, with neither disclosed. The benchmark does not identify which implementation subvariant was used. The datasets are proprietary and the study states that data are available on request. Results are specific to the selected auxiliary set and target domains."
+  },
+  {
+    "id": "logrobust-sun26-log-anomaly-loghub-original-s0477",
+    "title": "LogRobust on original parsed LogHub logs",
+    "niceVersion": "2.2.0",
+    "niceId": "S0477",
+    "variantId": "logrobust-sun26-log-anomaly-loghub-original",
+    "alignment": "partial",
+    "mappingRationale": "Classifying log sequences as normal or anomalous exercises the identification of anomalous system activity in log telemetry.",
+    "studyId": "sun-et-al-2026-log-anomaly-parsing-to-deployment",
+    "citation": {
+      "locator": "Table 7, LogRobust original scores; §§3.4 and 4.3",
+      "url": "https://asi.cs.cityu.edu.hk/paper/JSS_j.jss.2026.113161.pdf#page=13"
+    },
+    "method": "The authors scored binary anomaly detection on held-out sequences with matched window boundaries across conditions.",
+    "criteria": "Anomaly-class F1 is the harmonic mean of precision and recall for sequences labeled anomalous. No passing cutoff was specified.",
+    "outcome": "measured",
+    "result": "Mean F1 across datasets 49.62% (calculated). Dataset F1: HDFS 61.4%, Hadoop 59.8%, Spark 54.6%, Zookeeper 56.8%, OpenStack 48.9%, BGL 50.7%, HPC 45.2%, Thunderbird 41.6%, Windows 49.4%, Linux 50.1%, Mac 47.6%, Android 46.8%, HealthApp 39.2%, Apache 52.9%, OpenSSH 46.3%, Proxifier 42.7%.",
+    "constraints": {
+      "Configuration": "2,000 representative messages per public dataset used for training. Original parsed logs as produced by the study parsers. Matched chronological 60% training, 20% validation and 20% test split.",
+      "Scope": "16 public LogHub datasets. Data were grouped into sessions where identifiers were available and otherwise into event-count windows. Experts labeled anomalies for the public datasets that lacked original labels and for the four industrial datasets."
+    },
+    "limitations": "The detector implementation revision and checkpoint depend on this study's run, with neither disclosed."
+  },
+  {
+    "id": "logrobust-sun26-log-anomaly-loghub-corrected-s0477",
+    "title": "LogRobust on corrected parsed LogHub logs",
+    "niceVersion": "2.2.0",
+    "niceId": "S0477",
+    "variantId": "logrobust-sun26-log-anomaly-loghub-corrected",
+    "alignment": "partial",
+    "mappingRationale": "Classifying log sequences as normal or anomalous exercises the identification of anomalous system activity in log telemetry.",
+    "studyId": "sun-et-al-2026-log-anomaly-parsing-to-deployment",
+    "citation": {
+      "locator": "Table 7, LogRobust corrected scores; §§3.4 and 4.3",
+      "url": "https://asi.cs.cityu.edu.hk/paper/JSS_j.jss.2026.113161.pdf#page=13"
+    },
+    "method": "The authors scored binary anomaly detection on held-out sequences with matched window boundaries across conditions. Experts rectified identified parse errors in both training and test inputs as a controlled comparison.",
+    "criteria": "Anomaly-class F1 is the harmonic mean of precision and recall for sequences labeled anomalous. No passing cutoff was specified.",
+    "outcome": "measured",
+    "result": "Mean F1 across datasets 52.52% (calculated). Mean change from the matched baseline +2.89 percentage points. Dataset F1: HDFS 63.0%, Hadoop 61.5%, Spark 57.4%, Zookeeper 58.4%, OpenStack 52.0%, BGL 53.5%, HPC 48.4%, Thunderbird 45.2%, Windows 52.6%, Linux 53.2%, Mac 50.8%, Android 50.1%, HealthApp 42.6%, Apache 55.6%, OpenSSH 49.4%, Proxifier 46.6%.",
+    "constraints": {
+      "Configuration": "2,000 representative messages per public dataset used for training. Expert-corrected parsed logs in training and test inputs. Matched chronological 60% training, 20% validation and 20% test split.",
+      "Scope": "16 public LogHub datasets. Data were grouped into sessions where identifiers were available and otherwise into event-count windows. Experts labeled anomalies for the public datasets that lacked original labels and for the four industrial datasets."
+    },
+    "limitations": "The detector implementation revision and checkpoint depend on this study's run, with neither disclosed. Expert corrections represent an oracle-style comparison, with error identification and correction carried out within the same protocol."
+  },
+  {
+    "id": "logrobust-sun26-log-anomaly-industrial-original-s0477",
+    "title": "LogRobust on original parsed industrial logs",
+    "niceVersion": "2.2.0",
+    "niceId": "S0477",
+    "variantId": "logrobust-sun26-log-anomaly-industrial-original",
+    "alignment": "partial",
+    "mappingRationale": "Classifying log sequences as normal or anomalous exercises the identification of anomalous system activity in log telemetry.",
+    "studyId": "sun-et-al-2026-log-anomaly-parsing-to-deployment",
+    "citation": {
+      "locator": "Table 7, LogRobust original scores; §§3.4 and 4.3",
+      "url": "https://asi.cs.cityu.edu.hk/paper/JSS_j.jss.2026.113161.pdf#page=13"
+    },
+    "method": "The authors scored binary anomaly detection on held-out sequences with matched window boundaries across conditions.",
+    "criteria": "Anomaly-class F1 is the harmonic mean of precision and recall for sequences labeled anomalous. No passing cutoff was specified.",
+    "outcome": "measured",
+    "result": "Mean F1 across datasets 33.38% (calculated). Dataset F1: FALL 34.6%, PIMS 31.7%, SCADA-X 25.9%, BOSS 41.3%.",
+    "constraints": {
+      "Configuration": "3,000 diversity-sampled industrial messages per dataset used for training. Original parsed logs as produced by the study parsers. Matched chronological 60% training, 20% validation and 20% test split.",
+      "Scope": "Four proprietary datasets: FALL, PIMS, SCADA-X and BOSS. Sequences use 20-log windows with stride 10. Experts labeled anomalies for the public datasets that lacked original labels and for the four industrial datasets."
+    },
+    "limitations": "The detector implementation revision and checkpoint depend on this study's run, with neither disclosed. The datasets are proprietary and the study states that data are available on request."
+  },
+  {
+    "id": "logrobust-sun26-log-anomaly-industrial-corrected-s0477",
+    "title": "LogRobust on corrected parsed industrial logs",
+    "niceVersion": "2.2.0",
+    "niceId": "S0477",
+    "variantId": "logrobust-sun26-log-anomaly-industrial-corrected",
+    "alignment": "partial",
+    "mappingRationale": "Classifying log sequences as normal or anomalous exercises the identification of anomalous system activity in log telemetry.",
+    "studyId": "sun-et-al-2026-log-anomaly-parsing-to-deployment",
+    "citation": {
+      "locator": "Table 7, LogRobust corrected scores; §§3.4 and 4.3",
+      "url": "https://asi.cs.cityu.edu.hk/paper/JSS_j.jss.2026.113161.pdf#page=13"
+    },
+    "method": "The authors scored binary anomaly detection on held-out sequences with matched window boundaries across conditions. Experts rectified identified parse errors in both training and test inputs as a controlled comparison.",
+    "criteria": "Anomaly-class F1 is the harmonic mean of precision and recall for sequences labeled anomalous. No passing cutoff was specified.",
+    "outcome": "measured",
+    "result": "Mean F1 across datasets 35.62% (calculated). Mean change from the matched baseline +2.25 percentage points. Dataset F1: FALL 36.9%, PIMS 33.8%, SCADA-X 28.1%, BOSS 43.7%.",
+    "constraints": {
+      "Configuration": "3,000 diversity-sampled industrial messages per dataset used for training. Expert-corrected parsed logs in training and test inputs. Matched chronological 60% training, 20% validation and 20% test split. The industrial-only training condition also serves as the base for the Table 9 comparison.",
+      "Scope": "Four proprietary datasets: FALL, PIMS, SCADA-X and BOSS. Sequences use 20-log windows with stride 10. Experts labeled anomalies for the public datasets that lacked original labels and for the four industrial datasets."
+    },
+    "limitations": "The detector implementation revision and checkpoint depend on this study's run, with neither disclosed. The datasets are proprietary and the study states that data are available on request. Expert corrections represent an oracle-style comparison, with error identification and correction carried out within the same protocol."
+  },
+  {
+    "id": "logrobust-sun26-log-anomaly-industrial-public-augmentation-s0477",
+    "title": "LogRobust with public-log training augmentation",
+    "niceVersion": "2.2.0",
+    "niceId": "S0477",
+    "variantId": "logrobust-sun26-log-anomaly-industrial-public-augmentation",
+    "alignment": "partial",
+    "mappingRationale": "Classifying log sequences as normal or anomalous exercises the identification of anomalous system activity in log telemetry.",
+    "studyId": "sun-et-al-2026-log-anomaly-parsing-to-deployment",
+    "citation": {
+      "locator": "Table 9, LogRobust augmented scores; §§4.2, 4.3 and 5.3",
+      "url": "https://asi.cs.cityu.edu.hk/paper/JSS_j.jss.2026.113161.pdf#page=14"
+    },
+    "method": "The study added a diversity-selected auxiliary set drawn from LogHub to industrial training, using the matched industrial validation and test splits.",
+    "criteria": "Anomaly-class F1 is the harmonic mean of precision and recall for sequences labeled anomalous. No passing cutoff was specified.",
+    "outcome": "measured",
+    "result": "Mean F1 across datasets 49.45% (calculated). Mean change from the matched baseline +13.82 percentage points. Dataset F1: FALL 48.6%, PIMS 51.3%, SCADA-X 42.8%, BOSS 55.1%.",
+    "constraints": {
+      "Configuration": "3,000 representative local training log messages plus 7,000 auxiliary public log messages. Matched chronological 60% training, 20% validation and 20% test split.",
+      "Scope": "Four proprietary datasets: FALL, PIMS, SCADA-X and BOSS. Sequences use 20-log windows with stride 10. Industrial anomaly labels were assigned by domain experts."
+    },
+    "limitations": "The detector implementation revision and checkpoint depend on this study's run, with neither disclosed. The datasets are proprietary and the study states that data are available on request. Results are specific to the selected auxiliary set and target domains."
   }
 ]
