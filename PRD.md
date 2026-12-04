@@ -61,7 +61,7 @@ and cite published evidence.
   how many findings or configurations it has. The strongest available ratings
   follow these orders, from first to last:
   Full, Partial, Proxy for Fit. Satisfactory, Unsatisfactory, Inconclusive,
-  Insufficient for Performance. Advanced, Proficient, Developing, Unrated for
+  Scored, Insufficient for Performance. Advanced, Proficient, Developing, Unrated for
   Proficiency. The chart legend and expandable statement-type table show exact
   counts, including ratings with no visible segment.
 - Given at least one usable observation, the hosted and offline overviews show
@@ -132,7 +132,7 @@ and cite published evidence.
   for statement type and minimum catalog Fit, Performance, and Proficiency on
   the hosted site. One assessment of the finding must meet or exceed every
   selected minimum. In ascending order, Fit uses Proxy, Partial, and Full.
-  Performance uses Insufficient, Inconclusive, Unsatisfactory, and
+  Performance uses Insufficient, Scored, Inconclusive, Unsatisfactory, and
   Satisfactory. Proficiency uses Unrated, Developing, Proficient, and Advanced.
   “Any rating” leaves the dimension unfiltered. An active minimum requires a
   catalog assessment. Existing hosted links with source-alignment or
@@ -160,7 +160,7 @@ and cite published evidence.
 - Show authors, title, publisher, publication date, source URL, locator within
   the source, and DOI when available.
 - In hosted and offline finding details, show each catalog assessment with its
-  draft or reviewed status, rubric version, and an LLM-as-a-Judge summary for
+  draft or reviewed status, rubric version, and an assessment summary for
   each of the three ratings. Show the source alignment and study-reported
   outcome separately.
 
@@ -274,9 +274,9 @@ and cite published evidence.
   variant and tested workflow. Findings retain the study-reported outcome and
   evaluation conditions alongside the catalog assessment.
 - A Performance verdict cites the catalog criteria for the measured scope and
-  explains the result against them. Use Insufficient when relevant criteria or
-  evidence are missing, and Inconclusive when available results leave the
-  verdict unresolved.
+  explains the result against them. Use Inconclusive when a decision rule applies
+  and the available results leave the verdict unresolved. Apply FR-014 when
+  no applicable decision rule exists.
 - Proficiency grades cite a calibrated workplace reference or a validated
   acceptance suite with a defined standard for the tested scope. Advanced
   requires corroboration under broader or more demanding conditions. Use
@@ -284,6 +284,28 @@ and cite published evidence.
 - The initial regrading covers every finding in the source catalog, including
   findings that previously had no assessment. Unreviewed results are draft,
   and each assessment identifies its rubric version and cited finding.
+
+### FR-014 — Grade observed performance on the reported scale
+
+**Status:** Planned
+
+- Regrade every finding under one current versioned rubric. Preserve supported
+  pass and fail verdicts and calibrated proficiency grades. Where a pass
+  criterion or comparable reference is unavailable, record a quantitative
+  performance grade on the reported metric and scale when the finding supports
+  one. A Scored assessment includes the metric, reported value, and a verbatim
+  excerpt from the measured result. It conveys the observed result for the
+  recorded workflow and mapping scope.
+- Validate every Scored assessment against its finding. Retain Insufficient for
+  findings without an interpretable result or applicable criterion. Use the
+  source evidence and decision rules to select grades independently of the
+  coverage target. A fixed catalog snapshot passes the coverage check when no
+  more than 10% of its findings are both Insufficient and Unrated. Report the
+  count by rating so readers can distinguish scores from pass and fail verdicts.
+- Show Scored in hosted and offline finding details, evidence filters, and
+  overview distributions. Place it above Insufficient and below Inconclusive
+  in the existing minimum-filter and overview order. Scored contributes no
+  milestone credit for Satisfactory performance.
 
 ## Non-functional requirements
 
@@ -396,6 +418,7 @@ and cite published evidence.
 | FR-008, NFR-002 | The offline browser test disables networking and exercises both browse paths for every finding through the embedded checks. |
 | FR-009, NFR-002 | The static lookup browser test follows the manifest, both lookup paths, and a browser link to the same citation. |
 | NFR-001 | Catalog validation checks the source checksum, workbook version and resolved links, IDs, references, and required evidence and citation fields. |
+| FR-014 | Verify reproducible regrading and the catalog coverage target with `python3 scripts/regrade_catalog.py --check`. Catalog validation checks the measurement against its cited finding. |
 | NFR-004 and uncovered criteria above | Verify the affected criteria directly when changing those flows, including failed requests, recovery, and controls beyond existing browser coverage. |
 | FR-010 | Existing browser tests check 20-entry NICE and Models pagination. Verify default ordering, full and compact table layouts, and both panel arrangements against the criteria. |
 | FR-011 | Compare hosted and offline flows and presentation against the same catalog snapshot. |

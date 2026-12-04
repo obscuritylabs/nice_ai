@@ -75,10 +75,11 @@ observed result, and limitations in the finding.
   failure rate, including how representative case families are counted. Use
   Satisfactory when the measured work meets those criteria and Unsatisfactory
   when it demonstrably misses them. Use Inconclusive for relevant results that
-  leave the decision unresolved, and Insufficient when the needed metric,
-  scope, or acceptance criteria are missing. Keep the actual metric and
-  denominator in view. A study's pass rule can inform catalog criteria after
-  the match is established.
+  leave the decision unresolved. Use Scored to record an identifiable
+  observation on its reported scale when no matched decision rule exists.
+  Keep its metric, value and exact result excerpt with the assessment. Use
+  Insufficient when the evidence supports neither a score nor a verdict.
+  A study's pass rule can inform catalog criteria after the match is established.
 - **Proficiency.** Define the standard for proficient work in the stated
   conditions. Calibrate it with a comparable practitioner reference or a
   validated acceptance suite that independently checks representative work
@@ -93,6 +94,11 @@ tested in the exploratory regrading exercise did not establish defaults across
 statements. An existing benchmark-specific criterion applies only to its
 recorded source and metric. For a new scope, record the criterion, the evidence
 supporting its use, and any remaining gaps before using it to assign a grade.
+
+Run `python3 scripts/regrade_catalog.py` to refresh the reported-scale grades.
+Pass `--check` to verify that the checked-in grades reproduce and meet the
+catalog coverage target. Compare scores only when the metric, scale, task and
+test conditions support the comparison.
 
 Keep one current catalog assessment per finding and preserve its ID when
 regrading. Cite the finding IDs that support each rating in the same exact

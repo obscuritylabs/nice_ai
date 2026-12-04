@@ -4,7 +4,7 @@ export const statementTypes = /** @type {const} */ (["task", "knowledge", "skill
 export const statementLabels = { task: "Tasks", knowledge: "Knowledge", skill: "Skills" };
 export const assessmentRatings = {
   fit: ["Proxy", "Partial", "Full"],
-  performance: ["Insufficient", "Inconclusive", "Unsatisfactory", "Satisfactory"],
+  performance: ["Insufficient", "Scored", "Inconclusive", "Unsatisfactory", "Satisfactory"],
   proficiency: ["Unrated", "Developing", "Proficient", "Advanced"],
 };
 export const assessmentDimensions = /** @type {const} */ (["fit", "performance", "proficiency"]);
@@ -16,7 +16,7 @@ const milestones = {
 };
 const colors = {
   fit: ["proxy", "partial", "full"],
-  performance: ["insufficient", "inconclusive", "unsatisfactory", "satisfactory"],
+  performance: ["insufficient", "scored", "inconclusive", "unsatisfactory", "satisfactory"],
   proficiency: ["unrated", "developing", "proficient", "advanced"],
 };
 const number = new Intl.NumberFormat();
@@ -42,8 +42,10 @@ export function matchesAssessment(observations, minimums) {
   })) ?? false;
 }
 
-function emptyCounts() {
-  return { task: [0, 0, 0, 0], knowledge: [0, 0, 0, 0], skill: [0, 0, 0, 0] };
+/** @param {Dimension} dimension */
+function emptyCounts(dimension) {
+  const length = assessmentRatings[dimension].length;
+  return { task: Array(length).fill(0), knowledge: Array(length).fill(0), skill: Array(length).fill(0) };
 }
 
 /** @param {Iterable<AssessmentObservation>} observations */
@@ -78,7 +80,9 @@ function coverageTimeline(observations, asOf = new Date()) {
   }
 
   const best = { fit: new Map(), performance: new Map(), proficiency: new Map() };
-  const cumulative = { fit: emptyCounts(), performance: emptyCounts(), proficiency: emptyCounts() };
+  const cumulative = {
+    fit: emptyCounts("fit"), performance: emptyCounts("performance"), proficiency: emptyCounts("proficiency"),
+  };
   const reached = { fit: new Set(), performance: new Set(), proficiency: new Set() };
   const months = [];
   for (let month = first; month <= end && events.size; month++) {
@@ -186,7 +190,7 @@ export function renderOutcomeTimeline(container, observations, coverage) {
       <p class="timeline-note timeline-undated"><i aria-hidden="true"></i> <span></span></p>
     </div>
     ${breakdown(coverage)}
-    <p class="timeline-note">Milestones can overlap. Insufficient includes assessments awaiting rubric calibration.</p>
+    <p class="timeline-note">Scored records report performance on the study’s scale. Satisfactory requires an applicable decision rule. Milestones can overlap.</p>
     <p class="timeline-note">Full fit + Satisfactory requires both ratings on the same evaluation.</p>
     ${omissions ? `<p class="timeline-note">${omissions}</p>` : ""}`;
 

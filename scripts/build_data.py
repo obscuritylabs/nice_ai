@@ -10,6 +10,8 @@ from datetime import date
 from pathlib import Path
 from urllib.parse import urlsplit
 
+from observed_performance import observed_measure
+
 ROOT = Path(__file__).resolve().parents[1]
 SOURCES = ROOT / "data"
 PUBLIC = ROOT / "public" / "catalog"
@@ -18,7 +20,7 @@ NICE_SHA256 = "3ad1d9d7e0d6b32895cb569f86c3bc05af2937a68e96eab4d1c9b3d9fa6e575e"
 STATEMENT_TYPES = {"task", "knowledge", "skill"}
 RATING_VALUES = {
     "fit": {"Proxy", "Partial", "Full"},
-    "performance": {"Insufficient", "Inconclusive", "Unsatisfactory", "Satisfactory"},
+    "performance": {"Insufficient", "Scored", "Inconclusive", "Unsatisfactory", "Satisfactory"},
     "proficiency": {"Unrated", "Developing", "Proficient", "Advanced"},
 }
 CHUNK_SIZE = 64
@@ -325,6 +327,14 @@ def catalog_assessments(path, evidence, catalog):
             finding = records.get(finding_id)
             require(finding and finding["niceId"] == nice_id and finding["variantId"] == variant_id,
                     f"Finding {finding_id} does not match {identifier}")
+        performance = assessment["performance"]
+        measurement = performance.get("measurement")
+        if performance["value"] == "Scored":
+            require(measurement is not None and performance["findingIds"] == [scope_finding]
+                    and measurement == observed_measure(records[scope_finding]),
+                    f"Unverifiable observed performance for {identifier}")
+        else:
+            require(measurement is None, f"Unexpected observed measurement for {identifier}")
         dates = [records[finding_id]["citation"]["date"] for finding_id in finding_ids]
         uses_snapshot = dated is not None and not any(dated == observed for observed in dates)
         if uses_snapshot:
@@ -340,7 +350,8 @@ def catalog_assessments(path, evidence, catalog):
         details[scope_finding].append({
             "id": identifier, "draft": status == "draft", "rubricVersion": assessment["rubricVersion"],
             "ratings": {
-                field: {key: assessment[field][key] for key in ("value", "judgeSummary", "findingIds")}
+                field: {key: assessment[field][key] for key in ("value", "judgeSummary", "findingIds", "measurement")
+                        if key in assessment[field]}
                 for field in RATING_VALUES
             },
         })

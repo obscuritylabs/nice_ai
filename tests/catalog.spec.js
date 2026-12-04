@@ -253,7 +253,7 @@ test("Evidence requires one assessment to meet every minimum", async ({ page }) 
   await proficiency.selectOption("Unrated");
   await ratedLink.click();
   const panel = page.getByRole("complementary", { name: rated.title, exact: true });
-  await expect(panel.getByRole("heading", { name: "LLM-as-a-Judge summaries" })).toBeVisible();
+  await expect(panel.getByRole("heading", { name: "Assessment summaries" })).toBeVisible();
   await expect(panel.getByText(`Draft · Rubric ${assessment.rubricVersion}`, { exact: true })).toBeVisible();
   for (const dimension of ["fit", "performance", "proficiency"]) {
     await expect(panel.getByText(assessment[dimension].judgeSummary, { exact: true })).toBeVisible();
@@ -268,6 +268,35 @@ test("Evidence requires one assessment to meet every minimum", async ({ page }) 
   await expect(page.getByRole("link", { name: finding.title, exact: true })).toBeVisible();
   await page.getByRole("combobox", { name: "Study outcome" }).selectOption("");
   await expect(page.getByRole("combobox", { name: "Study outcome" })).toHaveCount(0);
+});
+
+test("reported-scale grades display the cited measurement and respect the performance filter", async ({ page }) => {
+  const findings = new Map(evidence.map(row => [row.id, row]));
+  const grade = readJSON(evaluations).evaluations.find(row => row.performance.value === "Scored"
+    && row.performance.measurement.excerpt !== findings.get(row.scope.findingId).result);
+  test.skip(!grade, "The catalog has no reported-scale grade with a distinct excerpt.");
+  const findingId = grade.scope.findingId;
+  const summary = grade.performance.judgeSummary;
+  const excerpt = grade.performance.measurement.excerpt;
+  const record = findings.get(findingId);
+
+  await page.goto(`./#/evidence?q=${findingId}&performance=Scored`);
+  const link = page.getByRole("link", { name: record.title, exact: true });
+  await expect(link).toBeVisible();
+  const filter = page.getByRole("combobox", { name: "Minimum performance" });
+  await filter.selectOption("Satisfactory");
+  await expect(link).toHaveCount(0);
+  await filter.selectOption("Scored");
+  await link.click();
+  const panel = page.getByRole("complementary", { name: record.title, exact: true });
+  await expect(panel.getByText(summary, { exact: true })).toBeVisible();
+  await expect(panel.locator("blockquote")).toHaveText(excerpt);
+
+  const offlineURL = new URL(`../offline/index.html#evidence/${findingId}`, import.meta.url);
+  await page.goto(offlineURL.href);
+  await expect(page.getByText("Performance · Scored", { exact: true })).toBeVisible();
+  await expect(page.getByText(summary, { exact: true })).toBeVisible();
+  await expect(page.locator("blockquote")).toHaveText(excerpt);
 });
 
 test("static lookups discover and cite the same finding from both indexes", async ({ page, request, baseURL }) => {
@@ -338,7 +367,7 @@ test("standalone offline catalog passes its embedded checks", async ({ context, 
     const result = page.locator('#results a[href="#evidence/autocedar-policy-gpt-5-5"]');
     await expect(result).toContainText("Fit Full · Performance Satisfactory · Proficiency Unrated · Draft");
     await result.click();
-    await expect(page.getByRole("heading", { name: "LLM-as-a-Judge summaries" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Assessment summaries" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Source classification" })).toBeVisible();
   }
 });

@@ -64,7 +64,12 @@ export type FindingAssessment = {
   id: string;
   draft: boolean;
   rubricVersion: string;
-  ratings: Record<Dimension, { value: string; judgeSummary: string; findingIds: string[] }>;
+  ratings: Record<Dimension, {
+    value: string;
+    judgeSummary: string;
+    findingIds: string[];
+    measurement?: { rule: string; metric: string; value: string; excerpt: string };
+  }>;
 };
 export type AssessmentSummary = AssessmentObservation & { assessmentId: string; findingId: string };
 
