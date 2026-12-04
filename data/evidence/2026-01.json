@@ -2568,5 +2568,97 @@
       "Scope": "Thirty trials on 3.5-inch hard drives from three manufacturers."
     },
     "limitations": "The completion rate measures the integrated workflow. The study covers physical disassembly and leaves data sanitization, recoverability checks, chain of custody, and organizational disposal approvals untested."
+  },
+  {
+    "id": "doubao-seed-1-6-logpilot-sampling-s0866",
+    "title": "LLM with basic log sampling log-based root cause localization",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "doubao-seed-1-6-logpilot-sampling",
+    "alignment": "direct",
+    "mappingRationale": "Identifying implicated components from operational logs exercises log file analysis.",
+    "studyId": "7676ab7a7acba5a42d57271305f443c39856bd68378a6bfa51b0f27cbfa9494a",
+    "citation": {
+      "locator": "§§ V-C–V-E and VI-A, Table II, LLM w/ BS rows",
+      "url": "https://zhihan-jiang.com/files/ASE25/LogPilot.pdf#page=8"
+    },
+    "method": "The comparator gives downsampled alert logs directly to the model.",
+    "criteria": "Exact match requires the predicted component set to equal the reference. Top-three accuracy requires the first three predictions to contain all reference components.",
+    "outcome": "measured",
+    "result": "Exact match and top-three accuracy by service were A 34.3% and 54.3%, B 40.0% and 47.5%, C 34.6% and 48.1%, D 38.7% and 53.3%.",
+    "constraints": {
+      "Configuration": "LLM with basic log sampling as configured in the LogPilot paper. The authors report the same LLM backend for the comparison but do not give individual baseline API snapshots.",
+      "Scope": "202 sampled production alerts from four services at Volcano Engine Cloud. The alerts were collected between June 15 and July 15, 2025."
+    },
+    "limitations": "The privately held alert dataset was sampled for manual interpretability. Outcomes are for the full diagnostic configuration, and recovery was outside the evaluation."
+  },
+  {
+    "id": "doubao-seed-1-6-logpilot-rcacopilot-s0866",
+    "title": "RCACopilot log-based root cause localization",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "doubao-seed-1-6-logpilot-rcacopilot",
+    "alignment": "direct",
+    "mappingRationale": "Identifying implicated components from operational logs exercises log file analysis.",
+    "studyId": "7676ab7a7acba5a42d57271305f443c39856bd68378a6bfa51b0f27cbfa9494a",
+    "citation": {
+      "locator": "§§ V-C–V-E and VI-A, Table II, RCACopilot rows",
+      "url": "https://zhihan-jiang.com/files/ASE25/LogPilot.pdf#page=8"
+    },
+    "method": "The comparator uses alert and warning or error logs together with retrieved historical procedures.",
+    "criteria": "Exact match requires the predicted component set to equal the reference. Top-three accuracy requires the first three predictions to contain all reference components.",
+    "outcome": "measured",
+    "result": "Exact match and top-three accuracy by service were A 42.9% and 68.6%, B 45.0% and 72.5%, C 42.3% and 67.3%, D 50.7% and 73.3%.",
+    "constraints": {
+      "Configuration": "RCACopilot as configured in the LogPilot paper. The authors report the same LLM backend for the comparison but do not give individual baseline API snapshots.",
+      "Scope": "202 sampled production alerts from four services at Volcano Engine Cloud. The alerts were collected between June 15 and July 15, 2025."
+    },
+    "limitations": "The privately held alert dataset was sampled for manual interpretability. Outcomes are for the full diagnostic configuration, and recovery was outside the evaluation."
+  },
+  {
+    "id": "doubao-seed-1-6-logpilot-rca-agent-s0866",
+    "title": "RCA Agent log-based root cause localization",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "doubao-seed-1-6-logpilot-rca-agent",
+    "alignment": "direct",
+    "mappingRationale": "Identifying implicated components from operational logs exercises log file analysis.",
+    "studyId": "7676ab7a7acba5a42d57271305f443c39856bd68378a6bfa51b0f27cbfa9494a",
+    "citation": {
+      "locator": "§§ V-C–V-E and VI-A, Table II, RCA Agent rows",
+      "url": "https://zhihan-jiang.com/files/ASE25/LogPilot.pdf#page=8"
+    },
+    "method": "The comparator uses an agent to analyze the available logs and report candidate root causes.",
+    "criteria": "Exact match requires the predicted component set to equal the reference. Top-three accuracy requires the first three predictions to contain all reference components.",
+    "outcome": "measured",
+    "result": "Exact match and top-three accuracy by service were A 45.7% and 74.3%, B 47.5% and 77.5%, C 44.2% and 74.7%, D 56.0% and 78.7%.",
+    "constraints": {
+      "Configuration": "RCA Agent as configured in the LogPilot paper. The authors report the same LLM backend for the comparison but do not give individual baseline API snapshots.",
+      "Scope": "202 sampled production alerts from four services at Volcano Engine Cloud. The alerts were collected between June 15 and July 15, 2025."
+    },
+    "limitations": "The privately held alert dataset was sampled for manual interpretability. Outcomes are for the full diagnostic configuration, and recovery was outside the evaluation."
+  },
+  {
+    "id": "doubao-seed-1-6-logpilot-thinking-flash-s0866",
+    "title": "LogPilot log-based root cause localization",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "doubao-seed-1-6-logpilot-thinking-flash",
+    "alignment": "direct",
+    "mappingRationale": "Identifying implicated components from operational logs exercises log file analysis.",
+    "studyId": "7676ab7a7acba5a42d57271305f443c39856bd68378a6bfa51b0f27cbfa9494a",
+    "citation": {
+      "locator": "§§ V-C–V-E and VI-A, Table II, LogPilot rows",
+      "url": "https://zhihan-jiang.com/files/ASE25/LogPilot.pdf#page=8"
+    },
+    "method": "The workflow scopes the logs to the alert, groups similar request traces, and analyzes representative log sequences.",
+    "criteria": "Exact match requires the predicted component set to equal the reference. Top-three accuracy requires the first three predictions to contain all reference components.",
+    "outcome": "measured",
+    "result": "Exact match and top-three accuracy by service were A 74.3% and 94.3%, B 72.5% and 95.0%, C 71.2% and 88.5%, D 80.0% and 96.0%.",
+    "constraints": {
+      "Configuration": "Doubao Seed 1.6 Thinking for correlation and diagnosis and Flash for summarization, as reported in the study. Exact snapshots are undisclosed.",
+      "Scope": "202 sampled production alerts from four services at Volcano Engine Cloud. The alerts were collected between June 15 and July 15, 2025."
+    },
+    "limitations": "The privately held alert dataset was sampled for manual interpretability. Outcomes are for the full diagnostic configuration, and recovery was outside the evaluation."
   }
 ]
