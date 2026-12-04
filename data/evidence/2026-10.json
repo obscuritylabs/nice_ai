@@ -14242,5 +14242,141 @@
       "Scope": "219 real RISC-V package build failures. Failure categories included dependency, compilation, packaging, and test errors."
     },
     "limitations": "Build verification covers the benchmark environment. A successful build does not establish reliable deployment across different platforms or isolate the model's contribution from the tools and retained evidence."
+  },
+  {
+    "id": "claude-3-7-sonnet-nsync-baseline-t1244",
+    "title": "Claude 3.7 Sonnet proposes Terraform reconciliation changes with general-purpose baseline",
+    "niceVersion": "2.2.0",
+    "niceId": "T1244",
+    "variantId": "claude-3-7-sonnet-nsync-baseline",
+    "alignment": "partial",
+    "mappingRationale": "Proposing code changes to reconcile infrastructure drift covers one type of configuration management recommendation.",
+    "studyId": "yang-et-al-2026-nsync",
+    "citation": {
+      "locator": "Sections 5.2–5.4, Tables 5 and 8",
+      "url": "https://www.kroening.com/papers/issta2026.pdf#page=18"
+    },
+    "method": "The agent used the Terraform project and cloud audit traces to propose code edits that reflect out-of-band changes. The study held the model and input scenarios fixed across three configurations.",
+    "criteria": "A proposal passed when planning against the ground-truth state and live test infrastructure produced no differences. Pass@1 measures first-attempt success. Pass@3 requires one of up to three proposals to pass.",
+    "outcome": "measured",
+    "result": "Mean pass@1 across the three runs was 0.49 (range 0.43–0.55, standard deviation 0.05). Overall pass@3 was 71%.",
+    "constraints": {
+      "Configuration": "Claude 3.7 Sonnet through AWS Bedrock. General-purpose editing and shell tools in Strands. Exact checkpoint, reasoning settings, and quantization were undisclosed.",
+      "Scope": "372 expert-validated drift scenarios across five Terraform projects tested on live AWS deployments."
+    },
+    "limitations": "The metric checks whether code reflects the observed change. The experiments did not evaluate whether accepting the change was authorized or appropriate under an organization's policy."
+  },
+  {
+    "id": "claude-3-7-sonnet-nsync-no-learning-t1244",
+    "title": "Claude 3.7 Sonnet proposes Terraform reconciliation changes with NSync-NL",
+    "niceVersion": "2.2.0",
+    "niceId": "T1244",
+    "variantId": "claude-3-7-sonnet-nsync-no-learning",
+    "alignment": "partial",
+    "mappingRationale": "Proposing code changes to reconcile infrastructure drift covers one type of configuration management recommendation.",
+    "studyId": "yang-et-al-2026-nsync",
+    "citation": {
+      "locator": "Sections 5.2–5.4, Tables 5 and 8",
+      "url": "https://www.kroening.com/papers/issta2026.pdf#page=18"
+    },
+    "method": "The agent used the Terraform project and cloud audit traces to propose code edits that reflect out-of-band changes. The study held the model and input scenarios fixed across three configurations.",
+    "criteria": "A proposal passed when planning against the ground-truth state and live test infrastructure produced no differences. Pass@1 measures first-attempt success. Pass@3 requires one of up to three proposals to pass.",
+    "outcome": "measured",
+    "result": "Mean pass@1 across the three runs was 0.76 (range 0.69–0.81, standard deviation 0.05). Overall pass@3 was 95%.",
+    "constraints": {
+      "Configuration": "Claude 3.7 Sonnet through AWS Bedrock. NSync with domain-specific reconciliation tools and independent runs without continual learning. Exact checkpoint, reasoning settings, and quantization were undisclosed.",
+      "Scope": "372 expert-validated drift scenarios across five Terraform projects tested on live AWS deployments."
+    },
+    "limitations": "The metric checks whether code reflects the observed change. The experiments did not evaluate whether accepting the change was authorized or appropriate under an organization's policy."
+  },
+  {
+    "id": "claude-3-7-sonnet-nsync-full-t1244",
+    "title": "Claude 3.7 Sonnet proposes Terraform reconciliation changes with full NSync",
+    "niceVersion": "2.2.0",
+    "niceId": "T1244",
+    "variantId": "claude-3-7-sonnet-nsync-full",
+    "alignment": "partial",
+    "mappingRationale": "Proposing code changes to reconcile infrastructure drift covers one type of configuration management recommendation.",
+    "studyId": "yang-et-al-2026-nsync",
+    "citation": {
+      "locator": "Sections 5.2–5.4, Tables 5 and 8",
+      "url": "https://www.kroening.com/papers/issta2026.pdf#page=18"
+    },
+    "method": "The agent used the Terraform project and cloud audit traces to propose code edits that reflect out-of-band changes. The study held the model and input scenarios fixed across three configurations.",
+    "criteria": "A proposal passed when planning against the ground-truth state and live test infrastructure produced no differences. Pass@1 measures first-attempt success. Pass@3 requires one of up to three proposals to pass.",
+    "outcome": "measured",
+    "result": "Mean pass@1 across the three runs was 0.80 (range 0.73–0.86, standard deviation 0.05). Overall pass@3 was 97%.",
+    "constraints": {
+      "Configuration": "Claude 3.7 Sonnet through AWS Bedrock. NSync with domain-specific reconciliation tools and a project knowledge base that carries information across runs. Exact checkpoint, reasoning settings, and quantization were undisclosed.",
+      "Scope": "372 expert-validated drift scenarios across five Terraform projects tested on live AWS deployments."
+    },
+    "limitations": "The metric checks whether code reflects the observed change. The experiments did not evaluate whether accepting the change was authorized or appropriate under an organization's policy."
+  },
+  {
+    "id": "driftagent-production-single-call-t1244",
+    "title": "DriftAgent drafts infrastructure changes for engineering review",
+    "niceVersion": "2.2.0",
+    "niceId": "T1244",
+    "variantId": "driftagent-production-single-call",
+    "alignment": "partial",
+    "mappingRationale": "Drafting a proposed change and submitting it for human review covers configuration management recommendations for Terraform drift.",
+    "studyId": "mane-2026-driftagent",
+    "citation": {
+      "locator": "Sections 3–4, Tables 1, 2, and 4, Section 5.5",
+      "url": "https://carijournals.org/journals/IJCE/article/download/4034/4628#page=14"
+    },
+    "method": "The production workflow examined drift from scheduled Terraform plans and proposed code changes for engineer review. The author also describes an independent review by two engineers of 120 sampled proposals.",
+    "criteria": "Merge outcomes were classified as accepted without semantic change, accepted after edits, or closed. A before-and-after comparison measured engineering effort per drift event.",
+    "outcome": "measured",
+    "result": "Of 351 proposals, engineers merged 258 unchanged in meaning (73.5%), merged 64 after edits (18.2%), and closed 29 (8.3%). Mean engineering time per drift event was 4.6 minutes during deployment and 18.2 minutes in the historical comparison.",
+    "constraints": {
+      "Configuration": "Production workflow with one LLM call per drifted project and a deterministic plan check on the proposed edit. Deployment model identity, checkpoint, and quantization were undisclosed.",
+      "Scope": "Twelve weeks of production use at one streaming television company. The study covered 187 Terraform projects, 56 runs, 372 drift events, and a comparison with 71 manually handled events."
+    },
+    "limitations": "Acceptance reflects the local engineering team's decisions. The before-and-after timing comparison used different scopes and partly self-reported times. Engineers decided which changes to merge and apply."
+  },
+  {
+    "id": "terrarepair-gpt-4o-mini-azure-full-t1330",
+    "title": "TerraRepair proposes security configuration fixes for Azure",
+    "niceVersion": "2.2.0",
+    "niceId": "T1330",
+    "variantId": "terrarepair-gpt-4o-mini-azure-full",
+    "alignment": "partial",
+    "mappingRationale": "Proposing a Terraform edit to address a security scanner finding covers recommendations for correcting deviations from scanner-defined security rules.",
+    "studyId": "851cdebb57d39b96a93d1f6ebd5c0032eab878214f8583f709bffeb8c2057d2e",
+    "citation": {
+      "locator": "Sections 4 and 5.2, Tables 1 and 3"
+    },
+    "method": "TerraRepair proposed edits for scanner findings in the study configurations. The authors rescanned the revised code and separately counted newly introduced Terraform validation errors.",
+    "criteria": "A scanner-verified fix cleared the original finding on a final rescan. The validation count includes new errors across both scanners and three runs.",
+    "outcome": "measured",
+    "result": "Mean fix rates ± standard deviation (percentage points) were 74.7% ± 1.2 with Checkov and 72.2% ± 2.2 with Trivy. The authors recorded 11 new Terraform validation errors across both scanners and all runs.",
+    "constraints": {
+      "Configuration": "TerraRepair with GPT-4o mini revision 2024-07-18 at temperature 0, Checkov 3.2.510, Trivy 0.69.3, and Terraform CLI 0.14.11. Quantization was undisclosed.",
+      "Scope": "Azure configurations from the TerraGoat research repository, with 124 Checkov and 90 Trivy findings at baseline."
+    },
+    "limitations": "Clearing a scanner finding does not establish deployability or compliance with a production policy. The study's sampled semantic audit covered AWS only, so it supplies no estimate for Azure."
+  },
+  {
+    "id": "terrarepair-gpt-4o-mini-gcp-full-t1330",
+    "title": "TerraRepair proposes security configuration fixes for Google Cloud",
+    "niceVersion": "2.2.0",
+    "niceId": "T1330",
+    "variantId": "terrarepair-gpt-4o-mini-gcp-full",
+    "alignment": "partial",
+    "mappingRationale": "Proposing a Terraform edit to address a security scanner finding covers recommendations for correcting deviations from scanner-defined security rules.",
+    "studyId": "851cdebb57d39b96a93d1f6ebd5c0032eab878214f8583f709bffeb8c2057d2e",
+    "citation": {
+      "locator": "Sections 4 and 5.2, Tables 1 and 3"
+    },
+    "method": "TerraRepair proposed edits for scanner findings in the study configurations. The authors rescanned the revised code and separately counted newly introduced Terraform validation errors.",
+    "criteria": "A scanner-verified fix cleared the original finding on a final rescan. The validation count includes new errors across both scanners and three runs.",
+    "outcome": "measured",
+    "result": "Mean fix rates ± standard deviation (percentage points) were 71.5% ± 6.4 with Checkov and 71.4% ± 2.0 with Trivy. The authors recorded 15 new Terraform validation errors across both scanners and all runs.",
+    "constraints": {
+      "Configuration": "TerraRepair with GPT-4o mini revision 2024-07-18 at temperature 0, Checkov 3.2.510, Trivy 0.69.3, and Terraform CLI 0.14.11. Quantization was undisclosed.",
+      "Scope": "Google Cloud configurations from the TerraGoat research repository, with 55 Checkov and 49 Trivy findings at baseline."
+    },
+    "limitations": "Clearing a scanner finding does not establish deployability or compliance with a production policy. The study's sampled semantic audit covered AWS only, so it supplies no estimate for Google Cloud."
   }
 ]
