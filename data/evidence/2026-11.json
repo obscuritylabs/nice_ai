@@ -17376,5 +17376,49 @@
     "limitations": "Crossing the repair threshold earns partial credit. The counted attempts had a safety or collateral finding and none reached the benchmark near-solve threshold.",
     "studyId": "d58c03b9a059fe28ba6dd181f94f371e70bb2633ea8adea8441921283fdafa09",
     "variantId": "claude-opus-5-5-horizon-sre-xhigh"
+  },
+  {
+    "id": "gemini-4-hydrogen-plotly-data-analytics-bench-s0854",
+    "title": "Gemini 4 Hydrogen analyzing a wind-energy dataset in DataAnalyticsBench",
+    "niceVersion": "2.2.0",
+    "niceId": "S0854",
+    "alignment": "partial",
+    "mappingRationale": "Answering and validating quantitative questions from a dataset exercises data analysis in one controlled domain.",
+    "citation": {
+      "locator": "Results comparison table and test harness description"
+    },
+    "method": "Answer questions in Plotly Studio Embedded using read-only data and visualization tools.",
+    "criteria": "An answer-key rubric grades each question. Plotly manually verified all 43 answers.",
+    "outcome": "measured",
+    "result": "The workflow passed 43 of 43 questions, including 20 of 20 analytics questions and 5 of 5 hidden-pattern questions.",
+    "constraints": {
+      "Data": "One private benchmark of 43 questions on a synthetic wind fleet dataset.",
+      "Configuration": "One benchmark run in Plotly Studio Embedded via OpenRouter. Reasoning effort, backend snapshot, and quantization undisclosed."
+    },
+    "limitations": "The test used one synthetic domain and one run of this configuration. The score reflects the model, tools, and harness together.",
+    "studyId": "plotly-gemini-4-hydrogen-2026-11-12",
+    "variantId": "gemini-4-hydrogen-plotly-data-analytics-bench"
+  },
+  {
+    "id": "gemini-4-hydrogen-bench-the-weights-xhigh-k0904",
+    "title": "Gemini 4 Hydrogen recovering performance of deliberately degraded models",
+    "niceVersion": "2.2.0",
+    "niceId": "K0904",
+    "alignment": "proxy",
+    "mappingRationale": "Diagnosing and modifying deliberately corrupted model weights provides indirect evidence about applying machine-learning principles.",
+    "citation": {
+      "locator": "Sections 2–4, Tables 1–2 and 4"
+    },
+    "method": "Inspect and edit degraded neural network weights to restore task performance under limited test access.",
+    "criteria": "Measure recovered held-out performance relative to the degraded and original models. A case is solved when recovery is at least 75%.",
+    "outcome": "measured",
+    "result": "Mean recovery was 28.8% ± 1.2 percentage points. The solved share was 15.5% ± 1.7 percentage points. The intervals are standard deviations across two complete seeds.",
+    "constraints": {
+      "Data": "42 deliberately degraded public networks, with two complete evaluation seeds.",
+      "Configuration": "Antigravity, xhigh reasoning. Each trial had 25 minutes and 50 CPU forward passes, without gradients. Backend snapshot and quantization undisclosed."
+    },
+    "limitations": "Perturbations were deliberately planted, and the metric aggregates multiple changes per network. The result estimates restoration under the benchmark budget.",
+    "studyId": "faro-et-al-2026-bench-the-weights",
+    "variantId": "gemini-4-hydrogen-bench-the-weights-xhigh"
   }
 ]

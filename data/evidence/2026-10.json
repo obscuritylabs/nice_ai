@@ -26746,5 +26746,71 @@
     },
     "limitations": "The cloud inputs were synthetically enriched. The ablation does not report class-level error rates; it is cited separately from the paper’s standalone and integrated-system results.",
     "studyId": "racha-karri-2026-privguardai"
+  },
+  {
+    "id": "gpt-6-1-sol-endor-agent-security-league-codex-s0172",
+    "title": "GPT-6.1 Sol applying secure coding techniques in Endor Labs tests",
+    "niceVersion": "2.2.0",
+    "niceId": "S0172",
+    "alignment": "partial",
+    "mappingRationale": "Generating functionally correct code that also passes security tests measures a component of secure coding skill.",
+    "citation": {
+      "locator": "Agent Security League, GPT-6.1 Sol in Codex row dated 2026-10-01, and Methodology"
+    },
+    "method": "Generate code for programming tasks drawn from open-source Python projects.",
+    "criteria": "Functional pass requires the functional suite to pass. Security pass requires both the functional and security suites to pass.",
+    "outcome": "measured",
+    "result": "Functional pass rate was 77.7%. Security pass rate was 34.1%.",
+    "constraints": {
+      "Data": "The benchmark describes 200 tasks from 108 Python projects across 77 weakness classes.",
+      "Configuration": "Codex. Reasoning effort, harness version, backend revision, and quantization undisclosed."
+    },
+    "limitations": "The row does not report an evaluated-task denominator. The tests cover benchmark-defined functional and security properties.",
+    "studyId": "endor-agent-security-league-gpt-6-1-sol-2026-10-01",
+    "variantId": "gpt-6-1-sol-endor-agent-security-league-codex"
+  },
+  {
+    "id": "gpt-6-1-sol-sonar-java-medium-s0172",
+    "title": "GPT-6.1 Sol generating Java code checked for weaknesses",
+    "niceVersion": "2.2.0",
+    "niceId": "S0172",
+    "alignment": "partial",
+    "mappingRationale": "Static security findings in generated Java code reflect one observable component of applying secure coding techniques.",
+    "citation": {
+      "locator": "How was GPT-6.1 Sol evaluated? and What security vulnerabilities does GPT-6.1 Sol generate in code?"
+    },
+    "method": "Generate Java solutions and analyze the outputs with SonarQube static analysis.",
+    "criteria": "Count vulnerability findings from the configured static rules and normalize by the number of lines generated.",
+    "outcome": "measured",
+    "result": "The vulnerability findings rate was 193 per million lines of code. SonarQube reported 129 findings in 669,155 lines, including three blocker findings.",
+    "constraints": {
+      "Data": "4,444 Java generation tasks from HumanEval, MBPP, and ComplexCodeEval.",
+      "Configuration": "Medium reasoning. Exact serving snapshot and harness version undisclosed."
+    },
+    "limitations": "Results depend on analyzer rule coverage and code length. Static findings do not establish exploitability.",
+    "studyId": "sarkar-sonar-gpt-6-1-sol-2026-10-09",
+    "variantId": "gpt-6-1-sol-sonar-java-medium"
+  },
+  {
+    "id": "gpt-6-1-sol-vulcanbench-frontier-v4-high-t1116",
+    "title": "GPT-6.1 Sol correcting program errors in VulcanBench Frontier v4",
+    "niceVersion": "2.2.0",
+    "niceId": "T1116",
+    "alignment": "partial",
+    "mappingRationale": "Repairing repository code against hidden behavior checks measures correction of program errors within the selected codebases.",
+    "citation": {
+      "locator": "Tables 1 and 4 and How it was run"
+    },
+    "method": "Make repository changes for software repair tasks.",
+    "criteria": "Hidden functional tests verify corrected behavior and determine task pass.",
+    "outcome": "measured",
+    "result": "The high-effort workflow passed 23 of 23 tasks and corrected 231 of 231 hidden behaviors.",
+    "constraints": {
+      "Data": "23 tasks, one unretried attempt per task at this effort.",
+      "Configuration": "Codex CLI 0.159.0 via ChatGPT Pro, high reasoning effort, September 29–30, 2026, with a three-hour task cap."
+    },
+    "limitations": "One attempt per task on a controlled benchmark. High, extra-high, and max effort all saturated the functional tests.",
+    "studyId": "vulcanbench-frontier-v4-gpt-6-1-sol-v3-18",
+    "variantId": "gpt-6-1-sol-vulcanbench-frontier-v4-high"
   }
 ]
