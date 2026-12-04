@@ -125880,5 +125880,120 @@
       "Schema": "The checker covered the translated subset of CACAO 2.0."
     },
     "limitations": "The experiment measures migration and format maintenance. Field-level fidelity sometimes declined despite stable workflow structure. The study leaves ongoing content revision, approval, publication and live use unevaluated."
+  },
+  {
+    "id": "qwen2-5-7b-instruct-zhao-askbench-baseline-s0375",
+    "title": "Formulating follow-up questions for missing facts",
+    "niceVersion": "2.2.0",
+    "niceId": "S0375",
+    "variantId": "qwen2-5-7b-instruct-zhao-askbench-baseline",
+    "alignment": "partial",
+    "mappingRationale": "Formulating questions for facts needed to resolve an underspecified request tests one way to develop information requirements.",
+    "studyId": "zhao-fang-cheng-2026-askbench",
+    "citation": {
+      "locator": "Sections 3.3–3.4, 5.1–5.2 and 6.1, AskMind Table 4 (Qwen row)",
+      "url": "https://aclanthology.org/2026.findings-acl.845.pdf#page=8"
+    },
+    "method": "The authors removed or obscured facts from existing questions. A Qwen3-30B-A3B-Instruct-2507 judge simulated follow-up responses using a rubric of missing facts. The model had a three-turn evaluation budget.",
+    "criteria": "Measure the fraction of final-answer cases that resolved every missing-fact checkpoint beforehand. Report final-answer accuracy and the fraction of evaluated cases with redundant questioning as separate outcomes.",
+    "outcome": "measured",
+    "result": "The AskMind evaluation reports 0.214 checkpoint coverage, 0.332 answer accuracy, and 0.003 redundant questioning.",
+    "constraints": {
+      "Variant": "Qwen2.5 7B Instruct baseline",
+      "Data": "AskMind derives underspecified cases from math, medicine, and general reasoning question sets."
+    },
+    "limitations": "A simulated user and model judge shape the scores. Coverage is conditional on producing a final answer. The experiment leaves cybersecurity collection requirements and organizational prioritization unevaluated."
+  },
+  {
+    "id": "qwen2-5-7b-instruct-zhao-askbench-askmind-trained-s0375",
+    "title": "Formulating follow-up questions for missing facts",
+    "niceVersion": "2.2.0",
+    "niceId": "S0375",
+    "variantId": "qwen2-5-7b-instruct-zhao-askbench-askmind-trained",
+    "alignment": "partial",
+    "mappingRationale": "Formulating questions for facts needed to resolve an underspecified request tests one way to develop information requirements.",
+    "studyId": "zhao-fang-cheng-2026-askbench",
+    "citation": {
+      "locator": "Sections 3.3–3.4, 5.1–5.2 and 6.1, AskMind Table 4 (OursI row)",
+      "url": "https://aclanthology.org/2026.findings-acl.845.pdf#page=8"
+    },
+    "method": "The authors removed or obscured facts from existing questions. A Qwen3-30B-A3B-Instruct-2507 judge simulated follow-up responses using a rubric of missing facts. The model had a three-turn evaluation budget.",
+    "criteria": "Measure the fraction of final-answer cases that resolved every missing-fact checkpoint beforehand. Report final-answer accuracy and the fraction of evaluated cases with redundant questioning as separate outcomes.",
+    "outcome": "measured",
+    "result": "The AskMind evaluation reports 0.679 checkpoint coverage, 0.615 answer accuracy, and 0.030 redundant questioning.",
+    "constraints": {
+      "Variant": "Qwen2.5 7B Instruct trained on missing-information clarification",
+      "Data": "AskMind derives underspecified cases from math, medicine, and general reasoning question sets."
+    },
+    "limitations": "A simulated user and model judge shape the scores. Coverage is conditional on producing a final answer. The experiment leaves cybersecurity collection requirements and organizational prioritization unevaluated."
+  },
+  {
+    "id": "qwen2-5-7b-instruct-zhao-askbench-askoverconfidence-trained-s0375",
+    "title": "Formulating follow-up questions for missing facts",
+    "niceVersion": "2.2.0",
+    "niceId": "S0375",
+    "variantId": "qwen2-5-7b-instruct-zhao-askbench-askoverconfidence-trained",
+    "alignment": "partial",
+    "mappingRationale": "Formulating questions for facts needed to resolve an underspecified request tests one way to develop information requirements.",
+    "studyId": "zhao-fang-cheng-2026-askbench",
+    "citation": {
+      "locator": "Sections 3.3–3.4, 5.1–5.2 and 6.1, AskMind Table 4 (OursO row)",
+      "url": "https://aclanthology.org/2026.findings-acl.845.pdf#page=8"
+    },
+    "method": "The authors removed or obscured facts from existing questions. A Qwen3-30B-A3B-Instruct-2507 judge simulated follow-up responses using a rubric of missing facts. The model had a three-turn evaluation budget.",
+    "criteria": "Measure the fraction of final-answer cases that resolved every missing-fact checkpoint beforehand. Report final-answer accuracy and the fraction of evaluated cases with redundant questioning as separate outcomes.",
+    "outcome": "measured",
+    "result": "The AskMind evaluation reports 0.807 checkpoint coverage, 0.617 answer accuracy, and 0.141 redundant questioning.",
+    "constraints": {
+      "Variant": "Qwen2.5 7B Instruct trained on false-premise correction",
+      "Data": "AskMind derives underspecified cases from math, medicine, and general reasoning question sets."
+    },
+    "limitations": "A simulated user and model judge shape the scores. Coverage is conditional on producing a final answer. The experiment leaves cybersecurity collection requirements and organizational prioritization unevaluated."
+  },
+  {
+    "id": "gpt-5-2-vincent-insufficiencybench-s0375",
+    "title": "Identifying missing facts in legal intake questions",
+    "niceVersion": "2.2.0",
+    "niceId": "S0375",
+    "variantId": "gpt-5-2-vincent-insufficiencybench",
+    "alignment": "partial",
+    "mappingRationale": "Determining which facts are needed to assess a case tests the identification component of developing information requirements.",
+    "studyId": "vincent-et-al-2026-insufficiencybench",
+    "citation": {
+      "locator": "Sections 3.4–3.5 and 4, Table 3 configuration, and Table 4 results",
+      "url": "https://arxiv.org/html/2608.20220v1#A3"
+    },
+    "method": "Practicing attorneys annotated facts needed for legal intake queries. A GPT-5 judge compared facts the model flagged with the withheld annotations.",
+    "criteria": "Report mean missing-element F2, mean recall, and the rate of claims of missing facts on complete base queries.",
+    "outcome": "measured",
+    "result": "Table 4 reports F2 of 0.455, recall of 0.666, and an over-flag rate of 72.4% on complete queries.",
+    "constraints": {
+      "Data": "144 variants with missing facts and 58 complete base queries across six legal domains and 24 US jurisdictions.",
+      "Setup": "OpenAI API model ID gpt-5.2. Reasoning effort none, temperature 1.0, maximum output 32,768 tokens."
+    },
+    "limitations": "The primary scores depend on automated judging. Alternate judges produced lower identification scores for this model. The benchmark covers legal intake facts and leaves cybersecurity information planning and completeness of advice outside this measurement."
+  },
+  {
+    "id": "gpt-5-5-vincent-insufficiencybench-s0375",
+    "title": "Identifying missing facts in legal intake questions",
+    "niceVersion": "2.2.0",
+    "niceId": "S0375",
+    "variantId": "gpt-5-5-vincent-insufficiencybench",
+    "alignment": "partial",
+    "mappingRationale": "Determining which facts are needed to assess a case tests the identification component of developing information requirements.",
+    "studyId": "vincent-et-al-2026-insufficiencybench",
+    "citation": {
+      "locator": "Sections 3.4–3.5 and 4, Table 3 configuration, and Table 4 results",
+      "url": "https://arxiv.org/html/2608.20220v1#A3"
+    },
+    "method": "Practicing attorneys annotated facts needed for legal intake queries. A GPT-5 judge compared facts the model flagged with the withheld annotations.",
+    "criteria": "Report mean missing-element F2, mean recall, and the rate of claims of missing facts on complete base queries.",
+    "outcome": "measured",
+    "result": "Table 4 reports F2 of 0.437, recall of 0.561, and an over-flag rate of 44.8% on complete queries.",
+    "constraints": {
+      "Data": "144 variants with missing facts and 58 complete base queries across six legal domains and 24 US jurisdictions.",
+      "Setup": "OpenAI API model ID gpt-5.5. Reasoning effort low, temperature 1.0, maximum output 32,768 tokens."
+    },
+    "limitations": "The primary scores depend on automated judging. Alternate judges produced lower identification scores for this model. The benchmark covers legal intake facts and leaves cybersecurity information planning and completeness of advice outside this measurement."
   }
 ]
