@@ -297,6 +297,11 @@ def main():
     catalog = make_catalog(data["nice"], data["models"], data["evidence"], data["alignments"])
     if args.offline:
         template = (ROOT / "scripts" / "offline.html").read_bytes()
+        for extension in ("css", "js"):
+            timeline_file = ROOT / "web" / "src" / f"outcome-timeline.{extension}"
+            template = template.replace(
+                b"{{outcome-timeline." + extension.encode("ascii") + b"}}", timeline_file.read_bytes()
+            )
         def embed(match):
             name = match[1].decode("ascii")
             return raw[name].rstrip(b"\r\n") if name == "nice" else json.dumps(

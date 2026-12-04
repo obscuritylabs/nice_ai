@@ -15,6 +15,8 @@
   --ink: #172a37;
   --muted: #526572;
   --accent: #085e59;
+  --teal: var(--accent);
+  --surface: #fff;
 }
 * { box-sizing: border-box; }
 body { margin: 0; overflow-wrap: anywhere; }
@@ -126,6 +128,7 @@ dd { margin: 0; }
   .results { max-height: 17rem; }
   main { padding-top: 1.5rem; }
 }
+{{outcome-timeline.css}}
   </style>
 </head>
 <body>
@@ -143,10 +146,12 @@ dd { margin: 0; }
     </p>
     <p id="coverage" class="muted"></p>
     <nav aria-label="Catalog views">
+      <a href="#overview" data-view="overview">Overview</a>
       <a href="#nice" data-view="nice">NICE framework</a>
       <a href="#models" data-view="models">AI models</a>
       <a href="#evidence" data-view="evidence">Evidence</a>
     </nav>
+    <section id="overview" hidden></section>
     <div class="workspace" id="workspace" hidden>
       <section class="browser" aria-label="Browse catalog">
         <div class="filters">
@@ -173,6 +178,8 @@ dd { margin: 0; }
   </main>
 
 <script type="module">
+{{outcome-timeline.js}}
+
 // Catalog indexing and validation
 const niceSource =
   "https://csrc.nist.gov/csrc/media/Projects/cprt/documents/nice/v2-2-0_nf_components.json";
@@ -318,6 +325,7 @@ function catalog(nice, models, evidence, workbook) {
 
 // Catalog interface
 const workspace = document.querySelector("#workspace");
+const overview = document.querySelector("#overview");
 const status = document.querySelector("#status");
 const search = document.querySelector("#search");
 const type = document.querySelector("#type");
@@ -326,7 +334,7 @@ const results = document.querySelector("#results");
 const detail = document.querySelector("#detail");
 
 const niceRoots = new Set(["category", "competency_area"]);
-const views = new Set(["nice", "models", "evidence"]);
+const views = new Set(["overview", "nice", "models", "evidence"]);
 const filters = { nice: "", models: "", evidence: "" };
 let data;
 let view;
@@ -647,18 +655,35 @@ function renderResults() {
 
 function renderRoute(refreshResults = true) {
   const params = location.hash.slice(1).split("/");
-  view = views.has(params[0]) ? params[0] : "nice";
+  view = views.has(params[0]) ? params[0] : params[0] ? "nice" : "overview";
   try {
     selection = decodeURIComponent(params[1] ?? "");
   } catch {
     selection = "";
   }
-  search.value = filters[view];
-  document.querySelector("#nice-filters").hidden = view !== "nice";
   for (const tab of document.querySelectorAll("[data-view]")) {
     if (tab.dataset.view === view) tab.setAttribute("aria-current", "page");
     else tab.removeAttribute("aria-current");
   }
+  overview.hidden = view !== "overview";
+  workspace.hidden = view === "overview";
+  if (view === "overview") {
+    const totals = { task: 0, knowledge: 0, skill: 0 };
+    for (const node of data.nodes.values()) {
+      if (evidenceTypes.has(node.element_type)) totals[node.element_type]++;
+    }
+    const observations = Array.from(data.records.values(), record => ({
+      id: record.niceId,
+      kind: data.nodes.get(record.niceId).element_type,
+      outcome: record.outcome,
+      publicationDate: record.citation.date,
+      revision: data.variants.get(record.variantId).revision,
+    }));
+    renderOutcomeTimeline(overview, observations, totals);
+    return;
+  }
+  search.value = filters[view];
+  document.querySelector("#nice-filters").hidden = view !== "nice";
   if (refreshResults) renderResults();
   renderDetail();
 }
@@ -708,7 +733,6 @@ function load(raw) {
   });
   window.addEventListener("hashchange", renderRoute);
   renderRoute();
-  workspace.hidden = false;
   status.hidden = true;
 }
 
@@ -781,7 +805,7 @@ try {
     testReport.dataset.result = "pass";
   }
 } catch (error) {
-  if (!data || workspace.hidden) status.textContent = `Catalog could not load. ${error.message}`;
+  if (!status.hidden) status.textContent = `Catalog could not load. ${error.message}`;
   if (testing) {
     testResults.textContent = `Catalog check failed. ${error.message}`;
     testReport.dataset.result = "fail";
