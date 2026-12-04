@@ -398913,12 +398913,13 @@
         "basis": "mapping-screen"
       },
       "performance": {
-        "value": "Satisfactory",
-        "judgeSummary": "All seven ports reduced both raw pointer dereferences and unsafe lines compared with C2Rust, and the resulting ports passed the supplied tests. This meets the scoped-1.2 criterion for relative improvement on the seven named utilities.",
+        "value": "Inconclusive",
+        "judgeSummary": "The original benchmark reports fewer unsafe constructs and passing tests for all seven ports. A later independent retest found two failures among the 27 selected tests on the released ports, alongside new differential regressions. Functional preservation for the test-backed improvement criterion is therefore unresolved across the reported and released results.",
         "findingIds": [
-          "gpt-4o-mini-nitin25-coreutils-t1360"
+          "gpt-4o-mini-nitin25-coreutils-t1360",
+          "gpt-4o-mini-hassnain26-coreutils-retest-t1360"
         ],
-        "basis": "bounded-acceptance-suite"
+        "basis": "conflicting-acceptance-results"
       },
       "proficiency": {
         "value": "Unrated",
@@ -399089,6 +399090,47 @@
         "judgeSummary": "One controlled dataset and aggregate accuracy do not establish performance against a calibrated practitioner standard across classification schemes.",
         "findingIds": [
           "senslabelnet-racha26-content-metadata-k1143"
+        ],
+        "basis": "calibration-gap"
+      }
+    },
+    {
+      "id": "eval-7842a428aa5e29d0ceda4ac3",
+      "niceVersion": "2.2.0",
+      "niceId": "T1360",
+      "variantId": "gpt-4o-mini-nitin25-c2saferrust",
+      "scope": {
+        "findingId": "gpt-4o-mini-hassnain26-coreutils-retest-t1360",
+        "kind": "reported-evaluation-conditions"
+      },
+      "rubricId": "nice-catalog-evaluation",
+      "rubricVersion": "scoped-1.0",
+      "evidenceCutoff": "2026-12-04",
+      "evidenceDate": "2026-11-18",
+      "evaluationDate": "2026-12-04",
+      "judgeId": "catalog-scoped-backfill-1.0",
+      "reviewStatus": "draft",
+      "fit": {
+        "value": "Partial",
+        "judgeSummary": "Tests behavioral preservation for one implementation of a language-level mitigation using the released code rather than a fresh run.",
+        "findingIds": [
+          "gpt-4o-mini-hassnain26-coreutils-retest-t1360"
+        ],
+        "basis": "mapping-screen"
+      },
+      "performance": {
+        "value": "Insufficient",
+        "judgeSummary": "The follow-up documents regressions that undermine a broad functional pass claim. It does not remeasure the static safety criteria or reproduce the original evaluation environment.",
+        "findingIds": [
+          "gpt-4o-mini-hassnain26-coreutils-retest-t1360"
+        ],
+        "basis": "criterion-gap"
+      },
+      "proficiency": {
+        "value": "Unrated",
+        "judgeSummary": "The released artifact results cannot calibrate proficiency across workflows or new model runs.",
+        "findingIds": [
+          "gpt-4o-mini-hassnain26-coreutils-retest-t1360"
         ],
         "basis": "calibration-gap"
       }
