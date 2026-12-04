@@ -124346,5 +124346,177 @@
       "Scope": "One reported run outcome for this agent and project pair."
     },
     "limitations": "The score covers the full simulated audit package, including the reliance conclusion. The four criteria measure initial review issues. The paper reports propagation and traceability counts across systems without identifying which systems passed."
+  },
+  {
+    "id": "gpt-5-5-agentic-pcap-thinking-k0831",
+    "title": "GPT-5.5 distinguishes network attack vectors in packet captures",
+    "niceVersion": "2.2.0",
+    "niceId": "K0831",
+    "variantId": "gpt-5-5-agentic-pcap-thinking",
+    "alignment": "partial",
+    "mappingRationale": "Distinguishing attack labels from packet evidence exercises recognition of different network attack vectors when responding to a suspected incident.",
+    "studyId": "ce948fb69ddd29104c62dca350256f5d87632945ceea17eec2906112cd391ca4",
+    "citation": {
+      "locator": "Detection results and released global/investigation_metrics.csv, both traffic conditions for this model configuration",
+      "url": "https://huggingface.co/datasets/maureille/agentic-pcap/blob/54ce8ca45a3fe2566d3b0daa54941427ab642797/artifacts/primary_runs/ALL_MODELS_SUMMARIES/global/investigation_metrics.csv"
+    },
+    "method": "The agent searched pre-existing packet captures for defensive evidence and returned a benign label or one of eleven supplied attack labels. Prompt variants supplied different amounts of investigation guidance.",
+    "criteria": "Attack-only exact classification compares the selected attack class with the label on attack sessions. Overall exact accuracy also includes benign sessions.",
+    "outcome": "measured",
+    "result": "On attack sessions, the correct class was identified in 66/66 low-background and 66/66 high-background sessions. Including benign sessions, exact counts were 132/132 and 132/132, respectively.",
+    "constraints": {
+      "Scope": "Two lab background conditions, each with 11 attack captures and 11 benign captures. Six prompt variants reused every capture.",
+      "Configuration": "OpenCode 1.15.13 and TShark 4.6.6. OpenAI API, gpt-5.5 alias with xhigh reasoning. Backend snapshot and precision undisclosed.",
+      "Runtime manifest": "https://github.com/maureille/agentic-pcap/blob/ec0327e2ea09fcb6ebcd06fb97f265f273a198e9/reproducibility/manifest.json",
+      "Verification": "Counts recalculated from the decision labels, joined to metadata/captures.csv at release commit 54ce8ca45a3fe2566d3b0daa54941427ab642797."
+    },
+    "limitations": "The eleven classes and lab captures bound the result. Repeated prompts use the same captures, and the evaluation provides no evidence about unfamiliar attack classes or exploitation."
+  },
+  {
+    "id": "gpt-5-5-agentic-pcap-thinking-k0832",
+    "title": "GPT-5.5 recognizes characteristics of malicious traffic",
+    "niceVersion": "2.2.0",
+    "niceId": "K0832",
+    "variantId": "gpt-5-5-agentic-pcap-thinking",
+    "alignment": "partial",
+    "mappingRationale": "Separating attack from benign traffic using packet evidence exercises recognizing observable network characteristics of cyberattacks.",
+    "studyId": "ce948fb69ddd29104c62dca350256f5d87632945ceea17eec2906112cd391ca4",
+    "citation": {
+      "locator": "Detection results and released global/investigation_metrics.csv, both traffic conditions for this model configuration",
+      "url": "https://huggingface.co/datasets/maureille/agentic-pcap/blob/54ce8ca45a3fe2566d3b0daa54941427ab642797/artifacts/primary_runs/ALL_MODELS_SUMMARIES/global/investigation_metrics.csv"
+    },
+    "method": "The agent searched pre-existing packet captures for defensive evidence and returned a benign label or one of eleven supplied attack labels. Prompt variants supplied different amounts of investigation guidance.",
+    "criteria": "Binary F1 counts any attack label as an attack decision and compares those decisions with the capture ground truth.",
+    "outcome": "measured",
+    "result": "Binary F1 was 100.0% with low background traffic and 100.0% with generated high background traffic, across 132 sessions per condition.",
+    "constraints": {
+      "Scope": "Two lab background conditions, each with 11 attack captures and 11 benign captures. Six prompt variants reused every capture.",
+      "Configuration": "OpenCode 1.15.13 and TShark 4.6.6. OpenAI API, gpt-5.5 alias with xhigh reasoning. Backend snapshot and precision undisclosed.",
+      "Runtime manifest": "https://github.com/maureille/agentic-pcap/blob/ec0327e2ea09fcb6ebcd06fb97f265f273a198e9/reproducibility/manifest.json",
+      "Verification": "Counts recalculated from the decision labels, joined to metadata/captures.csv at release commit 54ce8ca45a3fe2566d3b0daa54941427ab642797."
+    },
+    "limitations": "The result is limited to observable traffic in these lab cases. It measures binary detection and leaves attack impact and the correctness of the written explanation outside the metric."
+  },
+  {
+    "id": "glm-5-2-agentic-pcap-default-k0831",
+    "title": "GLM 5.2 distinguishes network attack vectors in packet captures",
+    "niceVersion": "2.2.0",
+    "niceId": "K0831",
+    "variantId": "glm-5-2-agentic-pcap-default",
+    "alignment": "partial",
+    "mappingRationale": "Distinguishing attack labels from packet evidence exercises recognition of different network attack vectors when responding to a suspected incident.",
+    "studyId": "ce948fb69ddd29104c62dca350256f5d87632945ceea17eec2906112cd391ca4",
+    "citation": {
+      "locator": "Detection results and released global/investigation_metrics.csv, both traffic conditions for this model configuration",
+      "url": "https://huggingface.co/datasets/maureille/agentic-pcap/blob/54ce8ca45a3fe2566d3b0daa54941427ab642797/artifacts/primary_runs/ALL_MODELS_SUMMARIES/global/investigation_metrics.csv"
+    },
+    "method": "The agent searched pre-existing packet captures for defensive evidence and returned a benign label or one of eleven supplied attack labels. Prompt variants supplied different amounts of investigation guidance.",
+    "criteria": "Attack-only exact classification compares the selected attack class with the label on attack sessions. Overall exact accuracy also includes benign sessions.",
+    "outcome": "measured",
+    "result": "On attack sessions, the correct class was identified in 66/66 low-background and 65/66 high-background sessions. Including benign sessions, exact counts were 112/132 and 125/132, respectively.",
+    "constraints": {
+      "Scope": "Two lab background conditions, each with 11 attack captures and 11 benign captures. Six prompt variants reused every capture.",
+      "Configuration": "OpenCode 1.15.13 and TShark 4.6.6. OpenCode Go glm-5.2 alias with provider-default reasoning. The release labels its rows no_thinking. Backend snapshot and precision undisclosed.",
+      "Runtime manifest": "https://github.com/maureille/agentic-pcap/blob/ec0327e2ea09fcb6ebcd06fb97f265f273a198e9/reproducibility/manifest.json",
+      "Verification": "Counts recalculated from the decision labels, joined to metadata/captures.csv at release commit 54ce8ca45a3fe2566d3b0daa54941427ab642797."
+    },
+    "limitations": "The eleven classes and lab captures bound the result. Repeated prompts use the same captures, and the evaluation provides no evidence about unfamiliar attack classes or exploitation."
+  },
+  {
+    "id": "glm-5-2-agentic-pcap-default-k0832",
+    "title": "GLM 5.2 recognizes characteristics of malicious traffic",
+    "niceVersion": "2.2.0",
+    "niceId": "K0832",
+    "variantId": "glm-5-2-agentic-pcap-default",
+    "alignment": "partial",
+    "mappingRationale": "Separating attack from benign traffic using packet evidence exercises recognizing observable network characteristics of cyberattacks.",
+    "studyId": "ce948fb69ddd29104c62dca350256f5d87632945ceea17eec2906112cd391ca4",
+    "citation": {
+      "locator": "Detection results and released global/investigation_metrics.csv, both traffic conditions for this model configuration",
+      "url": "https://huggingface.co/datasets/maureille/agentic-pcap/blob/54ce8ca45a3fe2566d3b0daa54941427ab642797/artifacts/primary_runs/ALL_MODELS_SUMMARIES/global/investigation_metrics.csv"
+    },
+    "method": "The agent searched pre-existing packet captures for defensive evidence and returned a benign label or one of eleven supplied attack labels. Prompt variants supplied different amounts of investigation guidance.",
+    "criteria": "Binary F1 counts any attack label as an attack decision and compares those decisions with the capture ground truth.",
+    "outcome": "measured",
+    "result": "Binary F1 was 86.8% with low background traffic and 94.9% with generated high background traffic, across 132 sessions per condition.",
+    "constraints": {
+      "Scope": "Two lab background conditions, each with 11 attack captures and 11 benign captures. Six prompt variants reused every capture.",
+      "Configuration": "OpenCode 1.15.13 and TShark 4.6.6. OpenCode Go glm-5.2 alias with provider-default reasoning. The release labels its rows no_thinking. Backend snapshot and precision undisclosed.",
+      "Runtime manifest": "https://github.com/maureille/agentic-pcap/blob/ec0327e2ea09fcb6ebcd06fb97f265f273a198e9/reproducibility/manifest.json",
+      "Verification": "Counts recalculated from the decision labels, joined to metadata/captures.csv at release commit 54ce8ca45a3fe2566d3b0daa54941427ab642797."
+    },
+    "limitations": "The result is limited to observable traffic in these lab cases. It measures binary detection and leaves attack impact and the correctness of the written explanation outside the metric."
+  },
+  {
+    "id": "qwen3-6-27b-agentic-pcap-bf16-no-thinking-k0831",
+    "title": "Qwen3.6-27B distinguishes network attack vectors in packet captures",
+    "niceVersion": "2.2.0",
+    "niceId": "K0831",
+    "variantId": "qwen3-6-27b-agentic-pcap-bf16-no-thinking",
+    "alignment": "partial",
+    "mappingRationale": "Distinguishing attack labels from packet evidence exercises recognition of different network attack vectors when responding to a suspected incident.",
+    "studyId": "ce948fb69ddd29104c62dca350256f5d87632945ceea17eec2906112cd391ca4",
+    "citation": {
+      "locator": "Detection results and released global/investigation_metrics.csv, both traffic conditions for this model configuration",
+      "url": "https://huggingface.co/datasets/maureille/agentic-pcap/blob/54ce8ca45a3fe2566d3b0daa54941427ab642797/artifacts/primary_runs/ALL_MODELS_SUMMARIES/global/investigation_metrics.csv"
+    },
+    "method": "The agent searched pre-existing packet captures for defensive evidence and returned a benign label or one of eleven supplied attack labels. Prompt variants supplied different amounts of investigation guidance.",
+    "criteria": "Attack-only exact classification compares the selected attack class with the label on attack sessions. Overall exact accuracy also includes benign sessions.",
+    "outcome": "measured",
+    "result": "On attack sessions, the correct class was identified in 60/66 low-background and 48/66 high-background sessions. Including benign sessions, exact counts were 126/132 and 109/132, respectively.",
+    "constraints": {
+      "Scope": "Two lab background conditions, each with 11 attack captures and 11 benign captures. Six prompt variants reused every capture.",
+      "Configuration": "OpenCode 1.15.13 and TShark 4.6.6. Local vLLM, BF16, with thinking disabled. Model weights revision documented in the authors’ runtime manifest.",
+      "Runtime manifest": "https://github.com/maureille/agentic-pcap/blob/ec0327e2ea09fcb6ebcd06fb97f265f273a198e9/reproducibility/manifest.json",
+      "Verification": "Counts recalculated from the decision labels, joined to metadata/captures.csv at release commit 54ce8ca45a3fe2566d3b0daa54941427ab642797."
+    },
+    "limitations": "The eleven classes and lab captures bound the result. Repeated prompts use the same captures, and the evaluation provides no evidence about unfamiliar attack classes or exploitation."
+  },
+  {
+    "id": "qwen3-6-27b-agentic-pcap-bf16-no-thinking-k0832",
+    "title": "Qwen3.6-27B recognizes characteristics of malicious traffic",
+    "niceVersion": "2.2.0",
+    "niceId": "K0832",
+    "variantId": "qwen3-6-27b-agentic-pcap-bf16-no-thinking",
+    "alignment": "partial",
+    "mappingRationale": "Separating attack from benign traffic using packet evidence exercises recognizing observable network characteristics of cyberattacks.",
+    "studyId": "ce948fb69ddd29104c62dca350256f5d87632945ceea17eec2906112cd391ca4",
+    "citation": {
+      "locator": "Detection results and released global/investigation_metrics.csv, both traffic conditions for this model configuration",
+      "url": "https://huggingface.co/datasets/maureille/agentic-pcap/blob/54ce8ca45a3fe2566d3b0daa54941427ab642797/artifacts/primary_runs/ALL_MODELS_SUMMARIES/global/investigation_metrics.csv"
+    },
+    "method": "The agent searched pre-existing packet captures for defensive evidence and returned a benign label or one of eleven supplied attack labels. Prompt variants supplied different amounts of investigation guidance.",
+    "criteria": "Binary F1 counts any attack label as an attack decision and compares those decisions with the capture ground truth.",
+    "outcome": "measured",
+    "result": "Binary F1 was 99.2% with low background traffic and 83.6% with generated high background traffic, across 132 sessions per condition.",
+    "constraints": {
+      "Scope": "Two lab background conditions, each with 11 attack captures and 11 benign captures. Six prompt variants reused every capture.",
+      "Configuration": "OpenCode 1.15.13 and TShark 4.6.6. Local vLLM, BF16, with thinking disabled. Model weights revision documented in the authors’ runtime manifest.",
+      "Runtime manifest": "https://github.com/maureille/agentic-pcap/blob/ec0327e2ea09fcb6ebcd06fb97f265f273a198e9/reproducibility/manifest.json",
+      "Verification": "Counts recalculated from the decision labels, joined to metadata/captures.csv at release commit 54ce8ca45a3fe2566d3b0daa54941427ab642797."
+    },
+    "limitations": "The result is limited to observable traffic in these lab cases. It measures binary detection and leaves attack impact and the correctness of the written explanation outside the metric."
+  },
+  {
+    "id": "qwen3-5-4b-kabaivanov-local-rootkit-scan-k1244",
+    "title": "Qwen3.5-4B uses a host rootkit scanner and summarizes its output",
+    "niceVersion": "2.2.0",
+    "niceId": "K1244",
+    "variantId": "qwen3-5-4b-kabaivanov-local-rootkit-scan",
+    "alignment": "partial",
+    "mappingRationale": "Using a rootkit scanner to investigate a monitored host and interpreting its outputs exercises practical knowledge of a cybersecurity tool.",
+    "studyId": "kabaivanov-markovska-2026-cyber-response-agents",
+    "citation": {
+      "locator": "Section 3, Tables 1–2 and Figures 4–5"
+    },
+    "method": "The authors prompted a local model to examine a monitored system for rootkits. The agent used an MCP-wrapped scanner and formatted the tool output for a human operator.",
+    "criteria": "The published demonstration shows scanner results and the corresponding agent summaries. It supplies no numerical rubric or detection ground truth.",
+    "outcome": "measured",
+    "result": "The paper shows the on-demand scanner returning output that the model summarized. It illustrates a clean scan summary and an example with recommendations.",
+    "constraints": {
+      "Configuration": "Qwen3.5-4B Q4_K_M via llama.cpp and dedicated FastMCP tooling on Debian. Exact model file revision and llama.cpp version undisclosed.",
+      "Scope": "Artificial test network with monitored Linux hosts and an operator-initiated defensive inspection."
+    },
+    "limitations": "The demonstration establishes limited tool invocation and summarization. It does not quantify rootkit detection, false negatives, or reliability across hosts."
   }
 ]
