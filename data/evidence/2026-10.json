@@ -37072,5 +37072,27 @@
       "Configuration": "Diviner operational configuration as disclosed in the publication. Exact underlying endpoint revision and quantization are undisclosed."
     },
     "limitations": "The controlled replays and the live operational quality assessments use distinct incident sets and scoring summaries. The workflow comparison does not isolate the effects of individual components."
+  },
+  {
+    "id": "llama-3-8b-kahraman-helpdesk-lora-k0903",
+    "title": "LoRA-tuned Llama 3 8B categorizes enterprise helpdesk tickets",
+    "niceVersion": "2.2.0",
+    "niceId": "K0903",
+    "variantId": "llama-3-8b-kahraman-helpdesk-ticket-classification",
+    "alignment": "partial",
+    "mappingRationale": "Applying support categories to ticket text exercises a service desk triage practice. Category prediction is one component of routing.",
+    "studyId": "kahraman-helpdesk-ticket-classification",
+    "citation": {
+      "locator": "IEEE Xplore abstract, held-out ticket evaluation, Meta-Llama-3-8B with LoRA"
+    },
+    "method": "The authors masked sensitive tokens, cleaned and balanced the labeled corpus, and fine-tuned the model with low-rank adaptation. They compared assigned categories with held-out ticket labels.",
+    "criteria": "Report accuracy and macro-averaged F1 across the ten support categories.",
+    "outcome": "measured",
+    "result": "Accuracy was 93.06% and macro-averaged F1 was 91.52%. The end-user category selection baseline had 85.31% accuracy.",
+    "constraints": {
+      "Scope": "735 held-out tickets from a prepared corpus of 6,900 labeled tickets.",
+      "Configuration": "Meta-Llama-3-8B with the study's LoRA tuning on one on-premises GPU. The abstract does not identify a checkpoint hash or serving precision."
+    },
+    "limitations": "The reported evaluation is classification on a single held-out split. It does not measure downstream handling time, routing success in production, or performance on a different organization's tickets."
   }
 ]
