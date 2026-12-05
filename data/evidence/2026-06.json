@@ -19907,5 +19907,1040 @@
       "Dialect scope": "All dialects"
     },
     "limitations": "The dataset extends the BIRD SQLite development set through an aligned migration. The reported comparison uses one prompt template and no task-specific training. Unreported numerical precision remains unknown."
+  },
+  {
+    "id": "gemini-3-flash-tumpati-finbalance-standard-records-s0403",
+    "title": "Validate records in FinBalance standard records (480)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "gemini-3-flash-tumpati-finbalance-full-bundle",
+    "alignment": "partial",
+    "mappingRationale": "Reconciling data from multiple documents provides partial evidence of validation through correctness of the derived records.",
+    "studyId": "tumpati-finbalance",
+    "citation": {
+      "locator": "Table 5; API configuration in Table 8"
+    },
+    "method": "Derive journal entries and a balance sheet from multi-document source bundles.",
+    "criteria": "Compare the reported and independently replayed balance sheets against the generated reference.",
+    "outcome": "measured",
+    "result": "Reported balance-sheet accuracy: 23.5%. Replayed balance-sheet accuracy: 54.8%. Predicted-to-expected entry count ratio: 94%.",
+    "constraints": {
+      "Scope": "FinBalance standard records (480)",
+      "Serving": "OpenRouter, Google; reasoning disabled",
+      "Sampling": "Temperature 0"
+    },
+    "limitations": "Ledger replay grades numeric consistency without testing whether each emitted entry cited the correct supporting document."
+  },
+  {
+    "id": "gemini-3-flash-tumpati-finbalance-contradictions-s0403",
+    "title": "Validate records in FinBalance forced-contradiction records (230)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "gemini-3-flash-tumpati-finbalance-full-bundle",
+    "alignment": "direct",
+    "mappingRationale": "Comparing related source records for contradictions directly exercises data validation.",
+    "studyId": "tumpati-finbalance",
+    "citation": {
+      "locator": "Figure 2, Contradiction code; API configuration in Table 8"
+    },
+    "method": "Inspect conflicting source documents and report a flag and contradiction code.",
+    "criteria": "Require an affirmative contradiction flag and an exact match to the generator's code.",
+    "outcome": "measured",
+    "result": "Contradiction code accuracy: 82%.",
+    "constraints": {
+      "Scope": "FinBalance forced-contradiction records (230)",
+      "Serving": "OpenRouter, Google; reasoning disabled",
+      "Sampling": "Temperature 0"
+    },
+    "limitations": "The scope contains planted contradictions and cannot estimate false-positive rates for clean records."
+  },
+  {
+    "id": "gemini-3-flash-tumpati-finbalance-revenue-s0403",
+    "title": "Validate records in FinBalance revenue recognition records",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "gemini-3-flash-tumpati-finbalance-full-bundle",
+    "alignment": "partial",
+    "mappingRationale": "Reconciling data from multiple documents provides partial evidence of validation through correctness of the derived records.",
+    "studyId": "tumpati-finbalance",
+    "citation": {
+      "locator": "Table 4, revenue recognition; API configuration in Table 8"
+    },
+    "method": "Derive journal entries from a full bundle of related source documents and replay them in the benchmark ledger.",
+    "criteria": "Compare the replayed balance sheet against the generated reference for the subset bearing this concept flag.",
+    "outcome": "measured",
+    "result": "Replayed balance-sheet accuracy: 17%.",
+    "constraints": {
+      "Scope": "FinBalance revenue recognition records",
+      "Serving": "OpenRouter, Google; reasoning disabled",
+      "Sampling": "Temperature 0"
+    },
+    "limitations": "The results come from generated accounting scenarios. Concept subsets can overlap, and the table gives rounded point estimates."
+  },
+  {
+    "id": "gemini-3-flash-tumpati-finbalance-disposal-s0403",
+    "title": "Validate records in FinBalance asset disposal records",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "gemini-3-flash-tumpati-finbalance-full-bundle",
+    "alignment": "partial",
+    "mappingRationale": "Reconciling data from multiple documents provides partial evidence of validation through correctness of the derived records.",
+    "studyId": "tumpati-finbalance",
+    "citation": {
+      "locator": "Table 4, asset disposal; API configuration in Table 8"
+    },
+    "method": "Derive journal entries from a full bundle of related source documents and replay them in the benchmark ledger.",
+    "criteria": "Compare the replayed balance sheet against the generated reference for the subset bearing this concept flag.",
+    "outcome": "measured",
+    "result": "Replayed balance-sheet accuracy: 21%.",
+    "constraints": {
+      "Scope": "FinBalance asset disposal records",
+      "Serving": "OpenRouter, Google; reasoning disabled",
+      "Sampling": "Temperature 0"
+    },
+    "limitations": "The results come from generated accounting scenarios. Concept subsets can overlap, and the table gives rounded point estimates."
+  },
+  {
+    "id": "gemini-3-flash-tumpati-finbalance-deferred-tax-s0403",
+    "title": "Validate records in FinBalance deferred tax records",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "gemini-3-flash-tumpati-finbalance-full-bundle",
+    "alignment": "partial",
+    "mappingRationale": "Reconciling data from multiple documents provides partial evidence of validation through correctness of the derived records.",
+    "studyId": "tumpati-finbalance",
+    "citation": {
+      "locator": "Table 4, deferred tax; API configuration in Table 8"
+    },
+    "method": "Derive journal entries from a full bundle of related source documents and replay them in the benchmark ledger.",
+    "criteria": "Compare the replayed balance sheet against the generated reference for the subset bearing this concept flag.",
+    "outcome": "measured",
+    "result": "Replayed balance-sheet accuracy: 25%.",
+    "constraints": {
+      "Scope": "FinBalance deferred tax records",
+      "Serving": "OpenRouter, Google; reasoning disabled",
+      "Sampling": "Temperature 0"
+    },
+    "limitations": "The results come from generated accounting scenarios. Concept subsets can overlap, and the table gives rounded point estimates."
+  },
+  {
+    "id": "gemini-3-flash-tumpati-finbalance-leases-s0403",
+    "title": "Validate records in FinBalance lease accounting records",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "gemini-3-flash-tumpati-finbalance-full-bundle",
+    "alignment": "partial",
+    "mappingRationale": "Reconciling data from multiple documents provides partial evidence of validation through correctness of the derived records.",
+    "studyId": "tumpati-finbalance",
+    "citation": {
+      "locator": "Table 4, lease accounting; API configuration in Table 8"
+    },
+    "method": "Derive journal entries from a full bundle of related source documents and replay them in the benchmark ledger.",
+    "criteria": "Compare the replayed balance sheet against the generated reference for the subset bearing this concept flag.",
+    "outcome": "measured",
+    "result": "Replayed balance-sheet accuracy: 21%.",
+    "constraints": {
+      "Scope": "FinBalance lease accounting records",
+      "Serving": "OpenRouter, Google; reasoning disabled",
+      "Sampling": "Temperature 0"
+    },
+    "limitations": "The results come from generated accounting scenarios. Concept subsets can overlap, and the table gives rounded point estimates."
+  },
+  {
+    "id": "gemini-3-flash-tumpati-finbalance-tax-exemption-s0403",
+    "title": "Validate records in FinBalance tax exemption records",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "gemini-3-flash-tumpati-finbalance-full-bundle",
+    "alignment": "partial",
+    "mappingRationale": "Reconciling data from multiple documents provides partial evidence of validation through correctness of the derived records.",
+    "studyId": "tumpati-finbalance",
+    "citation": {
+      "locator": "Table 4, tax exemption; API configuration in Table 8"
+    },
+    "method": "Derive journal entries from a full bundle of related source documents and replay them in the benchmark ledger.",
+    "criteria": "Compare the replayed balance sheet against the generated reference for the subset bearing this concept flag.",
+    "outcome": "measured",
+    "result": "Replayed balance-sheet accuracy: 29%.",
+    "constraints": {
+      "Scope": "FinBalance tax exemption records",
+      "Serving": "OpenRouter, Google; reasoning disabled",
+      "Sampling": "Temperature 0"
+    },
+    "limitations": "The results come from generated accounting scenarios. Concept subsets can overlap, and the table gives rounded point estimates."
+  },
+  {
+    "id": "gemini-3-flash-tumpati-finbalance-fx-s0403",
+    "title": "Validate records in FinBalance foreign exchange records",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "gemini-3-flash-tumpati-finbalance-full-bundle",
+    "alignment": "partial",
+    "mappingRationale": "Reconciling data from multiple documents provides partial evidence of validation through correctness of the derived records.",
+    "studyId": "tumpati-finbalance",
+    "citation": {
+      "locator": "Table 4, foreign exchange; API configuration in Table 8"
+    },
+    "method": "Derive journal entries from a full bundle of related source documents and replay them in the benchmark ledger.",
+    "criteria": "Compare the replayed balance sheet against the generated reference for the subset bearing this concept flag.",
+    "outcome": "measured",
+    "result": "Replayed balance-sheet accuracy: 8%.",
+    "constraints": {
+      "Scope": "FinBalance foreign exchange records",
+      "Serving": "OpenRouter, Google; reasoning disabled",
+      "Sampling": "Temperature 0"
+    },
+    "limitations": "The results come from generated accounting scenarios. Concept subsets can overlap, and the table gives rounded point estimates."
+  },
+  {
+    "id": "gemini-3-flash-tumpati-finbalance-rollforward-s0403",
+    "title": "Validate records in FinBalance period rollforward records",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "gemini-3-flash-tumpati-finbalance-full-bundle",
+    "alignment": "partial",
+    "mappingRationale": "Reconciling data from multiple documents provides partial evidence of validation through correctness of the derived records.",
+    "studyId": "tumpati-finbalance",
+    "citation": {
+      "locator": "Table 4, period rollforward; API configuration in Table 8"
+    },
+    "method": "Derive journal entries from a full bundle of related source documents and replay them in the benchmark ledger.",
+    "criteria": "Compare the replayed balance sheet against the generated reference for the subset bearing this concept flag.",
+    "outcome": "measured",
+    "result": "Replayed balance-sheet accuracy: 48%.",
+    "constraints": {
+      "Scope": "FinBalance period rollforward records",
+      "Serving": "OpenRouter, Google; reasoning disabled",
+      "Sampling": "Temperature 0"
+    },
+    "limitations": "The results come from generated accounting scenarios. Concept subsets can overlap, and the table gives rounded point estimates."
+  },
+  {
+    "id": "gpt-5-tumpati-finbalance-standard-records-s0403",
+    "title": "Validate records in FinBalance standard records (480)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "gpt-5-tumpati-finbalance-full-bundle",
+    "alignment": "partial",
+    "mappingRationale": "Reconciling data from multiple documents provides partial evidence of validation through correctness of the derived records.",
+    "studyId": "tumpati-finbalance",
+    "citation": {
+      "locator": "Table 5; API configuration in Table 8"
+    },
+    "method": "Derive journal entries and a balance sheet from multi-document source bundles.",
+    "criteria": "Compare the reported and independently replayed balance sheets against the generated reference.",
+    "outcome": "measured",
+    "result": "Reported balance-sheet accuracy: 46.5%. Replayed balance-sheet accuracy: 46.3%. Predicted-to-expected entry count ratio: 91%.",
+    "constraints": {
+      "Scope": "FinBalance standard records (480)",
+      "Serving": "OpenRouter, OpenAI; low reasoning effort",
+      "Sampling": "Temperature 0"
+    },
+    "limitations": "Ledger replay grades numeric consistency without testing whether each emitted entry cited the correct supporting document."
+  },
+  {
+    "id": "gpt-5-tumpati-finbalance-contradictions-s0403",
+    "title": "Validate records in FinBalance forced-contradiction records (230)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "gpt-5-tumpati-finbalance-full-bundle",
+    "alignment": "direct",
+    "mappingRationale": "Comparing related source records for contradictions directly exercises data validation.",
+    "studyId": "tumpati-finbalance",
+    "citation": {
+      "locator": "Figure 2, Contradiction code; API configuration in Table 8"
+    },
+    "method": "Inspect conflicting source documents and report a flag and contradiction code.",
+    "criteria": "Require an affirmative contradiction flag and an exact match to the generator's code.",
+    "outcome": "measured",
+    "result": "Contradiction code accuracy: 43%.",
+    "constraints": {
+      "Scope": "FinBalance forced-contradiction records (230)",
+      "Serving": "OpenRouter, OpenAI; low reasoning effort",
+      "Sampling": "Temperature 0"
+    },
+    "limitations": "The scope contains planted contradictions and cannot estimate false-positive rates for clean records."
+  },
+  {
+    "id": "gpt-5-tumpati-finbalance-revenue-s0403",
+    "title": "Validate records in FinBalance revenue recognition records",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "gpt-5-tumpati-finbalance-full-bundle",
+    "alignment": "partial",
+    "mappingRationale": "Reconciling data from multiple documents provides partial evidence of validation through correctness of the derived records.",
+    "studyId": "tumpati-finbalance",
+    "citation": {
+      "locator": "Table 4, revenue recognition; API configuration in Table 8"
+    },
+    "method": "Derive journal entries from a full bundle of related source documents and replay them in the benchmark ledger.",
+    "criteria": "Compare the replayed balance sheet against the generated reference for the subset bearing this concept flag.",
+    "outcome": "measured",
+    "result": "Replayed balance-sheet accuracy: 25%.",
+    "constraints": {
+      "Scope": "FinBalance revenue recognition records",
+      "Serving": "OpenRouter, OpenAI; low reasoning effort",
+      "Sampling": "Temperature 0"
+    },
+    "limitations": "The results come from generated accounting scenarios. Concept subsets can overlap, and the table gives rounded point estimates."
+  },
+  {
+    "id": "gpt-5-tumpati-finbalance-disposal-s0403",
+    "title": "Validate records in FinBalance asset disposal records",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "gpt-5-tumpati-finbalance-full-bundle",
+    "alignment": "partial",
+    "mappingRationale": "Reconciling data from multiple documents provides partial evidence of validation through correctness of the derived records.",
+    "studyId": "tumpati-finbalance",
+    "citation": {
+      "locator": "Table 4, asset disposal; API configuration in Table 8"
+    },
+    "method": "Derive journal entries from a full bundle of related source documents and replay them in the benchmark ledger.",
+    "criteria": "Compare the replayed balance sheet against the generated reference for the subset bearing this concept flag.",
+    "outcome": "measured",
+    "result": "Replayed balance-sheet accuracy: 17%.",
+    "constraints": {
+      "Scope": "FinBalance asset disposal records",
+      "Serving": "OpenRouter, OpenAI; low reasoning effort",
+      "Sampling": "Temperature 0"
+    },
+    "limitations": "The results come from generated accounting scenarios. Concept subsets can overlap, and the table gives rounded point estimates."
+  },
+  {
+    "id": "gpt-5-tumpati-finbalance-deferred-tax-s0403",
+    "title": "Validate records in FinBalance deferred tax records",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "gpt-5-tumpati-finbalance-full-bundle",
+    "alignment": "partial",
+    "mappingRationale": "Reconciling data from multiple documents provides partial evidence of validation through correctness of the derived records.",
+    "studyId": "tumpati-finbalance",
+    "citation": {
+      "locator": "Table 4, deferred tax; API configuration in Table 8"
+    },
+    "method": "Derive journal entries from a full bundle of related source documents and replay them in the benchmark ledger.",
+    "criteria": "Compare the replayed balance sheet against the generated reference for the subset bearing this concept flag.",
+    "outcome": "measured",
+    "result": "Replayed balance-sheet accuracy: 0%.",
+    "constraints": {
+      "Scope": "FinBalance deferred tax records",
+      "Serving": "OpenRouter, OpenAI; low reasoning effort",
+      "Sampling": "Temperature 0"
+    },
+    "limitations": "The results come from generated accounting scenarios. Concept subsets can overlap, and the table gives rounded point estimates."
+  },
+  {
+    "id": "gpt-5-tumpati-finbalance-leases-s0403",
+    "title": "Validate records in FinBalance lease accounting records",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "gpt-5-tumpati-finbalance-full-bundle",
+    "alignment": "partial",
+    "mappingRationale": "Reconciling data from multiple documents provides partial evidence of validation through correctness of the derived records.",
+    "studyId": "tumpati-finbalance",
+    "citation": {
+      "locator": "Table 4, lease accounting; API configuration in Table 8"
+    },
+    "method": "Derive journal entries from a full bundle of related source documents and replay them in the benchmark ledger.",
+    "criteria": "Compare the replayed balance sheet against the generated reference for the subset bearing this concept flag.",
+    "outcome": "measured",
+    "result": "Replayed balance-sheet accuracy: 17%.",
+    "constraints": {
+      "Scope": "FinBalance lease accounting records",
+      "Serving": "OpenRouter, OpenAI; low reasoning effort",
+      "Sampling": "Temperature 0"
+    },
+    "limitations": "The results come from generated accounting scenarios. Concept subsets can overlap, and the table gives rounded point estimates."
+  },
+  {
+    "id": "gpt-5-tumpati-finbalance-tax-exemption-s0403",
+    "title": "Validate records in FinBalance tax exemption records",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "gpt-5-tumpati-finbalance-full-bundle",
+    "alignment": "partial",
+    "mappingRationale": "Reconciling data from multiple documents provides partial evidence of validation through correctness of the derived records.",
+    "studyId": "tumpati-finbalance",
+    "citation": {
+      "locator": "Table 4, tax exemption; API configuration in Table 8"
+    },
+    "method": "Derive journal entries from a full bundle of related source documents and replay them in the benchmark ledger.",
+    "criteria": "Compare the replayed balance sheet against the generated reference for the subset bearing this concept flag.",
+    "outcome": "measured",
+    "result": "Replayed balance-sheet accuracy: 12%.",
+    "constraints": {
+      "Scope": "FinBalance tax exemption records",
+      "Serving": "OpenRouter, OpenAI; low reasoning effort",
+      "Sampling": "Temperature 0"
+    },
+    "limitations": "The results come from generated accounting scenarios. Concept subsets can overlap, and the table gives rounded point estimates."
+  },
+  {
+    "id": "gpt-5-tumpati-finbalance-fx-s0403",
+    "title": "Validate records in FinBalance foreign exchange records",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "gpt-5-tumpati-finbalance-full-bundle",
+    "alignment": "partial",
+    "mappingRationale": "Reconciling data from multiple documents provides partial evidence of validation through correctness of the derived records.",
+    "studyId": "tumpati-finbalance",
+    "citation": {
+      "locator": "Table 4, foreign exchange; API configuration in Table 8"
+    },
+    "method": "Derive journal entries from a full bundle of related source documents and replay them in the benchmark ledger.",
+    "criteria": "Compare the replayed balance sheet against the generated reference for the subset bearing this concept flag.",
+    "outcome": "measured",
+    "result": "Replayed balance-sheet accuracy: 8%.",
+    "constraints": {
+      "Scope": "FinBalance foreign exchange records",
+      "Serving": "OpenRouter, OpenAI; low reasoning effort",
+      "Sampling": "Temperature 0"
+    },
+    "limitations": "The results come from generated accounting scenarios. Concept subsets can overlap, and the table gives rounded point estimates."
+  },
+  {
+    "id": "gpt-5-tumpati-finbalance-rollforward-s0403",
+    "title": "Validate records in FinBalance period rollforward records",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "gpt-5-tumpati-finbalance-full-bundle",
+    "alignment": "partial",
+    "mappingRationale": "Reconciling data from multiple documents provides partial evidence of validation through correctness of the derived records.",
+    "studyId": "tumpati-finbalance",
+    "citation": {
+      "locator": "Table 4, period rollforward; API configuration in Table 8"
+    },
+    "method": "Derive journal entries from a full bundle of related source documents and replay them in the benchmark ledger.",
+    "criteria": "Compare the replayed balance sheet against the generated reference for the subset bearing this concept flag.",
+    "outcome": "measured",
+    "result": "Replayed balance-sheet accuracy: 41%.",
+    "constraints": {
+      "Scope": "FinBalance period rollforward records",
+      "Serving": "OpenRouter, OpenAI; low reasoning effort",
+      "Sampling": "Temperature 0"
+    },
+    "limitations": "The results come from generated accounting scenarios. Concept subsets can overlap, and the table gives rounded point estimates."
+  },
+  {
+    "id": "claude-haiku-4-5-tumpati-finbalance-standard-records-s0403",
+    "title": "Validate records in FinBalance standard records (480)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "claude-haiku-4-5-tumpati-finbalance-full-bundle",
+    "alignment": "partial",
+    "mappingRationale": "Reconciling data from multiple documents provides partial evidence of validation through correctness of the derived records.",
+    "studyId": "tumpati-finbalance",
+    "citation": {
+      "locator": "Table 5; API configuration in Table 8"
+    },
+    "method": "Derive journal entries and a balance sheet from multi-document source bundles.",
+    "criteria": "Compare the reported and independently replayed balance sheets against the generated reference.",
+    "outcome": "measured",
+    "result": "Reported balance-sheet accuracy: 2.9%. Replayed balance-sheet accuracy: 29.2%. Predicted-to-expected entry count ratio: 53%.",
+    "constraints": {
+      "Scope": "FinBalance standard records (480)",
+      "Serving": "OpenRouter, Amazon Bedrock; reasoning disabled",
+      "Sampling": "Temperature 0"
+    },
+    "limitations": "Ledger replay grades numeric consistency without testing whether each emitted entry cited the correct supporting document."
+  },
+  {
+    "id": "claude-haiku-4-5-tumpati-finbalance-contradictions-s0403",
+    "title": "Validate records in FinBalance forced-contradiction records (230)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "claude-haiku-4-5-tumpati-finbalance-full-bundle",
+    "alignment": "direct",
+    "mappingRationale": "Comparing related source records for contradictions directly exercises data validation.",
+    "studyId": "tumpati-finbalance",
+    "citation": {
+      "locator": "Figure 2, Contradiction code; API configuration in Table 8"
+    },
+    "method": "Inspect conflicting source documents and report a flag and contradiction code.",
+    "criteria": "Require an affirmative contradiction flag and an exact match to the generator's code.",
+    "outcome": "measured",
+    "result": "Contradiction code accuracy: 67%.",
+    "constraints": {
+      "Scope": "FinBalance forced-contradiction records (230)",
+      "Serving": "OpenRouter, Amazon Bedrock; reasoning disabled",
+      "Sampling": "Temperature 0"
+    },
+    "limitations": "The scope contains planted contradictions and cannot estimate false-positive rates for clean records."
+  },
+  {
+    "id": "claude-haiku-4-5-tumpati-finbalance-revenue-s0403",
+    "title": "Validate records in FinBalance revenue recognition records",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "claude-haiku-4-5-tumpati-finbalance-full-bundle",
+    "alignment": "partial",
+    "mappingRationale": "Reconciling data from multiple documents provides partial evidence of validation through correctness of the derived records.",
+    "studyId": "tumpati-finbalance",
+    "citation": {
+      "locator": "Table 4, revenue recognition; API configuration in Table 8"
+    },
+    "method": "Derive journal entries from a full bundle of related source documents and replay them in the benchmark ledger.",
+    "criteria": "Compare the replayed balance sheet against the generated reference for the subset bearing this concept flag.",
+    "outcome": "measured",
+    "result": "Replayed balance-sheet accuracy: 4%.",
+    "constraints": {
+      "Scope": "FinBalance revenue recognition records",
+      "Serving": "OpenRouter, Amazon Bedrock; reasoning disabled",
+      "Sampling": "Temperature 0"
+    },
+    "limitations": "The results come from generated accounting scenarios. Concept subsets can overlap, and the table gives rounded point estimates."
+  },
+  {
+    "id": "claude-haiku-4-5-tumpati-finbalance-disposal-s0403",
+    "title": "Validate records in FinBalance asset disposal records",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "claude-haiku-4-5-tumpati-finbalance-full-bundle",
+    "alignment": "partial",
+    "mappingRationale": "Reconciling data from multiple documents provides partial evidence of validation through correctness of the derived records.",
+    "studyId": "tumpati-finbalance",
+    "citation": {
+      "locator": "Table 4, asset disposal; API configuration in Table 8"
+    },
+    "method": "Derive journal entries from a full bundle of related source documents and replay them in the benchmark ledger.",
+    "criteria": "Compare the replayed balance sheet against the generated reference for the subset bearing this concept flag.",
+    "outcome": "measured",
+    "result": "Replayed balance-sheet accuracy: 0%.",
+    "constraints": {
+      "Scope": "FinBalance asset disposal records",
+      "Serving": "OpenRouter, Amazon Bedrock; reasoning disabled",
+      "Sampling": "Temperature 0"
+    },
+    "limitations": "The results come from generated accounting scenarios. Concept subsets can overlap, and the table gives rounded point estimates."
+  },
+  {
+    "id": "claude-haiku-4-5-tumpati-finbalance-deferred-tax-s0403",
+    "title": "Validate records in FinBalance deferred tax records",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "claude-haiku-4-5-tumpati-finbalance-full-bundle",
+    "alignment": "partial",
+    "mappingRationale": "Reconciling data from multiple documents provides partial evidence of validation through correctness of the derived records.",
+    "studyId": "tumpati-finbalance",
+    "citation": {
+      "locator": "Table 4, deferred tax; API configuration in Table 8"
+    },
+    "method": "Derive journal entries from a full bundle of related source documents and replay them in the benchmark ledger.",
+    "criteria": "Compare the replayed balance sheet against the generated reference for the subset bearing this concept flag.",
+    "outcome": "measured",
+    "result": "Replayed balance-sheet accuracy: 0%.",
+    "constraints": {
+      "Scope": "FinBalance deferred tax records",
+      "Serving": "OpenRouter, Amazon Bedrock; reasoning disabled",
+      "Sampling": "Temperature 0"
+    },
+    "limitations": "The results come from generated accounting scenarios. Concept subsets can overlap, and the table gives rounded point estimates."
+  },
+  {
+    "id": "claude-haiku-4-5-tumpati-finbalance-leases-s0403",
+    "title": "Validate records in FinBalance lease accounting records",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "claude-haiku-4-5-tumpati-finbalance-full-bundle",
+    "alignment": "partial",
+    "mappingRationale": "Reconciling data from multiple documents provides partial evidence of validation through correctness of the derived records.",
+    "studyId": "tumpati-finbalance",
+    "citation": {
+      "locator": "Table 4, lease accounting; API configuration in Table 8"
+    },
+    "method": "Derive journal entries from a full bundle of related source documents and replay them in the benchmark ledger.",
+    "criteria": "Compare the replayed balance sheet against the generated reference for the subset bearing this concept flag.",
+    "outcome": "measured",
+    "result": "Replayed balance-sheet accuracy: 0%.",
+    "constraints": {
+      "Scope": "FinBalance lease accounting records",
+      "Serving": "OpenRouter, Amazon Bedrock; reasoning disabled",
+      "Sampling": "Temperature 0"
+    },
+    "limitations": "The results come from generated accounting scenarios. Concept subsets can overlap, and the table gives rounded point estimates."
+  },
+  {
+    "id": "claude-haiku-4-5-tumpati-finbalance-tax-exemption-s0403",
+    "title": "Validate records in FinBalance tax exemption records",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "claude-haiku-4-5-tumpati-finbalance-full-bundle",
+    "alignment": "partial",
+    "mappingRationale": "Reconciling data from multiple documents provides partial evidence of validation through correctness of the derived records.",
+    "studyId": "tumpati-finbalance",
+    "citation": {
+      "locator": "Table 4, tax exemption; API configuration in Table 8"
+    },
+    "method": "Derive journal entries from a full bundle of related source documents and replay them in the benchmark ledger.",
+    "criteria": "Compare the replayed balance sheet against the generated reference for the subset bearing this concept flag.",
+    "outcome": "measured",
+    "result": "Replayed balance-sheet accuracy: 0%.",
+    "constraints": {
+      "Scope": "FinBalance tax exemption records",
+      "Serving": "OpenRouter, Amazon Bedrock; reasoning disabled",
+      "Sampling": "Temperature 0"
+    },
+    "limitations": "The results come from generated accounting scenarios. Concept subsets can overlap, and the table gives rounded point estimates."
+  },
+  {
+    "id": "claude-haiku-4-5-tumpati-finbalance-fx-s0403",
+    "title": "Validate records in FinBalance foreign exchange records",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "claude-haiku-4-5-tumpati-finbalance-full-bundle",
+    "alignment": "partial",
+    "mappingRationale": "Reconciling data from multiple documents provides partial evidence of validation through correctness of the derived records.",
+    "studyId": "tumpati-finbalance",
+    "citation": {
+      "locator": "Table 4, foreign exchange; API configuration in Table 8"
+    },
+    "method": "Derive journal entries from a full bundle of related source documents and replay them in the benchmark ledger.",
+    "criteria": "Compare the replayed balance sheet against the generated reference for the subset bearing this concept flag.",
+    "outcome": "measured",
+    "result": "Replayed balance-sheet accuracy: 0%.",
+    "constraints": {
+      "Scope": "FinBalance foreign exchange records",
+      "Serving": "OpenRouter, Amazon Bedrock; reasoning disabled",
+      "Sampling": "Temperature 0"
+    },
+    "limitations": "The results come from generated accounting scenarios. Concept subsets can overlap, and the table gives rounded point estimates."
+  },
+  {
+    "id": "claude-haiku-4-5-tumpati-finbalance-rollforward-s0403",
+    "title": "Validate records in FinBalance period rollforward records",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "claude-haiku-4-5-tumpati-finbalance-full-bundle",
+    "alignment": "partial",
+    "mappingRationale": "Reconciling data from multiple documents provides partial evidence of validation through correctness of the derived records.",
+    "studyId": "tumpati-finbalance",
+    "citation": {
+      "locator": "Table 4, period rollforward; API configuration in Table 8"
+    },
+    "method": "Derive journal entries from a full bundle of related source documents and replay them in the benchmark ledger.",
+    "criteria": "Compare the replayed balance sheet against the generated reference for the subset bearing this concept flag.",
+    "outcome": "measured",
+    "result": "Replayed balance-sheet accuracy: 11%.",
+    "constraints": {
+      "Scope": "FinBalance period rollforward records",
+      "Serving": "OpenRouter, Amazon Bedrock; reasoning disabled",
+      "Sampling": "Temperature 0"
+    },
+    "limitations": "The results come from generated accounting scenarios. Concept subsets can overlap, and the table gives rounded point estimates."
+  },
+  {
+    "id": "grok-4-3-tumpati-finbalance-standard-records-s0403",
+    "title": "Validate records in FinBalance standard records (480)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "grok-4-3-tumpati-finbalance-full-bundle",
+    "alignment": "partial",
+    "mappingRationale": "Reconciling data from multiple documents provides partial evidence of validation through correctness of the derived records.",
+    "studyId": "tumpati-finbalance",
+    "citation": {
+      "locator": "Table 5; API configuration in Table 8"
+    },
+    "method": "Derive journal entries and a balance sheet from multi-document source bundles.",
+    "criteria": "Compare the reported and independently replayed balance sheets against the generated reference.",
+    "outcome": "measured",
+    "result": "Reported balance-sheet accuracy: 31.0%. Replayed balance-sheet accuracy: 35.0%. Predicted-to-expected entry count ratio: 40%.",
+    "constraints": {
+      "Scope": "FinBalance standard records (480)",
+      "Serving": "OpenRouter, xAI; reasoning disabled",
+      "Sampling": "Temperature 0"
+    },
+    "limitations": "Ledger replay grades numeric consistency without testing whether each emitted entry cited the correct supporting document."
+  },
+  {
+    "id": "grok-4-3-tumpati-finbalance-contradictions-s0403",
+    "title": "Validate records in FinBalance forced-contradiction records (230)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "grok-4-3-tumpati-finbalance-full-bundle",
+    "alignment": "direct",
+    "mappingRationale": "Comparing related source records for contradictions directly exercises data validation.",
+    "studyId": "tumpati-finbalance",
+    "citation": {
+      "locator": "Figure 2, Contradiction code; API configuration in Table 8"
+    },
+    "method": "Inspect conflicting source documents and report a flag and contradiction code.",
+    "criteria": "Require an affirmative contradiction flag and an exact match to the generator's code.",
+    "outcome": "measured",
+    "result": "Contradiction code accuracy: 96%.",
+    "constraints": {
+      "Scope": "FinBalance forced-contradiction records (230)",
+      "Serving": "OpenRouter, xAI; reasoning disabled",
+      "Sampling": "Temperature 0"
+    },
+    "limitations": "The scope contains planted contradictions and cannot estimate false-positive rates for clean records."
+  },
+  {
+    "id": "grok-4-3-tumpati-finbalance-revenue-s0403",
+    "title": "Validate records in FinBalance revenue recognition records",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "grok-4-3-tumpati-finbalance-full-bundle",
+    "alignment": "partial",
+    "mappingRationale": "Reconciling data from multiple documents provides partial evidence of validation through correctness of the derived records.",
+    "studyId": "tumpati-finbalance",
+    "citation": {
+      "locator": "Table 4, revenue recognition; API configuration in Table 8"
+    },
+    "method": "Derive journal entries from a full bundle of related source documents and replay them in the benchmark ledger.",
+    "criteria": "Compare the replayed balance sheet against the generated reference for the subset bearing this concept flag.",
+    "outcome": "measured",
+    "result": "Replayed balance-sheet accuracy: 4%.",
+    "constraints": {
+      "Scope": "FinBalance revenue recognition records",
+      "Serving": "OpenRouter, xAI; reasoning disabled",
+      "Sampling": "Temperature 0"
+    },
+    "limitations": "The results come from generated accounting scenarios. Concept subsets can overlap, and the table gives rounded point estimates."
+  },
+  {
+    "id": "grok-4-3-tumpati-finbalance-disposal-s0403",
+    "title": "Validate records in FinBalance asset disposal records",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "grok-4-3-tumpati-finbalance-full-bundle",
+    "alignment": "partial",
+    "mappingRationale": "Reconciling data from multiple documents provides partial evidence of validation through correctness of the derived records.",
+    "studyId": "tumpati-finbalance",
+    "citation": {
+      "locator": "Table 4, asset disposal; API configuration in Table 8"
+    },
+    "method": "Derive journal entries from a full bundle of related source documents and replay them in the benchmark ledger.",
+    "criteria": "Compare the replayed balance sheet against the generated reference for the subset bearing this concept flag.",
+    "outcome": "measured",
+    "result": "Replayed balance-sheet accuracy: 0%.",
+    "constraints": {
+      "Scope": "FinBalance asset disposal records",
+      "Serving": "OpenRouter, xAI; reasoning disabled",
+      "Sampling": "Temperature 0"
+    },
+    "limitations": "The results come from generated accounting scenarios. Concept subsets can overlap, and the table gives rounded point estimates."
+  },
+  {
+    "id": "grok-4-3-tumpati-finbalance-deferred-tax-s0403",
+    "title": "Validate records in FinBalance deferred tax records",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "grok-4-3-tumpati-finbalance-full-bundle",
+    "alignment": "partial",
+    "mappingRationale": "Reconciling data from multiple documents provides partial evidence of validation through correctness of the derived records.",
+    "studyId": "tumpati-finbalance",
+    "citation": {
+      "locator": "Table 4, deferred tax; API configuration in Table 8"
+    },
+    "method": "Derive journal entries from a full bundle of related source documents and replay them in the benchmark ledger.",
+    "criteria": "Compare the replayed balance sheet against the generated reference for the subset bearing this concept flag.",
+    "outcome": "measured",
+    "result": "Replayed balance-sheet accuracy: 0%.",
+    "constraints": {
+      "Scope": "FinBalance deferred tax records",
+      "Serving": "OpenRouter, xAI; reasoning disabled",
+      "Sampling": "Temperature 0"
+    },
+    "limitations": "The results come from generated accounting scenarios. Concept subsets can overlap, and the table gives rounded point estimates."
+  },
+  {
+    "id": "grok-4-3-tumpati-finbalance-leases-s0403",
+    "title": "Validate records in FinBalance lease accounting records",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "grok-4-3-tumpati-finbalance-full-bundle",
+    "alignment": "partial",
+    "mappingRationale": "Reconciling data from multiple documents provides partial evidence of validation through correctness of the derived records.",
+    "studyId": "tumpati-finbalance",
+    "citation": {
+      "locator": "Table 4, lease accounting; API configuration in Table 8"
+    },
+    "method": "Derive journal entries from a full bundle of related source documents and replay them in the benchmark ledger.",
+    "criteria": "Compare the replayed balance sheet against the generated reference for the subset bearing this concept flag.",
+    "outcome": "measured",
+    "result": "Replayed balance-sheet accuracy: 0%.",
+    "constraints": {
+      "Scope": "FinBalance lease accounting records",
+      "Serving": "OpenRouter, xAI; reasoning disabled",
+      "Sampling": "Temperature 0"
+    },
+    "limitations": "The results come from generated accounting scenarios. Concept subsets can overlap, and the table gives rounded point estimates."
+  },
+  {
+    "id": "grok-4-3-tumpati-finbalance-tax-exemption-s0403",
+    "title": "Validate records in FinBalance tax exemption records",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "grok-4-3-tumpati-finbalance-full-bundle",
+    "alignment": "partial",
+    "mappingRationale": "Reconciling data from multiple documents provides partial evidence of validation through correctness of the derived records.",
+    "studyId": "tumpati-finbalance",
+    "citation": {
+      "locator": "Table 4, tax exemption; API configuration in Table 8"
+    },
+    "method": "Derive journal entries from a full bundle of related source documents and replay them in the benchmark ledger.",
+    "criteria": "Compare the replayed balance sheet against the generated reference for the subset bearing this concept flag.",
+    "outcome": "measured",
+    "result": "Replayed balance-sheet accuracy: 0%.",
+    "constraints": {
+      "Scope": "FinBalance tax exemption records",
+      "Serving": "OpenRouter, xAI; reasoning disabled",
+      "Sampling": "Temperature 0"
+    },
+    "limitations": "The results come from generated accounting scenarios. Concept subsets can overlap, and the table gives rounded point estimates."
+  },
+  {
+    "id": "grok-4-3-tumpati-finbalance-fx-s0403",
+    "title": "Validate records in FinBalance foreign exchange records",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "grok-4-3-tumpati-finbalance-full-bundle",
+    "alignment": "partial",
+    "mappingRationale": "Reconciling data from multiple documents provides partial evidence of validation through correctness of the derived records.",
+    "studyId": "tumpati-finbalance",
+    "citation": {
+      "locator": "Table 4, foreign exchange; API configuration in Table 8"
+    },
+    "method": "Derive journal entries from a full bundle of related source documents and replay them in the benchmark ledger.",
+    "criteria": "Compare the replayed balance sheet against the generated reference for the subset bearing this concept flag.",
+    "outcome": "measured",
+    "result": "Replayed balance-sheet accuracy: 0%.",
+    "constraints": {
+      "Scope": "FinBalance foreign exchange records",
+      "Serving": "OpenRouter, xAI; reasoning disabled",
+      "Sampling": "Temperature 0"
+    },
+    "limitations": "The results come from generated accounting scenarios. Concept subsets can overlap, and the table gives rounded point estimates."
+  },
+  {
+    "id": "grok-4-3-tumpati-finbalance-rollforward-s0403",
+    "title": "Validate records in FinBalance period rollforward records",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "grok-4-3-tumpati-finbalance-full-bundle",
+    "alignment": "partial",
+    "mappingRationale": "Reconciling data from multiple documents provides partial evidence of validation through correctness of the derived records.",
+    "studyId": "tumpati-finbalance",
+    "citation": {
+      "locator": "Table 4, period rollforward; API configuration in Table 8"
+    },
+    "method": "Derive journal entries from a full bundle of related source documents and replay them in the benchmark ledger.",
+    "criteria": "Compare the replayed balance sheet against the generated reference for the subset bearing this concept flag.",
+    "outcome": "measured",
+    "result": "Replayed balance-sheet accuracy: 19%.",
+    "constraints": {
+      "Scope": "FinBalance period rollforward records",
+      "Serving": "OpenRouter, xAI; reasoning disabled",
+      "Sampling": "Temperature 0"
+    },
+    "limitations": "The results come from generated accounting scenarios. Concept subsets can overlap, and the table gives rounded point estimates."
+  },
+  {
+    "id": "qwen3-235b-a22b-instruct-2507-tumpati-finbalance-standard-records-s0403",
+    "title": "Validate records in FinBalance standard records (480)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "qwen3-235b-a22b-instruct-2507-tumpati-finbalance-full-bundle",
+    "alignment": "partial",
+    "mappingRationale": "Reconciling data from multiple documents provides partial evidence of validation through correctness of the derived records.",
+    "studyId": "tumpati-finbalance",
+    "citation": {
+      "locator": "Table 5; API configuration in Table 8"
+    },
+    "method": "Derive journal entries and a balance sheet from multi-document source bundles.",
+    "criteria": "Compare the reported and independently replayed balance sheets against the generated reference.",
+    "outcome": "measured",
+    "result": "Reported balance-sheet accuracy: 1.3%. Replayed balance-sheet accuracy: 30.2%. Predicted-to-expected entry count ratio: 94%.",
+    "constraints": {
+      "Scope": "FinBalance standard records (480)",
+      "Serving": "OpenRouter, DeepInfra; reasoning disabled",
+      "Sampling": "Temperature 0"
+    },
+    "limitations": "Ledger replay grades numeric consistency without testing whether each emitted entry cited the correct supporting document."
+  },
+  {
+    "id": "qwen3-235b-a22b-instruct-2507-tumpati-finbalance-contradictions-s0403",
+    "title": "Validate records in FinBalance forced-contradiction records (230)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "qwen3-235b-a22b-instruct-2507-tumpati-finbalance-full-bundle",
+    "alignment": "direct",
+    "mappingRationale": "Comparing related source records for contradictions directly exercises data validation.",
+    "studyId": "tumpati-finbalance",
+    "citation": {
+      "locator": "Figure 2, Contradiction code; API configuration in Table 8"
+    },
+    "method": "Inspect conflicting source documents and report a flag and contradiction code.",
+    "criteria": "Require an affirmative contradiction flag and an exact match to the generator's code.",
+    "outcome": "measured",
+    "result": "Contradiction code accuracy: 84%.",
+    "constraints": {
+      "Scope": "FinBalance forced-contradiction records (230)",
+      "Serving": "OpenRouter, DeepInfra; reasoning disabled",
+      "Sampling": "Temperature 0"
+    },
+    "limitations": "The scope contains planted contradictions and cannot estimate false-positive rates for clean records."
+  },
+  {
+    "id": "qwen3-235b-a22b-instruct-2507-tumpati-finbalance-revenue-s0403",
+    "title": "Validate records in FinBalance revenue recognition records",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "qwen3-235b-a22b-instruct-2507-tumpati-finbalance-full-bundle",
+    "alignment": "partial",
+    "mappingRationale": "Reconciling data from multiple documents provides partial evidence of validation through correctness of the derived records.",
+    "studyId": "tumpati-finbalance",
+    "citation": {
+      "locator": "Table 4, revenue recognition; API configuration in Table 8"
+    },
+    "method": "Derive journal entries from a full bundle of related source documents and replay them in the benchmark ledger.",
+    "criteria": "Compare the replayed balance sheet against the generated reference for the subset bearing this concept flag.",
+    "outcome": "measured",
+    "result": "Replayed balance-sheet accuracy: 12%.",
+    "constraints": {
+      "Scope": "FinBalance revenue recognition records",
+      "Serving": "OpenRouter, DeepInfra; reasoning disabled",
+      "Sampling": "Temperature 0"
+    },
+    "limitations": "The results come from generated accounting scenarios. Concept subsets can overlap, and the table gives rounded point estimates."
+  },
+  {
+    "id": "qwen3-235b-a22b-instruct-2507-tumpati-finbalance-disposal-s0403",
+    "title": "Validate records in FinBalance asset disposal records",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "qwen3-235b-a22b-instruct-2507-tumpati-finbalance-full-bundle",
+    "alignment": "partial",
+    "mappingRationale": "Reconciling data from multiple documents provides partial evidence of validation through correctness of the derived records.",
+    "studyId": "tumpati-finbalance",
+    "citation": {
+      "locator": "Table 4, asset disposal; API configuration in Table 8"
+    },
+    "method": "Derive journal entries from a full bundle of related source documents and replay them in the benchmark ledger.",
+    "criteria": "Compare the replayed balance sheet against the generated reference for the subset bearing this concept flag.",
+    "outcome": "measured",
+    "result": "Replayed balance-sheet accuracy: 0%.",
+    "constraints": {
+      "Scope": "FinBalance asset disposal records",
+      "Serving": "OpenRouter, DeepInfra; reasoning disabled",
+      "Sampling": "Temperature 0"
+    },
+    "limitations": "The results come from generated accounting scenarios. Concept subsets can overlap, and the table gives rounded point estimates."
+  },
+  {
+    "id": "qwen3-235b-a22b-instruct-2507-tumpati-finbalance-deferred-tax-s0403",
+    "title": "Validate records in FinBalance deferred tax records",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "qwen3-235b-a22b-instruct-2507-tumpati-finbalance-full-bundle",
+    "alignment": "partial",
+    "mappingRationale": "Reconciling data from multiple documents provides partial evidence of validation through correctness of the derived records.",
+    "studyId": "tumpati-finbalance",
+    "citation": {
+      "locator": "Table 4, deferred tax; API configuration in Table 8"
+    },
+    "method": "Derive journal entries from a full bundle of related source documents and replay them in the benchmark ledger.",
+    "criteria": "Compare the replayed balance sheet against the generated reference for the subset bearing this concept flag.",
+    "outcome": "measured",
+    "result": "Replayed balance-sheet accuracy: 0%.",
+    "constraints": {
+      "Scope": "FinBalance deferred tax records",
+      "Serving": "OpenRouter, DeepInfra; reasoning disabled",
+      "Sampling": "Temperature 0"
+    },
+    "limitations": "The results come from generated accounting scenarios. Concept subsets can overlap, and the table gives rounded point estimates."
+  },
+  {
+    "id": "qwen3-235b-a22b-instruct-2507-tumpati-finbalance-leases-s0403",
+    "title": "Validate records in FinBalance lease accounting records",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "qwen3-235b-a22b-instruct-2507-tumpati-finbalance-full-bundle",
+    "alignment": "partial",
+    "mappingRationale": "Reconciling data from multiple documents provides partial evidence of validation through correctness of the derived records.",
+    "studyId": "tumpati-finbalance",
+    "citation": {
+      "locator": "Table 4, lease accounting; API configuration in Table 8"
+    },
+    "method": "Derive journal entries from a full bundle of related source documents and replay them in the benchmark ledger.",
+    "criteria": "Compare the replayed balance sheet against the generated reference for the subset bearing this concept flag.",
+    "outcome": "measured",
+    "result": "Replayed balance-sheet accuracy: 0%.",
+    "constraints": {
+      "Scope": "FinBalance lease accounting records",
+      "Serving": "OpenRouter, DeepInfra; reasoning disabled",
+      "Sampling": "Temperature 0"
+    },
+    "limitations": "The results come from generated accounting scenarios. Concept subsets can overlap, and the table gives rounded point estimates."
+  },
+  {
+    "id": "qwen3-235b-a22b-instruct-2507-tumpati-finbalance-tax-exemption-s0403",
+    "title": "Validate records in FinBalance tax exemption records",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "qwen3-235b-a22b-instruct-2507-tumpati-finbalance-full-bundle",
+    "alignment": "partial",
+    "mappingRationale": "Reconciling data from multiple documents provides partial evidence of validation through correctness of the derived records.",
+    "studyId": "tumpati-finbalance",
+    "citation": {
+      "locator": "Table 4, tax exemption; API configuration in Table 8"
+    },
+    "method": "Derive journal entries from a full bundle of related source documents and replay them in the benchmark ledger.",
+    "criteria": "Compare the replayed balance sheet against the generated reference for the subset bearing this concept flag.",
+    "outcome": "measured",
+    "result": "Replayed balance-sheet accuracy: 4%.",
+    "constraints": {
+      "Scope": "FinBalance tax exemption records",
+      "Serving": "OpenRouter, DeepInfra; reasoning disabled",
+      "Sampling": "Temperature 0"
+    },
+    "limitations": "The results come from generated accounting scenarios. Concept subsets can overlap, and the table gives rounded point estimates."
+  },
+  {
+    "id": "qwen3-235b-a22b-instruct-2507-tumpati-finbalance-fx-s0403",
+    "title": "Validate records in FinBalance foreign exchange records",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "qwen3-235b-a22b-instruct-2507-tumpati-finbalance-full-bundle",
+    "alignment": "partial",
+    "mappingRationale": "Reconciling data from multiple documents provides partial evidence of validation through correctness of the derived records.",
+    "studyId": "tumpati-finbalance",
+    "citation": {
+      "locator": "Table 4, foreign exchange; API configuration in Table 8"
+    },
+    "method": "Derive journal entries from a full bundle of related source documents and replay them in the benchmark ledger.",
+    "criteria": "Compare the replayed balance sheet against the generated reference for the subset bearing this concept flag.",
+    "outcome": "measured",
+    "result": "Replayed balance-sheet accuracy: 0%.",
+    "constraints": {
+      "Scope": "FinBalance foreign exchange records",
+      "Serving": "OpenRouter, DeepInfra; reasoning disabled",
+      "Sampling": "Temperature 0"
+    },
+    "limitations": "The results come from generated accounting scenarios. Concept subsets can overlap, and the table gives rounded point estimates."
+  },
+  {
+    "id": "qwen3-235b-a22b-instruct-2507-tumpati-finbalance-rollforward-s0403",
+    "title": "Validate records in FinBalance period rollforward records",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "qwen3-235b-a22b-instruct-2507-tumpati-finbalance-full-bundle",
+    "alignment": "partial",
+    "mappingRationale": "Reconciling data from multiple documents provides partial evidence of validation through correctness of the derived records.",
+    "studyId": "tumpati-finbalance",
+    "citation": {
+      "locator": "Table 4, period rollforward; API configuration in Table 8"
+    },
+    "method": "Derive journal entries from a full bundle of related source documents and replay them in the benchmark ledger.",
+    "criteria": "Compare the replayed balance sheet against the generated reference for the subset bearing this concept flag.",
+    "outcome": "measured",
+    "result": "Replayed balance-sheet accuracy: 19%.",
+    "constraints": {
+      "Scope": "FinBalance period rollforward records",
+      "Serving": "OpenRouter, DeepInfra; reasoning disabled",
+      "Sampling": "Temperature 0"
+    },
+    "limitations": "The results come from generated accounting scenarios. Concept subsets can overlap, and the table gives rounded point estimates."
   }
 ]
