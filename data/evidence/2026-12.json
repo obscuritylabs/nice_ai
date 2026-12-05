@@ -74148,5 +74148,1522 @@
       "Runs": "Three seeds with fixed base detector outputs"
     },
     "limitations": "Scores are based on the benchmark time-series distribution and depend on the source detector and threshold choices."
+  },
+  {
+    "id": "gemini-2-5-pro-chen-semantic-metadata-open-web-s0897",
+    "title": "Retrieve datasets using Google Search",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "gemini-2-5-pro-chen-semantic-metadata-open-web",
+    "alignment": "direct",
+    "mappingRationale": "Finding and returning relevant dataset links directly exercises data retrieval.",
+    "studyId": "chen-semantic-metadata-data-retrieval",
+    "citation": {
+      "locator": "Sections 2.1 and 3, Table 1, Figure 2a–c"
+    },
+    "method": "Have Gemini 2.5 Pro use the Agent Development Kit with Google Search to find datasets for 58 keyword queries.",
+    "criteria": "Evaluate returned pages for topical relevance, machine-readable access, and whether they are metadata-bearing data registries.",
+    "outcome": "measured",
+    "result": "Answered 56 of 58 queries and returned 164 results. Highly relevant results: 60.4%. Machine-readable results: 48.7%. Data registries: 61.0%.",
+    "constraints": {
+      "Query set": "58 NTCIR-16 Data Search 2 IR queries",
+      "Search service": "Google Search",
+      "Judge": "Gemini 2.5 Pro on frozen pages"
+    },
+    "limitations": "Corpus coverage and result payloads differ between the two retrieval services. Percentages are conditional on returned results."
+  },
+  {
+    "id": "gemini-2-5-pro-chen-semantic-metadata-semantic-index-s0897",
+    "title": "Retrieve datasets using Google Dataset Search",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "gemini-2-5-pro-chen-semantic-metadata-semantic-index",
+    "alignment": "direct",
+    "mappingRationale": "Finding and returning relevant dataset links directly exercises data retrieval.",
+    "studyId": "chen-semantic-metadata-data-retrieval",
+    "citation": {
+      "locator": "Sections 2.1 and 3, Table 1, Figure 2a–c"
+    },
+    "method": "Have Gemini 2.5 Pro use the Agent Development Kit with Google Dataset Search to find datasets for 58 keyword queries.",
+    "criteria": "Evaluate returned pages for topical relevance, machine-readable access, and whether they are metadata-bearing data registries.",
+    "outcome": "measured",
+    "result": "Answered 40 of 58 queries and returned 112 results. Highly relevant results: 60.7%. Machine-readable results: 71.4%. Data registries: 88.4%. The paper reports 65.7% higher relative precision for satisfying all three top criteria versus the open-web configuration.",
+    "constraints": {
+      "Query set": "58 NTCIR-16 Data Search 2 IR queries",
+      "Search service": "Google Dataset Search",
+      "Judge": "Gemini 2.5 Pro on frozen pages"
+    },
+    "limitations": "Corpus coverage and result payloads differ between the two retrieval services. Percentages are conditional on returned results."
+  },
+  {
+    "id": "gemini-2-5-pro-chen-semantic-metadata-autorater-s0403",
+    "title": "Validate relevance and usability of retrieved dataset pages",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "gemini-2-5-pro-chen-semantic-metadata-autorater",
+    "alignment": "partial",
+    "mappingRationale": "The judge validates returned pages for relevance and usability, a narrower scope than validating the dataset contents.",
+    "studyId": "chen-semantic-metadata-data-retrieval",
+    "citation": {
+      "locator": "Section 2.2, Table 2, Appendix A"
+    },
+    "method": "Rate frozen copies of the retrieved webpages against published relevance, accessibility, and dataset page-type criteria.",
+    "criteria": "Measure agreement with consensus human labels using linear-weighted Cohen’s kappa.",
+    "outcome": "measured",
+    "result": "Cohen’s kappa: 0.74 for relevance, 0.78 for accessibility, and 0.73 for page type.",
+    "constraints": {
+      "Evaluation": "Human-annotated 11% sample",
+      "Source material": "Frozen, scraped webpage content"
+    },
+    "limitations": "Agreement was measured on a sample and on three page labels. Gemini 2.5 Pro also drives both retrieval workflows."
+  },
+  {
+    "id": "mistral-small-4-birmele-grasp-wiki-fair-s0897",
+    "title": "Retrieve canonical entity links for Wiki-Fair v2.0 without coreference",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "mistral-small-4-birmele-grasp",
+    "alignment": "partial",
+    "mappingRationale": "Linking a mention retrieves a canonical identifier from a knowledge graph and also requires span detection and disambiguation.",
+    "studyId": "birmele-grasp-entity-linking",
+    "citation": {
+      "locator": "Table 2, Mistral Small 4, Wiki-Fair v2.0 without coreference"
+    },
+    "method": "Identify entity mentions in overlapping text excerpts and link each to a canonical Wikidata entity with GRASP search and graph tools.",
+    "criteria": "Measure end-to-end F1 for mention detection and correct Wikidata links across the selected benchmark scope.",
+    "outcome": "measured",
+    "result": "End-to-end entity-linking F1: 58.3%.",
+    "constraints": {
+      "Scope": "Wiki-Fair v2.0 without coreference",
+      "Knowledge graph": "February 2026 Wikidata dump",
+      "Configuration": "Mistral Small 4"
+    },
+    "limitations": "Scores depend on benchmark linking conventions, instructions, and the available Wikidata graph."
+  },
+  {
+    "id": "mistral-small-4-birmele-grasp-news-fair-s0897",
+    "title": "Retrieve canonical entity links for News-Fair v2.0 without coreference",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "mistral-small-4-birmele-grasp",
+    "alignment": "partial",
+    "mappingRationale": "Linking a mention retrieves a canonical identifier from a knowledge graph and also requires span detection and disambiguation.",
+    "studyId": "birmele-grasp-entity-linking",
+    "citation": {
+      "locator": "Table 2, Mistral Small 4, News-Fair v2.0 without coreference"
+    },
+    "method": "Identify entity mentions in overlapping text excerpts and link each to a canonical Wikidata entity with GRASP search and graph tools.",
+    "criteria": "Measure end-to-end F1 for mention detection and correct Wikidata links across the selected benchmark scope.",
+    "outcome": "measured",
+    "result": "End-to-end entity-linking F1: 51.0%.",
+    "constraints": {
+      "Scope": "News-Fair v2.0 without coreference",
+      "Knowledge graph": "February 2026 Wikidata dump",
+      "Configuration": "Mistral Small 4"
+    },
+    "limitations": "Scores depend on benchmark linking conventions, instructions, and the available Wikidata graph."
+  },
+  {
+    "id": "mistral-small-4-birmele-grasp-kore50-s0897",
+    "title": "Retrieve canonical entity links for KORE50",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "mistral-small-4-birmele-grasp",
+    "alignment": "partial",
+    "mappingRationale": "Linking a mention retrieves a canonical identifier from a knowledge graph and also requires span detection and disambiguation.",
+    "studyId": "birmele-grasp-entity-linking",
+    "citation": {
+      "locator": "Table 2, Mistral Small 4, KORE50"
+    },
+    "method": "Identify entity mentions in overlapping text excerpts and link each to a canonical Wikidata entity with GRASP search and graph tools.",
+    "criteria": "Measure end-to-end F1 for mention detection and correct Wikidata links across the selected benchmark scope.",
+    "outcome": "measured",
+    "result": "End-to-end entity-linking F1: 77.3%.",
+    "constraints": {
+      "Scope": "KORE50",
+      "Knowledge graph": "February 2026 Wikidata dump",
+      "Configuration": "Mistral Small 4"
+    },
+    "limitations": "Scores depend on benchmark linking conventions, instructions, and the available Wikidata graph."
+  },
+  {
+    "id": "mistral-small-4-birmele-grasp-msnbc-s0897",
+    "title": "Retrieve canonical entity links for updated MSNBC",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "mistral-small-4-birmele-grasp",
+    "alignment": "partial",
+    "mappingRationale": "Linking a mention retrieves a canonical identifier from a knowledge graph and also requires span detection and disambiguation.",
+    "studyId": "birmele-grasp-entity-linking",
+    "citation": {
+      "locator": "Table 2, Mistral Small 4, updated MSNBC"
+    },
+    "method": "Identify entity mentions in overlapping text excerpts and link each to a canonical Wikidata entity with GRASP search and graph tools.",
+    "criteria": "Measure end-to-end F1 for mention detection and correct Wikidata links across the selected benchmark scope.",
+    "outcome": "measured",
+    "result": "End-to-end entity-linking F1: 53.9%.",
+    "constraints": {
+      "Scope": "updated MSNBC",
+      "Knowledge graph": "February 2026 Wikidata dump",
+      "Configuration": "Mistral Small 4"
+    },
+    "limitations": "Scores depend on benchmark linking conventions, instructions, and the available Wikidata graph."
+  },
+  {
+    "id": "mistral-small-4-birmele-grasp-aida-conll-s0897",
+    "title": "Retrieve canonical entity links for AIDA-CoNLL test",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "mistral-small-4-birmele-grasp",
+    "alignment": "partial",
+    "mappingRationale": "Linking a mention retrieves a canonical identifier from a knowledge graph and also requires span detection and disambiguation.",
+    "studyId": "birmele-grasp-entity-linking",
+    "citation": {
+      "locator": "Table 2, Mistral Small 4, AIDA-CoNLL test"
+    },
+    "method": "Identify entity mentions in overlapping text excerpts and link each to a canonical Wikidata entity with GRASP search and graph tools.",
+    "criteria": "Measure end-to-end F1 for mention detection and correct Wikidata links across the selected benchmark scope.",
+    "outcome": "measured",
+    "result": "End-to-end entity-linking F1: 58.3%.",
+    "constraints": {
+      "Scope": "AIDA-CoNLL test",
+      "Knowledge graph": "February 2026 Wikidata dump",
+      "Configuration": "Mistral Small 4"
+    },
+    "limitations": "Scores depend on benchmark linking conventions, instructions, and the available Wikidata graph."
+  },
+  {
+    "id": "mistral-small-4-birmele-grasp-mean-5-s0897",
+    "title": "Retrieve canonical entity links for unweighted mean of five benchmarks",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "mistral-small-4-birmele-grasp",
+    "alignment": "partial",
+    "mappingRationale": "Linking a mention retrieves a canonical identifier from a knowledge graph and also requires span detection and disambiguation.",
+    "studyId": "birmele-grasp-entity-linking",
+    "citation": {
+      "locator": "Table 2, Mistral Small 4, unweighted mean of five benchmarks"
+    },
+    "method": "Identify entity mentions in overlapping text excerpts and link each to a canonical Wikidata entity with GRASP search and graph tools.",
+    "criteria": "Measure end-to-end F1 for mention detection and correct Wikidata links across the selected benchmark scope.",
+    "outcome": "measured",
+    "result": "End-to-end entity-linking F1: 59.8%.",
+    "constraints": {
+      "Scope": "unweighted mean of five benchmarks",
+      "Knowledge graph": "February 2026 Wikidata dump",
+      "Configuration": "Mistral Small 4"
+    },
+    "limitations": "Scores depend on benchmark linking conventions, instructions, and the available Wikidata graph."
+  },
+  {
+    "id": "gpt-5-4-mini-birmele-grasp-wiki-fair-s0897",
+    "title": "Retrieve canonical entity links for Wiki-Fair v2.0 without coreference",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "gpt-5-4-mini-birmele-grasp",
+    "alignment": "partial",
+    "mappingRationale": "Linking a mention retrieves a canonical identifier from a knowledge graph and also requires span detection and disambiguation.",
+    "studyId": "birmele-grasp-entity-linking",
+    "citation": {
+      "locator": "Table 2, GPT-5.4 mini, Wiki-Fair v2.0 without coreference"
+    },
+    "method": "Identify entity mentions in overlapping text excerpts and link each to a canonical Wikidata entity with GRASP search and graph tools.",
+    "criteria": "Measure end-to-end F1 for mention detection and correct Wikidata links across the selected benchmark scope.",
+    "outcome": "measured",
+    "result": "End-to-end entity-linking F1: 73.4%.",
+    "constraints": {
+      "Scope": "Wiki-Fair v2.0 without coreference",
+      "Knowledge graph": "February 2026 Wikidata dump",
+      "Configuration": "GPT-5.4 mini"
+    },
+    "limitations": "Scores depend on benchmark linking conventions, instructions, and the available Wikidata graph."
+  },
+  {
+    "id": "gpt-5-4-mini-birmele-grasp-news-fair-s0897",
+    "title": "Retrieve canonical entity links for News-Fair v2.0 without coreference",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "gpt-5-4-mini-birmele-grasp",
+    "alignment": "partial",
+    "mappingRationale": "Linking a mention retrieves a canonical identifier from a knowledge graph and also requires span detection and disambiguation.",
+    "studyId": "birmele-grasp-entity-linking",
+    "citation": {
+      "locator": "Table 2, GPT-5.4 mini, News-Fair v2.0 without coreference"
+    },
+    "method": "Identify entity mentions in overlapping text excerpts and link each to a canonical Wikidata entity with GRASP search and graph tools.",
+    "criteria": "Measure end-to-end F1 for mention detection and correct Wikidata links across the selected benchmark scope.",
+    "outcome": "measured",
+    "result": "End-to-end entity-linking F1: 69.5%.",
+    "constraints": {
+      "Scope": "News-Fair v2.0 without coreference",
+      "Knowledge graph": "February 2026 Wikidata dump",
+      "Configuration": "GPT-5.4 mini"
+    },
+    "limitations": "Scores depend on benchmark linking conventions, instructions, and the available Wikidata graph."
+  },
+  {
+    "id": "gpt-5-4-mini-birmele-grasp-kore50-s0897",
+    "title": "Retrieve canonical entity links for KORE50",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "gpt-5-4-mini-birmele-grasp",
+    "alignment": "partial",
+    "mappingRationale": "Linking a mention retrieves a canonical identifier from a knowledge graph and also requires span detection and disambiguation.",
+    "studyId": "birmele-grasp-entity-linking",
+    "citation": {
+      "locator": "Table 2, GPT-5.4 mini, KORE50"
+    },
+    "method": "Identify entity mentions in overlapping text excerpts and link each to a canonical Wikidata entity with GRASP search and graph tools.",
+    "criteria": "Measure end-to-end F1 for mention detection and correct Wikidata links across the selected benchmark scope.",
+    "outcome": "measured",
+    "result": "End-to-end entity-linking F1: 80.9%.",
+    "constraints": {
+      "Scope": "KORE50",
+      "Knowledge graph": "February 2026 Wikidata dump",
+      "Configuration": "GPT-5.4 mini"
+    },
+    "limitations": "Scores depend on benchmark linking conventions, instructions, and the available Wikidata graph."
+  },
+  {
+    "id": "gpt-5-4-mini-birmele-grasp-msnbc-s0897",
+    "title": "Retrieve canonical entity links for updated MSNBC",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "gpt-5-4-mini-birmele-grasp",
+    "alignment": "partial",
+    "mappingRationale": "Linking a mention retrieves a canonical identifier from a knowledge graph and also requires span detection and disambiguation.",
+    "studyId": "birmele-grasp-entity-linking",
+    "citation": {
+      "locator": "Table 2, GPT-5.4 mini, updated MSNBC"
+    },
+    "method": "Identify entity mentions in overlapping text excerpts and link each to a canonical Wikidata entity with GRASP search and graph tools.",
+    "criteria": "Measure end-to-end F1 for mention detection and correct Wikidata links across the selected benchmark scope.",
+    "outcome": "measured",
+    "result": "End-to-end entity-linking F1: 74.9%.",
+    "constraints": {
+      "Scope": "updated MSNBC",
+      "Knowledge graph": "February 2026 Wikidata dump",
+      "Configuration": "GPT-5.4 mini"
+    },
+    "limitations": "Scores depend on benchmark linking conventions, instructions, and the available Wikidata graph."
+  },
+  {
+    "id": "gpt-5-4-mini-birmele-grasp-aida-conll-s0897",
+    "title": "Retrieve canonical entity links for AIDA-CoNLL test",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "gpt-5-4-mini-birmele-grasp",
+    "alignment": "partial",
+    "mappingRationale": "Linking a mention retrieves a canonical identifier from a knowledge graph and also requires span detection and disambiguation.",
+    "studyId": "birmele-grasp-entity-linking",
+    "citation": {
+      "locator": "Table 2, GPT-5.4 mini, AIDA-CoNLL test"
+    },
+    "method": "Identify entity mentions in overlapping text excerpts and link each to a canonical Wikidata entity with GRASP search and graph tools.",
+    "criteria": "Measure end-to-end F1 for mention detection and correct Wikidata links across the selected benchmark scope.",
+    "outcome": "measured",
+    "result": "End-to-end entity-linking F1: 72.9%.",
+    "constraints": {
+      "Scope": "AIDA-CoNLL test",
+      "Knowledge graph": "February 2026 Wikidata dump",
+      "Configuration": "GPT-5.4 mini"
+    },
+    "limitations": "Scores depend on benchmark linking conventions, instructions, and the available Wikidata graph."
+  },
+  {
+    "id": "gpt-5-4-mini-birmele-grasp-mean-5-s0897",
+    "title": "Retrieve canonical entity links for unweighted mean of five benchmarks",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "gpt-5-4-mini-birmele-grasp",
+    "alignment": "partial",
+    "mappingRationale": "Linking a mention retrieves a canonical identifier from a knowledge graph and also requires span detection and disambiguation.",
+    "studyId": "birmele-grasp-entity-linking",
+    "citation": {
+      "locator": "Table 2, GPT-5.4 mini, unweighted mean of five benchmarks"
+    },
+    "method": "Identify entity mentions in overlapping text excerpts and link each to a canonical Wikidata entity with GRASP search and graph tools.",
+    "criteria": "Measure end-to-end F1 for mention detection and correct Wikidata links across the selected benchmark scope.",
+    "outcome": "measured",
+    "result": "End-to-end entity-linking F1: 74.3%.",
+    "constraints": {
+      "Scope": "unweighted mean of five benchmarks",
+      "Knowledge graph": "February 2026 Wikidata dump",
+      "Configuration": "GPT-5.4 mini"
+    },
+    "limitations": "Scores depend on benchmark linking conventions, instructions, and the available Wikidata graph."
+  },
+  {
+    "id": "qwen3-6-27b-birmele-grasp-wiki-fair-s0897",
+    "title": "Retrieve canonical entity links for Wiki-Fair v2.0 without coreference",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "qwen3-6-27b-birmele-grasp",
+    "alignment": "partial",
+    "mappingRationale": "Linking a mention retrieves a canonical identifier from a knowledge graph and also requires span detection and disambiguation.",
+    "studyId": "birmele-grasp-entity-linking",
+    "citation": {
+      "locator": "Table 2, Qwen3.6-27B, Wiki-Fair v2.0 without coreference"
+    },
+    "method": "Identify entity mentions in overlapping text excerpts and link each to a canonical Wikidata entity with GRASP search and graph tools.",
+    "criteria": "Measure end-to-end F1 for mention detection and correct Wikidata links across the selected benchmark scope.",
+    "outcome": "measured",
+    "result": "End-to-end entity-linking F1: 81.0%.",
+    "constraints": {
+      "Scope": "Wiki-Fair v2.0 without coreference",
+      "Knowledge graph": "February 2026 Wikidata dump",
+      "Configuration": "Qwen3.6-27B"
+    },
+    "limitations": "Scores depend on benchmark linking conventions, instructions, and the available Wikidata graph."
+  },
+  {
+    "id": "qwen3-6-27b-birmele-grasp-news-fair-s0897",
+    "title": "Retrieve canonical entity links for News-Fair v2.0 without coreference",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "qwen3-6-27b-birmele-grasp",
+    "alignment": "partial",
+    "mappingRationale": "Linking a mention retrieves a canonical identifier from a knowledge graph and also requires span detection and disambiguation.",
+    "studyId": "birmele-grasp-entity-linking",
+    "citation": {
+      "locator": "Table 2, Qwen3.6-27B, News-Fair v2.0 without coreference"
+    },
+    "method": "Identify entity mentions in overlapping text excerpts and link each to a canonical Wikidata entity with GRASP search and graph tools.",
+    "criteria": "Measure end-to-end F1 for mention detection and correct Wikidata links across the selected benchmark scope.",
+    "outcome": "measured",
+    "result": "End-to-end entity-linking F1: 75.9%.",
+    "constraints": {
+      "Scope": "News-Fair v2.0 without coreference",
+      "Knowledge graph": "February 2026 Wikidata dump",
+      "Configuration": "Qwen3.6-27B"
+    },
+    "limitations": "Scores depend on benchmark linking conventions, instructions, and the available Wikidata graph."
+  },
+  {
+    "id": "qwen3-6-27b-birmele-grasp-kore50-s0897",
+    "title": "Retrieve canonical entity links for KORE50",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "qwen3-6-27b-birmele-grasp",
+    "alignment": "partial",
+    "mappingRationale": "Linking a mention retrieves a canonical identifier from a knowledge graph and also requires span detection and disambiguation.",
+    "studyId": "birmele-grasp-entity-linking",
+    "citation": {
+      "locator": "Table 2, Qwen3.6-27B, KORE50"
+    },
+    "method": "Identify entity mentions in overlapping text excerpts and link each to a canonical Wikidata entity with GRASP search and graph tools.",
+    "criteria": "Measure end-to-end F1 for mention detection and correct Wikidata links across the selected benchmark scope.",
+    "outcome": "measured",
+    "result": "End-to-end entity-linking F1: 83.9%.",
+    "constraints": {
+      "Scope": "KORE50",
+      "Knowledge graph": "February 2026 Wikidata dump",
+      "Configuration": "Qwen3.6-27B"
+    },
+    "limitations": "Scores depend on benchmark linking conventions, instructions, and the available Wikidata graph."
+  },
+  {
+    "id": "qwen3-6-27b-birmele-grasp-msnbc-s0897",
+    "title": "Retrieve canonical entity links for updated MSNBC",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "qwen3-6-27b-birmele-grasp",
+    "alignment": "partial",
+    "mappingRationale": "Linking a mention retrieves a canonical identifier from a knowledge graph and also requires span detection and disambiguation.",
+    "studyId": "birmele-grasp-entity-linking",
+    "citation": {
+      "locator": "Table 2, Qwen3.6-27B, updated MSNBC"
+    },
+    "method": "Identify entity mentions in overlapping text excerpts and link each to a canonical Wikidata entity with GRASP search and graph tools.",
+    "criteria": "Measure end-to-end F1 for mention detection and correct Wikidata links across the selected benchmark scope.",
+    "outcome": "measured",
+    "result": "End-to-end entity-linking F1: 75.8%.",
+    "constraints": {
+      "Scope": "updated MSNBC",
+      "Knowledge graph": "February 2026 Wikidata dump",
+      "Configuration": "Qwen3.6-27B"
+    },
+    "limitations": "Scores depend on benchmark linking conventions, instructions, and the available Wikidata graph."
+  },
+  {
+    "id": "qwen3-6-27b-birmele-grasp-aida-conll-s0897",
+    "title": "Retrieve canonical entity links for AIDA-CoNLL test",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "qwen3-6-27b-birmele-grasp",
+    "alignment": "partial",
+    "mappingRationale": "Linking a mention retrieves a canonical identifier from a knowledge graph and also requires span detection and disambiguation.",
+    "studyId": "birmele-grasp-entity-linking",
+    "citation": {
+      "locator": "Table 2, Qwen3.6-27B, AIDA-CoNLL test"
+    },
+    "method": "Identify entity mentions in overlapping text excerpts and link each to a canonical Wikidata entity with GRASP search and graph tools.",
+    "criteria": "Measure end-to-end F1 for mention detection and correct Wikidata links across the selected benchmark scope.",
+    "outcome": "measured",
+    "result": "End-to-end entity-linking F1: 74.7%.",
+    "constraints": {
+      "Scope": "AIDA-CoNLL test",
+      "Knowledge graph": "February 2026 Wikidata dump",
+      "Configuration": "Qwen3.6-27B"
+    },
+    "limitations": "Scores depend on benchmark linking conventions, instructions, and the available Wikidata graph."
+  },
+  {
+    "id": "qwen3-6-27b-birmele-grasp-mean-5-s0897",
+    "title": "Retrieve canonical entity links for unweighted mean of five benchmarks",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "qwen3-6-27b-birmele-grasp",
+    "alignment": "partial",
+    "mappingRationale": "Linking a mention retrieves a canonical identifier from a knowledge graph and also requires span detection and disambiguation.",
+    "studyId": "birmele-grasp-entity-linking",
+    "citation": {
+      "locator": "Table 2, Qwen3.6-27B, unweighted mean of five benchmarks"
+    },
+    "method": "Identify entity mentions in overlapping text excerpts and link each to a canonical Wikidata entity with GRASP search and graph tools.",
+    "criteria": "Measure end-to-end F1 for mention detection and correct Wikidata links across the selected benchmark scope.",
+    "outcome": "measured",
+    "result": "End-to-end entity-linking F1: 78.3%.",
+    "constraints": {
+      "Scope": "unweighted mean of five benchmarks",
+      "Knowledge graph": "February 2026 Wikidata dump",
+      "Configuration": "Qwen3.6-27B"
+    },
+    "limitations": "Scores depend on benchmark linking conventions, instructions, and the available Wikidata graph."
+  },
+  {
+    "id": "qwen3-8-27b-birmele-grasp-wiki-fair-s0897",
+    "title": "Retrieve canonical entity links for Wiki-Fair v2.0 without coreference",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "qwen3-8-27b-birmele-grasp",
+    "alignment": "partial",
+    "mappingRationale": "Linking a mention retrieves a canonical identifier from a knowledge graph and also requires span detection and disambiguation.",
+    "studyId": "birmele-grasp-entity-linking",
+    "citation": {
+      "locator": "Table 2, Qwen3.8-27B-INT4, Wiki-Fair v2.0 without coreference"
+    },
+    "method": "Identify entity mentions in overlapping text excerpts and link each to a canonical Wikidata entity with GRASP search and graph tools.",
+    "criteria": "Measure end-to-end F1 for mention detection and correct Wikidata links across the selected benchmark scope.",
+    "outcome": "measured",
+    "result": "End-to-end entity-linking F1: 80.4%.",
+    "constraints": {
+      "Scope": "Wiki-Fair v2.0 without coreference",
+      "Knowledge graph": "February 2026 Wikidata dump",
+      "Configuration": "Qwen3.8-27B-INT4"
+    },
+    "limitations": "Scores depend on benchmark linking conventions, instructions, and the available Wikidata graph."
+  },
+  {
+    "id": "qwen3-8-27b-birmele-grasp-news-fair-s0897",
+    "title": "Retrieve canonical entity links for News-Fair v2.0 without coreference",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "qwen3-8-27b-birmele-grasp",
+    "alignment": "partial",
+    "mappingRationale": "Linking a mention retrieves a canonical identifier from a knowledge graph and also requires span detection and disambiguation.",
+    "studyId": "birmele-grasp-entity-linking",
+    "citation": {
+      "locator": "Table 2, Qwen3.8-27B-INT4, News-Fair v2.0 without coreference"
+    },
+    "method": "Identify entity mentions in overlapping text excerpts and link each to a canonical Wikidata entity with GRASP search and graph tools.",
+    "criteria": "Measure end-to-end F1 for mention detection and correct Wikidata links across the selected benchmark scope.",
+    "outcome": "measured",
+    "result": "End-to-end entity-linking F1: 74.5%.",
+    "constraints": {
+      "Scope": "News-Fair v2.0 without coreference",
+      "Knowledge graph": "February 2026 Wikidata dump",
+      "Configuration": "Qwen3.8-27B-INT4"
+    },
+    "limitations": "Scores depend on benchmark linking conventions, instructions, and the available Wikidata graph."
+  },
+  {
+    "id": "qwen3-8-27b-birmele-grasp-kore50-s0897",
+    "title": "Retrieve canonical entity links for KORE50",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "qwen3-8-27b-birmele-grasp",
+    "alignment": "partial",
+    "mappingRationale": "Linking a mention retrieves a canonical identifier from a knowledge graph and also requires span detection and disambiguation.",
+    "studyId": "birmele-grasp-entity-linking",
+    "citation": {
+      "locator": "Table 2, Qwen3.8-27B-INT4, KORE50"
+    },
+    "method": "Identify entity mentions in overlapping text excerpts and link each to a canonical Wikidata entity with GRASP search and graph tools.",
+    "criteria": "Measure end-to-end F1 for mention detection and correct Wikidata links across the selected benchmark scope.",
+    "outcome": "measured",
+    "result": "End-to-end entity-linking F1: 84.2%.",
+    "constraints": {
+      "Scope": "KORE50",
+      "Knowledge graph": "February 2026 Wikidata dump",
+      "Configuration": "Qwen3.8-27B-INT4"
+    },
+    "limitations": "Scores depend on benchmark linking conventions, instructions, and the available Wikidata graph."
+  },
+  {
+    "id": "qwen3-8-27b-birmele-grasp-msnbc-s0897",
+    "title": "Retrieve canonical entity links for updated MSNBC",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "qwen3-8-27b-birmele-grasp",
+    "alignment": "partial",
+    "mappingRationale": "Linking a mention retrieves a canonical identifier from a knowledge graph and also requires span detection and disambiguation.",
+    "studyId": "birmele-grasp-entity-linking",
+    "citation": {
+      "locator": "Table 2, Qwen3.8-27B-INT4, updated MSNBC"
+    },
+    "method": "Identify entity mentions in overlapping text excerpts and link each to a canonical Wikidata entity with GRASP search and graph tools.",
+    "criteria": "Measure end-to-end F1 for mention detection and correct Wikidata links across the selected benchmark scope.",
+    "outcome": "measured",
+    "result": "End-to-end entity-linking F1: 77.5%.",
+    "constraints": {
+      "Scope": "updated MSNBC",
+      "Knowledge graph": "February 2026 Wikidata dump",
+      "Configuration": "Qwen3.8-27B-INT4"
+    },
+    "limitations": "Scores depend on benchmark linking conventions, instructions, and the available Wikidata graph."
+  },
+  {
+    "id": "qwen3-8-27b-birmele-grasp-aida-conll-s0897",
+    "title": "Retrieve canonical entity links for AIDA-CoNLL test",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "qwen3-8-27b-birmele-grasp",
+    "alignment": "partial",
+    "mappingRationale": "Linking a mention retrieves a canonical identifier from a knowledge graph and also requires span detection and disambiguation.",
+    "studyId": "birmele-grasp-entity-linking",
+    "citation": {
+      "locator": "Table 2, Qwen3.8-27B-INT4, AIDA-CoNLL test"
+    },
+    "method": "Identify entity mentions in overlapping text excerpts and link each to a canonical Wikidata entity with GRASP search and graph tools.",
+    "criteria": "Measure end-to-end F1 for mention detection and correct Wikidata links across the selected benchmark scope.",
+    "outcome": "measured",
+    "result": "End-to-end entity-linking F1: 75.9%.",
+    "constraints": {
+      "Scope": "AIDA-CoNLL test",
+      "Knowledge graph": "February 2026 Wikidata dump",
+      "Configuration": "Qwen3.8-27B-INT4"
+    },
+    "limitations": "Scores depend on benchmark linking conventions, instructions, and the available Wikidata graph."
+  },
+  {
+    "id": "qwen3-8-27b-birmele-grasp-mean-5-s0897",
+    "title": "Retrieve canonical entity links for unweighted mean of five benchmarks",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "qwen3-8-27b-birmele-grasp",
+    "alignment": "partial",
+    "mappingRationale": "Linking a mention retrieves a canonical identifier from a knowledge graph and also requires span detection and disambiguation.",
+    "studyId": "birmele-grasp-entity-linking",
+    "citation": {
+      "locator": "Table 2, Qwen3.8-27B-INT4, unweighted mean of five benchmarks"
+    },
+    "method": "Identify entity mentions in overlapping text excerpts and link each to a canonical Wikidata entity with GRASP search and graph tools.",
+    "criteria": "Measure end-to-end F1 for mention detection and correct Wikidata links across the selected benchmark scope.",
+    "outcome": "measured",
+    "result": "End-to-end entity-linking F1: 78.5%.",
+    "constraints": {
+      "Scope": "unweighted mean of five benchmarks",
+      "Knowledge graph": "February 2026 Wikidata dump",
+      "Configuration": "Qwen3.8-27B-INT4"
+    },
+    "limitations": "Scores depend on benchmark linking conventions, instructions, and the available Wikidata graph."
+  },
+  {
+    "id": "gemma-4-31b-birmele-grasp-wiki-fair-s0897",
+    "title": "Retrieve canonical entity links for Wiki-Fair v2.0 without coreference",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "gemma-4-31b-birmele-grasp",
+    "alignment": "partial",
+    "mappingRationale": "Linking a mention retrieves a canonical identifier from a knowledge graph and also requires span detection and disambiguation.",
+    "studyId": "birmele-grasp-entity-linking",
+    "citation": {
+      "locator": "Table 2, Gemma 4 31B IT, Wiki-Fair v2.0 without coreference"
+    },
+    "method": "Identify entity mentions in overlapping text excerpts and link each to a canonical Wikidata entity with GRASP search and graph tools.",
+    "criteria": "Measure end-to-end F1 for mention detection and correct Wikidata links across the selected benchmark scope.",
+    "outcome": "measured",
+    "result": "End-to-end entity-linking F1: 80.9%.",
+    "constraints": {
+      "Scope": "Wiki-Fair v2.0 without coreference",
+      "Knowledge graph": "February 2026 Wikidata dump",
+      "Configuration": "Gemma 4 31B IT"
+    },
+    "limitations": "Scores depend on benchmark linking conventions, instructions, and the available Wikidata graph."
+  },
+  {
+    "id": "gemma-4-31b-birmele-grasp-news-fair-s0897",
+    "title": "Retrieve canonical entity links for News-Fair v2.0 without coreference",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "gemma-4-31b-birmele-grasp",
+    "alignment": "partial",
+    "mappingRationale": "Linking a mention retrieves a canonical identifier from a knowledge graph and also requires span detection and disambiguation.",
+    "studyId": "birmele-grasp-entity-linking",
+    "citation": {
+      "locator": "Table 2, Gemma 4 31B IT, News-Fair v2.0 without coreference"
+    },
+    "method": "Identify entity mentions in overlapping text excerpts and link each to a canonical Wikidata entity with GRASP search and graph tools.",
+    "criteria": "Measure end-to-end F1 for mention detection and correct Wikidata links across the selected benchmark scope.",
+    "outcome": "measured",
+    "result": "End-to-end entity-linking F1: 76.4%.",
+    "constraints": {
+      "Scope": "News-Fair v2.0 without coreference",
+      "Knowledge graph": "February 2026 Wikidata dump",
+      "Configuration": "Gemma 4 31B IT"
+    },
+    "limitations": "Scores depend on benchmark linking conventions, instructions, and the available Wikidata graph."
+  },
+  {
+    "id": "gemma-4-31b-birmele-grasp-kore50-s0897",
+    "title": "Retrieve canonical entity links for KORE50",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "gemma-4-31b-birmele-grasp",
+    "alignment": "partial",
+    "mappingRationale": "Linking a mention retrieves a canonical identifier from a knowledge graph and also requires span detection and disambiguation.",
+    "studyId": "birmele-grasp-entity-linking",
+    "citation": {
+      "locator": "Table 2, Gemma 4 31B IT, KORE50"
+    },
+    "method": "Identify entity mentions in overlapping text excerpts and link each to a canonical Wikidata entity with GRASP search and graph tools.",
+    "criteria": "Measure end-to-end F1 for mention detection and correct Wikidata links across the selected benchmark scope.",
+    "outcome": "measured",
+    "result": "End-to-end entity-linking F1: 83.3%.",
+    "constraints": {
+      "Scope": "KORE50",
+      "Knowledge graph": "February 2026 Wikidata dump",
+      "Configuration": "Gemma 4 31B IT"
+    },
+    "limitations": "Scores depend on benchmark linking conventions, instructions, and the available Wikidata graph."
+  },
+  {
+    "id": "gemma-4-31b-birmele-grasp-msnbc-s0897",
+    "title": "Retrieve canonical entity links for updated MSNBC",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "gemma-4-31b-birmele-grasp",
+    "alignment": "partial",
+    "mappingRationale": "Linking a mention retrieves a canonical identifier from a knowledge graph and also requires span detection and disambiguation.",
+    "studyId": "birmele-grasp-entity-linking",
+    "citation": {
+      "locator": "Table 2, Gemma 4 31B IT, updated MSNBC"
+    },
+    "method": "Identify entity mentions in overlapping text excerpts and link each to a canonical Wikidata entity with GRASP search and graph tools.",
+    "criteria": "Measure end-to-end F1 for mention detection and correct Wikidata links across the selected benchmark scope.",
+    "outcome": "measured",
+    "result": "End-to-end entity-linking F1: 77.5%.",
+    "constraints": {
+      "Scope": "updated MSNBC",
+      "Knowledge graph": "February 2026 Wikidata dump",
+      "Configuration": "Gemma 4 31B IT"
+    },
+    "limitations": "Scores depend on benchmark linking conventions, instructions, and the available Wikidata graph."
+  },
+  {
+    "id": "gemma-4-31b-birmele-grasp-aida-conll-s0897",
+    "title": "Retrieve canonical entity links for AIDA-CoNLL test",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "gemma-4-31b-birmele-grasp",
+    "alignment": "partial",
+    "mappingRationale": "Linking a mention retrieves a canonical identifier from a knowledge graph and also requires span detection and disambiguation.",
+    "studyId": "birmele-grasp-entity-linking",
+    "citation": {
+      "locator": "Table 2, Gemma 4 31B IT, AIDA-CoNLL test"
+    },
+    "method": "Identify entity mentions in overlapping text excerpts and link each to a canonical Wikidata entity with GRASP search and graph tools.",
+    "criteria": "Measure end-to-end F1 for mention detection and correct Wikidata links across the selected benchmark scope.",
+    "outcome": "measured",
+    "result": "End-to-end entity-linking F1: 76.2%.",
+    "constraints": {
+      "Scope": "AIDA-CoNLL test",
+      "Knowledge graph": "February 2026 Wikidata dump",
+      "Configuration": "Gemma 4 31B IT"
+    },
+    "limitations": "Scores depend on benchmark linking conventions, instructions, and the available Wikidata graph."
+  },
+  {
+    "id": "gemma-4-31b-birmele-grasp-mean-5-s0897",
+    "title": "Retrieve canonical entity links for unweighted mean of five benchmarks",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "gemma-4-31b-birmele-grasp",
+    "alignment": "partial",
+    "mappingRationale": "Linking a mention retrieves a canonical identifier from a knowledge graph and also requires span detection and disambiguation.",
+    "studyId": "birmele-grasp-entity-linking",
+    "citation": {
+      "locator": "Table 2, Gemma 4 31B IT, unweighted mean of five benchmarks"
+    },
+    "method": "Identify entity mentions in overlapping text excerpts and link each to a canonical Wikidata entity with GRASP search and graph tools.",
+    "criteria": "Measure end-to-end F1 for mention detection and correct Wikidata links across the selected benchmark scope.",
+    "outcome": "measured",
+    "result": "End-to-end entity-linking F1: 78.9%.",
+    "constraints": {
+      "Scope": "unweighted mean of five benchmarks",
+      "Knowledge graph": "February 2026 Wikidata dump",
+      "Configuration": "Gemma 4 31B IT"
+    },
+    "limitations": "Scores depend on benchmark linking conventions, instructions, and the available Wikidata graph."
+  },
+  {
+    "id": "qwen3-5-397b-a17b-birmele-grasp-wiki-fair-s0897",
+    "title": "Retrieve canonical entity links for Wiki-Fair v2.0 without coreference",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "qwen3-5-397b-a17b-birmele-grasp",
+    "alignment": "partial",
+    "mappingRationale": "Linking a mention retrieves a canonical identifier from a knowledge graph and also requires span detection and disambiguation.",
+    "studyId": "birmele-grasp-entity-linking",
+    "citation": {
+      "locator": "Table 2, Qwen3.5-397B, Wiki-Fair v2.0 without coreference"
+    },
+    "method": "Identify entity mentions in overlapping text excerpts and link each to a canonical Wikidata entity with GRASP search and graph tools.",
+    "criteria": "Measure end-to-end F1 for mention detection and correct Wikidata links across the selected benchmark scope.",
+    "outcome": "measured",
+    "result": "End-to-end entity-linking F1: 81.4%.",
+    "constraints": {
+      "Scope": "Wiki-Fair v2.0 without coreference",
+      "Knowledge graph": "February 2026 Wikidata dump",
+      "Configuration": "Qwen3.5-397B"
+    },
+    "limitations": "Scores depend on benchmark linking conventions, instructions, and the available Wikidata graph."
+  },
+  {
+    "id": "qwen3-5-397b-a17b-birmele-grasp-news-fair-s0897",
+    "title": "Retrieve canonical entity links for News-Fair v2.0 without coreference",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "qwen3-5-397b-a17b-birmele-grasp",
+    "alignment": "partial",
+    "mappingRationale": "Linking a mention retrieves a canonical identifier from a knowledge graph and also requires span detection and disambiguation.",
+    "studyId": "birmele-grasp-entity-linking",
+    "citation": {
+      "locator": "Table 2, Qwen3.5-397B, News-Fair v2.0 without coreference"
+    },
+    "method": "Identify entity mentions in overlapping text excerpts and link each to a canonical Wikidata entity with GRASP search and graph tools.",
+    "criteria": "Measure end-to-end F1 for mention detection and correct Wikidata links across the selected benchmark scope.",
+    "outcome": "measured",
+    "result": "End-to-end entity-linking F1: 75.8%.",
+    "constraints": {
+      "Scope": "News-Fair v2.0 without coreference",
+      "Knowledge graph": "February 2026 Wikidata dump",
+      "Configuration": "Qwen3.5-397B"
+    },
+    "limitations": "Scores depend on benchmark linking conventions, instructions, and the available Wikidata graph."
+  },
+  {
+    "id": "qwen3-5-397b-a17b-birmele-grasp-kore50-s0897",
+    "title": "Retrieve canonical entity links for KORE50",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "qwen3-5-397b-a17b-birmele-grasp",
+    "alignment": "partial",
+    "mappingRationale": "Linking a mention retrieves a canonical identifier from a knowledge graph and also requires span detection and disambiguation.",
+    "studyId": "birmele-grasp-entity-linking",
+    "citation": {
+      "locator": "Table 2, Qwen3.5-397B, KORE50"
+    },
+    "method": "Identify entity mentions in overlapping text excerpts and link each to a canonical Wikidata entity with GRASP search and graph tools.",
+    "criteria": "Measure end-to-end F1 for mention detection and correct Wikidata links across the selected benchmark scope.",
+    "outcome": "measured",
+    "result": "End-to-end entity-linking F1: 85.9%.",
+    "constraints": {
+      "Scope": "KORE50",
+      "Knowledge graph": "February 2026 Wikidata dump",
+      "Configuration": "Qwen3.5-397B"
+    },
+    "limitations": "Scores depend on benchmark linking conventions, instructions, and the available Wikidata graph."
+  },
+  {
+    "id": "qwen3-5-397b-a17b-birmele-grasp-msnbc-s0897",
+    "title": "Retrieve canonical entity links for updated MSNBC",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "qwen3-5-397b-a17b-birmele-grasp",
+    "alignment": "partial",
+    "mappingRationale": "Linking a mention retrieves a canonical identifier from a knowledge graph and also requires span detection and disambiguation.",
+    "studyId": "birmele-grasp-entity-linking",
+    "citation": {
+      "locator": "Table 2, Qwen3.5-397B, updated MSNBC"
+    },
+    "method": "Identify entity mentions in overlapping text excerpts and link each to a canonical Wikidata entity with GRASP search and graph tools.",
+    "criteria": "Measure end-to-end F1 for mention detection and correct Wikidata links across the selected benchmark scope.",
+    "outcome": "measured",
+    "result": "End-to-end entity-linking F1: 77.3%.",
+    "constraints": {
+      "Scope": "updated MSNBC",
+      "Knowledge graph": "February 2026 Wikidata dump",
+      "Configuration": "Qwen3.5-397B"
+    },
+    "limitations": "Scores depend on benchmark linking conventions, instructions, and the available Wikidata graph."
+  },
+  {
+    "id": "qwen3-5-397b-a17b-birmele-grasp-aida-conll-s0897",
+    "title": "Retrieve canonical entity links for AIDA-CoNLL test",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "qwen3-5-397b-a17b-birmele-grasp",
+    "alignment": "partial",
+    "mappingRationale": "Linking a mention retrieves a canonical identifier from a knowledge graph and also requires span detection and disambiguation.",
+    "studyId": "birmele-grasp-entity-linking",
+    "citation": {
+      "locator": "Table 2, Qwen3.5-397B, AIDA-CoNLL test"
+    },
+    "method": "Identify entity mentions in overlapping text excerpts and link each to a canonical Wikidata entity with GRASP search and graph tools.",
+    "criteria": "Measure end-to-end F1 for mention detection and correct Wikidata links across the selected benchmark scope.",
+    "outcome": "measured",
+    "result": "End-to-end entity-linking F1: 74.7%.",
+    "constraints": {
+      "Scope": "AIDA-CoNLL test",
+      "Knowledge graph": "February 2026 Wikidata dump",
+      "Configuration": "Qwen3.5-397B"
+    },
+    "limitations": "Scores depend on benchmark linking conventions, instructions, and the available Wikidata graph."
+  },
+  {
+    "id": "qwen3-5-397b-a17b-birmele-grasp-mean-5-s0897",
+    "title": "Retrieve canonical entity links for unweighted mean of five benchmarks",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "qwen3-5-397b-a17b-birmele-grasp",
+    "alignment": "partial",
+    "mappingRationale": "Linking a mention retrieves a canonical identifier from a knowledge graph and also requires span detection and disambiguation.",
+    "studyId": "birmele-grasp-entity-linking",
+    "citation": {
+      "locator": "Table 2, Qwen3.5-397B, unweighted mean of five benchmarks"
+    },
+    "method": "Identify entity mentions in overlapping text excerpts and link each to a canonical Wikidata entity with GRASP search and graph tools.",
+    "criteria": "Measure end-to-end F1 for mention detection and correct Wikidata links across the selected benchmark scope.",
+    "outcome": "measured",
+    "result": "End-to-end entity-linking F1: 79.0%.",
+    "constraints": {
+      "Scope": "unweighted mean of five benchmarks",
+      "Knowledge graph": "February 2026 Wikidata dump",
+      "Configuration": "Qwen3.5-397B"
+    },
+    "limitations": "Scores depend on benchmark linking conventions, instructions, and the available Wikidata graph."
+  },
+  {
+    "id": "kimi-k2-7-code-birmele-grasp-wiki-fair-s0897",
+    "title": "Retrieve canonical entity links for Wiki-Fair v2.0 without coreference",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "kimi-k2-7-code-birmele-grasp",
+    "alignment": "partial",
+    "mappingRationale": "Linking a mention retrieves a canonical identifier from a knowledge graph and also requires span detection and disambiguation.",
+    "studyId": "birmele-grasp-entity-linking",
+    "citation": {
+      "locator": "Table 2, Kimi K2.7 Code, Wiki-Fair v2.0 without coreference"
+    },
+    "method": "Identify entity mentions in overlapping text excerpts and link each to a canonical Wikidata entity with GRASP search and graph tools.",
+    "criteria": "Measure end-to-end F1 for mention detection and correct Wikidata links across the selected benchmark scope.",
+    "outcome": "measured",
+    "result": "End-to-end entity-linking F1: 82.3%.",
+    "constraints": {
+      "Scope": "Wiki-Fair v2.0 without coreference",
+      "Knowledge graph": "February 2026 Wikidata dump",
+      "Configuration": "Kimi K2.7 Code"
+    },
+    "limitations": "Scores depend on benchmark linking conventions, instructions, and the available Wikidata graph."
+  },
+  {
+    "id": "kimi-k2-7-code-birmele-grasp-news-fair-s0897",
+    "title": "Retrieve canonical entity links for News-Fair v2.0 without coreference",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "kimi-k2-7-code-birmele-grasp",
+    "alignment": "partial",
+    "mappingRationale": "Linking a mention retrieves a canonical identifier from a knowledge graph and also requires span detection and disambiguation.",
+    "studyId": "birmele-grasp-entity-linking",
+    "citation": {
+      "locator": "Table 2, Kimi K2.7 Code, News-Fair v2.0 without coreference"
+    },
+    "method": "Identify entity mentions in overlapping text excerpts and link each to a canonical Wikidata entity with GRASP search and graph tools.",
+    "criteria": "Measure end-to-end F1 for mention detection and correct Wikidata links across the selected benchmark scope.",
+    "outcome": "measured",
+    "result": "End-to-end entity-linking F1: 75.2%.",
+    "constraints": {
+      "Scope": "News-Fair v2.0 without coreference",
+      "Knowledge graph": "February 2026 Wikidata dump",
+      "Configuration": "Kimi K2.7 Code"
+    },
+    "limitations": "Scores depend on benchmark linking conventions, instructions, and the available Wikidata graph."
+  },
+  {
+    "id": "kimi-k2-7-code-birmele-grasp-kore50-s0897",
+    "title": "Retrieve canonical entity links for KORE50",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "kimi-k2-7-code-birmele-grasp",
+    "alignment": "partial",
+    "mappingRationale": "Linking a mention retrieves a canonical identifier from a knowledge graph and also requires span detection and disambiguation.",
+    "studyId": "birmele-grasp-entity-linking",
+    "citation": {
+      "locator": "Table 2, Kimi K2.7 Code, KORE50"
+    },
+    "method": "Identify entity mentions in overlapping text excerpts and link each to a canonical Wikidata entity with GRASP search and graph tools.",
+    "criteria": "Measure end-to-end F1 for mention detection and correct Wikidata links across the selected benchmark scope.",
+    "outcome": "measured",
+    "result": "End-to-end entity-linking F1: 88.2%.",
+    "constraints": {
+      "Scope": "KORE50",
+      "Knowledge graph": "February 2026 Wikidata dump",
+      "Configuration": "Kimi K2.7 Code"
+    },
+    "limitations": "Scores depend on benchmark linking conventions, instructions, and the available Wikidata graph."
+  },
+  {
+    "id": "kimi-k2-7-code-birmele-grasp-msnbc-s0897",
+    "title": "Retrieve canonical entity links for updated MSNBC",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "kimi-k2-7-code-birmele-grasp",
+    "alignment": "partial",
+    "mappingRationale": "Linking a mention retrieves a canonical identifier from a knowledge graph and also requires span detection and disambiguation.",
+    "studyId": "birmele-grasp-entity-linking",
+    "citation": {
+      "locator": "Table 2, Kimi K2.7 Code, updated MSNBC"
+    },
+    "method": "Identify entity mentions in overlapping text excerpts and link each to a canonical Wikidata entity with GRASP search and graph tools.",
+    "criteria": "Measure end-to-end F1 for mention detection and correct Wikidata links across the selected benchmark scope.",
+    "outcome": "measured",
+    "result": "End-to-end entity-linking F1: 79.3%.",
+    "constraints": {
+      "Scope": "updated MSNBC",
+      "Knowledge graph": "February 2026 Wikidata dump",
+      "Configuration": "Kimi K2.7 Code"
+    },
+    "limitations": "Scores depend on benchmark linking conventions, instructions, and the available Wikidata graph."
+  },
+  {
+    "id": "kimi-k2-7-code-birmele-grasp-aida-conll-s0897",
+    "title": "Retrieve canonical entity links for AIDA-CoNLL test",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "kimi-k2-7-code-birmele-grasp",
+    "alignment": "partial",
+    "mappingRationale": "Linking a mention retrieves a canonical identifier from a knowledge graph and also requires span detection and disambiguation.",
+    "studyId": "birmele-grasp-entity-linking",
+    "citation": {
+      "locator": "Table 2, Kimi K2.7 Code, AIDA-CoNLL test"
+    },
+    "method": "Identify entity mentions in overlapping text excerpts and link each to a canonical Wikidata entity with GRASP search and graph tools.",
+    "criteria": "Measure end-to-end F1 for mention detection and correct Wikidata links across the selected benchmark scope.",
+    "outcome": "measured",
+    "result": "End-to-end entity-linking F1: 76.8%.",
+    "constraints": {
+      "Scope": "AIDA-CoNLL test",
+      "Knowledge graph": "February 2026 Wikidata dump",
+      "Configuration": "Kimi K2.7 Code"
+    },
+    "limitations": "Scores depend on benchmark linking conventions, instructions, and the available Wikidata graph."
+  },
+  {
+    "id": "kimi-k2-7-code-birmele-grasp-mean-5-s0897",
+    "title": "Retrieve canonical entity links for unweighted mean of five benchmarks",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "kimi-k2-7-code-birmele-grasp",
+    "alignment": "partial",
+    "mappingRationale": "Linking a mention retrieves a canonical identifier from a knowledge graph and also requires span detection and disambiguation.",
+    "studyId": "birmele-grasp-entity-linking",
+    "citation": {
+      "locator": "Table 2, Kimi K2.7 Code, unweighted mean of five benchmarks"
+    },
+    "method": "Identify entity mentions in overlapping text excerpts and link each to a canonical Wikidata entity with GRASP search and graph tools.",
+    "criteria": "Measure end-to-end F1 for mention detection and correct Wikidata links across the selected benchmark scope.",
+    "outcome": "measured",
+    "result": "End-to-end entity-linking F1: 80.3%.",
+    "constraints": {
+      "Scope": "unweighted mean of five benchmarks",
+      "Knowledge graph": "February 2026 Wikidata dump",
+      "Configuration": "Kimi K2.7 Code"
+    },
+    "limitations": "Scores depend on benchmark linking conventions, instructions, and the available Wikidata graph."
+  },
+  {
+    "id": "claude-haiku-4-5-birmele-claude-code-kore50-s0897",
+    "title": "Retrieve canonical entity links for KORE50",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "claude-haiku-4-5-birmele-claude-code",
+    "alignment": "partial",
+    "mappingRationale": "Linking a mention retrieves a canonical identifier from a knowledge graph and also requires span detection and disambiguation.",
+    "studyId": "birmele-grasp-entity-linking",
+    "citation": {
+      "locator": "Table 3, claude-code, Haiku 4.5, KORE50"
+    },
+    "method": "Give Claude Code the original text and the same Wikidata SPARQL endpoint and ask it to find and link entity mentions.",
+    "criteria": "Measure end-to-end F1 for mention detection and correct Wikidata links across the selected benchmark scope.",
+    "outcome": "measured",
+    "result": "End-to-end entity-linking F1: 83.1%.",
+    "constraints": {
+      "Scope": "KORE50",
+      "Knowledge graph": "February 2026 Wikidata dump",
+      "Configuration": "Haiku 4.5"
+    },
+    "limitations": "Scores depend on benchmark linking conventions, instructions, and the available Wikidata graph."
+  },
+  {
+    "id": "claude-haiku-4-5-birmele-claude-code-msnbc-s0897",
+    "title": "Retrieve canonical entity links for updated MSNBC",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "claude-haiku-4-5-birmele-claude-code",
+    "alignment": "partial",
+    "mappingRationale": "Linking a mention retrieves a canonical identifier from a knowledge graph and also requires span detection and disambiguation.",
+    "studyId": "birmele-grasp-entity-linking",
+    "citation": {
+      "locator": "Table 3, claude-code, Haiku 4.5, updated MSNBC"
+    },
+    "method": "Give Claude Code the original text and the same Wikidata SPARQL endpoint and ask it to find and link entity mentions.",
+    "criteria": "Measure end-to-end F1 for mention detection and correct Wikidata links across the selected benchmark scope.",
+    "outcome": "measured",
+    "result": "End-to-end entity-linking F1: 63.6%.",
+    "constraints": {
+      "Scope": "updated MSNBC",
+      "Knowledge graph": "February 2026 Wikidata dump",
+      "Configuration": "Haiku 4.5"
+    },
+    "limitations": "Scores depend on benchmark linking conventions, instructions, and the available Wikidata graph."
+  },
+  {
+    "id": "claude-haiku-4-5-birmele-claude-code-wiki-fair-s20-s0897",
+    "title": "Retrieve canonical entity links for 20 sampled Wiki-Fair articles",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "claude-haiku-4-5-birmele-claude-code",
+    "alignment": "partial",
+    "mappingRationale": "Linking a mention retrieves a canonical identifier from a knowledge graph and also requires span detection and disambiguation.",
+    "studyId": "birmele-grasp-entity-linking",
+    "citation": {
+      "locator": "Table 3, claude-code, Haiku 4.5, 20 sampled Wiki-Fair articles"
+    },
+    "method": "Give Claude Code the original text and the same Wikidata SPARQL endpoint and ask it to find and link entity mentions.",
+    "criteria": "Measure end-to-end F1 for mention detection and correct Wikidata links across the selected benchmark scope.",
+    "outcome": "measured",
+    "result": "End-to-end entity-linking F1: 54.6%.",
+    "constraints": {
+      "Scope": "20 sampled Wiki-Fair articles",
+      "Knowledge graph": "February 2026 Wikidata dump",
+      "Configuration": "Haiku 4.5"
+    },
+    "limitations": "Scores depend on benchmark linking conventions, instructions, and the available Wikidata graph."
+  },
+  {
+    "id": "claude-haiku-4-5-birmele-claude-code-mean-3-s0897",
+    "title": "Retrieve canonical entity links for unweighted mean of KORE50, MSNBC, and Wiki-Fair-s20",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "claude-haiku-4-5-birmele-claude-code",
+    "alignment": "partial",
+    "mappingRationale": "Linking a mention retrieves a canonical identifier from a knowledge graph and also requires span detection and disambiguation.",
+    "studyId": "birmele-grasp-entity-linking",
+    "citation": {
+      "locator": "Table 3, claude-code, Haiku 4.5, unweighted mean of KORE50, MSNBC, and Wiki-Fair-s20"
+    },
+    "method": "Give Claude Code the original text and the same Wikidata SPARQL endpoint and ask it to find and link entity mentions.",
+    "criteria": "Measure end-to-end F1 for mention detection and correct Wikidata links across the selected benchmark scope.",
+    "outcome": "measured",
+    "result": "End-to-end entity-linking F1: 67.1%. Reported three-benchmark cost: $12.56.",
+    "constraints": {
+      "Scope": "unweighted mean of KORE50, MSNBC, and Wiki-Fair-s20",
+      "Knowledge graph": "February 2026 Wikidata dump",
+      "Configuration": "Haiku 4.5"
+    },
+    "limitations": "Scores depend on benchmark linking conventions, instructions, and the available Wikidata graph."
+  },
+  {
+    "id": "claude-sonnet-5-birmele-claude-code-kore50-s0897",
+    "title": "Retrieve canonical entity links for KORE50",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "claude-sonnet-5-birmele-claude-code",
+    "alignment": "partial",
+    "mappingRationale": "Linking a mention retrieves a canonical identifier from a knowledge graph and also requires span detection and disambiguation.",
+    "studyId": "birmele-grasp-entity-linking",
+    "citation": {
+      "locator": "Table 3, claude-code, Sonnet 5, KORE50"
+    },
+    "method": "Give Claude Code the original text and the same Wikidata SPARQL endpoint and ask it to find and link entity mentions.",
+    "criteria": "Measure end-to-end F1 for mention detection and correct Wikidata links across the selected benchmark scope.",
+    "outcome": "measured",
+    "result": "End-to-end entity-linking F1: 86.1%.",
+    "constraints": {
+      "Scope": "KORE50",
+      "Knowledge graph": "February 2026 Wikidata dump",
+      "Configuration": "Sonnet 5"
+    },
+    "limitations": "Scores depend on benchmark linking conventions, instructions, and the available Wikidata graph."
+  },
+  {
+    "id": "claude-sonnet-5-birmele-claude-code-msnbc-s0897",
+    "title": "Retrieve canonical entity links for updated MSNBC",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "claude-sonnet-5-birmele-claude-code",
+    "alignment": "partial",
+    "mappingRationale": "Linking a mention retrieves a canonical identifier from a knowledge graph and also requires span detection and disambiguation.",
+    "studyId": "birmele-grasp-entity-linking",
+    "citation": {
+      "locator": "Table 3, claude-code, Sonnet 5, updated MSNBC"
+    },
+    "method": "Give Claude Code the original text and the same Wikidata SPARQL endpoint and ask it to find and link entity mentions.",
+    "criteria": "Measure end-to-end F1 for mention detection and correct Wikidata links across the selected benchmark scope.",
+    "outcome": "measured",
+    "result": "End-to-end entity-linking F1: 79.4%.",
+    "constraints": {
+      "Scope": "updated MSNBC",
+      "Knowledge graph": "February 2026 Wikidata dump",
+      "Configuration": "Sonnet 5"
+    },
+    "limitations": "Scores depend on benchmark linking conventions, instructions, and the available Wikidata graph."
+  },
+  {
+    "id": "claude-sonnet-5-birmele-claude-code-wiki-fair-s20-s0897",
+    "title": "Retrieve canonical entity links for 20 sampled Wiki-Fair articles",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "claude-sonnet-5-birmele-claude-code",
+    "alignment": "partial",
+    "mappingRationale": "Linking a mention retrieves a canonical identifier from a knowledge graph and also requires span detection and disambiguation.",
+    "studyId": "birmele-grasp-entity-linking",
+    "citation": {
+      "locator": "Table 3, claude-code, Sonnet 5, 20 sampled Wiki-Fair articles"
+    },
+    "method": "Give Claude Code the original text and the same Wikidata SPARQL endpoint and ask it to find and link entity mentions.",
+    "criteria": "Measure end-to-end F1 for mention detection and correct Wikidata links across the selected benchmark scope.",
+    "outcome": "measured",
+    "result": "End-to-end entity-linking F1: 77.3%.",
+    "constraints": {
+      "Scope": "20 sampled Wiki-Fair articles",
+      "Knowledge graph": "February 2026 Wikidata dump",
+      "Configuration": "Sonnet 5"
+    },
+    "limitations": "Scores depend on benchmark linking conventions, instructions, and the available Wikidata graph."
+  },
+  {
+    "id": "claude-sonnet-5-birmele-claude-code-mean-3-s0897",
+    "title": "Retrieve canonical entity links for unweighted mean of KORE50, MSNBC, and Wiki-Fair-s20",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "claude-sonnet-5-birmele-claude-code",
+    "alignment": "partial",
+    "mappingRationale": "Linking a mention retrieves a canonical identifier from a knowledge graph and also requires span detection and disambiguation.",
+    "studyId": "birmele-grasp-entity-linking",
+    "citation": {
+      "locator": "Table 3, claude-code, Sonnet 5, unweighted mean of KORE50, MSNBC, and Wiki-Fair-s20"
+    },
+    "method": "Give Claude Code the original text and the same Wikidata SPARQL endpoint and ask it to find and link entity mentions.",
+    "criteria": "Measure end-to-end F1 for mention detection and correct Wikidata links across the selected benchmark scope.",
+    "outcome": "measured",
+    "result": "End-to-end entity-linking F1: 80.9%. Reported three-benchmark cost: $53.87.",
+    "constraints": {
+      "Scope": "unweighted mean of KORE50, MSNBC, and Wiki-Fair-s20",
+      "Knowledge graph": "February 2026 Wikidata dump",
+      "Configuration": "Sonnet 5"
+    },
+    "limitations": "Scores depend on benchmark linking conventions, instructions, and the available Wikidata graph."
+  },
+  {
+    "id": "gemma-4-31b-birmele-grasp-wiki-fair-s20-s0897",
+    "title": "Retrieve canonical entity links for 20 sampled Wiki-Fair articles",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "gemma-4-31b-birmele-grasp",
+    "alignment": "partial",
+    "mappingRationale": "Linking a mention retrieves a canonical identifier from a knowledge graph and also requires span detection and disambiguation.",
+    "studyId": "birmele-grasp-entity-linking",
+    "citation": {
+      "locator": "Table 3, grasp, Gemma 4 31B IT, 20 sampled Wiki-Fair articles"
+    },
+    "method": "Identify entity mentions in overlapping text excerpts and link each to a canonical Wikidata entity with GRASP search and graph tools.",
+    "criteria": "Measure end-to-end F1 for mention detection and correct Wikidata links across the selected benchmark scope.",
+    "outcome": "measured",
+    "result": "End-to-end entity-linking F1: 79.2%.",
+    "constraints": {
+      "Scope": "20 sampled Wiki-Fair articles",
+      "Knowledge graph": "February 2026 Wikidata dump",
+      "Configuration": "Gemma 4 31B IT"
+    },
+    "limitations": "Scores depend on benchmark linking conventions, instructions, and the available Wikidata graph."
+  },
+  {
+    "id": "gemma-4-31b-birmele-grasp-mean-3-s0897",
+    "title": "Retrieve canonical entity links for unweighted mean of KORE50, MSNBC, and Wiki-Fair-s20",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "gemma-4-31b-birmele-grasp",
+    "alignment": "partial",
+    "mappingRationale": "Linking a mention retrieves a canonical identifier from a knowledge graph and also requires span detection and disambiguation.",
+    "studyId": "birmele-grasp-entity-linking",
+    "citation": {
+      "locator": "Table 3, grasp, Gemma 4 31B IT, unweighted mean of KORE50, MSNBC, and Wiki-Fair-s20"
+    },
+    "method": "Identify entity mentions in overlapping text excerpts and link each to a canonical Wikidata entity with GRASP search and graph tools.",
+    "criteria": "Measure end-to-end F1 for mention detection and correct Wikidata links across the selected benchmark scope.",
+    "outcome": "measured",
+    "result": "End-to-end entity-linking F1: 80.0%. Estimated three-benchmark cost at 80% prefix-cache hits: $3.95.",
+    "constraints": {
+      "Scope": "unweighted mean of KORE50, MSNBC, and Wiki-Fair-s20",
+      "Knowledge graph": "February 2026 Wikidata dump",
+      "Configuration": "Gemma 4 31B IT"
+    },
+    "limitations": "Scores depend on benchmark linking conventions, instructions, and the available Wikidata graph."
+  },
+  {
+    "id": "kimi-k2-7-code-birmele-grasp-wiki-fair-s20-s0897",
+    "title": "Retrieve canonical entity links for 20 sampled Wiki-Fair articles",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "kimi-k2-7-code-birmele-grasp",
+    "alignment": "partial",
+    "mappingRationale": "Linking a mention retrieves a canonical identifier from a knowledge graph and also requires span detection and disambiguation.",
+    "studyId": "birmele-grasp-entity-linking",
+    "citation": {
+      "locator": "Table 3, grasp, Kimi K2.7 Code, 20 sampled Wiki-Fair articles"
+    },
+    "method": "Identify entity mentions in overlapping text excerpts and link each to a canonical Wikidata entity with GRASP search and graph tools.",
+    "criteria": "Measure end-to-end F1 for mention detection and correct Wikidata links across the selected benchmark scope.",
+    "outcome": "measured",
+    "result": "End-to-end entity-linking F1: 79.7%.",
+    "constraints": {
+      "Scope": "20 sampled Wiki-Fair articles",
+      "Knowledge graph": "February 2026 Wikidata dump",
+      "Configuration": "Kimi K2.7 Code"
+    },
+    "limitations": "Scores depend on benchmark linking conventions, instructions, and the available Wikidata graph."
+  },
+  {
+    "id": "kimi-k2-7-code-birmele-grasp-mean-3-s0897",
+    "title": "Retrieve canonical entity links for unweighted mean of KORE50, MSNBC, and Wiki-Fair-s20",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "kimi-k2-7-code-birmele-grasp",
+    "alignment": "partial",
+    "mappingRationale": "Linking a mention retrieves a canonical identifier from a knowledge graph and also requires span detection and disambiguation.",
+    "studyId": "birmele-grasp-entity-linking",
+    "citation": {
+      "locator": "Table 3, grasp, Kimi K2.7 Code, unweighted mean of KORE50, MSNBC, and Wiki-Fair-s20"
+    },
+    "method": "Identify entity mentions in overlapping text excerpts and link each to a canonical Wikidata entity with GRASP search and graph tools.",
+    "criteria": "Measure end-to-end F1 for mention detection and correct Wikidata links across the selected benchmark scope.",
+    "outcome": "measured",
+    "result": "End-to-end entity-linking F1: 82.4%. Estimated three-benchmark cost at 80% prefix-cache hits: $16.92.",
+    "constraints": {
+      "Scope": "unweighted mean of KORE50, MSNBC, and Wiki-Fair-s20",
+      "Knowledge graph": "February 2026 Wikidata dump",
+      "Configuration": "Kimi K2.7 Code"
+    },
+    "limitations": "Scores depend on benchmark linking conventions, instructions, and the available Wikidata graph."
+  },
+  {
+    "id": "qwen3-6-27b-birmele-grasp-base-tools-kore50-s0897",
+    "title": "Retrieve canonical entity links for KORE50",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "qwen3-6-27b-birmele-grasp-base-tools",
+    "alignment": "partial",
+    "mappingRationale": "Linking a mention retrieves a canonical identifier from a knowledge graph and also requires span detection and disambiguation.",
+    "studyId": "birmele-grasp-entity-linking",
+    "citation": {
+      "locator": "Table 5, base tools with SPARQL execution and listing relations"
+    },
+    "method": "Use GRASP but restrict the graph tool set to SPARQL execution and listing relations.",
+    "criteria": "Measure end-to-end F1 for mention detection and correct Wikidata links across the selected benchmark scope.",
+    "outcome": "measured",
+    "result": "Entity-linking F1: 80.0%. Full-tool ten-seed mean F1: 83.9%, standard deviation 1.4 percentage points.",
+    "constraints": {
+      "Scope": "KORE50",
+      "Knowledge graph": "February 2026 Wikidata dump",
+      "Configuration": "Qwen3.6-27B"
+    },
+    "limitations": "Scores depend on benchmark linking conventions, instructions, and the available Wikidata graph."
+  },
+  {
+    "id": "qwen3-6-27b-birmele-grasp-aida-location-override-aida-conll-s0897",
+    "title": "Retrieve canonical entity links for AIDA-CoNLL test",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "qwen3-6-27b-birmele-grasp-aida-location-override",
+    "alignment": "partial",
+    "mappingRationale": "Linking a mention retrieves a canonical identifier from a knowledge graph and also requires span detection and disambiguation.",
+    "studyId": "birmele-grasp-entity-linking",
+    "citation": {
+      "locator": "Section 4, metonymic place-name instruction"
+    },
+    "method": "Use GRASP on AIDA-CoNLL and explicitly instruct the model to link place-name mentions literally in metonymic cases.",
+    "criteria": "Measure end-to-end F1 for mention detection and correct Wikidata links across the selected benchmark scope.",
+    "outcome": "measured",
+    "result": "Entity-linking F1: 81.4%, up 6.7 percentage points from the benchmark-default instructions.",
+    "constraints": {
+      "Scope": "AIDA-CoNLL test",
+      "Knowledge graph": "February 2026 Wikidata dump",
+      "Configuration": "Qwen3.6-27B"
+    },
+    "limitations": "Scores depend on benchmark linking conventions, instructions, and the available Wikidata graph."
+  },
+  {
+    "id": "gemini-2-5-flash-osmanov-zero-shot-judge-financebench-s0402",
+    "title": "Verify knowledge graph triples against source documents in FinanceBench",
+    "niceVersion": "2.2.0",
+    "niceId": "S0402",
+    "variantId": "gemini-2-5-flash-osmanov-zero-shot-judge",
+    "alignment": "direct",
+    "mappingRationale": "Checking whether a structured factual triple is supported by its source document directly exercises verification of data.",
+    "studyId": "osmanov-due-diligence-verification",
+    "citation": {
+      "locator": "Section 4 and Table 1, FinanceBench, zero-shot-judge"
+    },
+    "method": "Apply the named model configuration as a triple-support verifier with access to the source context.",
+    "criteria": "Compare accept and reject decisions with the human or dataset reference labels.",
+    "outcome": "measured",
+    "result": "Precision: 91.6%. Recall: 95.6%. F1: 93.5%. Specificity: 54.6%. MCC: 0.558. Mean compute time: 1562.3 ms per triple.",
+    "constraints": {
+      "Scope": "FinanceBench",
+      "Evaluation size and class balance": "272 extracted triples (227 positive, 45 negative)",
+      "Workflow": "zero-shot-judge"
+    },
+    "limitations": "The preliminary study uses class-imbalanced corpora with different candidate sources and preprocessing. Runtime reflects the study configuration."
+  },
+  {
+    "id": "deberta-v3-large-osmanov-nli-verifier-financebench-s0402",
+    "title": "Verify knowledge graph triples against source documents in FinanceBench",
+    "niceVersion": "2.2.0",
+    "niceId": "S0402",
+    "variantId": "deberta-v3-large-osmanov-nli-verifier",
+    "alignment": "direct",
+    "mappingRationale": "Checking whether a structured factual triple is supported by its source document directly exercises verification of data.",
+    "studyId": "osmanov-due-diligence-verification",
+    "citation": {
+      "locator": "Section 4 and Table 1, FinanceBench, nli-verifier"
+    },
+    "method": "Apply the named model configuration as a triple-support verifier with access to the source context.",
+    "criteria": "Compare accept and reject decisions with the human or dataset reference labels.",
+    "outcome": "measured",
+    "result": "Precision: 91.0%. Recall: 66.5%. F1: 76.8%. Specificity: 65.9%. MCC: 0.246. Mean compute time: 50.1 ms per triple.",
+    "constraints": {
+      "Scope": "FinanceBench",
+      "Evaluation size and class balance": "272 extracted triples (227 positive, 45 negative)",
+      "Workflow": "nli-verifier"
+    },
+    "limitations": "The preliminary study uses class-imbalanced corpora with different candidate sources and preprocessing. Runtime reflects the study configuration."
+  },
+  {
+    "id": "gemini-2-5-flash-osmanov-chain-of-thought-judge-lm-kbc22-s0402",
+    "title": "Verify knowledge graph triples against source documents in LM-KBC22",
+    "niceVersion": "2.2.0",
+    "niceId": "S0402",
+    "variantId": "gemini-2-5-flash-osmanov-chain-of-thought-judge",
+    "alignment": "direct",
+    "mappingRationale": "Checking whether a structured factual triple is supported by its source document directly exercises verification of data.",
+    "studyId": "osmanov-due-diligence-verification",
+    "citation": {
+      "locator": "Section 4 and Table 1, LM-KBC22, chain-of-thought-judge"
+    },
+    "method": "Apply the named model configuration as a triple-support verifier with access to the source context.",
+    "criteria": "Compare accept and reject decisions with the human or dataset reference labels.",
+    "outcome": "measured",
+    "result": "Precision: 100.0%. Recall: 69.2%. F1: 81.8%. Specificity: 100.0%. MCC: 0.337. Mean compute time: 4618.7 ms per triple.",
+    "constraints": {
+      "Scope": "LM-KBC22",
+      "Evaluation size and class balance": "3,119 training-set triples (2,941 positive, 178 negative)",
+      "Workflow": "chain-of-thought-judge"
+    },
+    "limitations": "The preliminary study uses class-imbalanced corpora with different candidate sources and preprocessing. Runtime reflects the study configuration."
+  },
+  {
+    "id": "deberta-v3-large-osmanov-nli-verifier-lm-kbc22-s0402",
+    "title": "Verify knowledge graph triples against source documents in LM-KBC22",
+    "niceVersion": "2.2.0",
+    "niceId": "S0402",
+    "variantId": "deberta-v3-large-osmanov-nli-verifier",
+    "alignment": "direct",
+    "mappingRationale": "Checking whether a structured factual triple is supported by its source document directly exercises verification of data.",
+    "studyId": "osmanov-due-diligence-verification",
+    "citation": {
+      "locator": "Section 4 and Table 1, LM-KBC22, nli-verifier"
+    },
+    "method": "Apply the named model configuration as a triple-support verifier with access to the source context.",
+    "criteria": "Compare accept and reject decisions with the human or dataset reference labels.",
+    "outcome": "measured",
+    "result": "Precision: 100.0%. Recall: 35.3%. F1: 52.2%. Specificity: 100.0%. MCC: 0.174. Mean compute time: 1850.0 ms per triple.",
+    "constraints": {
+      "Scope": "LM-KBC22",
+      "Evaluation size and class balance": "3,119 training-set triples (2,941 positive, 178 negative)",
+      "Workflow": "nli-verifier"
+    },
+    "limitations": "The preliminary study uses class-imbalanced corpora with different candidate sources and preprocessing. Runtime reflects the study configuration."
+  },
+  {
+    "id": "gemini-2-5-flash-lite-osmanov-zero-shot-judge-satori-dev-s0402",
+    "title": "Verify knowledge graph triples against source documents in SATORI dev",
+    "niceVersion": "2.2.0",
+    "niceId": "S0402",
+    "variantId": "gemini-2-5-flash-lite-osmanov-zero-shot-judge",
+    "alignment": "direct",
+    "mappingRationale": "Checking whether a structured factual triple is supported by its source document directly exercises verification of data.",
+    "studyId": "osmanov-due-diligence-verification",
+    "citation": {
+      "locator": "Section 4 and Table 1, SATORI dev, zero-shot-judge"
+    },
+    "method": "Apply the named model configuration as a triple-support verifier with access to the source context.",
+    "criteria": "Compare accept and reject decisions with the human or dataset reference labels.",
+    "outcome": "measured",
+    "result": "Precision: 76.4%. Recall: 70.2%. F1: 73.2%. Specificity: 92.7%. MCC: 0.648. Mean compute time: 520.9 ms per triple.",
+    "constraints": {
+      "Scope": "SATORI dev",
+      "Evaluation size and class balance": "1,729 development triples (433 positive, 1,296 negative)",
+      "Workflow": "zero-shot-judge"
+    },
+    "limitations": "The preliminary study uses class-imbalanced corpora with different candidate sources and preprocessing. Runtime reflects the study configuration."
+  },
+  {
+    "id": "deberta-v3-large-osmanov-nli-tuned-threshold-verifier-satori-dev-s0402",
+    "title": "Verify knowledge graph triples against source documents in SATORI dev",
+    "niceVersion": "2.2.0",
+    "niceId": "S0402",
+    "variantId": "deberta-v3-large-osmanov-nli-tuned-threshold-verifier",
+    "alignment": "direct",
+    "mappingRationale": "Checking whether a structured factual triple is supported by its source document directly exercises verification of data.",
+    "studyId": "osmanov-due-diligence-verification",
+    "citation": {
+      "locator": "Section 4 and Table 1, SATORI dev, nli-tuned-threshold-verifier"
+    },
+    "method": "Apply the named model configuration as a triple-support verifier with access to the source context.",
+    "criteria": "Compare accept and reject decisions with the human or dataset reference labels.",
+    "outcome": "measured",
+    "result": "Precision: 72.5%. Recall: 61.4%. F1: 66.5%. Specificity: 92.2%. MCC: 0.568. Mean compute time: 32.2 ms per triple.",
+    "constraints": {
+      "Scope": "SATORI dev",
+      "Evaluation size and class balance": "1,729 development triples (433 positive, 1,296 negative)",
+      "Workflow": "nli-tuned-threshold-verifier"
+    },
+    "limitations": "The preliminary study uses class-imbalanced corpora with different candidate sources and preprocessing. Runtime reflects the study configuration."
+  },
+  {
+    "id": "llama-3-1-8b-instruct-wang-cosc-fb15k237-s0897",
+    "title": "Retrieve candidate entities for missing knowledge graph links",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "llama-3-1-8b-instruct-wang-cosc",
+    "alignment": "partial",
+    "mappingRationale": "Ranking candidate entities exercises part of data retrieval within a link-prediction task.",
+    "studyId": "wang-cosc-knowledge-graph-completion",
+    "citation": {
+      "locator": "Section 4 and Table 1, CoSC, FB15k-237"
+    },
+    "method": "Use AdaProp candidate retrieval, a Llama 3.1 8B Instruct adapter and discrete structural codes, then refine the ranking with similar entity information.",
+    "criteria": "Evaluate the ranks of gold entities, assigning zero when the candidate retrieval omits every correct entity.",
+    "outcome": "measured",
+    "result": "MRR: 0.5021. Hits@1: 0.3674. Hits@10: 0.7434. AdaProp candidate coverage: 79.72%.",
+    "constraints": {
+      "Corpus": "All 22,850 FB15k-237 test queries",
+      "Initial candidate count": "20",
+      "Reranked candidates": "10"
+    },
+    "limitations": "The benchmark uses one graph. The tested reranker is constrained to previously retrieved candidates."
   }
 ]
