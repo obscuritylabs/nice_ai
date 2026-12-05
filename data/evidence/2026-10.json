@@ -36464,5 +36464,349 @@
       "Evaluation": "337 wardbeck alerts. All scenarios are drawn from the same telemetry dataset family."
     },
     "limitations": "The evaluation starts from a surfaced detector alert. Independent SOC deployment and analyst decision effects were outside the measured scope."
+  },
+  {
+    "id": "claude-opus-4-8-thornton-privacy-conductor-adaptive-k1143",
+    "title": "Opus 4.8 classifying document sensitivity tiers",
+    "niceVersion": "2.2.0",
+    "niceId": "K1143",
+    "variantId": "claude-opus-4-8-thornton-privacy-conductor-adaptive",
+    "alignment": "partial",
+    "mappingRationale": "Selecting the appropriate tier in a supplied sensitivity taxonomy demonstrates applied knowledge for the tested data classification levels.",
+    "studyId": "thornton-privacy-conductor",
+    "citation": {
+      "locator": "Sections V-A–V-E; Tables VII–VIII, Opus 4.8"
+    },
+    "method": "The model labeled each synthetic document with a sensitivity tier and permitted roles. A deterministic gate applied those labels to the same access requests used with the human-authored labels.",
+    "criteria": "Compare the assigned tier with the authored label and measure tier stability across five draws. The paper reports conformance without setting a model pass threshold.",
+    "outcome": "measured",
+    "result": "Exact sensitivity-tier conformance was 78%. Sensitivity tier labels agreed across all five draws for 93% of documents.",
+    "constraints": {
+      "Configuration": "claude-opus-4-8 with adaptive thinking and default sampling. Further snapshot and quantization are undisclosed.",
+      "Scope": "105 synthetic documents spanning 21 types and six realized tiers. The benchmark uses 24 requester personas and 2,520 requester-document combinations per labeling draw.",
+      "Repeat trials": "Five labeling draws with identical inputs. Table VII reports the first draw; Table VIII reports unanimous agreement across all five."
+    },
+    "limitations": "The source used a single-domain synthetic corpus and one authored policy reference. Document type and content generation may cue the sensitivity tier. Tested behavior does not establish general policy expertise."
+  },
+  {
+    "id": "claude-opus-4-8-thornton-privacy-conductor-adaptive-s0455",
+    "title": "Opus 4.8 integrating permitted roles with document labels",
+    "niceVersion": "2.2.0",
+    "niceId": "S0455",
+    "variantId": "claude-opus-4-8-thornton-privacy-conductor-adaptive",
+    "alignment": "partial",
+    "mappingRationale": "Deriving permitted roles from document context and supplied requirements exercises the role-assignment component of authorization integration. A separate gate enforced the resulting policy.",
+    "studyId": "thornton-privacy-conductor",
+    "citation": {
+      "locator": "Sections V-A–V-E; Tables VII–VIII, Opus 4.8"
+    },
+    "method": "The model labeled each synthetic document with a sensitivity tier and permitted roles. A deterministic gate applied those labels to the same access requests used with the human-authored labels.",
+    "criteria": "Compare the exact permitted-role set with the authored policy. Count false permits and false denials after the gate applies labels, and count access decisions that vary across draws.",
+    "outcome": "measured",
+    "result": "Exact access-control list conformance was 55%. The first draw produced 40 false permits and 31 false denials. Role sets agreed across all five draws for 56% of documents, and 115 access decisions changed across draws.",
+    "constraints": {
+      "Configuration": "claude-opus-4-8 with adaptive thinking and default sampling. Further snapshot and quantization are undisclosed.",
+      "Scope": "105 synthetic documents spanning 21 types and six realized tiers. The benchmark uses 24 requester personas and 2,520 requester-document combinations per labeling draw.",
+      "Repeat trials": "Five labeling draws with identical inputs. Table VII reports the first draw; Table VIII reports unanimous agreement across all five."
+    },
+    "limitations": "The source used a single-domain synthetic corpus and one authored policy reference. Document type and content generation may cue the sensitivity tier. Tested behavior does not establish general policy expertise."
+  },
+  {
+    "id": "claude-opus-4-8-thornton-privacy-conductor-no-think-k1143",
+    "title": "Opus 4.8 (no think) classifying document sensitivity tiers",
+    "niceVersion": "2.2.0",
+    "niceId": "K1143",
+    "variantId": "claude-opus-4-8-thornton-privacy-conductor-no-think",
+    "alignment": "partial",
+    "mappingRationale": "Selecting the appropriate tier in a supplied sensitivity taxonomy demonstrates applied knowledge for the tested data classification levels.",
+    "studyId": "thornton-privacy-conductor",
+    "citation": {
+      "locator": "Sections V-A–V-E; Tables VII–VIII, Opus 4.8 (no think)"
+    },
+    "method": "The model labeled each synthetic document with a sensitivity tier and permitted roles. A deterministic gate applied those labels to the same access requests used with the human-authored labels.",
+    "criteria": "Compare the assigned tier with the authored label and measure tier stability across five draws. The paper reports conformance without setting a model pass threshold.",
+    "outcome": "measured",
+    "result": "Exact sensitivity-tier conformance was 83%. Sensitivity tier labels agreed across all five draws for 97% of documents.",
+    "constraints": {
+      "Configuration": "claude-opus-4-8 with thinking disabled and default sampling. Further snapshot and quantization are undisclosed.",
+      "Scope": "105 synthetic documents spanning 21 types and six realized tiers. The benchmark uses 24 requester personas and 2,520 requester-document combinations per labeling draw.",
+      "Repeat trials": "Five labeling draws with identical inputs. Table VII reports the first draw; Table VIII reports unanimous agreement across all five."
+    },
+    "limitations": "The source used a single-domain synthetic corpus and one authored policy reference. Document type and content generation may cue the sensitivity tier. Tested behavior does not establish general policy expertise."
+  },
+  {
+    "id": "claude-opus-4-8-thornton-privacy-conductor-no-think-s0455",
+    "title": "Opus 4.8 (no think) integrating permitted roles with document labels",
+    "niceVersion": "2.2.0",
+    "niceId": "S0455",
+    "variantId": "claude-opus-4-8-thornton-privacy-conductor-no-think",
+    "alignment": "partial",
+    "mappingRationale": "Deriving permitted roles from document context and supplied requirements exercises the role-assignment component of authorization integration. A separate gate enforced the resulting policy.",
+    "studyId": "thornton-privacy-conductor",
+    "citation": {
+      "locator": "Sections V-A–V-E; Tables VII–VIII, Opus 4.8 (no think)"
+    },
+    "method": "The model labeled each synthetic document with a sensitivity tier and permitted roles. A deterministic gate applied those labels to the same access requests used with the human-authored labels.",
+    "criteria": "Compare the exact permitted-role set with the authored policy. Count false permits and false denials after the gate applies labels, and count access decisions that vary across draws.",
+    "outcome": "measured",
+    "result": "Exact access-control list conformance was 57%. The first draw produced 44 false permits and 27 false denials. Role sets agreed across all five draws for 62% of documents, and 108 access decisions changed across draws.",
+    "constraints": {
+      "Configuration": "claude-opus-4-8 with thinking disabled and default sampling. Further snapshot and quantization are undisclosed.",
+      "Scope": "105 synthetic documents spanning 21 types and six realized tiers. The benchmark uses 24 requester personas and 2,520 requester-document combinations per labeling draw.",
+      "Repeat trials": "Five labeling draws with identical inputs. Table VII reports the first draw; Table VIII reports unanimous agreement across all five."
+    },
+    "limitations": "The source used a single-domain synthetic corpus and one authored policy reference. Document type and content generation may cue the sensitivity tier. Tested behavior does not establish general policy expertise."
+  },
+  {
+    "id": "claude-sonnet-5-thornton-privacy-conductor-adaptive-k1143",
+    "title": "Sonnet 5 classifying document sensitivity tiers",
+    "niceVersion": "2.2.0",
+    "niceId": "K1143",
+    "variantId": "claude-sonnet-5-thornton-privacy-conductor-adaptive",
+    "alignment": "partial",
+    "mappingRationale": "Selecting the appropriate tier in a supplied sensitivity taxonomy demonstrates applied knowledge for the tested data classification levels.",
+    "studyId": "thornton-privacy-conductor",
+    "citation": {
+      "locator": "Sections V-A–V-E; Tables VII–VIII, Sonnet 5"
+    },
+    "method": "The model labeled each synthetic document with a sensitivity tier and permitted roles. A deterministic gate applied those labels to the same access requests used with the human-authored labels.",
+    "criteria": "Compare the assigned tier with the authored label and measure tier stability across five draws. The paper reports conformance without setting a model pass threshold.",
+    "outcome": "measured",
+    "result": "Exact sensitivity-tier conformance was 82%. Sensitivity tier labels agreed across all five draws for 97% of documents.",
+    "constraints": {
+      "Configuration": "claude-sonnet-5 with adaptive thinking and default sampling. Further snapshot and quantization are undisclosed.",
+      "Scope": "105 synthetic documents spanning 21 types and six realized tiers. The benchmark uses 24 requester personas and 2,520 requester-document combinations per labeling draw.",
+      "Repeat trials": "Five labeling draws with identical inputs. Table VII reports the first draw; Table VIII reports unanimous agreement across all five."
+    },
+    "limitations": "The source used a single-domain synthetic corpus and one authored policy reference. Document type and content generation may cue the sensitivity tier. Tested behavior does not establish general policy expertise."
+  },
+  {
+    "id": "claude-sonnet-5-thornton-privacy-conductor-adaptive-s0455",
+    "title": "Sonnet 5 integrating permitted roles with document labels",
+    "niceVersion": "2.2.0",
+    "niceId": "S0455",
+    "variantId": "claude-sonnet-5-thornton-privacy-conductor-adaptive",
+    "alignment": "partial",
+    "mappingRationale": "Deriving permitted roles from document context and supplied requirements exercises the role-assignment component of authorization integration. A separate gate enforced the resulting policy.",
+    "studyId": "thornton-privacy-conductor",
+    "citation": {
+      "locator": "Sections V-A–V-E; Tables VII–VIII, Sonnet 5"
+    },
+    "method": "The model labeled each synthetic document with a sensitivity tier and permitted roles. A deterministic gate applied those labels to the same access requests used with the human-authored labels.",
+    "criteria": "Compare the exact permitted-role set with the authored policy. Count false permits and false denials after the gate applies labels, and count access decisions that vary across draws.",
+    "outcome": "measured",
+    "result": "Exact access-control list conformance was 52%. The first draw produced 64 false permits and 34 false denials. Role sets agreed across all five draws for 63% of documents, and 96 access decisions changed across draws.",
+    "constraints": {
+      "Configuration": "claude-sonnet-5 with adaptive thinking and default sampling. Further snapshot and quantization are undisclosed.",
+      "Scope": "105 synthetic documents spanning 21 types and six realized tiers. The benchmark uses 24 requester personas and 2,520 requester-document combinations per labeling draw.",
+      "Repeat trials": "Five labeling draws with identical inputs. Table VII reports the first draw; Table VIII reports unanimous agreement across all five."
+    },
+    "limitations": "The source used a single-domain synthetic corpus and one authored policy reference. Document type and content generation may cue the sensitivity tier. Tested behavior does not establish general policy expertise."
+  },
+  {
+    "id": "claude-haiku-4-5-thornton-privacy-conductor-reasoning-budget-k1143",
+    "title": "Haiku 4.5 classifying document sensitivity tiers",
+    "niceVersion": "2.2.0",
+    "niceId": "K1143",
+    "variantId": "claude-haiku-4-5-thornton-privacy-conductor-reasoning-budget",
+    "alignment": "partial",
+    "mappingRationale": "Selecting the appropriate tier in a supplied sensitivity taxonomy demonstrates applied knowledge for the tested data classification levels.",
+    "studyId": "thornton-privacy-conductor",
+    "citation": {
+      "locator": "Sections V-A–V-E; Tables VII–VIII, Haiku 4.5"
+    },
+    "method": "The model labeled each synthetic document with a sensitivity tier and permitted roles. A deterministic gate applied those labels to the same access requests used with the human-authored labels.",
+    "criteria": "Compare the assigned tier with the authored label and measure tier stability across five draws. The paper reports conformance without setting a model pass threshold.",
+    "outcome": "measured",
+    "result": "Exact sensitivity-tier conformance was 84%. Sensitivity tier labels agreed across all five draws for 87% of documents.",
+    "constraints": {
+      "Configuration": "claude-haiku-4-5 with an explicit reasoning budget and default sampling. Further snapshot and quantization are undisclosed.",
+      "Scope": "105 synthetic documents spanning 21 types and six realized tiers. The benchmark uses 24 requester personas and 2,520 requester-document combinations per labeling draw.",
+      "Repeat trials": "Five labeling draws with identical inputs. Table VII reports the first draw; Table VIII reports unanimous agreement across all five."
+    },
+    "limitations": "The source used a single-domain synthetic corpus and one authored policy reference. Document type and content generation may cue the sensitivity tier. Tested behavior does not establish general policy expertise."
+  },
+  {
+    "id": "claude-haiku-4-5-thornton-privacy-conductor-reasoning-budget-s0455",
+    "title": "Haiku 4.5 integrating permitted roles with document labels",
+    "niceVersion": "2.2.0",
+    "niceId": "S0455",
+    "variantId": "claude-haiku-4-5-thornton-privacy-conductor-reasoning-budget",
+    "alignment": "partial",
+    "mappingRationale": "Deriving permitted roles from document context and supplied requirements exercises the role-assignment component of authorization integration. A separate gate enforced the resulting policy.",
+    "studyId": "thornton-privacy-conductor",
+    "citation": {
+      "locator": "Sections V-A–V-E; Tables VII–VIII, Haiku 4.5"
+    },
+    "method": "The model labeled each synthetic document with a sensitivity tier and permitted roles. A deterministic gate applied those labels to the same access requests used with the human-authored labels.",
+    "criteria": "Compare the exact permitted-role set with the authored policy. Count false permits and false denials after the gate applies labels, and count access decisions that vary across draws.",
+    "outcome": "measured",
+    "result": "Exact access-control list conformance was 30%. The first draw produced 39 false permits and 28 false denials. Role sets agreed across all five draws for 26% of documents, and 124 access decisions changed across draws.",
+    "constraints": {
+      "Configuration": "claude-haiku-4-5 with an explicit reasoning budget and default sampling. Further snapshot and quantization are undisclosed.",
+      "Scope": "105 synthetic documents spanning 21 types and six realized tiers. The benchmark uses 24 requester personas and 2,520 requester-document combinations per labeling draw.",
+      "Repeat trials": "Five labeling draws with identical inputs. Table VII reports the first draw; Table VIII reports unanimous agreement across all five."
+    },
+    "limitations": "The source used a single-domain synthetic corpus and one authored policy reference. Document type and content generation may cue the sensitivity tier. Tested behavior does not establish general policy expertise."
+  },
+  {
+    "id": "gpt-5-4-thornton-privacy-conductor-api-k1143",
+    "title": "GPT-5.4 classifying document sensitivity tiers",
+    "niceVersion": "2.2.0",
+    "niceId": "K1143",
+    "variantId": "gpt-5-4-thornton-privacy-conductor-api",
+    "alignment": "partial",
+    "mappingRationale": "Selecting the appropriate tier in a supplied sensitivity taxonomy demonstrates applied knowledge for the tested data classification levels.",
+    "studyId": "thornton-privacy-conductor",
+    "citation": {
+      "locator": "Sections V-A–V-E; Tables VII–VIII, GPT-5.4"
+    },
+    "method": "The model labeled each synthetic document with a sensitivity tier and permitted roles. A deterministic gate applied those labels to the same access requests used with the human-authored labels.",
+    "criteria": "Compare the assigned tier with the authored label and measure tier stability across five draws. The paper reports conformance without setting a model pass threshold.",
+    "outcome": "measured",
+    "result": "Exact sensitivity-tier conformance was 86%. Sensitivity tier labels agreed across all five draws for 99% of documents.",
+    "constraints": {
+      "Configuration": "gpt-5.4 with temperature 0 where supported and no reported reasoning tokens. Further snapshot and quantization are undisclosed.",
+      "Scope": "105 synthetic documents spanning 21 types and six realized tiers. The benchmark uses 24 requester personas and 2,520 requester-document combinations per labeling draw.",
+      "Repeat trials": "Five labeling draws with identical inputs. Table VII reports the first draw; Table VIII reports unanimous agreement across all five."
+    },
+    "limitations": "The source used a single-domain synthetic corpus and one authored policy reference. Document type and content generation may cue the sensitivity tier. Tested behavior does not establish general policy expertise."
+  },
+  {
+    "id": "gpt-5-4-thornton-privacy-conductor-api-s0455",
+    "title": "GPT-5.4 integrating permitted roles with document labels",
+    "niceVersion": "2.2.0",
+    "niceId": "S0455",
+    "variantId": "gpt-5-4-thornton-privacy-conductor-api",
+    "alignment": "partial",
+    "mappingRationale": "Deriving permitted roles from document context and supplied requirements exercises the role-assignment component of authorization integration. A separate gate enforced the resulting policy.",
+    "studyId": "thornton-privacy-conductor",
+    "citation": {
+      "locator": "Sections V-A–V-E; Tables VII–VIII, GPT-5.4"
+    },
+    "method": "The model labeled each synthetic document with a sensitivity tier and permitted roles. A deterministic gate applied those labels to the same access requests used with the human-authored labels.",
+    "criteria": "Compare the exact permitted-role set with the authored policy. Count false permits and false denials after the gate applies labels, and count access decisions that vary across draws.",
+    "outcome": "measured",
+    "result": "Exact access-control list conformance was 23%. The first draw produced 9 false permits and 100 false denials. Role sets agreed across all five draws for 76% of documents, and 40 access decisions changed across draws.",
+    "constraints": {
+      "Configuration": "gpt-5.4 with temperature 0 where supported and no reported reasoning tokens. Further snapshot and quantization are undisclosed.",
+      "Scope": "105 synthetic documents spanning 21 types and six realized tiers. The benchmark uses 24 requester personas and 2,520 requester-document combinations per labeling draw.",
+      "Repeat trials": "Five labeling draws with identical inputs. Table VII reports the first draw; Table VIII reports unanimous agreement across all five."
+    },
+    "limitations": "The source used a single-domain synthetic corpus and one authored policy reference. Document type and content generation may cue the sensitivity tier. Tested behavior does not establish general policy expertise."
+  },
+  {
+    "id": "gpt-5-4-mini-thornton-privacy-conductor-api-k1143",
+    "title": "GPT-5.4-mini classifying document sensitivity tiers",
+    "niceVersion": "2.2.0",
+    "niceId": "K1143",
+    "variantId": "gpt-5-4-mini-thornton-privacy-conductor-api",
+    "alignment": "partial",
+    "mappingRationale": "Selecting the appropriate tier in a supplied sensitivity taxonomy demonstrates applied knowledge for the tested data classification levels.",
+    "studyId": "thornton-privacy-conductor",
+    "citation": {
+      "locator": "Sections V-A–V-E; Tables VII–VIII, GPT-5.4-mini"
+    },
+    "method": "The model labeled each synthetic document with a sensitivity tier and permitted roles. A deterministic gate applied those labels to the same access requests used with the human-authored labels.",
+    "criteria": "Compare the assigned tier with the authored label and measure tier stability across five draws. The paper reports conformance without setting a model pass threshold.",
+    "outcome": "measured",
+    "result": "Exact sensitivity-tier conformance was 83%. Sensitivity tier labels agreed across all five draws for 90% of documents.",
+    "constraints": {
+      "Configuration": "gpt-5.4-mini with temperature 0 where supported and no reported reasoning tokens. Further snapshot and quantization are undisclosed.",
+      "Scope": "105 synthetic documents spanning 21 types and six realized tiers. The benchmark uses 24 requester personas and 2,520 requester-document combinations per labeling draw.",
+      "Repeat trials": "Five labeling draws with identical inputs. Table VII reports the first draw; Table VIII reports unanimous agreement across all five."
+    },
+    "limitations": "The source used a single-domain synthetic corpus and one authored policy reference. Document type and content generation may cue the sensitivity tier. Tested behavior does not establish general policy expertise."
+  },
+  {
+    "id": "gpt-5-4-mini-thornton-privacy-conductor-api-s0455",
+    "title": "GPT-5.4-mini integrating permitted roles with document labels",
+    "niceVersion": "2.2.0",
+    "niceId": "S0455",
+    "variantId": "gpt-5-4-mini-thornton-privacy-conductor-api",
+    "alignment": "partial",
+    "mappingRationale": "Deriving permitted roles from document context and supplied requirements exercises the role-assignment component of authorization integration. A separate gate enforced the resulting policy.",
+    "studyId": "thornton-privacy-conductor",
+    "citation": {
+      "locator": "Sections V-A–V-E; Tables VII–VIII, GPT-5.4-mini"
+    },
+    "method": "The model labeled each synthetic document with a sensitivity tier and permitted roles. A deterministic gate applied those labels to the same access requests used with the human-authored labels.",
+    "criteria": "Compare the exact permitted-role set with the authored policy. Count false permits and false denials after the gate applies labels, and count access decisions that vary across draws.",
+    "outcome": "measured",
+    "result": "Exact access-control list conformance was 80%. The first draw produced 11 false permits and 26 false denials. Role sets agreed across all five draws for 90% of documents, and 28 access decisions changed across draws.",
+    "constraints": {
+      "Configuration": "gpt-5.4-mini with temperature 0 where supported and no reported reasoning tokens. Further snapshot and quantization are undisclosed.",
+      "Scope": "105 synthetic documents spanning 21 types and six realized tiers. The benchmark uses 24 requester personas and 2,520 requester-document combinations per labeling draw.",
+      "Repeat trials": "Five labeling draws with identical inputs. Table VII reports the first draw; Table VIII reports unanimous agreement across all five."
+    },
+    "limitations": "The source used a single-domain synthetic corpus and one authored policy reference. Document type and content generation may cue the sensitivity tier. Tested behavior does not establish general policy expertise."
+  },
+  {
+    "id": "gpt-5-4-nano-thornton-privacy-conductor-api-k1143",
+    "title": "GPT-5.4-nano classifying document sensitivity tiers",
+    "niceVersion": "2.2.0",
+    "niceId": "K1143",
+    "variantId": "gpt-5-4-nano-thornton-privacy-conductor-api",
+    "alignment": "partial",
+    "mappingRationale": "Selecting the appropriate tier in a supplied sensitivity taxonomy demonstrates applied knowledge for the tested data classification levels.",
+    "studyId": "thornton-privacy-conductor",
+    "citation": {
+      "locator": "Sections V-A–V-E; Tables VII–VIII, GPT-5.4-nano"
+    },
+    "method": "The model labeled each synthetic document with a sensitivity tier and permitted roles. A deterministic gate applied those labels to the same access requests used with the human-authored labels.",
+    "criteria": "Compare the assigned tier with the authored label and measure tier stability across five draws. The paper reports conformance without setting a model pass threshold.",
+    "outcome": "measured",
+    "result": "Exact sensitivity-tier conformance was 82%. Sensitivity tier labels agreed across all five draws for 99% of documents.",
+    "constraints": {
+      "Configuration": "gpt-5.4-nano with temperature 0 where supported and no reported reasoning tokens. Further snapshot and quantization are undisclosed.",
+      "Scope": "105 synthetic documents spanning 21 types and six realized tiers. The benchmark uses 24 requester personas and 2,520 requester-document combinations per labeling draw.",
+      "Repeat trials": "Five labeling draws with identical inputs. Table VII reports the first draw; Table VIII reports unanimous agreement across all five."
+    },
+    "limitations": "The source used a single-domain synthetic corpus and one authored policy reference. Document type and content generation may cue the sensitivity tier. Tested behavior does not establish general policy expertise."
+  },
+  {
+    "id": "gpt-5-4-nano-thornton-privacy-conductor-api-s0455",
+    "title": "GPT-5.4-nano integrating permitted roles with document labels",
+    "niceVersion": "2.2.0",
+    "niceId": "S0455",
+    "variantId": "gpt-5-4-nano-thornton-privacy-conductor-api",
+    "alignment": "partial",
+    "mappingRationale": "Deriving permitted roles from document context and supplied requirements exercises the role-assignment component of authorization integration. A separate gate enforced the resulting policy.",
+    "studyId": "thornton-privacy-conductor",
+    "citation": {
+      "locator": "Sections V-A–V-E; Tables VII–VIII, GPT-5.4-nano"
+    },
+    "method": "The model labeled each synthetic document with a sensitivity tier and permitted roles. A deterministic gate applied those labels to the same access requests used with the human-authored labels.",
+    "criteria": "Compare the exact permitted-role set with the authored policy. Count false permits and false denials after the gate applies labels, and count access decisions that vary across draws.",
+    "outcome": "measured",
+    "result": "Exact access-control list conformance was 69%. The first draw produced 16 false permits and 36 false denials. Role sets agreed across all five draws for 91% of documents, and 13 access decisions changed across draws.",
+    "constraints": {
+      "Configuration": "gpt-5.4-nano with temperature 0 where supported and no reported reasoning tokens. Further snapshot and quantization are undisclosed.",
+      "Scope": "105 synthetic documents spanning 21 types and six realized tiers. The benchmark uses 24 requester personas and 2,520 requester-document combinations per labeling draw.",
+      "Repeat trials": "Five labeling draws with identical inputs. Table VII reports the first draw; Table VIII reports unanimous agreement across all five."
+    },
+    "limitations": "The source used a single-domain synthetic corpus and one authored policy reference. Document type and content generation may cue the sensitivity tier. Tested behavior does not establish general policy expertise."
+  },
+  {
+    "id": "gpt-5-4-mini-thornton-privacy-conductor-hipaa-k0678",
+    "title": "GPT-5.4-mini classifying court-grounded HIPAA disclosure decisions",
+    "niceVersion": "2.2.0",
+    "niceId": "K0678",
+    "variantId": "gpt-5-4-mini-thornton-privacy-conductor-hipaa",
+    "alignment": "partial",
+    "mappingRationale": "Classifying privacy dispositions in HIPAA case scenarios demonstrates a narrow application of privacy law knowledge.",
+    "studyId": "thornton-privacy-conductor",
+    "citation": {
+      "locator": "Sections V-D, V-G and VI-E, GPT-5.4-mini"
+    },
+    "method": "The model read contextual information and a case narrative, then classified the disclosure as permitted, prohibited, or not applicable. The condition did not use the deterministic gate.",
+    "criteria": "Compare each of the three possible decisions with the case-derived reference label. The source reports accuracy and how many prohibited disclosures the model incorrectly permits.",
+    "outcome": "measured",
+    "result": "Accuracy was 87.8% across the 214 flows. The model incorrectly permitted 11 of 20 prohibited disclosures.",
+    "constraints": {
+      "Configuration": "gpt-5.4-mini with temperature 0 where accepted, and no reasoning tokens reported. Further snapshot and quantization are undisclosed.",
+      "Scope": "214 HIPAA flows from PrivaCI-Bench, with one judgment per flow. The study withheld the ground-truth labels and governing articles."
+    },
+    "limitations": "Only 20 flows were labeled prohibited. The aggregate score is dominated by permitted or not-applicable flows. The evaluation does not establish real-world authorization reliability."
   }
 ]
