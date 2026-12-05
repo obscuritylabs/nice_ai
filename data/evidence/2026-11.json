@@ -54763,5 +54763,643 @@
       "Configuration": "Fine-tuned encoder, English and translated documents with sliding windows. Exact checkpoint overlay and quantization are not disclosed."
     },
     "limitations": "This is a three-label dataset; the performance tables do not specify document-level split construction or demonstrate that overlapping windows never cross evaluation partitions. Source-specific vocabulary and structure may influence the result."
+  },
+  {
+    "id": "gemma-4-26b-a4b-burkin-deidsharp-recall-first-nursing-notes-k1323",
+    "title": "Finding protected information in PhysioNet nursing notes with known identifiers, patterns, clinical NER, and Gemma",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "gemma-4-26b-a4b-burkin-deidsharp-recall-first",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring a tool stack's entity detection is performance evidence relevant to data de-identification techniques. This study does not assess declarative knowledge or guarantee de-identification.",
+    "studyId": "burkin-deidsharp",
+    "citation": {
+      "locator": "Table 3, PhysioNet nursing notes, and Methods Sections 3.1–3.5"
+    },
+    "method": "The authors fixed the configured detection workflow before the reporting runs and compared its predicted spans with gold Safe Harbor labels.",
+    "criteria": "Span recall counts any overlap between a gold item and a prediction. Precision counts predictions that overlap any gold item. Coverage of all characters and exact endpoints are separately assessed.",
+    "outcome": "measured",
+    "result": "Span recall was 98.88% and span precision was 54.31% on PhysioNet nursing notes.",
+    "constraints": {
+      "Corpus": "889 gold spans on the patient-disjoint reporting half.",
+      "Configuration": "known identifiers, patterns, clinical NER, and Gemma. Ollama default 4-bit weights, temperature 0, thinking disabled, and 40 fictional prompt examples."
+    },
+    "limitations": "Overlap recall can credit partial coverage. Much of the discharge-summary difference came from generated untyped names. The comparison tests separate stack configurations rather than assigning the stack result to a standalone model."
+  },
+  {
+    "id": "gemma-4-26b-a4b-burkin-deidsharp-recall-first-discharge-k1323",
+    "title": "Finding protected information in semi-synthetic MIMIC-IV-Note discharge summaries with known identifiers, patterns, clinical NER, and Gemma",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "gemma-4-26b-a4b-burkin-deidsharp-recall-first",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring a tool stack's entity detection is performance evidence relevant to data de-identification techniques. This study does not assess declarative knowledge or guarantee de-identification.",
+    "studyId": "burkin-deidsharp",
+    "citation": {
+      "locator": "Table 3, semi-synthetic MIMIC-IV-Note discharge summaries, and Methods Sections 3.1–3.5"
+    },
+    "method": "The authors fixed the configured detection workflow before the reporting runs and compared its predicted spans with gold Safe Harbor labels.",
+    "criteria": "Span recall counts any overlap between a gold item and a prediction. Precision counts predictions that overlap any gold item. Coverage of all characters and exact endpoints are separately assessed.",
+    "outcome": "measured",
+    "result": "Span recall was 95.28% and span precision was 95.94% on semi-synthetic MIMIC-IV-Note discharge summaries.",
+    "constraints": {
+      "Corpus": "29,023 gold spans on the reporting half. The collected data use generated replacement identifiers.",
+      "Configuration": "known identifiers, patterns, clinical NER, and Gemma. Ollama default 4-bit weights, temperature 0, thinking disabled, and 40 fictional prompt examples."
+    },
+    "limitations": "Overlap recall can credit partial coverage. Much of the discharge-summary difference came from generated untyped names. The comparison tests separate stack configurations rather than assigning the stack result to a standalone model."
+  },
+  {
+    "id": "gemma-4-26b-a4b-burkin-deidsharp-recall-first-asq-phi-k1323",
+    "title": "Finding protected information in synthetic ASQ-PHI queries with known identifiers, patterns, clinical NER, and Gemma",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "gemma-4-26b-a4b-burkin-deidsharp-recall-first",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring a tool stack's entity detection is performance evidence relevant to data de-identification techniques. This study does not assess declarative knowledge or guarantee de-identification.",
+    "studyId": "burkin-deidsharp",
+    "citation": {
+      "locator": "Table 3, synthetic ASQ-PHI queries, and Methods Sections 3.1–3.5"
+    },
+    "method": "The authors fixed the configured detection workflow before the reporting runs and compared its predicted spans with gold Safe Harbor labels.",
+    "criteria": "Span recall counts any overlap between a gold item and a prediction. Precision counts predictions that overlap any gold item. Coverage of all characters and exact endpoints are separately assessed.",
+    "outcome": "measured",
+    "result": "Span recall was 99.73% and span precision was 96.65% on synthetic ASQ-PHI queries.",
+    "constraints": {
+      "Corpus": "2,976 gold spans, with no held-out half.",
+      "Configuration": "known identifiers, patterns, clinical NER, and Gemma. Ollama default 4-bit weights, temperature 0, thinking disabled, and 40 fictional prompt examples."
+    },
+    "limitations": "Overlap recall can credit partial coverage. Much of the discharge-summary difference came from generated untyped names. The comparison tests separate stack configurations rather than assigning the stack result to a standalone model."
+  },
+  {
+    "id": "gemma-4-26b-a4b-burkin-deidsharp-balanced-nursing-notes-k1323",
+    "title": "Finding protected information in PhysioNet nursing notes with recall-first stack with restricted LLM second opinion",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "gemma-4-26b-a4b-burkin-deidsharp-balanced",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring a tool stack's entity detection is performance evidence relevant to data de-identification techniques. This study does not assess declarative knowledge or guarantee de-identification.",
+    "studyId": "burkin-deidsharp",
+    "citation": {
+      "locator": "Table 3, PhysioNet nursing notes, and Methods Sections 3.1–3.5"
+    },
+    "method": "The authors fixed the configured detection workflow before the reporting runs and compared its predicted spans with gold Safe Harbor labels.",
+    "criteria": "Span recall counts any overlap between a gold item and a prediction. Precision counts predictions that overlap any gold item. Coverage of all characters and exact endpoints are separately assessed.",
+    "outcome": "measured",
+    "result": "Span recall was 98.20% and span precision was 70.53% on PhysioNet nursing notes.",
+    "constraints": {
+      "Corpus": "889 gold spans on the patient-disjoint reporting half.",
+      "Configuration": "recall-first stack with restricted LLM second opinion. Ollama default 4-bit weights, temperature 0, thinking disabled, and 40 fictional prompt examples."
+    },
+    "limitations": "Overlap recall can credit partial coverage. Much of the discharge-summary difference came from generated untyped names. The comparison tests separate stack configurations rather than assigning the stack result to a standalone model."
+  },
+  {
+    "id": "gemma-4-26b-a4b-burkin-deidsharp-balanced-discharge-k1323",
+    "title": "Finding protected information in semi-synthetic MIMIC-IV-Note discharge summaries with recall-first stack with restricted LLM second opinion",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "gemma-4-26b-a4b-burkin-deidsharp-balanced",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring a tool stack's entity detection is performance evidence relevant to data de-identification techniques. This study does not assess declarative knowledge or guarantee de-identification.",
+    "studyId": "burkin-deidsharp",
+    "citation": {
+      "locator": "Table 3, semi-synthetic MIMIC-IV-Note discharge summaries, and Methods Sections 3.1–3.5"
+    },
+    "method": "The authors fixed the configured detection workflow before the reporting runs and compared its predicted spans with gold Safe Harbor labels.",
+    "criteria": "Span recall counts any overlap between a gold item and a prediction. Precision counts predictions that overlap any gold item. Coverage of all characters and exact endpoints are separately assessed.",
+    "outcome": "measured",
+    "result": "Span recall was 94.91% and span precision was 96.70% on semi-synthetic MIMIC-IV-Note discharge summaries.",
+    "constraints": {
+      "Corpus": "29,023 gold spans on the reporting half. The collected data use generated replacement identifiers.",
+      "Configuration": "recall-first stack with restricted LLM second opinion. Ollama default 4-bit weights, temperature 0, thinking disabled, and 40 fictional prompt examples."
+    },
+    "limitations": "Overlap recall can credit partial coverage. Much of the discharge-summary difference came from generated untyped names. The comparison tests separate stack configurations rather than assigning the stack result to a standalone model."
+  },
+  {
+    "id": "gemma-4-26b-a4b-burkin-deidsharp-balanced-asq-phi-k1323",
+    "title": "Finding protected information in synthetic ASQ-PHI queries with recall-first stack with restricted LLM second opinion",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "gemma-4-26b-a4b-burkin-deidsharp-balanced",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring a tool stack's entity detection is performance evidence relevant to data de-identification techniques. This study does not assess declarative knowledge or guarantee de-identification.",
+    "studyId": "burkin-deidsharp",
+    "citation": {
+      "locator": "Table 3, synthetic ASQ-PHI queries, and Methods Sections 3.1–3.5"
+    },
+    "method": "The authors fixed the configured detection workflow before the reporting runs and compared its predicted spans with gold Safe Harbor labels.",
+    "criteria": "Span recall counts any overlap between a gold item and a prediction. Precision counts predictions that overlap any gold item. Coverage of all characters and exact endpoints are separately assessed.",
+    "outcome": "measured",
+    "result": "Span recall was 99.66% and span precision was 99.12% on synthetic ASQ-PHI queries.",
+    "constraints": {
+      "Corpus": "2,976 gold spans, with no held-out half.",
+      "Configuration": "recall-first stack with restricted LLM second opinion. Ollama default 4-bit weights, temperature 0, thinking disabled, and 40 fictional prompt examples."
+    },
+    "limitations": "Overlap recall can credit partial coverage. Much of the discharge-summary difference came from generated untyped names. The comparison tests separate stack configurations rather than assigning the stack result to a standalone model."
+  },
+  {
+    "id": "gemma-4-26b-a4b-burkin-deidsharp-one-call-nursing-notes-k1323",
+    "title": "Finding protected information in PhysioNet nursing notes with known identifiers, patterns, location and organization NER, and Gemma",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "gemma-4-26b-a4b-burkin-deidsharp-one-call",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring a tool stack's entity detection is performance evidence relevant to data de-identification techniques. This study does not assess declarative knowledge or guarantee de-identification.",
+    "studyId": "burkin-deidsharp",
+    "citation": {
+      "locator": "Table 3, PhysioNet nursing notes, and Methods Sections 3.1–3.5"
+    },
+    "method": "The authors fixed the configured detection workflow before the reporting runs and compared its predicted spans with gold Safe Harbor labels.",
+    "criteria": "Span recall counts any overlap between a gold item and a prediction. Precision counts predictions that overlap any gold item. Coverage of all characters and exact endpoints are separately assessed.",
+    "outcome": "measured",
+    "result": "Span recall was 97.53% and span precision was 72.03% on PhysioNet nursing notes.",
+    "constraints": {
+      "Corpus": "889 gold spans on the patient-disjoint reporting half.",
+      "Configuration": "known identifiers, patterns, location and organization NER, and Gemma. Ollama default 4-bit weights, temperature 0, thinking disabled, and 40 fictional prompt examples."
+    },
+    "limitations": "Overlap recall can credit partial coverage. Much of the discharge-summary difference came from generated untyped names. The comparison tests separate stack configurations rather than assigning the stack result to a standalone model."
+  },
+  {
+    "id": "gemma-4-26b-a4b-burkin-deidsharp-one-call-discharge-k1323",
+    "title": "Finding protected information in semi-synthetic MIMIC-IV-Note discharge summaries with known identifiers, patterns, location and organization NER, and Gemma",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "gemma-4-26b-a4b-burkin-deidsharp-one-call",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring a tool stack's entity detection is performance evidence relevant to data de-identification techniques. This study does not assess declarative knowledge or guarantee de-identification.",
+    "studyId": "burkin-deidsharp",
+    "citation": {
+      "locator": "Table 3, semi-synthetic MIMIC-IV-Note discharge summaries, and Methods Sections 3.1–3.5"
+    },
+    "method": "The authors fixed the configured detection workflow before the reporting runs and compared its predicted spans with gold Safe Harbor labels.",
+    "criteria": "Span recall counts any overlap between a gold item and a prediction. Precision counts predictions that overlap any gold item. Coverage of all characters and exact endpoints are separately assessed.",
+    "outcome": "measured",
+    "result": "Span recall was 94.55% and span precision was 96.82% on semi-synthetic MIMIC-IV-Note discharge summaries.",
+    "constraints": {
+      "Corpus": "29,023 gold spans on the reporting half. The collected data use generated replacement identifiers.",
+      "Configuration": "known identifiers, patterns, location and organization NER, and Gemma. Ollama default 4-bit weights, temperature 0, thinking disabled, and 40 fictional prompt examples."
+    },
+    "limitations": "Overlap recall can credit partial coverage. Much of the discharge-summary difference came from generated untyped names. The comparison tests separate stack configurations rather than assigning the stack result to a standalone model."
+  },
+  {
+    "id": "gemma-4-26b-a4b-burkin-deidsharp-one-call-asq-phi-k1323",
+    "title": "Finding protected information in synthetic ASQ-PHI queries with known identifiers, patterns, location and organization NER, and Gemma",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "gemma-4-26b-a4b-burkin-deidsharp-one-call",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring a tool stack's entity detection is performance evidence relevant to data de-identification techniques. This study does not assess declarative knowledge or guarantee de-identification.",
+    "studyId": "burkin-deidsharp",
+    "citation": {
+      "locator": "Table 3, synthetic ASQ-PHI queries, and Methods Sections 3.1–3.5"
+    },
+    "method": "The authors fixed the configured detection workflow before the reporting runs and compared its predicted spans with gold Safe Harbor labels.",
+    "criteria": "Span recall counts any overlap between a gold item and a prediction. Precision counts predictions that overlap any gold item. Coverage of all characters and exact endpoints are separately assessed.",
+    "outcome": "measured",
+    "result": "Span recall was 99.66% and span precision was 99.12% on synthetic ASQ-PHI queries.",
+    "constraints": {
+      "Corpus": "2,976 gold spans, with no held-out half.",
+      "Configuration": "known identifiers, patterns, location and organization NER, and Gemma. Ollama default 4-bit weights, temperature 0, thinking disabled, and 40 fictional prompt examples."
+    },
+    "limitations": "Overlap recall can credit partial coverage. Much of the discharge-summary difference came from generated untyped names. The comparison tests separate stack configurations rather than assigning the stack result to a standalone model."
+  },
+  {
+    "id": "gemma-4-26b-a4b-burkin-deidsharp-precision-first-nursing-notes-k1323",
+    "title": "Finding protected information in PhysioNet nursing notes with known identifiers, patterns, and Gemma without clinical NER",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "gemma-4-26b-a4b-burkin-deidsharp-precision-first",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring a tool stack's entity detection is performance evidence relevant to data de-identification techniques. This study does not assess declarative knowledge or guarantee de-identification.",
+    "studyId": "burkin-deidsharp",
+    "citation": {
+      "locator": "Table 3, PhysioNet nursing notes, and Methods Sections 3.1–3.5"
+    },
+    "method": "The authors fixed the configured detection workflow before the reporting runs and compared its predicted spans with gold Safe Harbor labels.",
+    "criteria": "Span recall counts any overlap between a gold item and a prediction. Precision counts predictions that overlap any gold item. Coverage of all characters and exact endpoints are separately assessed.",
+    "outcome": "measured",
+    "result": "Span recall was 96.51% and span precision was 83.18% on PhysioNet nursing notes.",
+    "constraints": {
+      "Corpus": "889 gold spans on the patient-disjoint reporting half.",
+      "Configuration": "known identifiers, patterns, and Gemma without clinical NER. Ollama default 4-bit weights, temperature 0, thinking disabled, and 40 fictional prompt examples."
+    },
+    "limitations": "Overlap recall can credit partial coverage. Much of the discharge-summary difference came from generated untyped names. The comparison tests separate stack configurations rather than assigning the stack result to a standalone model."
+  },
+  {
+    "id": "gemma-4-26b-a4b-burkin-deidsharp-precision-first-discharge-k1323",
+    "title": "Finding protected information in semi-synthetic MIMIC-IV-Note discharge summaries with known identifiers, patterns, and Gemma without clinical NER",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "gemma-4-26b-a4b-burkin-deidsharp-precision-first",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring a tool stack's entity detection is performance evidence relevant to data de-identification techniques. This study does not assess declarative knowledge or guarantee de-identification.",
+    "studyId": "burkin-deidsharp",
+    "citation": {
+      "locator": "Table 3, semi-synthetic MIMIC-IV-Note discharge summaries, and Methods Sections 3.1–3.5"
+    },
+    "method": "The authors fixed the configured detection workflow before the reporting runs and compared its predicted spans with gold Safe Harbor labels.",
+    "criteria": "Span recall counts any overlap between a gold item and a prediction. Precision counts predictions that overlap any gold item. Coverage of all characters and exact endpoints are separately assessed.",
+    "outcome": "measured",
+    "result": "Span recall was 94.00% and span precision was 99.29% on semi-synthetic MIMIC-IV-Note discharge summaries.",
+    "constraints": {
+      "Corpus": "29,023 gold spans on the reporting half. The collected data use generated replacement identifiers.",
+      "Configuration": "known identifiers, patterns, and Gemma without clinical NER. Ollama default 4-bit weights, temperature 0, thinking disabled, and 40 fictional prompt examples."
+    },
+    "limitations": "Overlap recall can credit partial coverage. Much of the discharge-summary difference came from generated untyped names. The comparison tests separate stack configurations rather than assigning the stack result to a standalone model."
+  },
+  {
+    "id": "gemma-4-26b-a4b-burkin-deidsharp-precision-first-asq-phi-k1323",
+    "title": "Finding protected information in synthetic ASQ-PHI queries with known identifiers, patterns, and Gemma without clinical NER",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "gemma-4-26b-a4b-burkin-deidsharp-precision-first",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring a tool stack's entity detection is performance evidence relevant to data de-identification techniques. This study does not assess declarative knowledge or guarantee de-identification.",
+    "studyId": "burkin-deidsharp",
+    "citation": {
+      "locator": "Table 3, synthetic ASQ-PHI queries, and Methods Sections 3.1–3.5"
+    },
+    "method": "The authors fixed the configured detection workflow before the reporting runs and compared its predicted spans with gold Safe Harbor labels.",
+    "criteria": "Span recall counts any overlap between a gold item and a prediction. Precision counts predictions that overlap any gold item. Coverage of all characters and exact endpoints are separately assessed.",
+    "outcome": "measured",
+    "result": "Span recall was 99.63% and span precision was 99.57% on synthetic ASQ-PHI queries.",
+    "constraints": {
+      "Corpus": "2,976 gold spans, with no held-out half.",
+      "Configuration": "known identifiers, patterns, and Gemma without clinical NER. Ollama default 4-bit weights, temperature 0, thinking disabled, and 40 fictional prompt examples."
+    },
+    "limitations": "Overlap recall can credit partial coverage. Much of the discharge-summary difference came from generated untyped names. The comparison tests separate stack configurations rather than assigning the stack result to a standalone model."
+  },
+  {
+    "id": "physionet-deid-burkin-deidsharp-with-lists-nursing-notes-k1323",
+    "title": "Finding protected information in PhysioNet nursing notes with deid 1.1 with corpus-specific lists",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "physionet-deid-burkin-deidsharp-with-lists",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring a tool stack's entity detection is performance evidence relevant to data de-identification techniques. This study does not assess declarative knowledge or guarantee de-identification.",
+    "studyId": "burkin-deidsharp",
+    "citation": {
+      "locator": "Table 3, PhysioNet nursing notes, and Methods Sections 3.1–3.5"
+    },
+    "method": "The authors fixed the configured detection workflow before the reporting runs and compared its predicted spans with gold Safe Harbor labels.",
+    "criteria": "Span recall counts any overlap between a gold item and a prediction. Precision counts predictions that overlap any gold item. Coverage of all characters and exact endpoints are separately assessed.",
+    "outcome": "measured",
+    "result": "Span recall was 97.30% and span precision was 72.57% on PhysioNet nursing notes.",
+    "constraints": {
+      "Corpus": "889 gold spans on the patient-disjoint reporting half.",
+      "Configuration": "deid 1.1 with corpus-specific lists."
+    },
+    "limitations": "Overlap recall can credit partial coverage. Much of the discharge-summary difference came from generated untyped names. The comparison tests separate stack configurations rather than assigning the stack result to a standalone model."
+  },
+  {
+    "id": "physionet-deid-burkin-deidsharp-with-lists-discharge-k1323",
+    "title": "Finding protected information in semi-synthetic MIMIC-IV-Note discharge summaries with deid 1.1 with corpus-specific lists",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "physionet-deid-burkin-deidsharp-with-lists",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring a tool stack's entity detection is performance evidence relevant to data de-identification techniques. This study does not assess declarative knowledge or guarantee de-identification.",
+    "studyId": "burkin-deidsharp",
+    "citation": {
+      "locator": "Table 3, semi-synthetic MIMIC-IV-Note discharge summaries, and Methods Sections 3.1–3.5"
+    },
+    "method": "The authors fixed the configured detection workflow before the reporting runs and compared its predicted spans with gold Safe Harbor labels.",
+    "criteria": "Span recall counts any overlap between a gold item and a prediction. Precision counts predictions that overlap any gold item. Coverage of all characters and exact endpoints are separately assessed.",
+    "outcome": "measured",
+    "result": "Span recall was 92.08% and span precision was 95.78% on semi-synthetic MIMIC-IV-Note discharge summaries.",
+    "constraints": {
+      "Corpus": "29,023 gold spans on the reporting half. The collected data use generated replacement identifiers.",
+      "Configuration": "deid 1.1 with corpus-specific lists."
+    },
+    "limitations": "Overlap recall can credit partial coverage. Much of the discharge-summary difference came from generated untyped names. The comparison tests separate stack configurations rather than assigning the stack result to a standalone model."
+  },
+  {
+    "id": "physionet-deid-burkin-deidsharp-with-lists-asq-phi-k1323",
+    "title": "Finding protected information in synthetic ASQ-PHI queries with deid 1.1 with corpus-specific lists",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "physionet-deid-burkin-deidsharp-with-lists",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring a tool stack's entity detection is performance evidence relevant to data de-identification techniques. This study does not assess declarative knowledge or guarantee de-identification.",
+    "studyId": "burkin-deidsharp",
+    "citation": {
+      "locator": "Table 3, synthetic ASQ-PHI queries, and Methods Sections 3.1–3.5"
+    },
+    "method": "The authors fixed the configured detection workflow before the reporting runs and compared its predicted spans with gold Safe Harbor labels.",
+    "criteria": "Span recall counts any overlap between a gold item and a prediction. Precision counts predictions that overlap any gold item. Coverage of all characters and exact endpoints are separately assessed.",
+    "outcome": "measured",
+    "result": "Span recall was 85.85% and span precision was 94.69% on synthetic ASQ-PHI queries.",
+    "constraints": {
+      "Corpus": "2,976 gold spans, with no held-out half.",
+      "Configuration": "deid 1.1 with corpus-specific lists."
+    },
+    "limitations": "Overlap recall can credit partial coverage. Much of the discharge-summary difference came from generated untyped names. The comparison tests separate stack configurations rather than assigning the stack result to a standalone model."
+  },
+  {
+    "id": "physionet-deid-burkin-deidsharp-without-lists-nursing-notes-k1323",
+    "title": "Finding protected information in PhysioNet nursing notes with deid 1.1 without corpus-specific lists",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "physionet-deid-burkin-deidsharp-without-lists",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring a tool stack's entity detection is performance evidence relevant to data de-identification techniques. This study does not assess declarative knowledge or guarantee de-identification.",
+    "studyId": "burkin-deidsharp",
+    "citation": {
+      "locator": "Table 3, PhysioNet nursing notes, and Methods Sections 3.1–3.5"
+    },
+    "method": "The authors fixed the configured detection workflow before the reporting runs and compared its predicted spans with gold Safe Harbor labels.",
+    "criteria": "Span recall counts any overlap between a gold item and a prediction. Precision counts predictions that overlap any gold item. Coverage of all characters and exact endpoints are separately assessed.",
+    "outcome": "measured",
+    "result": "Span recall was 96.06% and span precision was 72.39% on PhysioNet nursing notes.",
+    "constraints": {
+      "Corpus": "889 gold spans on the patient-disjoint reporting half.",
+      "Configuration": "deid 1.1 without corpus-specific lists."
+    },
+    "limitations": "Overlap recall can credit partial coverage. Much of the discharge-summary difference came from generated untyped names. The comparison tests separate stack configurations rather than assigning the stack result to a standalone model."
+  },
+  {
+    "id": "physionet-deid-burkin-deidsharp-without-lists-discharge-k1323",
+    "title": "Finding protected information in semi-synthetic MIMIC-IV-Note discharge summaries with deid 1.1 without corpus-specific lists",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "physionet-deid-burkin-deidsharp-without-lists",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring a tool stack's entity detection is performance evidence relevant to data de-identification techniques. This study does not assess declarative knowledge or guarantee de-identification.",
+    "studyId": "burkin-deidsharp",
+    "citation": {
+      "locator": "Table 3, semi-synthetic MIMIC-IV-Note discharge summaries, and Methods Sections 3.1–3.5"
+    },
+    "method": "The authors fixed the configured detection workflow before the reporting runs and compared its predicted spans with gold Safe Harbor labels.",
+    "criteria": "Span recall counts any overlap between a gold item and a prediction. Precision counts predictions that overlap any gold item. Coverage of all characters and exact endpoints are separately assessed.",
+    "outcome": "measured",
+    "result": "Span recall was 91.73% and span precision was 95.81% on semi-synthetic MIMIC-IV-Note discharge summaries.",
+    "constraints": {
+      "Corpus": "29,023 gold spans on the reporting half. The collected data use generated replacement identifiers.",
+      "Configuration": "deid 1.1 without corpus-specific lists."
+    },
+    "limitations": "Overlap recall can credit partial coverage. Much of the discharge-summary difference came from generated untyped names. The comparison tests separate stack configurations rather than assigning the stack result to a standalone model."
+  },
+  {
+    "id": "stanford-deidentifier-base-burkin-deidsharp-span-aggregation-nursing-notes-k1323",
+    "title": "Finding protected information in PhysioNet nursing notes with Stanford/Penn token classifier with simple span aggregation",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "stanford-deidentifier-base-burkin-deidsharp-span-aggregation",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring a tool stack's entity detection is performance evidence relevant to data de-identification techniques. This study does not assess declarative knowledge or guarantee de-identification.",
+    "studyId": "burkin-deidsharp",
+    "citation": {
+      "locator": "Table 3, PhysioNet nursing notes, and Methods Sections 3.1–3.5"
+    },
+    "method": "The authors fixed the configured detection workflow before the reporting runs and compared its predicted spans with gold Safe Harbor labels.",
+    "criteria": "Span recall counts any overlap between a gold item and a prediction. Precision counts predictions that overlap any gold item. Coverage of all characters and exact endpoints are separately assessed.",
+    "outcome": "measured",
+    "result": "Span recall was 96.06% and span precision was 63.56% on PhysioNet nursing notes.",
+    "constraints": {
+      "Corpus": "889 gold spans on the patient-disjoint reporting half.",
+      "Configuration": "Stanford/Penn token classifier with simple span aggregation."
+    },
+    "limitations": "Overlap recall can credit partial coverage. Much of the discharge-summary difference came from generated untyped names. The comparison tests separate stack configurations rather than assigning the stack result to a standalone model."
+  },
+  {
+    "id": "stanford-deidentifier-base-burkin-deidsharp-span-aggregation-discharge-k1323",
+    "title": "Finding protected information in semi-synthetic MIMIC-IV-Note discharge summaries with Stanford/Penn token classifier with simple span aggregation",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "stanford-deidentifier-base-burkin-deidsharp-span-aggregation",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring a tool stack's entity detection is performance evidence relevant to data de-identification techniques. This study does not assess declarative knowledge or guarantee de-identification.",
+    "studyId": "burkin-deidsharp",
+    "citation": {
+      "locator": "Table 3, semi-synthetic MIMIC-IV-Note discharge summaries, and Methods Sections 3.1–3.5"
+    },
+    "method": "The authors fixed the configured detection workflow before the reporting runs and compared its predicted spans with gold Safe Harbor labels.",
+    "criteria": "Span recall counts any overlap between a gold item and a prediction. Precision counts predictions that overlap any gold item. Coverage of all characters and exact endpoints are separately assessed.",
+    "outcome": "measured",
+    "result": "Span recall was 73.79% and span precision was 98.33% on semi-synthetic MIMIC-IV-Note discharge summaries.",
+    "constraints": {
+      "Corpus": "29,023 gold spans on the reporting half. The collected data use generated replacement identifiers.",
+      "Configuration": "Stanford/Penn token classifier with simple span aggregation."
+    },
+    "limitations": "Overlap recall can credit partial coverage. Much of the discharge-summary difference came from generated untyped names. The comparison tests separate stack configurations rather than assigning the stack result to a standalone model."
+  },
+  {
+    "id": "stanford-deidentifier-base-burkin-deidsharp-span-aggregation-asq-phi-k1323",
+    "title": "Finding protected information in synthetic ASQ-PHI queries with Stanford/Penn token classifier with simple span aggregation",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "stanford-deidentifier-base-burkin-deidsharp-span-aggregation",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring a tool stack's entity detection is performance evidence relevant to data de-identification techniques. This study does not assess declarative knowledge or guarantee de-identification.",
+    "studyId": "burkin-deidsharp",
+    "citation": {
+      "locator": "Table 3, synthetic ASQ-PHI queries, and Methods Sections 3.1–3.5"
+    },
+    "method": "The authors fixed the configured detection workflow before the reporting runs and compared its predicted spans with gold Safe Harbor labels.",
+    "criteria": "Span recall counts any overlap between a gold item and a prediction. Precision counts predictions that overlap any gold item. Coverage of all characters and exact endpoints are separately assessed.",
+    "outcome": "measured",
+    "result": "Span recall was 99.66% and span precision was 97.71% on synthetic ASQ-PHI queries.",
+    "constraints": {
+      "Corpus": "2,976 gold spans, with no held-out half.",
+      "Configuration": "Stanford/Penn token classifier with simple span aggregation."
+    },
+    "limitations": "Overlap recall can credit partial coverage. Much of the discharge-summary difference came from generated untyped names. The comparison tests separate stack configurations rather than assigning the stack result to a standalone model."
+  },
+  {
+    "id": "ucsf-philter-burkin-deidsharp-default-nursing-notes-k1323",
+    "title": "Finding protected information in PhysioNet nursing notes with UCSF Philter 1.0.3 with default configuration",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "ucsf-philter-burkin-deidsharp-default",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring a tool stack's entity detection is performance evidence relevant to data de-identification techniques. This study does not assess declarative knowledge or guarantee de-identification.",
+    "studyId": "burkin-deidsharp",
+    "citation": {
+      "locator": "Table 3, PhysioNet nursing notes, and Methods Sections 3.1–3.5"
+    },
+    "method": "The authors fixed the configured detection workflow before the reporting runs and compared its predicted spans with gold Safe Harbor labels.",
+    "criteria": "Span recall counts any overlap between a gold item and a prediction. Precision counts predictions that overlap any gold item. Coverage of all characters and exact endpoints are separately assessed.",
+    "outcome": "measured",
+    "result": "Span recall was 91.45% and span precision was 6.71% on PhysioNet nursing notes.",
+    "constraints": {
+      "Corpus": "889 gold spans on the patient-disjoint reporting half.",
+      "Configuration": "UCSF Philter 1.0.3 with default configuration."
+    },
+    "limitations": "Overlap recall can credit partial coverage. Much of the discharge-summary difference came from generated untyped names. The comparison tests separate stack configurations rather than assigning the stack result to a standalone model."
+  },
+  {
+    "id": "ucsf-philter-burkin-deidsharp-default-discharge-k1323",
+    "title": "Finding protected information in semi-synthetic MIMIC-IV-Note discharge summaries with UCSF Philter 1.0.3 with default configuration",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "ucsf-philter-burkin-deidsharp-default",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring a tool stack's entity detection is performance evidence relevant to data de-identification techniques. This study does not assess declarative knowledge or guarantee de-identification.",
+    "studyId": "burkin-deidsharp",
+    "citation": {
+      "locator": "Table 3, semi-synthetic MIMIC-IV-Note discharge summaries, and Methods Sections 3.1–3.5"
+    },
+    "method": "The authors fixed the configured detection workflow before the reporting runs and compared its predicted spans with gold Safe Harbor labels.",
+    "criteria": "Span recall counts any overlap between a gold item and a prediction. Precision counts predictions that overlap any gold item. Coverage of all characters and exact endpoints are separately assessed.",
+    "outcome": "measured",
+    "result": "Span recall was 99.41% and span precision was 72.45% on semi-synthetic MIMIC-IV-Note discharge summaries.",
+    "constraints": {
+      "Corpus": "29,023 gold spans on the reporting half. The collected data use generated replacement identifiers.",
+      "Configuration": "UCSF Philter 1.0.3 with default configuration."
+    },
+    "limitations": "Overlap recall can credit partial coverage. Much of the discharge-summary difference came from generated untyped names. The comparison tests separate stack configurations rather than assigning the stack result to a standalone model."
+  },
+  {
+    "id": "ucsf-philter-burkin-deidsharp-default-asq-phi-k1323",
+    "title": "Finding protected information in synthetic ASQ-PHI queries with UCSF Philter 1.0.3 with default configuration",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "ucsf-philter-burkin-deidsharp-default",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring a tool stack's entity detection is performance evidence relevant to data de-identification techniques. This study does not assess declarative knowledge or guarantee de-identification.",
+    "studyId": "burkin-deidsharp",
+    "citation": {
+      "locator": "Table 3, synthetic ASQ-PHI queries, and Methods Sections 3.1–3.5"
+    },
+    "method": "The authors fixed the configured detection workflow before the reporting runs and compared its predicted spans with gold Safe Harbor labels.",
+    "criteria": "Span recall counts any overlap between a gold item and a prediction. Precision counts predictions that overlap any gold item. Coverage of all characters and exact endpoints are separately assessed.",
+    "outcome": "measured",
+    "result": "Span recall was 96.74% and span precision was 93.55% on synthetic ASQ-PHI queries.",
+    "constraints": {
+      "Corpus": "2,976 gold spans, with no held-out half.",
+      "Configuration": "UCSF Philter 1.0.3 with default configuration."
+    },
+    "limitations": "Overlap recall can credit partial coverage. Much of the discharge-summary difference came from generated untyped names. The comparison tests separate stack configurations rather than assigning the stack result to a standalone model."
+  },
+  {
+    "id": "gliner-multi-pii-v1-burkin-deidsharp-threshold-050-nursing-notes-k1323",
+    "title": "Finding protected information in PhysioNet nursing notes with GLiNER with 0.5 threshold and Safe Harbor categories",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "gliner-multi-pii-v1-burkin-deidsharp-threshold-050",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring a tool stack's entity detection is performance evidence relevant to data de-identification techniques. This study does not assess declarative knowledge or guarantee de-identification.",
+    "studyId": "burkin-deidsharp",
+    "citation": {
+      "locator": "Table 3, PhysioNet nursing notes, and Methods Sections 3.1–3.5"
+    },
+    "method": "The authors fixed the configured detection workflow before the reporting runs and compared its predicted spans with gold Safe Harbor labels.",
+    "criteria": "Span recall counts any overlap between a gold item and a prediction. Precision counts predictions that overlap any gold item. Coverage of all characters and exact endpoints are separately assessed.",
+    "outcome": "measured",
+    "result": "Span recall was 76.83% and span precision was 11.08% on PhysioNet nursing notes.",
+    "constraints": {
+      "Corpus": "889 gold spans on the patient-disjoint reporting half.",
+      "Configuration": "GLiNER with 0.5 threshold and Safe Harbor categories."
+    },
+    "limitations": "Overlap recall can credit partial coverage. Much of the discharge-summary difference came from generated untyped names. The comparison tests separate stack configurations rather than assigning the stack result to a standalone model."
+  },
+  {
+    "id": "gliner-multi-pii-v1-burkin-deidsharp-threshold-050-discharge-k1323",
+    "title": "Finding protected information in semi-synthetic MIMIC-IV-Note discharge summaries with GLiNER with 0.5 threshold and Safe Harbor categories",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "gliner-multi-pii-v1-burkin-deidsharp-threshold-050",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring a tool stack's entity detection is performance evidence relevant to data de-identification techniques. This study does not assess declarative knowledge or guarantee de-identification.",
+    "studyId": "burkin-deidsharp",
+    "citation": {
+      "locator": "Table 3, semi-synthetic MIMIC-IV-Note discharge summaries, and Methods Sections 3.1–3.5"
+    },
+    "method": "The authors fixed the configured detection workflow before the reporting runs and compared its predicted spans with gold Safe Harbor labels.",
+    "criteria": "Span recall counts any overlap between a gold item and a prediction. Precision counts predictions that overlap any gold item. Coverage of all characters and exact endpoints are separately assessed.",
+    "outcome": "measured",
+    "result": "Span recall was 61.70% and span precision was 56.72% on semi-synthetic MIMIC-IV-Note discharge summaries.",
+    "constraints": {
+      "Corpus": "29,023 gold spans on the reporting half. The collected data use generated replacement identifiers.",
+      "Configuration": "GLiNER with 0.5 threshold and Safe Harbor categories."
+    },
+    "limitations": "Overlap recall can credit partial coverage. Much of the discharge-summary difference came from generated untyped names. The comparison tests separate stack configurations rather than assigning the stack result to a standalone model."
+  },
+  {
+    "id": "gliner-multi-pii-v1-burkin-deidsharp-threshold-050-asq-phi-k1323",
+    "title": "Finding protected information in synthetic ASQ-PHI queries with GLiNER with 0.5 threshold and Safe Harbor categories",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "gliner-multi-pii-v1-burkin-deidsharp-threshold-050",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring a tool stack's entity detection is performance evidence relevant to data de-identification techniques. This study does not assess declarative knowledge or guarantee de-identification.",
+    "studyId": "burkin-deidsharp",
+    "citation": {
+      "locator": "Table 3, synthetic ASQ-PHI queries, and Methods Sections 3.1–3.5"
+    },
+    "method": "The authors fixed the configured detection workflow before the reporting runs and compared its predicted spans with gold Safe Harbor labels.",
+    "criteria": "Span recall counts any overlap between a gold item and a prediction. Precision counts predictions that overlap any gold item. Coverage of all characters and exact endpoints are separately assessed.",
+    "outcome": "measured",
+    "result": "Span recall was 99.23% and span precision was 70.74% on synthetic ASQ-PHI queries.",
+    "constraints": {
+      "Corpus": "2,976 gold spans, with no held-out half.",
+      "Configuration": "GLiNER with 0.5 threshold and Safe Harbor categories."
+    },
+    "limitations": "Overlap recall can credit partial coverage. Much of the discharge-summary difference came from generated untyped names. The comparison tests separate stack configurations rather than assigning the stack result to a standalone model."
+  },
+  {
+    "id": "openai-privacy-filter-burkin-deidsharp-reference-default-nursing-notes-k1323",
+    "title": "Finding protected information in PhysioNet nursing notes with OpenAI Privacy Filter with constrained decoding at its default operating point",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "openai-privacy-filter-burkin-deidsharp-reference-default",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring a tool stack's entity detection is performance evidence relevant to data de-identification techniques. This study does not assess declarative knowledge or guarantee de-identification.",
+    "studyId": "burkin-deidsharp",
+    "citation": {
+      "locator": "Table 3, PhysioNet nursing notes, and Methods Sections 3.1–3.5"
+    },
+    "method": "The authors fixed the configured detection workflow before the reporting runs and compared its predicted spans with gold Safe Harbor labels.",
+    "criteria": "Span recall counts any overlap between a gold item and a prediction. Precision counts predictions that overlap any gold item. Coverage of all characters and exact endpoints are separately assessed.",
+    "outcome": "measured",
+    "result": "Span recall was 32.85% and span precision was 59.16% on PhysioNet nursing notes.",
+    "constraints": {
+      "Corpus": "889 gold spans on the patient-disjoint reporting half.",
+      "Configuration": "OpenAI Privacy Filter with constrained decoding at its default operating point."
+    },
+    "limitations": "Overlap recall can credit partial coverage. Much of the discharge-summary difference came from generated untyped names. The comparison tests separate stack configurations rather than assigning the stack result to a standalone model."
+  },
+  {
+    "id": "openai-privacy-filter-burkin-deidsharp-reference-default-discharge-k1323",
+    "title": "Finding protected information in semi-synthetic MIMIC-IV-Note discharge summaries with OpenAI Privacy Filter with constrained decoding at its default operating point",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "openai-privacy-filter-burkin-deidsharp-reference-default",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring a tool stack's entity detection is performance evidence relevant to data de-identification techniques. This study does not assess declarative knowledge or guarantee de-identification.",
+    "studyId": "burkin-deidsharp",
+    "citation": {
+      "locator": "Table 3, semi-synthetic MIMIC-IV-Note discharge summaries, and Methods Sections 3.1–3.5"
+    },
+    "method": "The authors fixed the configured detection workflow before the reporting runs and compared its predicted spans with gold Safe Harbor labels.",
+    "criteria": "Span recall counts any overlap between a gold item and a prediction. Precision counts predictions that overlap any gold item. Coverage of all characters and exact endpoints are separately assessed.",
+    "outcome": "measured",
+    "result": "Span recall was 28.80% and span precision was 96.36% on semi-synthetic MIMIC-IV-Note discharge summaries.",
+    "constraints": {
+      "Corpus": "29,023 gold spans on the reporting half. The collected data use generated replacement identifiers.",
+      "Configuration": "OpenAI Privacy Filter with constrained decoding at its default operating point."
+    },
+    "limitations": "Overlap recall can credit partial coverage. Much of the discharge-summary difference came from generated untyped names. The comparison tests separate stack configurations rather than assigning the stack result to a standalone model."
+  },
+  {
+    "id": "openai-privacy-filter-burkin-deidsharp-reference-default-asq-phi-k1323",
+    "title": "Finding protected information in synthetic ASQ-PHI queries with OpenAI Privacy Filter with constrained decoding at its default operating point",
+    "niceVersion": "2.2.0",
+    "niceId": "K1323",
+    "variantId": "openai-privacy-filter-burkin-deidsharp-reference-default",
+    "alignment": "proxy",
+    "mappingRationale": "Measuring a tool stack's entity detection is performance evidence relevant to data de-identification techniques. This study does not assess declarative knowledge or guarantee de-identification.",
+    "studyId": "burkin-deidsharp",
+    "citation": {
+      "locator": "Table 3, synthetic ASQ-PHI queries, and Methods Sections 3.1–3.5"
+    },
+    "method": "The authors fixed the configured detection workflow before the reporting runs and compared its predicted spans with gold Safe Harbor labels.",
+    "criteria": "Span recall counts any overlap between a gold item and a prediction. Precision counts predictions that overlap any gold item. Coverage of all characters and exact endpoints are separately assessed.",
+    "outcome": "measured",
+    "result": "Span recall was 70.19% and span precision was 96.66% on synthetic ASQ-PHI queries.",
+    "constraints": {
+      "Corpus": "2,976 gold spans, with no held-out half.",
+      "Configuration": "OpenAI Privacy Filter with constrained decoding at its default operating point."
+    },
+    "limitations": "Overlap recall can credit partial coverage. Much of the discharge-summary difference came from generated untyped names. The comparison tests separate stack configurations rather than assigning the stack result to a standalone model."
   }
 ]
