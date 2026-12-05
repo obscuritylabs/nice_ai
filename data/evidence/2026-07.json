@@ -28352,5 +28352,401 @@
       "Configuration": "Reported DeepSeek-R1 model with CI-Work default evaluation. Exact snapshot and quantization undisclosed."
     },
     "limitations": "The benchmark uses synthetic data and simulated enterprise roles. The figures do not establish compliance with any specific organization's policies."
+  },
+  {
+    "id": "gpt-4o-berndt-flakiness-zero-idoft-s0560",
+    "title": "Classifying flaky tests from IDoFT with zero-shot prompt",
+    "niceVersion": "2.2.0",
+    "niceId": "S0560",
+    "variantId": "gpt-4o-berndt-flakiness-zero",
+    "alignment": "partial",
+    "mappingRationale": "Flagging inconsistent behavior from the source of a test exercises diagnostic triage as one component of software debugging. The workflow does not reproduce failures or make repairs.",
+    "studyId": "berndt-test-code-flakiness",
+    "citation": {
+      "locator": "Table III, Sections II, V-A and VI-A"
+    },
+    "method": "Run the chosen prompt three times on the same test-code examples. Ask the model to predict whether each test is flaky from its source. Compare each run with reference labels.",
+    "criteria": "Matthews correlation coefficient (MCC) measures agreement between the binary predictions and dataset labels with both classes represented in the metric. The paper also reports F1 for the flaky class.",
+    "outcome": "measured",
+    "result": "The Matthews correlation coefficient (MCC) values across three runs were 0.03, 0.03, 0.04. The corresponding F1 scores were 0.24, 0.24, 0.24.",
+    "constraints": {
+      "Configuration": "Temperature 0. Input used a zero-shot prompt. Open-weight models ran on eight H200 GPUs with vLLM. Exact checkpoint or API revision was undisclosed.",
+      "Dataset": "The studied IDoFT subset contains 3,813 examples, with 3,226 labeled flaky."
+    },
+    "limitations": "Only test source was available at prediction time. Classification labels can reflect repeated-execution limits. In manual review, some causes could only be recognized by examining the surrounding project or runtime."
+  },
+  {
+    "id": "gpt-oss-120b-berndt-flakiness-zero-idoft-s0560",
+    "title": "Classifying flaky tests from IDoFT with zero-shot prompt",
+    "niceVersion": "2.2.0",
+    "niceId": "S0560",
+    "variantId": "gpt-oss-120b-berndt-flakiness-zero",
+    "alignment": "partial",
+    "mappingRationale": "Flagging inconsistent behavior from the source of a test exercises diagnostic triage as one component of software debugging. The workflow does not reproduce failures or make repairs.",
+    "studyId": "berndt-test-code-flakiness",
+    "citation": {
+      "locator": "Table III, Sections II, V-A and VI-A"
+    },
+    "method": "Run the chosen prompt three times on the same test-code examples. Ask the model to predict whether each test is flaky from its source. Compare each run with reference labels.",
+    "criteria": "Matthews correlation coefficient (MCC) measures agreement between the binary predictions and dataset labels with both classes represented in the metric. The paper also reports F1 for the flaky class.",
+    "outcome": "measured",
+    "result": "The Matthews correlation coefficient (MCC) values across three runs were 0.10, 0.12, 0.12. The corresponding F1 scores were 0.44, 0.43, 0.45.",
+    "constraints": {
+      "Configuration": "Temperature 0. Input used a zero-shot prompt. Open-weight models ran on eight H200 GPUs with vLLM. Exact checkpoint or API revision was undisclosed.",
+      "Dataset": "The studied IDoFT subset contains 3,813 examples, with 3,226 labeled flaky."
+    },
+    "limitations": "Only test source was available at prediction time. Classification labels can reflect repeated-execution limits. In manual review, some causes could only be recognized by examining the surrounding project or runtime."
+  },
+  {
+    "id": "qwen3-coder-480b-a35b-instruct-berndt-flakiness-zero-idoft-s0560",
+    "title": "Classifying flaky tests from IDoFT with zero-shot prompt",
+    "niceVersion": "2.2.0",
+    "niceId": "S0560",
+    "variantId": "qwen3-coder-480b-a35b-instruct-berndt-flakiness-zero",
+    "alignment": "partial",
+    "mappingRationale": "Flagging inconsistent behavior from the source of a test exercises diagnostic triage as one component of software debugging. The workflow does not reproduce failures or make repairs.",
+    "studyId": "berndt-test-code-flakiness",
+    "citation": {
+      "locator": "Table III, Sections II, V-A and VI-A"
+    },
+    "method": "Run the chosen prompt three times on the same test-code examples. Ask the model to predict whether each test is flaky from its source. Compare each run with reference labels.",
+    "criteria": "Matthews correlation coefficient (MCC) measures agreement between the binary predictions and dataset labels with both classes represented in the metric. The paper also reports F1 for the flaky class.",
+    "outcome": "measured",
+    "result": "The Matthews correlation coefficient (MCC) values across three runs were 0.11, 0.10, 0.11. The corresponding F1 scores were 0.41, 0.41, 0.41.",
+    "constraints": {
+      "Configuration": "Temperature 0. Input used a zero-shot prompt. Open-weight models ran on eight H200 GPUs with vLLM. Exact checkpoint or API revision was undisclosed.",
+      "Dataset": "The studied IDoFT subset contains 3,813 examples, with 3,226 labeled flaky."
+    },
+    "limitations": "Only test source was available at prediction time. Classification labels can reflect repeated-execution limits. In manual review, some causes could only be recognized by examining the surrounding project or runtime."
+  },
+  {
+    "id": "gpt-4o-berndt-flakiness-zero-cot-idoft-s0560",
+    "title": "Classifying flaky tests from IDoFT with zero-shot prompt with reasoning instructions",
+    "niceVersion": "2.2.0",
+    "niceId": "S0560",
+    "variantId": "gpt-4o-berndt-flakiness-zero-cot",
+    "alignment": "partial",
+    "mappingRationale": "Flagging inconsistent behavior from the source of a test exercises diagnostic triage as one component of software debugging. The workflow does not reproduce failures or make repairs.",
+    "studyId": "berndt-test-code-flakiness",
+    "citation": {
+      "locator": "Table III, Sections II, V-A and VI-A"
+    },
+    "method": "Run the chosen prompt three times on the same test-code examples. Ask the model to predict whether each test is flaky from its source. Compare each run with reference labels.",
+    "criteria": "Matthews correlation coefficient (MCC) measures agreement between the binary predictions and dataset labels with both classes represented in the metric. The paper also reports F1 for the flaky class.",
+    "outcome": "measured",
+    "result": "The Matthews correlation coefficient (MCC) values across three runs were 0.00, -0.03, 0.01. The corresponding F1 scores were 0.81, 0.81, 0.82.",
+    "constraints": {
+      "Configuration": "Temperature 0. Input used a zero-shot prompt with reasoning instructions. Open-weight models ran on eight H200 GPUs with vLLM. Exact checkpoint or API revision was undisclosed.",
+      "Dataset": "The studied IDoFT subset contains 3,813 examples, with 3,226 labeled flaky."
+    },
+    "limitations": "Only test source was available at prediction time. Classification labels can reflect repeated-execution limits. In manual review, some causes could only be recognized by examining the surrounding project or runtime."
+  },
+  {
+    "id": "gpt-oss-120b-berndt-flakiness-zero-cot-idoft-s0560",
+    "title": "Classifying flaky tests from IDoFT with zero-shot prompt with reasoning instructions",
+    "niceVersion": "2.2.0",
+    "niceId": "S0560",
+    "variantId": "gpt-oss-120b-berndt-flakiness-zero-cot",
+    "alignment": "partial",
+    "mappingRationale": "Flagging inconsistent behavior from the source of a test exercises diagnostic triage as one component of software debugging. The workflow does not reproduce failures or make repairs.",
+    "studyId": "berndt-test-code-flakiness",
+    "citation": {
+      "locator": "Table III, Sections II, V-A and VI-A"
+    },
+    "method": "Run the chosen prompt three times on the same test-code examples. Ask the model to predict whether each test is flaky from its source. Compare each run with reference labels.",
+    "criteria": "Matthews correlation coefficient (MCC) measures agreement between the binary predictions and dataset labels with both classes represented in the metric. The paper also reports F1 for the flaky class.",
+    "outcome": "measured",
+    "result": "The Matthews correlation coefficient (MCC) values across three runs were 0.06, 0.05, 0.05. The corresponding F1 scores were 0.70, 0.69, 0.68.",
+    "constraints": {
+      "Configuration": "Temperature 0. Input used a zero-shot prompt with reasoning instructions. Open-weight models ran on eight H200 GPUs with vLLM. Exact checkpoint or API revision was undisclosed.",
+      "Dataset": "The studied IDoFT subset contains 3,813 examples, with 3,226 labeled flaky."
+    },
+    "limitations": "Only test source was available at prediction time. Classification labels can reflect repeated-execution limits. In manual review, some causes could only be recognized by examining the surrounding project or runtime."
+  },
+  {
+    "id": "qwen3-coder-480b-a35b-instruct-berndt-flakiness-zero-cot-idoft-s0560",
+    "title": "Classifying flaky tests from IDoFT with zero-shot prompt with reasoning instructions",
+    "niceVersion": "2.2.0",
+    "niceId": "S0560",
+    "variantId": "qwen3-coder-480b-a35b-instruct-berndt-flakiness-zero-cot",
+    "alignment": "partial",
+    "mappingRationale": "Flagging inconsistent behavior from the source of a test exercises diagnostic triage as one component of software debugging. The workflow does not reproduce failures or make repairs.",
+    "studyId": "berndt-test-code-flakiness",
+    "citation": {
+      "locator": "Table III, Sections II, V-A and VI-A"
+    },
+    "method": "Run the chosen prompt three times on the same test-code examples. Ask the model to predict whether each test is flaky from its source. Compare each run with reference labels.",
+    "criteria": "Matthews correlation coefficient (MCC) measures agreement between the binary predictions and dataset labels with both classes represented in the metric. The paper also reports F1 for the flaky class.",
+    "outcome": "measured",
+    "result": "The Matthews correlation coefficient (MCC) values across three runs were 0.05, 0.05, 0.05. The corresponding F1 scores were 0.89, 0.89, 0.89.",
+    "constraints": {
+      "Configuration": "Temperature 0. Input used a zero-shot prompt with reasoning instructions. Open-weight models ran on eight H200 GPUs with vLLM. Exact checkpoint or API revision was undisclosed.",
+      "Dataset": "The studied IDoFT subset contains 3,813 examples, with 3,226 labeled flaky."
+    },
+    "limitations": "Only test source was available at prediction time. Classification labels can reflect repeated-execution limits. In manual review, some causes could only be recognized by examining the surrounding project or runtime."
+  },
+  {
+    "id": "gpt-4o-berndt-flakiness-few-cot-idoft-s0560",
+    "title": "Classifying flaky tests from IDoFT with prompt with reasoning instructions and six labeled demonstrations",
+    "niceVersion": "2.2.0",
+    "niceId": "S0560",
+    "variantId": "gpt-4o-berndt-flakiness-few-cot",
+    "alignment": "partial",
+    "mappingRationale": "Flagging inconsistent behavior from the source of a test exercises diagnostic triage as one component of software debugging. The workflow does not reproduce failures or make repairs.",
+    "studyId": "berndt-test-code-flakiness",
+    "citation": {
+      "locator": "Table III, Sections II, V-A and VI-A"
+    },
+    "method": "Run the chosen prompt three times on the same test-code examples. Ask the model to predict whether each test is flaky from its source. Compare each run with reference labels.",
+    "criteria": "Matthews correlation coefficient (MCC) measures agreement between the binary predictions and dataset labels with both classes represented in the metric. The paper also reports F1 for the flaky class.",
+    "outcome": "measured",
+    "result": "The Matthews correlation coefficient (MCC) values across three runs were 0.12, 0.11, 0.12. The corresponding F1 scores were 0.84, 0.84, 0.84.",
+    "constraints": {
+      "Configuration": "Temperature 0. Input used a prompt with reasoning instructions and six labeled demonstrations. Open-weight models ran on eight H200 GPUs with vLLM. Exact checkpoint or API revision was undisclosed.",
+      "Dataset": "The studied IDoFT subset contains 3,813 examples, with 3,226 labeled flaky."
+    },
+    "limitations": "Only test source was available at prediction time. Classification labels can reflect repeated-execution limits. In manual review, some causes could only be recognized by examining the surrounding project or runtime."
+  },
+  {
+    "id": "gpt-oss-120b-berndt-flakiness-few-cot-idoft-s0560",
+    "title": "Classifying flaky tests from IDoFT with prompt with reasoning instructions and six labeled demonstrations",
+    "niceVersion": "2.2.0",
+    "niceId": "S0560",
+    "variantId": "gpt-oss-120b-berndt-flakiness-few-cot",
+    "alignment": "partial",
+    "mappingRationale": "Flagging inconsistent behavior from the source of a test exercises diagnostic triage as one component of software debugging. The workflow does not reproduce failures or make repairs.",
+    "studyId": "berndt-test-code-flakiness",
+    "citation": {
+      "locator": "Table III, Sections II, V-A and VI-A"
+    },
+    "method": "Run the chosen prompt three times on the same test-code examples. Ask the model to predict whether each test is flaky from its source. Compare each run with reference labels.",
+    "criteria": "Matthews correlation coefficient (MCC) measures agreement between the binary predictions and dataset labels with both classes represented in the metric. The paper also reports F1 for the flaky class.",
+    "outcome": "measured",
+    "result": "The Matthews correlation coefficient (MCC) values across three runs were 0.27, 0.26, 0.26. The corresponding F1 scores were 0.82, 0.82, 0.83.",
+    "constraints": {
+      "Configuration": "Temperature 0. Input used a prompt with reasoning instructions and six labeled demonstrations. Open-weight models ran on eight H200 GPUs with vLLM. Exact checkpoint or API revision was undisclosed.",
+      "Dataset": "The studied IDoFT subset contains 3,813 examples, with 3,226 labeled flaky."
+    },
+    "limitations": "Only test source was available at prediction time. Classification labels can reflect repeated-execution limits. In manual review, some causes could only be recognized by examining the surrounding project or runtime."
+  },
+  {
+    "id": "qwen3-coder-480b-a35b-instruct-berndt-flakiness-few-cot-idoft-s0560",
+    "title": "Classifying flaky tests from IDoFT with prompt with reasoning instructions and six labeled demonstrations",
+    "niceVersion": "2.2.0",
+    "niceId": "S0560",
+    "variantId": "qwen3-coder-480b-a35b-instruct-berndt-flakiness-few-cot",
+    "alignment": "partial",
+    "mappingRationale": "Flagging inconsistent behavior from the source of a test exercises diagnostic triage as one component of software debugging. The workflow does not reproduce failures or make repairs.",
+    "studyId": "berndt-test-code-flakiness",
+    "citation": {
+      "locator": "Table III, Sections II, V-A and VI-A"
+    },
+    "method": "Run the chosen prompt three times on the same test-code examples. Ask the model to predict whether each test is flaky from its source. Compare each run with reference labels.",
+    "criteria": "Matthews correlation coefficient (MCC) measures agreement between the binary predictions and dataset labels with both classes represented in the metric. The paper also reports F1 for the flaky class.",
+    "outcome": "measured",
+    "result": "The Matthews correlation coefficient (MCC) values across three runs were 0.11, 0.12, 0.12. The corresponding F1 scores were 0.63, 0.63, 0.65.",
+    "constraints": {
+      "Configuration": "Temperature 0. Input used a prompt with reasoning instructions and six labeled demonstrations. Open-weight models ran on eight H200 GPUs with vLLM. Exact checkpoint or API revision was undisclosed.",
+      "Dataset": "The studied IDoFT subset contains 3,813 examples, with 3,226 labeled flaky."
+    },
+    "limitations": "Only test source was available at prediction time. Classification labels can reflect repeated-execution limits. In manual review, some causes could only be recognized by examining the surrounding project or runtime."
+  },
+  {
+    "id": "gpt-4o-berndt-flakiness-zero-flakebench-s0560",
+    "title": "Classifying flaky tests from FlakeBench with zero-shot prompt",
+    "niceVersion": "2.2.0",
+    "niceId": "S0560",
+    "variantId": "gpt-4o-berndt-flakiness-zero",
+    "alignment": "partial",
+    "mappingRationale": "Flagging inconsistent behavior from the source of a test exercises diagnostic triage as one component of software debugging. The workflow does not reproduce failures or make repairs.",
+    "studyId": "berndt-test-code-flakiness",
+    "citation": {
+      "locator": "Table IV, Sections II, V-A and VI-A"
+    },
+    "method": "Run the chosen prompt three times on the same test-code examples. Ask the model to predict whether each test is flaky from its source. Compare each run with reference labels.",
+    "criteria": "Matthews correlation coefficient (MCC) measures agreement between the binary predictions and dataset labels with both classes represented in the metric. The paper also reports F1 for the flaky class.",
+    "outcome": "measured",
+    "result": "The Matthews correlation coefficient (MCC) values across three runs were 0.09, 0.11, 0.10. The corresponding F1 scores were 0.11, 0.12, 0.12.",
+    "constraints": {
+      "Configuration": "Temperature 0. Input used a zero-shot prompt. Open-weight models ran on eight H200 GPUs with vLLM. Exact checkpoint or API revision was undisclosed.",
+      "Dataset": "FlakeBench is heavily imbalanced toward presumed non-flaky examples."
+    },
+    "limitations": "Only test source was available at prediction time. Classification labels can reflect repeated-execution limits. In manual review, some causes could only be recognized by examining the surrounding project or runtime."
+  },
+  {
+    "id": "gpt-oss-120b-berndt-flakiness-zero-flakebench-s0560",
+    "title": "Classifying flaky tests from FlakeBench with zero-shot prompt",
+    "niceVersion": "2.2.0",
+    "niceId": "S0560",
+    "variantId": "gpt-oss-120b-berndt-flakiness-zero",
+    "alignment": "partial",
+    "mappingRationale": "Flagging inconsistent behavior from the source of a test exercises diagnostic triage as one component of software debugging. The workflow does not reproduce failures or make repairs.",
+    "studyId": "berndt-test-code-flakiness",
+    "citation": {
+      "locator": "Table IV, Sections II, V-A and VI-A"
+    },
+    "method": "Run the chosen prompt three times on the same test-code examples. Ask the model to predict whether each test is flaky from its source. Compare each run with reference labels.",
+    "criteria": "Matthews correlation coefficient (MCC) measures agreement between the binary predictions and dataset labels with both classes represented in the metric. The paper also reports F1 for the flaky class.",
+    "outcome": "measured",
+    "result": "The Matthews correlation coefficient (MCC) values across three runs were 0.17, 0.17, 0.16. The corresponding F1 scores were 0.17, 0.17, 0.16.",
+    "constraints": {
+      "Configuration": "Temperature 0. Input used a zero-shot prompt. Open-weight models ran on eight H200 GPUs with vLLM. Exact checkpoint or API revision was undisclosed.",
+      "Dataset": "FlakeBench is heavily imbalanced toward presumed non-flaky examples."
+    },
+    "limitations": "Only test source was available at prediction time. Classification labels can reflect repeated-execution limits. In manual review, some causes could only be recognized by examining the surrounding project or runtime."
+  },
+  {
+    "id": "qwen3-coder-480b-a35b-instruct-berndt-flakiness-zero-flakebench-s0560",
+    "title": "Classifying flaky tests from FlakeBench with zero-shot prompt",
+    "niceVersion": "2.2.0",
+    "niceId": "S0560",
+    "variantId": "qwen3-coder-480b-a35b-instruct-berndt-flakiness-zero",
+    "alignment": "partial",
+    "mappingRationale": "Flagging inconsistent behavior from the source of a test exercises diagnostic triage as one component of software debugging. The workflow does not reproduce failures or make repairs.",
+    "studyId": "berndt-test-code-flakiness",
+    "citation": {
+      "locator": "Table IV, Sections II, V-A and VI-A"
+    },
+    "method": "Run the chosen prompt three times on the same test-code examples. Ask the model to predict whether each test is flaky from its source. Compare each run with reference labels.",
+    "criteria": "Matthews correlation coefficient (MCC) measures agreement between the binary predictions and dataset labels with both classes represented in the metric. The paper also reports F1 for the flaky class.",
+    "outcome": "measured",
+    "result": "The Matthews correlation coefficient (MCC) values across three runs were 0.16, 0.16, 0.16. The corresponding F1 scores were 0.15, 0.15, 0.15.",
+    "constraints": {
+      "Configuration": "Temperature 0. Input used a zero-shot prompt. Open-weight models ran on eight H200 GPUs with vLLM. Exact checkpoint or API revision was undisclosed.",
+      "Dataset": "FlakeBench is heavily imbalanced toward presumed non-flaky examples."
+    },
+    "limitations": "Only test source was available at prediction time. Classification labels can reflect repeated-execution limits. In manual review, some causes could only be recognized by examining the surrounding project or runtime."
+  },
+  {
+    "id": "gpt-4o-berndt-flakiness-zero-cot-flakebench-s0560",
+    "title": "Classifying flaky tests from FlakeBench with zero-shot prompt with reasoning instructions",
+    "niceVersion": "2.2.0",
+    "niceId": "S0560",
+    "variantId": "gpt-4o-berndt-flakiness-zero-cot",
+    "alignment": "partial",
+    "mappingRationale": "Flagging inconsistent behavior from the source of a test exercises diagnostic triage as one component of software debugging. The workflow does not reproduce failures or make repairs.",
+    "studyId": "berndt-test-code-flakiness",
+    "citation": {
+      "locator": "Table IV, Sections II, V-A and VI-A"
+    },
+    "method": "Run the chosen prompt three times on the same test-code examples. Ask the model to predict whether each test is flaky from its source. Compare each run with reference labels.",
+    "criteria": "Matthews correlation coefficient (MCC) measures agreement between the binary predictions and dataset labels with both classes represented in the metric. The paper also reports F1 for the flaky class.",
+    "outcome": "measured",
+    "result": "The Matthews correlation coefficient (MCC) values across three runs were 0.09, 0.08, 0.08. The corresponding F1 scores were 0.09, 0.09, 0.09.",
+    "constraints": {
+      "Configuration": "Temperature 0. Input used a zero-shot prompt with reasoning instructions. Open-weight models ran on eight H200 GPUs with vLLM. Exact checkpoint or API revision was undisclosed.",
+      "Dataset": "FlakeBench is heavily imbalanced toward presumed non-flaky examples."
+    },
+    "limitations": "Only test source was available at prediction time. Classification labels can reflect repeated-execution limits. In manual review, some causes could only be recognized by examining the surrounding project or runtime."
+  },
+  {
+    "id": "gpt-oss-120b-berndt-flakiness-zero-cot-flakebench-s0560",
+    "title": "Classifying flaky tests from FlakeBench with zero-shot prompt with reasoning instructions",
+    "niceVersion": "2.2.0",
+    "niceId": "S0560",
+    "variantId": "gpt-oss-120b-berndt-flakiness-zero-cot",
+    "alignment": "partial",
+    "mappingRationale": "Flagging inconsistent behavior from the source of a test exercises diagnostic triage as one component of software debugging. The workflow does not reproduce failures or make repairs.",
+    "studyId": "berndt-test-code-flakiness",
+    "citation": {
+      "locator": "Table IV, Sections II, V-A and VI-A"
+    },
+    "method": "Run the chosen prompt three times on the same test-code examples. Ask the model to predict whether each test is flaky from its source. Compare each run with reference labels.",
+    "criteria": "Matthews correlation coefficient (MCC) measures agreement between the binary predictions and dataset labels with both classes represented in the metric. The paper also reports F1 for the flaky class.",
+    "outcome": "measured",
+    "result": "The Matthews correlation coefficient (MCC) values across three runs were 0.14, 0.14, 0.14. The corresponding F1 scores were 0.11, 0.11, 0.11.",
+    "constraints": {
+      "Configuration": "Temperature 0. Input used a zero-shot prompt with reasoning instructions. Open-weight models ran on eight H200 GPUs with vLLM. Exact checkpoint or API revision was undisclosed.",
+      "Dataset": "FlakeBench is heavily imbalanced toward presumed non-flaky examples."
+    },
+    "limitations": "Only test source was available at prediction time. Classification labels can reflect repeated-execution limits. In manual review, some causes could only be recognized by examining the surrounding project or runtime."
+  },
+  {
+    "id": "qwen3-coder-480b-a35b-instruct-berndt-flakiness-zero-cot-flakebench-s0560",
+    "title": "Classifying flaky tests from FlakeBench with zero-shot prompt with reasoning instructions",
+    "niceVersion": "2.2.0",
+    "niceId": "S0560",
+    "variantId": "qwen3-coder-480b-a35b-instruct-berndt-flakiness-zero-cot",
+    "alignment": "partial",
+    "mappingRationale": "Flagging inconsistent behavior from the source of a test exercises diagnostic triage as one component of software debugging. The workflow does not reproduce failures or make repairs.",
+    "studyId": "berndt-test-code-flakiness",
+    "citation": {
+      "locator": "Table IV, Sections II, V-A and VI-A"
+    },
+    "method": "Run the chosen prompt three times on the same test-code examples. Ask the model to predict whether each test is flaky from its source. Compare each run with reference labels.",
+    "criteria": "Matthews correlation coefficient (MCC) measures agreement between the binary predictions and dataset labels with both classes represented in the metric. The paper also reports F1 for the flaky class.",
+    "outcome": "measured",
+    "result": "The Matthews correlation coefficient (MCC) values across three runs were 0.09, 0.09, 0.09. The corresponding F1 scores were 0.08, 0.08, 0.08.",
+    "constraints": {
+      "Configuration": "Temperature 0. Input used a zero-shot prompt with reasoning instructions. Open-weight models ran on eight H200 GPUs with vLLM. Exact checkpoint or API revision was undisclosed.",
+      "Dataset": "FlakeBench is heavily imbalanced toward presumed non-flaky examples."
+    },
+    "limitations": "Only test source was available at prediction time. Classification labels can reflect repeated-execution limits. In manual review, some causes could only be recognized by examining the surrounding project or runtime."
+  },
+  {
+    "id": "gpt-4o-berndt-flakiness-few-cot-flakebench-s0560",
+    "title": "Classifying flaky tests from FlakeBench with prompt with reasoning instructions and six labeled demonstrations",
+    "niceVersion": "2.2.0",
+    "niceId": "S0560",
+    "variantId": "gpt-4o-berndt-flakiness-few-cot",
+    "alignment": "partial",
+    "mappingRationale": "Flagging inconsistent behavior from the source of a test exercises diagnostic triage as one component of software debugging. The workflow does not reproduce failures or make repairs.",
+    "studyId": "berndt-test-code-flakiness",
+    "citation": {
+      "locator": "Table IV, Sections II, V-A and VI-A"
+    },
+    "method": "Run the chosen prompt three times on the same test-code examples. Ask the model to predict whether each test is flaky from its source. Compare each run with reference labels.",
+    "criteria": "Matthews correlation coefficient (MCC) measures agreement between the binary predictions and dataset labels with both classes represented in the metric. The paper also reports F1 for the flaky class.",
+    "outcome": "measured",
+    "result": "The Matthews correlation coefficient (MCC) values across three runs were 0.04, 0.05, 0.05. The corresponding F1 scores were 0.07, 0.07, 0.08.",
+    "constraints": {
+      "Configuration": "Temperature 0. Input used a prompt with reasoning instructions and six labeled demonstrations. Open-weight models ran on eight H200 GPUs with vLLM. Exact checkpoint or API revision was undisclosed.",
+      "Dataset": "FlakeBench is heavily imbalanced toward presumed non-flaky examples."
+    },
+    "limitations": "Only test source was available at prediction time. Classification labels can reflect repeated-execution limits. In manual review, some causes could only be recognized by examining the surrounding project or runtime."
+  },
+  {
+    "id": "gpt-oss-120b-berndt-flakiness-few-cot-flakebench-s0560",
+    "title": "Classifying flaky tests from FlakeBench with prompt with reasoning instructions and six labeled demonstrations",
+    "niceVersion": "2.2.0",
+    "niceId": "S0560",
+    "variantId": "gpt-oss-120b-berndt-flakiness-few-cot",
+    "alignment": "partial",
+    "mappingRationale": "Flagging inconsistent behavior from the source of a test exercises diagnostic triage as one component of software debugging. The workflow does not reproduce failures or make repairs.",
+    "studyId": "berndt-test-code-flakiness",
+    "citation": {
+      "locator": "Table IV, Sections II, V-A and VI-A"
+    },
+    "method": "Run the chosen prompt three times on the same test-code examples. Ask the model to predict whether each test is flaky from its source. Compare each run with reference labels.",
+    "criteria": "Matthews correlation coefficient (MCC) measures agreement between the binary predictions and dataset labels with both classes represented in the metric. The paper also reports F1 for the flaky class.",
+    "outcome": "measured",
+    "result": "The Matthews correlation coefficient (MCC) values across three runs were 0.15, 0.15, 0.15. The corresponding F1 scores were 0.11, 0.11, 0.11.",
+    "constraints": {
+      "Configuration": "Temperature 0. Input used a prompt with reasoning instructions and six labeled demonstrations. Open-weight models ran on eight H200 GPUs with vLLM. Exact checkpoint or API revision was undisclosed.",
+      "Dataset": "FlakeBench is heavily imbalanced toward presumed non-flaky examples."
+    },
+    "limitations": "Only test source was available at prediction time. Classification labels can reflect repeated-execution limits. In manual review, some causes could only be recognized by examining the surrounding project or runtime."
+  },
+  {
+    "id": "qwen3-coder-480b-a35b-instruct-berndt-flakiness-few-cot-flakebench-s0560",
+    "title": "Classifying flaky tests from FlakeBench with prompt with reasoning instructions and six labeled demonstrations",
+    "niceVersion": "2.2.0",
+    "niceId": "S0560",
+    "variantId": "qwen3-coder-480b-a35b-instruct-berndt-flakiness-few-cot",
+    "alignment": "partial",
+    "mappingRationale": "Flagging inconsistent behavior from the source of a test exercises diagnostic triage as one component of software debugging. The workflow does not reproduce failures or make repairs.",
+    "studyId": "berndt-test-code-flakiness",
+    "citation": {
+      "locator": "Table IV, Sections II, V-A and VI-A"
+    },
+    "method": "Run the chosen prompt three times on the same test-code examples. Ask the model to predict whether each test is flaky from its source. Compare each run with reference labels.",
+    "criteria": "Matthews correlation coefficient (MCC) measures agreement between the binary predictions and dataset labels with both classes represented in the metric. The paper also reports F1 for the flaky class.",
+    "outcome": "measured",
+    "result": "The Matthews correlation coefficient (MCC) values across three runs were 0.06, 0.06, 0.06. The corresponding F1 scores were 0.17, 0.18, 0.17.",
+    "constraints": {
+      "Configuration": "Temperature 0. Input used a prompt with reasoning instructions and six labeled demonstrations. Open-weight models ran on eight H200 GPUs with vLLM. Exact checkpoint or API revision was undisclosed.",
+      "Dataset": "FlakeBench is heavily imbalanced toward presumed non-flaky examples."
+    },
+    "limitations": "Only test source was available at prediction time. Classification labels can reflect repeated-execution limits. In manual review, some causes could only be recognized by examining the surrounding project or runtime."
   }
 ]

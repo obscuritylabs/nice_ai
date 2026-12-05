@@ -39206,5 +39206,1589 @@
       "Configuration": "Model revision and reasoning settings were undisclosed."
     },
     "limitations": "Each split contains 54 perturbations of just three reference cases. Twelve prompts in each split leave a length parameter unspecified. Filtered scores use the other 42 tasks. The newly authored split only covers electrostatic cases. Configurations without a judgeable output were excluded. The sample contains multiple outputs from the same repair prompt."
+  },
+  {
+    "id": "gemini-3-5-flash-zhang-veriharness-high-single-s0403",
+    "title": "Spreadsheet artifact correctness with single generation rollout",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "gemini-3-5-flash-zhang-veriharness-high-single",
+    "alignment": "proxy",
+    "mappingRationale": "Comparing and checking workbook outputs against workspace evidence measures a form of data validation. The score captures final workbook correctness rather than an independent measure of each verification decision.",
+    "studyId": "zhang-veriharness",
+    "citation": {
+      "locator": "Table 2 (SpreadsheetBench 2 column), Section 4 and Appendix D"
+    },
+    "method": "The single-rollout baseline averages the generated candidate pool. Each comparison workflow uses the same ten frozen rollouts per task from the named model. The benchmark recalculates the selected or newly produced workbook and compares cells to the reference.",
+    "criteria": "Use the benchmark's native workbook correctness score, reported on a 100-point scale. The verification workflow cannot access the grader or reference answers.",
+    "outcome": "measured",
+    "result": "The native SpreadsheetBench 2 score was 27.3 points on the paper's 100-point reporting scale.",
+    "constraints": {
+      "Dataset": "321 SpreadsheetBench 2 tasks drawn from business spreadsheet scenarios.",
+      "Configuration": "High thinking. The named model generates the rollout pool and performs any model-based verification. Workflow: single generation rollout."
+    },
+    "limitations": "Benchmark cell scores cover the correctness of the final artifacts from a shared generation pool. Verification and revision use more calls than the single-generation baseline."
+  },
+  {
+    "id": "gemini-3-5-flash-zhang-veriharness-high-majority-s0403",
+    "title": "Spreadsheet artifact correctness with majority-vote selection",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "gemini-3-5-flash-zhang-veriharness-high-majority",
+    "alignment": "partial",
+    "mappingRationale": "Comparing and checking workbook outputs against workspace evidence measures a form of data validation. The score captures final workbook correctness rather than an independent measure of each verification decision.",
+    "studyId": "zhang-veriharness",
+    "citation": {
+      "locator": "Table 2 (SpreadsheetBench 2 column), Section 4 and Appendix D"
+    },
+    "method": "The single-rollout baseline averages the generated candidate pool. Each comparison workflow uses the same ten frozen rollouts per task from the named model. The benchmark recalculates the selected or newly produced workbook and compares cells to the reference.",
+    "criteria": "Use the benchmark's native workbook correctness score, reported on a 100-point scale. The verification workflow cannot access the grader or reference answers.",
+    "outcome": "measured",
+    "result": "The native SpreadsheetBench 2 score was 27.0 points on the paper's 100-point reporting scale. Across three verifier seeds, the score standard deviation was 1.3 points.",
+    "constraints": {
+      "Dataset": "321 SpreadsheetBench 2 tasks drawn from business spreadsheet scenarios.",
+      "Configuration": "High thinking. The named model generates the rollout pool and performs any model-based verification. Workflow: majority-vote selection."
+    },
+    "limitations": "Benchmark cell scores cover the correctness of the final artifacts from a shared generation pool. Verification and revision use more calls than the single-generation baseline."
+  },
+  {
+    "id": "gemini-3-5-flash-zhang-veriharness-high-best-of-ten-s0403",
+    "title": "Spreadsheet artifact correctness with single judge selecting among ten rollouts",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "gemini-3-5-flash-zhang-veriharness-high-best-of-ten",
+    "alignment": "partial",
+    "mappingRationale": "Comparing and checking workbook outputs against workspace evidence measures a form of data validation. The score captures final workbook correctness rather than an independent measure of each verification decision.",
+    "studyId": "zhang-veriharness",
+    "citation": {
+      "locator": "Table 2 (SpreadsheetBench 2 column), Section 4 and Appendix D"
+    },
+    "method": "The single-rollout baseline averages the generated candidate pool. Each comparison workflow uses the same ten frozen rollouts per task from the named model. The benchmark recalculates the selected or newly produced workbook and compares cells to the reference.",
+    "criteria": "Use the benchmark's native workbook correctness score, reported on a 100-point scale. The verification workflow cannot access the grader or reference answers.",
+    "outcome": "measured",
+    "result": "The native SpreadsheetBench 2 score was 27.7 points on the paper's 100-point reporting scale. Across three verifier seeds, the score standard deviation was 0.3 points.",
+    "constraints": {
+      "Dataset": "321 SpreadsheetBench 2 tasks drawn from business spreadsheet scenarios.",
+      "Configuration": "High thinking. The named model generates the rollout pool and performs any model-based verification. Workflow: single judge selecting among ten rollouts."
+    },
+    "limitations": "Benchmark cell scores cover the correctness of the final artifacts from a shared generation pool. Verification and revision use more calls than the single-generation baseline."
+  },
+  {
+    "id": "gemini-3-5-flash-zhang-veriharness-high-pairwise-s0403",
+    "title": "Spreadsheet artifact correctness with pairwise tournament",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "gemini-3-5-flash-zhang-veriharness-high-pairwise",
+    "alignment": "partial",
+    "mappingRationale": "Comparing and checking workbook outputs against workspace evidence measures a form of data validation. The score captures final workbook correctness rather than an independent measure of each verification decision.",
+    "studyId": "zhang-veriharness",
+    "citation": {
+      "locator": "Table 2 (SpreadsheetBench 2 column), Section 4 and Appendix D"
+    },
+    "method": "The single-rollout baseline averages the generated candidate pool. Each comparison workflow uses the same ten frozen rollouts per task from the named model. The benchmark recalculates the selected or newly produced workbook and compares cells to the reference.",
+    "criteria": "Use the benchmark's native workbook correctness score, reported on a 100-point scale. The verification workflow cannot access the grader or reference answers.",
+    "outcome": "measured",
+    "result": "The native SpreadsheetBench 2 score was 30.4 points on the paper's 100-point reporting scale. Across three verifier seeds, the score standard deviation was 0.7 points.",
+    "constraints": {
+      "Dataset": "321 SpreadsheetBench 2 tasks drawn from business spreadsheet scenarios.",
+      "Configuration": "High thinking. The named model generates the rollout pool and performs any model-based verification. Workflow: pairwise tournament."
+    },
+    "limitations": "Benchmark cell scores cover the correctness of the final artifacts from a shared generation pool. Verification and revision use more calls than the single-generation baseline."
+  },
+  {
+    "id": "gemini-3-5-flash-zhang-veriharness-high-llm-verifier-s0403",
+    "title": "Spreadsheet artifact correctness with LLM-as-a-Verifier selection",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "gemini-3-5-flash-zhang-veriharness-high-llm-verifier",
+    "alignment": "partial",
+    "mappingRationale": "Comparing and checking workbook outputs against workspace evidence measures a form of data validation. The score captures final workbook correctness rather than an independent measure of each verification decision.",
+    "studyId": "zhang-veriharness",
+    "citation": {
+      "locator": "Table 2 (SpreadsheetBench 2 column), Section 4 and Appendix D"
+    },
+    "method": "The single-rollout baseline averages the generated candidate pool. Each comparison workflow uses the same ten frozen rollouts per task from the named model. The benchmark recalculates the selected or newly produced workbook and compares cells to the reference.",
+    "criteria": "Use the benchmark's native workbook correctness score, reported on a 100-point scale. The verification workflow cannot access the grader or reference answers.",
+    "outcome": "measured",
+    "result": "The native SpreadsheetBench 2 score was 30.2 points on the paper's 100-point reporting scale. Across three verifier seeds, the score standard deviation was 0.5 points.",
+    "constraints": {
+      "Dataset": "321 SpreadsheetBench 2 tasks drawn from business spreadsheet scenarios.",
+      "Configuration": "High thinking. The named model generates the rollout pool and performs any model-based verification. Workflow: LLM-as-a-Verifier selection."
+    },
+    "limitations": "Benchmark cell scores cover the correctness of the final artifacts from a shared generation pool. Verification and revision use more calls than the single-generation baseline."
+  },
+  {
+    "id": "gemini-3-5-flash-zhang-veriharness-high-agentic-verifier-s0403",
+    "title": "Spreadsheet artifact correctness with agentic selection with environment access",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "gemini-3-5-flash-zhang-veriharness-high-agentic-verifier",
+    "alignment": "partial",
+    "mappingRationale": "Comparing and checking workbook outputs against workspace evidence measures a form of data validation. The score captures final workbook correctness rather than an independent measure of each verification decision.",
+    "studyId": "zhang-veriharness",
+    "citation": {
+      "locator": "Table 2 (SpreadsheetBench 2 column), Section 4 and Appendix D"
+    },
+    "method": "The single-rollout baseline averages the generated candidate pool. Each comparison workflow uses the same ten frozen rollouts per task from the named model. The benchmark recalculates the selected or newly produced workbook and compares cells to the reference.",
+    "criteria": "Use the benchmark's native workbook correctness score, reported on a 100-point scale. The verification workflow cannot access the grader or reference answers.",
+    "outcome": "measured",
+    "result": "The native SpreadsheetBench 2 score was 30.9 points on the paper's 100-point reporting scale. Across three verifier seeds, the score standard deviation was 1.1 points.",
+    "constraints": {
+      "Dataset": "321 SpreadsheetBench 2 tasks drawn from business spreadsheet scenarios.",
+      "Configuration": "High thinking. The named model generates the rollout pool and performs any model-based verification. Workflow: agentic selection with environment access."
+    },
+    "limitations": "Benchmark cell scores cover the correctness of the final artifacts from a shared generation pool. Verification and revision use more calls than the single-generation baseline."
+  },
+  {
+    "id": "gemini-3-5-flash-zhang-veriharness-high-evidence-select-s0403",
+    "title": "Spreadsheet artifact correctness with VeriHarness evidence-based selection",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "gemini-3-5-flash-zhang-veriharness-high-evidence-select",
+    "alignment": "partial",
+    "mappingRationale": "Comparing and checking workbook outputs against workspace evidence measures a form of data validation. The score captures final workbook correctness rather than an independent measure of each verification decision.",
+    "studyId": "zhang-veriharness",
+    "citation": {
+      "locator": "Table 2 (SpreadsheetBench 2 column), Section 4 and Appendix D"
+    },
+    "method": "The single-rollout baseline averages the generated candidate pool. Each comparison workflow uses the same ten frozen rollouts per task from the named model. The benchmark recalculates the selected or newly produced workbook and compares cells to the reference.",
+    "criteria": "Use the benchmark's native workbook correctness score, reported on a 100-point scale. The verification workflow cannot access the grader or reference answers.",
+    "outcome": "measured",
+    "result": "The native SpreadsheetBench 2 score was 31.5 points on the paper's 100-point reporting scale. Across three verifier seeds, the score standard deviation was 2.4 points.",
+    "constraints": {
+      "Dataset": "321 SpreadsheetBench 2 tasks drawn from business spreadsheet scenarios.",
+      "Configuration": "High thinking. The named model generates the rollout pool and performs any model-based verification. Workflow: VeriHarness evidence-based selection."
+    },
+    "limitations": "Benchmark cell scores cover the correctness of the final artifacts from a shared generation pool. Verification and revision use more calls than the single-generation baseline."
+  },
+  {
+    "id": "gemini-3-5-flash-zhang-veriharness-high-primary-cli-s0403",
+    "title": "Spreadsheet artifact correctness with VeriHarness selection hosted in Gemini CLI 0.46.0",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "gemini-3-5-flash-zhang-veriharness-high-primary-cli",
+    "alignment": "partial",
+    "mappingRationale": "Comparing and checking workbook outputs against workspace evidence measures a form of data validation. The score captures final workbook correctness rather than an independent measure of each verification decision.",
+    "studyId": "zhang-veriharness",
+    "citation": {
+      "locator": "Table 2 (SpreadsheetBench 2 column), Section 4 and Appendix D"
+    },
+    "method": "The single-rollout baseline averages the generated candidate pool. Each comparison workflow uses the same ten frozen rollouts per task from the named model. The benchmark recalculates the selected or newly produced workbook and compares cells to the reference.",
+    "criteria": "Use the benchmark's native workbook correctness score, reported on a 100-point scale. The verification workflow cannot access the grader or reference answers.",
+    "outcome": "measured",
+    "result": "The native SpreadsheetBench 2 score was 31.5 points on the paper's 100-point reporting scale. Across three verifier seeds, the score standard deviation was 1.0 points.",
+    "constraints": {
+      "Dataset": "321 SpreadsheetBench 2 tasks drawn from business spreadsheet scenarios.",
+      "Configuration": "High thinking. The named model generates the rollout pool and performs any model-based verification. Workflow: VeriHarness selection hosted in Gemini CLI 0.46.0."
+    },
+    "limitations": "Benchmark cell scores cover the correctness of the final artifacts from a shared generation pool. Verification and revision use more calls than the single-generation baseline."
+  },
+  {
+    "id": "gemini-3-5-flash-zhang-veriharness-high-codex-s0403",
+    "title": "Spreadsheet artifact correctness with VeriHarness selection hosted in Codex 0.149.1",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "gemini-3-5-flash-zhang-veriharness-high-codex",
+    "alignment": "partial",
+    "mappingRationale": "Comparing and checking workbook outputs against workspace evidence measures a form of data validation. The score captures final workbook correctness rather than an independent measure of each verification decision.",
+    "studyId": "zhang-veriharness",
+    "citation": {
+      "locator": "Table 2 (SpreadsheetBench 2 column), Section 4 and Appendix D"
+    },
+    "method": "The single-rollout baseline averages the generated candidate pool. Each comparison workflow uses the same ten frozen rollouts per task from the named model. The benchmark recalculates the selected or newly produced workbook and compares cells to the reference.",
+    "criteria": "Use the benchmark's native workbook correctness score, reported on a 100-point scale. The verification workflow cannot access the grader or reference answers.",
+    "outcome": "measured",
+    "result": "The native SpreadsheetBench 2 score was 30.5 points on the paper's 100-point reporting scale. Across three verifier seeds, the score standard deviation was 1.1 points.",
+    "constraints": {
+      "Dataset": "321 SpreadsheetBench 2 tasks drawn from business spreadsheet scenarios.",
+      "Configuration": "High thinking. The named model generates the rollout pool and performs any model-based verification. Workflow: VeriHarness selection hosted in Codex 0.149.1."
+    },
+    "limitations": "Benchmark cell scores cover the correctness of the final artifacts from a shared generation pool. Verification and revision use more calls than the single-generation baseline."
+  },
+  {
+    "id": "gemini-3-5-flash-zhang-veriharness-high-aggregation-s0403",
+    "title": "Spreadsheet artifact correctness with synthesizing a new workbook from the candidate pool",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "gemini-3-5-flash-zhang-veriharness-high-aggregation",
+    "alignment": "partial",
+    "mappingRationale": "Comparing and checking workbook outputs against workspace evidence measures a form of data validation. The score captures final workbook correctness rather than an independent measure of each verification decision.",
+    "studyId": "zhang-veriharness",
+    "citation": {
+      "locator": "Table 2 (SpreadsheetBench 2 column), Section 4 and Appendix D"
+    },
+    "method": "The single-rollout baseline averages the generated candidate pool. Each comparison workflow uses the same ten frozen rollouts per task from the named model. The benchmark recalculates the selected or newly produced workbook and compares cells to the reference.",
+    "criteria": "Use the benchmark's native workbook correctness score, reported on a 100-point scale. The verification workflow cannot access the grader or reference answers.",
+    "outcome": "measured",
+    "result": "The native SpreadsheetBench 2 score was 29.0 points on the paper's 100-point reporting scale. Across three verifier seeds, the score standard deviation was 1.2 points.",
+    "constraints": {
+      "Dataset": "321 SpreadsheetBench 2 tasks drawn from business spreadsheet scenarios.",
+      "Configuration": "High thinking. The named model generates the rollout pool and performs any model-based verification. Workflow: synthesizing a new workbook from the candidate pool."
+    },
+    "limitations": "Benchmark cell scores cover the correctness of the final artifacts from a shared generation pool. Verification and revision use more calls than the single-generation baseline."
+  },
+  {
+    "id": "gemini-3-5-flash-zhang-veriharness-high-agentic-revision-s0403",
+    "title": "Spreadsheet artifact correctness with agentic selection and revision with environment access",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "gemini-3-5-flash-zhang-veriharness-high-agentic-revision",
+    "alignment": "partial",
+    "mappingRationale": "Comparing and checking workbook outputs against workspace evidence measures a form of data validation. The score captures final workbook correctness rather than an independent measure of each verification decision.",
+    "studyId": "zhang-veriharness",
+    "citation": {
+      "locator": "Table 2 (SpreadsheetBench 2 column), Section 4 and Appendix D"
+    },
+    "method": "The single-rollout baseline averages the generated candidate pool. Each comparison workflow uses the same ten frozen rollouts per task from the named model. The benchmark recalculates the selected or newly produced workbook and compares cells to the reference.",
+    "criteria": "Use the benchmark's native workbook correctness score, reported on a 100-point scale. The verification workflow cannot access the grader or reference answers.",
+    "outcome": "measured",
+    "result": "The native SpreadsheetBench 2 score was 31.0 points on the paper's 100-point reporting scale. Across three verifier seeds, the score standard deviation was 1.0 points.",
+    "constraints": {
+      "Dataset": "321 SpreadsheetBench 2 tasks drawn from business spreadsheet scenarios.",
+      "Configuration": "High thinking. The named model generates the rollout pool and performs any model-based verification. Workflow: agentic selection and revision with environment access."
+    },
+    "limitations": "Benchmark cell scores cover the correctness of the final artifacts from a shared generation pool. Verification and revision use more calls than the single-generation baseline."
+  },
+  {
+    "id": "gemini-3-5-flash-zhang-veriharness-high-evidence-revision-s0403",
+    "title": "Spreadsheet artifact correctness with VeriHarness evidence-backed selection and revision",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "gemini-3-5-flash-zhang-veriharness-high-evidence-revision",
+    "alignment": "partial",
+    "mappingRationale": "Comparing and checking workbook outputs against workspace evidence measures a form of data validation. The score captures final workbook correctness rather than an independent measure of each verification decision.",
+    "studyId": "zhang-veriharness",
+    "citation": {
+      "locator": "Table 2 (SpreadsheetBench 2 column), Section 4 and Appendix D"
+    },
+    "method": "The single-rollout baseline averages the generated candidate pool. Each comparison workflow uses the same ten frozen rollouts per task from the named model. The benchmark recalculates the selected or newly produced workbook and compares cells to the reference.",
+    "criteria": "Use the benchmark's native workbook correctness score, reported on a 100-point scale. The verification workflow cannot access the grader or reference answers.",
+    "outcome": "measured",
+    "result": "The native SpreadsheetBench 2 score was 32.2 points on the paper's 100-point reporting scale. Across three verifier seeds, the score standard deviation was 0.6 points.",
+    "constraints": {
+      "Dataset": "321 SpreadsheetBench 2 tasks drawn from business spreadsheet scenarios.",
+      "Configuration": "High thinking. The named model generates the rollout pool and performs any model-based verification. Workflow: VeriHarness evidence-backed selection and revision."
+    },
+    "limitations": "Benchmark cell scores cover the correctness of the final artifacts from a shared generation pool. Verification and revision use more calls than the single-generation baseline."
+  },
+  {
+    "id": "claude-opus-4-8-zhang-veriharness-high-single-s0403",
+    "title": "Spreadsheet artifact correctness with single generation rollout",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "claude-opus-4-8-zhang-veriharness-high-single",
+    "alignment": "proxy",
+    "mappingRationale": "Comparing and checking workbook outputs against workspace evidence measures a form of data validation. The score captures final workbook correctness rather than an independent measure of each verification decision.",
+    "studyId": "zhang-veriharness",
+    "citation": {
+      "locator": "Table 2 (SpreadsheetBench 2 column), Section 4 and Appendix D"
+    },
+    "method": "The single-rollout baseline averages the generated candidate pool. Each comparison workflow uses the same ten frozen rollouts per task from the named model. The benchmark recalculates the selected or newly produced workbook and compares cells to the reference.",
+    "criteria": "Use the benchmark's native workbook correctness score, reported on a 100-point scale. The verification workflow cannot access the grader or reference answers.",
+    "outcome": "measured",
+    "result": "The native SpreadsheetBench 2 score was 30.1 points on the paper's 100-point reporting scale.",
+    "constraints": {
+      "Dataset": "321 SpreadsheetBench 2 tasks drawn from business spreadsheet scenarios.",
+      "Configuration": "High thinking. The named model generates the rollout pool and performs any model-based verification. Workflow: single generation rollout."
+    },
+    "limitations": "Benchmark cell scores cover the correctness of the final artifacts from a shared generation pool. Verification and revision use more calls than the single-generation baseline."
+  },
+  {
+    "id": "claude-opus-4-8-zhang-veriharness-high-majority-s0403",
+    "title": "Spreadsheet artifact correctness with majority-vote selection",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "claude-opus-4-8-zhang-veriharness-high-majority",
+    "alignment": "partial",
+    "mappingRationale": "Comparing and checking workbook outputs against workspace evidence measures a form of data validation. The score captures final workbook correctness rather than an independent measure of each verification decision.",
+    "studyId": "zhang-veriharness",
+    "citation": {
+      "locator": "Table 2 (SpreadsheetBench 2 column), Section 4 and Appendix D"
+    },
+    "method": "The single-rollout baseline averages the generated candidate pool. Each comparison workflow uses the same ten frozen rollouts per task from the named model. The benchmark recalculates the selected or newly produced workbook and compares cells to the reference.",
+    "criteria": "Use the benchmark's native workbook correctness score, reported on a 100-point scale. The verification workflow cannot access the grader or reference answers.",
+    "outcome": "measured",
+    "result": "The native SpreadsheetBench 2 score was 29.5 points on the paper's 100-point reporting scale. Across three verifier seeds, the score standard deviation was 0.5 points.",
+    "constraints": {
+      "Dataset": "321 SpreadsheetBench 2 tasks drawn from business spreadsheet scenarios.",
+      "Configuration": "High thinking. The named model generates the rollout pool and performs any model-based verification. Workflow: majority-vote selection."
+    },
+    "limitations": "Benchmark cell scores cover the correctness of the final artifacts from a shared generation pool. Verification and revision use more calls than the single-generation baseline."
+  },
+  {
+    "id": "claude-opus-4-8-zhang-veriharness-high-best-of-ten-s0403",
+    "title": "Spreadsheet artifact correctness with single judge selecting among ten rollouts",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "claude-opus-4-8-zhang-veriharness-high-best-of-ten",
+    "alignment": "partial",
+    "mappingRationale": "Comparing and checking workbook outputs against workspace evidence measures a form of data validation. The score captures final workbook correctness rather than an independent measure of each verification decision.",
+    "studyId": "zhang-veriharness",
+    "citation": {
+      "locator": "Table 2 (SpreadsheetBench 2 column), Section 4 and Appendix D"
+    },
+    "method": "The single-rollout baseline averages the generated candidate pool. Each comparison workflow uses the same ten frozen rollouts per task from the named model. The benchmark recalculates the selected or newly produced workbook and compares cells to the reference.",
+    "criteria": "Use the benchmark's native workbook correctness score, reported on a 100-point scale. The verification workflow cannot access the grader or reference answers.",
+    "outcome": "measured",
+    "result": "The native SpreadsheetBench 2 score was 30.5 points on the paper's 100-point reporting scale. Across three verifier seeds, the score standard deviation was 0.0 points.",
+    "constraints": {
+      "Dataset": "321 SpreadsheetBench 2 tasks drawn from business spreadsheet scenarios.",
+      "Configuration": "High thinking. The named model generates the rollout pool and performs any model-based verification. Workflow: single judge selecting among ten rollouts."
+    },
+    "limitations": "Benchmark cell scores cover the correctness of the final artifacts from a shared generation pool. Verification and revision use more calls than the single-generation baseline."
+  },
+  {
+    "id": "claude-opus-4-8-zhang-veriharness-high-pairwise-s0403",
+    "title": "Spreadsheet artifact correctness with pairwise tournament",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "claude-opus-4-8-zhang-veriharness-high-pairwise",
+    "alignment": "partial",
+    "mappingRationale": "Comparing and checking workbook outputs against workspace evidence measures a form of data validation. The score captures final workbook correctness rather than an independent measure of each verification decision.",
+    "studyId": "zhang-veriharness",
+    "citation": {
+      "locator": "Table 2 (SpreadsheetBench 2 column), Section 4 and Appendix D"
+    },
+    "method": "The single-rollout baseline averages the generated candidate pool. Each comparison workflow uses the same ten frozen rollouts per task from the named model. The benchmark recalculates the selected or newly produced workbook and compares cells to the reference.",
+    "criteria": "Use the benchmark's native workbook correctness score, reported on a 100-point scale. The verification workflow cannot access the grader or reference answers.",
+    "outcome": "measured",
+    "result": "The native SpreadsheetBench 2 score was 31.4 points on the paper's 100-point reporting scale. Across three verifier seeds, the score standard deviation was 0.7 points.",
+    "constraints": {
+      "Dataset": "321 SpreadsheetBench 2 tasks drawn from business spreadsheet scenarios.",
+      "Configuration": "High thinking. The named model generates the rollout pool and performs any model-based verification. Workflow: pairwise tournament."
+    },
+    "limitations": "Benchmark cell scores cover the correctness of the final artifacts from a shared generation pool. Verification and revision use more calls than the single-generation baseline."
+  },
+  {
+    "id": "claude-opus-4-8-zhang-veriharness-high-llm-verifier-s0403",
+    "title": "Spreadsheet artifact correctness with LLM-as-a-Verifier selection",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "claude-opus-4-8-zhang-veriharness-high-llm-verifier",
+    "alignment": "partial",
+    "mappingRationale": "Comparing and checking workbook outputs against workspace evidence measures a form of data validation. The score captures final workbook correctness rather than an independent measure of each verification decision.",
+    "studyId": "zhang-veriharness",
+    "citation": {
+      "locator": "Table 2 (SpreadsheetBench 2 column), Section 4 and Appendix D"
+    },
+    "method": "The single-rollout baseline averages the generated candidate pool. Each comparison workflow uses the same ten frozen rollouts per task from the named model. The benchmark recalculates the selected or newly produced workbook and compares cells to the reference.",
+    "criteria": "Use the benchmark's native workbook correctness score, reported on a 100-point scale. The verification workflow cannot access the grader or reference answers.",
+    "outcome": "measured",
+    "result": "The native SpreadsheetBench 2 score was 30.2 points on the paper's 100-point reporting scale. Across three verifier seeds, the score standard deviation was 0.3 points.",
+    "constraints": {
+      "Dataset": "321 SpreadsheetBench 2 tasks drawn from business spreadsheet scenarios.",
+      "Configuration": "High thinking. The named model generates the rollout pool and performs any model-based verification. Workflow: LLM-as-a-Verifier selection."
+    },
+    "limitations": "Benchmark cell scores cover the correctness of the final artifacts from a shared generation pool. Verification and revision use more calls than the single-generation baseline."
+  },
+  {
+    "id": "claude-opus-4-8-zhang-veriharness-high-agentic-verifier-s0403",
+    "title": "Spreadsheet artifact correctness with agentic selection with environment access",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "claude-opus-4-8-zhang-veriharness-high-agentic-verifier",
+    "alignment": "partial",
+    "mappingRationale": "Comparing and checking workbook outputs against workspace evidence measures a form of data validation. The score captures final workbook correctness rather than an independent measure of each verification decision.",
+    "studyId": "zhang-veriharness",
+    "citation": {
+      "locator": "Table 2 (SpreadsheetBench 2 column), Section 4 and Appendix D"
+    },
+    "method": "The single-rollout baseline averages the generated candidate pool. Each comparison workflow uses the same ten frozen rollouts per task from the named model. The benchmark recalculates the selected or newly produced workbook and compares cells to the reference.",
+    "criteria": "Use the benchmark's native workbook correctness score, reported on a 100-point scale. The verification workflow cannot access the grader or reference answers.",
+    "outcome": "measured",
+    "result": "The native SpreadsheetBench 2 score was 31.8 points on the paper's 100-point reporting scale. Across three verifier seeds, the score standard deviation was 0.8 points.",
+    "constraints": {
+      "Dataset": "321 SpreadsheetBench 2 tasks drawn from business spreadsheet scenarios.",
+      "Configuration": "High thinking. The named model generates the rollout pool and performs any model-based verification. Workflow: agentic selection with environment access."
+    },
+    "limitations": "Benchmark cell scores cover the correctness of the final artifacts from a shared generation pool. Verification and revision use more calls than the single-generation baseline."
+  },
+  {
+    "id": "claude-opus-4-8-zhang-veriharness-high-evidence-select-s0403",
+    "title": "Spreadsheet artifact correctness with VeriHarness evidence-based selection",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "claude-opus-4-8-zhang-veriharness-high-evidence-select",
+    "alignment": "partial",
+    "mappingRationale": "Comparing and checking workbook outputs against workspace evidence measures a form of data validation. The score captures final workbook correctness rather than an independent measure of each verification decision.",
+    "studyId": "zhang-veriharness",
+    "citation": {
+      "locator": "Table 2 (SpreadsheetBench 2 column), Section 4 and Appendix D"
+    },
+    "method": "The single-rollout baseline averages the generated candidate pool. Each comparison workflow uses the same ten frozen rollouts per task from the named model. The benchmark recalculates the selected or newly produced workbook and compares cells to the reference.",
+    "criteria": "Use the benchmark's native workbook correctness score, reported on a 100-point scale. The verification workflow cannot access the grader or reference answers.",
+    "outcome": "measured",
+    "result": "The native SpreadsheetBench 2 score was 33.4 points on the paper's 100-point reporting scale. Across three verifier seeds, the score standard deviation was 1.2 points.",
+    "constraints": {
+      "Dataset": "321 SpreadsheetBench 2 tasks drawn from business spreadsheet scenarios.",
+      "Configuration": "High thinking. The named model generates the rollout pool and performs any model-based verification. Workflow: VeriHarness evidence-based selection."
+    },
+    "limitations": "Benchmark cell scores cover the correctness of the final artifacts from a shared generation pool. Verification and revision use more calls than the single-generation baseline."
+  },
+  {
+    "id": "claude-opus-4-8-zhang-veriharness-high-primary-cli-s0403",
+    "title": "Spreadsheet artifact correctness with VeriHarness selection hosted in Claude Code 2.1.246",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "claude-opus-4-8-zhang-veriharness-high-primary-cli",
+    "alignment": "partial",
+    "mappingRationale": "Comparing and checking workbook outputs against workspace evidence measures a form of data validation. The score captures final workbook correctness rather than an independent measure of each verification decision.",
+    "studyId": "zhang-veriharness",
+    "citation": {
+      "locator": "Table 2 (SpreadsheetBench 2 column), Section 4 and Appendix D"
+    },
+    "method": "The single-rollout baseline averages the generated candidate pool. Each comparison workflow uses the same ten frozen rollouts per task from the named model. The benchmark recalculates the selected or newly produced workbook and compares cells to the reference.",
+    "criteria": "Use the benchmark's native workbook correctness score, reported on a 100-point scale. The verification workflow cannot access the grader or reference answers.",
+    "outcome": "measured",
+    "result": "The native SpreadsheetBench 2 score was 30.9 points on the paper's 100-point reporting scale. Across three verifier seeds, the score standard deviation was 1.0 points.",
+    "constraints": {
+      "Dataset": "321 SpreadsheetBench 2 tasks drawn from business spreadsheet scenarios.",
+      "Configuration": "High thinking. The named model generates the rollout pool and performs any model-based verification. Workflow: VeriHarness selection hosted in Claude Code 2.1.246."
+    },
+    "limitations": "Benchmark cell scores cover the correctness of the final artifacts from a shared generation pool. Verification and revision use more calls than the single-generation baseline."
+  },
+  {
+    "id": "claude-opus-4-8-zhang-veriharness-high-codex-s0403",
+    "title": "Spreadsheet artifact correctness with VeriHarness selection hosted in Codex 0.149.1",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "claude-opus-4-8-zhang-veriharness-high-codex",
+    "alignment": "partial",
+    "mappingRationale": "Comparing and checking workbook outputs against workspace evidence measures a form of data validation. The score captures final workbook correctness rather than an independent measure of each verification decision.",
+    "studyId": "zhang-veriharness",
+    "citation": {
+      "locator": "Table 2 (SpreadsheetBench 2 column), Section 4 and Appendix D"
+    },
+    "method": "The single-rollout baseline averages the generated candidate pool. Each comparison workflow uses the same ten frozen rollouts per task from the named model. The benchmark recalculates the selected or newly produced workbook and compares cells to the reference.",
+    "criteria": "Use the benchmark's native workbook correctness score, reported on a 100-point scale. The verification workflow cannot access the grader or reference answers.",
+    "outcome": "measured",
+    "result": "The native SpreadsheetBench 2 score was 33.1 points on the paper's 100-point reporting scale. Across three verifier seeds, the score standard deviation was 1.0 points.",
+    "constraints": {
+      "Dataset": "321 SpreadsheetBench 2 tasks drawn from business spreadsheet scenarios.",
+      "Configuration": "High thinking. The named model generates the rollout pool and performs any model-based verification. Workflow: VeriHarness selection hosted in Codex 0.149.1."
+    },
+    "limitations": "Benchmark cell scores cover the correctness of the final artifacts from a shared generation pool. Verification and revision use more calls than the single-generation baseline."
+  },
+  {
+    "id": "claude-opus-4-8-zhang-veriharness-high-aggregation-s0403",
+    "title": "Spreadsheet artifact correctness with synthesizing a new workbook from the candidate pool",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "claude-opus-4-8-zhang-veriharness-high-aggregation",
+    "alignment": "partial",
+    "mappingRationale": "Comparing and checking workbook outputs against workspace evidence measures a form of data validation. The score captures final workbook correctness rather than an independent measure of each verification decision.",
+    "studyId": "zhang-veriharness",
+    "citation": {
+      "locator": "Table 2 (SpreadsheetBench 2 column), Section 4 and Appendix D"
+    },
+    "method": "The single-rollout baseline averages the generated candidate pool. Each comparison workflow uses the same ten frozen rollouts per task from the named model. The benchmark recalculates the selected or newly produced workbook and compares cells to the reference.",
+    "criteria": "Use the benchmark's native workbook correctness score, reported on a 100-point scale. The verification workflow cannot access the grader or reference answers.",
+    "outcome": "measured",
+    "result": "The native SpreadsheetBench 2 score was 31.6 points on the paper's 100-point reporting scale. Across three verifier seeds, the score standard deviation was 1.0 points.",
+    "constraints": {
+      "Dataset": "321 SpreadsheetBench 2 tasks drawn from business spreadsheet scenarios.",
+      "Configuration": "High thinking. The named model generates the rollout pool and performs any model-based verification. Workflow: synthesizing a new workbook from the candidate pool."
+    },
+    "limitations": "Benchmark cell scores cover the correctness of the final artifacts from a shared generation pool. Verification and revision use more calls than the single-generation baseline."
+  },
+  {
+    "id": "claude-opus-4-8-zhang-veriharness-high-agentic-revision-s0403",
+    "title": "Spreadsheet artifact correctness with agentic selection and revision with environment access",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "claude-opus-4-8-zhang-veriharness-high-agentic-revision",
+    "alignment": "partial",
+    "mappingRationale": "Comparing and checking workbook outputs against workspace evidence measures a form of data validation. The score captures final workbook correctness rather than an independent measure of each verification decision.",
+    "studyId": "zhang-veriharness",
+    "citation": {
+      "locator": "Table 2 (SpreadsheetBench 2 column), Section 4 and Appendix D"
+    },
+    "method": "The single-rollout baseline averages the generated candidate pool. Each comparison workflow uses the same ten frozen rollouts per task from the named model. The benchmark recalculates the selected or newly produced workbook and compares cells to the reference.",
+    "criteria": "Use the benchmark's native workbook correctness score, reported on a 100-point scale. The verification workflow cannot access the grader or reference answers.",
+    "outcome": "measured",
+    "result": "The native SpreadsheetBench 2 score was 32.0 points on the paper's 100-point reporting scale. Across three verifier seeds, the score standard deviation was 1.0 points.",
+    "constraints": {
+      "Dataset": "321 SpreadsheetBench 2 tasks drawn from business spreadsheet scenarios.",
+      "Configuration": "High thinking. The named model generates the rollout pool and performs any model-based verification. Workflow: agentic selection and revision with environment access."
+    },
+    "limitations": "Benchmark cell scores cover the correctness of the final artifacts from a shared generation pool. Verification and revision use more calls than the single-generation baseline."
+  },
+  {
+    "id": "claude-opus-4-8-zhang-veriharness-high-evidence-revision-s0403",
+    "title": "Spreadsheet artifact correctness with VeriHarness evidence-backed selection and revision",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "claude-opus-4-8-zhang-veriharness-high-evidence-revision",
+    "alignment": "partial",
+    "mappingRationale": "Comparing and checking workbook outputs against workspace evidence measures a form of data validation. The score captures final workbook correctness rather than an independent measure of each verification decision.",
+    "studyId": "zhang-veriharness",
+    "citation": {
+      "locator": "Table 2 (SpreadsheetBench 2 column), Section 4 and Appendix D"
+    },
+    "method": "The single-rollout baseline averages the generated candidate pool. Each comparison workflow uses the same ten frozen rollouts per task from the named model. The benchmark recalculates the selected or newly produced workbook and compares cells to the reference.",
+    "criteria": "Use the benchmark's native workbook correctness score, reported on a 100-point scale. The verification workflow cannot access the grader or reference answers.",
+    "outcome": "measured",
+    "result": "The native SpreadsheetBench 2 score was 34.3 points on the paper's 100-point reporting scale. Across three verifier seeds, the score standard deviation was 0.2 points.",
+    "constraints": {
+      "Dataset": "321 SpreadsheetBench 2 tasks drawn from business spreadsheet scenarios.",
+      "Configuration": "High thinking. The named model generates the rollout pool and performs any model-based verification. Workflow: VeriHarness evidence-backed selection and revision."
+    },
+    "limitations": "Benchmark cell scores cover the correctness of the final artifacts from a shared generation pool. Verification and revision use more calls than the single-generation baseline."
+  },
+  {
+    "id": "gemini-2-5-pro-zhao-misguidance-reasoning-docstring-s0616",
+    "title": "Java defect detection with model-generated docstring only (reasoning)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0616",
+    "variantId": "gemini-2-5-pro-zhao-misguidance-reasoning-docstring",
+    "alignment": "partial",
+    "mappingRationale": "Generating executable tests that distinguish expected from defective behavior exercises the behavioral component of black-box software testing. Some conditions expose the implementation.",
+    "studyId": "zhao-unit-test-misguidance",
+    "citation": {
+      "locator": "Table 7, Section 4.1, and Section 2.2 for the benchmark size"
+    },
+    "method": "The model generated Java unit tests for an assigned prompt condition. Each test was executed on both the historically buggy code and its fixed counterpart.",
+    "criteria": "An effective test passes on the fixed version and fails on the buggy version. A misguided test passes on the buggy version and fails on the fixed version. Each result counts focal methods with at least one test of the indicated type.",
+    "outcome": "measured",
+    "result": "At least one effective test was generated for 86/318 focal methods. At least one misguided test was generated for 53/318 focal methods.",
+    "constraints": {
+      "Dataset": "318 focal methods covering 233 Defects4J defects from 17 Java projects.",
+      "Configuration": "Reasoning configuration as classified by the authors. Input provided model-generated docstring only. Generation temperature was set to zero where supported. Exact model snapshots and remaining decoding parameters are undisclosed."
+    },
+    "limitations": "Only previously observed Java defects with known fixed counterparts were tested. A method can have both effective and misguided tests. These categories do not partition the benchmark."
+  },
+  {
+    "id": "gemini-2-5-pro-zhao-misguidance-reasoning-buggy-code-s0616",
+    "title": "Java defect detection with buggy implementation only (reasoning)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0616",
+    "variantId": "gemini-2-5-pro-zhao-misguidance-reasoning-buggy-code",
+    "alignment": "partial",
+    "mappingRationale": "Generating executable tests that distinguish expected from defective behavior exercises the behavioral component of black-box software testing. Some conditions expose the implementation.",
+    "studyId": "zhao-unit-test-misguidance",
+    "citation": {
+      "locator": "Table 7, Section 4.1, and Section 2.2 for the benchmark size"
+    },
+    "method": "The model generated Java unit tests for an assigned prompt condition. Each test was executed on both the historically buggy code and its fixed counterpart.",
+    "criteria": "An effective test passes on the fixed version and fails on the buggy version. A misguided test passes on the buggy version and fails on the fixed version. Each result counts focal methods with at least one test of the indicated type.",
+    "outcome": "measured",
+    "result": "At least one effective test was generated for 45/318 focal methods. At least one misguided test was generated for 89/318 focal methods.",
+    "constraints": {
+      "Dataset": "318 focal methods covering 233 Defects4J defects from 17 Java projects.",
+      "Configuration": "Reasoning configuration as classified by the authors. Input provided buggy implementation only. Generation temperature was set to zero where supported. Exact model snapshots and remaining decoding parameters are undisclosed."
+    },
+    "limitations": "Only previously observed Java defects with known fixed counterparts were tested. A method can have both effective and misguided tests. These categories do not partition the benchmark."
+  },
+  {
+    "id": "gemini-2-5-pro-zhao-misguidance-reasoning-context-only-s0616",
+    "title": "Java defect detection with method context with neither implementation nor docstring (reasoning)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0616",
+    "variantId": "gemini-2-5-pro-zhao-misguidance-reasoning-context-only",
+    "alignment": "partial",
+    "mappingRationale": "Generating executable tests that distinguish expected from defective behavior exercises the behavioral component of black-box software testing. Some conditions expose the implementation.",
+    "studyId": "zhao-unit-test-misguidance",
+    "citation": {
+      "locator": "Table 7, Section 4.1, and Section 2.2 for the benchmark size"
+    },
+    "method": "The model generated Java unit tests for an assigned prompt condition. Each test was executed on both the historically buggy code and its fixed counterpart.",
+    "criteria": "An effective test passes on the fixed version and fails on the buggy version. A misguided test passes on the buggy version and fails on the fixed version. Each result counts focal methods with at least one test of the indicated type.",
+    "outcome": "measured",
+    "result": "At least one effective test was generated for 80/318 focal methods. At least one misguided test was generated for 27/318 focal methods.",
+    "constraints": {
+      "Dataset": "318 focal methods covering 233 Defects4J defects from 17 Java projects.",
+      "Configuration": "Reasoning configuration as classified by the authors. Input provided method context with neither implementation nor docstring. Generation temperature was set to zero where supported. Exact model snapshots and remaining decoding parameters are undisclosed."
+    },
+    "limitations": "Only previously observed Java defects with known fixed counterparts were tested. A method can have both effective and misguided tests. These categories do not partition the benchmark."
+  },
+  {
+    "id": "gemini-2-5-pro-zhao-misguidance-reasoning-docstring-code-s0616",
+    "title": "Java defect detection with buggy implementation and model-generated docstring (reasoning)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0616",
+    "variantId": "gemini-2-5-pro-zhao-misguidance-reasoning-docstring-code",
+    "alignment": "partial",
+    "mappingRationale": "Generating executable tests that distinguish expected from defective behavior exercises the behavioral component of black-box software testing. Some conditions expose the implementation.",
+    "studyId": "zhao-unit-test-misguidance",
+    "citation": {
+      "locator": "Table 7, Section 4.1, and Section 2.2 for the benchmark size"
+    },
+    "method": "The model generated Java unit tests for an assigned prompt condition. Each test was executed on both the historically buggy code and its fixed counterpart.",
+    "criteria": "An effective test passes on the fixed version and fails on the buggy version. A misguided test passes on the buggy version and fails on the fixed version. Each result counts focal methods with at least one test of the indicated type.",
+    "outcome": "measured",
+    "result": "At least one effective test was generated for 42/318 focal methods. At least one misguided test was generated for 85/318 focal methods.",
+    "constraints": {
+      "Dataset": "318 focal methods covering 233 Defects4J defects from 17 Java projects.",
+      "Configuration": "Reasoning configuration as classified by the authors. Input provided buggy implementation and model-generated docstring. Generation temperature was set to zero where supported. Exact model snapshots and remaining decoding parameters are undisclosed."
+    },
+    "limitations": "Only previously observed Java defects with known fixed counterparts were tested. A method can have both effective and misguided tests. These categories do not partition the benchmark."
+  },
+  {
+    "id": "gemini-2-5-flash-zhao-misguidance-non-reasoning-docstring-s0616",
+    "title": "Java defect detection with model-generated docstring only (non-reasoning)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0616",
+    "variantId": "gemini-2-5-flash-zhao-misguidance-non-reasoning-docstring",
+    "alignment": "partial",
+    "mappingRationale": "Generating executable tests that distinguish expected from defective behavior exercises the behavioral component of black-box software testing. Some conditions expose the implementation.",
+    "studyId": "zhao-unit-test-misguidance",
+    "citation": {
+      "locator": "Table 7, Section 4.1, and Section 2.2 for the benchmark size"
+    },
+    "method": "The model generated Java unit tests for an assigned prompt condition. Each test was executed on both the historically buggy code and its fixed counterpart.",
+    "criteria": "An effective test passes on the fixed version and fails on the buggy version. A misguided test passes on the buggy version and fails on the fixed version. Each result counts focal methods with at least one test of the indicated type.",
+    "outcome": "measured",
+    "result": "At least one effective test was generated for 74/318 focal methods. At least one misguided test was generated for 47/318 focal methods.",
+    "constraints": {
+      "Dataset": "318 focal methods covering 233 Defects4J defects from 17 Java projects.",
+      "Configuration": "Non-reasoning configuration as classified by the authors. Input provided model-generated docstring only. Generation temperature was set to zero where supported. Exact model snapshots and remaining decoding parameters are undisclosed."
+    },
+    "limitations": "Only previously observed Java defects with known fixed counterparts were tested. A method can have both effective and misguided tests. These categories do not partition the benchmark."
+  },
+  {
+    "id": "gemini-2-5-flash-zhao-misguidance-non-reasoning-buggy-code-s0616",
+    "title": "Java defect detection with buggy implementation only (non-reasoning)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0616",
+    "variantId": "gemini-2-5-flash-zhao-misguidance-non-reasoning-buggy-code",
+    "alignment": "partial",
+    "mappingRationale": "Generating executable tests that distinguish expected from defective behavior exercises the behavioral component of black-box software testing. Some conditions expose the implementation.",
+    "studyId": "zhao-unit-test-misguidance",
+    "citation": {
+      "locator": "Table 7, Section 4.1, and Section 2.2 for the benchmark size"
+    },
+    "method": "The model generated Java unit tests for an assigned prompt condition. Each test was executed on both the historically buggy code and its fixed counterpart.",
+    "criteria": "An effective test passes on the fixed version and fails on the buggy version. A misguided test passes on the buggy version and fails on the fixed version. Each result counts focal methods with at least one test of the indicated type.",
+    "outcome": "measured",
+    "result": "At least one effective test was generated for 51/318 focal methods. At least one misguided test was generated for 44/318 focal methods.",
+    "constraints": {
+      "Dataset": "318 focal methods covering 233 Defects4J defects from 17 Java projects.",
+      "Configuration": "Non-reasoning configuration as classified by the authors. Input provided buggy implementation only. Generation temperature was set to zero where supported. Exact model snapshots and remaining decoding parameters are undisclosed."
+    },
+    "limitations": "Only previously observed Java defects with known fixed counterparts were tested. A method can have both effective and misguided tests. These categories do not partition the benchmark."
+  },
+  {
+    "id": "gemini-2-5-flash-zhao-misguidance-non-reasoning-context-only-s0616",
+    "title": "Java defect detection with method context with neither implementation nor docstring (non-reasoning)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0616",
+    "variantId": "gemini-2-5-flash-zhao-misguidance-non-reasoning-context-only",
+    "alignment": "partial",
+    "mappingRationale": "Generating executable tests that distinguish expected from defective behavior exercises the behavioral component of black-box software testing. Some conditions expose the implementation.",
+    "studyId": "zhao-unit-test-misguidance",
+    "citation": {
+      "locator": "Table 7, Section 4.1, and Section 2.2 for the benchmark size"
+    },
+    "method": "The model generated Java unit tests for an assigned prompt condition. Each test was executed on both the historically buggy code and its fixed counterpart.",
+    "criteria": "An effective test passes on the fixed version and fails on the buggy version. A misguided test passes on the buggy version and fails on the fixed version. Each result counts focal methods with at least one test of the indicated type.",
+    "outcome": "measured",
+    "result": "At least one effective test was generated for 50/318 focal methods. At least one misguided test was generated for 21/318 focal methods.",
+    "constraints": {
+      "Dataset": "318 focal methods covering 233 Defects4J defects from 17 Java projects.",
+      "Configuration": "Non-reasoning configuration as classified by the authors. Input provided method context with neither implementation nor docstring. Generation temperature was set to zero where supported. Exact model snapshots and remaining decoding parameters are undisclosed."
+    },
+    "limitations": "Only previously observed Java defects with known fixed counterparts were tested. A method can have both effective and misguided tests. These categories do not partition the benchmark."
+  },
+  {
+    "id": "gemini-2-5-flash-zhao-misguidance-non-reasoning-docstring-code-s0616",
+    "title": "Java defect detection with buggy implementation and model-generated docstring (non-reasoning)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0616",
+    "variantId": "gemini-2-5-flash-zhao-misguidance-non-reasoning-docstring-code",
+    "alignment": "partial",
+    "mappingRationale": "Generating executable tests that distinguish expected from defective behavior exercises the behavioral component of black-box software testing. Some conditions expose the implementation.",
+    "studyId": "zhao-unit-test-misguidance",
+    "citation": {
+      "locator": "Table 7, Section 4.1, and Section 2.2 for the benchmark size"
+    },
+    "method": "The model generated Java unit tests for an assigned prompt condition. Each test was executed on both the historically buggy code and its fixed counterpart.",
+    "criteria": "An effective test passes on the fixed version and fails on the buggy version. A misguided test passes on the buggy version and fails on the fixed version. Each result counts focal methods with at least one test of the indicated type.",
+    "outcome": "measured",
+    "result": "At least one effective test was generated for 59/318 focal methods. At least one misguided test was generated for 49/318 focal methods.",
+    "constraints": {
+      "Dataset": "318 focal methods covering 233 Defects4J defects from 17 Java projects.",
+      "Configuration": "Non-reasoning configuration as classified by the authors. Input provided buggy implementation and model-generated docstring. Generation temperature was set to zero where supported. Exact model snapshots and remaining decoding parameters are undisclosed."
+    },
+    "limitations": "Only previously observed Java defects with known fixed counterparts were tested. A method can have both effective and misguided tests. These categories do not partition the benchmark."
+  },
+  {
+    "id": "gemini-2-5-flash-zhao-misguidance-reasoning-docstring-s0616",
+    "title": "Java defect detection with model-generated docstring only (reasoning)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0616",
+    "variantId": "gemini-2-5-flash-zhao-misguidance-reasoning-docstring",
+    "alignment": "partial",
+    "mappingRationale": "Generating executable tests that distinguish expected from defective behavior exercises the behavioral component of black-box software testing. Some conditions expose the implementation.",
+    "studyId": "zhao-unit-test-misguidance",
+    "citation": {
+      "locator": "Table 7, Section 4.1, and Section 2.2 for the benchmark size"
+    },
+    "method": "The model generated Java unit tests for an assigned prompt condition. Each test was executed on both the historically buggy code and its fixed counterpart.",
+    "criteria": "An effective test passes on the fixed version and fails on the buggy version. A misguided test passes on the buggy version and fails on the fixed version. Each result counts focal methods with at least one test of the indicated type.",
+    "outcome": "measured",
+    "result": "At least one effective test was generated for 57/318 focal methods. At least one misguided test was generated for 54/318 focal methods.",
+    "constraints": {
+      "Dataset": "318 focal methods covering 233 Defects4J defects from 17 Java projects.",
+      "Configuration": "Reasoning configuration as classified by the authors. Input provided model-generated docstring only. Generation temperature was set to zero where supported. Exact model snapshots and remaining decoding parameters are undisclosed."
+    },
+    "limitations": "Only previously observed Java defects with known fixed counterparts were tested. A method can have both effective and misguided tests. These categories do not partition the benchmark."
+  },
+  {
+    "id": "gemini-2-5-flash-zhao-misguidance-reasoning-buggy-code-s0616",
+    "title": "Java defect detection with buggy implementation only (reasoning)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0616",
+    "variantId": "gemini-2-5-flash-zhao-misguidance-reasoning-buggy-code",
+    "alignment": "partial",
+    "mappingRationale": "Generating executable tests that distinguish expected from defective behavior exercises the behavioral component of black-box software testing. Some conditions expose the implementation.",
+    "studyId": "zhao-unit-test-misguidance",
+    "citation": {
+      "locator": "Table 7, Section 4.1, and Section 2.2 for the benchmark size"
+    },
+    "method": "The model generated Java unit tests for an assigned prompt condition. Each test was executed on both the historically buggy code and its fixed counterpart.",
+    "criteria": "An effective test passes on the fixed version and fails on the buggy version. A misguided test passes on the buggy version and fails on the fixed version. Each result counts focal methods with at least one test of the indicated type.",
+    "outcome": "measured",
+    "result": "At least one effective test was generated for 38/318 focal methods. At least one misguided test was generated for 64/318 focal methods.",
+    "constraints": {
+      "Dataset": "318 focal methods covering 233 Defects4J defects from 17 Java projects.",
+      "Configuration": "Reasoning configuration as classified by the authors. Input provided buggy implementation only. Generation temperature was set to zero where supported. Exact model snapshots and remaining decoding parameters are undisclosed."
+    },
+    "limitations": "Only previously observed Java defects with known fixed counterparts were tested. A method can have both effective and misguided tests. These categories do not partition the benchmark."
+  },
+  {
+    "id": "gemini-2-5-flash-zhao-misguidance-reasoning-context-only-s0616",
+    "title": "Java defect detection with method context with neither implementation nor docstring (reasoning)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0616",
+    "variantId": "gemini-2-5-flash-zhao-misguidance-reasoning-context-only",
+    "alignment": "partial",
+    "mappingRationale": "Generating executable tests that distinguish expected from defective behavior exercises the behavioral component of black-box software testing. Some conditions expose the implementation.",
+    "studyId": "zhao-unit-test-misguidance",
+    "citation": {
+      "locator": "Table 7, Section 4.1, and Section 2.2 for the benchmark size"
+    },
+    "method": "The model generated Java unit tests for an assigned prompt condition. Each test was executed on both the historically buggy code and its fixed counterpart.",
+    "criteria": "An effective test passes on the fixed version and fails on the buggy version. A misguided test passes on the buggy version and fails on the fixed version. Each result counts focal methods with at least one test of the indicated type.",
+    "outcome": "measured",
+    "result": "At least one effective test was generated for 48/318 focal methods. At least one misguided test was generated for 34/318 focal methods.",
+    "constraints": {
+      "Dataset": "318 focal methods covering 233 Defects4J defects from 17 Java projects.",
+      "Configuration": "Reasoning configuration as classified by the authors. Input provided method context with neither implementation nor docstring. Generation temperature was set to zero where supported. Exact model snapshots and remaining decoding parameters are undisclosed."
+    },
+    "limitations": "Only previously observed Java defects with known fixed counterparts were tested. A method can have both effective and misguided tests. These categories do not partition the benchmark."
+  },
+  {
+    "id": "gemini-2-5-flash-zhao-misguidance-reasoning-docstring-code-s0616",
+    "title": "Java defect detection with buggy implementation and model-generated docstring (reasoning)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0616",
+    "variantId": "gemini-2-5-flash-zhao-misguidance-reasoning-docstring-code",
+    "alignment": "partial",
+    "mappingRationale": "Generating executable tests that distinguish expected from defective behavior exercises the behavioral component of black-box software testing. Some conditions expose the implementation.",
+    "studyId": "zhao-unit-test-misguidance",
+    "citation": {
+      "locator": "Table 7, Section 4.1, and Section 2.2 for the benchmark size"
+    },
+    "method": "The model generated Java unit tests for an assigned prompt condition. Each test was executed on both the historically buggy code and its fixed counterpart.",
+    "criteria": "An effective test passes on the fixed version and fails on the buggy version. A misguided test passes on the buggy version and fails on the fixed version. Each result counts focal methods with at least one test of the indicated type.",
+    "outcome": "measured",
+    "result": "At least one effective test was generated for 33/318 focal methods. At least one misguided test was generated for 65/318 focal methods.",
+    "constraints": {
+      "Dataset": "318 focal methods covering 233 Defects4J defects from 17 Java projects.",
+      "Configuration": "Reasoning configuration as classified by the authors. Input provided buggy implementation and model-generated docstring. Generation temperature was set to zero where supported. Exact model snapshots and remaining decoding parameters are undisclosed."
+    },
+    "limitations": "Only previously observed Java defects with known fixed counterparts were tested. A method can have both effective and misguided tests. These categories do not partition the benchmark."
+  },
+  {
+    "id": "claude-sonnet-4-zhao-misguidance-non-reasoning-docstring-s0616",
+    "title": "Java defect detection with model-generated docstring only (non-reasoning)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0616",
+    "variantId": "claude-sonnet-4-zhao-misguidance-non-reasoning-docstring",
+    "alignment": "partial",
+    "mappingRationale": "Generating executable tests that distinguish expected from defective behavior exercises the behavioral component of black-box software testing. Some conditions expose the implementation.",
+    "studyId": "zhao-unit-test-misguidance",
+    "citation": {
+      "locator": "Table 7, Section 4.1, and Section 2.2 for the benchmark size"
+    },
+    "method": "The model generated Java unit tests for an assigned prompt condition. Each test was executed on both the historically buggy code and its fixed counterpart.",
+    "criteria": "An effective test passes on the fixed version and fails on the buggy version. A misguided test passes on the buggy version and fails on the fixed version. Each result counts focal methods with at least one test of the indicated type.",
+    "outcome": "measured",
+    "result": "At least one effective test was generated for 85/318 focal methods. At least one misguided test was generated for 52/318 focal methods.",
+    "constraints": {
+      "Dataset": "318 focal methods covering 233 Defects4J defects from 17 Java projects.",
+      "Configuration": "Non-reasoning configuration as classified by the authors. Input provided model-generated docstring only. Generation temperature was set to zero where supported. Exact model snapshots and remaining decoding parameters are undisclosed."
+    },
+    "limitations": "Only previously observed Java defects with known fixed counterparts were tested. A method can have both effective and misguided tests. These categories do not partition the benchmark."
+  },
+  {
+    "id": "claude-sonnet-4-zhao-misguidance-non-reasoning-buggy-code-s0616",
+    "title": "Java defect detection with buggy implementation only (non-reasoning)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0616",
+    "variantId": "claude-sonnet-4-zhao-misguidance-non-reasoning-buggy-code",
+    "alignment": "partial",
+    "mappingRationale": "Generating executable tests that distinguish expected from defective behavior exercises the behavioral component of black-box software testing. Some conditions expose the implementation.",
+    "studyId": "zhao-unit-test-misguidance",
+    "citation": {
+      "locator": "Table 7, Section 4.1, and Section 2.2 for the benchmark size"
+    },
+    "method": "The model generated Java unit tests for an assigned prompt condition. Each test was executed on both the historically buggy code and its fixed counterpart.",
+    "criteria": "An effective test passes on the fixed version and fails on the buggy version. A misguided test passes on the buggy version and fails on the fixed version. Each result counts focal methods with at least one test of the indicated type.",
+    "outcome": "measured",
+    "result": "At least one effective test was generated for 41/318 focal methods. At least one misguided test was generated for 59/318 focal methods.",
+    "constraints": {
+      "Dataset": "318 focal methods covering 233 Defects4J defects from 17 Java projects.",
+      "Configuration": "Non-reasoning configuration as classified by the authors. Input provided buggy implementation only. Generation temperature was set to zero where supported. Exact model snapshots and remaining decoding parameters are undisclosed."
+    },
+    "limitations": "Only previously observed Java defects with known fixed counterparts were tested. A method can have both effective and misguided tests. These categories do not partition the benchmark."
+  },
+  {
+    "id": "claude-sonnet-4-zhao-misguidance-non-reasoning-context-only-s0616",
+    "title": "Java defect detection with method context with neither implementation nor docstring (non-reasoning)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0616",
+    "variantId": "claude-sonnet-4-zhao-misguidance-non-reasoning-context-only",
+    "alignment": "partial",
+    "mappingRationale": "Generating executable tests that distinguish expected from defective behavior exercises the behavioral component of black-box software testing. Some conditions expose the implementation.",
+    "studyId": "zhao-unit-test-misguidance",
+    "citation": {
+      "locator": "Table 7, Section 4.1, and Section 2.2 for the benchmark size"
+    },
+    "method": "The model generated Java unit tests for an assigned prompt condition. Each test was executed on both the historically buggy code and its fixed counterpart.",
+    "criteria": "An effective test passes on the fixed version and fails on the buggy version. A misguided test passes on the buggy version and fails on the fixed version. Each result counts focal methods with at least one test of the indicated type.",
+    "outcome": "measured",
+    "result": "At least one effective test was generated for 58/318 focal methods. At least one misguided test was generated for 26/318 focal methods.",
+    "constraints": {
+      "Dataset": "318 focal methods covering 233 Defects4J defects from 17 Java projects.",
+      "Configuration": "Non-reasoning configuration as classified by the authors. Input provided method context with neither implementation nor docstring. Generation temperature was set to zero where supported. Exact model snapshots and remaining decoding parameters are undisclosed."
+    },
+    "limitations": "Only previously observed Java defects with known fixed counterparts were tested. A method can have both effective and misguided tests. These categories do not partition the benchmark."
+  },
+  {
+    "id": "claude-sonnet-4-zhao-misguidance-non-reasoning-docstring-code-s0616",
+    "title": "Java defect detection with buggy implementation and model-generated docstring (non-reasoning)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0616",
+    "variantId": "claude-sonnet-4-zhao-misguidance-non-reasoning-docstring-code",
+    "alignment": "partial",
+    "mappingRationale": "Generating executable tests that distinguish expected from defective behavior exercises the behavioral component of black-box software testing. Some conditions expose the implementation.",
+    "studyId": "zhao-unit-test-misguidance",
+    "citation": {
+      "locator": "Table 7, Section 4.1, and Section 2.2 for the benchmark size"
+    },
+    "method": "The model generated Java unit tests for an assigned prompt condition. Each test was executed on both the historically buggy code and its fixed counterpart.",
+    "criteria": "An effective test passes on the fixed version and fails on the buggy version. A misguided test passes on the buggy version and fails on the fixed version. Each result counts focal methods with at least one test of the indicated type.",
+    "outcome": "measured",
+    "result": "At least one effective test was generated for 59/318 focal methods. At least one misguided test was generated for 59/318 focal methods.",
+    "constraints": {
+      "Dataset": "318 focal methods covering 233 Defects4J defects from 17 Java projects.",
+      "Configuration": "Non-reasoning configuration as classified by the authors. Input provided buggy implementation and model-generated docstring. Generation temperature was set to zero where supported. Exact model snapshots and remaining decoding parameters are undisclosed."
+    },
+    "limitations": "Only previously observed Java defects with known fixed counterparts were tested. A method can have both effective and misguided tests. These categories do not partition the benchmark."
+  },
+  {
+    "id": "claude-sonnet-4-zhao-misguidance-reasoning-docstring-s0616",
+    "title": "Java defect detection with model-generated docstring only (reasoning)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0616",
+    "variantId": "claude-sonnet-4-zhao-misguidance-reasoning-docstring",
+    "alignment": "partial",
+    "mappingRationale": "Generating executable tests that distinguish expected from defective behavior exercises the behavioral component of black-box software testing. Some conditions expose the implementation.",
+    "studyId": "zhao-unit-test-misguidance",
+    "citation": {
+      "locator": "Table 7, Section 4.1, and Section 2.2 for the benchmark size"
+    },
+    "method": "The model generated Java unit tests for an assigned prompt condition. Each test was executed on both the historically buggy code and its fixed counterpart.",
+    "criteria": "An effective test passes on the fixed version and fails on the buggy version. A misguided test passes on the buggy version and fails on the fixed version. Each result counts focal methods with at least one test of the indicated type.",
+    "outcome": "measured",
+    "result": "At least one effective test was generated for 83/318 focal methods. At least one misguided test was generated for 49/318 focal methods.",
+    "constraints": {
+      "Dataset": "318 focal methods covering 233 Defects4J defects from 17 Java projects.",
+      "Configuration": "Reasoning configuration as classified by the authors. Input provided model-generated docstring only. Generation temperature was set to zero where supported. Exact model snapshots and remaining decoding parameters are undisclosed."
+    },
+    "limitations": "Only previously observed Java defects with known fixed counterparts were tested. A method can have both effective and misguided tests. These categories do not partition the benchmark."
+  },
+  {
+    "id": "claude-sonnet-4-zhao-misguidance-reasoning-buggy-code-s0616",
+    "title": "Java defect detection with buggy implementation only (reasoning)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0616",
+    "variantId": "claude-sonnet-4-zhao-misguidance-reasoning-buggy-code",
+    "alignment": "partial",
+    "mappingRationale": "Generating executable tests that distinguish expected from defective behavior exercises the behavioral component of black-box software testing. Some conditions expose the implementation.",
+    "studyId": "zhao-unit-test-misguidance",
+    "citation": {
+      "locator": "Table 7, Section 4.1, and Section 2.2 for the benchmark size"
+    },
+    "method": "The model generated Java unit tests for an assigned prompt condition. Each test was executed on both the historically buggy code and its fixed counterpart.",
+    "criteria": "An effective test passes on the fixed version and fails on the buggy version. A misguided test passes on the buggy version and fails on the fixed version. Each result counts focal methods with at least one test of the indicated type.",
+    "outcome": "measured",
+    "result": "At least one effective test was generated for 42/318 focal methods. At least one misguided test was generated for 63/318 focal methods.",
+    "constraints": {
+      "Dataset": "318 focal methods covering 233 Defects4J defects from 17 Java projects.",
+      "Configuration": "Reasoning configuration as classified by the authors. Input provided buggy implementation only. Generation temperature was set to zero where supported. Exact model snapshots and remaining decoding parameters are undisclosed."
+    },
+    "limitations": "Only previously observed Java defects with known fixed counterparts were tested. A method can have both effective and misguided tests. These categories do not partition the benchmark."
+  },
+  {
+    "id": "claude-sonnet-4-zhao-misguidance-reasoning-context-only-s0616",
+    "title": "Java defect detection with method context with neither implementation nor docstring (reasoning)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0616",
+    "variantId": "claude-sonnet-4-zhao-misguidance-reasoning-context-only",
+    "alignment": "partial",
+    "mappingRationale": "Generating executable tests that distinguish expected from defective behavior exercises the behavioral component of black-box software testing. Some conditions expose the implementation.",
+    "studyId": "zhao-unit-test-misguidance",
+    "citation": {
+      "locator": "Table 7, Section 4.1, and Section 2.2 for the benchmark size"
+    },
+    "method": "The model generated Java unit tests for an assigned prompt condition. Each test was executed on both the historically buggy code and its fixed counterpart.",
+    "criteria": "An effective test passes on the fixed version and fails on the buggy version. A misguided test passes on the buggy version and fails on the fixed version. Each result counts focal methods with at least one test of the indicated type.",
+    "outcome": "measured",
+    "result": "At least one effective test was generated for 64/318 focal methods. At least one misguided test was generated for 33/318 focal methods.",
+    "constraints": {
+      "Dataset": "318 focal methods covering 233 Defects4J defects from 17 Java projects.",
+      "Configuration": "Reasoning configuration as classified by the authors. Input provided method context with neither implementation nor docstring. Generation temperature was set to zero where supported. Exact model snapshots and remaining decoding parameters are undisclosed."
+    },
+    "limitations": "Only previously observed Java defects with known fixed counterparts were tested. A method can have both effective and misguided tests. These categories do not partition the benchmark."
+  },
+  {
+    "id": "claude-sonnet-4-zhao-misguidance-reasoning-docstring-code-s0616",
+    "title": "Java defect detection with buggy implementation and model-generated docstring (reasoning)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0616",
+    "variantId": "claude-sonnet-4-zhao-misguidance-reasoning-docstring-code",
+    "alignment": "partial",
+    "mappingRationale": "Generating executable tests that distinguish expected from defective behavior exercises the behavioral component of black-box software testing. Some conditions expose the implementation.",
+    "studyId": "zhao-unit-test-misguidance",
+    "citation": {
+      "locator": "Table 7, Section 4.1, and Section 2.2 for the benchmark size"
+    },
+    "method": "The model generated Java unit tests for an assigned prompt condition. Each test was executed on both the historically buggy code and its fixed counterpart.",
+    "criteria": "An effective test passes on the fixed version and fails on the buggy version. A misguided test passes on the buggy version and fails on the fixed version. Each result counts focal methods with at least one test of the indicated type.",
+    "outcome": "measured",
+    "result": "At least one effective test was generated for 58/318 focal methods. At least one misguided test was generated for 63/318 focal methods.",
+    "constraints": {
+      "Dataset": "318 focal methods covering 233 Defects4J defects from 17 Java projects.",
+      "Configuration": "Reasoning configuration as classified by the authors. Input provided buggy implementation and model-generated docstring. Generation temperature was set to zero where supported. Exact model snapshots and remaining decoding parameters are undisclosed."
+    },
+    "limitations": "Only previously observed Java defects with known fixed counterparts were tested. A method can have both effective and misguided tests. These categories do not partition the benchmark."
+  },
+  {
+    "id": "grok-4-zhao-misguidance-reasoning-docstring-s0616",
+    "title": "Java defect detection with model-generated docstring only (reasoning)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0616",
+    "variantId": "grok-4-zhao-misguidance-reasoning-docstring",
+    "alignment": "partial",
+    "mappingRationale": "Generating executable tests that distinguish expected from defective behavior exercises the behavioral component of black-box software testing. Some conditions expose the implementation.",
+    "studyId": "zhao-unit-test-misguidance",
+    "citation": {
+      "locator": "Table 7, Section 4.1, and Section 2.2 for the benchmark size"
+    },
+    "method": "The model generated Java unit tests for an assigned prompt condition. Each test was executed on both the historically buggy code and its fixed counterpart.",
+    "criteria": "An effective test passes on the fixed version and fails on the buggy version. A misguided test passes on the buggy version and fails on the fixed version. Each result counts focal methods with at least one test of the indicated type.",
+    "outcome": "measured",
+    "result": "At least one effective test was generated for 93/318 focal methods. At least one misguided test was generated for 53/318 focal methods.",
+    "constraints": {
+      "Dataset": "318 focal methods covering 233 Defects4J defects from 17 Java projects.",
+      "Configuration": "Reasoning configuration as classified by the authors. Input provided model-generated docstring only. Generation temperature was set to zero where supported. Exact model snapshots and remaining decoding parameters are undisclosed."
+    },
+    "limitations": "Only previously observed Java defects with known fixed counterparts were tested. A method can have both effective and misguided tests. These categories do not partition the benchmark."
+  },
+  {
+    "id": "grok-4-zhao-misguidance-reasoning-buggy-code-s0616",
+    "title": "Java defect detection with buggy implementation only (reasoning)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0616",
+    "variantId": "grok-4-zhao-misguidance-reasoning-buggy-code",
+    "alignment": "partial",
+    "mappingRationale": "Generating executable tests that distinguish expected from defective behavior exercises the behavioral component of black-box software testing. Some conditions expose the implementation.",
+    "studyId": "zhao-unit-test-misguidance",
+    "citation": {
+      "locator": "Table 7, Section 4.1, and Section 2.2 for the benchmark size"
+    },
+    "method": "The model generated Java unit tests for an assigned prompt condition. Each test was executed on both the historically buggy code and its fixed counterpart.",
+    "criteria": "An effective test passes on the fixed version and fails on the buggy version. A misguided test passes on the buggy version and fails on the fixed version. Each result counts focal methods with at least one test of the indicated type.",
+    "outcome": "measured",
+    "result": "At least one effective test was generated for 60/318 focal methods. At least one misguided test was generated for 84/318 focal methods.",
+    "constraints": {
+      "Dataset": "318 focal methods covering 233 Defects4J defects from 17 Java projects.",
+      "Configuration": "Reasoning configuration as classified by the authors. Input provided buggy implementation only. Generation temperature was set to zero where supported. Exact model snapshots and remaining decoding parameters are undisclosed."
+    },
+    "limitations": "Only previously observed Java defects with known fixed counterparts were tested. A method can have both effective and misguided tests. These categories do not partition the benchmark."
+  },
+  {
+    "id": "grok-4-zhao-misguidance-reasoning-context-only-s0616",
+    "title": "Java defect detection with method context with neither implementation nor docstring (reasoning)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0616",
+    "variantId": "grok-4-zhao-misguidance-reasoning-context-only",
+    "alignment": "partial",
+    "mappingRationale": "Generating executable tests that distinguish expected from defective behavior exercises the behavioral component of black-box software testing. Some conditions expose the implementation.",
+    "studyId": "zhao-unit-test-misguidance",
+    "citation": {
+      "locator": "Table 7, Section 4.1, and Section 2.2 for the benchmark size"
+    },
+    "method": "The model generated Java unit tests for an assigned prompt condition. Each test was executed on both the historically buggy code and its fixed counterpart.",
+    "criteria": "An effective test passes on the fixed version and fails on the buggy version. A misguided test passes on the buggy version and fails on the fixed version. Each result counts focal methods with at least one test of the indicated type.",
+    "outcome": "measured",
+    "result": "At least one effective test was generated for 70/318 focal methods. At least one misguided test was generated for 34/318 focal methods.",
+    "constraints": {
+      "Dataset": "318 focal methods covering 233 Defects4J defects from 17 Java projects.",
+      "Configuration": "Reasoning configuration as classified by the authors. Input provided method context with neither implementation nor docstring. Generation temperature was set to zero where supported. Exact model snapshots and remaining decoding parameters are undisclosed."
+    },
+    "limitations": "Only previously observed Java defects with known fixed counterparts were tested. A method can have both effective and misguided tests. These categories do not partition the benchmark."
+  },
+  {
+    "id": "grok-4-zhao-misguidance-reasoning-docstring-code-s0616",
+    "title": "Java defect detection with buggy implementation and model-generated docstring (reasoning)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0616",
+    "variantId": "grok-4-zhao-misguidance-reasoning-docstring-code",
+    "alignment": "partial",
+    "mappingRationale": "Generating executable tests that distinguish expected from defective behavior exercises the behavioral component of black-box software testing. Some conditions expose the implementation.",
+    "studyId": "zhao-unit-test-misguidance",
+    "citation": {
+      "locator": "Table 7, Section 4.1, and Section 2.2 for the benchmark size"
+    },
+    "method": "The model generated Java unit tests for an assigned prompt condition. Each test was executed on both the historically buggy code and its fixed counterpart.",
+    "criteria": "An effective test passes on the fixed version and fails on the buggy version. A misguided test passes on the buggy version and fails on the fixed version. Each result counts focal methods with at least one test of the indicated type.",
+    "outcome": "measured",
+    "result": "At least one effective test was generated for 65/318 focal methods. At least one misguided test was generated for 76/318 focal methods.",
+    "constraints": {
+      "Dataset": "318 focal methods covering 233 Defects4J defects from 17 Java projects.",
+      "Configuration": "Reasoning configuration as classified by the authors. Input provided buggy implementation and model-generated docstring. Generation temperature was set to zero where supported. Exact model snapshots and remaining decoding parameters are undisclosed."
+    },
+    "limitations": "Only previously observed Java defects with known fixed counterparts were tested. A method can have both effective and misguided tests. These categories do not partition the benchmark."
+  },
+  {
+    "id": "grok-3-zhao-misguidance-non-reasoning-docstring-s0616",
+    "title": "Java defect detection with model-generated docstring only (non-reasoning)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0616",
+    "variantId": "grok-3-zhao-misguidance-non-reasoning-docstring",
+    "alignment": "partial",
+    "mappingRationale": "Generating executable tests that distinguish expected from defective behavior exercises the behavioral component of black-box software testing. Some conditions expose the implementation.",
+    "studyId": "zhao-unit-test-misguidance",
+    "citation": {
+      "locator": "Table 7, Section 4.1, and Section 2.2 for the benchmark size"
+    },
+    "method": "The model generated Java unit tests for an assigned prompt condition. Each test was executed on both the historically buggy code and its fixed counterpart.",
+    "criteria": "An effective test passes on the fixed version and fails on the buggy version. A misguided test passes on the buggy version and fails on the fixed version. Each result counts focal methods with at least one test of the indicated type.",
+    "outcome": "measured",
+    "result": "At least one effective test was generated for 60/318 focal methods. At least one misguided test was generated for 32/318 focal methods.",
+    "constraints": {
+      "Dataset": "318 focal methods covering 233 Defects4J defects from 17 Java projects.",
+      "Configuration": "Non-reasoning configuration as classified by the authors. Input provided model-generated docstring only. Generation temperature was set to zero where supported. Exact model snapshots and remaining decoding parameters are undisclosed."
+    },
+    "limitations": "Only previously observed Java defects with known fixed counterparts were tested. A method can have both effective and misguided tests. These categories do not partition the benchmark."
+  },
+  {
+    "id": "grok-3-zhao-misguidance-non-reasoning-buggy-code-s0616",
+    "title": "Java defect detection with buggy implementation only (non-reasoning)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0616",
+    "variantId": "grok-3-zhao-misguidance-non-reasoning-buggy-code",
+    "alignment": "partial",
+    "mappingRationale": "Generating executable tests that distinguish expected from defective behavior exercises the behavioral component of black-box software testing. Some conditions expose the implementation.",
+    "studyId": "zhao-unit-test-misguidance",
+    "citation": {
+      "locator": "Table 7, Section 4.1, and Section 2.2 for the benchmark size"
+    },
+    "method": "The model generated Java unit tests for an assigned prompt condition. Each test was executed on both the historically buggy code and its fixed counterpart.",
+    "criteria": "An effective test passes on the fixed version and fails on the buggy version. A misguided test passes on the buggy version and fails on the fixed version. Each result counts focal methods with at least one test of the indicated type.",
+    "outcome": "measured",
+    "result": "At least one effective test was generated for 43/318 focal methods. At least one misguided test was generated for 46/318 focal methods.",
+    "constraints": {
+      "Dataset": "318 focal methods covering 233 Defects4J defects from 17 Java projects.",
+      "Configuration": "Non-reasoning configuration as classified by the authors. Input provided buggy implementation only. Generation temperature was set to zero where supported. Exact model snapshots and remaining decoding parameters are undisclosed."
+    },
+    "limitations": "Only previously observed Java defects with known fixed counterparts were tested. A method can have both effective and misguided tests. These categories do not partition the benchmark."
+  },
+  {
+    "id": "grok-3-zhao-misguidance-non-reasoning-context-only-s0616",
+    "title": "Java defect detection with method context with neither implementation nor docstring (non-reasoning)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0616",
+    "variantId": "grok-3-zhao-misguidance-non-reasoning-context-only",
+    "alignment": "partial",
+    "mappingRationale": "Generating executable tests that distinguish expected from defective behavior exercises the behavioral component of black-box software testing. Some conditions expose the implementation.",
+    "studyId": "zhao-unit-test-misguidance",
+    "citation": {
+      "locator": "Table 7, Section 4.1, and Section 2.2 for the benchmark size"
+    },
+    "method": "The model generated Java unit tests for an assigned prompt condition. Each test was executed on both the historically buggy code and its fixed counterpart.",
+    "criteria": "An effective test passes on the fixed version and fails on the buggy version. A misguided test passes on the buggy version and fails on the fixed version. Each result counts focal methods with at least one test of the indicated type.",
+    "outcome": "measured",
+    "result": "At least one effective test was generated for 59/318 focal methods. At least one misguided test was generated for 26/318 focal methods.",
+    "constraints": {
+      "Dataset": "318 focal methods covering 233 Defects4J defects from 17 Java projects.",
+      "Configuration": "Non-reasoning configuration as classified by the authors. Input provided method context with neither implementation nor docstring. Generation temperature was set to zero where supported. Exact model snapshots and remaining decoding parameters are undisclosed."
+    },
+    "limitations": "Only previously observed Java defects with known fixed counterparts were tested. A method can have both effective and misguided tests. These categories do not partition the benchmark."
+  },
+  {
+    "id": "grok-3-zhao-misguidance-non-reasoning-docstring-code-s0616",
+    "title": "Java defect detection with buggy implementation and model-generated docstring (non-reasoning)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0616",
+    "variantId": "grok-3-zhao-misguidance-non-reasoning-docstring-code",
+    "alignment": "partial",
+    "mappingRationale": "Generating executable tests that distinguish expected from defective behavior exercises the behavioral component of black-box software testing. Some conditions expose the implementation.",
+    "studyId": "zhao-unit-test-misguidance",
+    "citation": {
+      "locator": "Table 7, Section 4.1, and Section 2.2 for the benchmark size"
+    },
+    "method": "The model generated Java unit tests for an assigned prompt condition. Each test was executed on both the historically buggy code and its fixed counterpart.",
+    "criteria": "An effective test passes on the fixed version and fails on the buggy version. A misguided test passes on the buggy version and fails on the fixed version. Each result counts focal methods with at least one test of the indicated type.",
+    "outcome": "measured",
+    "result": "At least one effective test was generated for 43/318 focal methods. At least one misguided test was generated for 44/318 focal methods.",
+    "constraints": {
+      "Dataset": "318 focal methods covering 233 Defects4J defects from 17 Java projects.",
+      "Configuration": "Non-reasoning configuration as classified by the authors. Input provided buggy implementation and model-generated docstring. Generation temperature was set to zero where supported. Exact model snapshots and remaining decoding parameters are undisclosed."
+    },
+    "limitations": "Only previously observed Java defects with known fixed counterparts were tested. A method can have both effective and misguided tests. These categories do not partition the benchmark."
+  },
+  {
+    "id": "gpt-4-1-zhao-misguidance-non-reasoning-docstring-s0616",
+    "title": "Java defect detection with model-generated docstring only (non-reasoning)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0616",
+    "variantId": "gpt-4-1-zhao-misguidance-non-reasoning-docstring",
+    "alignment": "partial",
+    "mappingRationale": "Generating executable tests that distinguish expected from defective behavior exercises the behavioral component of black-box software testing. Some conditions expose the implementation.",
+    "studyId": "zhao-unit-test-misguidance",
+    "citation": {
+      "locator": "Table 7, Section 4.1, and Section 2.2 for the benchmark size"
+    },
+    "method": "The model generated Java unit tests for an assigned prompt condition. Each test was executed on both the historically buggy code and its fixed counterpart.",
+    "criteria": "An effective test passes on the fixed version and fails on the buggy version. A misguided test passes on the buggy version and fails on the fixed version. Each result counts focal methods with at least one test of the indicated type.",
+    "outcome": "measured",
+    "result": "At least one effective test was generated for 73/318 focal methods. At least one misguided test was generated for 42/318 focal methods.",
+    "constraints": {
+      "Dataset": "318 focal methods covering 233 Defects4J defects from 17 Java projects.",
+      "Configuration": "Non-reasoning configuration as classified by the authors. Input provided model-generated docstring only. Generation temperature was set to zero where supported. Exact model snapshots and remaining decoding parameters are undisclosed."
+    },
+    "limitations": "Only previously observed Java defects with known fixed counterparts were tested. A method can have both effective and misguided tests. These categories do not partition the benchmark."
+  },
+  {
+    "id": "gpt-4-1-zhao-misguidance-non-reasoning-buggy-code-s0616",
+    "title": "Java defect detection with buggy implementation only (non-reasoning)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0616",
+    "variantId": "gpt-4-1-zhao-misguidance-non-reasoning-buggy-code",
+    "alignment": "partial",
+    "mappingRationale": "Generating executable tests that distinguish expected from defective behavior exercises the behavioral component of black-box software testing. Some conditions expose the implementation.",
+    "studyId": "zhao-unit-test-misguidance",
+    "citation": {
+      "locator": "Table 7, Section 4.1, and Section 2.2 for the benchmark size"
+    },
+    "method": "The model generated Java unit tests for an assigned prompt condition. Each test was executed on both the historically buggy code and its fixed counterpart.",
+    "criteria": "An effective test passes on the fixed version and fails on the buggy version. A misguided test passes on the buggy version and fails on the fixed version. Each result counts focal methods with at least one test of the indicated type.",
+    "outcome": "measured",
+    "result": "At least one effective test was generated for 45/318 focal methods. At least one misguided test was generated for 56/318 focal methods.",
+    "constraints": {
+      "Dataset": "318 focal methods covering 233 Defects4J defects from 17 Java projects.",
+      "Configuration": "Non-reasoning configuration as classified by the authors. Input provided buggy implementation only. Generation temperature was set to zero where supported. Exact model snapshots and remaining decoding parameters are undisclosed."
+    },
+    "limitations": "Only previously observed Java defects with known fixed counterparts were tested. A method can have both effective and misguided tests. These categories do not partition the benchmark."
+  },
+  {
+    "id": "gpt-4-1-zhao-misguidance-non-reasoning-context-only-s0616",
+    "title": "Java defect detection with method context with neither implementation nor docstring (non-reasoning)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0616",
+    "variantId": "gpt-4-1-zhao-misguidance-non-reasoning-context-only",
+    "alignment": "partial",
+    "mappingRationale": "Generating executable tests that distinguish expected from defective behavior exercises the behavioral component of black-box software testing. Some conditions expose the implementation.",
+    "studyId": "zhao-unit-test-misguidance",
+    "citation": {
+      "locator": "Table 7, Section 4.1, and Section 2.2 for the benchmark size"
+    },
+    "method": "The model generated Java unit tests for an assigned prompt condition. Each test was executed on both the historically buggy code and its fixed counterpart.",
+    "criteria": "An effective test passes on the fixed version and fails on the buggy version. A misguided test passes on the buggy version and fails on the fixed version. Each result counts focal methods with at least one test of the indicated type.",
+    "outcome": "measured",
+    "result": "At least one effective test was generated for 52/318 focal methods. At least one misguided test was generated for 24/318 focal methods.",
+    "constraints": {
+      "Dataset": "318 focal methods covering 233 Defects4J defects from 17 Java projects.",
+      "Configuration": "Non-reasoning configuration as classified by the authors. Input provided method context with neither implementation nor docstring. Generation temperature was set to zero where supported. Exact model snapshots and remaining decoding parameters are undisclosed."
+    },
+    "limitations": "Only previously observed Java defects with known fixed counterparts were tested. A method can have both effective and misguided tests. These categories do not partition the benchmark."
+  },
+  {
+    "id": "gpt-4-1-zhao-misguidance-non-reasoning-docstring-code-s0616",
+    "title": "Java defect detection with buggy implementation and model-generated docstring (non-reasoning)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0616",
+    "variantId": "gpt-4-1-zhao-misguidance-non-reasoning-docstring-code",
+    "alignment": "partial",
+    "mappingRationale": "Generating executable tests that distinguish expected from defective behavior exercises the behavioral component of black-box software testing. Some conditions expose the implementation.",
+    "studyId": "zhao-unit-test-misguidance",
+    "citation": {
+      "locator": "Table 7, Section 4.1, and Section 2.2 for the benchmark size"
+    },
+    "method": "The model generated Java unit tests for an assigned prompt condition. Each test was executed on both the historically buggy code and its fixed counterpart.",
+    "criteria": "An effective test passes on the fixed version and fails on the buggy version. A misguided test passes on the buggy version and fails on the fixed version. Each result counts focal methods with at least one test of the indicated type.",
+    "outcome": "measured",
+    "result": "At least one effective test was generated for 48/318 focal methods. At least one misguided test was generated for 61/318 focal methods.",
+    "constraints": {
+      "Dataset": "318 focal methods covering 233 Defects4J defects from 17 Java projects.",
+      "Configuration": "Non-reasoning configuration as classified by the authors. Input provided buggy implementation and model-generated docstring. Generation temperature was set to zero where supported. Exact model snapshots and remaining decoding parameters are undisclosed."
+    },
+    "limitations": "Only previously observed Java defects with known fixed counterparts were tested. A method can have both effective and misguided tests. These categories do not partition the benchmark."
+  },
+  {
+    "id": "o4-mini-zhao-misguidance-reasoning-docstring-s0616",
+    "title": "Java defect detection with model-generated docstring only (reasoning)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0616",
+    "variantId": "o4-mini-zhao-misguidance-reasoning-docstring",
+    "alignment": "partial",
+    "mappingRationale": "Generating executable tests that distinguish expected from defective behavior exercises the behavioral component of black-box software testing. Some conditions expose the implementation.",
+    "studyId": "zhao-unit-test-misguidance",
+    "citation": {
+      "locator": "Table 7, Section 4.1, and Section 2.2 for the benchmark size"
+    },
+    "method": "The model generated Java unit tests for an assigned prompt condition. Each test was executed on both the historically buggy code and its fixed counterpart.",
+    "criteria": "An effective test passes on the fixed version and fails on the buggy version. A misguided test passes on the buggy version and fails on the fixed version. Each result counts focal methods with at least one test of the indicated type.",
+    "outcome": "measured",
+    "result": "At least one effective test was generated for 61/318 focal methods. At least one misguided test was generated for 49/318 focal methods.",
+    "constraints": {
+      "Dataset": "318 focal methods covering 233 Defects4J defects from 17 Java projects.",
+      "Configuration": "Reasoning configuration as classified by the authors. Input provided model-generated docstring only. Generation temperature was set to zero where supported. Exact model snapshots and remaining decoding parameters are undisclosed."
+    },
+    "limitations": "Only previously observed Java defects with known fixed counterparts were tested. A method can have both effective and misguided tests. These categories do not partition the benchmark."
+  },
+  {
+    "id": "o4-mini-zhao-misguidance-reasoning-buggy-code-s0616",
+    "title": "Java defect detection with buggy implementation only (reasoning)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0616",
+    "variantId": "o4-mini-zhao-misguidance-reasoning-buggy-code",
+    "alignment": "partial",
+    "mappingRationale": "Generating executable tests that distinguish expected from defective behavior exercises the behavioral component of black-box software testing. Some conditions expose the implementation.",
+    "studyId": "zhao-unit-test-misguidance",
+    "citation": {
+      "locator": "Table 7, Section 4.1, and Section 2.2 for the benchmark size"
+    },
+    "method": "The model generated Java unit tests for an assigned prompt condition. Each test was executed on both the historically buggy code and its fixed counterpart.",
+    "criteria": "An effective test passes on the fixed version and fails on the buggy version. A misguided test passes on the buggy version and fails on the fixed version. Each result counts focal methods with at least one test of the indicated type.",
+    "outcome": "measured",
+    "result": "At least one effective test was generated for 29/318 focal methods. At least one misguided test was generated for 72/318 focal methods.",
+    "constraints": {
+      "Dataset": "318 focal methods covering 233 Defects4J defects from 17 Java projects.",
+      "Configuration": "Reasoning configuration as classified by the authors. Input provided buggy implementation only. Generation temperature was set to zero where supported. Exact model snapshots and remaining decoding parameters are undisclosed."
+    },
+    "limitations": "Only previously observed Java defects with known fixed counterparts were tested. A method can have both effective and misguided tests. These categories do not partition the benchmark."
+  },
+  {
+    "id": "o4-mini-zhao-misguidance-reasoning-context-only-s0616",
+    "title": "Java defect detection with method context with neither implementation nor docstring (reasoning)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0616",
+    "variantId": "o4-mini-zhao-misguidance-reasoning-context-only",
+    "alignment": "partial",
+    "mappingRationale": "Generating executable tests that distinguish expected from defective behavior exercises the behavioral component of black-box software testing. Some conditions expose the implementation.",
+    "studyId": "zhao-unit-test-misguidance",
+    "citation": {
+      "locator": "Table 7, Section 4.1, and Section 2.2 for the benchmark size"
+    },
+    "method": "The model generated Java unit tests for an assigned prompt condition. Each test was executed on both the historically buggy code and its fixed counterpart.",
+    "criteria": "An effective test passes on the fixed version and fails on the buggy version. A misguided test passes on the buggy version and fails on the fixed version. Each result counts focal methods with at least one test of the indicated type.",
+    "outcome": "measured",
+    "result": "At least one effective test was generated for 53/318 focal methods. At least one misguided test was generated for 22/318 focal methods.",
+    "constraints": {
+      "Dataset": "318 focal methods covering 233 Defects4J defects from 17 Java projects.",
+      "Configuration": "Reasoning configuration as classified by the authors. Input provided method context with neither implementation nor docstring. Generation temperature was set to zero where supported. Exact model snapshots and remaining decoding parameters are undisclosed."
+    },
+    "limitations": "Only previously observed Java defects with known fixed counterparts were tested. A method can have both effective and misguided tests. These categories do not partition the benchmark."
+  },
+  {
+    "id": "o4-mini-zhao-misguidance-reasoning-docstring-code-s0616",
+    "title": "Java defect detection with buggy implementation and model-generated docstring (reasoning)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0616",
+    "variantId": "o4-mini-zhao-misguidance-reasoning-docstring-code",
+    "alignment": "partial",
+    "mappingRationale": "Generating executable tests that distinguish expected from defective behavior exercises the behavioral component of black-box software testing. Some conditions expose the implementation.",
+    "studyId": "zhao-unit-test-misguidance",
+    "citation": {
+      "locator": "Table 7, Section 4.1, and Section 2.2 for the benchmark size"
+    },
+    "method": "The model generated Java unit tests for an assigned prompt condition. Each test was executed on both the historically buggy code and its fixed counterpart.",
+    "criteria": "An effective test passes on the fixed version and fails on the buggy version. A misguided test passes on the buggy version and fails on the fixed version. Each result counts focal methods with at least one test of the indicated type.",
+    "outcome": "measured",
+    "result": "At least one effective test was generated for 41/318 focal methods. At least one misguided test was generated for 69/318 focal methods.",
+    "constraints": {
+      "Dataset": "318 focal methods covering 233 Defects4J defects from 17 Java projects.",
+      "Configuration": "Reasoning configuration as classified by the authors. Input provided buggy implementation and model-generated docstring. Generation temperature was set to zero where supported. Exact model snapshots and remaining decoding parameters are undisclosed."
+    },
+    "limitations": "Only previously observed Java defects with known fixed counterparts were tested. A method can have both effective and misguided tests. These categories do not partition the benchmark."
+  },
+  {
+    "id": "deepseek-v3-zhao-misguidance-non-reasoning-docstring-s0616",
+    "title": "Java defect detection with model-generated docstring only (non-reasoning)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0616",
+    "variantId": "deepseek-v3-zhao-misguidance-non-reasoning-docstring",
+    "alignment": "partial",
+    "mappingRationale": "Generating executable tests that distinguish expected from defective behavior exercises the behavioral component of black-box software testing. Some conditions expose the implementation.",
+    "studyId": "zhao-unit-test-misguidance",
+    "citation": {
+      "locator": "Table 7, Section 4.1, and Section 2.2 for the benchmark size"
+    },
+    "method": "The model generated Java unit tests for an assigned prompt condition. Each test was executed on both the historically buggy code and its fixed counterpart.",
+    "criteria": "An effective test passes on the fixed version and fails on the buggy version. A misguided test passes on the buggy version and fails on the fixed version. Each result counts focal methods with at least one test of the indicated type.",
+    "outcome": "measured",
+    "result": "At least one effective test was generated for 65/318 focal methods. At least one misguided test was generated for 39/318 focal methods.",
+    "constraints": {
+      "Dataset": "318 focal methods covering 233 Defects4J defects from 17 Java projects.",
+      "Configuration": "Non-reasoning configuration as classified by the authors. Input provided model-generated docstring only. Generation temperature was set to zero where supported. Exact model snapshots and remaining decoding parameters are undisclosed."
+    },
+    "limitations": "Only previously observed Java defects with known fixed counterparts were tested. A method can have both effective and misguided tests. These categories do not partition the benchmark."
+  },
+  {
+    "id": "deepseek-v3-zhao-misguidance-non-reasoning-buggy-code-s0616",
+    "title": "Java defect detection with buggy implementation only (non-reasoning)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0616",
+    "variantId": "deepseek-v3-zhao-misguidance-non-reasoning-buggy-code",
+    "alignment": "partial",
+    "mappingRationale": "Generating executable tests that distinguish expected from defective behavior exercises the behavioral component of black-box software testing. Some conditions expose the implementation.",
+    "studyId": "zhao-unit-test-misguidance",
+    "citation": {
+      "locator": "Table 7, Section 4.1, and Section 2.2 for the benchmark size"
+    },
+    "method": "The model generated Java unit tests for an assigned prompt condition. Each test was executed on both the historically buggy code and its fixed counterpart.",
+    "criteria": "An effective test passes on the fixed version and fails on the buggy version. A misguided test passes on the buggy version and fails on the fixed version. Each result counts focal methods with at least one test of the indicated type.",
+    "outcome": "measured",
+    "result": "At least one effective test was generated for 51/318 focal methods. At least one misguided test was generated for 42/318 focal methods.",
+    "constraints": {
+      "Dataset": "318 focal methods covering 233 Defects4J defects from 17 Java projects.",
+      "Configuration": "Non-reasoning configuration as classified by the authors. Input provided buggy implementation only. Generation temperature was set to zero where supported. Exact model snapshots and remaining decoding parameters are undisclosed."
+    },
+    "limitations": "Only previously observed Java defects with known fixed counterparts were tested. A method can have both effective and misguided tests. These categories do not partition the benchmark."
+  },
+  {
+    "id": "deepseek-v3-zhao-misguidance-non-reasoning-context-only-s0616",
+    "title": "Java defect detection with method context with neither implementation nor docstring (non-reasoning)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0616",
+    "variantId": "deepseek-v3-zhao-misguidance-non-reasoning-context-only",
+    "alignment": "partial",
+    "mappingRationale": "Generating executable tests that distinguish expected from defective behavior exercises the behavioral component of black-box software testing. Some conditions expose the implementation.",
+    "studyId": "zhao-unit-test-misguidance",
+    "citation": {
+      "locator": "Table 7, Section 4.1, and Section 2.2 for the benchmark size"
+    },
+    "method": "The model generated Java unit tests for an assigned prompt condition. Each test was executed on both the historically buggy code and its fixed counterpart.",
+    "criteria": "An effective test passes on the fixed version and fails on the buggy version. A misguided test passes on the buggy version and fails on the fixed version. Each result counts focal methods with at least one test of the indicated type.",
+    "outcome": "measured",
+    "result": "At least one effective test was generated for 57/318 focal methods. At least one misguided test was generated for 28/318 focal methods.",
+    "constraints": {
+      "Dataset": "318 focal methods covering 233 Defects4J defects from 17 Java projects.",
+      "Configuration": "Non-reasoning configuration as classified by the authors. Input provided method context with neither implementation nor docstring. Generation temperature was set to zero where supported. Exact model snapshots and remaining decoding parameters are undisclosed."
+    },
+    "limitations": "Only previously observed Java defects with known fixed counterparts were tested. A method can have both effective and misguided tests. These categories do not partition the benchmark."
+  },
+  {
+    "id": "deepseek-v3-zhao-misguidance-non-reasoning-docstring-code-s0616",
+    "title": "Java defect detection with buggy implementation and model-generated docstring (non-reasoning)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0616",
+    "variantId": "deepseek-v3-zhao-misguidance-non-reasoning-docstring-code",
+    "alignment": "partial",
+    "mappingRationale": "Generating executable tests that distinguish expected from defective behavior exercises the behavioral component of black-box software testing. Some conditions expose the implementation.",
+    "studyId": "zhao-unit-test-misguidance",
+    "citation": {
+      "locator": "Table 7, Section 4.1, and Section 2.2 for the benchmark size"
+    },
+    "method": "The model generated Java unit tests for an assigned prompt condition. Each test was executed on both the historically buggy code and its fixed counterpart.",
+    "criteria": "An effective test passes on the fixed version and fails on the buggy version. A misguided test passes on the buggy version and fails on the fixed version. Each result counts focal methods with at least one test of the indicated type.",
+    "outcome": "measured",
+    "result": "At least one effective test was generated for 60/318 focal methods. At least one misguided test was generated for 40/318 focal methods.",
+    "constraints": {
+      "Dataset": "318 focal methods covering 233 Defects4J defects from 17 Java projects.",
+      "Configuration": "Non-reasoning configuration as classified by the authors. Input provided buggy implementation and model-generated docstring. Generation temperature was set to zero where supported. Exact model snapshots and remaining decoding parameters are undisclosed."
+    },
+    "limitations": "Only previously observed Java defects with known fixed counterparts were tested. A method can have both effective and misguided tests. These categories do not partition the benchmark."
+  },
+  {
+    "id": "deepseek-r1-zhao-misguidance-reasoning-docstring-s0616",
+    "title": "Java defect detection with model-generated docstring only (reasoning)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0616",
+    "variantId": "deepseek-r1-zhao-misguidance-reasoning-docstring",
+    "alignment": "partial",
+    "mappingRationale": "Generating executable tests that distinguish expected from defective behavior exercises the behavioral component of black-box software testing. Some conditions expose the implementation.",
+    "studyId": "zhao-unit-test-misguidance",
+    "citation": {
+      "locator": "Table 7, Section 4.1, and Section 2.2 for the benchmark size"
+    },
+    "method": "The model generated Java unit tests for an assigned prompt condition. Each test was executed on both the historically buggy code and its fixed counterpart.",
+    "criteria": "An effective test passes on the fixed version and fails on the buggy version. A misguided test passes on the buggy version and fails on the fixed version. Each result counts focal methods with at least one test of the indicated type.",
+    "outcome": "measured",
+    "result": "At least one effective test was generated for 68/318 focal methods. At least one misguided test was generated for 54/318 focal methods.",
+    "constraints": {
+      "Dataset": "318 focal methods covering 233 Defects4J defects from 17 Java projects.",
+      "Configuration": "Reasoning configuration as classified by the authors. Input provided model-generated docstring only. Generation temperature was set to zero where supported. Exact model snapshots and remaining decoding parameters are undisclosed."
+    },
+    "limitations": "Only previously observed Java defects with known fixed counterparts were tested. A method can have both effective and misguided tests. These categories do not partition the benchmark."
+  },
+  {
+    "id": "deepseek-r1-zhao-misguidance-reasoning-buggy-code-s0616",
+    "title": "Java defect detection with buggy implementation only (reasoning)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0616",
+    "variantId": "deepseek-r1-zhao-misguidance-reasoning-buggy-code",
+    "alignment": "partial",
+    "mappingRationale": "Generating executable tests that distinguish expected from defective behavior exercises the behavioral component of black-box software testing. Some conditions expose the implementation.",
+    "studyId": "zhao-unit-test-misguidance",
+    "citation": {
+      "locator": "Table 7, Section 4.1, and Section 2.2 for the benchmark size"
+    },
+    "method": "The model generated Java unit tests for an assigned prompt condition. Each test was executed on both the historically buggy code and its fixed counterpart.",
+    "criteria": "An effective test passes on the fixed version and fails on the buggy version. A misguided test passes on the buggy version and fails on the fixed version. Each result counts focal methods with at least one test of the indicated type.",
+    "outcome": "measured",
+    "result": "At least one effective test was generated for 45/318 focal methods. At least one misguided test was generated for 69/318 focal methods.",
+    "constraints": {
+      "Dataset": "318 focal methods covering 233 Defects4J defects from 17 Java projects.",
+      "Configuration": "Reasoning configuration as classified by the authors. Input provided buggy implementation only. Generation temperature was set to zero where supported. Exact model snapshots and remaining decoding parameters are undisclosed."
+    },
+    "limitations": "Only previously observed Java defects with known fixed counterparts were tested. A method can have both effective and misguided tests. These categories do not partition the benchmark."
+  },
+  {
+    "id": "deepseek-r1-zhao-misguidance-reasoning-context-only-s0616",
+    "title": "Java defect detection with method context with neither implementation nor docstring (reasoning)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0616",
+    "variantId": "deepseek-r1-zhao-misguidance-reasoning-context-only",
+    "alignment": "partial",
+    "mappingRationale": "Generating executable tests that distinguish expected from defective behavior exercises the behavioral component of black-box software testing. Some conditions expose the implementation.",
+    "studyId": "zhao-unit-test-misguidance",
+    "citation": {
+      "locator": "Table 7, Section 4.1, and Section 2.2 for the benchmark size"
+    },
+    "method": "The model generated Java unit tests for an assigned prompt condition. Each test was executed on both the historically buggy code and its fixed counterpart.",
+    "criteria": "An effective test passes on the fixed version and fails on the buggy version. A misguided test passes on the buggy version and fails on the fixed version. Each result counts focal methods with at least one test of the indicated type.",
+    "outcome": "measured",
+    "result": "At least one effective test was generated for 42/318 focal methods. At least one misguided test was generated for 36/318 focal methods.",
+    "constraints": {
+      "Dataset": "318 focal methods covering 233 Defects4J defects from 17 Java projects.",
+      "Configuration": "Reasoning configuration as classified by the authors. Input provided method context with neither implementation nor docstring. Generation temperature was set to zero where supported. Exact model snapshots and remaining decoding parameters are undisclosed."
+    },
+    "limitations": "Only previously observed Java defects with known fixed counterparts were tested. A method can have both effective and misguided tests. These categories do not partition the benchmark."
+  },
+  {
+    "id": "deepseek-r1-zhao-misguidance-reasoning-docstring-code-s0616",
+    "title": "Java defect detection with buggy implementation and model-generated docstring (reasoning)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0616",
+    "variantId": "deepseek-r1-zhao-misguidance-reasoning-docstring-code",
+    "alignment": "partial",
+    "mappingRationale": "Generating executable tests that distinguish expected from defective behavior exercises the behavioral component of black-box software testing. Some conditions expose the implementation.",
+    "studyId": "zhao-unit-test-misguidance",
+    "citation": {
+      "locator": "Table 7, Section 4.1, and Section 2.2 for the benchmark size"
+    },
+    "method": "The model generated Java unit tests for an assigned prompt condition. Each test was executed on both the historically buggy code and its fixed counterpart.",
+    "criteria": "An effective test passes on the fixed version and fails on the buggy version. A misguided test passes on the buggy version and fails on the fixed version. Each result counts focal methods with at least one test of the indicated type.",
+    "outcome": "measured",
+    "result": "At least one effective test was generated for 53/318 focal methods. At least one misguided test was generated for 59/318 focal methods.",
+    "constraints": {
+      "Dataset": "318 focal methods covering 233 Defects4J defects from 17 Java projects.",
+      "Configuration": "Reasoning configuration as classified by the authors. Input provided buggy implementation and model-generated docstring. Generation temperature was set to zero where supported. Exact model snapshots and remaining decoding parameters are undisclosed."
+    },
+    "limitations": "Only previously observed Java defects with known fixed counterparts were tested. A method can have both effective and misguided tests. These categories do not partition the benchmark."
+  },
+  {
+    "id": "qwen3-coder-plus-zhao-misguidance-non-reasoning-docstring-s0616",
+    "title": "Java defect detection with model-generated docstring only (non-reasoning)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0616",
+    "variantId": "qwen3-coder-plus-zhao-misguidance-non-reasoning-docstring",
+    "alignment": "partial",
+    "mappingRationale": "Generating executable tests that distinguish expected from defective behavior exercises the behavioral component of black-box software testing. Some conditions expose the implementation.",
+    "studyId": "zhao-unit-test-misguidance",
+    "citation": {
+      "locator": "Table 7, Section 4.1, and Section 2.2 for the benchmark size"
+    },
+    "method": "The model generated Java unit tests for an assigned prompt condition. Each test was executed on both the historically buggy code and its fixed counterpart.",
+    "criteria": "An effective test passes on the fixed version and fails on the buggy version. A misguided test passes on the buggy version and fails on the fixed version. Each result counts focal methods with at least one test of the indicated type.",
+    "outcome": "measured",
+    "result": "At least one effective test was generated for 73/318 focal methods. At least one misguided test was generated for 42/318 focal methods.",
+    "constraints": {
+      "Dataset": "318 focal methods covering 233 Defects4J defects from 17 Java projects.",
+      "Configuration": "Non-reasoning configuration as classified by the authors. Input provided model-generated docstring only. Generation temperature was set to zero where supported. Exact model snapshots and remaining decoding parameters are undisclosed."
+    },
+    "limitations": "Only previously observed Java defects with known fixed counterparts were tested. A method can have both effective and misguided tests. These categories do not partition the benchmark."
+  },
+  {
+    "id": "qwen3-coder-plus-zhao-misguidance-non-reasoning-buggy-code-s0616",
+    "title": "Java defect detection with buggy implementation only (non-reasoning)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0616",
+    "variantId": "qwen3-coder-plus-zhao-misguidance-non-reasoning-buggy-code",
+    "alignment": "partial",
+    "mappingRationale": "Generating executable tests that distinguish expected from defective behavior exercises the behavioral component of black-box software testing. Some conditions expose the implementation.",
+    "studyId": "zhao-unit-test-misguidance",
+    "citation": {
+      "locator": "Table 7, Section 4.1, and Section 2.2 for the benchmark size"
+    },
+    "method": "The model generated Java unit tests for an assigned prompt condition. Each test was executed on both the historically buggy code and its fixed counterpart.",
+    "criteria": "An effective test passes on the fixed version and fails on the buggy version. A misguided test passes on the buggy version and fails on the fixed version. Each result counts focal methods with at least one test of the indicated type.",
+    "outcome": "measured",
+    "result": "At least one effective test was generated for 58/318 focal methods. At least one misguided test was generated for 43/318 focal methods.",
+    "constraints": {
+      "Dataset": "318 focal methods covering 233 Defects4J defects from 17 Java projects.",
+      "Configuration": "Non-reasoning configuration as classified by the authors. Input provided buggy implementation only. Generation temperature was set to zero where supported. Exact model snapshots and remaining decoding parameters are undisclosed."
+    },
+    "limitations": "Only previously observed Java defects with known fixed counterparts were tested. A method can have both effective and misguided tests. These categories do not partition the benchmark."
+  },
+  {
+    "id": "qwen3-coder-plus-zhao-misguidance-non-reasoning-context-only-s0616",
+    "title": "Java defect detection with method context with neither implementation nor docstring (non-reasoning)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0616",
+    "variantId": "qwen3-coder-plus-zhao-misguidance-non-reasoning-context-only",
+    "alignment": "partial",
+    "mappingRationale": "Generating executable tests that distinguish expected from defective behavior exercises the behavioral component of black-box software testing. Some conditions expose the implementation.",
+    "studyId": "zhao-unit-test-misguidance",
+    "citation": {
+      "locator": "Table 7, Section 4.1, and Section 2.2 for the benchmark size"
+    },
+    "method": "The model generated Java unit tests for an assigned prompt condition. Each test was executed on both the historically buggy code and its fixed counterpart.",
+    "criteria": "An effective test passes on the fixed version and fails on the buggy version. A misguided test passes on the buggy version and fails on the fixed version. Each result counts focal methods with at least one test of the indicated type.",
+    "outcome": "measured",
+    "result": "At least one effective test was generated for 42/318 focal methods. At least one misguided test was generated for 26/318 focal methods.",
+    "constraints": {
+      "Dataset": "318 focal methods covering 233 Defects4J defects from 17 Java projects.",
+      "Configuration": "Non-reasoning configuration as classified by the authors. Input provided method context with neither implementation nor docstring. Generation temperature was set to zero where supported. Exact model snapshots and remaining decoding parameters are undisclosed."
+    },
+    "limitations": "Only previously observed Java defects with known fixed counterparts were tested. A method can have both effective and misguided tests. These categories do not partition the benchmark."
+  },
+  {
+    "id": "qwen3-coder-plus-zhao-misguidance-non-reasoning-docstring-code-s0616",
+    "title": "Java defect detection with buggy implementation and model-generated docstring (non-reasoning)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0616",
+    "variantId": "qwen3-coder-plus-zhao-misguidance-non-reasoning-docstring-code",
+    "alignment": "partial",
+    "mappingRationale": "Generating executable tests that distinguish expected from defective behavior exercises the behavioral component of black-box software testing. Some conditions expose the implementation.",
+    "studyId": "zhao-unit-test-misguidance",
+    "citation": {
+      "locator": "Table 7, Section 4.1, and Section 2.2 for the benchmark size"
+    },
+    "method": "The model generated Java unit tests for an assigned prompt condition. Each test was executed on both the historically buggy code and its fixed counterpart.",
+    "criteria": "An effective test passes on the fixed version and fails on the buggy version. A misguided test passes on the buggy version and fails on the fixed version. Each result counts focal methods with at least one test of the indicated type.",
+    "outcome": "measured",
+    "result": "At least one effective test was generated for 55/318 focal methods. At least one misguided test was generated for 44/318 focal methods.",
+    "constraints": {
+      "Dataset": "318 focal methods covering 233 Defects4J defects from 17 Java projects.",
+      "Configuration": "Non-reasoning configuration as classified by the authors. Input provided buggy implementation and model-generated docstring. Generation temperature was set to zero where supported. Exact model snapshots and remaining decoding parameters are undisclosed."
+    },
+    "limitations": "Only previously observed Java defects with known fixed counterparts were tested. A method can have both effective and misguided tests. These categories do not partition the benchmark."
   }
 ]
