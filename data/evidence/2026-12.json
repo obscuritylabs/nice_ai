@@ -44083,5 +44083,189 @@
       "Study configuration": "PaddleOCR-VL-1.8"
     },
     "limitations": "Performance depends on the benchmark and end-to-end assembly. Evaluation as reported in the PaddleOCR-VL-1.8 technical report."
+  },
+  {
+    "id": "gpt-5-6-sol-tian-evalopt-seed-critic-summarization-s0522",
+    "title": "Summarizing source posts with evaluator feedback",
+    "niceVersion": "2.2.0",
+    "niceId": "S0522",
+    "variantId": "gpt-5-6-sol-evalopt-seed-critic",
+    "alignment": "partial",
+    "mappingRationale": "Generating concise summaries of supplied source posts exercises summarizing information.",
+    "studyId": "tian-2026-evalopt",
+    "citation": {
+      "locator": "Tables A12–A15, TG1 (TL;DR), C2, seed-critic; Appendix D"
+    },
+    "method": "Summarize each source post using two revisions using the Seed evaluator's critique. Score source–summary consistency.",
+    "criteria": "AlignScore is scaled to 0–100 and aggregated across three paired blocks of 200 inputs.",
+    "outcome": "measured",
+    "result": "Mean source-summary consistency score was 82.5 on the 0 to 100 AlignScore scale. Sample SD was 1.0 points.",
+    "constraints": {
+      "Domain": "TL;DR (TG1).",
+      "Workflow": "two revisions using the Seed evaluator's critique",
+      "Output cap": "256 tokens."
+    },
+    "limitations": "AlignScore checks source-summary consistency. The reported score gives limited information about completeness, writing quality, or transfer."
+  },
+  {
+    "id": "gpt-5-6-sol-tian-evalopt-seed-critic-browser-s0597",
+    "title": "Implementing functional webpage requirements with evaluator feedback",
+    "niceVersion": "2.2.0",
+    "niceId": "S0597",
+    "variantId": "gpt-5-6-sol-evalopt-seed-critic",
+    "alignment": "partial",
+    "mappingRationale": "Generating a functioning page implementation exercises limited aspects of writing code in supported languages.",
+    "studyId": "tian-2026-evalopt",
+    "citation": {
+      "locator": "Tables A12–A15, SV3 (WebDev), C2, seed-critic; Appendix D"
+    },
+    "method": "Produce a webpage from the supplied requirements using two revisions using the Seed evaluator's critique, then check the resulting page in the browser.",
+    "criteria": "Report reserved functional requirement test pass rate and render success across three paired blocks of 200 inputs.",
+    "outcome": "measured",
+    "result": "Requirement test pass rate was 79.1% (sample SD 1.0 points). Render success was 98.2% (sample SD 0.3 points).",
+    "constraints": {
+      "Domain": "WebDev (SV3).",
+      "Workflow": "two revisions using the Seed evaluator's critique",
+      "Output cap": "4,096 tokens."
+    },
+    "limitations": "The tests exercise published page requirements within this dataset. They cover a limited sample of browser functionality and code qualities."
+  },
+  {
+    "id": "gpt-5-6-sol-tian-evalopt-evalopt-critic-summarization-s0522",
+    "title": "Summarizing source posts with evaluator feedback",
+    "niceVersion": "2.2.0",
+    "niceId": "S0522",
+    "variantId": "gpt-5-6-sol-evalopt-evalopt-critic",
+    "alignment": "partial",
+    "mappingRationale": "Generating concise summaries of supplied source posts exercises summarizing information.",
+    "studyId": "tian-2026-evalopt",
+    "citation": {
+      "locator": "Tables A12–A15, TG1 (TL;DR), C2, evalopt-critic; Appendix D"
+    },
+    "method": "Summarize each source post using two revisions using the EvalOpt evaluator's critique. Score source–summary consistency.",
+    "criteria": "AlignScore is scaled to 0–100 and aggregated across three paired blocks of 200 inputs.",
+    "outcome": "measured",
+    "result": "Mean source-summary consistency score was 85.1 on the 0 to 100 AlignScore scale. Sample SD was 0.7 points.",
+    "constraints": {
+      "Domain": "TL;DR (TG1).",
+      "Workflow": "two revisions using the EvalOpt evaluator's critique",
+      "Output cap": "256 tokens."
+    },
+    "limitations": "AlignScore checks source-summary consistency. The reported score gives limited information about completeness, writing quality, or transfer."
+  },
+  {
+    "id": "gpt-5-6-sol-tian-evalopt-evalopt-critic-browser-s0597",
+    "title": "Implementing functional webpage requirements with evaluator feedback",
+    "niceVersion": "2.2.0",
+    "niceId": "S0597",
+    "variantId": "gpt-5-6-sol-evalopt-evalopt-critic",
+    "alignment": "partial",
+    "mappingRationale": "Generating a functioning page implementation exercises limited aspects of writing code in supported languages.",
+    "studyId": "tian-2026-evalopt",
+    "citation": {
+      "locator": "Tables A12–A15, SV3 (WebDev), C2, evalopt-critic; Appendix D"
+    },
+    "method": "Produce a webpage from the supplied requirements using two revisions using the EvalOpt evaluator's critique, then check the resulting page in the browser.",
+    "criteria": "Report reserved functional requirement test pass rate and render success across three paired blocks of 200 inputs.",
+    "outcome": "measured",
+    "result": "Requirement test pass rate was 84.5% (sample SD 0.8 points). Render success was 98.2% (sample SD 0.3 points).",
+    "constraints": {
+      "Domain": "WebDev (SV3).",
+      "Workflow": "two revisions using the EvalOpt evaluator's critique",
+      "Output cap": "4,096 tokens."
+    },
+    "limitations": "The tests exercise published page requirements within this dataset. They cover a limited sample of browser functionality and code qualities."
+  },
+  {
+    "id": "qwen3-5-9b-tian-evalopt-seed-reward-summarization-s0522",
+    "title": "Summarizing source posts with evaluator feedback",
+    "niceVersion": "2.2.0",
+    "niceId": "S0522",
+    "variantId": "qwen3-5-9b-evalopt-seed-reward",
+    "alignment": "partial",
+    "mappingRationale": "Generating concise summaries of supplied source posts exercises summarizing information.",
+    "studyId": "tian-2026-evalopt",
+    "citation": {
+      "locator": "Tables A12–A15, TG1 (TL;DR), C3, seed-reward; Appendix D"
+    },
+    "method": "Summarize each source post using policy trained with the frozen Seed evaluator as reward. Score source–summary consistency.",
+    "criteria": "AlignScore is scaled to 0–100 and aggregated across three paired blocks of 200 inputs.",
+    "outcome": "measured",
+    "result": "Mean source-summary consistency score was 75.5 on the 0 to 100 AlignScore scale. Sample SD was 0.9 points.",
+    "constraints": {
+      "Domain": "TL;DR (TG1).",
+      "Workflow": "policy trained with the frozen Seed evaluator as reward",
+      "Output cap": "256 tokens."
+    },
+    "limitations": "AlignScore checks source-summary consistency. The reported score gives limited information about completeness, writing quality, or transfer."
+  },
+  {
+    "id": "qwen3-5-9b-tian-evalopt-seed-reward-browser-s0597",
+    "title": "Implementing functional webpage requirements with evaluator feedback",
+    "niceVersion": "2.2.0",
+    "niceId": "S0597",
+    "variantId": "qwen3-5-9b-evalopt-seed-reward",
+    "alignment": "partial",
+    "mappingRationale": "Generating a functioning page implementation exercises limited aspects of writing code in supported languages.",
+    "studyId": "tian-2026-evalopt",
+    "citation": {
+      "locator": "Tables A12–A15, SV3 (WebDev), C3, seed-reward; Appendix D"
+    },
+    "method": "Produce a webpage from the supplied requirements using policy trained with the frozen Seed evaluator as reward, then check the resulting page in the browser.",
+    "criteria": "Report reserved functional requirement test pass rate and render success across three paired blocks of 200 inputs.",
+    "outcome": "measured",
+    "result": "Requirement test pass rate was 68.4% (sample SD 1.2 points). Render success was 96.5% (sample SD 0.5 points).",
+    "constraints": {
+      "Domain": "WebDev (SV3).",
+      "Workflow": "policy trained with the frozen Seed evaluator as reward",
+      "Output cap": "4,096 tokens."
+    },
+    "limitations": "The tests exercise published page requirements within this dataset. They cover a limited sample of browser functionality and code qualities."
+  },
+  {
+    "id": "qwen3-5-9b-tian-evalopt-evalopt-reward-summarization-s0522",
+    "title": "Summarizing source posts with evaluator feedback",
+    "niceVersion": "2.2.0",
+    "niceId": "S0522",
+    "variantId": "qwen3-5-9b-evalopt-evalopt-reward",
+    "alignment": "partial",
+    "mappingRationale": "Generating concise summaries of supplied source posts exercises summarizing information.",
+    "studyId": "tian-2026-evalopt",
+    "citation": {
+      "locator": "Tables A12–A15, TG1 (TL;DR), C3, evalopt-reward; Appendix D"
+    },
+    "method": "Summarize each source post using policy trained with the frozen EvalOpt evaluator as reward. Score source–summary consistency.",
+    "criteria": "AlignScore is scaled to 0–100 and aggregated across three paired blocks of 200 inputs.",
+    "outcome": "measured",
+    "result": "Mean source-summary consistency score was 79.1 on the 0 to 100 AlignScore scale. Sample SD was 0.9 points.",
+    "constraints": {
+      "Domain": "TL;DR (TG1).",
+      "Workflow": "policy trained with the frozen EvalOpt evaluator as reward",
+      "Output cap": "256 tokens."
+    },
+    "limitations": "AlignScore checks source-summary consistency. The reported score gives limited information about completeness, writing quality, or transfer."
+  },
+  {
+    "id": "qwen3-5-9b-tian-evalopt-evalopt-reward-browser-s0597",
+    "title": "Implementing functional webpage requirements with evaluator feedback",
+    "niceVersion": "2.2.0",
+    "niceId": "S0597",
+    "variantId": "qwen3-5-9b-evalopt-evalopt-reward",
+    "alignment": "partial",
+    "mappingRationale": "Generating a functioning page implementation exercises limited aspects of writing code in supported languages.",
+    "studyId": "tian-2026-evalopt",
+    "citation": {
+      "locator": "Tables A12–A15, SV3 (WebDev), C3, evalopt-reward; Appendix D"
+    },
+    "method": "Produce a webpage from the supplied requirements using policy trained with the frozen EvalOpt evaluator as reward, then check the resulting page in the browser.",
+    "criteria": "Report reserved functional requirement test pass rate and render success across three paired blocks of 200 inputs.",
+    "outcome": "measured",
+    "result": "Requirement test pass rate was 74.3% (sample SD 1.3 points). Render success was 97.3% (sample SD 0.6 points).",
+    "constraints": {
+      "Domain": "WebDev (SV3).",
+      "Workflow": "policy trained with the frozen EvalOpt evaluator as reward",
+      "Output cap": "4,096 tokens."
+    },
+    "limitations": "The tests exercise published page requirements within this dataset. They cover a limited sample of browser functionality and code qualities."
   }
 ]
