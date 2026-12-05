@@ -126918,5 +126918,258 @@
       "Workflow time": "3.82 s geometric mean over 18 datasets"
     },
     "limitations": "The settings share weights and use study-selected preprocessing. Runtime is benchmark-specific."
+  },
+  {
+    "id": "google-timesfm-2-5-chen-bigquery-pytorch-fp32-s0892",
+    "title": "Forecast trends from time-series data in the GIFT-Eval suite",
+    "niceVersion": "2.2.0",
+    "niceId": "S0892",
+    "variantId": "google-timesfm-2-5-chen-bigquery-pytorch-fp32",
+    "alignment": "partial",
+    "mappingRationale": "Forecasting future values from time-ordered observations provides partial evidence for performing trend analysis.",
+    "studyId": "chen-2026-bigquery-foundation-models",
+    "citation": {
+      "locator": "Sections 5.1.1–5.1.2 and Figures 4–5, Python PyTorch FP32"
+    },
+    "method": "Generate forecasts under the reported runtime and precision in the GIFT-Eval workload.",
+    "criteria": "Measure warm latency and resident memory. For INT8, compare mean absolute scaled error with the PyTorch FP32 baseline.",
+    "outcome": "measured",
+    "result": "Warm inference latency: 247.5 milliseconds per series. Resident memory: 1581.9 MB.",
+    "constraints": {
+      "Population": "56 GIFT-Eval configurations and 147,902 series",
+      "Runtime test": "Intel Xeon 2.20 GHz, four threads, batch size 1, five repetitions",
+      "Context and patch horizon": "2,048 observations and 128 forecast steps"
+    },
+    "limitations": "Warm timings and memory reflect the evaluated CPU. Relative forecast error depends on the baseline error per dataset."
+  },
+  {
+    "id": "google-timesfm-2-5-chen-bigquery-tflite-fp32-s0892",
+    "title": "Forecast trends from time-series data in the GIFT-Eval suite",
+    "niceVersion": "2.2.0",
+    "niceId": "S0892",
+    "variantId": "google-timesfm-2-5-chen-bigquery-tflite-fp32",
+    "alignment": "partial",
+    "mappingRationale": "Forecasting future values from time-ordered observations provides partial evidence for performing trend analysis.",
+    "studyId": "chen-2026-bigquery-foundation-models",
+    "citation": {
+      "locator": "Sections 5.1.1–5.1.2 and Figures 4–5, C++ TensorFlow Lite FP32 with XNNPACK"
+    },
+    "method": "Generate forecasts under the reported runtime and precision in the GIFT-Eval workload.",
+    "criteria": "Measure warm latency and resident memory. For INT8, compare mean absolute scaled error with the PyTorch FP32 baseline.",
+    "outcome": "measured",
+    "result": "Warm inference latency: 108.3 milliseconds per series. Resident memory: 963.7 MB.",
+    "constraints": {
+      "Population": "56 GIFT-Eval configurations and 147,902 series",
+      "Runtime test": "Intel Xeon 2.20 GHz, four threads, batch size 1, five repetitions",
+      "Context and patch horizon": "2,048 observations and 128 forecast steps"
+    },
+    "limitations": "Warm timings and memory reflect the evaluated CPU. Relative forecast error depends on the baseline error per dataset."
+  },
+  {
+    "id": "google-timesfm-2-5-chen-bigquery-tflite-int8-s0892",
+    "title": "Forecast trends from time-series data in the GIFT-Eval suite",
+    "niceVersion": "2.2.0",
+    "niceId": "S0892",
+    "variantId": "google-timesfm-2-5-chen-bigquery-tflite-int8",
+    "alignment": "partial",
+    "mappingRationale": "Forecasting future values from time-ordered observations provides partial evidence for performing trend analysis.",
+    "studyId": "chen-2026-bigquery-foundation-models",
+    "citation": {
+      "locator": "Sections 5.1.1–5.1.2 and Figures 4–5, C++ TensorFlow Lite with INT8 weights and dynamic INT8 activations"
+    },
+    "method": "Generate forecasts under the reported runtime and precision in the GIFT-Eval workload.",
+    "criteria": "Measure warm latency and resident memory. For INT8, compare mean absolute scaled error with the PyTorch FP32 baseline.",
+    "outcome": "measured",
+    "result": "Warm inference latency: 108.2 milliseconds per series. Resident memory: 381.4 MB. Mean relative MASE difference: −0.29%. Median difference: −0.15%. Within 1% of the unquantized baseline: 47/56 configurations.",
+    "constraints": {
+      "Population": "56 GIFT-Eval configurations and 147,902 series",
+      "Runtime test": "Intel Xeon 2.20 GHz, four threads, batch size 1, five repetitions",
+      "Context and patch horizon": "2,048 observations and 128 forecast steps"
+    },
+    "limitations": "Warm timings and memory reflect the evaluated CPU. Relative forecast error depends on the baseline error per dataset."
+  },
+  {
+    "id": "google-timesfm-2-5-chen-bigquery-deployment-short-s0892",
+    "title": "Forecast trends across a large BigQuery time-series workload",
+    "niceVersion": "2.2.0",
+    "niceId": "S0892",
+    "variantId": "google-timesfm-2-5-chen-bigquery-tflite-int8",
+    "alignment": "partial",
+    "mappingRationale": "Generating forecasts from time-ordered measurements provides partial evidence for trend analysis.",
+    "studyId": "chen-2026-bigquery-foundation-models",
+    "citation": {
+      "locator": "Section 5.1.3 and Figure 6, 10 million series, horizon 10"
+    },
+    "method": "Run the BigQuery AI.FORECAST workload at the stated forecast horizon.",
+    "criteria": "Measure average wall-clock server duration over three repetitions.",
+    "outcome": "measured",
+    "result": "Wall-clock latency: 1124.7 seconds. Forecast workload: 100 million forecast points.",
+    "constraints": {
+      "Population": "10 million series",
+      "Horizon": "10",
+      "Execution": "BigQuery CPU worker deployment"
+    },
+    "limitations": "Scale results depend on available BigQuery concurrency and the tested input workload."
+  },
+  {
+    "id": "google-timesfm-2-5-chen-bigquery-deployment-long-s0892",
+    "title": "Forecast trends across a large BigQuery time-series workload",
+    "niceVersion": "2.2.0",
+    "niceId": "S0892",
+    "variantId": "google-timesfm-2-5-chen-bigquery-tflite-int8",
+    "alignment": "partial",
+    "mappingRationale": "Generating forecasts from time-ordered measurements provides partial evidence for trend analysis.",
+    "studyId": "chen-2026-bigquery-foundation-models",
+    "citation": {
+      "locator": "Section 5.1.3 and Figure 6, 10 million series, horizon 1000"
+    },
+    "method": "Run the BigQuery AI.FORECAST workload at the stated forecast horizon.",
+    "criteria": "Measure average wall-clock server duration over three repetitions.",
+    "outcome": "measured",
+    "result": "Wall-clock latency: 5956.1 seconds. Forecast workload: 10 billion forecast points.",
+    "constraints": {
+      "Population": "10 million series",
+      "Horizon": "1000",
+      "Execution": "BigQuery CPU worker deployment"
+    },
+    "limitations": "Scale results depend on available BigQuery concurrency and the tested input workload."
+  },
+  {
+    "id": "google-bigquery-tabfm-chen-random-10000-s0854",
+    "title": "Analyze imbalanced tabular data with sampled predictive context",
+    "niceVersion": "2.2.0",
+    "niceId": "S0854",
+    "variantId": "google-bigquery-tabfm-chen-bigquery-random-10000",
+    "alignment": "partial",
+    "mappingRationale": "Comparing predictive results under different sample compositions provides evidence for performing data analysis.",
+    "studyId": "chen-2026-bigquery-foundation-models",
+    "citation": {
+      "locator": "Section 5.2.2 and Figure 8, random, 10000 context rows"
+    },
+    "method": "Predict held-out targets with BigQuery TabFM using the stated context sampling strategy and budget.",
+    "criteria": "Measure equal-weighted mean F1 across nine imbalanced datasets.",
+    "outcome": "measured",
+    "result": "Mean F1 score: 0.469.",
+    "constraints": {
+      "Population": "Nine imbalanced TabArena datasets with at least 10,000 training rows",
+      "Sampling power": "Not applicable",
+      "Context rows": "10000"
+    },
+    "limitations": "Mean F1 reflects this imbalanced dataset subset and context budget."
+  },
+  {
+    "id": "google-bigquery-tabfm-chen-stratified-10000-s0854",
+    "title": "Analyze imbalanced tabular data with sampled predictive context",
+    "niceVersion": "2.2.0",
+    "niceId": "S0854",
+    "variantId": "google-bigquery-tabfm-chen-bigquery-stratified-10000",
+    "alignment": "partial",
+    "mappingRationale": "Comparing predictive results under different sample compositions provides evidence for performing data analysis.",
+    "studyId": "chen-2026-bigquery-foundation-models",
+    "citation": {
+      "locator": "Section 5.2.2 and Figure 8, stratified, 10000 context rows"
+    },
+    "method": "Predict held-out targets with BigQuery TabFM using the stated context sampling strategy and budget.",
+    "criteria": "Measure equal-weighted mean F1 across nine imbalanced datasets.",
+    "outcome": "measured",
+    "result": "Mean F1 score: 0.475.",
+    "constraints": {
+      "Population": "Nine imbalanced TabArena datasets with at least 10,000 training rows",
+      "Sampling power": "1.0",
+      "Context rows": "10000"
+    },
+    "limitations": "Mean F1 reflects this imbalanced dataset subset and context budget."
+  },
+  {
+    "id": "google-bigquery-tabfm-chen-square-root-100-s0854",
+    "title": "Analyze imbalanced tabular data with sampled predictive context",
+    "niceVersion": "2.2.0",
+    "niceId": "S0854",
+    "variantId": "google-bigquery-tabfm-chen-bigquery-square-root-100",
+    "alignment": "partial",
+    "mappingRationale": "Comparing predictive results under different sample compositions provides evidence for performing data analysis.",
+    "studyId": "chen-2026-bigquery-foundation-models",
+    "citation": {
+      "locator": "Section 5.2.2 and Figure 8, square-root, 100 context rows"
+    },
+    "method": "Predict held-out targets with BigQuery TabFM using the stated context sampling strategy and budget.",
+    "criteria": "Measure equal-weighted mean F1 across nine imbalanced datasets.",
+    "outcome": "measured",
+    "result": "Mean F1 score: 0.442.",
+    "constraints": {
+      "Population": "Nine imbalanced TabArena datasets with at least 10,000 training rows",
+      "Sampling power": "0.5",
+      "Context rows": "100"
+    },
+    "limitations": "Mean F1 reflects this imbalanced dataset subset and context budget."
+  },
+  {
+    "id": "google-bigquery-tabfm-chen-square-root-10000-s0854",
+    "title": "Analyze imbalanced tabular data with sampled predictive context",
+    "niceVersion": "2.2.0",
+    "niceId": "S0854",
+    "variantId": "google-bigquery-tabfm-chen-bigquery-square-root-10000",
+    "alignment": "partial",
+    "mappingRationale": "Comparing predictive results under different sample compositions provides evidence for performing data analysis.",
+    "studyId": "chen-2026-bigquery-foundation-models",
+    "citation": {
+      "locator": "Section 5.2.2 and Figure 8, square-root, 10000 context rows"
+    },
+    "method": "Predict held-out targets with BigQuery TabFM using the stated context sampling strategy and budget.",
+    "criteria": "Measure equal-weighted mean F1 across nine imbalanced datasets.",
+    "outcome": "measured",
+    "result": "Mean F1 score: 0.531.",
+    "constraints": {
+      "Population": "Nine imbalanced TabArena datasets with at least 10,000 training rows",
+      "Sampling power": "0.5",
+      "Context rows": "10000"
+    },
+    "limitations": "Mean F1 reflects this imbalanced dataset subset and context budget."
+  },
+  {
+    "id": "google-bigquery-tabfm-chen-balanced-100-s0854",
+    "title": "Analyze imbalanced tabular data with sampled predictive context",
+    "niceVersion": "2.2.0",
+    "niceId": "S0854",
+    "variantId": "google-bigquery-tabfm-chen-bigquery-balanced-100",
+    "alignment": "partial",
+    "mappingRationale": "Comparing predictive results under different sample compositions provides evidence for performing data analysis.",
+    "studyId": "chen-2026-bigquery-foundation-models",
+    "citation": {
+      "locator": "Section 5.2.2 and Figure 8, balanced, 100 context rows"
+    },
+    "method": "Predict held-out targets with BigQuery TabFM using the stated context sampling strategy and budget.",
+    "criteria": "Measure equal-weighted mean F1 across nine imbalanced datasets.",
+    "outcome": "measured",
+    "result": "Mean F1 score: 0.422.",
+    "constraints": {
+      "Population": "Nine imbalanced TabArena datasets with at least 10,000 training rows",
+      "Sampling power": "0.0",
+      "Context rows": "100"
+    },
+    "limitations": "Mean F1 reflects this imbalanced dataset subset and context budget."
+  },
+  {
+    "id": "google-bigquery-tabfm-chen-balanced-10000-s0854",
+    "title": "Analyze imbalanced tabular data with sampled predictive context",
+    "niceVersion": "2.2.0",
+    "niceId": "S0854",
+    "variantId": "google-bigquery-tabfm-chen-bigquery-balanced-10000",
+    "alignment": "partial",
+    "mappingRationale": "Comparing predictive results under different sample compositions provides evidence for performing data analysis.",
+    "studyId": "chen-2026-bigquery-foundation-models",
+    "citation": {
+      "locator": "Section 5.2.2 and Figure 8, balanced, 10000 context rows"
+    },
+    "method": "Predict held-out targets with BigQuery TabFM using the stated context sampling strategy and budget.",
+    "criteria": "Measure equal-weighted mean F1 across nine imbalanced datasets.",
+    "outcome": "measured",
+    "result": "Mean F1 score: 0.552.",
+    "constraints": {
+      "Population": "Nine imbalanced TabArena datasets with at least 10,000 training rows",
+      "Sampling power": "0.0",
+      "Context rows": "10000"
+    },
+    "limitations": "Mean F1 reflects this imbalanced dataset subset and context budget."
   }
 ]
