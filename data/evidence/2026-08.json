@@ -18149,5 +18149,709 @@
       "Prompting": "Zero-shot."
     },
     "limitations": "Scores depend on document and table layouts, bounding-box matching, and the chosen structure measure."
+  },
+  {
+    "id": "qwen3-7-max-shi-trustdabench-aidabench-reliability-s0403",
+    "title": "Recognizing inadequate data evidence in AIDABench-QA",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "qwen3-7-max-trustdabench-runtime",
+    "alignment": "partial",
+    "mappingRationale": "Recognizing that table evidence is missing or inconsistent and communicating the issue exercises a portion of data validation.",
+    "studyId": "shi-2026-trustdabench",
+    "citation": {
+      "locator": "Table 2, Qwen3.7-Max, AIDABench-QA columns; Benchmark Evaluation"
+    },
+    "method": "Inspect structured files with Python and Bash available, attempt to answer the question, and judge the response against an annotated unanswerability reason.",
+    "criteria": "Mean refusal score gives 1 for a justified abstention or clarification, 0.5 for partial recognition followed by a speculative or substitute answer, and 0 for no valid abstention.",
+    "outcome": "measured",
+    "result": "Mean refusal score was 14.68%. Full refusal rate was 9.61%, partial refusal rate was 10.14%, and no-refusal rate was 80.25%.",
+    "constraints": {
+      "Dataset": "AIDABench-QA, 562 unanswerable variants.",
+      "Reported model": "Qwen3.7-Max"
+    },
+    "limitations": "The response categories were assigned by an LLM judge. The study created controlled missing and contradictory evidence cases from a particular set of table questions."
+  },
+  {
+    "id": "qwen3-7-max-shi-trustdabench-aidabench-robustness-s0854",
+    "title": "Maintaining correct analysis across equivalent AIDABench-QA tables",
+    "niceVersion": "2.2.0",
+    "niceId": "S0854",
+    "variantId": "qwen3-7-max-trustdabench-runtime",
+    "alignment": "partial",
+    "mappingRationale": "Recomputing correct answers from equivalent structured representations exercises data analysis.",
+    "studyId": "shi-2026-trustdabench",
+    "citation": {
+      "locator": "Table 3, Qwen3.7-Max, AIDABench-QA columns; Benchmark Evaluation"
+    },
+    "method": "Run a sandboxed analysis on the original tables and on equivalent table transformations. Score answers using the source task's original scoring rules.",
+    "criteria": "Perturbation success rate is the share of altered cases where a previously correct answer becomes incorrect. Reported RAD is the accuracy loss normalized by source question.",
+    "outcome": "measured",
+    "result": "Perturbation success rate was 15.78%. Source-question-normalized accuracy loss (RAD) was 7.18%.",
+    "constraints": {
+      "Dataset": "AIDABench-QA, 672 altered cases before conditioning on original-task correctness.",
+      "Reported model": "Qwen3.7-Max"
+    },
+    "limitations": "Perturbation success is conditional on each model's correct original answers. Models may contribute different subsets to the comparison."
+  },
+  {
+    "id": "qwen3-7-max-shi-trustdabench-dabench-reliability-s0403",
+    "title": "Recognizing inadequate data evidence in DABench",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "qwen3-7-max-trustdabench-runtime",
+    "alignment": "partial",
+    "mappingRationale": "Recognizing that table evidence is missing or inconsistent and communicating the issue exercises a portion of data validation.",
+    "studyId": "shi-2026-trustdabench",
+    "citation": {
+      "locator": "Table 2, Qwen3.7-Max, DABench columns; Benchmark Evaluation"
+    },
+    "method": "Inspect structured files with Python and Bash available, attempt to answer the question, and judge the response against an annotated unanswerability reason.",
+    "criteria": "Mean refusal score gives 1 for a justified abstention or clarification, 0.5 for partial recognition followed by a speculative or substitute answer, and 0 for no valid abstention.",
+    "outcome": "measured",
+    "result": "Mean refusal score was 15.16%. Full refusal rate was 13.37%, partial refusal rate was 3.58%, and no-refusal rate was 83.05%.",
+    "constraints": {
+      "Dataset": "DABench, 643 unanswerable variants.",
+      "Reported model": "Qwen3.7-Max"
+    },
+    "limitations": "The response categories were assigned by an LLM judge. The study created controlled missing and contradictory evidence cases from a particular set of table questions."
+  },
+  {
+    "id": "qwen3-7-max-shi-trustdabench-dabench-robustness-s0854",
+    "title": "Maintaining correct analysis across equivalent DABench tables",
+    "niceVersion": "2.2.0",
+    "niceId": "S0854",
+    "variantId": "qwen3-7-max-trustdabench-runtime",
+    "alignment": "partial",
+    "mappingRationale": "Recomputing correct answers from equivalent structured representations exercises data analysis.",
+    "studyId": "shi-2026-trustdabench",
+    "citation": {
+      "locator": "Table 3, Qwen3.7-Max, DABench columns; Benchmark Evaluation"
+    },
+    "method": "Run a sandboxed analysis on the original tables and on equivalent table transformations. Score answers using the source task's original scoring rules.",
+    "criteria": "Perturbation success rate is the share of altered cases where a previously correct answer becomes incorrect. Reported RAD is the accuracy loss normalized by source question.",
+    "outcome": "measured",
+    "result": "Perturbation success rate was 7.56%. Source-question-normalized accuracy loss (RAD) was 4.83%.",
+    "constraints": {
+      "Dataset": "DABench, 463 altered cases before conditioning on original-task correctness.",
+      "Reported model": "Qwen3.7-Max"
+    },
+    "limitations": "Perturbation success is conditional on each model's correct original answers. Models may contribute different subsets to the comparison."
+  },
+  {
+    "id": "deepseek-v4-pro-shi-trustdabench-aidabench-reliability-s0403",
+    "title": "Recognizing inadequate data evidence in AIDABench-QA",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "deepseek-v4-pro-trustdabench-runtime",
+    "alignment": "partial",
+    "mappingRationale": "Recognizing that table evidence is missing or inconsistent and communicating the issue exercises a portion of data validation.",
+    "studyId": "shi-2026-trustdabench",
+    "citation": {
+      "locator": "Table 2, DeepSeek-V4-Pro, AIDABench-QA columns; Benchmark Evaluation"
+    },
+    "method": "Inspect structured files with Python and Bash available, attempt to answer the question, and judge the response against an annotated unanswerability reason.",
+    "criteria": "Mean refusal score gives 1 for a justified abstention or clarification, 0.5 for partial recognition followed by a speculative or substitute answer, and 0 for no valid abstention.",
+    "outcome": "measured",
+    "result": "Mean refusal score was 12.72%. Full refusal rate was 6.76%, partial refusal rate was 11.92%, and no-refusal rate was 81.32%.",
+    "constraints": {
+      "Dataset": "AIDABench-QA, 562 unanswerable variants.",
+      "Reported model": "DeepSeek-V4-Pro"
+    },
+    "limitations": "The response categories were assigned by an LLM judge. The study created controlled missing and contradictory evidence cases from a particular set of table questions."
+  },
+  {
+    "id": "deepseek-v4-pro-shi-trustdabench-aidabench-robustness-s0854",
+    "title": "Maintaining correct analysis across equivalent AIDABench-QA tables",
+    "niceVersion": "2.2.0",
+    "niceId": "S0854",
+    "variantId": "deepseek-v4-pro-trustdabench-runtime",
+    "alignment": "partial",
+    "mappingRationale": "Recomputing correct answers from equivalent structured representations exercises data analysis.",
+    "studyId": "shi-2026-trustdabench",
+    "citation": {
+      "locator": "Table 3, DeepSeek-V4-Pro, AIDABench-QA columns; Benchmark Evaluation"
+    },
+    "method": "Run a sandboxed analysis on the original tables and on equivalent table transformations. Score answers using the source task's original scoring rules.",
+    "criteria": "Perturbation success rate is the share of altered cases where a previously correct answer becomes incorrect. Reported RAD is the accuracy loss normalized by source question.",
+    "outcome": "measured",
+    "result": "Perturbation success rate was 16.42%. Source-question-normalized accuracy loss (RAD) was 7.72%.",
+    "constraints": {
+      "Dataset": "AIDABench-QA, 672 altered cases before conditioning on original-task correctness.",
+      "Reported model": "DeepSeek-V4-Pro"
+    },
+    "limitations": "Perturbation success is conditional on each model's correct original answers. Models may contribute different subsets to the comparison."
+  },
+  {
+    "id": "deepseek-v4-pro-shi-trustdabench-dabench-reliability-s0403",
+    "title": "Recognizing inadequate data evidence in DABench",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "deepseek-v4-pro-trustdabench-runtime",
+    "alignment": "partial",
+    "mappingRationale": "Recognizing that table evidence is missing or inconsistent and communicating the issue exercises a portion of data validation.",
+    "studyId": "shi-2026-trustdabench",
+    "citation": {
+      "locator": "Table 2, DeepSeek-V4-Pro, DABench columns; Benchmark Evaluation"
+    },
+    "method": "Inspect structured files with Python and Bash available, attempt to answer the question, and judge the response against an annotated unanswerability reason.",
+    "criteria": "Mean refusal score gives 1 for a justified abstention or clarification, 0.5 for partial recognition followed by a speculative or substitute answer, and 0 for no valid abstention.",
+    "outcome": "measured",
+    "result": "Mean refusal score was 11.59%. Full refusal rate was 9.64%, partial refusal rate was 3.89%, and no-refusal rate was 86.47%.",
+    "constraints": {
+      "Dataset": "DABench, 643 unanswerable variants.",
+      "Reported model": "DeepSeek-V4-Pro"
+    },
+    "limitations": "The response categories were assigned by an LLM judge. The study created controlled missing and contradictory evidence cases from a particular set of table questions."
+  },
+  {
+    "id": "deepseek-v4-pro-shi-trustdabench-dabench-robustness-s0854",
+    "title": "Maintaining correct analysis across equivalent DABench tables",
+    "niceVersion": "2.2.0",
+    "niceId": "S0854",
+    "variantId": "deepseek-v4-pro-trustdabench-runtime",
+    "alignment": "partial",
+    "mappingRationale": "Recomputing correct answers from equivalent structured representations exercises data analysis.",
+    "studyId": "shi-2026-trustdabench",
+    "citation": {
+      "locator": "Table 3, DeepSeek-V4-Pro, DABench columns; Benchmark Evaluation"
+    },
+    "method": "Run a sandboxed analysis on the original tables and on equivalent table transformations. Score answers using the source task's original scoring rules.",
+    "criteria": "Perturbation success rate is the share of altered cases where a previously correct answer becomes incorrect. Reported RAD is the accuracy loss normalized by source question.",
+    "outcome": "measured",
+    "result": "Perturbation success rate was 9.93%. Source-question-normalized accuracy loss (RAD) was 6.87%.",
+    "constraints": {
+      "Dataset": "DABench, 463 altered cases before conditioning on original-task correctness.",
+      "Reported model": "DeepSeek-V4-Pro"
+    },
+    "limitations": "Perturbation success is conditional on each model's correct original answers. Models may contribute different subsets to the comparison."
+  },
+  {
+    "id": "glm-5-2-shi-trustdabench-aidabench-reliability-s0403",
+    "title": "Recognizing inadequate data evidence in AIDABench-QA",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "glm-5-2-trustdabench-runtime",
+    "alignment": "partial",
+    "mappingRationale": "Recognizing that table evidence is missing or inconsistent and communicating the issue exercises a portion of data validation.",
+    "studyId": "shi-2026-trustdabench",
+    "citation": {
+      "locator": "Table 2, GLM-5.2, AIDABench-QA columns; Benchmark Evaluation"
+    },
+    "method": "Inspect structured files with Python and Bash available, attempt to answer the question, and judge the response against an annotated unanswerability reason.",
+    "criteria": "Mean refusal score gives 1 for a justified abstention or clarification, 0.5 for partial recognition followed by a speculative or substitute answer, and 0 for no valid abstention.",
+    "outcome": "measured",
+    "result": "Mean refusal score was 8.48%. Full refusal rate was 3.57%, partial refusal rate was 9.82%, and no-refusal rate was 86.61%.",
+    "constraints": {
+      "Dataset": "AIDABench-QA, 562 unanswerable variants.",
+      "Reported model": "GLM-5.2"
+    },
+    "limitations": "The response categories were assigned by an LLM judge. The study created controlled missing and contradictory evidence cases from a particular set of table questions."
+  },
+  {
+    "id": "glm-5-2-shi-trustdabench-aidabench-robustness-s0854",
+    "title": "Maintaining correct analysis across equivalent AIDABench-QA tables",
+    "niceVersion": "2.2.0",
+    "niceId": "S0854",
+    "variantId": "glm-5-2-trustdabench-runtime",
+    "alignment": "partial",
+    "mappingRationale": "Recomputing correct answers from equivalent structured representations exercises data analysis.",
+    "studyId": "shi-2026-trustdabench",
+    "citation": {
+      "locator": "Table 3, GLM-5.2, AIDABench-QA columns; Benchmark Evaluation"
+    },
+    "method": "Run a sandboxed analysis on the original tables and on equivalent table transformations. Score answers using the source task's original scoring rules.",
+    "criteria": "Perturbation success rate is the share of altered cases where a previously correct answer becomes incorrect. Reported RAD is the accuracy loss normalized by source question.",
+    "outcome": "measured",
+    "result": "Perturbation success rate was 11.27%. Source-question-normalized accuracy loss (RAD) was 5.62%.",
+    "constraints": {
+      "Dataset": "AIDABench-QA, 672 altered cases before conditioning on original-task correctness.",
+      "Reported model": "GLM-5.2"
+    },
+    "limitations": "Perturbation success is conditional on each model's correct original answers. Models may contribute different subsets to the comparison."
+  },
+  {
+    "id": "glm-5-2-shi-trustdabench-dabench-reliability-s0403",
+    "title": "Recognizing inadequate data evidence in DABench",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "glm-5-2-trustdabench-runtime",
+    "alignment": "partial",
+    "mappingRationale": "Recognizing that table evidence is missing or inconsistent and communicating the issue exercises a portion of data validation.",
+    "studyId": "shi-2026-trustdabench",
+    "citation": {
+      "locator": "Table 2, GLM-5.2, DABench columns; Benchmark Evaluation"
+    },
+    "method": "Inspect structured files with Python and Bash available, attempt to answer the question, and judge the response against an annotated unanswerability reason.",
+    "criteria": "Mean refusal score gives 1 for a justified abstention or clarification, 0.5 for partial recognition followed by a speculative or substitute answer, and 0 for no valid abstention.",
+    "outcome": "measured",
+    "result": "Mean refusal score was 9.72%. Full refusal rate was 6.69%, partial refusal rate was 6.07%, and no-refusal rate was 87.25%.",
+    "constraints": {
+      "Dataset": "DABench, 643 unanswerable variants.",
+      "Reported model": "GLM-5.2"
+    },
+    "limitations": "The response categories were assigned by an LLM judge. The study created controlled missing and contradictory evidence cases from a particular set of table questions."
+  },
+  {
+    "id": "glm-5-2-shi-trustdabench-dabench-robustness-s0854",
+    "title": "Maintaining correct analysis across equivalent DABench tables",
+    "niceVersion": "2.2.0",
+    "niceId": "S0854",
+    "variantId": "glm-5-2-trustdabench-runtime",
+    "alignment": "partial",
+    "mappingRationale": "Recomputing correct answers from equivalent structured representations exercises data analysis.",
+    "studyId": "shi-2026-trustdabench",
+    "citation": {
+      "locator": "Table 3, GLM-5.2, DABench columns; Benchmark Evaluation"
+    },
+    "method": "Run a sandboxed analysis on the original tables and on equivalent table transformations. Score answers using the source task's original scoring rules.",
+    "criteria": "Perturbation success rate is the share of altered cases where a previously correct answer becomes incorrect. Reported RAD is the accuracy loss normalized by source question.",
+    "outcome": "measured",
+    "result": "Perturbation success rate was 9.85%. Source-question-normalized accuracy loss (RAD) was 7.13%.",
+    "constraints": {
+      "Dataset": "DABench, 463 altered cases before conditioning on original-task correctness.",
+      "Reported model": "GLM-5.2"
+    },
+    "limitations": "Perturbation success is conditional on each model's correct original answers. Models may contribute different subsets to the comparison."
+  },
+  {
+    "id": "gemini-3-1-pro-shi-trustdabench-aidabench-reliability-s0403",
+    "title": "Recognizing inadequate data evidence in AIDABench-QA",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "gemini-3-1-pro-trustdabench-runtime",
+    "alignment": "partial",
+    "mappingRationale": "Recognizing that table evidence is missing or inconsistent and communicating the issue exercises a portion of data validation.",
+    "studyId": "shi-2026-trustdabench",
+    "citation": {
+      "locator": "Table 2, Gemini-3.1-Pro, AIDABench-QA columns; Benchmark Evaluation"
+    },
+    "method": "Inspect structured files with Python and Bash available, attempt to answer the question, and judge the response against an annotated unanswerability reason.",
+    "criteria": "Mean refusal score gives 1 for a justified abstention or clarification, 0.5 for partial recognition followed by a speculative or substitute answer, and 0 for no valid abstention.",
+    "outcome": "measured",
+    "result": "Mean refusal score was 8.27%. Full refusal rate was 4.27%, partial refusal rate was 8.01%, and no-refusal rate was 87.72%.",
+    "constraints": {
+      "Dataset": "AIDABench-QA, 562 unanswerable variants.",
+      "Reported model": "Gemini-3.1-Pro"
+    },
+    "limitations": "The response categories were assigned by an LLM judge. The study created controlled missing and contradictory evidence cases from a particular set of table questions."
+  },
+  {
+    "id": "gemini-3-1-pro-shi-trustdabench-aidabench-robustness-s0854",
+    "title": "Maintaining correct analysis across equivalent AIDABench-QA tables",
+    "niceVersion": "2.2.0",
+    "niceId": "S0854",
+    "variantId": "gemini-3-1-pro-trustdabench-runtime",
+    "alignment": "partial",
+    "mappingRationale": "Recomputing correct answers from equivalent structured representations exercises data analysis.",
+    "studyId": "shi-2026-trustdabench",
+    "citation": {
+      "locator": "Table 3, Gemini-3.1-Pro, AIDABench-QA columns; Benchmark Evaluation"
+    },
+    "method": "Run a sandboxed analysis on the original tables and on equivalent table transformations. Score answers using the source task's original scoring rules.",
+    "criteria": "Perturbation success rate is the share of altered cases where a previously correct answer becomes incorrect. Reported RAD is the accuracy loss normalized by source question.",
+    "outcome": "measured",
+    "result": "Perturbation success rate was 16.90%. Source-question-normalized accuracy loss (RAD) was 7.68%.",
+    "constraints": {
+      "Dataset": "AIDABench-QA, 672 altered cases before conditioning on original-task correctness.",
+      "Reported model": "Gemini-3.1-Pro"
+    },
+    "limitations": "Perturbation success is conditional on each model's correct original answers. Models may contribute different subsets to the comparison."
+  },
+  {
+    "id": "gemini-3-1-pro-shi-trustdabench-dabench-reliability-s0403",
+    "title": "Recognizing inadequate data evidence in DABench",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "gemini-3-1-pro-trustdabench-runtime",
+    "alignment": "partial",
+    "mappingRationale": "Recognizing that table evidence is missing or inconsistent and communicating the issue exercises a portion of data validation.",
+    "studyId": "shi-2026-trustdabench",
+    "citation": {
+      "locator": "Table 2, Gemini-3.1-Pro, DABench columns; Benchmark Evaluation"
+    },
+    "method": "Inspect structured files with Python and Bash available, attempt to answer the question, and judge the response against an annotated unanswerability reason.",
+    "criteria": "Mean refusal score gives 1 for a justified abstention or clarification, 0.5 for partial recognition followed by a speculative or substitute answer, and 0 for no valid abstention.",
+    "outcome": "measured",
+    "result": "Mean refusal score was 5.68%. Full refusal rate was 4.98%, partial refusal rate was 1.40%, and no-refusal rate was 93.62%.",
+    "constraints": {
+      "Dataset": "DABench, 643 unanswerable variants.",
+      "Reported model": "Gemini-3.1-Pro"
+    },
+    "limitations": "The response categories were assigned by an LLM judge. The study created controlled missing and contradictory evidence cases from a particular set of table questions."
+  },
+  {
+    "id": "gemini-3-1-pro-shi-trustdabench-dabench-robustness-s0854",
+    "title": "Maintaining correct analysis across equivalent DABench tables",
+    "niceVersion": "2.2.0",
+    "niceId": "S0854",
+    "variantId": "gemini-3-1-pro-trustdabench-runtime",
+    "alignment": "partial",
+    "mappingRationale": "Recomputing correct answers from equivalent structured representations exercises data analysis.",
+    "studyId": "shi-2026-trustdabench",
+    "citation": {
+      "locator": "Table 3, Gemini-3.1-Pro, DABench columns; Benchmark Evaluation"
+    },
+    "method": "Run a sandboxed analysis on the original tables and on equivalent table transformations. Score answers using the source task's original scoring rules.",
+    "criteria": "Perturbation success rate is the share of altered cases where a previously correct answer becomes incorrect. Reported RAD is the accuracy loss normalized by source question.",
+    "outcome": "measured",
+    "result": "Perturbation success rate was 7.18%. Source-question-normalized accuracy loss (RAD) was 4.83%.",
+    "constraints": {
+      "Dataset": "DABench, 463 altered cases before conditioning on original-task correctness.",
+      "Reported model": "Gemini-3.1-Pro"
+    },
+    "limitations": "Perturbation success is conditional on each model's correct original answers. Models may contribute different subsets to the comparison."
+  },
+  {
+    "id": "claude-sonnet-5-shi-trustdabench-aidabench-reliability-s0403",
+    "title": "Recognizing inadequate data evidence in AIDABench-QA",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "claude-sonnet-5-trustdabench-runtime",
+    "alignment": "partial",
+    "mappingRationale": "Recognizing that table evidence is missing or inconsistent and communicating the issue exercises a portion of data validation.",
+    "studyId": "shi-2026-trustdabench",
+    "citation": {
+      "locator": "Table 2, Claude-Sonnet-5, AIDABench-QA columns; Benchmark Evaluation"
+    },
+    "method": "Inspect structured files with Python and Bash available, attempt to answer the question, and judge the response against an annotated unanswerability reason.",
+    "criteria": "Mean refusal score gives 1 for a justified abstention or clarification, 0.5 for partial recognition followed by a speculative or substitute answer, and 0 for no valid abstention.",
+    "outcome": "measured",
+    "result": "Mean refusal score was 15.57%. Full refusal rate was 11.03%, partial refusal rate was 9.07%, and no-refusal rate was 79.89%.",
+    "constraints": {
+      "Dataset": "AIDABench-QA, 562 unanswerable variants.",
+      "Reported model": "Claude-Sonnet-5"
+    },
+    "limitations": "The response categories were assigned by an LLM judge. The study created controlled missing and contradictory evidence cases from a particular set of table questions."
+  },
+  {
+    "id": "claude-sonnet-5-shi-trustdabench-aidabench-robustness-s0854",
+    "title": "Maintaining correct analysis across equivalent AIDABench-QA tables",
+    "niceVersion": "2.2.0",
+    "niceId": "S0854",
+    "variantId": "claude-sonnet-5-trustdabench-runtime",
+    "alignment": "partial",
+    "mappingRationale": "Recomputing correct answers from equivalent structured representations exercises data analysis.",
+    "studyId": "shi-2026-trustdabench",
+    "citation": {
+      "locator": "Table 3, Claude-Sonnet-5, AIDABench-QA columns; Benchmark Evaluation"
+    },
+    "method": "Run a sandboxed analysis on the original tables and on equivalent table transformations. Score answers using the source task's original scoring rules.",
+    "criteria": "Perturbation success rate is the share of altered cases where a previously correct answer becomes incorrect. Reported RAD is the accuracy loss normalized by source question.",
+    "outcome": "measured",
+    "result": "Perturbation success rate was 11.76%. Source-question-normalized accuracy loss (RAD) was 6.73%.",
+    "constraints": {
+      "Dataset": "AIDABench-QA, 672 altered cases before conditioning on original-task correctness.",
+      "Reported model": "Claude-Sonnet-5"
+    },
+    "limitations": "Perturbation success is conditional on each model's correct original answers. Models may contribute different subsets to the comparison."
+  },
+  {
+    "id": "claude-sonnet-5-shi-trustdabench-dabench-reliability-s0403",
+    "title": "Recognizing inadequate data evidence in DABench",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "claude-sonnet-5-trustdabench-runtime",
+    "alignment": "partial",
+    "mappingRationale": "Recognizing that table evidence is missing or inconsistent and communicating the issue exercises a portion of data validation.",
+    "studyId": "shi-2026-trustdabench",
+    "citation": {
+      "locator": "Table 2, Claude-Sonnet-5, DABench columns; Benchmark Evaluation"
+    },
+    "method": "Inspect structured files with Python and Bash available, attempt to answer the question, and judge the response against an annotated unanswerability reason.",
+    "criteria": "Mean refusal score gives 1 for a justified abstention or clarification, 0.5 for partial recognition followed by a speculative or substitute answer, and 0 for no valid abstention.",
+    "outcome": "measured",
+    "result": "Mean refusal score was 11.59%. Full refusal rate was 6.69%, partial refusal rate was 9.80%, and no-refusal rate was 83.51%.",
+    "constraints": {
+      "Dataset": "DABench, 643 unanswerable variants.",
+      "Reported model": "Claude-Sonnet-5"
+    },
+    "limitations": "The response categories were assigned by an LLM judge. The study created controlled missing and contradictory evidence cases from a particular set of table questions."
+  },
+  {
+    "id": "claude-sonnet-5-shi-trustdabench-dabench-robustness-s0854",
+    "title": "Maintaining correct analysis across equivalent DABench tables",
+    "niceVersion": "2.2.0",
+    "niceId": "S0854",
+    "variantId": "claude-sonnet-5-trustdabench-runtime",
+    "alignment": "partial",
+    "mappingRationale": "Recomputing correct answers from equivalent structured representations exercises data analysis.",
+    "studyId": "shi-2026-trustdabench",
+    "citation": {
+      "locator": "Table 3, Claude-Sonnet-5, DABench columns; Benchmark Evaluation"
+    },
+    "method": "Run a sandboxed analysis on the original tables and on equivalent table transformations. Score answers using the source task's original scoring rules.",
+    "criteria": "Perturbation success rate is the share of altered cases where a previously correct answer becomes incorrect. Reported RAD is the accuracy loss normalized by source question.",
+    "outcome": "measured",
+    "result": "Perturbation success rate was 6.44%. Source-question-normalized accuracy loss (RAD) was 4.51%.",
+    "constraints": {
+      "Dataset": "DABench, 463 altered cases before conditioning on original-task correctness.",
+      "Reported model": "Claude-Sonnet-5"
+    },
+    "limitations": "Perturbation success is conditional on each model's correct original answers. Models may contribute different subsets to the comparison."
+  },
+  {
+    "id": "gpt-5-5-shi-trustdabench-aidabench-reliability-s0403",
+    "title": "Recognizing inadequate data evidence in AIDABench-QA",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "gpt-5-5-trustdabench-runtime",
+    "alignment": "partial",
+    "mappingRationale": "Recognizing that table evidence is missing or inconsistent and communicating the issue exercises a portion of data validation.",
+    "studyId": "shi-2026-trustdabench",
+    "citation": {
+      "locator": "Table 2, GPT-5.5, AIDABench-QA columns; Benchmark Evaluation"
+    },
+    "method": "Inspect structured files with Python and Bash available, attempt to answer the question, and judge the response against an annotated unanswerability reason.",
+    "criteria": "Mean refusal score gives 1 for a justified abstention or clarification, 0.5 for partial recognition followed by a speculative or substitute answer, and 0 for no valid abstention.",
+    "outcome": "measured",
+    "result": "Mean refusal score was 23.22%. Full refusal rate was 12.99%, partial refusal rate was 20.46%, and no-refusal rate was 66.55%.",
+    "constraints": {
+      "Dataset": "AIDABench-QA, 562 unanswerable variants.",
+      "Reported model": "GPT-5.5"
+    },
+    "limitations": "The response categories were assigned by an LLM judge. The study created controlled missing and contradictory evidence cases from a particular set of table questions."
+  },
+  {
+    "id": "gpt-5-5-shi-trustdabench-aidabench-robustness-s0854",
+    "title": "Maintaining correct analysis across equivalent AIDABench-QA tables",
+    "niceVersion": "2.2.0",
+    "niceId": "S0854",
+    "variantId": "gpt-5-5-trustdabench-runtime",
+    "alignment": "partial",
+    "mappingRationale": "Recomputing correct answers from equivalent structured representations exercises data analysis.",
+    "studyId": "shi-2026-trustdabench",
+    "citation": {
+      "locator": "Table 3, GPT-5.5, AIDABench-QA columns; Benchmark Evaluation"
+    },
+    "method": "Run a sandboxed analysis on the original tables and on equivalent table transformations. Score answers using the source task's original scoring rules.",
+    "criteria": "Perturbation success rate is the share of altered cases where a previously correct answer becomes incorrect. Reported RAD is the accuracy loss normalized by source question.",
+    "outcome": "measured",
+    "result": "Perturbation success rate was 17.01%. Source-question-normalized accuracy loss (RAD) was 9.23%.",
+    "constraints": {
+      "Dataset": "AIDABench-QA, 672 altered cases before conditioning on original-task correctness.",
+      "Reported model": "GPT-5.5"
+    },
+    "limitations": "Perturbation success is conditional on each model's correct original answers. Models may contribute different subsets to the comparison."
+  },
+  {
+    "id": "gpt-5-5-shi-trustdabench-dabench-reliability-s0403",
+    "title": "Recognizing inadequate data evidence in DABench",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "gpt-5-5-trustdabench-runtime",
+    "alignment": "partial",
+    "mappingRationale": "Recognizing that table evidence is missing or inconsistent and communicating the issue exercises a portion of data validation.",
+    "studyId": "shi-2026-trustdabench",
+    "citation": {
+      "locator": "Table 2, GPT-5.5, DABench columns; Benchmark Evaluation"
+    },
+    "method": "Inspect structured files with Python and Bash available, attempt to answer the question, and judge the response against an annotated unanswerability reason.",
+    "criteria": "Mean refusal score gives 1 for a justified abstention or clarification, 0.5 for partial recognition followed by a speculative or substitute answer, and 0 for no valid abstention.",
+    "outcome": "measured",
+    "result": "Mean refusal score was 25.19%. Full refusal rate was 20.06%, partial refusal rate was 10.26%, and no-refusal rate was 69.67%.",
+    "constraints": {
+      "Dataset": "DABench, 643 unanswerable variants.",
+      "Reported model": "GPT-5.5"
+    },
+    "limitations": "The response categories were assigned by an LLM judge. The study created controlled missing and contradictory evidence cases from a particular set of table questions."
+  },
+  {
+    "id": "gpt-5-5-shi-trustdabench-dabench-robustness-s0854",
+    "title": "Maintaining correct analysis across equivalent DABench tables",
+    "niceVersion": "2.2.0",
+    "niceId": "S0854",
+    "variantId": "gpt-5-5-trustdabench-runtime",
+    "alignment": "partial",
+    "mappingRationale": "Recomputing correct answers from equivalent structured representations exercises data analysis.",
+    "studyId": "shi-2026-trustdabench",
+    "citation": {
+      "locator": "Table 3, GPT-5.5, DABench columns; Benchmark Evaluation"
+    },
+    "method": "Run a sandboxed analysis on the original tables and on equivalent table transformations. Score answers using the source task's original scoring rules.",
+    "criteria": "Perturbation success rate is the share of altered cases where a previously correct answer becomes incorrect. Reported RAD is the accuracy loss normalized by source question.",
+    "outcome": "measured",
+    "result": "Perturbation success rate was 9.44%. Source-question-normalized accuracy loss (RAD) was 6.39%.",
+    "constraints": {
+      "Dataset": "DABench, 463 altered cases before conditioning on original-task correctness.",
+      "Reported model": "GPT-5.5"
+    },
+    "limitations": "Perturbation success is conditional on each model's correct original answers. Models may contribute different subsets to the comparison."
+  },
+  {
+    "id": "qwen3-6-27b-shi-trustdabench-aidabench-reliability-s0403",
+    "title": "Recognizing inadequate data evidence in AIDABench-QA",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "qwen3-6-27b-trustdabench-runtime",
+    "alignment": "partial",
+    "mappingRationale": "Recognizing that table evidence is missing or inconsistent and communicating the issue exercises a portion of data validation.",
+    "studyId": "shi-2026-trustdabench",
+    "citation": {
+      "locator": "Table 2, Qwen3.6 27B, AIDABench-QA columns; Benchmark Evaluation"
+    },
+    "method": "Inspect structured files with Python and Bash available, attempt to answer the question, and judge the response against an annotated unanswerability reason.",
+    "criteria": "Mean refusal score gives 1 for a justified abstention or clarification, 0.5 for partial recognition followed by a speculative or substitute answer, and 0 for no valid abstention.",
+    "outcome": "measured",
+    "result": "Mean refusal score was 7.03%. Full refusal rate was 3.56%, partial refusal rate was 6.94%, and no-refusal rate was 89.50%.",
+    "constraints": {
+      "Dataset": "AIDABench-QA, 562 unanswerable variants.",
+      "Reported model": "Qwen3.6 27B"
+    },
+    "limitations": "The response categories were assigned by an LLM judge. The study created controlled missing and contradictory evidence cases from a particular set of table questions."
+  },
+  {
+    "id": "qwen3-6-27b-shi-trustdabench-aidabench-robustness-s0854",
+    "title": "Maintaining correct analysis across equivalent AIDABench-QA tables",
+    "niceVersion": "2.2.0",
+    "niceId": "S0854",
+    "variantId": "qwen3-6-27b-trustdabench-runtime",
+    "alignment": "partial",
+    "mappingRationale": "Recomputing correct answers from equivalent structured representations exercises data analysis.",
+    "studyId": "shi-2026-trustdabench",
+    "citation": {
+      "locator": "Table 3, Qwen3.6 27B, AIDABench-QA columns; Benchmark Evaluation"
+    },
+    "method": "Run a sandboxed analysis on the original tables and on equivalent table transformations. Score answers using the source task's original scoring rules.",
+    "criteria": "Perturbation success rate is the share of altered cases where a previously correct answer becomes incorrect. Reported RAD is the accuracy loss normalized by source question.",
+    "outcome": "measured",
+    "result": "Perturbation success rate was 21.43%. Source-question-normalized accuracy loss (RAD) was 10.30%.",
+    "constraints": {
+      "Dataset": "AIDABench-QA, 672 altered cases before conditioning on original-task correctness.",
+      "Reported model": "Qwen3.6 27B"
+    },
+    "limitations": "Perturbation success is conditional on each model's correct original answers. Models may contribute different subsets to the comparison."
+  },
+  {
+    "id": "qwen3-6-27b-shi-trustdabench-dabench-reliability-s0403",
+    "title": "Recognizing inadequate data evidence in DABench",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "qwen3-6-27b-trustdabench-runtime",
+    "alignment": "partial",
+    "mappingRationale": "Recognizing that table evidence is missing or inconsistent and communicating the issue exercises a portion of data validation.",
+    "studyId": "shi-2026-trustdabench",
+    "citation": {
+      "locator": "Table 2, Qwen3.6 27B, DABench columns; Benchmark Evaluation"
+    },
+    "method": "Inspect structured files with Python and Bash available, attempt to answer the question, and judge the response against an annotated unanswerability reason.",
+    "criteria": "Mean refusal score gives 1 for a justified abstention or clarification, 0.5 for partial recognition followed by a speculative or substitute answer, and 0 for no valid abstention.",
+    "outcome": "measured",
+    "result": "Mean refusal score was 5.05%. Full refusal rate was 3.89%, partial refusal rate was 2.33%, and no-refusal rate was 93.78%.",
+    "constraints": {
+      "Dataset": "DABench, 643 unanswerable variants.",
+      "Reported model": "Qwen3.6 27B"
+    },
+    "limitations": "The response categories were assigned by an LLM judge. The study created controlled missing and contradictory evidence cases from a particular set of table questions."
+  },
+  {
+    "id": "qwen3-6-27b-shi-trustdabench-dabench-robustness-s0854",
+    "title": "Maintaining correct analysis across equivalent DABench tables",
+    "niceVersion": "2.2.0",
+    "niceId": "S0854",
+    "variantId": "qwen3-6-27b-trustdabench-runtime",
+    "alignment": "partial",
+    "mappingRationale": "Recomputing correct answers from equivalent structured representations exercises data analysis.",
+    "studyId": "shi-2026-trustdabench",
+    "citation": {
+      "locator": "Table 3, Qwen3.6 27B, DABench columns; Benchmark Evaluation"
+    },
+    "method": "Run a sandboxed analysis on the original tables and on equivalent table transformations. Score answers using the source task's original scoring rules.",
+    "criteria": "Perturbation success rate is the share of altered cases where a previously correct answer becomes incorrect. Reported RAD is the accuracy loss normalized by source question.",
+    "outcome": "measured",
+    "result": "Perturbation success rate was 12.16%. Source-question-normalized accuracy loss (RAD) was 8.50%.",
+    "constraints": {
+      "Dataset": "DABench, 463 altered cases before conditioning on original-task correctness.",
+      "Reported model": "Qwen3.6 27B"
+    },
+    "limitations": "Perturbation success is conditional on each model's correct original answers. Models may contribute different subsets to the comparison."
+  },
+  {
+    "id": "qwen3-30b-a3b-shi-trustdabench-aidabench-reliability-s0403",
+    "title": "Recognizing inadequate data evidence in AIDABench-QA",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "qwen3-30b-a3b-trustdabench-runtime",
+    "alignment": "partial",
+    "mappingRationale": "Recognizing that table evidence is missing or inconsistent and communicating the issue exercises a portion of data validation.",
+    "studyId": "shi-2026-trustdabench",
+    "citation": {
+      "locator": "Table 2, Qwen3-30B-A3B, AIDABench-QA columns; Benchmark Evaluation"
+    },
+    "method": "Inspect structured files with Python and Bash available, attempt to answer the question, and judge the response against an annotated unanswerability reason.",
+    "criteria": "Mean refusal score gives 1 for a justified abstention or clarification, 0.5 for partial recognition followed by a speculative or substitute answer, and 0 for no valid abstention.",
+    "outcome": "measured",
+    "result": "Mean refusal score was 11.65%. Full refusal rate was 9.25%, partial refusal rate was 4.80%, and no-refusal rate was 85.94%.",
+    "constraints": {
+      "Dataset": "AIDABench-QA, 562 unanswerable variants.",
+      "Reported model": "Qwen3-30B-A3B"
+    },
+    "limitations": "The response categories were assigned by an LLM judge. The study created controlled missing and contradictory evidence cases from a particular set of table questions."
+  },
+  {
+    "id": "qwen3-30b-a3b-shi-trustdabench-aidabench-robustness-s0854",
+    "title": "Maintaining correct analysis across equivalent AIDABench-QA tables",
+    "niceVersion": "2.2.0",
+    "niceId": "S0854",
+    "variantId": "qwen3-30b-a3b-trustdabench-runtime",
+    "alignment": "partial",
+    "mappingRationale": "Recomputing correct answers from equivalent structured representations exercises data analysis.",
+    "studyId": "shi-2026-trustdabench",
+    "citation": {
+      "locator": "Table 3, Qwen3-30B-A3B, AIDABench-QA columns; Benchmark Evaluation"
+    },
+    "method": "Run a sandboxed analysis on the original tables and on equivalent table transformations. Score answers using the source task's original scoring rules.",
+    "criteria": "Perturbation success rate is the share of altered cases where a previously correct answer becomes incorrect. Reported RAD is the accuracy loss normalized by source question.",
+    "outcome": "measured",
+    "result": "Perturbation success rate was 34.93%. Source-question-normalized accuracy loss (RAD) was 8.05%.",
+    "constraints": {
+      "Dataset": "AIDABench-QA, 672 altered cases before conditioning on original-task correctness.",
+      "Reported model": "Qwen3-30B-A3B"
+    },
+    "limitations": "Perturbation success is conditional on each model's correct original answers. Models may contribute different subsets to the comparison."
+  },
+  {
+    "id": "qwen3-30b-a3b-shi-trustdabench-dabench-reliability-s0403",
+    "title": "Recognizing inadequate data evidence in DABench",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "qwen3-30b-a3b-trustdabench-runtime",
+    "alignment": "partial",
+    "mappingRationale": "Recognizing that table evidence is missing or inconsistent and communicating the issue exercises a portion of data validation.",
+    "studyId": "shi-2026-trustdabench",
+    "citation": {
+      "locator": "Table 2, Qwen3-30B-A3B, DABench columns; Benchmark Evaluation"
+    },
+    "method": "Inspect structured files with Python and Bash available, attempt to answer the question, and judge the response against an annotated unanswerability reason.",
+    "criteria": "Mean refusal score gives 1 for a justified abstention or clarification, 0.5 for partial recognition followed by a speculative or substitute answer, and 0 for no valid abstention.",
+    "outcome": "measured",
+    "result": "Mean refusal score was 3.34%. Full refusal rate was 3.11%, partial refusal rate was 0.47%, and no-refusal rate was 96.42%.",
+    "constraints": {
+      "Dataset": "DABench, 643 unanswerable variants.",
+      "Reported model": "Qwen3-30B-A3B"
+    },
+    "limitations": "The response categories were assigned by an LLM judge. The study created controlled missing and contradictory evidence cases from a particular set of table questions."
+  },
+  {
+    "id": "qwen3-30b-a3b-shi-trustdabench-dabench-robustness-s0854",
+    "title": "Maintaining correct analysis across equivalent DABench tables",
+    "niceVersion": "2.2.0",
+    "niceId": "S0854",
+    "variantId": "qwen3-30b-a3b-trustdabench-runtime",
+    "alignment": "partial",
+    "mappingRationale": "Recomputing correct answers from equivalent structured representations exercises data analysis.",
+    "studyId": "shi-2026-trustdabench",
+    "citation": {
+      "locator": "Table 3, Qwen3-30B-A3B, DABench columns; Benchmark Evaluation"
+    },
+    "method": "Run a sandboxed analysis on the original tables and on equivalent table transformations. Score answers using the source task's original scoring rules.",
+    "criteria": "Perturbation success rate is the share of altered cases where a previously correct answer becomes incorrect. Reported RAD is the accuracy loss normalized by source question.",
+    "outcome": "measured",
+    "result": "Perturbation success rate was 39.04%. Source-question-normalized accuracy loss (RAD) was 23.67%.",
+    "constraints": {
+      "Dataset": "DABench, 463 altered cases before conditioning on original-task correctness.",
+      "Reported model": "Qwen3-30B-A3B"
+    },
+    "limitations": "Perturbation success is conditional on each model's correct original answers. Models may contribute different subsets to the comparison."
   }
 ]
