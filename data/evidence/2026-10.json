@@ -41736,5 +41736,467 @@
       "Configuration": "Source submission label Mistral-Large. Generation settings beyond those named in the label are undisclosed."
     },
     "limitations": "Benchmark programs are small contest solutions. Raw issue counts depend on code length. Incomplete implementations can affect the maintainability index."
+  },
+  {
+    "id": "qwen-plus-zhang-imperfect-tables-direct-s0911",
+    "title": "Answering questions over imperfect tables (Direct)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0911",
+    "variantId": "qwen-plus-zhang-imperfect-tables-v2-direct",
+    "alignment": "partial",
+    "mappingRationale": "Answering questions by finding and computing relevant table values exercises the data query skill, with accuracy also depending on handling data-quality problems.",
+    "studyId": "zhang-imperfect-table-qa-v2",
+    "citation": {
+      "locator": "Table 20, Qwen Plus, Direct; Sections 5 and B.1"
+    },
+    "method": "The model answers with the table in context.",
+    "criteria": "End-to-end accuracy is the percentage of final submissions judged correct by the benchmark's scoring rule.",
+    "outcome": "measured",
+    "result": "Final-answer accuracy was 11.8%.",
+    "constraints": {
+      "Dataset": "All 313 RADAR-T instances.",
+      "Configuration": "GPT-5 Mini uses low reasoning effort in GBDI. The DeepSeek API is run without thinking. Bailian models specify temperature zero."
+    },
+    "limitations": "The workflows have different inference budgets. Accuracy combines validation, repair, and question answering."
+  },
+  {
+    "id": "qwen-plus-zhang-imperfect-tables-code-agent-s0911",
+    "title": "Answering questions over imperfect tables (Code Agent)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0911",
+    "variantId": "qwen-plus-zhang-imperfect-tables-v2-code-agent",
+    "alignment": "partial",
+    "mappingRationale": "Answering questions by finding and computing relevant table values exercises the data query skill, with accuracy also depending on handling data-quality problems.",
+    "studyId": "zhang-imperfect-table-qa-v2",
+    "citation": {
+      "locator": "Table 20, Qwen Plus, Code Agent; Sections 5 and B.1"
+    },
+    "method": "The model can inspect and query the table by executing code.",
+    "criteria": "End-to-end accuracy is the percentage of final submissions judged correct by the benchmark's scoring rule.",
+    "outcome": "measured",
+    "result": "Final-answer accuracy was 54.0%.",
+    "constraints": {
+      "Dataset": "All 313 RADAR-T instances.",
+      "Configuration": "GPT-5 Mini uses low reasoning effort in GBDI. The DeepSeek API is run without thinking. Bailian models specify temperature zero."
+    },
+    "limitations": "The workflows have different inference budgets. Accuracy combines validation, repair, and question answering."
+  },
+  {
+    "id": "qwen-plus-zhang-imperfect-tables-gbdi-s0911",
+    "title": "Answering questions over imperfect tables (GBDI)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0911",
+    "variantId": "qwen-plus-zhang-imperfect-tables-v2-gbdi",
+    "alignment": "partial",
+    "mappingRationale": "Answering questions by finding and computing relevant table values exercises the data query skill, with accuracy also depending on handling data-quality problems.",
+    "studyId": "zhang-imperfect-table-qa-v2",
+    "citation": {
+      "locator": "Table 20, Qwen Plus, GBDI; Sections 5 and B.1"
+    },
+    "method": "The workflow collects error candidates from five randomized views, verifies candidates, and runs a code-based answerer with intervention guidance.",
+    "criteria": "End-to-end accuracy is the percentage of final submissions judged correct by the benchmark's scoring rule.",
+    "outcome": "measured",
+    "result": "Final-answer accuracy was 64.9%.",
+    "constraints": {
+      "Dataset": "All 313 RADAR-T instances.",
+      "Configuration": "GPT-5 Mini uses low reasoning effort in GBDI. The DeepSeek API is run without thinking. Bailian models specify temperature zero."
+    },
+    "limitations": "The workflows have different inference budgets. Accuracy combines validation, repair, and question answering."
+  },
+  {
+    "id": "qwen-plus-zhang-imperfect-tables-repeated-5-s0403",
+    "title": "Locating critical data errors in an imperfect table (Repeated-5)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "qwen-plus-zhang-imperfect-tables-v2-repeated-5",
+    "alignment": "direct",
+    "mappingRationale": "Identifying the table rows containing errors relevant to the question directly exercises validating data.",
+    "studyId": "zhang-imperfect-table-qa-v2",
+    "citation": {
+      "locator": "Tables 9 and 19, Qwen Plus, Repeated-5; Appendix D.1"
+    },
+    "method": "An independent model call inspects each of five views using the released row order. The union of valid row nominations is compared with human references.",
+    "criteria": "Complete discovery requires finding every critical row. Row-level macro-F1 captures the balance of precision and recall.",
+    "outcome": "measured",
+    "result": "Complete discovery rate was 58.9%. Row-level macro-F1 was 68.9%.",
+    "constraints": {
+      "Budget": "Five calls for each condition.",
+      "Dataset": "141 human-reviewed cases with at least one critical row."
+    },
+    "limitations": "Complete discovery does not penalize all false positive rows. The benchmark evaluates error localization, before any repair."
+  },
+  {
+    "id": "qwen-plus-zhang-imperfect-tables-random-5-s0403",
+    "title": "Locating critical data errors in an imperfect table (Random-5)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "qwen-plus-zhang-imperfect-tables-v2-random-5",
+    "alignment": "direct",
+    "mappingRationale": "Identifying the table rows containing errors relevant to the question directly exercises validating data.",
+    "studyId": "zhang-imperfect-table-qa-v2",
+    "citation": {
+      "locator": "Tables 9 and 19, Qwen Plus, Random-5; Appendix D.1"
+    },
+    "method": "An independent model call inspects each of five views using a fresh row permutation. The union of valid row nominations is compared with human references.",
+    "criteria": "Complete discovery requires finding every critical row. Row-level macro-F1 captures the balance of precision and recall.",
+    "outcome": "measured",
+    "result": "Complete discovery rate was 78.7%. Row-level macro-F1 was 74.6%.",
+    "constraints": {
+      "Budget": "Five calls for each condition.",
+      "Dataset": "141 human-reviewed cases with at least one critical row."
+    },
+    "limitations": "Complete discovery does not penalize all false positive rows. The benchmark evaluates error localization, before any repair."
+  },
+  {
+    "id": "glm-4-5-air-zhang-imperfect-tables-direct-s0911",
+    "title": "Answering questions over imperfect tables (Direct)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0911",
+    "variantId": "glm-4-5-air-zhang-imperfect-tables-v2-direct",
+    "alignment": "partial",
+    "mappingRationale": "Answering questions by finding and computing relevant table values exercises the data query skill, with accuracy also depending on handling data-quality problems.",
+    "studyId": "zhang-imperfect-table-qa-v2",
+    "citation": {
+      "locator": "Table 20, GLM-4.5-Air, Direct; Sections 5 and B.1"
+    },
+    "method": "The model answers with the table in context.",
+    "criteria": "End-to-end accuracy is the percentage of final submissions judged correct by the benchmark's scoring rule.",
+    "outcome": "measured",
+    "result": "Final-answer accuracy was 4.5%.",
+    "constraints": {
+      "Dataset": "All 313 RADAR-T instances.",
+      "Configuration": "GPT-5 Mini uses low reasoning effort in GBDI. The DeepSeek API is run without thinking. Bailian models specify temperature zero."
+    },
+    "limitations": "The workflows have different inference budgets. Accuracy combines validation, repair, and question answering."
+  },
+  {
+    "id": "glm-4-5-air-zhang-imperfect-tables-code-agent-s0911",
+    "title": "Answering questions over imperfect tables (Code Agent)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0911",
+    "variantId": "glm-4-5-air-zhang-imperfect-tables-v2-code-agent",
+    "alignment": "partial",
+    "mappingRationale": "Answering questions by finding and computing relevant table values exercises the data query skill, with accuracy also depending on handling data-quality problems.",
+    "studyId": "zhang-imperfect-table-qa-v2",
+    "citation": {
+      "locator": "Table 20, GLM-4.5-Air, Code Agent; Sections 5 and B.1"
+    },
+    "method": "The model can inspect and query the table by executing code.",
+    "criteria": "End-to-end accuracy is the percentage of final submissions judged correct by the benchmark's scoring rule.",
+    "outcome": "measured",
+    "result": "Final-answer accuracy was 41.2%.",
+    "constraints": {
+      "Dataset": "All 313 RADAR-T instances.",
+      "Configuration": "GPT-5 Mini uses low reasoning effort in GBDI. The DeepSeek API is run without thinking. Bailian models specify temperature zero."
+    },
+    "limitations": "The workflows have different inference budgets. Accuracy combines validation, repair, and question answering."
+  },
+  {
+    "id": "glm-4-5-air-zhang-imperfect-tables-gbdi-s0911",
+    "title": "Answering questions over imperfect tables (GBDI)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0911",
+    "variantId": "glm-4-5-air-zhang-imperfect-tables-v2-gbdi",
+    "alignment": "partial",
+    "mappingRationale": "Answering questions by finding and computing relevant table values exercises the data query skill, with accuracy also depending on handling data-quality problems.",
+    "studyId": "zhang-imperfect-table-qa-v2",
+    "citation": {
+      "locator": "Table 20, GLM-4.5-Air, GBDI; Sections 5 and B.1"
+    },
+    "method": "The workflow collects error candidates from five randomized views, verifies candidates, and runs a code-based answerer with intervention guidance.",
+    "criteria": "End-to-end accuracy is the percentage of final submissions judged correct by the benchmark's scoring rule.",
+    "outcome": "measured",
+    "result": "Final-answer accuracy was 49.5%.",
+    "constraints": {
+      "Dataset": "All 313 RADAR-T instances.",
+      "Configuration": "GPT-5 Mini uses low reasoning effort in GBDI. The DeepSeek API is run without thinking. Bailian models specify temperature zero."
+    },
+    "limitations": "The workflows have different inference budgets. Accuracy combines validation, repair, and question answering."
+  },
+  {
+    "id": "glm-4-5-air-zhang-imperfect-tables-repeated-5-s0403",
+    "title": "Locating critical data errors in an imperfect table (Repeated-5)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "glm-4-5-air-zhang-imperfect-tables-v2-repeated-5",
+    "alignment": "direct",
+    "mappingRationale": "Identifying the table rows containing errors relevant to the question directly exercises validating data.",
+    "studyId": "zhang-imperfect-table-qa-v2",
+    "citation": {
+      "locator": "Tables 9 and 19, GLM-4.5-Air, Repeated-5; Appendix D.1"
+    },
+    "method": "An independent model call inspects each of five views using the released row order. The union of valid row nominations is compared with human references.",
+    "criteria": "Complete discovery requires finding every critical row. Row-level macro-F1 captures the balance of precision and recall.",
+    "outcome": "measured",
+    "result": "Complete discovery rate was 61.0%. Row-level macro-F1 was 62.5%.",
+    "constraints": {
+      "Budget": "Five calls for each condition.",
+      "Dataset": "141 human-reviewed cases with at least one critical row."
+    },
+    "limitations": "Complete discovery does not penalize all false positive rows. The benchmark evaluates error localization, before any repair."
+  },
+  {
+    "id": "glm-4-5-air-zhang-imperfect-tables-random-5-s0403",
+    "title": "Locating critical data errors in an imperfect table (Random-5)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "glm-4-5-air-zhang-imperfect-tables-v2-random-5",
+    "alignment": "direct",
+    "mappingRationale": "Identifying the table rows containing errors relevant to the question directly exercises validating data.",
+    "studyId": "zhang-imperfect-table-qa-v2",
+    "citation": {
+      "locator": "Tables 9 and 19, GLM-4.5-Air, Random-5; Appendix D.1"
+    },
+    "method": "An independent model call inspects each of five views using a fresh row permutation. The union of valid row nominations is compared with human references.",
+    "criteria": "Complete discovery requires finding every critical row. Row-level macro-F1 captures the balance of precision and recall.",
+    "outcome": "measured",
+    "result": "Complete discovery rate was 66.7%. Row-level macro-F1 was 62.3%.",
+    "constraints": {
+      "Budget": "Five calls for each condition.",
+      "Dataset": "141 human-reviewed cases with at least one critical row."
+    },
+    "limitations": "Complete discovery does not penalize all false positive rows. The benchmark evaluates error localization, before any repair."
+  },
+  {
+    "id": "minimax-m2-5-zhang-imperfect-tables-direct-s0911",
+    "title": "Answering questions over imperfect tables (Direct)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0911",
+    "variantId": "minimax-m2-5-zhang-imperfect-tables-v2-direct",
+    "alignment": "partial",
+    "mappingRationale": "Answering questions by finding and computing relevant table values exercises the data query skill, with accuracy also depending on handling data-quality problems.",
+    "studyId": "zhang-imperfect-table-qa-v2",
+    "citation": {
+      "locator": "Table 20, MiniMax-M2.5, Direct; Sections 5 and B.1"
+    },
+    "method": "The model answers with the table in context.",
+    "criteria": "End-to-end accuracy is the percentage of final submissions judged correct by the benchmark's scoring rule.",
+    "outcome": "measured",
+    "result": "Final-answer accuracy was 44.4%.",
+    "constraints": {
+      "Dataset": "All 313 RADAR-T instances.",
+      "Configuration": "GPT-5 Mini uses low reasoning effort in GBDI. The DeepSeek API is run without thinking. Bailian models specify temperature zero."
+    },
+    "limitations": "The workflows have different inference budgets. Accuracy combines validation, repair, and question answering."
+  },
+  {
+    "id": "minimax-m2-5-zhang-imperfect-tables-code-agent-s0911",
+    "title": "Answering questions over imperfect tables (Code Agent)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0911",
+    "variantId": "minimax-m2-5-zhang-imperfect-tables-v2-code-agent",
+    "alignment": "partial",
+    "mappingRationale": "Answering questions by finding and computing relevant table values exercises the data query skill, with accuracy also depending on handling data-quality problems.",
+    "studyId": "zhang-imperfect-table-qa-v2",
+    "citation": {
+      "locator": "Table 20, MiniMax-M2.5, Code Agent; Sections 5 and B.1"
+    },
+    "method": "The model can inspect and query the table by executing code.",
+    "criteria": "End-to-end accuracy is the percentage of final submissions judged correct by the benchmark's scoring rule.",
+    "outcome": "measured",
+    "result": "Final-answer accuracy was 32.6%.",
+    "constraints": {
+      "Dataset": "All 313 RADAR-T instances.",
+      "Configuration": "GPT-5 Mini uses low reasoning effort in GBDI. The DeepSeek API is run without thinking. Bailian models specify temperature zero."
+    },
+    "limitations": "The workflows have different inference budgets. Accuracy combines validation, repair, and question answering."
+  },
+  {
+    "id": "minimax-m2-5-zhang-imperfect-tables-gbdi-s0911",
+    "title": "Answering questions over imperfect tables (GBDI)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0911",
+    "variantId": "minimax-m2-5-zhang-imperfect-tables-v2-gbdi",
+    "alignment": "partial",
+    "mappingRationale": "Answering questions by finding and computing relevant table values exercises the data query skill, with accuracy also depending on handling data-quality problems.",
+    "studyId": "zhang-imperfect-table-qa-v2",
+    "citation": {
+      "locator": "Table 20, MiniMax-M2.5, GBDI; Sections 5 and B.1"
+    },
+    "method": "The workflow collects error candidates from five randomized views, verifies candidates, and runs a code-based answerer with intervention guidance.",
+    "criteria": "End-to-end accuracy is the percentage of final submissions judged correct by the benchmark's scoring rule.",
+    "outcome": "measured",
+    "result": "Final-answer accuracy was 51.1%.",
+    "constraints": {
+      "Dataset": "All 313 RADAR-T instances.",
+      "Configuration": "GPT-5 Mini uses low reasoning effort in GBDI. The DeepSeek API is run without thinking. Bailian models specify temperature zero."
+    },
+    "limitations": "The workflows have different inference budgets. Accuracy combines validation, repair, and question answering."
+  },
+  {
+    "id": "minimax-m2-5-zhang-imperfect-tables-repeated-5-s0403",
+    "title": "Locating critical data errors in an imperfect table (Repeated-5)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "minimax-m2-5-zhang-imperfect-tables-v2-repeated-5",
+    "alignment": "direct",
+    "mappingRationale": "Identifying the table rows containing errors relevant to the question directly exercises validating data.",
+    "studyId": "zhang-imperfect-table-qa-v2",
+    "citation": {
+      "locator": "Tables 9 and 19, MiniMax-M2.5, Repeated-5; Appendix D.1"
+    },
+    "method": "An independent model call inspects each of five views using the released row order. The union of valid row nominations is compared with human references.",
+    "criteria": "Complete discovery requires finding every critical row. Row-level macro-F1 captures the balance of precision and recall.",
+    "outcome": "measured",
+    "result": "Complete discovery rate was 38.3%. Row-level macro-F1 was 45.4%.",
+    "constraints": {
+      "Budget": "Five calls for each condition.",
+      "Dataset": "141 human-reviewed cases with at least one critical row."
+    },
+    "limitations": "Complete discovery does not penalize all false positive rows. The benchmark evaluates error localization, before any repair."
+  },
+  {
+    "id": "minimax-m2-5-zhang-imperfect-tables-random-5-s0403",
+    "title": "Locating critical data errors in an imperfect table (Random-5)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "minimax-m2-5-zhang-imperfect-tables-v2-random-5",
+    "alignment": "direct",
+    "mappingRationale": "Identifying the table rows containing errors relevant to the question directly exercises validating data.",
+    "studyId": "zhang-imperfect-table-qa-v2",
+    "citation": {
+      "locator": "Tables 9 and 19, MiniMax-M2.5, Random-5; Appendix D.1"
+    },
+    "method": "An independent model call inspects each of five views using a fresh row permutation. The union of valid row nominations is compared with human references.",
+    "criteria": "Complete discovery requires finding every critical row. Row-level macro-F1 captures the balance of precision and recall.",
+    "outcome": "measured",
+    "result": "Complete discovery rate was 58.2%. Row-level macro-F1 was 64.3%.",
+    "constraints": {
+      "Budget": "Five calls for each condition.",
+      "Dataset": "141 human-reviewed cases with at least one critical row."
+    },
+    "limitations": "Complete discovery does not penalize all false positive rows. The benchmark evaluates error localization, before any repair."
+  },
+  {
+    "id": "gpt-5-mini-zhang-imperfect-tables-direct-s0911",
+    "title": "Answering questions over imperfect tables (Direct)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0911",
+    "variantId": "gpt-5-mini-zhang-imperfect-tables-v2-direct",
+    "alignment": "partial",
+    "mappingRationale": "Answering questions by finding and computing relevant table values exercises the data query skill, with accuracy also depending on handling data-quality problems.",
+    "studyId": "zhang-imperfect-table-qa-v2",
+    "citation": {
+      "locator": "Table 20, GPT-5 Mini, Direct; Sections 5 and B.1"
+    },
+    "method": "The model answers with the table in context.",
+    "criteria": "End-to-end accuracy is the percentage of final submissions judged correct by the benchmark's scoring rule.",
+    "outcome": "measured",
+    "result": "Final-answer accuracy was 27.2%.",
+    "constraints": {
+      "Dataset": "All 313 RADAR-T instances.",
+      "Configuration": "GPT-5 Mini uses low reasoning effort in GBDI. The DeepSeek API is run without thinking. Bailian models specify temperature zero."
+    },
+    "limitations": "The workflows have different inference budgets. Accuracy combines validation, repair, and question answering."
+  },
+  {
+    "id": "gpt-5-mini-zhang-imperfect-tables-code-agent-s0911",
+    "title": "Answering questions over imperfect tables (Code Agent)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0911",
+    "variantId": "gpt-5-mini-zhang-imperfect-tables-v2-code-agent",
+    "alignment": "partial",
+    "mappingRationale": "Answering questions by finding and computing relevant table values exercises the data query skill, with accuracy also depending on handling data-quality problems.",
+    "studyId": "zhang-imperfect-table-qa-v2",
+    "citation": {
+      "locator": "Table 20, GPT-5 Mini, Code Agent; Sections 5 and B.1"
+    },
+    "method": "The model can inspect and query the table by executing code.",
+    "criteria": "End-to-end accuracy is the percentage of final submissions judged correct by the benchmark's scoring rule.",
+    "outcome": "measured",
+    "result": "Final-answer accuracy was 56.9%.",
+    "constraints": {
+      "Dataset": "All 313 RADAR-T instances.",
+      "Configuration": "GPT-5 Mini uses low reasoning effort in GBDI. The DeepSeek API is run without thinking. Bailian models specify temperature zero."
+    },
+    "limitations": "The workflows have different inference budgets. Accuracy combines validation, repair, and question answering."
+  },
+  {
+    "id": "gpt-5-mini-zhang-imperfect-tables-gbdi-s0911",
+    "title": "Answering questions over imperfect tables (GBDI)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0911",
+    "variantId": "gpt-5-mini-zhang-imperfect-tables-v2-gbdi",
+    "alignment": "partial",
+    "mappingRationale": "Answering questions by finding and computing relevant table values exercises the data query skill, with accuracy also depending on handling data-quality problems.",
+    "studyId": "zhang-imperfect-table-qa-v2",
+    "citation": {
+      "locator": "Table 20, GPT-5 Mini, GBDI; Sections 5 and B.1"
+    },
+    "method": "The workflow collects error candidates from five randomized views, verifies candidates, and runs a code-based answerer with intervention guidance.",
+    "criteria": "End-to-end accuracy is the percentage of final submissions judged correct by the benchmark's scoring rule.",
+    "outcome": "measured",
+    "result": "Final-answer accuracy was 60.7%.",
+    "constraints": {
+      "Dataset": "All 313 RADAR-T instances.",
+      "Configuration": "GPT-5 Mini uses low reasoning effort in GBDI. The DeepSeek API is run without thinking. Bailian models specify temperature zero."
+    },
+    "limitations": "The workflows have different inference budgets. Accuracy combines validation, repair, and question answering."
+  },
+  {
+    "id": "deepseek-v4-1-flash-zhang-imperfect-tables-direct-s0911",
+    "title": "Answering questions over imperfect tables (Direct)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0911",
+    "variantId": "deepseek-v4-1-flash-zhang-imperfect-tables-v2-direct",
+    "alignment": "partial",
+    "mappingRationale": "Answering questions by finding and computing relevant table values exercises the data query skill, with accuracy also depending on handling data-quality problems.",
+    "studyId": "zhang-imperfect-table-qa-v2",
+    "citation": {
+      "locator": "Table 20, DeepSeek-V4.1-Flash, Direct; Sections 5 and B.1"
+    },
+    "method": "The model answers with the table in context.",
+    "criteria": "End-to-end accuracy is the percentage of final submissions judged correct by the benchmark's scoring rule.",
+    "outcome": "measured",
+    "result": "Final-answer accuracy was 49.8%.",
+    "constraints": {
+      "Dataset": "All 313 RADAR-T instances.",
+      "Configuration": "GPT-5 Mini uses low reasoning effort in GBDI. The DeepSeek API is run without thinking. Bailian models specify temperature zero."
+    },
+    "limitations": "The workflows have different inference budgets. Accuracy combines validation, repair, and question answering."
+  },
+  {
+    "id": "deepseek-v4-1-flash-zhang-imperfect-tables-code-agent-s0911",
+    "title": "Answering questions over imperfect tables (Code Agent)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0911",
+    "variantId": "deepseek-v4-1-flash-zhang-imperfect-tables-v2-code-agent",
+    "alignment": "partial",
+    "mappingRationale": "Answering questions by finding and computing relevant table values exercises the data query skill, with accuracy also depending on handling data-quality problems.",
+    "studyId": "zhang-imperfect-table-qa-v2",
+    "citation": {
+      "locator": "Table 20, DeepSeek-V4.1-Flash, Code Agent; Sections 5 and B.1"
+    },
+    "method": "The model can inspect and query the table by executing code.",
+    "criteria": "End-to-end accuracy is the percentage of final submissions judged correct by the benchmark's scoring rule.",
+    "outcome": "measured",
+    "result": "Final-answer accuracy was 59.7%.",
+    "constraints": {
+      "Dataset": "All 313 RADAR-T instances.",
+      "Configuration": "GPT-5 Mini uses low reasoning effort in GBDI. The DeepSeek API is run without thinking. Bailian models specify temperature zero."
+    },
+    "limitations": "The workflows have different inference budgets. Accuracy combines validation, repair, and question answering."
+  },
+  {
+    "id": "deepseek-v4-1-flash-zhang-imperfect-tables-gbdi-s0911",
+    "title": "Answering questions over imperfect tables (GBDI)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0911",
+    "variantId": "deepseek-v4-1-flash-zhang-imperfect-tables-v2-gbdi",
+    "alignment": "partial",
+    "mappingRationale": "Answering questions by finding and computing relevant table values exercises the data query skill, with accuracy also depending on handling data-quality problems.",
+    "studyId": "zhang-imperfect-table-qa-v2",
+    "citation": {
+      "locator": "Table 20, DeepSeek-V4.1-Flash, GBDI; Sections 5 and B.1"
+    },
+    "method": "The workflow collects error candidates from five randomized views, verifies candidates, and runs a code-based answerer with intervention guidance.",
+    "criteria": "End-to-end accuracy is the percentage of final submissions judged correct by the benchmark's scoring rule.",
+    "outcome": "measured",
+    "result": "Final-answer accuracy was 67.7%.",
+    "constraints": {
+      "Dataset": "All 313 RADAR-T instances.",
+      "Configuration": "GPT-5 Mini uses low reasoning effort in GBDI. The DeepSeek API is run without thinking. Bailian models specify temperature zero."
+    },
+    "limitations": "The workflows have different inference budgets. Accuracy combines validation, repair, and question answering."
   }
 ]

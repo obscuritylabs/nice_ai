@@ -31114,5 +31114,443 @@
       "Configuration": "Five samples per problem. Shared generation settings specify temperature 0.6, top-p 1, and top-k 50."
     },
     "limitations": "Contest programs and limited test suites do not cover integration, maintenance, or the correctness of complete applications. The reported outcome rates are rounded."
+  },
+  {
+    "id": "qwen3-4b-yang-table-referencing-base-critic-s0403",
+    "title": "Checking whether model responses reference table values correctly",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "qwen3-4b-yang-table-reference-base-critic",
+    "alignment": "direct",
+    "mappingRationale": "Locating a response's incorrect or omitted references to source table data directly exercises validating data.",
+    "studyId": "yang-table-data-referencing-errors",
+    "citation": {
+      "locator": "Figure 2 and Sections 5.1–5.2"
+    },
+    "method": "The critic checks each reasoning segment against the supplied table. The trained condition uses study-specific supervised and reinforcement learning on labeled model responses.",
+    "criteria": "F1 balances precision and recall of binary data-reference error detection across the study's model and dataset pairings.",
+    "outcome": "measured",
+    "result": "Overall data-reference error detection F1 was 69.51%.",
+    "constraints": {
+      "Test": "3,600 labeled segments drawn from nine model–dataset pairs."
+    },
+    "limitations": "Classification uses the study annotation pipeline. Results address reference errors rather than all possible reasoning or data-quality errors."
+  },
+  {
+    "id": "qwen3-4b-yang-table-referencing-trained-critic-s0403",
+    "title": "Checking whether model responses reference table values correctly",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "qwen3-4b-yang-table-reference-trained-critic",
+    "alignment": "direct",
+    "mappingRationale": "Locating a response's incorrect or omitted references to source table data directly exercises validating data.",
+    "studyId": "yang-table-data-referencing-errors",
+    "citation": {
+      "locator": "Figure 2 and Sections 5.1–5.2"
+    },
+    "method": "The critic checks each reasoning segment against the supplied table. The trained condition uses study-specific supervised and reinforcement learning on labeled model responses.",
+    "criteria": "F1 balances precision and recall of binary data-reference error detection across the study's model and dataset pairings.",
+    "outcome": "measured",
+    "result": "Overall data-reference error detection F1 was 78.16%.",
+    "constraints": {
+      "Test": "3,600 labeled segments drawn from nine model–dataset pairs."
+    },
+    "limitations": "Classification uses the study annotation pipeline. Results address reference errors rather than all possible reasoning or data-quality errors."
+  },
+  {
+    "id": "qwen3-8b-yang-table-referencing-base-wtq-s0911",
+    "title": "Answering questions from table data (WikiTableQuestions)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0911",
+    "variantId": "qwen3-8b-yang-table-reference-base",
+    "alignment": "partial",
+    "mappingRationale": "Answering table questions using the supplied values exercises the data query skill. The outcome can also depend on reasoning outside simple lookups.",
+    "studyId": "yang-table-data-referencing-errors",
+    "citation": {
+      "locator": "Table 4, Qwen3-8B, WikiTableQuestions, base; Appendix E"
+    },
+    "method": "Generate an answer directly from each table and question.",
+    "criteria": "Full-set answer accuracy uses reference-answer string matching. Data-reference error rate comes from the study's judge.",
+    "outcome": "measured",
+    "result": "Full-set answer accuracy was 77.14%. The reported data-reference error rate was 14.04%.",
+    "constraints": {
+      "Dataset": "WikiTableQuestions",
+      "Scope": "For TableBench, only fact checking and numerical reasoning questions are used."
+    },
+    "limitations": "The assisted setup adds sampling and a separate critic. The study's error detector and final-answer scorer measure different aspects of the output."
+  },
+  {
+    "id": "qwen3-8b-yang-table-referencing-base-tablebench-s0911",
+    "title": "Answering questions from table data (TableBench)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0911",
+    "variantId": "qwen3-8b-yang-table-reference-base",
+    "alignment": "partial",
+    "mappingRationale": "Answering table questions using the supplied values exercises the data query skill. The outcome can also depend on reasoning outside simple lookups.",
+    "studyId": "yang-table-data-referencing-errors",
+    "citation": {
+      "locator": "Table 4, Qwen3-8B, TableBench, base; Appendix E"
+    },
+    "method": "Generate an answer directly from each table and question.",
+    "criteria": "Full-set answer accuracy uses reference-answer string matching. Data-reference error rate comes from the study's judge.",
+    "outcome": "measured",
+    "result": "Full-set answer accuracy was 77.48%. The reported data-reference error rate was 10.55%.",
+    "constraints": {
+      "Dataset": "TableBench",
+      "Scope": "For TableBench, only fact checking and numerical reasoning questions are used."
+    },
+    "limitations": "The assisted setup adds sampling and a separate critic. The study's error detector and final-answer scorer measure different aspects of the output."
+  },
+  {
+    "id": "qwen3-8b-yang-table-referencing-base-finqa-s0911",
+    "title": "Answering questions from table data (FinQA)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0911",
+    "variantId": "qwen3-8b-yang-table-reference-base",
+    "alignment": "partial",
+    "mappingRationale": "Answering table questions using the supplied values exercises the data query skill. The outcome can also depend on reasoning outside simple lookups.",
+    "studyId": "yang-table-data-referencing-errors",
+    "citation": {
+      "locator": "Table 4, Qwen3-8B, FinQA, base; Appendix E"
+    },
+    "method": "Generate an answer directly from each table and question.",
+    "criteria": "Full-set answer accuracy uses reference-answer string matching. Data-reference error rate comes from the study's judge.",
+    "outcome": "measured",
+    "result": "Full-set answer accuracy was 63.21%. The reported data-reference error rate was 33.57%.",
+    "constraints": {
+      "Dataset": "FinQA",
+      "Scope": "For TableBench, only fact checking and numerical reasoning questions are used."
+    },
+    "limitations": "The assisted setup adds sampling and a separate critic. The study's error detector and final-answer scorer measure different aspects of the output."
+  },
+  {
+    "id": "qwen3-8b-yang-table-referencing-critic-rs-wtq-s0911",
+    "title": "Answering questions from table data (WikiTableQuestions)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0911",
+    "variantId": "qwen3-8b-yang-table-reference-critic-rs",
+    "alignment": "partial",
+    "mappingRationale": "Answering table questions using the supplied values exercises the data query skill. The outcome can also depend on reasoning outside simple lookups.",
+    "studyId": "yang-table-data-referencing-errors",
+    "citation": {
+      "locator": "Table 4, Qwen3-8B, WikiTableQuestions, critic-rs; Appendix E"
+    },
+    "method": "Use the trained Critic-4B to screen reasoning segments during rejection sampling before producing a final answer.",
+    "criteria": "Full-set answer accuracy uses reference-answer string matching. Data-reference error rate comes from the study's judge.",
+    "outcome": "measured",
+    "result": "Full-set answer accuracy was 78.25%. The reported data-reference error rate was 10.08%.",
+    "constraints": {
+      "Dataset": "WikiTableQuestions",
+      "Scope": "For TableBench, only fact checking and numerical reasoning questions are used."
+    },
+    "limitations": "The assisted setup adds sampling and a separate critic. The study's error detector and final-answer scorer measure different aspects of the output."
+  },
+  {
+    "id": "qwen3-8b-yang-table-referencing-critic-rs-tablebench-s0911",
+    "title": "Answering questions from table data (TableBench)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0911",
+    "variantId": "qwen3-8b-yang-table-reference-critic-rs",
+    "alignment": "partial",
+    "mappingRationale": "Answering table questions using the supplied values exercises the data query skill. The outcome can also depend on reasoning outside simple lookups.",
+    "studyId": "yang-table-data-referencing-errors",
+    "citation": {
+      "locator": "Table 4, Qwen3-8B, TableBench, critic-rs; Appendix E"
+    },
+    "method": "Use the trained Critic-4B to screen reasoning segments during rejection sampling before producing a final answer.",
+    "criteria": "Full-set answer accuracy uses reference-answer string matching. Data-reference error rate comes from the study's judge.",
+    "outcome": "measured",
+    "result": "Full-set answer accuracy was 78.50%. The reported data-reference error rate was 9.33%.",
+    "constraints": {
+      "Dataset": "TableBench",
+      "Scope": "For TableBench, only fact checking and numerical reasoning questions are used."
+    },
+    "limitations": "The assisted setup adds sampling and a separate critic. The study's error detector and final-answer scorer measure different aspects of the output."
+  },
+  {
+    "id": "qwen3-8b-yang-table-referencing-critic-rs-finqa-s0911",
+    "title": "Answering questions from table data (FinQA)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0911",
+    "variantId": "qwen3-8b-yang-table-reference-critic-rs",
+    "alignment": "partial",
+    "mappingRationale": "Answering table questions using the supplied values exercises the data query skill. The outcome can also depend on reasoning outside simple lookups.",
+    "studyId": "yang-table-data-referencing-errors",
+    "citation": {
+      "locator": "Table 4, Qwen3-8B, FinQA, critic-rs; Appendix E"
+    },
+    "method": "Use the trained Critic-4B to screen reasoning segments during rejection sampling before producing a final answer.",
+    "criteria": "Full-set answer accuracy uses reference-answer string matching. Data-reference error rate comes from the study's judge.",
+    "outcome": "measured",
+    "result": "Full-set answer accuracy was 63.47%. The reported data-reference error rate was 31.21%.",
+    "constraints": {
+      "Dataset": "FinQA",
+      "Scope": "For TableBench, only fact checking and numerical reasoning questions are used."
+    },
+    "limitations": "The assisted setup adds sampling and a separate critic. The study's error detector and final-answer scorer measure different aspects of the output."
+  },
+  {
+    "id": "deepseek-r1-distill-qwen-7b-yang-table-referencing-base-wtq-s0911",
+    "title": "Answering questions from table data (WikiTableQuestions)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0911",
+    "variantId": "deepseek-r1-distill-qwen-7b-yang-table-reference-base",
+    "alignment": "partial",
+    "mappingRationale": "Answering table questions using the supplied values exercises the data query skill. The outcome can also depend on reasoning outside simple lookups.",
+    "studyId": "yang-table-data-referencing-errors",
+    "citation": {
+      "locator": "Table 4, Distill-Qwen-7B, WikiTableQuestions, base; Appendix E"
+    },
+    "method": "Generate an answer directly from each table and question.",
+    "criteria": "Full-set answer accuracy uses reference-answer string matching. Data-reference error rate comes from the study's judge.",
+    "outcome": "measured",
+    "result": "Full-set answer accuracy was 49.47%. The reported data-reference error rate was 46.04%.",
+    "constraints": {
+      "Dataset": "WikiTableQuestions",
+      "Scope": "For TableBench, only fact checking and numerical reasoning questions are used."
+    },
+    "limitations": "The assisted setup adds sampling and a separate critic. The study's error detector and final-answer scorer measure different aspects of the output."
+  },
+  {
+    "id": "deepseek-r1-distill-qwen-7b-yang-table-referencing-base-tablebench-s0911",
+    "title": "Answering questions from table data (TableBench)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0911",
+    "variantId": "deepseek-r1-distill-qwen-7b-yang-table-reference-base",
+    "alignment": "partial",
+    "mappingRationale": "Answering table questions using the supplied values exercises the data query skill. The outcome can also depend on reasoning outside simple lookups.",
+    "studyId": "yang-table-data-referencing-errors",
+    "citation": {
+      "locator": "Table 4, Distill-Qwen-7B, TableBench, base; Appendix E"
+    },
+    "method": "Generate an answer directly from each table and question.",
+    "criteria": "Full-set answer accuracy uses reference-answer string matching. Data-reference error rate comes from the study's judge.",
+    "outcome": "measured",
+    "result": "Full-set answer accuracy was 54.77%. The reported data-reference error rate was 46.86%.",
+    "constraints": {
+      "Dataset": "TableBench",
+      "Scope": "For TableBench, only fact checking and numerical reasoning questions are used."
+    },
+    "limitations": "The assisted setup adds sampling and a separate critic. The study's error detector and final-answer scorer measure different aspects of the output."
+  },
+  {
+    "id": "deepseek-r1-distill-qwen-7b-yang-table-referencing-base-finqa-s0911",
+    "title": "Answering questions from table data (FinQA)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0911",
+    "variantId": "deepseek-r1-distill-qwen-7b-yang-table-reference-base",
+    "alignment": "partial",
+    "mappingRationale": "Answering table questions using the supplied values exercises the data query skill. The outcome can also depend on reasoning outside simple lookups.",
+    "studyId": "yang-table-data-referencing-errors",
+    "citation": {
+      "locator": "Table 4, Distill-Qwen-7B, FinQA, base; Appendix E"
+    },
+    "method": "Generate an answer directly from each table and question.",
+    "criteria": "Full-set answer accuracy uses reference-answer string matching. Data-reference error rate comes from the study's judge.",
+    "outcome": "measured",
+    "result": "Full-set answer accuracy was 46.90%. The reported data-reference error rate was 43.94%.",
+    "constraints": {
+      "Dataset": "FinQA",
+      "Scope": "For TableBench, only fact checking and numerical reasoning questions are used."
+    },
+    "limitations": "The assisted setup adds sampling and a separate critic. The study's error detector and final-answer scorer measure different aspects of the output."
+  },
+  {
+    "id": "deepseek-r1-distill-qwen-7b-yang-table-referencing-critic-rs-wtq-s0911",
+    "title": "Answering questions from table data (WikiTableQuestions)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0911",
+    "variantId": "deepseek-r1-distill-qwen-7b-yang-table-reference-critic-rs",
+    "alignment": "partial",
+    "mappingRationale": "Answering table questions using the supplied values exercises the data query skill. The outcome can also depend on reasoning outside simple lookups.",
+    "studyId": "yang-table-data-referencing-errors",
+    "citation": {
+      "locator": "Table 4, Distill-Qwen-7B, WikiTableQuestions, critic-rs; Appendix E"
+    },
+    "method": "Use the trained Critic-4B to screen reasoning segments during rejection sampling before producing a final answer.",
+    "criteria": "Full-set answer accuracy uses reference-answer string matching. Data-reference error rate comes from the study's judge.",
+    "outcome": "measured",
+    "result": "Full-set answer accuracy was 54.01%. The reported data-reference error rate was 30.59%.",
+    "constraints": {
+      "Dataset": "WikiTableQuestions",
+      "Scope": "For TableBench, only fact checking and numerical reasoning questions are used."
+    },
+    "limitations": "The assisted setup adds sampling and a separate critic. The study's error detector and final-answer scorer measure different aspects of the output."
+  },
+  {
+    "id": "deepseek-r1-distill-qwen-7b-yang-table-referencing-critic-rs-tablebench-s0911",
+    "title": "Answering questions from table data (TableBench)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0911",
+    "variantId": "deepseek-r1-distill-qwen-7b-yang-table-reference-critic-rs",
+    "alignment": "partial",
+    "mappingRationale": "Answering table questions using the supplied values exercises the data query skill. The outcome can also depend on reasoning outside simple lookups.",
+    "studyId": "yang-table-data-referencing-errors",
+    "citation": {
+      "locator": "Table 4, Distill-Qwen-7B, TableBench, critic-rs; Appendix E"
+    },
+    "method": "Use the trained Critic-4B to screen reasoning segments during rejection sampling before producing a final answer.",
+    "criteria": "Full-set answer accuracy uses reference-answer string matching. Data-reference error rate comes from the study's judge.",
+    "outcome": "measured",
+    "result": "Full-set answer accuracy was 61.66%. The reported data-reference error rate was 32.45%.",
+    "constraints": {
+      "Dataset": "TableBench",
+      "Scope": "For TableBench, only fact checking and numerical reasoning questions are used."
+    },
+    "limitations": "The assisted setup adds sampling and a separate critic. The study's error detector and final-answer scorer measure different aspects of the output."
+  },
+  {
+    "id": "deepseek-r1-distill-qwen-7b-yang-table-referencing-critic-rs-finqa-s0911",
+    "title": "Answering questions from table data (FinQA)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0911",
+    "variantId": "deepseek-r1-distill-qwen-7b-yang-table-reference-critic-rs",
+    "alignment": "partial",
+    "mappingRationale": "Answering table questions using the supplied values exercises the data query skill. The outcome can also depend on reasoning outside simple lookups.",
+    "studyId": "yang-table-data-referencing-errors",
+    "citation": {
+      "locator": "Table 4, Distill-Qwen-7B, FinQA, critic-rs; Appendix E"
+    },
+    "method": "Use the trained Critic-4B to screen reasoning segments during rejection sampling before producing a final answer.",
+    "criteria": "Full-set answer accuracy uses reference-answer string matching. Data-reference error rate comes from the study's judge.",
+    "outcome": "measured",
+    "result": "Full-set answer accuracy was 50.04%. The reported data-reference error rate was 34.52%.",
+    "constraints": {
+      "Dataset": "FinQA",
+      "Scope": "For TableBench, only fact checking and numerical reasoning questions are used."
+    },
+    "limitations": "The assisted setup adds sampling and a separate critic. The study's error detector and final-answer scorer measure different aspects of the output."
+  },
+  {
+    "id": "llama-4-scout-yang-table-referencing-base-wtq-s0911",
+    "title": "Answering questions from table data (WikiTableQuestions)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0911",
+    "variantId": "llama-4-scout-yang-table-reference-base",
+    "alignment": "partial",
+    "mappingRationale": "Answering table questions using the supplied values exercises the data query skill. The outcome can also depend on reasoning outside simple lookups.",
+    "studyId": "yang-table-data-referencing-errors",
+    "citation": {
+      "locator": "Table 4, Llama4-Scout, WikiTableQuestions, base; Appendix E"
+    },
+    "method": "Generate an answer directly from each table and question.",
+    "criteria": "Full-set answer accuracy uses reference-answer string matching. Data-reference error rate comes from the study's judge.",
+    "outcome": "measured",
+    "result": "Full-set answer accuracy was 55.71%. The reported data-reference error rate was 46.48%.",
+    "constraints": {
+      "Dataset": "WikiTableQuestions",
+      "Scope": "For TableBench, only fact checking and numerical reasoning questions are used."
+    },
+    "limitations": "The assisted setup adds sampling and a separate critic. The study's error detector and final-answer scorer measure different aspects of the output."
+  },
+  {
+    "id": "llama-4-scout-yang-table-referencing-base-tablebench-s0911",
+    "title": "Answering questions from table data (TableBench)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0911",
+    "variantId": "llama-4-scout-yang-table-reference-base",
+    "alignment": "partial",
+    "mappingRationale": "Answering table questions using the supplied values exercises the data query skill. The outcome can also depend on reasoning outside simple lookups.",
+    "studyId": "yang-table-data-referencing-errors",
+    "citation": {
+      "locator": "Table 4, Llama4-Scout, TableBench, base; Appendix E"
+    },
+    "method": "Generate an answer directly from each table and question.",
+    "criteria": "Full-set answer accuracy uses reference-answer string matching. Data-reference error rate comes from the study's judge.",
+    "outcome": "measured",
+    "result": "Full-set answer accuracy was 54.56%. The reported data-reference error rate was 38.54%.",
+    "constraints": {
+      "Dataset": "TableBench",
+      "Scope": "For TableBench, only fact checking and numerical reasoning questions are used."
+    },
+    "limitations": "The assisted setup adds sampling and a separate critic. The study's error detector and final-answer scorer measure different aspects of the output."
+  },
+  {
+    "id": "llama-4-scout-yang-table-referencing-base-finqa-s0911",
+    "title": "Answering questions from table data (FinQA)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0911",
+    "variantId": "llama-4-scout-yang-table-reference-base",
+    "alignment": "partial",
+    "mappingRationale": "Answering table questions using the supplied values exercises the data query skill. The outcome can also depend on reasoning outside simple lookups.",
+    "studyId": "yang-table-data-referencing-errors",
+    "citation": {
+      "locator": "Table 4, Llama4-Scout, FinQA, base; Appendix E"
+    },
+    "method": "Generate an answer directly from each table and question.",
+    "criteria": "Full-set answer accuracy uses reference-answer string matching. Data-reference error rate comes from the study's judge.",
+    "outcome": "measured",
+    "result": "Full-set answer accuracy was 58.94%. The reported data-reference error rate was 30.69%.",
+    "constraints": {
+      "Dataset": "FinQA",
+      "Scope": "For TableBench, only fact checking and numerical reasoning questions are used."
+    },
+    "limitations": "The assisted setup adds sampling and a separate critic. The study's error detector and final-answer scorer measure different aspects of the output."
+  },
+  {
+    "id": "llama-4-scout-yang-table-referencing-critic-rs-wtq-s0911",
+    "title": "Answering questions from table data (WikiTableQuestions)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0911",
+    "variantId": "llama-4-scout-yang-table-reference-critic-rs",
+    "alignment": "partial",
+    "mappingRationale": "Answering table questions using the supplied values exercises the data query skill. The outcome can also depend on reasoning outside simple lookups.",
+    "studyId": "yang-table-data-referencing-errors",
+    "citation": {
+      "locator": "Table 4, Llama4-Scout, WikiTableQuestions, critic-rs; Appendix E"
+    },
+    "method": "Use the trained Critic-4B to screen reasoning segments during rejection sampling before producing a final answer.",
+    "criteria": "Full-set answer accuracy uses reference-answer string matching. Data-reference error rate comes from the study's judge.",
+    "outcome": "measured",
+    "result": "Full-set answer accuracy was 58.45%. The reported data-reference error rate was 36.90%.",
+    "constraints": {
+      "Dataset": "WikiTableQuestions",
+      "Scope": "For TableBench, only fact checking and numerical reasoning questions are used."
+    },
+    "limitations": "The assisted setup adds sampling and a separate critic. The study's error detector and final-answer scorer measure different aspects of the output."
+  },
+  {
+    "id": "llama-4-scout-yang-table-referencing-critic-rs-tablebench-s0911",
+    "title": "Answering questions from table data (TableBench)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0911",
+    "variantId": "llama-4-scout-yang-table-reference-critic-rs",
+    "alignment": "partial",
+    "mappingRationale": "Answering table questions using the supplied values exercises the data query skill. The outcome can also depend on reasoning outside simple lookups.",
+    "studyId": "yang-table-data-referencing-errors",
+    "citation": {
+      "locator": "Table 4, Llama4-Scout, TableBench, critic-rs; Appendix E"
+    },
+    "method": "Use the trained Critic-4B to screen reasoning segments during rejection sampling before producing a final answer.",
+    "criteria": "Full-set answer accuracy uses reference-answer string matching. Data-reference error rate comes from the study's judge.",
+    "outcome": "measured",
+    "result": "Full-set answer accuracy was 56.39%. The reported data-reference error rate was 33.87%.",
+    "constraints": {
+      "Dataset": "TableBench",
+      "Scope": "For TableBench, only fact checking and numerical reasoning questions are used."
+    },
+    "limitations": "The assisted setup adds sampling and a separate critic. The study's error detector and final-answer scorer measure different aspects of the output."
+  },
+  {
+    "id": "llama-4-scout-yang-table-referencing-critic-rs-finqa-s0911",
+    "title": "Answering questions from table data (FinQA)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0911",
+    "variantId": "llama-4-scout-yang-table-reference-critic-rs",
+    "alignment": "partial",
+    "mappingRationale": "Answering table questions using the supplied values exercises the data query skill. The outcome can also depend on reasoning outside simple lookups.",
+    "studyId": "yang-table-data-referencing-errors",
+    "citation": {
+      "locator": "Table 4, Llama4-Scout, FinQA, critic-rs; Appendix E"
+    },
+    "method": "Use the trained Critic-4B to screen reasoning segments during rejection sampling before producing a final answer.",
+    "criteria": "Full-set answer accuracy uses reference-answer string matching. Data-reference error rate comes from the study's judge.",
+    "outcome": "measured",
+    "result": "Full-set answer accuracy was 59.46%. The reported data-reference error rate was 28.68%.",
+    "constraints": {
+      "Dataset": "FinQA",
+      "Scope": "For TableBench, only fact checking and numerical reasoning questions are used."
+    },
+    "limitations": "The assisted setup adds sampling and a separate critic. The study's error detector and final-answer scorer measure different aspects of the output."
   }
 ]
