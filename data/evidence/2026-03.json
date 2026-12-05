@@ -10334,5 +10334,26 @@
       "Configuration": "Mistral Large 2512, as identified in the study. Further model settings, checkpoint details, and quantization were undisclosed."
     },
     "limitations": "Performance applies to choosing between supplied alternatives. The results do not establish independently authored repair quality or generalization to unseen vulnerabilities."
+  },
+  {
+    "id": "gpt-4o-kim-tdbench-sql-to-text-t2019",
+    "title": "Converting temporal SQL queries into readable questions",
+    "niceVersion": "2.2.0",
+    "niceId": "T2019",
+    "variantId": "gpt-4o-tdbench-sql-to-text",
+    "alignment": "partial",
+    "mappingRationale": "Turning SQL and schema metadata into a natural-language question exercises processing structured inputs into a readable format.",
+    "studyId": "kim-2026-tdbench-temporal-databases",
+    "citation": {
+      "locator": "Section 3.1, step 3; Appendix B.4, Accuracy of SQL-to-text"
+    },
+    "method": "Prompt GPT-4o to generate paraphrases of temporal SQL queries using the supplied schema. Manually assess correspondence to the source SQL on a random sample.",
+    "criteria": "A paraphrase is correct when it asks the question represented by the underlying SQL query.",
+    "outcome": "measured",
+    "result": "SQL-to-text accuracy was 91.5% on 130 sampled questions.",
+    "constraints": {
+      "Decoding": "Zero-shot; temperature 0.3; three requested phrasings per query."
+    },
+    "limitations": "The study reports the result for a sample of generated questions. It does not measure the accuracy of answering those questions."
   }
 ]

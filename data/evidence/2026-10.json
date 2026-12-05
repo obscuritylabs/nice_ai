@@ -42704,5 +42704,47 @@
       "Input": "Reference text and JSON schema."
     },
     "limitations": "This evaluates supplied text rather than scanned image recognition. The original scorer can overstate fidelity when lists are omitted."
+  },
+  {
+    "id": "gemini-3-1-flash-lite-martinez-docmatch-fixed-subset-s0631",
+    "title": "Extracting structured invoice headers and line items from document images",
+    "niceVersion": "2.2.0",
+    "niceId": "S0631",
+    "variantId": "gemini-3-1-flash-lite-docmatch-ucsf-invoice-extract",
+    "alignment": "partial",
+    "mappingRationale": "Converting invoice pages into normalized structured fields exercises data preprocessing. The application includes schema and normalization code.",
+    "studyId": "martinez-2026-docmatch-extraction",
+    "citation": {
+      "locator": "README, Benchmarks, Extraction fixed subset; run commit 28d0738"
+    },
+    "method": "Render pages at 1,600 pixels, send images to the model with a structured invoice schema, and score the parsed fields and line items against DocILE labels.",
+    "criteria": "Field F1 uses normalized header values. Line-item F1 requires every labeled cell in a matched row to agree, with no extra cells.",
+    "outcome": "measured",
+    "result": "Header field F1 was 61.5%. Whole line-item F1 was 37.4%.",
+    "constraints": {
+      "Test set": "100 fixed DocILE validation invoices rendered from public UCSF copies."
+    },
+    "limitations": "Metrics depend on rendering and deterministic value normalization. The work evaluates a fixed subset and a narrow invoice schema."
+  },
+  {
+    "id": "gpt-5-6-luna-martinez-docmatch-fixed-subset-s0631",
+    "title": "Extracting structured invoice headers and line items from document images",
+    "niceVersion": "2.2.0",
+    "niceId": "S0631",
+    "variantId": "gpt-5-6-luna-docmatch-ucsf-invoice-extract",
+    "alignment": "partial",
+    "mappingRationale": "Converting invoice pages into normalized structured fields exercises data preprocessing. The application includes schema and normalization code.",
+    "studyId": "martinez-2026-docmatch-extraction",
+    "citation": {
+      "locator": "README, Benchmarks, Extraction fixed subset; run commit 42e69fa"
+    },
+    "method": "Render pages at 1,600 pixels, send images to the model with a structured invoice schema, and score the parsed fields and line items against DocILE labels.",
+    "criteria": "Field F1 uses normalized header values. Line-item F1 requires every labeled cell in a matched row to agree, with no extra cells.",
+    "outcome": "measured",
+    "result": "Header field F1 was 58.8%. Whole line-item F1 was 15.9%.",
+    "constraints": {
+      "Test set": "100 fixed DocILE validation invoices rendered from public UCSF copies."
+    },
+    "limitations": "Metrics depend on rendering and deterministic value normalization. The work evaluates a fixed subset and a narrow invoice schema."
   }
 ]
