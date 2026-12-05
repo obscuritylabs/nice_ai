@@ -42223,5 +42223,215 @@
       "Configuration": "Claude Opus 5 at medium reasoning effort. GPT-5-mini grades the benchmark."
     },
     "limitations": "Results apply to one course. Claim coverage is judge-scored and the vector workflow's retrieval score reflects the entire workflow."
+  },
+  {
+    "id": "qwen3-5-9b-abdou-daoura-valaa-prompt-s0631",
+    "title": "Preparing span labels for information extraction (Few-shot prompting with human-labeled examples)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0631",
+    "variantId": "qwen3-5-9b-valaa-prompt",
+    "alignment": "partial",
+    "mappingRationale": "Selecting and labeling entity or event spans exercises data preprocessing for text analysis. Only span-labeling quality is covered.",
+    "studyId": "abdou-daoura-2026-valaa",
+    "citation": {
+      "locator": "Table 2; Sections 5.1–5.3 and 6.1"
+    },
+    "method": "Prompt the LLM directly with few-shot examples from a human-labeled seed set.",
+    "criteria": "A predicted annotation counts only when the text span and its label both exactly match a reference. Dataset F1 scores are means over five runs.",
+    "outcome": "measured",
+    "result": "Average span F1 was 52.9%. It was 48.4% on MEE English, 42.2% on ACE05, 70.1% on CoNLL03, and 50.7% on OntoNotes.",
+    "constraints": {
+      "Labeled examples": "100 human-labeled examples."
+    },
+    "limitations": "The assessment covers benchmark span tagging only."
+  },
+  {
+    "id": "qwen3-5-9b-abdou-daoura-valaa-distill-s0631",
+    "title": "Preparing span labels for information extraction (Few-shot distillation into a DeBERTa tagger)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0631",
+    "variantId": "qwen3-5-9b-valaa-distill",
+    "alignment": "partial",
+    "mappingRationale": "Selecting and labeling entity or event spans exercises data preprocessing for text analysis. Only span-labeling quality is covered.",
+    "studyId": "abdou-daoura-2026-valaa",
+    "citation": {
+      "locator": "Table 2; Sections 5.1–5.3 and 6.1"
+    },
+    "method": "Use the LLM to annotate training examples under this condition: Few-shot distillation into a DeBERTa tagger. Evaluate the DeBERTa tagger trained with those annotations.",
+    "criteria": "A predicted annotation counts only when the text span and its label both exactly match a reference. Dataset F1 scores are means over five runs.",
+    "outcome": "measured",
+    "result": "Average span F1 was 58.0%. It was 54.7% on MEE English, 43.5% on ACE05, 76.5% on CoNLL03, and 57.3% on OntoNotes.",
+    "constraints": {
+      "Labeled examples": "100 human-labeled and 400 additional LLM-annotated examples."
+    },
+    "limitations": "The scores measure the trained pipeline's downstream tagging performance. The LLM supplies labels and the scores depend on the separate downstream tagger."
+  },
+  {
+    "id": "qwen3-5-9b-abdou-daoura-valaa-llm-loop-s0631",
+    "title": "Preparing span labels for information extraction (Active learning with the LLM as annotator)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0631",
+    "variantId": "qwen3-5-9b-valaa-llm-loop",
+    "alignment": "partial",
+    "mappingRationale": "Selecting and labeling entity or event spans exercises data preprocessing for text analysis. Only span-labeling quality is covered.",
+    "studyId": "abdou-daoura-2026-valaa",
+    "citation": {
+      "locator": "Table 2; Sections 5.1–5.3 and 6.1"
+    },
+    "method": "Use the LLM to annotate training examples under this condition: Active learning with the LLM as annotator. Evaluate the DeBERTa tagger trained with those annotations.",
+    "criteria": "A predicted annotation counts only when the text span and its label both exactly match a reference. Dataset F1 scores are means over five runs.",
+    "outcome": "measured",
+    "result": "Average span F1 was 59.6%. It was 56.9% on MEE English, 46.0% on ACE05, 74.7% on CoNLL03, and 60.6% on OntoNotes.",
+    "constraints": {
+      "Labeled examples": "100 human-labeled and 400 additional LLM-annotated examples."
+    },
+    "limitations": "The scores measure the trained pipeline's downstream tagging performance. The LLM supplies labels and the scores depend on the separate downstream tagger."
+  },
+  {
+    "id": "qwen3-5-9b-abdou-daoura-valaa-llmaaa-s0631",
+    "title": "Preparing span labels for information extraction (LLMAAA active learning with noise reweighting)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0631",
+    "variantId": "qwen3-5-9b-valaa-llmaaa",
+    "alignment": "partial",
+    "mappingRationale": "Selecting and labeling entity or event spans exercises data preprocessing for text analysis. Only span-labeling quality is covered.",
+    "studyId": "abdou-daoura-2026-valaa",
+    "citation": {
+      "locator": "Table 2; Sections 5.1–5.3 and 6.1"
+    },
+    "method": "Use the LLM to annotate training examples under this condition: LLMAAA active learning with noise reweighting. Evaluate the DeBERTa tagger trained with those annotations.",
+    "criteria": "A predicted annotation counts only when the text span and its label both exactly match a reference. Dataset F1 scores are means over five runs.",
+    "outcome": "measured",
+    "result": "Average span F1 was 61.0%. It was 57.0% on MEE English, 47.5% on ACE05, 77.0% on CoNLL03, and 62.6% on OntoNotes.",
+    "constraints": {
+      "Labeled examples": "100 human-labeled and 400 additional LLM-annotated examples."
+    },
+    "limitations": "The scores measure the trained pipeline's downstream tagging performance. The LLM supplies labels and the scores depend on the separate downstream tagger."
+  },
+  {
+    "id": "qwen3-5-9b-abdou-daoura-valaa-valaa-s0631",
+    "title": "Preparing span labels for information extraction (VALAA active learning with a learned annotation validator)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0631",
+    "variantId": "qwen3-5-9b-valaa-valaa",
+    "alignment": "partial",
+    "mappingRationale": "Selecting and labeling entity or event spans exercises data preprocessing for text analysis. Only span-labeling quality is covered.",
+    "studyId": "abdou-daoura-2026-valaa",
+    "citation": {
+      "locator": "Table 2; Sections 5.1–5.3 and 6.1"
+    },
+    "method": "Use the LLM to annotate training examples under this condition: VALAA active learning with a learned annotation validator. Evaluate the DeBERTa tagger trained with those annotations.",
+    "criteria": "A predicted annotation counts only when the text span and its label both exactly match a reference. Dataset F1 scores are means over five runs.",
+    "outcome": "measured",
+    "result": "Average span F1 was 63.0%. It was 60.8% on MEE English, 48.7% on ACE05, 79.6% on CoNLL03, and 63.0% on OntoNotes.",
+    "constraints": {
+      "Labeled examples": "100 human-labeled and 400 additional LLM-annotated examples."
+    },
+    "limitations": "The scores measure the trained pipeline's downstream tagging performance. The LLM supplies labels and the scores depend on the separate downstream tagger."
+  },
+  {
+    "id": "qwen3-5-27b-abdou-daoura-valaa-prompt-s0631",
+    "title": "Preparing span labels for information extraction (Few-shot prompting with human-labeled examples)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0631",
+    "variantId": "qwen3-5-27b-valaa-prompt",
+    "alignment": "partial",
+    "mappingRationale": "Selecting and labeling entity or event spans exercises data preprocessing for text analysis. Only span-labeling quality is covered.",
+    "studyId": "abdou-daoura-2026-valaa",
+    "citation": {
+      "locator": "Table 2; Sections 5.1–5.3 and 6.1"
+    },
+    "method": "Prompt the LLM directly with few-shot examples from a human-labeled seed set.",
+    "criteria": "A predicted annotation counts only when the text span and its label both exactly match a reference. Dataset F1 scores are means over five runs.",
+    "outcome": "measured",
+    "result": "Average span F1 was 63.2%. It was 53.9% on MEE English, 53.5% on ACE05, 81.3% on CoNLL03, and 64.2% on OntoNotes.",
+    "constraints": {
+      "Labeled examples": "100 human-labeled examples."
+    },
+    "limitations": "The assessment covers benchmark span tagging only."
+  },
+  {
+    "id": "qwen3-5-27b-abdou-daoura-valaa-distill-s0631",
+    "title": "Preparing span labels for information extraction (Few-shot distillation into a DeBERTa tagger)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0631",
+    "variantId": "qwen3-5-27b-valaa-distill",
+    "alignment": "partial",
+    "mappingRationale": "Selecting and labeling entity or event spans exercises data preprocessing for text analysis. Only span-labeling quality is covered.",
+    "studyId": "abdou-daoura-2026-valaa",
+    "citation": {
+      "locator": "Table 2; Sections 5.1–5.3 and 6.1"
+    },
+    "method": "Use the LLM to annotate training examples under this condition: Few-shot distillation into a DeBERTa tagger. Evaluate the DeBERTa tagger trained with those annotations.",
+    "criteria": "A predicted annotation counts only when the text span and its label both exactly match a reference. Dataset F1 scores are means over five runs.",
+    "outcome": "measured",
+    "result": "Average span F1 was 64.0%. It was 58.2% on MEE English, 50.0% on ACE05, 81.0% on CoNLL03, and 66.6% on OntoNotes.",
+    "constraints": {
+      "Labeled examples": "100 human-labeled and 400 additional LLM-annotated examples."
+    },
+    "limitations": "The scores measure the trained pipeline's downstream tagging performance. The LLM supplies labels and the scores depend on the separate downstream tagger."
+  },
+  {
+    "id": "qwen3-5-27b-abdou-daoura-valaa-llm-loop-s0631",
+    "title": "Preparing span labels for information extraction (Active learning with the LLM as annotator)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0631",
+    "variantId": "qwen3-5-27b-valaa-llm-loop",
+    "alignment": "partial",
+    "mappingRationale": "Selecting and labeling entity or event spans exercises data preprocessing for text analysis. Only span-labeling quality is covered.",
+    "studyId": "abdou-daoura-2026-valaa",
+    "citation": {
+      "locator": "Table 2; Sections 5.1–5.3 and 6.1"
+    },
+    "method": "Use the LLM to annotate training examples under this condition: Active learning with the LLM as annotator. Evaluate the DeBERTa tagger trained with those annotations.",
+    "criteria": "A predicted annotation counts only when the text span and its label both exactly match a reference. Dataset F1 scores are means over five runs.",
+    "outcome": "measured",
+    "result": "Average span F1 was 64.4%. It was 58.4% on MEE English, 54.7% on ACE05, 79.2% on CoNLL03, and 65.1% on OntoNotes.",
+    "constraints": {
+      "Labeled examples": "100 human-labeled and 400 additional LLM-annotated examples."
+    },
+    "limitations": "The scores measure the trained pipeline's downstream tagging performance. The LLM supplies labels and the scores depend on the separate downstream tagger."
+  },
+  {
+    "id": "qwen3-5-27b-abdou-daoura-valaa-llmaaa-s0631",
+    "title": "Preparing span labels for information extraction (LLMAAA active learning with noise reweighting)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0631",
+    "variantId": "qwen3-5-27b-valaa-llmaaa",
+    "alignment": "partial",
+    "mappingRationale": "Selecting and labeling entity or event spans exercises data preprocessing for text analysis. Only span-labeling quality is covered.",
+    "studyId": "abdou-daoura-2026-valaa",
+    "citation": {
+      "locator": "Table 2; Sections 5.1–5.3 and 6.1"
+    },
+    "method": "Use the LLM to annotate training examples under this condition: LLMAAA active learning with noise reweighting. Evaluate the DeBERTa tagger trained with those annotations.",
+    "criteria": "A predicted annotation counts only when the text span and its label both exactly match a reference. Dataset F1 scores are means over five runs.",
+    "outcome": "measured",
+    "result": "Average span F1 was 65.1%. It was 59.6% on MEE English, 54.7% on ACE05, 81.2% on CoNLL03, and 64.8% on OntoNotes.",
+    "constraints": {
+      "Labeled examples": "100 human-labeled and 400 additional LLM-annotated examples."
+    },
+    "limitations": "The scores measure the trained pipeline's downstream tagging performance. The LLM supplies labels and the scores depend on the separate downstream tagger."
+  },
+  {
+    "id": "qwen3-5-27b-abdou-daoura-valaa-valaa-s0631",
+    "title": "Preparing span labels for information extraction (VALAA active learning with a learned annotation validator)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0631",
+    "variantId": "qwen3-5-27b-valaa-valaa",
+    "alignment": "partial",
+    "mappingRationale": "Selecting and labeling entity or event spans exercises data preprocessing for text analysis. Only span-labeling quality is covered.",
+    "studyId": "abdou-daoura-2026-valaa",
+    "citation": {
+      "locator": "Table 2; Sections 5.1–5.3 and 6.1"
+    },
+    "method": "Use the LLM to annotate training examples under this condition: VALAA active learning with a learned annotation validator. Evaluate the DeBERTa tagger trained with those annotations.",
+    "criteria": "A predicted annotation counts only when the text span and its label both exactly match a reference. Dataset F1 scores are means over five runs.",
+    "outcome": "measured",
+    "result": "Average span F1 was 66.7%. It was 64.7% on MEE English, 54.8% on ACE05, 81.5% on CoNLL03, and 65.9% on OntoNotes.",
+    "constraints": {
+      "Labeled examples": "100 human-labeled and 400 additional LLM-annotated examples."
+    },
+    "limitations": "The scores measure the trained pipeline's downstream tagging performance. The LLM supplies labels and the scores depend on the separate downstream tagger."
   }
 ]
