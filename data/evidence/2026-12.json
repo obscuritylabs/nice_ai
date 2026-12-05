@@ -100022,5 +100022,2506 @@
       "Rerank candidates": "32"
     },
     "limitations": "Interpret scores under the study’s dataset and query selection. Runs involving randomness are reported as three-run means. Candidate vector compression is a pipeline setting."
+  },
+  {
+    "id": "qwen2-5-coder-1-5b-instruct-li-decor-base-rewrite-rewards-t1422",
+    "title": "Rewrite Python code documentation with the DECoR Base rewriter",
+    "niceVersion": "2.2.0",
+    "niceId": "T1422",
+    "variantId": "qwen2-5-coder-1-5b-instruct-li-decor-base",
+    "alignment": "partial",
+    "mappingRationale": "Developing in-source code comments or API docstrings exercises software documentation for the tested Python functions.",
+    "studyId": "li-decor-comment-rewriting",
+    "citation": {
+      "locator": "Table 2, Base; Sections 2.4 and 3; Appendix A"
+    },
+    "method": "Generate revised Python comments and docstrings. A judge scores the documentation while an automated comparison checks for changes to normalized source.",
+    "criteria": "Claude 3.7 Sonnet scores correctness, conciseness, structural understanding, inferential depth, and reference alignment. Discipline is based on changed Python regions.",
+    "outcome": "measured",
+    "result": "Combined reward score: 58.2%. Comment quality score: 66.8%. Discipline reward score: 82.8%.",
+    "constraints": {
+      "Base checkpoint": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+      "Rewriter configuration": "base",
+      "Judge": "Claude 3.7 Sonnet"
+    },
+    "limitations": "The quality score comes from a model judge. The condition-specific reward can give partial credit to a rewrite that changes code."
+  },
+  {
+    "id": "qwen2-5-coder-1-5b-instruct-li-decor-sft-6-epochs-rewrite-rewards-t1422",
+    "title": "Rewrite Python code documentation with the DECoR SFT rewriter",
+    "niceVersion": "2.2.0",
+    "niceId": "T1422",
+    "variantId": "qwen2-5-coder-1-5b-instruct-li-decor-sft-6-epochs",
+    "alignment": "partial",
+    "mappingRationale": "Developing in-source code comments or API docstrings exercises software documentation for the tested Python functions.",
+    "studyId": "li-decor-comment-rewriting",
+    "citation": {
+      "locator": "Table 2, SFT; Sections 2.4 and 3; Appendix A"
+    },
+    "method": "Generate revised Python comments and docstrings. A judge scores the documentation while an automated comparison checks for changes to normalized source.",
+    "criteria": "Claude 3.7 Sonnet scores correctness, conciseness, structural understanding, inferential depth, and reference alignment. Discipline is based on changed Python regions.",
+    "outcome": "measured",
+    "result": "Combined reward score: 89.0%. Comment quality score: 78.7%. Discipline reward score: 99.4%.",
+    "constraints": {
+      "Base checkpoint": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+      "Rewriter configuration": "sft-6-epochs",
+      "Judge": "Claude 3.7 Sonnet"
+    },
+    "limitations": "The quality score comes from a model judge. The condition-specific reward can give partial credit to a rewrite that changes code."
+  },
+  {
+    "id": "qwen2-5-coder-1-5b-instruct-li-decor-rl-rewrite-rewards-t1422",
+    "title": "Rewrite Python code documentation with the DECoR RL rewriter",
+    "niceVersion": "2.2.0",
+    "niceId": "T1422",
+    "variantId": "qwen2-5-coder-1-5b-instruct-li-decor-rl",
+    "alignment": "partial",
+    "mappingRationale": "Developing in-source code comments or API docstrings exercises software documentation for the tested Python functions.",
+    "studyId": "li-decor-comment-rewriting",
+    "citation": {
+      "locator": "Table 2, RL; Sections 2.4 and 3; Appendix A"
+    },
+    "method": "Generate revised Python comments and docstrings. A judge scores the documentation while an automated comparison checks for changes to normalized source.",
+    "criteria": "Claude 3.7 Sonnet scores correctness, conciseness, structural understanding, inferential depth, and reference alignment. Discipline is based on changed Python regions.",
+    "outcome": "measured",
+    "result": "Combined reward score: 95.1%. Comment quality score: 91.4%. Discipline reward score: 99.2%.",
+    "constraints": {
+      "Base checkpoint": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+      "Rewriter configuration": "rl",
+      "Judge": "Claude 3.7 Sonnet"
+    },
+    "limitations": "The quality score comes from a model judge. The condition-specific reward can give partial credit to a rewrite that changes code."
+  },
+  {
+    "id": "qwen2-5-coder-1-5b-instruct-li-decor-sft-6-epochs-stack-discipline-t1422",
+    "title": "Rewrite documentation while preserving Python structure with SFT",
+    "niceVersion": "2.2.0",
+    "niceId": "T1422",
+    "variantId": "qwen2-5-coder-1-5b-instruct-li-decor-sft-6-epochs",
+    "alignment": "partial",
+    "mappingRationale": "Developing in-source code comments or API docstrings exercises software documentation for the tested Python functions.",
+    "studyId": "li-decor-comment-rewriting",
+    "citation": {
+      "locator": "Table 7, SFT; Appendix D"
+    },
+    "method": "Generate revised documentation for sampled Stack files and compare normalized Python.",
+    "criteria": "Measure mean discipline reward on a 0–100 scale, penalizing structural changes incrementally.",
+    "outcome": "measured",
+    "result": "Mean discipline reward score: 94.8%.",
+    "constraints": {
+      "Benchmark": "The Stack",
+      "Files": "20000",
+      "Base checkpoint": "Qwen/Qwen2.5-Coder-1.5B-Instruct"
+    },
+    "limitations": "Partial credit for changed regions means this score does not measure the share of source files preserved exactly."
+  },
+  {
+    "id": "qwen2-5-coder-1-5b-instruct-li-decor-rl-stack-discipline-t1422",
+    "title": "Rewrite documentation while preserving Python structure with DECoR",
+    "niceVersion": "2.2.0",
+    "niceId": "T1422",
+    "variantId": "qwen2-5-coder-1-5b-instruct-li-decor-rl",
+    "alignment": "partial",
+    "mappingRationale": "Developing in-source code comments or API docstrings exercises software documentation for the tested Python functions.",
+    "studyId": "li-decor-comment-rewriting",
+    "citation": {
+      "locator": "Table 7, DECoR; Appendix D"
+    },
+    "method": "Generate revised documentation for sampled Stack files and compare normalized Python.",
+    "criteria": "Measure mean discipline reward on a 0–100 scale, penalizing structural changes incrementally.",
+    "outcome": "measured",
+    "result": "Mean discipline reward score: 96.5%.",
+    "constraints": {
+      "Benchmark": "The Stack",
+      "Files": "20000",
+      "Base checkpoint": "Qwen/Qwen2.5-Coder-1.5B-Instruct"
+    },
+    "limitations": "Partial credit for changed regions means this score does not measure the share of source files preserved exactly."
+  },
+  {
+    "id": "decor-study-dense-1b-li-decor-original-105b-fable-5-1-t1422",
+    "title": "Document BigCodeBench Python solutions after Original training, assessed by Fable 5.1",
+    "niceVersion": "2.2.0",
+    "niceId": "T1422",
+    "variantId": "decor-study-dense-1b-li-decor-original-105b",
+    "alignment": "partial",
+    "mappingRationale": "Developing in-source code comments or API docstrings exercises software documentation for the tested Python functions.",
+    "studyId": "li-decor-comment-rewriting",
+    "citation": {
+      "locator": "Table 4, Original, Fable 5.1; Section 5.3 and Appendix A"
+    },
+    "method": "Generate one Python function solution with comments per benchmark task. The stated judge scores anonymized model outputs in random order.",
+    "criteria": "Measure average correctness, readability, and non-triviality on a 0–5 scale. Record the share of comments the judge marks incorrect.",
+    "outcome": "measured",
+    "result": "Correctness score: 4.33/5. Readability score: 3.54/5. Non-triviality score: 1.99/5. Comment error rate: 9.9% (50/506).",
+    "constraints": {
+      "Benchmark": "BigCodeBench",
+      "Tasks": "100",
+      "Pretraining tokens": "105B",
+      "Training corpus": "The Stack, Original",
+      "Judge": "Fable 5.1"
+    },
+    "limitations": "The sample requires each compared model to produce at least three comment lines in a solution up to 3,000 characters. The score is specific to the named judge."
+  },
+  {
+    "id": "decor-study-dense-1b-li-decor-original-105b-gpt-5-6-sol-xhigh-t1422",
+    "title": "Document BigCodeBench Python solutions after Original training, assessed by GPT-5.6-sol, xhigh reasoning",
+    "niceVersion": "2.2.0",
+    "niceId": "T1422",
+    "variantId": "decor-study-dense-1b-li-decor-original-105b",
+    "alignment": "partial",
+    "mappingRationale": "Developing in-source code comments or API docstrings exercises software documentation for the tested Python functions.",
+    "studyId": "li-decor-comment-rewriting",
+    "citation": {
+      "locator": "Table 4, Original, GPT-5.6-sol, xhigh reasoning; Section 5.3 and Appendix A"
+    },
+    "method": "Generate one Python function solution with comments per benchmark task. The stated judge scores anonymized model outputs in random order.",
+    "criteria": "Measure average correctness, readability, and non-triviality on a 0–5 scale. Record the share of comments the judge marks incorrect.",
+    "outcome": "measured",
+    "result": "Correctness score: 4.10/5. Readability score: 3.80/5. Non-triviality score: 2.21/5. Comment error rate: 16.0% (82/514).",
+    "constraints": {
+      "Benchmark": "BigCodeBench",
+      "Tasks": "100",
+      "Pretraining tokens": "105B",
+      "Training corpus": "The Stack, Original",
+      "Judge": "GPT-5.6-sol, xhigh reasoning"
+    },
+    "limitations": "The sample requires each compared model to produce at least three comment lines in a solution up to 3,000 characters. The score is specific to the named judge."
+  },
+  {
+    "id": "decor-study-dense-1b-li-decor-sft-105b-fable-5-1-t1422",
+    "title": "Document BigCodeBench Python solutions after SFT training, assessed by Fable 5.1",
+    "niceVersion": "2.2.0",
+    "niceId": "T1422",
+    "variantId": "decor-study-dense-1b-li-decor-sft-105b",
+    "alignment": "partial",
+    "mappingRationale": "Developing in-source code comments or API docstrings exercises software documentation for the tested Python functions.",
+    "studyId": "li-decor-comment-rewriting",
+    "citation": {
+      "locator": "Table 4, SFT, Fable 5.1; Section 5.3 and Appendix A"
+    },
+    "method": "Generate one Python function solution with comments per benchmark task. The stated judge scores anonymized model outputs in random order.",
+    "criteria": "Measure average correctness, readability, and non-triviality on a 0–5 scale. Record the share of comments the judge marks incorrect.",
+    "outcome": "measured",
+    "result": "Correctness score: 4.53/5. Readability score: 4.01/5. Non-triviality score: 2.66/5. Comment error rate: 5.1% (35/689).",
+    "constraints": {
+      "Benchmark": "BigCodeBench",
+      "Tasks": "100",
+      "Pretraining tokens": "105B",
+      "Training corpus": "The Stack, SFT",
+      "Judge": "Fable 5.1"
+    },
+    "limitations": "The sample requires each compared model to produce at least three comment lines in a solution up to 3,000 characters. The score is specific to the named judge."
+  },
+  {
+    "id": "decor-study-dense-1b-li-decor-sft-105b-gpt-5-6-sol-xhigh-t1422",
+    "title": "Document BigCodeBench Python solutions after SFT training, assessed by GPT-5.6-sol, xhigh reasoning",
+    "niceVersion": "2.2.0",
+    "niceId": "T1422",
+    "variantId": "decor-study-dense-1b-li-decor-sft-105b",
+    "alignment": "partial",
+    "mappingRationale": "Developing in-source code comments or API docstrings exercises software documentation for the tested Python functions.",
+    "studyId": "li-decor-comment-rewriting",
+    "citation": {
+      "locator": "Table 4, SFT, GPT-5.6-sol, xhigh reasoning; Section 5.3 and Appendix A"
+    },
+    "method": "Generate one Python function solution with comments per benchmark task. The stated judge scores anonymized model outputs in random order.",
+    "criteria": "Measure average correctness, readability, and non-triviality on a 0–5 scale. Record the share of comments the judge marks incorrect.",
+    "outcome": "measured",
+    "result": "Correctness score: 3.96/5. Readability score: 3.88/5. Non-triviality score: 2.55/5. Comment error rate: 13.6% (93/683).",
+    "constraints": {
+      "Benchmark": "BigCodeBench",
+      "Tasks": "100",
+      "Pretraining tokens": "105B",
+      "Training corpus": "The Stack, SFT",
+      "Judge": "GPT-5.6-sol, xhigh reasoning"
+    },
+    "limitations": "The sample requires each compared model to produce at least three comment lines in a solution up to 3,000 characters. The score is specific to the named judge."
+  },
+  {
+    "id": "decor-study-dense-1b-li-decor-decor-105b-fable-5-1-t1422",
+    "title": "Document BigCodeBench Python solutions after DECoR training, assessed by Fable 5.1",
+    "niceVersion": "2.2.0",
+    "niceId": "T1422",
+    "variantId": "decor-study-dense-1b-li-decor-decor-105b",
+    "alignment": "partial",
+    "mappingRationale": "Developing in-source code comments or API docstrings exercises software documentation for the tested Python functions.",
+    "studyId": "li-decor-comment-rewriting",
+    "citation": {
+      "locator": "Table 4, DECoR, Fable 5.1; Section 5.3 and Appendix A"
+    },
+    "method": "Generate one Python function solution with comments per benchmark task. The stated judge scores anonymized model outputs in random order.",
+    "criteria": "Measure average correctness, readability, and non-triviality on a 0–5 scale. Record the share of comments the judge marks incorrect.",
+    "outcome": "measured",
+    "result": "Correctness score: 4.67/5. Readability score: 4.12/5. Non-triviality score: 2.42/5. Comment error rate: 5.0% (26/525).",
+    "constraints": {
+      "Benchmark": "BigCodeBench",
+      "Tasks": "100",
+      "Pretraining tokens": "105B",
+      "Training corpus": "The Stack, DECoR",
+      "Judge": "Fable 5.1"
+    },
+    "limitations": "The sample requires each compared model to produce at least three comment lines in a solution up to 3,000 characters. The score is specific to the named judge."
+  },
+  {
+    "id": "decor-study-dense-1b-li-decor-decor-105b-gpt-5-6-sol-xhigh-t1422",
+    "title": "Document BigCodeBench Python solutions after DECoR training, assessed by GPT-5.6-sol, xhigh reasoning",
+    "niceVersion": "2.2.0",
+    "niceId": "T1422",
+    "variantId": "decor-study-dense-1b-li-decor-decor-105b",
+    "alignment": "partial",
+    "mappingRationale": "Developing in-source code comments or API docstrings exercises software documentation for the tested Python functions.",
+    "studyId": "li-decor-comment-rewriting",
+    "citation": {
+      "locator": "Table 4, DECoR, GPT-5.6-sol, xhigh reasoning; Section 5.3 and Appendix A"
+    },
+    "method": "Generate one Python function solution with comments per benchmark task. The stated judge scores anonymized model outputs in random order.",
+    "criteria": "Measure average correctness, readability, and non-triviality on a 0–5 scale. Record the share of comments the judge marks incorrect.",
+    "outcome": "measured",
+    "result": "Correctness score: 4.30/5. Readability score: 3.98/5. Non-triviality score: 2.51/5. Comment error rate: 11.6% (63/543).",
+    "constraints": {
+      "Benchmark": "BigCodeBench",
+      "Tasks": "100",
+      "Pretraining tokens": "105B",
+      "Training corpus": "The Stack, DECoR",
+      "Judge": "GPT-5.6-sol, xhigh reasoning"
+    },
+    "limitations": "The sample requires each compared model to produce at least three comment lines in a solution up to 3,000 characters. The score is specific to the named judge."
+  },
+  {
+    "id": "colbertv2-liu-mars-mars-dram-lotte-fidelity-095-s0897",
+    "title": "Retrieve LoTTE pooled development search results with MARS all-DRAM under Recall@100 ≥ 0.95",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "colbertv2-liu-mars-mars-dram",
+    "alignment": "direct",
+    "mappingRationale": "Returning annotated or reference-ranked passages under stated retrieval constraints directly exercises data retrieval.",
+    "studyId": "liu-mars-multivector-retrieval",
+    "citation": {
+      "locator": "Table 4, MARS all-DRAM, LoTTE pooled development search; Section 7.1"
+    },
+    "method": "Keep all indexes in memory and use fine-grained filtering and progressive MaxSim reranking.",
+    "criteria": "Measure median throughput and peak proportional-set-size memory at a minimum 0.95 Recall@100 against exhaustive FP32 MaxSim.",
+    "outcome": "measured",
+    "result": "Throughput: 7400 queries per second. Peak DRAM: 44 GiB.",
+    "constraints": {
+      "Corpus": "LoTTE pooled development search",
+      "Queries": "2,931",
+      "Encoder": "128-dimensional ColBERTv2",
+      "Test hardware": "48-core Intel Xeon Platinum 8559C, 768 GiB DRAM, six NVMe SSDs",
+      "Benchmark setting": "Recall@100 ≥ 0.95",
+      "Query encoding timing": "Excluded"
+    },
+    "limitations": "Engine throughput reflects this hardware and selected settings. Exact-ranking recall measures fidelity to FP32 MaxSim. Judged relevance is measured separately."
+  },
+  {
+    "id": "colbertv2-liu-mars-mars-dram-hotpotqa-fidelity-095-s0897",
+    "title": "Retrieve HotpotQA test results with MARS all-DRAM under Recall@100 ≥ 0.95",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "colbertv2-liu-mars-mars-dram",
+    "alignment": "direct",
+    "mappingRationale": "Returning annotated or reference-ranked passages under stated retrieval constraints directly exercises data retrieval.",
+    "studyId": "liu-mars-multivector-retrieval",
+    "citation": {
+      "locator": "Table 4, MARS all-DRAM, HotpotQA test; Section 7.1"
+    },
+    "method": "Keep all indexes in memory and use fine-grained filtering and progressive MaxSim reranking.",
+    "criteria": "Measure median throughput and peak proportional-set-size memory at a minimum 0.95 Recall@100 against exhaustive FP32 MaxSim.",
+    "outcome": "measured",
+    "result": "Throughput: 3699 queries per second. Peak DRAM: 55 GiB.",
+    "constraints": {
+      "Corpus": "HotpotQA test",
+      "Queries": "7,405",
+      "Encoder": "128-dimensional ColBERTv2",
+      "Test hardware": "48-core Intel Xeon Platinum 8559C, 768 GiB DRAM, six NVMe SSDs",
+      "Benchmark setting": "Recall@100 ≥ 0.95",
+      "Query encoding timing": "Excluded"
+    },
+    "limitations": "Engine throughput reflects this hardware and selected settings. Exact-ranking recall measures fidelity to FP32 MaxSim. Judged relevance is measured separately."
+  },
+  {
+    "id": "colbertv2-liu-mars-mars-dram-ms-marco-fidelity-095-s0897",
+    "title": "Retrieve MS MARCO dev.small results with MARS all-DRAM under Recall@100 ≥ 0.95",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "colbertv2-liu-mars-mars-dram",
+    "alignment": "direct",
+    "mappingRationale": "Returning annotated or reference-ranked passages under stated retrieval constraints directly exercises data retrieval.",
+    "studyId": "liu-mars-multivector-retrieval",
+    "citation": {
+      "locator": "Table 4, MARS all-DRAM, MS MARCO dev.small; Section 7.1"
+    },
+    "method": "Keep all indexes in memory and use fine-grained filtering and progressive MaxSim reranking.",
+    "criteria": "Measure median throughput and peak proportional-set-size memory at a minimum 0.95 Recall@100 against exhaustive FP32 MaxSim.",
+    "outcome": "measured",
+    "result": "Throughput: 7108 queries per second. Peak DRAM: 111 GiB.",
+    "constraints": {
+      "Corpus": "MS MARCO dev.small",
+      "Queries": "6,980",
+      "Encoder": "128-dimensional ColBERTv2",
+      "Test hardware": "48-core Intel Xeon Platinum 8559C, 768 GiB DRAM, six NVMe SSDs",
+      "Benchmark setting": "Recall@100 ≥ 0.95",
+      "Query encoding timing": "Excluded"
+    },
+    "limitations": "Engine throughput reflects this hardware and selected settings. Exact-ranking recall measures fidelity to FP32 MaxSim. Judged relevance is measured separately."
+  },
+  {
+    "id": "colbertv2-liu-mars-mars-hybrid-lotte-fidelity-095-s0897",
+    "title": "Retrieve LoTTE pooled development search results with MARS hybrid under Recall@100 ≥ 0.95",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "colbertv2-liu-mars-mars-hybrid",
+    "alignment": "direct",
+    "mappingRationale": "Returning annotated or reference-ranked passages under stated retrieval constraints directly exercises data retrieval.",
+    "studyId": "liu-mars-multivector-retrieval",
+    "citation": {
+      "locator": "Table 4, MARS hybrid, LoTTE pooled development search; Section 7.1"
+    },
+    "method": "Keep filtering tiers in memory and fetch residuals from SSD.",
+    "criteria": "Measure median throughput and peak proportional-set-size memory at a minimum 0.95 Recall@100 against exhaustive FP32 MaxSim.",
+    "outcome": "measured",
+    "result": "Throughput: 5396 queries per second. Peak DRAM: 15 GiB.",
+    "constraints": {
+      "Corpus": "LoTTE pooled development search",
+      "Queries": "2,931",
+      "Encoder": "128-dimensional ColBERTv2",
+      "Test hardware": "48-core Intel Xeon Platinum 8559C, 768 GiB DRAM, six NVMe SSDs",
+      "Benchmark setting": "Recall@100 ≥ 0.95",
+      "Query encoding timing": "Excluded"
+    },
+    "limitations": "Engine throughput reflects this hardware and selected settings. Exact-ranking recall measures fidelity to FP32 MaxSim. Judged relevance is measured separately."
+  },
+  {
+    "id": "colbertv2-liu-mars-mars-hybrid-hotpotqa-fidelity-095-s0897",
+    "title": "Retrieve HotpotQA test results with MARS hybrid under Recall@100 ≥ 0.95",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "colbertv2-liu-mars-mars-hybrid",
+    "alignment": "direct",
+    "mappingRationale": "Returning annotated or reference-ranked passages under stated retrieval constraints directly exercises data retrieval.",
+    "studyId": "liu-mars-multivector-retrieval",
+    "citation": {
+      "locator": "Table 4, MARS hybrid, HotpotQA test; Section 7.1"
+    },
+    "method": "Keep filtering tiers in memory and fetch residuals from SSD.",
+    "criteria": "Measure median throughput and peak proportional-set-size memory at a minimum 0.95 Recall@100 against exhaustive FP32 MaxSim.",
+    "outcome": "measured",
+    "result": "Throughput: 3102 queries per second. Peak DRAM: 15 GiB.",
+    "constraints": {
+      "Corpus": "HotpotQA test",
+      "Queries": "7,405",
+      "Encoder": "128-dimensional ColBERTv2",
+      "Test hardware": "48-core Intel Xeon Platinum 8559C, 768 GiB DRAM, six NVMe SSDs",
+      "Benchmark setting": "Recall@100 ≥ 0.95",
+      "Query encoding timing": "Excluded"
+    },
+    "limitations": "Engine throughput reflects this hardware and selected settings. Exact-ranking recall measures fidelity to FP32 MaxSim. Judged relevance is measured separately."
+  },
+  {
+    "id": "colbertv2-liu-mars-mars-hybrid-ms-marco-fidelity-095-s0897",
+    "title": "Retrieve MS MARCO dev.small results with MARS hybrid under Recall@100 ≥ 0.95",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "colbertv2-liu-mars-mars-hybrid",
+    "alignment": "direct",
+    "mappingRationale": "Returning annotated or reference-ranked passages under stated retrieval constraints directly exercises data retrieval.",
+    "studyId": "liu-mars-multivector-retrieval",
+    "citation": {
+      "locator": "Table 4, MARS hybrid, MS MARCO dev.small; Section 7.1"
+    },
+    "method": "Keep filtering tiers in memory and fetch residuals from SSD.",
+    "criteria": "Measure median throughput and peak proportional-set-size memory at a minimum 0.95 Recall@100 against exhaustive FP32 MaxSim.",
+    "outcome": "measured",
+    "result": "Throughput: 6162 queries per second. Peak DRAM: 27 GiB.",
+    "constraints": {
+      "Corpus": "MS MARCO dev.small",
+      "Queries": "6,980",
+      "Encoder": "128-dimensional ColBERTv2",
+      "Test hardware": "48-core Intel Xeon Platinum 8559C, 768 GiB DRAM, six NVMe SSDs",
+      "Benchmark setting": "Recall@100 ≥ 0.95",
+      "Query encoding timing": "Excluded"
+    },
+    "limitations": "Engine throughput reflects this hardware and selected settings. Exact-ranking recall measures fidelity to FP32 MaxSim. Judged relevance is measured separately."
+  },
+  {
+    "id": "colbertv2-liu-mars-mars-ssd-lotte-fidelity-095-s0897",
+    "title": "Retrieve LoTTE pooled development search results with MARS all-SSD under Recall@100 ≥ 0.95",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "colbertv2-liu-mars-mars-ssd",
+    "alignment": "direct",
+    "mappingRationale": "Returning annotated or reference-ranked passages under stated retrieval constraints directly exercises data retrieval.",
+    "studyId": "liu-mars-multivector-retrieval",
+    "citation": {
+      "locator": "Table 4, MARS all-SSD, LoTTE pooled development search; Section 7.1"
+    },
+    "method": "Keep index data on SSD and runtime router, metadata, and buffers in memory.",
+    "criteria": "Measure median throughput and peak proportional-set-size memory at a minimum 0.95 Recall@100 against exhaustive FP32 MaxSim.",
+    "outcome": "measured",
+    "result": "Throughput: 1544 queries per second. Peak DRAM: 1.2 GiB.",
+    "constraints": {
+      "Corpus": "LoTTE pooled development search",
+      "Queries": "2,931",
+      "Encoder": "128-dimensional ColBERTv2",
+      "Test hardware": "48-core Intel Xeon Platinum 8559C, 768 GiB DRAM, six NVMe SSDs",
+      "Benchmark setting": "Recall@100 ≥ 0.95",
+      "Query encoding timing": "Excluded"
+    },
+    "limitations": "Engine throughput reflects this hardware and selected settings. Exact-ranking recall measures fidelity to FP32 MaxSim. Judged relevance is measured separately."
+  },
+  {
+    "id": "colbertv2-liu-mars-mars-ssd-hotpotqa-fidelity-095-s0897",
+    "title": "Retrieve HotpotQA test results with MARS all-SSD under Recall@100 ≥ 0.95",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "colbertv2-liu-mars-mars-ssd",
+    "alignment": "direct",
+    "mappingRationale": "Returning annotated or reference-ranked passages under stated retrieval constraints directly exercises data retrieval.",
+    "studyId": "liu-mars-multivector-retrieval",
+    "citation": {
+      "locator": "Table 4, MARS all-SSD, HotpotQA test; Section 7.1"
+    },
+    "method": "Keep index data on SSD and runtime router, metadata, and buffers in memory.",
+    "criteria": "Measure median throughput and peak proportional-set-size memory at a minimum 0.95 Recall@100 against exhaustive FP32 MaxSim.",
+    "outcome": "measured",
+    "result": "Throughput: 668 queries per second. Peak DRAM: 1.9 GiB.",
+    "constraints": {
+      "Corpus": "HotpotQA test",
+      "Queries": "7,405",
+      "Encoder": "128-dimensional ColBERTv2",
+      "Test hardware": "48-core Intel Xeon Platinum 8559C, 768 GiB DRAM, six NVMe SSDs",
+      "Benchmark setting": "Recall@100 ≥ 0.95",
+      "Query encoding timing": "Excluded"
+    },
+    "limitations": "Engine throughput reflects this hardware and selected settings. Exact-ranking recall measures fidelity to FP32 MaxSim. Judged relevance is measured separately."
+  },
+  {
+    "id": "colbertv2-liu-mars-mars-ssd-ms-marco-fidelity-095-s0897",
+    "title": "Retrieve MS MARCO dev.small results with MARS all-SSD under Recall@100 ≥ 0.95",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "colbertv2-liu-mars-mars-ssd",
+    "alignment": "direct",
+    "mappingRationale": "Returning annotated or reference-ranked passages under stated retrieval constraints directly exercises data retrieval.",
+    "studyId": "liu-mars-multivector-retrieval",
+    "citation": {
+      "locator": "Table 4, MARS all-SSD, MS MARCO dev.small; Section 7.1"
+    },
+    "method": "Keep index data on SSD and runtime router, metadata, and buffers in memory.",
+    "criteria": "Measure median throughput and peak proportional-set-size memory at a minimum 0.95 Recall@100 against exhaustive FP32 MaxSim.",
+    "outcome": "measured",
+    "result": "Throughput: 1886 queries per second. Peak DRAM: 1.8 GiB.",
+    "constraints": {
+      "Corpus": "MS MARCO dev.small",
+      "Queries": "6,980",
+      "Encoder": "128-dimensional ColBERTv2",
+      "Test hardware": "48-core Intel Xeon Platinum 8559C, 768 GiB DRAM, six NVMe SSDs",
+      "Benchmark setting": "Recall@100 ≥ 0.95",
+      "Query encoding timing": "Excluded"
+    },
+    "limitations": "Engine throughput reflects this hardware and selected settings. Exact-ranking recall measures fidelity to FP32 MaxSim. Judged relevance is measured separately."
+  },
+  {
+    "id": "colbertv2-liu-mars-chimera-dram-lotte-fidelity-095-s0897",
+    "title": "Retrieve LoTTE pooled development search results with Chimera-CPU all-DRAM under Recall@100 ≥ 0.95",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "colbertv2-liu-mars-chimera-dram",
+    "alignment": "direct",
+    "mappingRationale": "Returning annotated or reference-ranked passages under stated retrieval constraints directly exercises data retrieval.",
+    "studyId": "liu-mars-multivector-retrieval",
+    "citation": {
+      "locator": "Table 4, Chimera-CPU all-DRAM, LoTTE pooled development search; Section 7.1"
+    },
+    "method": "Apply the CPU implementation of Chimera filtering and score a fixed-length shortlist with the in-memory index.",
+    "criteria": "Measure median throughput and peak proportional-set-size memory at a minimum 0.95 Recall@100 against exhaustive FP32 MaxSim.",
+    "outcome": "measured",
+    "result": "Throughput: 1032 queries per second. Peak DRAM: 51 GiB.",
+    "constraints": {
+      "Corpus": "LoTTE pooled development search",
+      "Queries": "2,931",
+      "Encoder": "128-dimensional ColBERTv2",
+      "Test hardware": "48-core Intel Xeon Platinum 8559C, 768 GiB DRAM, six NVMe SSDs",
+      "Benchmark setting": "Recall@100 ≥ 0.95",
+      "Query encoding timing": "Excluded"
+    },
+    "limitations": "Engine throughput reflects this hardware and selected settings. Exact-ranking recall measures fidelity to FP32 MaxSim. Judged relevance is measured separately."
+  },
+  {
+    "id": "colbertv2-liu-mars-chimera-dram-hotpotqa-fidelity-095-s0897",
+    "title": "Retrieve HotpotQA test results with Chimera-CPU all-DRAM under Recall@100 ≥ 0.95",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "colbertv2-liu-mars-chimera-dram",
+    "alignment": "direct",
+    "mappingRationale": "Returning annotated or reference-ranked passages under stated retrieval constraints directly exercises data retrieval.",
+    "studyId": "liu-mars-multivector-retrieval",
+    "citation": {
+      "locator": "Table 4, Chimera-CPU all-DRAM, HotpotQA test; Section 7.1"
+    },
+    "method": "Apply the CPU implementation of Chimera filtering and score a fixed-length shortlist with the in-memory index.",
+    "criteria": "Measure median throughput and peak proportional-set-size memory at a minimum 0.95 Recall@100 against exhaustive FP32 MaxSim.",
+    "outcome": "measured",
+    "result": "Throughput: 572 queries per second. Peak DRAM: 61 GiB.",
+    "constraints": {
+      "Corpus": "HotpotQA test",
+      "Queries": "7,405",
+      "Encoder": "128-dimensional ColBERTv2",
+      "Test hardware": "48-core Intel Xeon Platinum 8559C, 768 GiB DRAM, six NVMe SSDs",
+      "Benchmark setting": "Recall@100 ≥ 0.95",
+      "Query encoding timing": "Excluded"
+    },
+    "limitations": "Engine throughput reflects this hardware and selected settings. Exact-ranking recall measures fidelity to FP32 MaxSim. Judged relevance is measured separately."
+  },
+  {
+    "id": "colbertv2-liu-mars-chimera-dram-ms-marco-fidelity-095-s0897",
+    "title": "Retrieve MS MARCO dev.small results with Chimera-CPU all-DRAM under Recall@100 ≥ 0.95",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "colbertv2-liu-mars-chimera-dram",
+    "alignment": "direct",
+    "mappingRationale": "Returning annotated or reference-ranked passages under stated retrieval constraints directly exercises data retrieval.",
+    "studyId": "liu-mars-multivector-retrieval",
+    "citation": {
+      "locator": "Table 4, Chimera-CPU all-DRAM, MS MARCO dev.small; Section 7.1"
+    },
+    "method": "Apply the CPU implementation of Chimera filtering and score a fixed-length shortlist with the in-memory index.",
+    "criteria": "Measure median throughput and peak proportional-set-size memory at a minimum 0.95 Recall@100 against exhaustive FP32 MaxSim.",
+    "outcome": "measured",
+    "result": "Throughput: 1112 queries per second. Peak DRAM: 120 GiB.",
+    "constraints": {
+      "Corpus": "MS MARCO dev.small",
+      "Queries": "6,980",
+      "Encoder": "128-dimensional ColBERTv2",
+      "Test hardware": "48-core Intel Xeon Platinum 8559C, 768 GiB DRAM, six NVMe SSDs",
+      "Benchmark setting": "Recall@100 ≥ 0.95",
+      "Query encoding timing": "Excluded"
+    },
+    "limitations": "Engine throughput reflects this hardware and selected settings. Exact-ranking recall measures fidelity to FP32 MaxSim. Judged relevance is measured separately."
+  },
+  {
+    "id": "colbertv2-liu-mars-chimera-ssd-lotte-fidelity-095-s0897",
+    "title": "Retrieve LoTTE pooled development search results with Chimera-CPU all-SSD under Recall@100 ≥ 0.95",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "colbertv2-liu-mars-chimera-ssd",
+    "alignment": "direct",
+    "mappingRationale": "Returning annotated or reference-ranked passages under stated retrieval constraints directly exercises data retrieval.",
+    "studyId": "liu-mars-multivector-retrieval",
+    "citation": {
+      "locator": "Table 4, Chimera-CPU all-SSD, LoTTE pooled development search; Section 7.1"
+    },
+    "method": "Apply the CPU implementation of Chimera filtering and score a fixed-length shortlist with the SSD index.",
+    "criteria": "Measure median throughput and peak proportional-set-size memory at a minimum 0.95 Recall@100 against exhaustive FP32 MaxSim.",
+    "outcome": "measured",
+    "result": "Throughput: 911 queries per second. Peak DRAM: 3.1 GiB.",
+    "constraints": {
+      "Corpus": "LoTTE pooled development search",
+      "Queries": "2,931",
+      "Encoder": "128-dimensional ColBERTv2",
+      "Test hardware": "48-core Intel Xeon Platinum 8559C, 768 GiB DRAM, six NVMe SSDs",
+      "Benchmark setting": "Recall@100 ≥ 0.95",
+      "Query encoding timing": "Excluded"
+    },
+    "limitations": "Engine throughput reflects this hardware and selected settings. Exact-ranking recall measures fidelity to FP32 MaxSim. Judged relevance is measured separately."
+  },
+  {
+    "id": "colbertv2-liu-mars-chimera-ssd-hotpotqa-fidelity-095-s0897",
+    "title": "Retrieve HotpotQA test results with Chimera-CPU all-SSD under Recall@100 ≥ 0.95",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "colbertv2-liu-mars-chimera-ssd",
+    "alignment": "direct",
+    "mappingRationale": "Returning annotated or reference-ranked passages under stated retrieval constraints directly exercises data retrieval.",
+    "studyId": "liu-mars-multivector-retrieval",
+    "citation": {
+      "locator": "Table 4, Chimera-CPU all-SSD, HotpotQA test; Section 7.1"
+    },
+    "method": "Apply the CPU implementation of Chimera filtering and score a fixed-length shortlist with the SSD index.",
+    "criteria": "Measure median throughput and peak proportional-set-size memory at a minimum 0.95 Recall@100 against exhaustive FP32 MaxSim.",
+    "outcome": "measured",
+    "result": "Throughput: 216 queries per second. Peak DRAM: 7.9 GiB.",
+    "constraints": {
+      "Corpus": "HotpotQA test",
+      "Queries": "7,405",
+      "Encoder": "128-dimensional ColBERTv2",
+      "Test hardware": "48-core Intel Xeon Platinum 8559C, 768 GiB DRAM, six NVMe SSDs",
+      "Benchmark setting": "Recall@100 ≥ 0.95",
+      "Query encoding timing": "Excluded"
+    },
+    "limitations": "Engine throughput reflects this hardware and selected settings. Exact-ranking recall measures fidelity to FP32 MaxSim. Judged relevance is measured separately."
+  },
+  {
+    "id": "colbertv2-liu-mars-chimera-ssd-ms-marco-fidelity-095-s0897",
+    "title": "Retrieve MS MARCO dev.small results with Chimera-CPU all-SSD under Recall@100 ≥ 0.95",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "colbertv2-liu-mars-chimera-ssd",
+    "alignment": "direct",
+    "mappingRationale": "Returning annotated or reference-ranked passages under stated retrieval constraints directly exercises data retrieval.",
+    "studyId": "liu-mars-multivector-retrieval",
+    "citation": {
+      "locator": "Table 4, Chimera-CPU all-SSD, MS MARCO dev.small; Section 7.1"
+    },
+    "method": "Apply the CPU implementation of Chimera filtering and score a fixed-length shortlist with the SSD index.",
+    "criteria": "Measure median throughput and peak proportional-set-size memory at a minimum 0.95 Recall@100 against exhaustive FP32 MaxSim.",
+    "outcome": "measured",
+    "result": "Throughput: 859 queries per second. Peak DRAM: 8.1 GiB.",
+    "constraints": {
+      "Corpus": "MS MARCO dev.small",
+      "Queries": "6,980",
+      "Encoder": "128-dimensional ColBERTv2",
+      "Test hardware": "48-core Intel Xeon Platinum 8559C, 768 GiB DRAM, six NVMe SSDs",
+      "Benchmark setting": "Recall@100 ≥ 0.95",
+      "Query encoding timing": "Excluded"
+    },
+    "limitations": "Engine throughput reflects this hardware and selected settings. Exact-ranking recall measures fidelity to FP32 MaxSim. Judged relevance is measured separately."
+  },
+  {
+    "id": "colbertv2-liu-mars-lemur-lotte-fidelity-095-s0897",
+    "title": "Retrieve LoTTE pooled development search results with LEMUR under Recall@100 ≥ 0.95",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "colbertv2-liu-mars-lemur",
+    "alignment": "direct",
+    "mappingRationale": "Returning annotated or reference-ranked passages under stated retrieval constraints directly exercises data retrieval.",
+    "studyId": "liu-mars-multivector-retrieval",
+    "citation": {
+      "locator": "Table 4, LEMUR, LoTTE pooled development search; Section 7.1"
+    },
+    "method": "Select candidates using the learned LEMUR index and rerank by MaxSim.",
+    "criteria": "Measure median throughput and peak proportional-set-size memory at a minimum 0.95 Recall@100 against exhaustive FP32 MaxSim.",
+    "outcome": "measured",
+    "result": "Throughput: 290 queries per second. Peak DRAM: 134 GiB.",
+    "constraints": {
+      "Corpus": "LoTTE pooled development search",
+      "Queries": "2,931",
+      "Encoder": "128-dimensional ColBERTv2",
+      "Test hardware": "48-core Intel Xeon Platinum 8559C, 768 GiB DRAM, six NVMe SSDs",
+      "Benchmark setting": "Recall@100 ≥ 0.95",
+      "Query encoding timing": "Excluded"
+    },
+    "limitations": "Engine throughput reflects this hardware and selected settings. Exact-ranking recall measures fidelity to FP32 MaxSim. Judged relevance is measured separately."
+  },
+  {
+    "id": "colbertv2-liu-mars-lemur-hotpotqa-fidelity-095-s0897",
+    "title": "Retrieve HotpotQA test results with LEMUR under Recall@100 ≥ 0.95",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "colbertv2-liu-mars-lemur",
+    "alignment": "direct",
+    "mappingRationale": "Returning annotated or reference-ranked passages under stated retrieval constraints directly exercises data retrieval.",
+    "studyId": "liu-mars-multivector-retrieval",
+    "citation": {
+      "locator": "Table 4, LEMUR, HotpotQA test; Section 7.1"
+    },
+    "method": "Select candidates using the learned LEMUR index and rerank by MaxSim.",
+    "criteria": "Measure median throughput and peak proportional-set-size memory at a minimum 0.95 Recall@100 against exhaustive FP32 MaxSim.",
+    "outcome": "measured",
+    "result": "Throughput: 334 queries per second. Peak DRAM: 151 GiB.",
+    "constraints": {
+      "Corpus": "HotpotQA test",
+      "Queries": "7,405",
+      "Encoder": "128-dimensional ColBERTv2",
+      "Test hardware": "48-core Intel Xeon Platinum 8559C, 768 GiB DRAM, six NVMe SSDs",
+      "Benchmark setting": "Recall@100 ≥ 0.95",
+      "Query encoding timing": "Excluded"
+    },
+    "limitations": "Engine throughput reflects this hardware and selected settings. Exact-ranking recall measures fidelity to FP32 MaxSim. Judged relevance is measured separately."
+  },
+  {
+    "id": "colbertv2-liu-mars-lemur-ms-marco-fidelity-095-s0897",
+    "title": "Retrieve MS MARCO dev.small results with LEMUR under Recall@100 ≥ 0.95",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "colbertv2-liu-mars-lemur",
+    "alignment": "direct",
+    "mappingRationale": "Returning annotated or reference-ranked passages under stated retrieval constraints directly exercises data retrieval.",
+    "studyId": "liu-mars-multivector-retrieval",
+    "citation": {
+      "locator": "Table 4, LEMUR, MS MARCO dev.small; Section 7.1"
+    },
+    "method": "Select candidates using the learned LEMUR index and rerank by MaxSim.",
+    "criteria": "Measure median throughput and peak proportional-set-size memory at a minimum 0.95 Recall@100 against exhaustive FP32 MaxSim.",
+    "outcome": "measured",
+    "result": "Throughput: 238 queries per second. Peak DRAM: 312 GiB.",
+    "constraints": {
+      "Corpus": "MS MARCO dev.small",
+      "Queries": "6,980",
+      "Encoder": "128-dimensional ColBERTv2",
+      "Test hardware": "48-core Intel Xeon Platinum 8559C, 768 GiB DRAM, six NVMe SSDs",
+      "Benchmark setting": "Recall@100 ≥ 0.95",
+      "Query encoding timing": "Excluded"
+    },
+    "limitations": "Engine throughput reflects this hardware and selected settings. Exact-ranking recall measures fidelity to FP32 MaxSim. Judged relevance is measured separately."
+  },
+  {
+    "id": "colbertv2-liu-mars-emvb-lotte-fidelity-095-s0897",
+    "title": "Retrieve LoTTE pooled development search results with EMVB under Recall@100 ≥ 0.95",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "colbertv2-liu-mars-emvb",
+    "alignment": "direct",
+    "mappingRationale": "Returning annotated or reference-ranked passages under stated retrieval constraints directly exercises data retrieval.",
+    "studyId": "liu-mars-multivector-retrieval",
+    "citation": {
+      "locator": "Table 4, EMVB, LoTTE pooled development search; Section 7.1"
+    },
+    "method": "Use the in-memory EMVB retrieval pipeline over the shared ColBERTv2 vectors.",
+    "criteria": "Measure median throughput and peak proportional-set-size memory at a minimum 0.95 Recall@100 against exhaustive FP32 MaxSim.",
+    "outcome": "measured",
+    "result": "Throughput: 139 queries per second. Peak DRAM: 48 GiB.",
+    "constraints": {
+      "Corpus": "LoTTE pooled development search",
+      "Queries": "2,931",
+      "Encoder": "128-dimensional ColBERTv2",
+      "Test hardware": "48-core Intel Xeon Platinum 8559C, 768 GiB DRAM, six NVMe SSDs",
+      "Benchmark setting": "Recall@100 ≥ 0.95",
+      "Query encoding timing": "Excluded"
+    },
+    "limitations": "Engine throughput reflects this hardware and selected settings. Exact-ranking recall measures fidelity to FP32 MaxSim. Judged relevance is measured separately."
+  },
+  {
+    "id": "colbertv2-liu-mars-emvb-hotpotqa-fidelity-095-s0897",
+    "title": "Retrieve HotpotQA test results with EMVB under Recall@100 ≥ 0.95",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "colbertv2-liu-mars-emvb",
+    "alignment": "direct",
+    "mappingRationale": "Returning annotated or reference-ranked passages under stated retrieval constraints directly exercises data retrieval.",
+    "studyId": "liu-mars-multivector-retrieval",
+    "citation": {
+      "locator": "Table 4, EMVB, HotpotQA test; Section 7.1"
+    },
+    "method": "Use the in-memory EMVB retrieval pipeline over the shared ColBERTv2 vectors.",
+    "criteria": "Measure median throughput and peak proportional-set-size memory at a minimum 0.95 Recall@100 against exhaustive FP32 MaxSim.",
+    "outcome": "measured",
+    "result": "Throughput: 143 queries per second. Peak DRAM: 52 GiB.",
+    "constraints": {
+      "Corpus": "HotpotQA test",
+      "Queries": "7,405",
+      "Encoder": "128-dimensional ColBERTv2",
+      "Test hardware": "48-core Intel Xeon Platinum 8559C, 768 GiB DRAM, six NVMe SSDs",
+      "Benchmark setting": "Recall@100 ≥ 0.95",
+      "Query encoding timing": "Excluded"
+    },
+    "limitations": "Engine throughput reflects this hardware and selected settings. Exact-ranking recall measures fidelity to FP32 MaxSim. Judged relevance is measured separately."
+  },
+  {
+    "id": "colbertv2-liu-mars-emvb-ms-marco-fidelity-095-s0897",
+    "title": "Retrieve MS MARCO dev.small results with EMVB under Recall@100 ≥ 0.95",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "colbertv2-liu-mars-emvb",
+    "alignment": "direct",
+    "mappingRationale": "Returning annotated or reference-ranked passages under stated retrieval constraints directly exercises data retrieval.",
+    "studyId": "liu-mars-multivector-retrieval",
+    "citation": {
+      "locator": "Table 4, EMVB, MS MARCO dev.small; Section 7.1"
+    },
+    "method": "Use the in-memory EMVB retrieval pipeline over the shared ColBERTv2 vectors.",
+    "criteria": "Measure median throughput and peak proportional-set-size memory at a minimum 0.95 Recall@100 against exhaustive FP32 MaxSim.",
+    "outcome": "measured",
+    "result": "Throughput: 185 queries per second. Peak DRAM: 90 GiB.",
+    "constraints": {
+      "Corpus": "MS MARCO dev.small",
+      "Queries": "6,980",
+      "Encoder": "128-dimensional ColBERTv2",
+      "Test hardware": "48-core Intel Xeon Platinum 8559C, 768 GiB DRAM, six NVMe SSDs",
+      "Benchmark setting": "Recall@100 ≥ 0.95",
+      "Query encoding timing": "Excluded"
+    },
+    "limitations": "Engine throughput reflects this hardware and selected settings. Exact-ranking recall measures fidelity to FP32 MaxSim. Judged relevance is measured separately."
+  },
+  {
+    "id": "colbertv2-liu-mars-gem-lotte-fidelity-095-s0897",
+    "title": "Retrieve LoTTE pooled development search results with GEM under Recall@100 ≥ 0.95",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "colbertv2-liu-mars-gem",
+    "alignment": "direct",
+    "mappingRationale": "Returning annotated or reference-ranked passages under stated retrieval constraints directly exercises data retrieval.",
+    "studyId": "liu-mars-multivector-retrieval",
+    "citation": {
+      "locator": "Table 4, GEM, LoTTE pooled development search; Section 7.1"
+    },
+    "method": "Use the in-memory GEM retrieval pipeline over the shared ColBERTv2 vectors.",
+    "criteria": "Measure median throughput and peak proportional-set-size memory at a minimum 0.95 Recall@100 against exhaustive FP32 MaxSim.",
+    "outcome": "measured",
+    "result": "Throughput: 98 queries per second. Peak DRAM: 134 GiB.",
+    "constraints": {
+      "Corpus": "LoTTE pooled development search",
+      "Queries": "2,931",
+      "Encoder": "128-dimensional ColBERTv2",
+      "Test hardware": "48-core Intel Xeon Platinum 8559C, 768 GiB DRAM, six NVMe SSDs",
+      "Benchmark setting": "Recall@100 ≥ 0.95",
+      "Query encoding timing": "Excluded"
+    },
+    "limitations": "Engine throughput reflects this hardware and selected settings. Exact-ranking recall measures fidelity to FP32 MaxSim. Judged relevance is measured separately."
+  },
+  {
+    "id": "colbertv2-liu-mars-gem-hotpotqa-fidelity-095-s0897",
+    "title": "Retrieve HotpotQA test results with GEM under Recall@100 ≥ 0.95",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "colbertv2-liu-mars-gem",
+    "alignment": "direct",
+    "mappingRationale": "Returning annotated or reference-ranked passages under stated retrieval constraints directly exercises data retrieval.",
+    "studyId": "liu-mars-multivector-retrieval",
+    "citation": {
+      "locator": "Table 4, GEM, HotpotQA test; Section 7.1"
+    },
+    "method": "Use the in-memory GEM retrieval pipeline over the shared ColBERTv2 vectors.",
+    "criteria": "Measure median throughput and peak proportional-set-size memory at a minimum 0.95 Recall@100 against exhaustive FP32 MaxSim.",
+    "outcome": "measured",
+    "result": "Throughput: 110 queries per second. Peak DRAM: 143 GiB.",
+    "constraints": {
+      "Corpus": "HotpotQA test",
+      "Queries": "7,405",
+      "Encoder": "128-dimensional ColBERTv2",
+      "Test hardware": "48-core Intel Xeon Platinum 8559C, 768 GiB DRAM, six NVMe SSDs",
+      "Benchmark setting": "Recall@100 ≥ 0.95",
+      "Query encoding timing": "Excluded"
+    },
+    "limitations": "Engine throughput reflects this hardware and selected settings. Exact-ranking recall measures fidelity to FP32 MaxSim. Judged relevance is measured separately."
+  },
+  {
+    "id": "colbertv2-liu-mars-gem-ms-marco-fidelity-095-s0897",
+    "title": "Retrieve MS MARCO dev.small results with GEM under Recall@100 ≥ 0.95",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "colbertv2-liu-mars-gem",
+    "alignment": "direct",
+    "mappingRationale": "Returning annotated or reference-ranked passages under stated retrieval constraints directly exercises data retrieval.",
+    "studyId": "liu-mars-multivector-retrieval",
+    "citation": {
+      "locator": "Table 4, GEM, MS MARCO dev.small; Section 7.1"
+    },
+    "method": "Use the in-memory GEM retrieval pipeline over the shared ColBERTv2 vectors.",
+    "criteria": "Measure median throughput and peak proportional-set-size memory at a minimum 0.95 Recall@100 against exhaustive FP32 MaxSim.",
+    "outcome": "measured",
+    "result": "Throughput: 75 queries per second. Peak DRAM: 300 GiB.",
+    "constraints": {
+      "Corpus": "MS MARCO dev.small",
+      "Queries": "6,980",
+      "Encoder": "128-dimensional ColBERTv2",
+      "Test hardware": "48-core Intel Xeon Platinum 8559C, 768 GiB DRAM, six NVMe SSDs",
+      "Benchmark setting": "Recall@100 ≥ 0.95",
+      "Query encoding timing": "Excluded"
+    },
+    "limitations": "Engine throughput reflects this hardware and selected settings. Exact-ranking recall measures fidelity to FP32 MaxSim. Judged relevance is measured separately."
+  },
+  {
+    "id": "colbertv2-liu-mars-igp-lotte-fidelity-095-s0897",
+    "title": "Retrieve LoTTE pooled development search results with IGP under Recall@100 ≥ 0.95",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "colbertv2-liu-mars-igp",
+    "alignment": "direct",
+    "mappingRationale": "Returning annotated or reference-ranked passages under stated retrieval constraints directly exercises data retrieval.",
+    "studyId": "liu-mars-multivector-retrieval",
+    "citation": {
+      "locator": "Table 4, IGP, LoTTE pooled development search; Section 7.1"
+    },
+    "method": "Use the in-memory IGP retrieval pipeline over the shared ColBERTv2 vectors.",
+    "criteria": "Measure median throughput and peak proportional-set-size memory at a minimum 0.95 Recall@100 against exhaustive FP32 MaxSim.",
+    "outcome": "measured",
+    "result": "Throughput: 72 queries per second. Peak DRAM: 117 GiB.",
+    "constraints": {
+      "Corpus": "LoTTE pooled development search",
+      "Queries": "2,931",
+      "Encoder": "128-dimensional ColBERTv2",
+      "Test hardware": "48-core Intel Xeon Platinum 8559C, 768 GiB DRAM, six NVMe SSDs",
+      "Benchmark setting": "Recall@100 ≥ 0.95",
+      "Query encoding timing": "Excluded"
+    },
+    "limitations": "Engine throughput reflects this hardware and selected settings. Exact-ranking recall measures fidelity to FP32 MaxSim. Judged relevance is measured separately."
+  },
+  {
+    "id": "colbertv2-liu-mars-igp-hotpotqa-fidelity-095-s0897",
+    "title": "Retrieve HotpotQA test results with IGP under Recall@100 ≥ 0.95",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "colbertv2-liu-mars-igp",
+    "alignment": "direct",
+    "mappingRationale": "Returning annotated or reference-ranked passages under stated retrieval constraints directly exercises data retrieval.",
+    "studyId": "liu-mars-multivector-retrieval",
+    "citation": {
+      "locator": "Table 4, IGP, HotpotQA test; Section 7.1"
+    },
+    "method": "Use the in-memory IGP retrieval pipeline over the shared ColBERTv2 vectors.",
+    "criteria": "Measure median throughput and peak proportional-set-size memory at a minimum 0.95 Recall@100 against exhaustive FP32 MaxSim.",
+    "outcome": "measured",
+    "result": "Throughput: 51 queries per second. Peak DRAM: 123 GiB.",
+    "constraints": {
+      "Corpus": "HotpotQA test",
+      "Queries": "7,405",
+      "Encoder": "128-dimensional ColBERTv2",
+      "Test hardware": "48-core Intel Xeon Platinum 8559C, 768 GiB DRAM, six NVMe SSDs",
+      "Benchmark setting": "Recall@100 ≥ 0.95",
+      "Query encoding timing": "Excluded"
+    },
+    "limitations": "Engine throughput reflects this hardware and selected settings. Exact-ranking recall measures fidelity to FP32 MaxSim. Judged relevance is measured separately."
+  },
+  {
+    "id": "colbertv2-liu-mars-igp-ms-marco-fidelity-095-s0897",
+    "title": "Retrieve MS MARCO dev.small results with IGP under Recall@100 ≥ 0.95",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "colbertv2-liu-mars-igp",
+    "alignment": "direct",
+    "mappingRationale": "Returning annotated or reference-ranked passages under stated retrieval constraints directly exercises data retrieval.",
+    "studyId": "liu-mars-multivector-retrieval",
+    "citation": {
+      "locator": "Table 4, IGP, MS MARCO dev.small; Section 7.1"
+    },
+    "method": "Use the in-memory IGP retrieval pipeline over the shared ColBERTv2 vectors.",
+    "criteria": "Measure median throughput and peak proportional-set-size memory at a minimum 0.95 Recall@100 against exhaustive FP32 MaxSim.",
+    "outcome": "measured",
+    "result": "Throughput: 100 queries per second. Peak DRAM: 175 GiB.",
+    "constraints": {
+      "Corpus": "MS MARCO dev.small",
+      "Queries": "6,980",
+      "Encoder": "128-dimensional ColBERTv2",
+      "Test hardware": "48-core Intel Xeon Platinum 8559C, 768 GiB DRAM, six NVMe SSDs",
+      "Benchmark setting": "Recall@100 ≥ 0.95",
+      "Query encoding timing": "Excluded"
+    },
+    "limitations": "Engine throughput reflects this hardware and selected settings. Exact-ranking recall measures fidelity to FP32 MaxSim. Judged relevance is measured separately."
+  },
+  {
+    "id": "colbertv2-liu-mars-plaid-lotte-fidelity-095-s0897",
+    "title": "Retrieve LoTTE pooled development search results with PLAID under Recall@100 ≥ 0.95",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "colbertv2-liu-mars-plaid",
+    "alignment": "direct",
+    "mappingRationale": "Returning annotated or reference-ranked passages under stated retrieval constraints directly exercises data retrieval.",
+    "studyId": "liu-mars-multivector-retrieval",
+    "citation": {
+      "locator": "Table 4, PLAID, LoTTE pooled development search; Section 7.1"
+    },
+    "method": "Use the in-memory PLAID retrieval pipeline over the shared ColBERTv2 vectors.",
+    "criteria": "Measure median throughput and peak proportional-set-size memory at a minimum 0.95 Recall@100 against exhaustive FP32 MaxSim.",
+    "outcome": "measured",
+    "result": "Throughput: 87 queries per second. Peak DRAM: 31 GiB.",
+    "constraints": {
+      "Corpus": "LoTTE pooled development search",
+      "Queries": "2,931",
+      "Encoder": "128-dimensional ColBERTv2",
+      "Test hardware": "48-core Intel Xeon Platinum 8559C, 768 GiB DRAM, six NVMe SSDs",
+      "Benchmark setting": "Recall@100 ≥ 0.95",
+      "Query encoding timing": "Excluded"
+    },
+    "limitations": "Engine throughput reflects this hardware and selected settings. Exact-ranking recall measures fidelity to FP32 MaxSim. Judged relevance is measured separately."
+  },
+  {
+    "id": "colbertv2-liu-mars-plaid-hotpotqa-fidelity-095-s0897",
+    "title": "Retrieve HotpotQA test results with PLAID under Recall@100 ≥ 0.95",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "colbertv2-liu-mars-plaid",
+    "alignment": "direct",
+    "mappingRationale": "Returning annotated or reference-ranked passages under stated retrieval constraints directly exercises data retrieval.",
+    "studyId": "liu-mars-multivector-retrieval",
+    "citation": {
+      "locator": "Table 4, PLAID, HotpotQA test; Section 7.1"
+    },
+    "method": "Use the in-memory PLAID retrieval pipeline over the shared ColBERTv2 vectors.",
+    "criteria": "Measure median throughput and peak proportional-set-size memory at a minimum 0.95 Recall@100 against exhaustive FP32 MaxSim.",
+    "outcome": "measured",
+    "result": "Throughput: 80 queries per second. Peak DRAM: 41 GiB.",
+    "constraints": {
+      "Corpus": "HotpotQA test",
+      "Queries": "7,405",
+      "Encoder": "128-dimensional ColBERTv2",
+      "Test hardware": "48-core Intel Xeon Platinum 8559C, 768 GiB DRAM, six NVMe SSDs",
+      "Benchmark setting": "Recall@100 ≥ 0.95",
+      "Query encoding timing": "Excluded"
+    },
+    "limitations": "Engine throughput reflects this hardware and selected settings. Exact-ranking recall measures fidelity to FP32 MaxSim. Judged relevance is measured separately."
+  },
+  {
+    "id": "colbertv2-liu-mars-plaid-ms-marco-fidelity-095-s0897",
+    "title": "Retrieve MS MARCO dev.small results with PLAID under Recall@100 ≥ 0.95",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "colbertv2-liu-mars-plaid",
+    "alignment": "direct",
+    "mappingRationale": "Returning annotated or reference-ranked passages under stated retrieval constraints directly exercises data retrieval.",
+    "studyId": "liu-mars-multivector-retrieval",
+    "citation": {
+      "locator": "Table 4, PLAID, MS MARCO dev.small; Section 7.1"
+    },
+    "method": "Use the in-memory PLAID retrieval pipeline over the shared ColBERTv2 vectors.",
+    "criteria": "Measure median throughput and peak proportional-set-size memory at a minimum 0.95 Recall@100 against exhaustive FP32 MaxSim.",
+    "outcome": "measured",
+    "result": "Throughput: 106 queries per second. Peak DRAM: 46 GiB.",
+    "constraints": {
+      "Corpus": "MS MARCO dev.small",
+      "Queries": "6,980",
+      "Encoder": "128-dimensional ColBERTv2",
+      "Test hardware": "48-core Intel Xeon Platinum 8559C, 768 GiB DRAM, six NVMe SSDs",
+      "Benchmark setting": "Recall@100 ≥ 0.95",
+      "Query encoding timing": "Excluded"
+    },
+    "limitations": "Engine throughput reflects this hardware and selected settings. Exact-ranking recall measures fidelity to FP32 MaxSim. Judged relevance is measured separately."
+  },
+  {
+    "id": "colbertv2-liu-mars-lemur-lotte-matched-relevance-s0897",
+    "title": "Retrieve LoTTE pooled development search results with LEMUR under matched judged relevance",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "colbertv2-liu-mars-lemur",
+    "alignment": "direct",
+    "mappingRationale": "Returning annotated or reference-ranked passages under stated retrieval constraints directly exercises data retrieval.",
+    "studyId": "liu-mars-multivector-retrieval",
+    "citation": {
+      "locator": "Table 5, LEMUR, LoTTE pooled development search; Section 7.1"
+    },
+    "method": "Select candidates using the learned LEMUR index and rerank by MaxSim.",
+    "criteria": "Compare throughput at matched human-judged relevance using the corpus-specific metric.",
+    "outcome": "measured",
+    "result": "Success@5: 0.69. Throughput: 1774 queries per second.",
+    "constraints": {
+      "Corpus": "LoTTE pooled development search",
+      "Queries": "2,931",
+      "Encoder": "128-dimensional ColBERTv2",
+      "Test hardware": "48-core Intel Xeon Platinum 8559C, 768 GiB DRAM, six NVMe SSDs",
+      "Benchmark setting": "matched judged relevance",
+      "Query encoding timing": "Excluded"
+    },
+    "limitations": "Engine throughput reflects this hardware and selected settings. Exact-ranking recall measures fidelity to FP32 MaxSim. Judged relevance is measured separately."
+  },
+  {
+    "id": "colbertv2-liu-mars-lemur-hotpotqa-matched-relevance-s0897",
+    "title": "Retrieve HotpotQA test results with LEMUR under matched judged relevance",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "colbertv2-liu-mars-lemur",
+    "alignment": "direct",
+    "mappingRationale": "Returning annotated or reference-ranked passages under stated retrieval constraints directly exercises data retrieval.",
+    "studyId": "liu-mars-multivector-retrieval",
+    "citation": {
+      "locator": "Table 5, LEMUR, HotpotQA test; Section 7.1"
+    },
+    "method": "Select candidates using the learned LEMUR index and rerank by MaxSim.",
+    "criteria": "Compare throughput at matched human-judged relevance using the corpus-specific metric.",
+    "outcome": "measured",
+    "result": "nDCG@10: 0.66. Throughput: 349 queries per second.",
+    "constraints": {
+      "Corpus": "HotpotQA test",
+      "Queries": "7,405",
+      "Encoder": "128-dimensional ColBERTv2",
+      "Test hardware": "48-core Intel Xeon Platinum 8559C, 768 GiB DRAM, six NVMe SSDs",
+      "Benchmark setting": "matched judged relevance",
+      "Query encoding timing": "Excluded"
+    },
+    "limitations": "Engine throughput reflects this hardware and selected settings. Exact-ranking recall measures fidelity to FP32 MaxSim. Judged relevance is measured separately."
+  },
+  {
+    "id": "colbertv2-liu-mars-lemur-ms-marco-matched-relevance-s0897",
+    "title": "Retrieve MS MARCO dev.small results with LEMUR under matched judged relevance",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "colbertv2-liu-mars-lemur",
+    "alignment": "direct",
+    "mappingRationale": "Returning annotated or reference-ranked passages under stated retrieval constraints directly exercises data retrieval.",
+    "studyId": "liu-mars-multivector-retrieval",
+    "citation": {
+      "locator": "Table 5, LEMUR, MS MARCO dev.small; Section 7.1"
+    },
+    "method": "Select candidates using the learned LEMUR index and rerank by MaxSim.",
+    "criteria": "Compare throughput at matched human-judged relevance using the corpus-specific metric.",
+    "outcome": "measured",
+    "result": "MRR@10: 0.39. Throughput: 1414 queries per second.",
+    "constraints": {
+      "Corpus": "MS MARCO dev.small",
+      "Queries": "6,980",
+      "Encoder": "128-dimensional ColBERTv2",
+      "Test hardware": "48-core Intel Xeon Platinum 8559C, 768 GiB DRAM, six NVMe SSDs",
+      "Benchmark setting": "matched judged relevance",
+      "Query encoding timing": "Excluded"
+    },
+    "limitations": "Engine throughput reflects this hardware and selected settings. Exact-ranking recall measures fidelity to FP32 MaxSim. Judged relevance is measured separately."
+  },
+  {
+    "id": "colbertv2-liu-mars-mars-ssd-lotte-matched-relevance-s0897",
+    "title": "Retrieve LoTTE pooled development search results with MARS all-SSD under matched judged relevance",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "colbertv2-liu-mars-mars-ssd",
+    "alignment": "direct",
+    "mappingRationale": "Returning annotated or reference-ranked passages under stated retrieval constraints directly exercises data retrieval.",
+    "studyId": "liu-mars-multivector-retrieval",
+    "citation": {
+      "locator": "Table 5, MARS all-SSD, LoTTE pooled development search; Section 7.1"
+    },
+    "method": "Keep index data on SSD and runtime router, metadata, and buffers in memory.",
+    "criteria": "Compare throughput at matched human-judged relevance using the corpus-specific metric.",
+    "outcome": "measured",
+    "result": "Success@5: 0.69. Throughput: 7331 queries per second.",
+    "constraints": {
+      "Corpus": "LoTTE pooled development search",
+      "Queries": "2,931",
+      "Encoder": "128-dimensional ColBERTv2",
+      "Test hardware": "48-core Intel Xeon Platinum 8559C, 768 GiB DRAM, six NVMe SSDs",
+      "Benchmark setting": "matched judged relevance",
+      "Query encoding timing": "Excluded"
+    },
+    "limitations": "Engine throughput reflects this hardware and selected settings. Exact-ranking recall measures fidelity to FP32 MaxSim. Judged relevance is measured separately."
+  },
+  {
+    "id": "colbertv2-liu-mars-mars-ssd-hotpotqa-matched-relevance-s0897",
+    "title": "Retrieve HotpotQA test results with MARS all-SSD under matched judged relevance",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "colbertv2-liu-mars-mars-ssd",
+    "alignment": "direct",
+    "mappingRationale": "Returning annotated or reference-ranked passages under stated retrieval constraints directly exercises data retrieval.",
+    "studyId": "liu-mars-multivector-retrieval",
+    "citation": {
+      "locator": "Table 5, MARS all-SSD, HotpotQA test; Section 7.1"
+    },
+    "method": "Keep index data on SSD and runtime router, metadata, and buffers in memory.",
+    "criteria": "Compare throughput at matched human-judged relevance using the corpus-specific metric.",
+    "outcome": "measured",
+    "result": "nDCG@10: 0.66. Throughput: 4893 queries per second.",
+    "constraints": {
+      "Corpus": "HotpotQA test",
+      "Queries": "7,405",
+      "Encoder": "128-dimensional ColBERTv2",
+      "Test hardware": "48-core Intel Xeon Platinum 8559C, 768 GiB DRAM, six NVMe SSDs",
+      "Benchmark setting": "matched judged relevance",
+      "Query encoding timing": "Excluded"
+    },
+    "limitations": "Engine throughput reflects this hardware and selected settings. Exact-ranking recall measures fidelity to FP32 MaxSim. Judged relevance is measured separately."
+  },
+  {
+    "id": "colbertv2-liu-mars-mars-ssd-ms-marco-matched-relevance-s0897",
+    "title": "Retrieve MS MARCO dev.small results with MARS all-SSD under matched judged relevance",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "colbertv2-liu-mars-mars-ssd",
+    "alignment": "direct",
+    "mappingRationale": "Returning annotated or reference-ranked passages under stated retrieval constraints directly exercises data retrieval.",
+    "studyId": "liu-mars-multivector-retrieval",
+    "citation": {
+      "locator": "Table 5, MARS all-SSD, MS MARCO dev.small; Section 7.1"
+    },
+    "method": "Keep index data on SSD and runtime router, metadata, and buffers in memory.",
+    "criteria": "Compare throughput at matched human-judged relevance using the corpus-specific metric.",
+    "outcome": "measured",
+    "result": "MRR@10: 0.39. Throughput: 9937 queries per second.",
+    "constraints": {
+      "Corpus": "MS MARCO dev.small",
+      "Queries": "6,980",
+      "Encoder": "128-dimensional ColBERTv2",
+      "Test hardware": "48-core Intel Xeon Platinum 8559C, 768 GiB DRAM, six NVMe SSDs",
+      "Benchmark setting": "matched judged relevance",
+      "Query encoding timing": "Excluded"
+    },
+    "limitations": "Engine throughput reflects this hardware and selected settings. Exact-ranking recall measures fidelity to FP32 MaxSim. Judged relevance is measured separately."
+  },
+  {
+    "id": "colbertv2-liu-mars-mars-hybrid-lotte-fixed-full-residual-s0897",
+    "title": "Retrieve LoTTE pooled development search results with MARS hybrid under Recall@100 ≥ 0.99",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "colbertv2-liu-mars-mars-hybrid-fixed-full-residual",
+    "alignment": "direct",
+    "mappingRationale": "Returning annotated or reference-ranked passages under stated retrieval constraints directly exercises data retrieval.",
+    "studyId": "liu-mars-multivector-retrieval",
+    "citation": {
+      "locator": "Table 7, MARS hybrid, LoTTE pooled development search, Fixed shortlist and full residual reranking; Section 7.1"
+    },
+    "method": "Keep filtering tiers in memory and fetch residuals from SSD. Fixed shortlist and full residual reranking",
+    "criteria": "Measure reranking bytes read and throughput at a minimum 0.99 Recall@100 against exhaustive FP32 MaxSim.",
+    "outcome": "measured",
+    "result": "Throughput: 2448 queries per second. Reranking reads: 7.5 MB.",
+    "constraints": {
+      "Corpus": "LoTTE pooled development search",
+      "Queries": "2,931",
+      "Encoder": "128-dimensional ColBERTv2",
+      "Test hardware": "48-core Intel Xeon Platinum 8559C, 768 GiB DRAM, six NVMe SSDs",
+      "Benchmark setting": "Recall@100 ≥ 0.99",
+      "Query encoding timing": "Excluded"
+    },
+    "limitations": "Engine throughput reflects this hardware and selected settings. Exact-ranking recall measures fidelity to FP32 MaxSim. Judged relevance is measured separately."
+  },
+  {
+    "id": "colbertv2-liu-mars-mars-hybrid-hotpotqa-fixed-full-residual-s0897",
+    "title": "Retrieve HotpotQA test results with MARS hybrid under Recall@100 ≥ 0.99",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "colbertv2-liu-mars-mars-hybrid-fixed-full-residual",
+    "alignment": "direct",
+    "mappingRationale": "Returning annotated or reference-ranked passages under stated retrieval constraints directly exercises data retrieval.",
+    "studyId": "liu-mars-multivector-retrieval",
+    "citation": {
+      "locator": "Table 7, MARS hybrid, HotpotQA test, Fixed shortlist and full residual reranking; Section 7.1"
+    },
+    "method": "Keep filtering tiers in memory and fetch residuals from SSD. Fixed shortlist and full residual reranking",
+    "criteria": "Measure reranking bytes read and throughput at a minimum 0.99 Recall@100 against exhaustive FP32 MaxSim.",
+    "outcome": "measured",
+    "result": "Throughput: 1367 queries per second. Reranking reads: 14.4 MB.",
+    "constraints": {
+      "Corpus": "HotpotQA test",
+      "Queries": "7,405",
+      "Encoder": "128-dimensional ColBERTv2",
+      "Test hardware": "48-core Intel Xeon Platinum 8559C, 768 GiB DRAM, six NVMe SSDs",
+      "Benchmark setting": "Recall@100 ≥ 0.99",
+      "Query encoding timing": "Excluded"
+    },
+    "limitations": "Engine throughput reflects this hardware and selected settings. Exact-ranking recall measures fidelity to FP32 MaxSim. Judged relevance is measured separately."
+  },
+  {
+    "id": "colbertv2-liu-mars-mars-hybrid-ms-marco-fixed-full-residual-s0897",
+    "title": "Retrieve MS MARCO dev.small results with MARS hybrid under Recall@100 ≥ 0.99",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "colbertv2-liu-mars-mars-hybrid-fixed-full-residual",
+    "alignment": "direct",
+    "mappingRationale": "Returning annotated or reference-ranked passages under stated retrieval constraints directly exercises data retrieval.",
+    "studyId": "liu-mars-multivector-retrieval",
+    "citation": {
+      "locator": "Table 7, MARS hybrid, MS MARCO dev.small, Fixed shortlist and full residual reranking; Section 7.1"
+    },
+    "method": "Keep filtering tiers in memory and fetch residuals from SSD. Fixed shortlist and full residual reranking",
+    "criteria": "Measure reranking bytes read and throughput at a minimum 0.99 Recall@100 against exhaustive FP32 MaxSim.",
+    "outcome": "measured",
+    "result": "Throughput: 2268 queries per second. Reranking reads: 6.3 MB.",
+    "constraints": {
+      "Corpus": "MS MARCO dev.small",
+      "Queries": "6,980",
+      "Encoder": "128-dimensional ColBERTv2",
+      "Test hardware": "48-core Intel Xeon Platinum 8559C, 768 GiB DRAM, six NVMe SSDs",
+      "Benchmark setting": "Recall@100 ≥ 0.99",
+      "Query encoding timing": "Excluded"
+    },
+    "limitations": "Engine throughput reflects this hardware and selected settings. Exact-ranking recall measures fidelity to FP32 MaxSim. Judged relevance is measured separately."
+  },
+  {
+    "id": "colbertv2-liu-mars-mars-hybrid-lotte-adaptive-full-residual-s0897",
+    "title": "Retrieve LoTTE pooled development search results with MARS hybrid under Recall@100 ≥ 0.99",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "colbertv2-liu-mars-mars-hybrid-adaptive-full-residual",
+    "alignment": "direct",
+    "mappingRationale": "Returning annotated or reference-ranked passages under stated retrieval constraints directly exercises data retrieval.",
+    "studyId": "liu-mars-multivector-retrieval",
+    "citation": {
+      "locator": "Table 7, MARS hybrid, LoTTE pooled development search, Adaptive shortlist and full residual reranking; Section 7.1"
+    },
+    "method": "Keep filtering tiers in memory and fetch residuals from SSD. Adaptive shortlist and full residual reranking",
+    "criteria": "Measure reranking bytes read and throughput at a minimum 0.99 Recall@100 against exhaustive FP32 MaxSim.",
+    "outcome": "measured",
+    "result": "Throughput: 2954 queries per second. Reranking reads: 6.9 MB.",
+    "constraints": {
+      "Corpus": "LoTTE pooled development search",
+      "Queries": "2,931",
+      "Encoder": "128-dimensional ColBERTv2",
+      "Test hardware": "48-core Intel Xeon Platinum 8559C, 768 GiB DRAM, six NVMe SSDs",
+      "Benchmark setting": "Recall@100 ≥ 0.99",
+      "Query encoding timing": "Excluded"
+    },
+    "limitations": "Engine throughput reflects this hardware and selected settings. Exact-ranking recall measures fidelity to FP32 MaxSim. Judged relevance is measured separately."
+  },
+  {
+    "id": "colbertv2-liu-mars-mars-hybrid-hotpotqa-adaptive-full-residual-s0897",
+    "title": "Retrieve HotpotQA test results with MARS hybrid under Recall@100 ≥ 0.99",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "colbertv2-liu-mars-mars-hybrid-adaptive-full-residual",
+    "alignment": "direct",
+    "mappingRationale": "Returning annotated or reference-ranked passages under stated retrieval constraints directly exercises data retrieval.",
+    "studyId": "liu-mars-multivector-retrieval",
+    "citation": {
+      "locator": "Table 7, MARS hybrid, HotpotQA test, Adaptive shortlist and full residual reranking; Section 7.1"
+    },
+    "method": "Keep filtering tiers in memory and fetch residuals from SSD. Adaptive shortlist and full residual reranking",
+    "criteria": "Measure reranking bytes read and throughput at a minimum 0.99 Recall@100 against exhaustive FP32 MaxSim.",
+    "outcome": "measured",
+    "result": "Throughput: 1510 queries per second. Reranking reads: 11.5 MB.",
+    "constraints": {
+      "Corpus": "HotpotQA test",
+      "Queries": "7,405",
+      "Encoder": "128-dimensional ColBERTv2",
+      "Test hardware": "48-core Intel Xeon Platinum 8559C, 768 GiB DRAM, six NVMe SSDs",
+      "Benchmark setting": "Recall@100 ≥ 0.99",
+      "Query encoding timing": "Excluded"
+    },
+    "limitations": "Engine throughput reflects this hardware and selected settings. Exact-ranking recall measures fidelity to FP32 MaxSim. Judged relevance is measured separately."
+  },
+  {
+    "id": "colbertv2-liu-mars-mars-hybrid-ms-marco-adaptive-full-residual-s0897",
+    "title": "Retrieve MS MARCO dev.small results with MARS hybrid under Recall@100 ≥ 0.99",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "colbertv2-liu-mars-mars-hybrid-adaptive-full-residual",
+    "alignment": "direct",
+    "mappingRationale": "Returning annotated or reference-ranked passages under stated retrieval constraints directly exercises data retrieval.",
+    "studyId": "liu-mars-multivector-retrieval",
+    "citation": {
+      "locator": "Table 7, MARS hybrid, MS MARCO dev.small, Adaptive shortlist and full residual reranking; Section 7.1"
+    },
+    "method": "Keep filtering tiers in memory and fetch residuals from SSD. Adaptive shortlist and full residual reranking",
+    "criteria": "Measure reranking bytes read and throughput at a minimum 0.99 Recall@100 against exhaustive FP32 MaxSim.",
+    "outcome": "measured",
+    "result": "Throughput: 2909 queries per second. Reranking reads: 4.4 MB.",
+    "constraints": {
+      "Corpus": "MS MARCO dev.small",
+      "Queries": "6,980",
+      "Encoder": "128-dimensional ColBERTv2",
+      "Test hardware": "48-core Intel Xeon Platinum 8559C, 768 GiB DRAM, six NVMe SSDs",
+      "Benchmark setting": "Recall@100 ≥ 0.99",
+      "Query encoding timing": "Excluded"
+    },
+    "limitations": "Engine throughput reflects this hardware and selected settings. Exact-ranking recall measures fidelity to FP32 MaxSim. Judged relevance is measured separately."
+  },
+  {
+    "id": "colbertv2-liu-mars-mars-hybrid-lotte-adaptive-progressive-s0897",
+    "title": "Retrieve LoTTE pooled development search results with MARS hybrid under Recall@100 ≥ 0.99",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "colbertv2-liu-mars-mars-hybrid-adaptive-progressive",
+    "alignment": "direct",
+    "mappingRationale": "Returning annotated or reference-ranked passages under stated retrieval constraints directly exercises data retrieval.",
+    "studyId": "liu-mars-multivector-retrieval",
+    "citation": {
+      "locator": "Table 7, MARS hybrid, LoTTE pooled development search, Adaptive shortlist and progressive reranking; Section 7.1"
+    },
+    "method": "Keep filtering tiers in memory and fetch residuals from SSD. Adaptive shortlist and progressive reranking",
+    "criteria": "Measure reranking bytes read and throughput at a minimum 0.99 Recall@100 against exhaustive FP32 MaxSim.",
+    "outcome": "measured",
+    "result": "Throughput: 3078 queries per second. Reranking reads: 4.5 MB.",
+    "constraints": {
+      "Corpus": "LoTTE pooled development search",
+      "Queries": "2,931",
+      "Encoder": "128-dimensional ColBERTv2",
+      "Test hardware": "48-core Intel Xeon Platinum 8559C, 768 GiB DRAM, six NVMe SSDs",
+      "Benchmark setting": "Recall@100 ≥ 0.99",
+      "Query encoding timing": "Excluded"
+    },
+    "limitations": "Engine throughput reflects this hardware and selected settings. Exact-ranking recall measures fidelity to FP32 MaxSim. Judged relevance is measured separately."
+  },
+  {
+    "id": "colbertv2-liu-mars-mars-hybrid-hotpotqa-adaptive-progressive-s0897",
+    "title": "Retrieve HotpotQA test results with MARS hybrid under Recall@100 ≥ 0.99",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "colbertv2-liu-mars-mars-hybrid-adaptive-progressive",
+    "alignment": "direct",
+    "mappingRationale": "Returning annotated or reference-ranked passages under stated retrieval constraints directly exercises data retrieval.",
+    "studyId": "liu-mars-multivector-retrieval",
+    "citation": {
+      "locator": "Table 7, MARS hybrid, HotpotQA test, Adaptive shortlist and progressive reranking; Section 7.1"
+    },
+    "method": "Keep filtering tiers in memory and fetch residuals from SSD. Adaptive shortlist and progressive reranking",
+    "criteria": "Measure reranking bytes read and throughput at a minimum 0.99 Recall@100 against exhaustive FP32 MaxSim.",
+    "outcome": "measured",
+    "result": "Throughput: 1498 queries per second. Reranking reads: 7.3 MB.",
+    "constraints": {
+      "Corpus": "HotpotQA test",
+      "Queries": "7,405",
+      "Encoder": "128-dimensional ColBERTv2",
+      "Test hardware": "48-core Intel Xeon Platinum 8559C, 768 GiB DRAM, six NVMe SSDs",
+      "Benchmark setting": "Recall@100 ≥ 0.99",
+      "Query encoding timing": "Excluded"
+    },
+    "limitations": "Engine throughput reflects this hardware and selected settings. Exact-ranking recall measures fidelity to FP32 MaxSim. Judged relevance is measured separately."
+  },
+  {
+    "id": "colbertv2-liu-mars-mars-hybrid-ms-marco-adaptive-progressive-s0897",
+    "title": "Retrieve MS MARCO dev.small results with MARS hybrid under Recall@100 ≥ 0.99",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "colbertv2-liu-mars-mars-hybrid-adaptive-progressive",
+    "alignment": "direct",
+    "mappingRationale": "Returning annotated or reference-ranked passages under stated retrieval constraints directly exercises data retrieval.",
+    "studyId": "liu-mars-multivector-retrieval",
+    "citation": {
+      "locator": "Table 7, MARS hybrid, MS MARCO dev.small, Adaptive shortlist and progressive reranking; Section 7.1"
+    },
+    "method": "Keep filtering tiers in memory and fetch residuals from SSD. Adaptive shortlist and progressive reranking",
+    "criteria": "Measure reranking bytes read and throughput at a minimum 0.99 Recall@100 against exhaustive FP32 MaxSim.",
+    "outcome": "measured",
+    "result": "Throughput: 2812 queries per second. Reranking reads: 2.9 MB.",
+    "constraints": {
+      "Corpus": "MS MARCO dev.small",
+      "Queries": "6,980",
+      "Encoder": "128-dimensional ColBERTv2",
+      "Test hardware": "48-core Intel Xeon Platinum 8559C, 768 GiB DRAM, six NVMe SSDs",
+      "Benchmark setting": "Recall@100 ≥ 0.99",
+      "Query encoding timing": "Excluded"
+    },
+    "limitations": "Engine throughput reflects this hardware and selected settings. Exact-ranking recall measures fidelity to FP32 MaxSim. Judged relevance is measured separately."
+  },
+  {
+    "id": "colbertv2-gowda-colpipnn-nfcorpus-throughput-90-s0897",
+    "title": "Retrieve NFCorpus results with ColPiPNN at 90% reference recall",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "colbertv2-gowda-colpipnn",
+    "alignment": "direct",
+    "mappingRationale": "Searching a corpus and comparing retrieved results against an exhaustive reference ranking directly exercises data retrieval.",
+    "studyId": "gowda-colpipnn-multi-vector-retrieval",
+    "citation": {
+      "locator": "Table 2, NFCorpus, throughput at 90% recall; Section 5.1"
+    },
+    "method": "Search a document-level graph built from token neighborhoods. Navigate using compressed pooled vectors, then refine top candidates using higher-precision Chamfer scores.",
+    "criteria": "Compare throughput with the fastest reported baseline at 90% recall of the exhaustive top 10.",
+    "outcome": "measured",
+    "result": "Throughput speedup: 1.9× relative to MV-IVF+ at 90% Recall@10.",
+    "constraints": {
+      "Corpus": "NFCorpus",
+      "Precision target": "90% recall of exhaustive top 10",
+      "Parallelism": "88 cores",
+      "Comparator": "MV-IVF+",
+      "Encoder": "ColBERTv2, 128 dimensions and 32 tokens per query",
+      "Hardware": "Two 44-core Intel Xeon Platinum 8481C processors, 1.4 TB RAM"
+    },
+    "limitations": "The speedup uses the stated comparator and implementation. Recall measures recovery of the exhaustive embedding-space ranking."
+  },
+  {
+    "id": "colbertv2-gowda-colpipnn-nfcorpus-throughput-95-s0897",
+    "title": "Retrieve NFCorpus results with ColPiPNN at 95% reference recall",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "colbertv2-gowda-colpipnn",
+    "alignment": "direct",
+    "mappingRationale": "Searching a corpus and comparing retrieved results against an exhaustive reference ranking directly exercises data retrieval.",
+    "studyId": "gowda-colpipnn-multi-vector-retrieval",
+    "citation": {
+      "locator": "Table 2, NFCorpus, throughput at 95% recall; Section 5.1"
+    },
+    "method": "Search a document-level graph built from token neighborhoods. Navigate using compressed pooled vectors, then refine top candidates using higher-precision Chamfer scores.",
+    "criteria": "Compare throughput with the fastest reported baseline at 95% recall of the exhaustive top 10.",
+    "outcome": "measured",
+    "result": "Throughput speedup: 1.7× relative to MV-IVF+ at 95% Recall@10.",
+    "constraints": {
+      "Corpus": "NFCorpus",
+      "Precision target": "95% recall of exhaustive top 10",
+      "Parallelism": "88 cores",
+      "Comparator": "MV-IVF+",
+      "Encoder": "ColBERTv2, 128 dimensions and 32 tokens per query",
+      "Hardware": "Two 44-core Intel Xeon Platinum 8481C processors, 1.4 TB RAM"
+    },
+    "limitations": "The speedup uses the stated comparator and implementation. Recall measures recovery of the exhaustive embedding-space ranking."
+  },
+  {
+    "id": "colbertv2-gowda-colpipnn-nfcorpus-latency-90-s0897",
+    "title": "Retrieve NFCorpus results with ColPiPNN at 90% reference recall",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "colbertv2-gowda-colpipnn",
+    "alignment": "direct",
+    "mappingRationale": "Searching a corpus and comparing retrieved results against an exhaustive reference ranking directly exercises data retrieval.",
+    "studyId": "gowda-colpipnn-multi-vector-retrieval",
+    "citation": {
+      "locator": "Table 2, NFCorpus, latency at 90% recall; Section 5.1"
+    },
+    "method": "Search a document-level graph built from token neighborhoods. Navigate using compressed pooled vectors, then refine top candidates using higher-precision Chamfer scores.",
+    "criteria": "Compare latency with the fastest reported baseline at 90% recall of the exhaustive top 10.",
+    "outcome": "measured",
+    "result": "Latency speedup: 1.7× relative to MV-IVF+ at 90% Recall@10.",
+    "constraints": {
+      "Corpus": "NFCorpus",
+      "Precision target": "90% recall of exhaustive top 10",
+      "Parallelism": "1 thread",
+      "Comparator": "MV-IVF+",
+      "Encoder": "ColBERTv2, 128 dimensions and 32 tokens per query",
+      "Hardware": "Two 44-core Intel Xeon Platinum 8481C processors, 1.4 TB RAM"
+    },
+    "limitations": "The speedup uses the stated comparator and implementation. Recall measures recovery of the exhaustive embedding-space ranking."
+  },
+  {
+    "id": "colbertv2-gowda-colpipnn-nfcorpus-latency-95-s0897",
+    "title": "Retrieve NFCorpus results with ColPiPNN at 95% reference recall",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "colbertv2-gowda-colpipnn",
+    "alignment": "direct",
+    "mappingRationale": "Searching a corpus and comparing retrieved results against an exhaustive reference ranking directly exercises data retrieval.",
+    "studyId": "gowda-colpipnn-multi-vector-retrieval",
+    "citation": {
+      "locator": "Table 2, NFCorpus, latency at 95% recall; Section 5.1"
+    },
+    "method": "Search a document-level graph built from token neighborhoods. Navigate using compressed pooled vectors, then refine top candidates using higher-precision Chamfer scores.",
+    "criteria": "Compare latency with the fastest reported baseline at 95% recall of the exhaustive top 10.",
+    "outcome": "measured",
+    "result": "Latency speedup: 1.4× relative to MV-IVF+ at 95% Recall@10.",
+    "constraints": {
+      "Corpus": "NFCorpus",
+      "Precision target": "95% recall of exhaustive top 10",
+      "Parallelism": "1 thread",
+      "Comparator": "MV-IVF+",
+      "Encoder": "ColBERTv2, 128 dimensions and 32 tokens per query",
+      "Hardware": "Two 44-core Intel Xeon Platinum 8481C processors, 1.4 TB RAM"
+    },
+    "limitations": "The speedup uses the stated comparator and implementation. Recall measures recovery of the exhaustive embedding-space ranking."
+  },
+  {
+    "id": "colbertv2-gowda-colpipnn-scifact-throughput-90-s0897",
+    "title": "Retrieve SciFact results with ColPiPNN at 90% reference recall",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "colbertv2-gowda-colpipnn",
+    "alignment": "direct",
+    "mappingRationale": "Searching a corpus and comparing retrieved results against an exhaustive reference ranking directly exercises data retrieval.",
+    "studyId": "gowda-colpipnn-multi-vector-retrieval",
+    "citation": {
+      "locator": "Table 2, SciFact, throughput at 90% recall; Section 5.1"
+    },
+    "method": "Search a document-level graph built from token neighborhoods. Navigate using compressed pooled vectors, then refine top candidates using higher-precision Chamfer scores.",
+    "criteria": "Compare throughput with the fastest reported baseline at 90% recall of the exhaustive top 10.",
+    "outcome": "measured",
+    "result": "Throughput speedup: 3.6× relative to MV-IVF+ at 90% Recall@10.",
+    "constraints": {
+      "Corpus": "SciFact",
+      "Precision target": "90% recall of exhaustive top 10",
+      "Parallelism": "88 cores",
+      "Comparator": "MV-IVF+",
+      "Encoder": "ColBERTv2, 128 dimensions and 32 tokens per query",
+      "Hardware": "Two 44-core Intel Xeon Platinum 8481C processors, 1.4 TB RAM"
+    },
+    "limitations": "The speedup uses the stated comparator and implementation. Recall measures recovery of the exhaustive embedding-space ranking."
+  },
+  {
+    "id": "colbertv2-gowda-colpipnn-scifact-throughput-95-s0897",
+    "title": "Retrieve SciFact results with ColPiPNN at 95% reference recall",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "colbertv2-gowda-colpipnn",
+    "alignment": "direct",
+    "mappingRationale": "Searching a corpus and comparing retrieved results against an exhaustive reference ranking directly exercises data retrieval.",
+    "studyId": "gowda-colpipnn-multi-vector-retrieval",
+    "citation": {
+      "locator": "Table 2, SciFact, throughput at 95% recall; Section 5.1"
+    },
+    "method": "Search a document-level graph built from token neighborhoods. Navigate using compressed pooled vectors, then refine top candidates using higher-precision Chamfer scores.",
+    "criteria": "Compare throughput with the fastest reported baseline at 95% recall of the exhaustive top 10.",
+    "outcome": "measured",
+    "result": "Throughput speedup: 3.4× relative to MV-IVF+ at 95% Recall@10.",
+    "constraints": {
+      "Corpus": "SciFact",
+      "Precision target": "95% recall of exhaustive top 10",
+      "Parallelism": "88 cores",
+      "Comparator": "MV-IVF+",
+      "Encoder": "ColBERTv2, 128 dimensions and 32 tokens per query",
+      "Hardware": "Two 44-core Intel Xeon Platinum 8481C processors, 1.4 TB RAM"
+    },
+    "limitations": "The speedup uses the stated comparator and implementation. Recall measures recovery of the exhaustive embedding-space ranking."
+  },
+  {
+    "id": "colbertv2-gowda-colpipnn-scifact-latency-90-s0897",
+    "title": "Retrieve SciFact results with ColPiPNN at 90% reference recall",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "colbertv2-gowda-colpipnn",
+    "alignment": "direct",
+    "mappingRationale": "Searching a corpus and comparing retrieved results against an exhaustive reference ranking directly exercises data retrieval.",
+    "studyId": "gowda-colpipnn-multi-vector-retrieval",
+    "citation": {
+      "locator": "Table 2, SciFact, latency at 90% recall; Section 5.1"
+    },
+    "method": "Search a document-level graph built from token neighborhoods. Navigate using compressed pooled vectors, then refine top candidates using higher-precision Chamfer scores.",
+    "criteria": "Compare latency with the fastest reported baseline at 90% recall of the exhaustive top 10.",
+    "outcome": "measured",
+    "result": "Latency speedup: 2.7× relative to MV-IVF+ at 90% Recall@10.",
+    "constraints": {
+      "Corpus": "SciFact",
+      "Precision target": "90% recall of exhaustive top 10",
+      "Parallelism": "1 thread",
+      "Comparator": "MV-IVF+",
+      "Encoder": "ColBERTv2, 128 dimensions and 32 tokens per query",
+      "Hardware": "Two 44-core Intel Xeon Platinum 8481C processors, 1.4 TB RAM"
+    },
+    "limitations": "The speedup uses the stated comparator and implementation. Recall measures recovery of the exhaustive embedding-space ranking."
+  },
+  {
+    "id": "colbertv2-gowda-colpipnn-scifact-latency-95-s0897",
+    "title": "Retrieve SciFact results with ColPiPNN at 95% reference recall",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "colbertv2-gowda-colpipnn",
+    "alignment": "direct",
+    "mappingRationale": "Searching a corpus and comparing retrieved results against an exhaustive reference ranking directly exercises data retrieval.",
+    "studyId": "gowda-colpipnn-multi-vector-retrieval",
+    "citation": {
+      "locator": "Table 2, SciFact, latency at 95% recall; Section 5.1"
+    },
+    "method": "Search a document-level graph built from token neighborhoods. Navigate using compressed pooled vectors, then refine top candidates using higher-precision Chamfer scores.",
+    "criteria": "Compare latency with the fastest reported baseline at 95% recall of the exhaustive top 10.",
+    "outcome": "measured",
+    "result": "Latency speedup: 2.7× relative to MV-IVF+ at 95% Recall@10.",
+    "constraints": {
+      "Corpus": "SciFact",
+      "Precision target": "95% recall of exhaustive top 10",
+      "Parallelism": "1 thread",
+      "Comparator": "MV-IVF+",
+      "Encoder": "ColBERTv2, 128 dimensions and 32 tokens per query",
+      "Hardware": "Two 44-core Intel Xeon Platinum 8481C processors, 1.4 TB RAM"
+    },
+    "limitations": "The speedup uses the stated comparator and implementation. Recall measures recovery of the exhaustive embedding-space ranking."
+  },
+  {
+    "id": "colbertv2-gowda-colpipnn-arguana-throughput-90-s0897",
+    "title": "Retrieve ArguAna results with ColPiPNN at 90% reference recall",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "colbertv2-gowda-colpipnn",
+    "alignment": "direct",
+    "mappingRationale": "Searching a corpus and comparing retrieved results against an exhaustive reference ranking directly exercises data retrieval.",
+    "studyId": "gowda-colpipnn-multi-vector-retrieval",
+    "citation": {
+      "locator": "Table 2, ArguAna, throughput at 90% recall; Section 5.1"
+    },
+    "method": "Search a document-level graph built from token neighborhoods. Navigate using compressed pooled vectors, then refine top candidates using higher-precision Chamfer scores.",
+    "criteria": "Compare throughput with the fastest reported baseline at 90% recall of the exhaustive top 10.",
+    "outcome": "measured",
+    "result": "Throughput speedup: 4.2× relative to MV-IVF+ at 90% Recall@10.",
+    "constraints": {
+      "Corpus": "ArguAna",
+      "Precision target": "90% recall of exhaustive top 10",
+      "Parallelism": "88 cores",
+      "Comparator": "MV-IVF+",
+      "Encoder": "ColBERTv2, 128 dimensions and 32 tokens per query",
+      "Hardware": "Two 44-core Intel Xeon Platinum 8481C processors, 1.4 TB RAM"
+    },
+    "limitations": "The speedup uses the stated comparator and implementation. Recall measures recovery of the exhaustive embedding-space ranking."
+  },
+  {
+    "id": "colbertv2-gowda-colpipnn-arguana-throughput-95-s0897",
+    "title": "Retrieve ArguAna results with ColPiPNN at 95% reference recall",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "colbertv2-gowda-colpipnn",
+    "alignment": "direct",
+    "mappingRationale": "Searching a corpus and comparing retrieved results against an exhaustive reference ranking directly exercises data retrieval.",
+    "studyId": "gowda-colpipnn-multi-vector-retrieval",
+    "citation": {
+      "locator": "Table 2, ArguAna, throughput at 95% recall; Section 5.1"
+    },
+    "method": "Search a document-level graph built from token neighborhoods. Navigate using compressed pooled vectors, then refine top candidates using higher-precision Chamfer scores.",
+    "criteria": "Compare throughput with the fastest reported baseline at 95% recall of the exhaustive top 10.",
+    "outcome": "measured",
+    "result": "Throughput speedup: 4.0× relative to MV-IVF+ at 95% Recall@10.",
+    "constraints": {
+      "Corpus": "ArguAna",
+      "Precision target": "95% recall of exhaustive top 10",
+      "Parallelism": "88 cores",
+      "Comparator": "MV-IVF+",
+      "Encoder": "ColBERTv2, 128 dimensions and 32 tokens per query",
+      "Hardware": "Two 44-core Intel Xeon Platinum 8481C processors, 1.4 TB RAM"
+    },
+    "limitations": "The speedup uses the stated comparator and implementation. Recall measures recovery of the exhaustive embedding-space ranking."
+  },
+  {
+    "id": "colbertv2-gowda-colpipnn-arguana-latency-90-s0897",
+    "title": "Retrieve ArguAna results with ColPiPNN at 90% reference recall",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "colbertv2-gowda-colpipnn",
+    "alignment": "direct",
+    "mappingRationale": "Searching a corpus and comparing retrieved results against an exhaustive reference ranking directly exercises data retrieval.",
+    "studyId": "gowda-colpipnn-multi-vector-retrieval",
+    "citation": {
+      "locator": "Table 2, ArguAna, latency at 90% recall; Section 5.1"
+    },
+    "method": "Search a document-level graph built from token neighborhoods. Navigate using compressed pooled vectors, then refine top candidates using higher-precision Chamfer scores.",
+    "criteria": "Compare latency with the fastest reported baseline at 90% recall of the exhaustive top 10.",
+    "outcome": "measured",
+    "result": "Latency speedup: 2.4× relative to MV-IVF+ at 90% Recall@10.",
+    "constraints": {
+      "Corpus": "ArguAna",
+      "Precision target": "90% recall of exhaustive top 10",
+      "Parallelism": "1 thread",
+      "Comparator": "MV-IVF+",
+      "Encoder": "ColBERTv2, 128 dimensions and 32 tokens per query",
+      "Hardware": "Two 44-core Intel Xeon Platinum 8481C processors, 1.4 TB RAM"
+    },
+    "limitations": "The speedup uses the stated comparator and implementation. Recall measures recovery of the exhaustive embedding-space ranking."
+  },
+  {
+    "id": "colbertv2-gowda-colpipnn-arguana-latency-95-s0897",
+    "title": "Retrieve ArguAna results with ColPiPNN at 95% reference recall",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "colbertv2-gowda-colpipnn",
+    "alignment": "direct",
+    "mappingRationale": "Searching a corpus and comparing retrieved results against an exhaustive reference ranking directly exercises data retrieval.",
+    "studyId": "gowda-colpipnn-multi-vector-retrieval",
+    "citation": {
+      "locator": "Table 2, ArguAna, latency at 95% recall; Section 5.1"
+    },
+    "method": "Search a document-level graph built from token neighborhoods. Navigate using compressed pooled vectors, then refine top candidates using higher-precision Chamfer scores.",
+    "criteria": "Compare latency with the fastest reported baseline at 95% recall of the exhaustive top 10.",
+    "outcome": "measured",
+    "result": "Latency speedup: 2.7× relative to MV-IVF+ at 95% Recall@10.",
+    "constraints": {
+      "Corpus": "ArguAna",
+      "Precision target": "95% recall of exhaustive top 10",
+      "Parallelism": "1 thread",
+      "Comparator": "MV-IVF+",
+      "Encoder": "ColBERTv2, 128 dimensions and 32 tokens per query",
+      "Hardware": "Two 44-core Intel Xeon Platinum 8481C processors, 1.4 TB RAM"
+    },
+    "limitations": "The speedup uses the stated comparator and implementation. Recall measures recovery of the exhaustive embedding-space ranking."
+  },
+  {
+    "id": "colbertv2-gowda-colpipnn-scidocs-throughput-90-s0897",
+    "title": "Retrieve SCIDOCS results with ColPiPNN at 90% reference recall",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "colbertv2-gowda-colpipnn",
+    "alignment": "direct",
+    "mappingRationale": "Searching a corpus and comparing retrieved results against an exhaustive reference ranking directly exercises data retrieval.",
+    "studyId": "gowda-colpipnn-multi-vector-retrieval",
+    "citation": {
+      "locator": "Table 2, SCIDOCS, throughput at 90% recall; Section 5.1"
+    },
+    "method": "Search a document-level graph built from token neighborhoods. Navigate using compressed pooled vectors, then refine top candidates using higher-precision Chamfer scores.",
+    "criteria": "Compare throughput with the fastest reported baseline at 90% recall of the exhaustive top 10.",
+    "outcome": "measured",
+    "result": "Throughput speedup: 3.5× relative to MV-IVF+ at 90% Recall@10.",
+    "constraints": {
+      "Corpus": "SCIDOCS",
+      "Precision target": "90% recall of exhaustive top 10",
+      "Parallelism": "88 cores",
+      "Comparator": "MV-IVF+",
+      "Encoder": "ColBERTv2, 128 dimensions and 32 tokens per query",
+      "Hardware": "Two 44-core Intel Xeon Platinum 8481C processors, 1.4 TB RAM"
+    },
+    "limitations": "The speedup uses the stated comparator and implementation. Recall measures recovery of the exhaustive embedding-space ranking."
+  },
+  {
+    "id": "colbertv2-gowda-colpipnn-scidocs-throughput-95-s0897",
+    "title": "Retrieve SCIDOCS results with ColPiPNN at 95% reference recall",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "colbertv2-gowda-colpipnn",
+    "alignment": "direct",
+    "mappingRationale": "Searching a corpus and comparing retrieved results against an exhaustive reference ranking directly exercises data retrieval.",
+    "studyId": "gowda-colpipnn-multi-vector-retrieval",
+    "citation": {
+      "locator": "Table 2, SCIDOCS, throughput at 95% recall; Section 5.1"
+    },
+    "method": "Search a document-level graph built from token neighborhoods. Navigate using compressed pooled vectors, then refine top candidates using higher-precision Chamfer scores.",
+    "criteria": "Compare throughput with the fastest reported baseline at 95% recall of the exhaustive top 10.",
+    "outcome": "measured",
+    "result": "Throughput speedup: 3.8× relative to MV-IVF+ at 95% Recall@10.",
+    "constraints": {
+      "Corpus": "SCIDOCS",
+      "Precision target": "95% recall of exhaustive top 10",
+      "Parallelism": "88 cores",
+      "Comparator": "MV-IVF+",
+      "Encoder": "ColBERTv2, 128 dimensions and 32 tokens per query",
+      "Hardware": "Two 44-core Intel Xeon Platinum 8481C processors, 1.4 TB RAM"
+    },
+    "limitations": "The speedup uses the stated comparator and implementation. Recall measures recovery of the exhaustive embedding-space ranking."
+  },
+  {
+    "id": "colbertv2-gowda-colpipnn-scidocs-latency-90-s0897",
+    "title": "Retrieve SCIDOCS results with ColPiPNN at 90% reference recall",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "colbertv2-gowda-colpipnn",
+    "alignment": "direct",
+    "mappingRationale": "Searching a corpus and comparing retrieved results against an exhaustive reference ranking directly exercises data retrieval.",
+    "studyId": "gowda-colpipnn-multi-vector-retrieval",
+    "citation": {
+      "locator": "Table 2, SCIDOCS, latency at 90% recall; Section 5.1"
+    },
+    "method": "Search a document-level graph built from token neighborhoods. Navigate using compressed pooled vectors, then refine top candidates using higher-precision Chamfer scores.",
+    "criteria": "Compare latency with the fastest reported baseline at 90% recall of the exhaustive top 10.",
+    "outcome": "measured",
+    "result": "Latency speedup: 4.2× relative to MV-IVF+ at 90% Recall@10.",
+    "constraints": {
+      "Corpus": "SCIDOCS",
+      "Precision target": "90% recall of exhaustive top 10",
+      "Parallelism": "1 thread",
+      "Comparator": "MV-IVF+",
+      "Encoder": "ColBERTv2, 128 dimensions and 32 tokens per query",
+      "Hardware": "Two 44-core Intel Xeon Platinum 8481C processors, 1.4 TB RAM"
+    },
+    "limitations": "The speedup uses the stated comparator and implementation. Recall measures recovery of the exhaustive embedding-space ranking."
+  },
+  {
+    "id": "colbertv2-gowda-colpipnn-scidocs-latency-95-s0897",
+    "title": "Retrieve SCIDOCS results with ColPiPNN at 95% reference recall",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "colbertv2-gowda-colpipnn",
+    "alignment": "direct",
+    "mappingRationale": "Searching a corpus and comparing retrieved results against an exhaustive reference ranking directly exercises data retrieval.",
+    "studyId": "gowda-colpipnn-multi-vector-retrieval",
+    "citation": {
+      "locator": "Table 2, SCIDOCS, latency at 95% recall; Section 5.1"
+    },
+    "method": "Search a document-level graph built from token neighborhoods. Navigate using compressed pooled vectors, then refine top candidates using higher-precision Chamfer scores.",
+    "criteria": "Compare latency with the fastest reported baseline at 95% recall of the exhaustive top 10.",
+    "outcome": "measured",
+    "result": "Latency speedup: 5.0× relative to MV-IVF+ at 95% Recall@10.",
+    "constraints": {
+      "Corpus": "SCIDOCS",
+      "Precision target": "95% recall of exhaustive top 10",
+      "Parallelism": "1 thread",
+      "Comparator": "MV-IVF+",
+      "Encoder": "ColBERTv2, 128 dimensions and 32 tokens per query",
+      "Hardware": "Two 44-core Intel Xeon Platinum 8481C processors, 1.4 TB RAM"
+    },
+    "limitations": "The speedup uses the stated comparator and implementation. Recall measures recovery of the exhaustive embedding-space ranking."
+  },
+  {
+    "id": "colbertv2-gowda-colpipnn-fiqa-throughput-90-s0897",
+    "title": "Retrieve FiQA results with ColPiPNN at 90% reference recall",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "colbertv2-gowda-colpipnn",
+    "alignment": "direct",
+    "mappingRationale": "Searching a corpus and comparing retrieved results against an exhaustive reference ranking directly exercises data retrieval.",
+    "studyId": "gowda-colpipnn-multi-vector-retrieval",
+    "citation": {
+      "locator": "Table 2, FiQA, throughput at 90% recall; Section 5.1"
+    },
+    "method": "Search a document-level graph built from token neighborhoods. Navigate using compressed pooled vectors, then refine top candidates using higher-precision Chamfer scores.",
+    "criteria": "Compare throughput with the fastest reported baseline at 90% recall of the exhaustive top 10.",
+    "outcome": "measured",
+    "result": "Throughput speedup: 3.7× relative to MV-IVF+ at 90% Recall@10.",
+    "constraints": {
+      "Corpus": "FiQA",
+      "Precision target": "90% recall of exhaustive top 10",
+      "Parallelism": "88 cores",
+      "Comparator": "MV-IVF+",
+      "Encoder": "ColBERTv2, 128 dimensions and 32 tokens per query",
+      "Hardware": "Two 44-core Intel Xeon Platinum 8481C processors, 1.4 TB RAM"
+    },
+    "limitations": "The speedup uses the stated comparator and implementation. Recall measures recovery of the exhaustive embedding-space ranking."
+  },
+  {
+    "id": "colbertv2-gowda-colpipnn-fiqa-throughput-95-s0897",
+    "title": "Retrieve FiQA results with ColPiPNN at 95% reference recall",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "colbertv2-gowda-colpipnn",
+    "alignment": "direct",
+    "mappingRationale": "Searching a corpus and comparing retrieved results against an exhaustive reference ranking directly exercises data retrieval.",
+    "studyId": "gowda-colpipnn-multi-vector-retrieval",
+    "citation": {
+      "locator": "Table 2, FiQA, throughput at 95% recall; Section 5.1"
+    },
+    "method": "Search a document-level graph built from token neighborhoods. Navigate using compressed pooled vectors, then refine top candidates using higher-precision Chamfer scores.",
+    "criteria": "Compare throughput with the fastest reported baseline at 95% recall of the exhaustive top 10.",
+    "outcome": "measured",
+    "result": "Throughput speedup: 5.0× relative to MV-IVF+ at 95% Recall@10.",
+    "constraints": {
+      "Corpus": "FiQA",
+      "Precision target": "95% recall of exhaustive top 10",
+      "Parallelism": "88 cores",
+      "Comparator": "MV-IVF+",
+      "Encoder": "ColBERTv2, 128 dimensions and 32 tokens per query",
+      "Hardware": "Two 44-core Intel Xeon Platinum 8481C processors, 1.4 TB RAM"
+    },
+    "limitations": "The speedup uses the stated comparator and implementation. Recall measures recovery of the exhaustive embedding-space ranking."
+  },
+  {
+    "id": "colbertv2-gowda-colpipnn-fiqa-latency-90-s0897",
+    "title": "Retrieve FiQA results with ColPiPNN at 90% reference recall",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "colbertv2-gowda-colpipnn",
+    "alignment": "direct",
+    "mappingRationale": "Searching a corpus and comparing retrieved results against an exhaustive reference ranking directly exercises data retrieval.",
+    "studyId": "gowda-colpipnn-multi-vector-retrieval",
+    "citation": {
+      "locator": "Table 2, FiQA, latency at 90% recall; Section 5.1"
+    },
+    "method": "Search a document-level graph built from token neighborhoods. Navigate using compressed pooled vectors, then refine top candidates using higher-precision Chamfer scores.",
+    "criteria": "Compare latency with the fastest reported baseline at 90% recall of the exhaustive top 10.",
+    "outcome": "measured",
+    "result": "Latency speedup: 5.8× relative to MV-IVF+ at 90% Recall@10.",
+    "constraints": {
+      "Corpus": "FiQA",
+      "Precision target": "90% recall of exhaustive top 10",
+      "Parallelism": "1 thread",
+      "Comparator": "MV-IVF+",
+      "Encoder": "ColBERTv2, 128 dimensions and 32 tokens per query",
+      "Hardware": "Two 44-core Intel Xeon Platinum 8481C processors, 1.4 TB RAM"
+    },
+    "limitations": "The speedup uses the stated comparator and implementation. Recall measures recovery of the exhaustive embedding-space ranking."
+  },
+  {
+    "id": "colbertv2-gowda-colpipnn-fiqa-latency-95-s0897",
+    "title": "Retrieve FiQA results with ColPiPNN at 95% reference recall",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "colbertv2-gowda-colpipnn",
+    "alignment": "direct",
+    "mappingRationale": "Searching a corpus and comparing retrieved results against an exhaustive reference ranking directly exercises data retrieval.",
+    "studyId": "gowda-colpipnn-multi-vector-retrieval",
+    "citation": {
+      "locator": "Table 2, FiQA, latency at 95% recall; Section 5.1"
+    },
+    "method": "Search a document-level graph built from token neighborhoods. Navigate using compressed pooled vectors, then refine top candidates using higher-precision Chamfer scores.",
+    "criteria": "Compare latency with the fastest reported baseline at 95% recall of the exhaustive top 10.",
+    "outcome": "measured",
+    "result": "Latency speedup: 6.2× relative to MV-IVF+ at 95% Recall@10.",
+    "constraints": {
+      "Corpus": "FiQA",
+      "Precision target": "95% recall of exhaustive top 10",
+      "Parallelism": "1 thread",
+      "Comparator": "MV-IVF+",
+      "Encoder": "ColBERTv2, 128 dimensions and 32 tokens per query",
+      "Hardware": "Two 44-core Intel Xeon Platinum 8481C processors, 1.4 TB RAM"
+    },
+    "limitations": "The speedup uses the stated comparator and implementation. Recall measures recovery of the exhaustive embedding-space ranking."
+  },
+  {
+    "id": "colbertv2-gowda-colpipnn-quora-throughput-90-s0897",
+    "title": "Retrieve Quora results with ColPiPNN at 90% reference recall",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "colbertv2-gowda-colpipnn",
+    "alignment": "direct",
+    "mappingRationale": "Searching a corpus and comparing retrieved results against an exhaustive reference ranking directly exercises data retrieval.",
+    "studyId": "gowda-colpipnn-multi-vector-retrieval",
+    "citation": {
+      "locator": "Table 2, Quora, throughput at 90% recall; Section 5.1"
+    },
+    "method": "Search a document-level graph built from token neighborhoods. Navigate using compressed pooled vectors, then refine top candidates using higher-precision Chamfer scores.",
+    "criteria": "Compare throughput with the fastest reported baseline at 90% recall of the exhaustive top 10.",
+    "outcome": "measured",
+    "result": "Throughput speedup: 5.0× relative to MV-Vamana+ at 90% Recall@10.",
+    "constraints": {
+      "Corpus": "Quora",
+      "Precision target": "90% recall of exhaustive top 10",
+      "Parallelism": "88 cores",
+      "Comparator": "MV-Vamana+",
+      "Encoder": "ColBERTv2, 128 dimensions and 32 tokens per query",
+      "Hardware": "Two 44-core Intel Xeon Platinum 8481C processors, 1.4 TB RAM"
+    },
+    "limitations": "The speedup uses the stated comparator and implementation. Recall measures recovery of the exhaustive embedding-space ranking."
+  },
+  {
+    "id": "colbertv2-gowda-colpipnn-quora-throughput-95-s0897",
+    "title": "Retrieve Quora results with ColPiPNN at 95% reference recall",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "colbertv2-gowda-colpipnn",
+    "alignment": "direct",
+    "mappingRationale": "Searching a corpus and comparing retrieved results against an exhaustive reference ranking directly exercises data retrieval.",
+    "studyId": "gowda-colpipnn-multi-vector-retrieval",
+    "citation": {
+      "locator": "Table 2, Quora, throughput at 95% recall; Section 5.1"
+    },
+    "method": "Search a document-level graph built from token neighborhoods. Navigate using compressed pooled vectors, then refine top candidates using higher-precision Chamfer scores.",
+    "criteria": "Compare throughput with the fastest reported baseline at 95% recall of the exhaustive top 10.",
+    "outcome": "measured",
+    "result": "Throughput speedup: 6.2× relative to SVH+ at 95% Recall@10.",
+    "constraints": {
+      "Corpus": "Quora",
+      "Precision target": "95% recall of exhaustive top 10",
+      "Parallelism": "88 cores",
+      "Comparator": "SVH+",
+      "Encoder": "ColBERTv2, 128 dimensions and 32 tokens per query",
+      "Hardware": "Two 44-core Intel Xeon Platinum 8481C processors, 1.4 TB RAM"
+    },
+    "limitations": "The speedup uses the stated comparator and implementation. Recall measures recovery of the exhaustive embedding-space ranking."
+  },
+  {
+    "id": "colbertv2-gowda-colpipnn-quora-latency-90-s0897",
+    "title": "Retrieve Quora results with ColPiPNN at 90% reference recall",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "colbertv2-gowda-colpipnn",
+    "alignment": "direct",
+    "mappingRationale": "Searching a corpus and comparing retrieved results against an exhaustive reference ranking directly exercises data retrieval.",
+    "studyId": "gowda-colpipnn-multi-vector-retrieval",
+    "citation": {
+      "locator": "Table 2, Quora, latency at 90% recall; Section 5.1"
+    },
+    "method": "Search a document-level graph built from token neighborhoods. Navigate using compressed pooled vectors, then refine top candidates using higher-precision Chamfer scores.",
+    "criteria": "Compare latency with the fastest reported baseline at 90% recall of the exhaustive top 10.",
+    "outcome": "measured",
+    "result": "Latency speedup: 3.2× relative to MV-Vamana+ at 90% Recall@10.",
+    "constraints": {
+      "Corpus": "Quora",
+      "Precision target": "90% recall of exhaustive top 10",
+      "Parallelism": "1 thread",
+      "Comparator": "MV-Vamana+",
+      "Encoder": "ColBERTv2, 128 dimensions and 32 tokens per query",
+      "Hardware": "Two 44-core Intel Xeon Platinum 8481C processors, 1.4 TB RAM"
+    },
+    "limitations": "The speedup uses the stated comparator and implementation. Recall measures recovery of the exhaustive embedding-space ranking."
+  },
+  {
+    "id": "colbertv2-gowda-colpipnn-quora-latency-95-s0897",
+    "title": "Retrieve Quora results with ColPiPNN at 95% reference recall",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "colbertv2-gowda-colpipnn",
+    "alignment": "direct",
+    "mappingRationale": "Searching a corpus and comparing retrieved results against an exhaustive reference ranking directly exercises data retrieval.",
+    "studyId": "gowda-colpipnn-multi-vector-retrieval",
+    "citation": {
+      "locator": "Table 2, Quora, latency at 95% recall; Section 5.1"
+    },
+    "method": "Search a document-level graph built from token neighborhoods. Navigate using compressed pooled vectors, then refine top candidates using higher-precision Chamfer scores.",
+    "criteria": "Compare latency with the fastest reported baseline at 95% recall of the exhaustive top 10.",
+    "outcome": "measured",
+    "result": "Latency speedup: 4.6× relative to MV-Vamana+ at 95% Recall@10.",
+    "constraints": {
+      "Corpus": "Quora",
+      "Precision target": "95% recall of exhaustive top 10",
+      "Parallelism": "1 thread",
+      "Comparator": "MV-Vamana+",
+      "Encoder": "ColBERTv2, 128 dimensions and 32 tokens per query",
+      "Hardware": "Two 44-core Intel Xeon Platinum 8481C processors, 1.4 TB RAM"
+    },
+    "limitations": "The speedup uses the stated comparator and implementation. Recall measures recovery of the exhaustive embedding-space ranking."
+  },
+  {
+    "id": "colbertv2-gowda-colpipnn-lotte-throughput-90-s0897",
+    "title": "Retrieve LoTTE results with ColPiPNN at 90% reference recall",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "colbertv2-gowda-colpipnn",
+    "alignment": "direct",
+    "mappingRationale": "Searching a corpus and comparing retrieved results against an exhaustive reference ranking directly exercises data retrieval.",
+    "studyId": "gowda-colpipnn-multi-vector-retrieval",
+    "citation": {
+      "locator": "Table 2, LoTTE, throughput at 90% recall; Section 5.1"
+    },
+    "method": "Search a document-level graph built from token neighborhoods. Navigate using compressed pooled vectors, then refine top candidates using higher-precision Chamfer scores.",
+    "criteria": "Compare throughput with the fastest reported baseline at 90% recall of the exhaustive top 10.",
+    "outcome": "measured",
+    "result": "Throughput speedup: 13.4× relative to MV-IVF+ at 90% Recall@10.",
+    "constraints": {
+      "Corpus": "LoTTE",
+      "Precision target": "90% recall of exhaustive top 10",
+      "Parallelism": "88 cores",
+      "Comparator": "MV-IVF+",
+      "Encoder": "ColBERTv2, 128 dimensions and 32 tokens per query",
+      "Hardware": "Two 44-core Intel Xeon Platinum 8481C processors, 1.4 TB RAM"
+    },
+    "limitations": "The speedup uses the stated comparator and implementation. Recall measures recovery of the exhaustive embedding-space ranking."
+  },
+  {
+    "id": "colbertv2-gowda-colpipnn-lotte-throughput-95-s0897",
+    "title": "Retrieve LoTTE results with ColPiPNN at 95% reference recall",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "colbertv2-gowda-colpipnn",
+    "alignment": "direct",
+    "mappingRationale": "Searching a corpus and comparing retrieved results against an exhaustive reference ranking directly exercises data retrieval.",
+    "studyId": "gowda-colpipnn-multi-vector-retrieval",
+    "citation": {
+      "locator": "Table 2, LoTTE, throughput at 95% recall; Section 5.1"
+    },
+    "method": "Search a document-level graph built from token neighborhoods. Navigate using compressed pooled vectors, then refine top candidates using higher-precision Chamfer scores.",
+    "criteria": "Compare throughput with the fastest reported baseline at 95% recall of the exhaustive top 10.",
+    "outcome": "measured",
+    "result": "Throughput speedup: 10.2× relative to MV-IVF+ at 95% Recall@10.",
+    "constraints": {
+      "Corpus": "LoTTE",
+      "Precision target": "95% recall of exhaustive top 10",
+      "Parallelism": "88 cores",
+      "Comparator": "MV-IVF+",
+      "Encoder": "ColBERTv2, 128 dimensions and 32 tokens per query",
+      "Hardware": "Two 44-core Intel Xeon Platinum 8481C processors, 1.4 TB RAM"
+    },
+    "limitations": "The speedup uses the stated comparator and implementation. Recall measures recovery of the exhaustive embedding-space ranking."
+  },
+  {
+    "id": "colbertv2-gowda-colpipnn-lotte-latency-90-s0897",
+    "title": "Retrieve LoTTE results with ColPiPNN at 90% reference recall",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "colbertv2-gowda-colpipnn",
+    "alignment": "direct",
+    "mappingRationale": "Searching a corpus and comparing retrieved results against an exhaustive reference ranking directly exercises data retrieval.",
+    "studyId": "gowda-colpipnn-multi-vector-retrieval",
+    "citation": {
+      "locator": "Table 2, LoTTE, latency at 90% recall; Section 5.1"
+    },
+    "method": "Search a document-level graph built from token neighborhoods. Navigate using compressed pooled vectors, then refine top candidates using higher-precision Chamfer scores.",
+    "criteria": "Compare latency with the fastest reported baseline at 90% recall of the exhaustive top 10.",
+    "outcome": "measured",
+    "result": "Latency speedup: 13.9× relative to MV-Vamana+ at 90% Recall@10.",
+    "constraints": {
+      "Corpus": "LoTTE",
+      "Precision target": "90% recall of exhaustive top 10",
+      "Parallelism": "1 thread",
+      "Comparator": "MV-Vamana+",
+      "Encoder": "ColBERTv2, 128 dimensions and 32 tokens per query",
+      "Hardware": "Two 44-core Intel Xeon Platinum 8481C processors, 1.4 TB RAM"
+    },
+    "limitations": "The speedup uses the stated comparator and implementation. Recall measures recovery of the exhaustive embedding-space ranking."
+  },
+  {
+    "id": "colbertv2-gowda-colpipnn-lotte-latency-95-s0897",
+    "title": "Retrieve LoTTE results with ColPiPNN at 95% reference recall",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "colbertv2-gowda-colpipnn",
+    "alignment": "direct",
+    "mappingRationale": "Searching a corpus and comparing retrieved results against an exhaustive reference ranking directly exercises data retrieval.",
+    "studyId": "gowda-colpipnn-multi-vector-retrieval",
+    "citation": {
+      "locator": "Table 2, LoTTE, latency at 95% recall; Section 5.1"
+    },
+    "method": "Search a document-level graph built from token neighborhoods. Navigate using compressed pooled vectors, then refine top candidates using higher-precision Chamfer scores.",
+    "criteria": "Compare latency with the fastest reported baseline at 95% recall of the exhaustive top 10.",
+    "outcome": "measured",
+    "result": "Latency speedup: 20.4× relative to MV-IVF+ at 95% Recall@10.",
+    "constraints": {
+      "Corpus": "LoTTE",
+      "Precision target": "95% recall of exhaustive top 10",
+      "Parallelism": "1 thread",
+      "Comparator": "MV-IVF+",
+      "Encoder": "ColBERTv2, 128 dimensions and 32 tokens per query",
+      "Hardware": "Two 44-core Intel Xeon Platinum 8481C processors, 1.4 TB RAM"
+    },
+    "limitations": "The speedup uses the stated comparator and implementation. Recall measures recovery of the exhaustive embedding-space ranking."
+  },
+  {
+    "id": "colbertv2-gowda-colpipnn-nq-throughput-90-s0897",
+    "title": "Retrieve Natural Questions results with ColPiPNN at 90% reference recall",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "colbertv2-gowda-colpipnn",
+    "alignment": "direct",
+    "mappingRationale": "Searching a corpus and comparing retrieved results against an exhaustive reference ranking directly exercises data retrieval.",
+    "studyId": "gowda-colpipnn-multi-vector-retrieval",
+    "citation": {
+      "locator": "Table 2, Natural Questions, throughput at 90% recall; Section 5.1"
+    },
+    "method": "Search a document-level graph built from token neighborhoods. Navigate using compressed pooled vectors, then refine top candidates using higher-precision Chamfer scores.",
+    "criteria": "Compare throughput with the fastest reported baseline at 90% recall of the exhaustive top 10.",
+    "outcome": "measured",
+    "result": "Throughput speedup: 4.7× relative to SVH+ at 90% Recall@10.",
+    "constraints": {
+      "Corpus": "Natural Questions",
+      "Precision target": "90% recall of exhaustive top 10",
+      "Parallelism": "88 cores",
+      "Comparator": "SVH+",
+      "Encoder": "ColBERTv2, 128 dimensions and 32 tokens per query",
+      "Hardware": "Two 44-core Intel Xeon Platinum 8481C processors, 1.4 TB RAM"
+    },
+    "limitations": "The speedup uses the stated comparator and implementation. Recall measures recovery of the exhaustive embedding-space ranking."
+  },
+  {
+    "id": "colbertv2-gowda-colpipnn-nq-throughput-95-s0897",
+    "title": "Retrieve Natural Questions results with ColPiPNN at 95% reference recall",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "colbertv2-gowda-colpipnn",
+    "alignment": "direct",
+    "mappingRationale": "Searching a corpus and comparing retrieved results against an exhaustive reference ranking directly exercises data retrieval.",
+    "studyId": "gowda-colpipnn-multi-vector-retrieval",
+    "citation": {
+      "locator": "Table 2, Natural Questions, throughput at 95% recall; Section 5.1"
+    },
+    "method": "Search a document-level graph built from token neighborhoods. Navigate using compressed pooled vectors, then refine top candidates using higher-precision Chamfer scores.",
+    "criteria": "Compare throughput with the fastest reported baseline at 95% recall of the exhaustive top 10.",
+    "outcome": "measured",
+    "result": "Throughput speedup: 18.0× relative to MV-IVF+ at 95% Recall@10.",
+    "constraints": {
+      "Corpus": "Natural Questions",
+      "Precision target": "95% recall of exhaustive top 10",
+      "Parallelism": "88 cores",
+      "Comparator": "MV-IVF+",
+      "Encoder": "ColBERTv2, 128 dimensions and 32 tokens per query",
+      "Hardware": "Two 44-core Intel Xeon Platinum 8481C processors, 1.4 TB RAM"
+    },
+    "limitations": "The speedup uses the stated comparator and implementation. Recall measures recovery of the exhaustive embedding-space ranking."
+  },
+  {
+    "id": "colbertv2-gowda-colpipnn-nq-latency-90-s0897",
+    "title": "Retrieve Natural Questions results with ColPiPNN at 90% reference recall",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "colbertv2-gowda-colpipnn",
+    "alignment": "direct",
+    "mappingRationale": "Searching a corpus and comparing retrieved results against an exhaustive reference ranking directly exercises data retrieval.",
+    "studyId": "gowda-colpipnn-multi-vector-retrieval",
+    "citation": {
+      "locator": "Table 2, Natural Questions, latency at 90% recall; Section 5.1"
+    },
+    "method": "Search a document-level graph built from token neighborhoods. Navigate using compressed pooled vectors, then refine top candidates using higher-precision Chamfer scores.",
+    "criteria": "Compare latency with the fastest reported baseline at 90% recall of the exhaustive top 10.",
+    "outcome": "measured",
+    "result": "Latency speedup: 6.0× relative to SVH+ at 90% Recall@10.",
+    "constraints": {
+      "Corpus": "Natural Questions",
+      "Precision target": "90% recall of exhaustive top 10",
+      "Parallelism": "1 thread",
+      "Comparator": "SVH+",
+      "Encoder": "ColBERTv2, 128 dimensions and 32 tokens per query",
+      "Hardware": "Two 44-core Intel Xeon Platinum 8481C processors, 1.4 TB RAM"
+    },
+    "limitations": "The speedup uses the stated comparator and implementation. Recall measures recovery of the exhaustive embedding-space ranking."
+  },
+  {
+    "id": "colbertv2-gowda-colpipnn-nq-latency-95-s0897",
+    "title": "Retrieve Natural Questions results with ColPiPNN at 95% reference recall",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "colbertv2-gowda-colpipnn",
+    "alignment": "direct",
+    "mappingRationale": "Searching a corpus and comparing retrieved results against an exhaustive reference ranking directly exercises data retrieval.",
+    "studyId": "gowda-colpipnn-multi-vector-retrieval",
+    "citation": {
+      "locator": "Table 2, Natural Questions, latency at 95% recall; Section 5.1"
+    },
+    "method": "Search a document-level graph built from token neighborhoods. Navigate using compressed pooled vectors, then refine top candidates using higher-precision Chamfer scores.",
+    "criteria": "Compare latency with the fastest reported baseline at 95% recall of the exhaustive top 10.",
+    "outcome": "measured",
+    "result": "Latency speedup: 18.5× relative to MUVERA+ at 95% Recall@10.",
+    "constraints": {
+      "Corpus": "Natural Questions",
+      "Precision target": "95% recall of exhaustive top 10",
+      "Parallelism": "1 thread",
+      "Comparator": "MUVERA+",
+      "Encoder": "ColBERTv2, 128 dimensions and 32 tokens per query",
+      "Hardware": "Two 44-core Intel Xeon Platinum 8481C processors, 1.4 TB RAM"
+    },
+    "limitations": "The speedup uses the stated comparator and implementation. Recall measures recovery of the exhaustive embedding-space ranking."
+  },
+  {
+    "id": "colbertv2-gowda-colpipnn-hotpotqa-throughput-90-s0897",
+    "title": "Retrieve HotpotQA results with ColPiPNN at 90% reference recall",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "colbertv2-gowda-colpipnn",
+    "alignment": "direct",
+    "mappingRationale": "Searching a corpus and comparing retrieved results against an exhaustive reference ranking directly exercises data retrieval.",
+    "studyId": "gowda-colpipnn-multi-vector-retrieval",
+    "citation": {
+      "locator": "Table 2, HotpotQA, throughput at 90% recall; Section 5.1"
+    },
+    "method": "Search a document-level graph built from token neighborhoods. Navigate using compressed pooled vectors, then refine top candidates using higher-precision Chamfer scores.",
+    "criteria": "Compare throughput with the fastest reported baseline at 90% recall of the exhaustive top 10.",
+    "outcome": "measured",
+    "result": "Throughput speedup: 5.4× relative to MV-IVF+ at 90% Recall@10.",
+    "constraints": {
+      "Corpus": "HotpotQA",
+      "Precision target": "90% recall of exhaustive top 10",
+      "Parallelism": "88 cores",
+      "Comparator": "MV-IVF+",
+      "Encoder": "ColBERTv2, 128 dimensions and 32 tokens per query",
+      "Hardware": "Two 44-core Intel Xeon Platinum 8481C processors, 1.4 TB RAM"
+    },
+    "limitations": "The speedup uses the stated comparator and implementation. Recall measures recovery of the exhaustive embedding-space ranking."
+  },
+  {
+    "id": "colbertv2-gowda-colpipnn-hotpotqa-throughput-95-s0897",
+    "title": "Retrieve HotpotQA results with ColPiPNN at 95% reference recall",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "colbertv2-gowda-colpipnn",
+    "alignment": "direct",
+    "mappingRationale": "Searching a corpus and comparing retrieved results against an exhaustive reference ranking directly exercises data retrieval.",
+    "studyId": "gowda-colpipnn-multi-vector-retrieval",
+    "citation": {
+      "locator": "Table 2, HotpotQA, throughput at 95% recall; Section 5.1"
+    },
+    "method": "Search a document-level graph built from token neighborhoods. Navigate using compressed pooled vectors, then refine top candidates using higher-precision Chamfer scores.",
+    "criteria": "Compare throughput with the fastest reported baseline at 95% recall of the exhaustive top 10.",
+    "outcome": "measured",
+    "result": "Throughput speedup: 13.5× relative to MV-IVF+ at 95% Recall@10.",
+    "constraints": {
+      "Corpus": "HotpotQA",
+      "Precision target": "95% recall of exhaustive top 10",
+      "Parallelism": "88 cores",
+      "Comparator": "MV-IVF+",
+      "Encoder": "ColBERTv2, 128 dimensions and 32 tokens per query",
+      "Hardware": "Two 44-core Intel Xeon Platinum 8481C processors, 1.4 TB RAM"
+    },
+    "limitations": "The speedup uses the stated comparator and implementation. Recall measures recovery of the exhaustive embedding-space ranking."
+  },
+  {
+    "id": "colbertv2-gowda-colpipnn-hotpotqa-latency-90-s0897",
+    "title": "Retrieve HotpotQA results with ColPiPNN at 90% reference recall",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "colbertv2-gowda-colpipnn",
+    "alignment": "direct",
+    "mappingRationale": "Searching a corpus and comparing retrieved results against an exhaustive reference ranking directly exercises data retrieval.",
+    "studyId": "gowda-colpipnn-multi-vector-retrieval",
+    "citation": {
+      "locator": "Table 2, HotpotQA, latency at 90% recall; Section 5.1"
+    },
+    "method": "Search a document-level graph built from token neighborhoods. Navigate using compressed pooled vectors, then refine top candidates using higher-precision Chamfer scores.",
+    "criteria": "Compare latency with the fastest reported baseline at 90% recall of the exhaustive top 10.",
+    "outcome": "measured",
+    "result": "Latency speedup: 7.7× relative to MV-IVF+ at 90% Recall@10.",
+    "constraints": {
+      "Corpus": "HotpotQA",
+      "Precision target": "90% recall of exhaustive top 10",
+      "Parallelism": "1 thread",
+      "Comparator": "MV-IVF+",
+      "Encoder": "ColBERTv2, 128 dimensions and 32 tokens per query",
+      "Hardware": "Two 44-core Intel Xeon Platinum 8481C processors, 1.4 TB RAM"
+    },
+    "limitations": "The speedup uses the stated comparator and implementation. Recall measures recovery of the exhaustive embedding-space ranking."
+  },
+  {
+    "id": "colbertv2-gowda-colpipnn-msmarco-v1-throughput-90-s0897",
+    "title": "Retrieve MS MARCO v1 results with ColPiPNN at 90% reference recall",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "colbertv2-gowda-colpipnn",
+    "alignment": "direct",
+    "mappingRationale": "Searching a corpus and comparing retrieved results against an exhaustive reference ranking directly exercises data retrieval.",
+    "studyId": "gowda-colpipnn-multi-vector-retrieval",
+    "citation": {
+      "locator": "Table 2, MS MARCO v1, throughput at 90% recall; Section 5.1"
+    },
+    "method": "Search a document-level graph built from token neighborhoods. Navigate using compressed pooled vectors, then refine top candidates using higher-precision Chamfer scores.",
+    "criteria": "Compare throughput with the fastest reported baseline at 90% recall of the exhaustive top 10.",
+    "outcome": "measured",
+    "result": "Throughput speedup: 3.7× relative to SVH+ at 90% Recall@10.",
+    "constraints": {
+      "Corpus": "MS MARCO v1",
+      "Precision target": "90% recall of exhaustive top 10",
+      "Parallelism": "88 cores",
+      "Comparator": "SVH+",
+      "Encoder": "ColBERTv2, 128 dimensions and 32 tokens per query",
+      "Hardware": "Two 44-core Intel Xeon Platinum 8481C processors, 1.4 TB RAM"
+    },
+    "limitations": "The speedup uses the stated comparator and implementation. Recall measures recovery of the exhaustive embedding-space ranking."
+  },
+  {
+    "id": "colbertv2-gowda-colpipnn-msmarco-v1-throughput-95-s0897",
+    "title": "Retrieve MS MARCO v1 results with ColPiPNN at 95% reference recall",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "colbertv2-gowda-colpipnn",
+    "alignment": "direct",
+    "mappingRationale": "Searching a corpus and comparing retrieved results against an exhaustive reference ranking directly exercises data retrieval.",
+    "studyId": "gowda-colpipnn-multi-vector-retrieval",
+    "citation": {
+      "locator": "Table 2, MS MARCO v1, throughput at 95% recall; Section 5.1"
+    },
+    "method": "Search a document-level graph built from token neighborhoods. Navigate using compressed pooled vectors, then refine top candidates using higher-precision Chamfer scores.",
+    "criteria": "Compare throughput with the fastest reported baseline at 95% recall of the exhaustive top 10.",
+    "outcome": "measured",
+    "result": "Throughput speedup: 19.6× relative to MV-IVF+ at 95% Recall@10.",
+    "constraints": {
+      "Corpus": "MS MARCO v1",
+      "Precision target": "95% recall of exhaustive top 10",
+      "Parallelism": "88 cores",
+      "Comparator": "MV-IVF+",
+      "Encoder": "ColBERTv2, 128 dimensions and 32 tokens per query",
+      "Hardware": "Two 44-core Intel Xeon Platinum 8481C processors, 1.4 TB RAM"
+    },
+    "limitations": "The speedup uses the stated comparator and implementation. Recall measures recovery of the exhaustive embedding-space ranking."
+  },
+  {
+    "id": "colbertv2-gowda-colpipnn-msmarco-v1-latency-90-s0897",
+    "title": "Retrieve MS MARCO v1 results with ColPiPNN at 90% reference recall",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "colbertv2-gowda-colpipnn",
+    "alignment": "direct",
+    "mappingRationale": "Searching a corpus and comparing retrieved results against an exhaustive reference ranking directly exercises data retrieval.",
+    "studyId": "gowda-colpipnn-multi-vector-retrieval",
+    "citation": {
+      "locator": "Table 2, MS MARCO v1, latency at 90% recall; Section 5.1"
+    },
+    "method": "Search a document-level graph built from token neighborhoods. Navigate using compressed pooled vectors, then refine top candidates using higher-precision Chamfer scores.",
+    "criteria": "Compare latency with the fastest reported baseline at 90% recall of the exhaustive top 10.",
+    "outcome": "measured",
+    "result": "Latency speedup: 4.2× relative to SVH+ at 90% Recall@10.",
+    "constraints": {
+      "Corpus": "MS MARCO v1",
+      "Precision target": "90% recall of exhaustive top 10",
+      "Parallelism": "1 thread",
+      "Comparator": "SVH+",
+      "Encoder": "ColBERTv2, 128 dimensions and 32 tokens per query",
+      "Hardware": "Two 44-core Intel Xeon Platinum 8481C processors, 1.4 TB RAM"
+    },
+    "limitations": "The speedup uses the stated comparator and implementation. Recall measures recovery of the exhaustive embedding-space ranking."
+  },
+  {
+    "id": "colbertv2-gowda-colpipnn-msmarco-v1-latency-95-s0897",
+    "title": "Retrieve MS MARCO v1 results with ColPiPNN at 95% reference recall",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "colbertv2-gowda-colpipnn",
+    "alignment": "direct",
+    "mappingRationale": "Searching a corpus and comparing retrieved results against an exhaustive reference ranking directly exercises data retrieval.",
+    "studyId": "gowda-colpipnn-multi-vector-retrieval",
+    "citation": {
+      "locator": "Table 2, MS MARCO v1, latency at 95% recall; Section 5.1"
+    },
+    "method": "Search a document-level graph built from token neighborhoods. Navigate using compressed pooled vectors, then refine top candidates using higher-precision Chamfer scores.",
+    "criteria": "Compare latency with the fastest reported baseline at 95% recall of the exhaustive top 10.",
+    "outcome": "measured",
+    "result": "Latency speedup: 11.8× relative to MV-Vamana+ at 95% Recall@10.",
+    "constraints": {
+      "Corpus": "MS MARCO v1",
+      "Precision target": "95% recall of exhaustive top 10",
+      "Parallelism": "1 thread",
+      "Comparator": "MV-Vamana+",
+      "Encoder": "ColBERTv2, 128 dimensions and 32 tokens per query",
+      "Hardware": "Two 44-core Intel Xeon Platinum 8481C processors, 1.4 TB RAM"
+    },
+    "limitations": "The speedup uses the stated comparator and implementation. Recall measures recovery of the exhaustive embedding-space ranking."
+  },
+  {
+    "id": "colbertv2-gowda-colpipnn-msmarco-v2-throughput-90-s0897",
+    "title": "Retrieve MS MARCO v2 results with ColPiPNN at 90% reference recall",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "colbertv2-gowda-colpipnn",
+    "alignment": "direct",
+    "mappingRationale": "Searching a corpus and comparing retrieved results against an exhaustive reference ranking directly exercises data retrieval.",
+    "studyId": "gowda-colpipnn-multi-vector-retrieval",
+    "citation": {
+      "locator": "Table 2, MS MARCO v2, throughput at 90% recall; Section 5.1"
+    },
+    "method": "Search a document-level graph built from token neighborhoods. Navigate using compressed pooled vectors, then refine top candidates using higher-precision Chamfer scores.",
+    "criteria": "Compare throughput with the fastest reported baseline at 90% recall of the exhaustive top 10.",
+    "outcome": "measured",
+    "result": "Throughput speedup: 11.9× relative to MV-Vamana+ at 90% Recall@10.",
+    "constraints": {
+      "Corpus": "MS MARCO v2",
+      "Precision target": "90% recall of exhaustive top 10",
+      "Parallelism": "88 cores",
+      "Comparator": "MV-Vamana+",
+      "Encoder": "ColBERTv2, 128 dimensions and 32 tokens per query",
+      "Hardware": "Two 44-core Intel Xeon Platinum 8481C processors, 1.4 TB RAM"
+    },
+    "limitations": "The speedup uses the stated comparator and implementation. Recall measures recovery of the exhaustive embedding-space ranking."
+  },
+  {
+    "id": "colbertv2-gowda-colpipnn-msmarco-v2-latency-90-s0897",
+    "title": "Retrieve MS MARCO v2 results with ColPiPNN at 90% reference recall",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "colbertv2-gowda-colpipnn",
+    "alignment": "direct",
+    "mappingRationale": "Searching a corpus and comparing retrieved results against an exhaustive reference ranking directly exercises data retrieval.",
+    "studyId": "gowda-colpipnn-multi-vector-retrieval",
+    "citation": {
+      "locator": "Table 2, MS MARCO v2, latency at 90% recall; Section 5.1"
+    },
+    "method": "Search a document-level graph built from token neighborhoods. Navigate using compressed pooled vectors, then refine top candidates using higher-precision Chamfer scores.",
+    "criteria": "Compare latency with the fastest reported baseline at 90% recall of the exhaustive top 10.",
+    "outcome": "measured",
+    "result": "Latency speedup: 6.3× relative to MV-Vamana+ at 90% Recall@10.",
+    "constraints": {
+      "Corpus": "MS MARCO v2",
+      "Precision target": "90% recall of exhaustive top 10",
+      "Parallelism": "1 thread",
+      "Comparator": "MV-Vamana+",
+      "Encoder": "ColBERTv2, 128 dimensions and 32 tokens per query",
+      "Hardware": "Two 44-core Intel Xeon Platinum 8481C processors, 1.4 TB RAM"
+    },
+    "limitations": "The speedup uses the stated comparator and implementation. Recall measures recovery of the exhaustive embedding-space ranking."
   }
 ]
