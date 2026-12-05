@@ -56391,5 +56391,313 @@
       "Model": "Parser model DPT-3 Pro. The Extract component's underlying revision is undisclosed."
     },
     "limitations": "The vendor reports its own results on a public synthetic test. The published alternate score of 99.26% treats three answer-key format differences as correct."
+  },
+  {
+    "id": "gemini-3-1-pro-rankothge-ingestion-verified-s0399",
+    "title": "Creating normalized relational schemas with enforced constraints (Verified schema proposal workflow)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0399",
+    "variantId": "gemini-3-1-pro-rankothge-ingestion-v2-verified",
+    "alignment": "partial",
+    "mappingRationale": "Creating multi-table schemas with enforced keys and required links exercises creating complex data structures. The measured artifact can also reflect verification or human intervention.",
+    "studyId": "rankothge-schemas-that-hold-v2",
+    "citation": {
+      "locator": "Table VI and Section IV, comparison across five datasets"
+    },
+    "method": "A Gemini architect proposes a relational schema from file summaries. Other agents propose repairs, deterministic checks validate and load the schema, and humans can approve or revise it.",
+    "criteria": "A run receives credit when every fact table enforces a key and required links use non-null foreign-key constraints.",
+    "outcome": "measured",
+    "result": "All 25 of 25 runs enforced fact-table keys and required links. The pipeline loaded or quarantined the source values without a reconciliation gap.",
+    "constraints": {
+      "Configuration": "Gemini 3.1 Pro preview as Architect and Gemini 3.5 Flash-Lite in other roles. The workflow includes deterministic verifiers and reviewer approval.",
+      "Sample": "Five runs on each of five scientific datasets, with two datasets held out from development."
+    },
+    "limitations": "The comparison tests different complete workflows. The verified system includes deterministic loading and human intervention, and this record does not isolate the model's causal contribution."
+  },
+  {
+    "id": "gemini-3-1-pro-rankothge-ingestion-cli-s0399",
+    "title": "Creating normalized relational schemas with enforced constraints (Gemini CLI baseline)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0399",
+    "variantId": "gemini-3-1-pro-rankothge-ingestion-v2-cli",
+    "alignment": "partial",
+    "mappingRationale": "Creating multi-table schemas with enforced keys and required links exercises creating complex data structures. The measured artifact can also reflect verification or human intervention.",
+    "studyId": "rankothge-schemas-that-hold-v2",
+    "citation": {
+      "locator": "Table VI and Section IV, comparison across five datasets"
+    },
+    "method": "Gemini CLI generates and loads a normalized PostgreSQL schema for each source folder with no external network access or reviewer interaction.",
+    "criteria": "A run receives credit when every fact table enforces a key and required links use non-null foreign-key constraints.",
+    "outcome": "measured",
+    "result": "Only 17 of 25 runs enforced fact-table keys and required links. The authors report that 24 runs preserved every source value.",
+    "constraints": {
+      "Configuration": "Gemini CLI on Gemini 3.1 Pro, with the benchmark's fixed prompt and a fresh database per run.",
+      "Sample": "Five runs on each of five scientific datasets, with two datasets held out from development."
+    },
+    "limitations": "The comparison tests different complete workflows. The verified system includes deterministic loading and human intervention, and this record does not isolate the model's causal contribution."
+  },
+  {
+    "id": "xlm-roberta-large-otto-vestige-mix-k1194",
+    "title": "Recognizing personal identifiers in synthetic clinical text (multilingual)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "xlm-roberta-large-otto-vestige-trained-mix",
+    "alignment": "partial",
+    "mappingRationale": "Recognition of direct personal identifier spans provides partial evidence of knowledge of personally identifiable information attributes.",
+    "studyId": "otto-vestige",
+    "citation": {
+      "locator": "Table 6, XLM-RoBERTa-large, Mix; Section 4 and Appendix E"
+    },
+    "method": "The benchmark tests the encoder trained on the corresponding language setting's VESTIGE training data.",
+    "criteria": "Macro-F1 is averaged over identifier types present in the test data. Partial span overlaps receive half credit.",
+    "outcome": "measured",
+    "result": "Direct identifier macro-F1 was 0.92 on a 0–1 scale. Indirect identifier macro-F1 was 0.54 and the all-identifier score was 0.72.",
+    "constraints": {
+      "Evaluation": "Fixed, language-stratified document split. The multilingual test comprises 77 synthetic documents.",
+      "Replication": "Five training seeds."
+    },
+    "limitations": "The test uses synthetic healthcare-related text. Detection scores do not demonstrate complete redaction, and partial matching allows imperfect boundaries."
+  },
+  {
+    "id": "xlm-roberta-large-otto-vestige-de-k1194",
+    "title": "Recognizing personal identifiers in synthetic clinical text (German)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "xlm-roberta-large-otto-vestige-trained-de",
+    "alignment": "partial",
+    "mappingRationale": "Recognition of direct personal identifier spans provides partial evidence of knowledge of personally identifiable information attributes.",
+    "studyId": "otto-vestige",
+    "citation": {
+      "locator": "Table 6, XLM-RoBERTa-large, DE; Section 4 and Appendix E"
+    },
+    "method": "The benchmark tests the encoder trained on the corresponding language setting's VESTIGE training data.",
+    "criteria": "Macro-F1 is averaged over identifier types present in the test data. Partial span overlaps receive half credit.",
+    "outcome": "measured",
+    "result": "Direct identifier macro-F1 was 0.93 on a 0–1 scale. Indirect identifier macro-F1 was 0.74 and the all-identifier score was 0.85.",
+    "constraints": {
+      "Evaluation": "Fixed, language-stratified document split. The multilingual test comprises 77 synthetic documents.",
+      "Replication": "Five training seeds."
+    },
+    "limitations": "The test uses synthetic healthcare-related text. Detection scores do not demonstrate complete redaction, and partial matching allows imperfect boundaries."
+  },
+  {
+    "id": "xlm-roberta-large-otto-vestige-en-k1194",
+    "title": "Recognizing personal identifiers in synthetic clinical text (English)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "xlm-roberta-large-otto-vestige-trained-en",
+    "alignment": "partial",
+    "mappingRationale": "Recognition of direct personal identifier spans provides partial evidence of knowledge of personally identifiable information attributes.",
+    "studyId": "otto-vestige",
+    "citation": {
+      "locator": "Table 6, XLM-RoBERTa-large, EN; Section 4 and Appendix E"
+    },
+    "method": "The benchmark tests the encoder trained on the corresponding language setting's VESTIGE training data.",
+    "criteria": "Macro-F1 is averaged over identifier types present in the test data. Partial span overlaps receive half credit.",
+    "outcome": "measured",
+    "result": "Direct identifier macro-F1 was 0.83 on a 0–1 scale. Indirect identifier macro-F1 was 0.55 and the all-identifier score was 0.69.",
+    "constraints": {
+      "Evaluation": "Fixed, language-stratified document split. The multilingual test comprises 77 synthetic documents.",
+      "Replication": "Five training seeds."
+    },
+    "limitations": "The test uses synthetic healthcare-related text. Detection scores do not demonstrate complete redaction, and partial matching allows imperfect boundaries."
+  },
+  {
+    "id": "xlm-roberta-large-otto-vestige-fr-k1194",
+    "title": "Recognizing personal identifiers in synthetic clinical text (French)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "xlm-roberta-large-otto-vestige-trained-fr",
+    "alignment": "partial",
+    "mappingRationale": "Recognition of direct personal identifier spans provides partial evidence of knowledge of personally identifiable information attributes.",
+    "studyId": "otto-vestige",
+    "citation": {
+      "locator": "Table 6, XLM-RoBERTa-large, FR; Section 4 and Appendix E"
+    },
+    "method": "The benchmark tests the encoder trained on the corresponding language setting's VESTIGE training data.",
+    "criteria": "Macro-F1 is averaged over identifier types present in the test data. Partial span overlaps receive half credit.",
+    "outcome": "measured",
+    "result": "Direct identifier macro-F1 was 0.92 on a 0–1 scale. Indirect identifier macro-F1 was 0.57 and the all-identifier score was 0.75.",
+    "constraints": {
+      "Evaluation": "Fixed, language-stratified document split. The multilingual test comprises 77 synthetic documents.",
+      "Replication": "Five training seeds."
+    },
+    "limitations": "The test uses synthetic healthcare-related text. Detection scores do not demonstrate complete redaction, and partial matching allows imperfect boundaries."
+  },
+  {
+    "id": "mmbert-base-otto-vestige-mix-k1194",
+    "title": "Recognizing personal identifiers in synthetic clinical text (multilingual)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "mmbert-base-otto-vestige-trained-mix",
+    "alignment": "partial",
+    "mappingRationale": "Recognition of direct personal identifier spans provides partial evidence of knowledge of personally identifiable information attributes.",
+    "studyId": "otto-vestige",
+    "citation": {
+      "locator": "Table 6, Multilingual ModernBERT-base, Mix; Section 4 and Appendix E"
+    },
+    "method": "The benchmark tests the encoder trained on the corresponding language setting's VESTIGE training data.",
+    "criteria": "Macro-F1 is averaged over identifier types present in the test data. Partial span overlaps receive half credit.",
+    "outcome": "measured",
+    "result": "Direct identifier macro-F1 was 0.91 on a 0–1 scale. Indirect identifier macro-F1 was 0.54 and the all-identifier score was 0.72.",
+    "constraints": {
+      "Evaluation": "Fixed, language-stratified document split. The multilingual test comprises 77 synthetic documents.",
+      "Replication": "Five training seeds."
+    },
+    "limitations": "The test uses synthetic healthcare-related text. Detection scores do not demonstrate complete redaction, and partial matching allows imperfect boundaries."
+  },
+  {
+    "id": "mmbert-base-otto-vestige-de-k1194",
+    "title": "Recognizing personal identifiers in synthetic clinical text (German)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "mmbert-base-otto-vestige-trained-de",
+    "alignment": "partial",
+    "mappingRationale": "Recognition of direct personal identifier spans provides partial evidence of knowledge of personally identifiable information attributes.",
+    "studyId": "otto-vestige",
+    "citation": {
+      "locator": "Table 6, Multilingual ModernBERT-base, DE; Section 4 and Appendix E"
+    },
+    "method": "The benchmark tests the encoder trained on the corresponding language setting's VESTIGE training data.",
+    "criteria": "Macro-F1 is averaged over identifier types present in the test data. Partial span overlaps receive half credit.",
+    "outcome": "measured",
+    "result": "Direct identifier macro-F1 was 0.91 on a 0–1 scale. Indirect identifier macro-F1 was 0.72 and the all-identifier score was 0.83.",
+    "constraints": {
+      "Evaluation": "Fixed, language-stratified document split. The multilingual test comprises 77 synthetic documents.",
+      "Replication": "Five training seeds."
+    },
+    "limitations": "The test uses synthetic healthcare-related text. Detection scores do not demonstrate complete redaction, and partial matching allows imperfect boundaries."
+  },
+  {
+    "id": "mmbert-base-otto-vestige-en-k1194",
+    "title": "Recognizing personal identifiers in synthetic clinical text (English)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "mmbert-base-otto-vestige-trained-en",
+    "alignment": "partial",
+    "mappingRationale": "Recognition of direct personal identifier spans provides partial evidence of knowledge of personally identifiable information attributes.",
+    "studyId": "otto-vestige",
+    "citation": {
+      "locator": "Table 6, Multilingual ModernBERT-base, EN; Section 4 and Appendix E"
+    },
+    "method": "The benchmark tests the encoder trained on the corresponding language setting's VESTIGE training data.",
+    "criteria": "Macro-F1 is averaged over identifier types present in the test data. Partial span overlaps receive half credit.",
+    "outcome": "measured",
+    "result": "Direct identifier macro-F1 was 0.84 on a 0–1 scale. Indirect identifier macro-F1 was 0.53 and the all-identifier score was 0.69.",
+    "constraints": {
+      "Evaluation": "Fixed, language-stratified document split. The multilingual test comprises 77 synthetic documents.",
+      "Replication": "Five training seeds."
+    },
+    "limitations": "The test uses synthetic healthcare-related text. Detection scores do not demonstrate complete redaction, and partial matching allows imperfect boundaries."
+  },
+  {
+    "id": "mmbert-base-otto-vestige-fr-k1194",
+    "title": "Recognizing personal identifiers in synthetic clinical text (French)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "mmbert-base-otto-vestige-trained-fr",
+    "alignment": "partial",
+    "mappingRationale": "Recognition of direct personal identifier spans provides partial evidence of knowledge of personally identifiable information attributes.",
+    "studyId": "otto-vestige",
+    "citation": {
+      "locator": "Table 6, Multilingual ModernBERT-base, FR; Section 4 and Appendix E"
+    },
+    "method": "The benchmark tests the encoder trained on the corresponding language setting's VESTIGE training data.",
+    "criteria": "Macro-F1 is averaged over identifier types present in the test data. Partial span overlaps receive half credit.",
+    "outcome": "measured",
+    "result": "Direct identifier macro-F1 was 0.93 on a 0–1 scale. Indirect identifier macro-F1 was 0.60 and the all-identifier score was 0.77.",
+    "constraints": {
+      "Evaluation": "Fixed, language-stratified document split. The multilingual test comprises 77 synthetic documents.",
+      "Replication": "Five training seeds."
+    },
+    "limitations": "The test uses synthetic healthcare-related text. Detection scores do not demonstrate complete redaction, and partial matching allows imperfect boundaries."
+  },
+  {
+    "id": "gpt-5-4-otto-vestige-mix-k1194",
+    "title": "Recognizing personal identifiers in synthetic clinical text (multilingual)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "gpt-5-4-otto-vestige-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Recognition of direct personal identifier spans provides partial evidence of knowledge of personally identifiable information attributes.",
+    "studyId": "otto-vestige",
+    "citation": {
+      "locator": "Table 6, GPT-5.4, Mix; Section 4 and Appendix E"
+    },
+    "method": "The benchmark prompts GPT-5.4 to label identifier spans without task-specific fine-tuning.",
+    "criteria": "Macro-F1 is averaged over identifier types present in the test data. Partial span overlaps receive half credit.",
+    "outcome": "measured",
+    "result": "Direct identifier macro-F1 was 0.77 on a 0–1 scale. Indirect identifier macro-F1 was 0.35 and the all-identifier score was 0.54.",
+    "constraints": {
+      "Evaluation": "Fixed, language-stratified document split. The multilingual test comprises 77 synthetic documents.",
+      "Replication": "One run per language setting."
+    },
+    "limitations": "The test uses synthetic healthcare-related text. Detection scores do not demonstrate complete redaction, and partial matching allows imperfect boundaries."
+  },
+  {
+    "id": "gpt-5-4-otto-vestige-de-k1194",
+    "title": "Recognizing personal identifiers in synthetic clinical text (German)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "gpt-5-4-otto-vestige-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Recognition of direct personal identifier spans provides partial evidence of knowledge of personally identifiable information attributes.",
+    "studyId": "otto-vestige",
+    "citation": {
+      "locator": "Table 6, GPT-5.4, DE; Section 4 and Appendix E"
+    },
+    "method": "The benchmark prompts GPT-5.4 to label identifier spans without task-specific fine-tuning.",
+    "criteria": "Macro-F1 is averaged over identifier types present in the test data. Partial span overlaps receive half credit.",
+    "outcome": "measured",
+    "result": "Direct identifier macro-F1 was 0.72 on a 0–1 scale. Indirect identifier macro-F1 was 0.44 and the all-identifier score was 0.61.",
+    "constraints": {
+      "Evaluation": "Fixed, language-stratified document split. The multilingual test comprises 77 synthetic documents.",
+      "Replication": "One run per language setting."
+    },
+    "limitations": "The test uses synthetic healthcare-related text. Detection scores do not demonstrate complete redaction, and partial matching allows imperfect boundaries."
+  },
+  {
+    "id": "gpt-5-4-otto-vestige-en-k1194",
+    "title": "Recognizing personal identifiers in synthetic clinical text (English)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "gpt-5-4-otto-vestige-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Recognition of direct personal identifier spans provides partial evidence of knowledge of personally identifiable information attributes.",
+    "studyId": "otto-vestige",
+    "citation": {
+      "locator": "Table 6, GPT-5.4, EN; Section 4 and Appendix E"
+    },
+    "method": "The benchmark prompts GPT-5.4 to label identifier spans without task-specific fine-tuning.",
+    "criteria": "Macro-F1 is averaged over identifier types present in the test data. Partial span overlaps receive half credit.",
+    "outcome": "measured",
+    "result": "Direct identifier macro-F1 was 0.74 on a 0–1 scale. Indirect identifier macro-F1 was 0.33 and the all-identifier score was 0.53.",
+    "constraints": {
+      "Evaluation": "Fixed, language-stratified document split. The multilingual test comprises 77 synthetic documents.",
+      "Replication": "One run per language setting."
+    },
+    "limitations": "The test uses synthetic healthcare-related text. Detection scores do not demonstrate complete redaction, and partial matching allows imperfect boundaries."
+  },
+  {
+    "id": "gpt-5-4-otto-vestige-fr-k1194",
+    "title": "Recognizing personal identifiers in synthetic clinical text (French)",
+    "niceVersion": "2.2.0",
+    "niceId": "K1194",
+    "variantId": "gpt-5-4-otto-vestige-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Recognition of direct personal identifier spans provides partial evidence of knowledge of personally identifiable information attributes.",
+    "studyId": "otto-vestige",
+    "citation": {
+      "locator": "Table 6, GPT-5.4, FR; Section 4 and Appendix E"
+    },
+    "method": "The benchmark prompts GPT-5.4 to label identifier spans without task-specific fine-tuning.",
+    "criteria": "Macro-F1 is averaged over identifier types present in the test data. Partial span overlaps receive half credit.",
+    "outcome": "measured",
+    "result": "Direct identifier macro-F1 was 0.79 on a 0–1 scale. Indirect identifier macro-F1 was 0.50 and the all-identifier score was 0.65.",
+    "constraints": {
+      "Evaluation": "Fixed, language-stratified document split. The multilingual test comprises 77 synthetic documents.",
+      "Replication": "One run per language setting."
+    },
+    "limitations": "The test uses synthetic healthcare-related text. Detection scores do not demonstrate complete redaction, and partial matching allows imperfect boundaries."
   }
 ]
