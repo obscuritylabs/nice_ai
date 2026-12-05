@@ -29362,5 +29362,115 @@
       "Configuration": "The experiment used Claude Opus 4.6 as judge and limited each tool-enabled run to eight tool calls. Exact checkpoint and serving precision are undisclosed."
     },
     "limitations": "The expert rating measures preference for the guardrail judgments. The study used one expert per domain, no inter-rater reliability estimate, and scenarios authored alongside the policy. The Spanish runs retrieved no Spanish-language documents."
+  },
+  {
+    "id": "kimi-k2-6-olufon-cyber-risk-register-extraction-t1207",
+    "title": "Kimi K2.6 extracts incident and audit evidence for a risk register",
+    "niceVersion": "2.2.0",
+    "niceId": "T1207",
+    "variantId": "kimi-k2-6-olufon-cyber-risk-register-extraction",
+    "alignment": "partial",
+    "mappingRationale": "Extracting source-grounded observations from existing incident documents exercises collection of documentary incident evidence.",
+    "studyId": "olufon-cyber-risk-register-extraction",
+    "citation": {
+      "locator": "Sections 3.2, 4.1, and 4.3, Tables 4 and 6, Kimi K2.6"
+    },
+    "method": "The model extracted structured events from incident narratives, audit findings, scan reports, and telemetry. The authors matched outputs to annotated references.",
+    "criteria": "Count recovered references and require agreement with the reference event type. Also count unmatched output events and completeness of annotated resource fields.",
+    "outcome": "measured",
+    "result": "Event types were correct for 76 of 99 references. Identifier-bearing event recovery was 92 of 92. The model produced 12 unmatched events and completed resource fields for 10 of 22 laboratory references.",
+    "constraints": {
+      "Configuration": "Cloudflare Workers AI with thinking disabled, temperature 0, top-p 1, and seed 0. The serving revision and precision are undisclosed.",
+      "Corpus": "56 documents and 99 annotated events across four document classes."
+    },
+    "limitations": "The small mixed corpus includes constructed documents and selected telemetry. Event-type counts depend on the study's annotation rules."
+  },
+  {
+    "id": "kimi-k2-6-olufon-cyber-risk-register-grouping-s0900",
+    "title": "Kimi K2.6 supplies structured records for cross-document grouping",
+    "niceVersion": "2.2.0",
+    "niceId": "S0900",
+    "variantId": "kimi-k2-6-olufon-cyber-risk-register-extraction",
+    "alignment": "partial",
+    "mappingRationale": "Grouping related security observations from different sources exercises one part of multisource analysis. The grouping rules were deterministic and depended on model-extracted fields.",
+    "studyId": "olufon-cyber-risk-register-extraction",
+    "citation": {
+      "locator": "Sections 3.3, 4.2–4.3, and 5, Table 7, Kimi K2.6"
+    },
+    "method": "Fixed storage, deduplication, and grouping rules processed both model outputs and the complete hand-annotated references.",
+    "criteria": "Measure pairwise precision and recall of cross-document links against the results of applying the same grouping rules to the reference events.",
+    "outcome": "measured",
+    "result": "Cross-document pair precision was 0.868 and recall was 0.913. The workflow recovered 210 of 230 expected pairs and added 32 extra pairs.",
+    "constraints": {
+      "Configuration": "Cloudflare Workers AI with thinking disabled, temperature 0, top-p 1, and seed 0. The serving revision and precision are undisclosed.",
+      "Corpus": "56 documents and 99 annotated events across four document classes."
+    },
+    "limitations": "The reference groups come from the same deterministic rules. Group agreement does not establish that the rules identify meaningful risks in practice."
+  },
+  {
+    "id": "glm-5-2-olufon-cyber-risk-register-extraction-t1207",
+    "title": "GLM-5.2 extracts incident and audit evidence for a risk register",
+    "niceVersion": "2.2.0",
+    "niceId": "T1207",
+    "variantId": "glm-5-2-olufon-cyber-risk-register-extraction",
+    "alignment": "partial",
+    "mappingRationale": "Extracting source-grounded observations from existing incident documents exercises collection of documentary incident evidence.",
+    "studyId": "olufon-cyber-risk-register-extraction",
+    "citation": {
+      "locator": "Sections 3.2, 4.1, and 4.3, Tables 4 and 6, GLM-5.2"
+    },
+    "method": "The model extracted structured events from incident narratives, audit findings, scan reports, and telemetry. The authors matched outputs to annotated references.",
+    "criteria": "Count recovered references and require agreement with the reference event type. Also count unmatched output events and completeness of annotated resource fields.",
+    "outcome": "measured",
+    "result": "Event types were correct for 89 of 99 references. Identifier-bearing event recovery was 92 of 92. The model produced 2 unmatched events and completed resource fields for 13 of 22 laboratory references.",
+    "constraints": {
+      "Configuration": "Cloudflare Workers AI with thinking disabled, temperature 0, top-p 1, and seed 0. The serving revision and precision are undisclosed.",
+      "Corpus": "56 documents and 99 annotated events across four document classes."
+    },
+    "limitations": "The small mixed corpus includes constructed documents and selected telemetry. Event-type counts depend on the study's annotation rules."
+  },
+  {
+    "id": "glm-5-2-olufon-cyber-risk-register-grouping-s0900",
+    "title": "GLM-5.2 supplies structured records for cross-document grouping",
+    "niceVersion": "2.2.0",
+    "niceId": "S0900",
+    "variantId": "glm-5-2-olufon-cyber-risk-register-extraction",
+    "alignment": "partial",
+    "mappingRationale": "Grouping related security observations from different sources exercises one part of multisource analysis. The grouping rules were deterministic and depended on model-extracted fields.",
+    "studyId": "olufon-cyber-risk-register-extraction",
+    "citation": {
+      "locator": "Sections 3.3, 4.2–4.3, and 5, Table 7, GLM-5.2"
+    },
+    "method": "Fixed storage, deduplication, and grouping rules processed both model outputs and the complete hand-annotated references.",
+    "criteria": "Measure pairwise precision and recall of cross-document links against the results of applying the same grouping rules to the reference events.",
+    "outcome": "measured",
+    "result": "Cross-document pair precision was 0.924 and recall was 1.000. The workflow recovered 230 of 230 expected pairs and added 19 extra pairs.",
+    "constraints": {
+      "Configuration": "Cloudflare Workers AI with thinking disabled, temperature 0, top-p 1, and seed 0. The serving revision and precision are undisclosed.",
+      "Corpus": "56 documents and 99 annotated events across four document classes."
+    },
+    "limitations": "The reference groups come from the same deterministic rules. Group agreement does not establish that the rules identify meaningful risks in practice."
+  },
+  {
+    "id": "kimi-k2-6-olufon-cyber-risk-register-telemetry-s0866",
+    "title": "Kimi K2.6 classifies and extracts fields from endpoint telemetry",
+    "niceVersion": "2.2.0",
+    "niceId": "S0866",
+    "variantId": "kimi-k2-6-olufon-cyber-risk-register-extraction",
+    "alignment": "partial",
+    "mappingRationale": "Extracting structured event information from endpoint records exercises log file analysis.",
+    "studyId": "olufon-cyber-risk-register-extraction",
+    "citation": {
+      "locator": "Sections 3.1–3.2 and 4.1, Tables 4 and 6, telemetry slices"
+    },
+    "method": "The model extracted structured events from 12 endpoint telemetry slices, which the authors paired with reference events by normalized identifiers.",
+    "criteria": "Score event type and severity against the reference fields and assess time within one UTC minute.",
+    "outcome": "measured",
+    "result": "Event type was correct for 7 of 24 events. Severity and explicit time were correct for all 24 events, and all 24 identifier-bearing references were matched.",
+    "constraints": {
+      "Configuration": "Cloudflare Workers AI with thinking disabled, temperature 0, top-p 1, and seed 0. The serving revision and precision are undisclosed.",
+      "Corpus": "12 selected Windows endpoint telemetry slices containing 24 reference events."
+    },
+    "limitations": "The evaluation measures agreement with specified labels in selected telemetry. It does not assess incident decisions using the resulting records."
   }
 ]
