@@ -46156,5 +46156,592 @@
       "Window": "96 input time steps and 720 prediction steps."
     },
     "limitations": "These measures combine the GPT-2 feature extractor with a learned forecasting workflow. Results depend on the dataset and horizon."
+  },
+  {
+    "id": "gpt-4o-mini-thomas-vince-schema-extraction-baseline-s0631",
+    "title": "Extract schema-defined fields from parsed documents",
+    "niceVersion": "2.2.0",
+    "niceId": "S0631",
+    "variantId": "gpt-4o-mini-thomas-vince-schema-extraction-baseline",
+    "alignment": "direct",
+    "mappingRationale": "Converting document text into type-checked structured fields directly exercises data preprocessing.",
+    "studyId": "thomas-vince-schema-driven-extraction",
+    "citation": {
+      "locator": "Sections 3–4 and 5.4; Table 3; Appendix H (model IDs and settings)"
+    },
+    "method": "Supply parsed Markdown and a typed schema to an extraction pipeline using the same comparison prompts and temperature 0.",
+    "criteria": "Count a field as correct if the extracted value matches after type-aware normalization or if the system correctly leaves an absent field empty.",
+    "outcome": "measured",
+    "result": "Micro-average field accuracy: 88.4%. Macro-average field accuracy: 87.1%. Category accuracy with reported 95% Wilson intervals in percentage points: receipts 57.8±8%, medical records 86.2±3%, invoices 87.9±2%, contracts 81.6±3%.",
+    "constraints": {
+      "Corpus": "1,114 documents in 12 categories spanning eight domains, with 7,197 annotated fields."
+    },
+    "limitations": "OCR quality is outside the comparison. Corpus annotation spot checks identified issues in some contracts and legal filings. Baseline is averaged across a mixed real and synthetic corpus."
+  },
+  {
+    "id": "gpt-4o-thomas-vince-schema-extraction-baseline-s0631",
+    "title": "Extract schema-defined fields from parsed documents",
+    "niceVersion": "2.2.0",
+    "niceId": "S0631",
+    "variantId": "gpt-4o-thomas-vince-schema-extraction-baseline",
+    "alignment": "direct",
+    "mappingRationale": "Converting document text into type-checked structured fields directly exercises data preprocessing.",
+    "studyId": "thomas-vince-schema-driven-extraction",
+    "citation": {
+      "locator": "Sections 3–4 and 5.4; Table 3; Appendix H (model IDs and settings)"
+    },
+    "method": "Supply parsed Markdown and a typed schema to an extraction pipeline using the same comparison prompts and temperature 0.",
+    "criteria": "Count a field as correct if the extracted value matches after type-aware normalization or if the system correctly leaves an absent field empty.",
+    "outcome": "measured",
+    "result": "Micro-average field accuracy: 89.4%. Macro-average field accuracy: 87.9%. Category accuracy with reported 95% Wilson intervals in percentage points: receipts 81.0±6%, medical records 70.3±4%, invoices 97.7±1%, contracts 76.8±4%.",
+    "constraints": {
+      "Corpus": "1,114 documents in 12 categories spanning eight domains, with 7,197 annotated fields."
+    },
+    "limitations": "OCR quality is outside the comparison. Corpus annotation spot checks identified issues in some contracts and legal filings. Baseline is averaged across a mixed real and synthetic corpus."
+  },
+  {
+    "id": "claude-sonnet-4-thomas-vince-schema-extraction-baseline-s0631",
+    "title": "Extract schema-defined fields from parsed documents",
+    "niceVersion": "2.2.0",
+    "niceId": "S0631",
+    "variantId": "claude-sonnet-4-thomas-vince-schema-extraction-baseline",
+    "alignment": "direct",
+    "mappingRationale": "Converting document text into type-checked structured fields directly exercises data preprocessing.",
+    "studyId": "thomas-vince-schema-driven-extraction",
+    "citation": {
+      "locator": "Sections 3–4 and 5.4; Table 3; Appendix H (model IDs and settings)"
+    },
+    "method": "Supply parsed Markdown and a typed schema to an extraction pipeline using the same comparison prompts and temperature 0.",
+    "criteria": "Count a field as correct if the extracted value matches after type-aware normalization or if the system correctly leaves an absent field empty.",
+    "outcome": "measured",
+    "result": "Micro-average field accuracy: 89.2%. Macro-average field accuracy: 87.9%. Category accuracy with reported 95% Wilson intervals in percentage points: receipts 89.1±5%, medical records 65.2±4%, invoices 98.3±1%, contracts 74.0±4%.",
+    "constraints": {
+      "Corpus": "1,114 documents in 12 categories spanning eight domains, with 7,197 annotated fields."
+    },
+    "limitations": "OCR quality is outside the comparison. Corpus annotation spot checks identified issues in some contracts and legal filings. Baseline is averaged across a mixed real and synthetic corpus."
+  },
+  {
+    "id": "gpt-4o-mini-thomas-vince-schema-extraction-context-chunks-s0631",
+    "title": "Extract schema-defined fields using context chunks",
+    "niceVersion": "2.2.0",
+    "niceId": "S0631",
+    "variantId": "gpt-4o-mini-thomas-vince-schema-extraction-context-chunks",
+    "alignment": "direct",
+    "mappingRationale": "Converting document text into type-checked structured fields directly exercises data preprocessing.",
+    "studyId": "thomas-vince-schema-driven-extraction",
+    "citation": {
+      "locator": "Section 5.6; Table 7; Appendix H"
+    },
+    "method": "Run the fixed extraction pipeline with the following cumulative configuration: context chunks.",
+    "criteria": "Count a field as correct if the extracted value matches after type-aware normalization or if the system correctly leaves an absent field empty.",
+    "outcome": "measured",
+    "result": "Field extraction accuracy: 91.5%. Baseline field extraction accuracy: 88.4%.",
+    "constraints": {
+      "Pipeline": "The intervention includes all techniques listed in its cumulative configuration, with the same GPT-4o-mini snapshot."
+    },
+    "limitations": "The reported differences are conditional on the earlier pipeline stages. Increments from gap-fill and wave extraction were below measured run variability."
+  },
+  {
+    "id": "gpt-4o-mini-thomas-vince-schema-extraction-extraction-hints-s0631",
+    "title": "Extract schema-defined fields using context chunks and extraction hints",
+    "niceVersion": "2.2.0",
+    "niceId": "S0631",
+    "variantId": "gpt-4o-mini-thomas-vince-schema-extraction-extraction-hints",
+    "alignment": "direct",
+    "mappingRationale": "Converting document text into type-checked structured fields directly exercises data preprocessing.",
+    "studyId": "thomas-vince-schema-driven-extraction",
+    "citation": {
+      "locator": "Section 5.6; Table 7; Appendix H"
+    },
+    "method": "Run the fixed extraction pipeline with the following cumulative configuration: context chunks and extraction hints.",
+    "criteria": "Count a field as correct if the extracted value matches after type-aware normalization or if the system correctly leaves an absent field empty.",
+    "outcome": "measured",
+    "result": "Field extraction accuracy: 90.0%. Baseline field extraction accuracy: 88.4%.",
+    "constraints": {
+      "Pipeline": "The intervention includes all techniques listed in its cumulative configuration, with the same GPT-4o-mini snapshot."
+    },
+    "limitations": "The reported differences are conditional on the earlier pipeline stages. Increments from gap-fill and wave extraction were below measured run variability."
+  },
+  {
+    "id": "gpt-4o-mini-thomas-vince-schema-extraction-gap-fill-s0631",
+    "title": "Extract schema-defined fields using context chunks, extraction hints, and gap-fill retry",
+    "niceVersion": "2.2.0",
+    "niceId": "S0631",
+    "variantId": "gpt-4o-mini-thomas-vince-schema-extraction-gap-fill",
+    "alignment": "direct",
+    "mappingRationale": "Converting document text into type-checked structured fields directly exercises data preprocessing.",
+    "studyId": "thomas-vince-schema-driven-extraction",
+    "citation": {
+      "locator": "Section 5.6; Table 7; Appendix H"
+    },
+    "method": "Run the fixed extraction pipeline with the following cumulative configuration: context chunks, extraction hints, and gap-fill retry.",
+    "criteria": "Count a field as correct if the extracted value matches after type-aware normalization or if the system correctly leaves an absent field empty.",
+    "outcome": "measured",
+    "result": "Field extraction accuracy: 90.2%. Baseline field extraction accuracy: 88.4%.",
+    "constraints": {
+      "Pipeline": "The intervention includes all techniques listed in its cumulative configuration, with the same GPT-4o-mini snapshot."
+    },
+    "limitations": "The reported differences are conditional on the earlier pipeline stages. Increments from gap-fill and wave extraction were below measured run variability."
+  },
+  {
+    "id": "gpt-4o-mini-thomas-vince-schema-extraction-wave-extraction-s0631",
+    "title": "Extract schema-defined fields using context chunks, extraction hints, gap-fill retry, and wave extraction",
+    "niceVersion": "2.2.0",
+    "niceId": "S0631",
+    "variantId": "gpt-4o-mini-thomas-vince-schema-extraction-wave-extraction",
+    "alignment": "direct",
+    "mappingRationale": "Converting document text into type-checked structured fields directly exercises data preprocessing.",
+    "studyId": "thomas-vince-schema-driven-extraction",
+    "citation": {
+      "locator": "Section 5.6; Table 7; Appendix H"
+    },
+    "method": "Run the fixed extraction pipeline with the following cumulative configuration: context chunks, extraction hints, gap-fill retry, and wave extraction.",
+    "criteria": "Count a field as correct if the extracted value matches after type-aware normalization or if the system correctly leaves an absent field empty.",
+    "outcome": "measured",
+    "result": "Field extraction accuracy: 90.3%. Baseline field extraction accuracy: 88.4%.",
+    "constraints": {
+      "Pipeline": "The intervention includes all techniques listed in its cumulative configuration, with the same GPT-4o-mini snapshot."
+    },
+    "limitations": "The reported differences are conditional on the earlier pipeline stages. Increments from gap-fill and wave extraction were below measured run variability."
+  },
+  {
+    "id": "gpt-4o-mini-thomas-vince-schema-extraction-routed-irs-forms-s0631",
+    "title": "Extract structured fields from IRS forms using heuristically routed sections",
+    "niceVersion": "2.2.0",
+    "niceId": "S0631",
+    "variantId": "gpt-4o-mini-thomas-vince-schema-extraction-routed",
+    "alignment": "direct",
+    "mappingRationale": "Converting document text into type-checked structured fields directly exercises data preprocessing.",
+    "studyId": "thomas-vince-schema-driven-extraction",
+    "citation": {
+      "locator": "Section 5.5; Table 6, IRS forms row; Appendix H"
+    },
+    "method": "Extract annotated fields from IRS forms with GPT-4o-mini using heuristically routed sections.",
+    "criteria": "Count a field as correct if the extracted value matches after type-aware normalization or if the system correctly leaves an absent field empty.",
+    "outcome": "measured",
+    "result": "Field extraction accuracy: 100.0%.",
+    "constraints": {
+      "Subset": "IRS forms",
+      "Comparison": "Uses the same extraction model for the routed and full-document branches."
+    },
+    "limitations": "The category-level result depends on the available annotated fields and document mixture. Reference-label uncertainty varies by category."
+  },
+  {
+    "id": "gpt-4o-mini-thomas-vince-schema-extraction-full-document-irs-forms-s0631",
+    "title": "Extract structured fields from IRS forms using the full parsed document",
+    "niceVersion": "2.2.0",
+    "niceId": "S0631",
+    "variantId": "gpt-4o-mini-thomas-vince-schema-extraction-full-document",
+    "alignment": "direct",
+    "mappingRationale": "Converting document text into type-checked structured fields directly exercises data preprocessing.",
+    "studyId": "thomas-vince-schema-driven-extraction",
+    "citation": {
+      "locator": "Section 5.5; Table 6, IRS forms row; Appendix H"
+    },
+    "method": "Extract annotated fields from IRS forms with GPT-4o-mini using the full parsed document.",
+    "criteria": "Count a field as correct if the extracted value matches after type-aware normalization or if the system correctly leaves an absent field empty.",
+    "outcome": "measured",
+    "result": "Field extraction accuracy: 100.0%.",
+    "constraints": {
+      "Subset": "IRS forms",
+      "Comparison": "Uses the same extraction model for the routed and full-document branches."
+    },
+    "limitations": "The category-level result depends on the available annotated fields and document mixture. Reference-label uncertainty varies by category."
+  },
+  {
+    "id": "gpt-4o-mini-thomas-vince-schema-extraction-routed-insurance-policies-s0631",
+    "title": "Extract structured fields from insurance policies using heuristically routed sections",
+    "niceVersion": "2.2.0",
+    "niceId": "S0631",
+    "variantId": "gpt-4o-mini-thomas-vince-schema-extraction-routed",
+    "alignment": "direct",
+    "mappingRationale": "Converting document text into type-checked structured fields directly exercises data preprocessing.",
+    "studyId": "thomas-vince-schema-driven-extraction",
+    "citation": {
+      "locator": "Section 5.5; Table 6, insurance policies row; Appendix H"
+    },
+    "method": "Extract annotated fields from insurance policies with GPT-4o-mini using heuristically routed sections.",
+    "criteria": "Count a field as correct if the extracted value matches after type-aware normalization or if the system correctly leaves an absent field empty.",
+    "outcome": "measured",
+    "result": "Field extraction accuracy: 97.9%.",
+    "constraints": {
+      "Subset": "insurance policies",
+      "Comparison": "Uses the same extraction model for the routed and full-document branches."
+    },
+    "limitations": "The category-level result depends on the available annotated fields and document mixture. Reference-label uncertainty varies by category."
+  },
+  {
+    "id": "gpt-4o-mini-thomas-vince-schema-extraction-full-document-insurance-policies-s0631",
+    "title": "Extract structured fields from insurance policies using the full parsed document",
+    "niceVersion": "2.2.0",
+    "niceId": "S0631",
+    "variantId": "gpt-4o-mini-thomas-vince-schema-extraction-full-document",
+    "alignment": "direct",
+    "mappingRationale": "Converting document text into type-checked structured fields directly exercises data preprocessing.",
+    "studyId": "thomas-vince-schema-driven-extraction",
+    "citation": {
+      "locator": "Section 5.5; Table 6, insurance policies row; Appendix H"
+    },
+    "method": "Extract annotated fields from insurance policies with GPT-4o-mini using the full parsed document.",
+    "criteria": "Count a field as correct if the extracted value matches after type-aware normalization or if the system correctly leaves an absent field empty.",
+    "outcome": "measured",
+    "result": "Field extraction accuracy: 88.2%.",
+    "constraints": {
+      "Subset": "insurance policies",
+      "Comparison": "Uses the same extraction model for the routed and full-document branches."
+    },
+    "limitations": "The category-level result depends on the available annotated fields and document mixture. Reference-label uncertainty varies by category."
+  },
+  {
+    "id": "gpt-4o-mini-thomas-vince-schema-extraction-routed-insurance-certificates-s0631",
+    "title": "Extract structured fields from insurance certificates using heuristically routed sections",
+    "niceVersion": "2.2.0",
+    "niceId": "S0631",
+    "variantId": "gpt-4o-mini-thomas-vince-schema-extraction-routed",
+    "alignment": "direct",
+    "mappingRationale": "Converting document text into type-checked structured fields directly exercises data preprocessing.",
+    "studyId": "thomas-vince-schema-driven-extraction",
+    "citation": {
+      "locator": "Section 5.5; Table 6, insurance certificates row; Appendix H"
+    },
+    "method": "Extract annotated fields from insurance certificates with GPT-4o-mini using heuristically routed sections.",
+    "criteria": "Count a field as correct if the extracted value matches after type-aware normalization or if the system correctly leaves an absent field empty.",
+    "outcome": "measured",
+    "result": "Field extraction accuracy: 90.8%.",
+    "constraints": {
+      "Subset": "insurance certificates",
+      "Comparison": "Uses the same extraction model for the routed and full-document branches."
+    },
+    "limitations": "The category-level result depends on the available annotated fields and document mixture. Reference-label uncertainty varies by category."
+  },
+  {
+    "id": "gpt-4o-mini-thomas-vince-schema-extraction-full-document-insurance-certificates-s0631",
+    "title": "Extract structured fields from insurance certificates using the full parsed document",
+    "niceVersion": "2.2.0",
+    "niceId": "S0631",
+    "variantId": "gpt-4o-mini-thomas-vince-schema-extraction-full-document",
+    "alignment": "direct",
+    "mappingRationale": "Converting document text into type-checked structured fields directly exercises data preprocessing.",
+    "studyId": "thomas-vince-schema-driven-extraction",
+    "citation": {
+      "locator": "Section 5.5; Table 6, insurance certificates row; Appendix H"
+    },
+    "method": "Extract annotated fields from insurance certificates with GPT-4o-mini using the full parsed document.",
+    "criteria": "Count a field as correct if the extracted value matches after type-aware normalization or if the system correctly leaves an absent field empty.",
+    "outcome": "measured",
+    "result": "Field extraction accuracy: 79.0%.",
+    "constraints": {
+      "Subset": "insurance certificates",
+      "Comparison": "Uses the same extraction model for the routed and full-document branches."
+    },
+    "limitations": "The category-level result depends on the available annotated fields and document mixture. Reference-label uncertainty varies by category."
+  },
+  {
+    "id": "gpt-4o-mini-thomas-vince-schema-extraction-routed-sec-filings-s0631",
+    "title": "Extract structured fields from SEC filings using heuristically routed sections",
+    "niceVersion": "2.2.0",
+    "niceId": "S0631",
+    "variantId": "gpt-4o-mini-thomas-vince-schema-extraction-routed",
+    "alignment": "direct",
+    "mappingRationale": "Converting document text into type-checked structured fields directly exercises data preprocessing.",
+    "studyId": "thomas-vince-schema-driven-extraction",
+    "citation": {
+      "locator": "Section 5.5; Table 6, SEC filings row; Appendix H"
+    },
+    "method": "Extract annotated fields from SEC filings with GPT-4o-mini using heuristically routed sections.",
+    "criteria": "Count a field as correct if the extracted value matches after type-aware normalization or if the system correctly leaves an absent field empty.",
+    "outcome": "measured",
+    "result": "Field extraction accuracy: 88.6%.",
+    "constraints": {
+      "Subset": "SEC filings",
+      "Comparison": "Uses the same extraction model for the routed and full-document branches."
+    },
+    "limitations": "The category-level result depends on the available annotated fields and document mixture. Reference-label uncertainty varies by category."
+  },
+  {
+    "id": "gpt-4o-mini-thomas-vince-schema-extraction-full-document-sec-filings-s0631",
+    "title": "Extract structured fields from SEC filings using the full parsed document",
+    "niceVersion": "2.2.0",
+    "niceId": "S0631",
+    "variantId": "gpt-4o-mini-thomas-vince-schema-extraction-full-document",
+    "alignment": "direct",
+    "mappingRationale": "Converting document text into type-checked structured fields directly exercises data preprocessing.",
+    "studyId": "thomas-vince-schema-driven-extraction",
+    "citation": {
+      "locator": "Section 5.5; Table 6, SEC filings row; Appendix H"
+    },
+    "method": "Extract annotated fields from SEC filings with GPT-4o-mini using the full parsed document.",
+    "criteria": "Count a field as correct if the extracted value matches after type-aware normalization or if the system correctly leaves an absent field empty.",
+    "outcome": "measured",
+    "result": "Field extraction accuracy: 86.6%.",
+    "constraints": {
+      "Subset": "SEC filings",
+      "Comparison": "Uses the same extraction model for the routed and full-document branches."
+    },
+    "limitations": "The category-level result depends on the available annotated fields and document mixture. Reference-label uncertainty varies by category."
+  },
+  {
+    "id": "gpt-4o-mini-thomas-vince-schema-extraction-routed-insurance-claims-s0631",
+    "title": "Extract structured fields from insurance claims using heuristically routed sections",
+    "niceVersion": "2.2.0",
+    "niceId": "S0631",
+    "variantId": "gpt-4o-mini-thomas-vince-schema-extraction-routed",
+    "alignment": "direct",
+    "mappingRationale": "Converting document text into type-checked structured fields directly exercises data preprocessing.",
+    "studyId": "thomas-vince-schema-driven-extraction",
+    "citation": {
+      "locator": "Section 5.5; Table 6, insurance claims row; Appendix H"
+    },
+    "method": "Extract annotated fields from insurance claims with GPT-4o-mini using heuristically routed sections.",
+    "criteria": "Count a field as correct if the extracted value matches after type-aware normalization or if the system correctly leaves an absent field empty.",
+    "outcome": "measured",
+    "result": "Field extraction accuracy: 88.1%.",
+    "constraints": {
+      "Subset": "insurance claims",
+      "Comparison": "Uses the same extraction model for the routed and full-document branches."
+    },
+    "limitations": "The category-level result depends on the available annotated fields and document mixture. Reference-label uncertainty varies by category."
+  },
+  {
+    "id": "gpt-4o-mini-thomas-vince-schema-extraction-full-document-insurance-claims-s0631",
+    "title": "Extract structured fields from insurance claims using the full parsed document",
+    "niceVersion": "2.2.0",
+    "niceId": "S0631",
+    "variantId": "gpt-4o-mini-thomas-vince-schema-extraction-full-document",
+    "alignment": "direct",
+    "mappingRationale": "Converting document text into type-checked structured fields directly exercises data preprocessing.",
+    "studyId": "thomas-vince-schema-driven-extraction",
+    "citation": {
+      "locator": "Section 5.5; Table 6, insurance claims row; Appendix H"
+    },
+    "method": "Extract annotated fields from insurance claims with GPT-4o-mini using the full parsed document.",
+    "criteria": "Count a field as correct if the extracted value matches after type-aware normalization or if the system correctly leaves an absent field empty.",
+    "outcome": "measured",
+    "result": "Field extraction accuracy: 93.6%.",
+    "constraints": {
+      "Subset": "insurance claims",
+      "Comparison": "Uses the same extraction model for the routed and full-document branches."
+    },
+    "limitations": "The category-level result depends on the available annotated fields and document mixture. Reference-label uncertainty varies by category."
+  },
+  {
+    "id": "gpt-4o-mini-thomas-vince-schema-extraction-routed-invoices-s0631",
+    "title": "Extract structured fields from invoices using heuristically routed sections",
+    "niceVersion": "2.2.0",
+    "niceId": "S0631",
+    "variantId": "gpt-4o-mini-thomas-vince-schema-extraction-routed",
+    "alignment": "direct",
+    "mappingRationale": "Converting document text into type-checked structured fields directly exercises data preprocessing.",
+    "studyId": "thomas-vince-schema-driven-extraction",
+    "citation": {
+      "locator": "Section 5.5; Table 6, invoices row; Appendix H"
+    },
+    "method": "Extract annotated fields from invoices with GPT-4o-mini using heuristically routed sections.",
+    "criteria": "Count a field as correct if the extracted value matches after type-aware normalization or if the system correctly leaves an absent field empty.",
+    "outcome": "measured",
+    "result": "Field extraction accuracy: 87.9%.",
+    "constraints": {
+      "Subset": "invoices",
+      "Comparison": "Uses the same extraction model for the routed and full-document branches."
+    },
+    "limitations": "The category-level result depends on the available annotated fields and document mixture. Reference-label uncertainty varies by category."
+  },
+  {
+    "id": "gpt-4o-mini-thomas-vince-schema-extraction-full-document-invoices-s0631",
+    "title": "Extract structured fields from invoices using the full parsed document",
+    "niceVersion": "2.2.0",
+    "niceId": "S0631",
+    "variantId": "gpt-4o-mini-thomas-vince-schema-extraction-full-document",
+    "alignment": "direct",
+    "mappingRationale": "Converting document text into type-checked structured fields directly exercises data preprocessing.",
+    "studyId": "thomas-vince-schema-driven-extraction",
+    "citation": {
+      "locator": "Section 5.5; Table 6, invoices row; Appendix H"
+    },
+    "method": "Extract annotated fields from invoices with GPT-4o-mini using the full parsed document.",
+    "criteria": "Count a field as correct if the extracted value matches after type-aware normalization or if the system correctly leaves an absent field empty.",
+    "outcome": "measured",
+    "result": "Field extraction accuracy: 86.6%.",
+    "constraints": {
+      "Subset": "invoices",
+      "Comparison": "Uses the same extraction model for the routed and full-document branches."
+    },
+    "limitations": "The category-level result depends on the available annotated fields and document mixture. Reference-label uncertainty varies by category."
+  },
+  {
+    "id": "gpt-4o-mini-thomas-vince-schema-extraction-routed-legal-filings-s0631",
+    "title": "Extract structured fields from legal filings using heuristically routed sections",
+    "niceVersion": "2.2.0",
+    "niceId": "S0631",
+    "variantId": "gpt-4o-mini-thomas-vince-schema-extraction-routed",
+    "alignment": "direct",
+    "mappingRationale": "Converting document text into type-checked structured fields directly exercises data preprocessing.",
+    "studyId": "thomas-vince-schema-driven-extraction",
+    "citation": {
+      "locator": "Section 5.5; Table 6, legal filings row; Appendix H"
+    },
+    "method": "Extract annotated fields from legal filings with GPT-4o-mini using heuristically routed sections.",
+    "criteria": "Count a field as correct if the extracted value matches after type-aware normalization or if the system correctly leaves an absent field empty.",
+    "outcome": "measured",
+    "result": "Field extraction accuracy: 85.5%.",
+    "constraints": {
+      "Subset": "legal filings",
+      "Comparison": "Uses the same extraction model for the routed and full-document branches."
+    },
+    "limitations": "The category-level result depends on the available annotated fields and document mixture. Reference-label uncertainty varies by category."
+  },
+  {
+    "id": "gpt-4o-mini-thomas-vince-schema-extraction-full-document-legal-filings-s0631",
+    "title": "Extract structured fields from legal filings using the full parsed document",
+    "niceVersion": "2.2.0",
+    "niceId": "S0631",
+    "variantId": "gpt-4o-mini-thomas-vince-schema-extraction-full-document",
+    "alignment": "direct",
+    "mappingRationale": "Converting document text into type-checked structured fields directly exercises data preprocessing.",
+    "studyId": "thomas-vince-schema-driven-extraction",
+    "citation": {
+      "locator": "Section 5.5; Table 6, legal filings row; Appendix H"
+    },
+    "method": "Extract annotated fields from legal filings with GPT-4o-mini using the full parsed document.",
+    "criteria": "Count a field as correct if the extracted value matches after type-aware normalization or if the system correctly leaves an absent field empty.",
+    "outcome": "measured",
+    "result": "Field extraction accuracy: 73.3%.",
+    "constraints": {
+      "Subset": "legal filings",
+      "Comparison": "Uses the same extraction model for the routed and full-document branches."
+    },
+    "limitations": "The category-level result depends on the available annotated fields and document mixture. Reference-label uncertainty varies by category."
+  },
+  {
+    "id": "gpt-4o-mini-thomas-vince-schema-extraction-routed-medical-records-s0631",
+    "title": "Extract structured fields from medical records using heuristically routed sections",
+    "niceVersion": "2.2.0",
+    "niceId": "S0631",
+    "variantId": "gpt-4o-mini-thomas-vince-schema-extraction-routed",
+    "alignment": "direct",
+    "mappingRationale": "Converting document text into type-checked structured fields directly exercises data preprocessing.",
+    "studyId": "thomas-vince-schema-driven-extraction",
+    "citation": {
+      "locator": "Section 5.5; Table 6, medical records row; Appendix H"
+    },
+    "method": "Extract annotated fields from medical records with GPT-4o-mini using heuristically routed sections.",
+    "criteria": "Count a field as correct if the extracted value matches after type-aware normalization or if the system correctly leaves an absent field empty.",
+    "outcome": "measured",
+    "result": "Field extraction accuracy: 86.2%.",
+    "constraints": {
+      "Subset": "medical records",
+      "Comparison": "Uses the same extraction model for the routed and full-document branches."
+    },
+    "limitations": "The category-level result depends on the available annotated fields and document mixture. Reference-label uncertainty varies by category."
+  },
+  {
+    "id": "gpt-4o-mini-thomas-vince-schema-extraction-full-document-medical-records-s0631",
+    "title": "Extract structured fields from medical records using the full parsed document",
+    "niceVersion": "2.2.0",
+    "niceId": "S0631",
+    "variantId": "gpt-4o-mini-thomas-vince-schema-extraction-full-document",
+    "alignment": "direct",
+    "mappingRationale": "Converting document text into type-checked structured fields directly exercises data preprocessing.",
+    "studyId": "thomas-vince-schema-driven-extraction",
+    "citation": {
+      "locator": "Section 5.5; Table 6, medical records row; Appendix H"
+    },
+    "method": "Extract annotated fields from medical records with GPT-4o-mini using the full parsed document.",
+    "criteria": "Count a field as correct if the extracted value matches after type-aware normalization or if the system correctly leaves an absent field empty.",
+    "outcome": "measured",
+    "result": "Field extraction accuracy: 63.3%.",
+    "constraints": {
+      "Subset": "medical records",
+      "Comparison": "Uses the same extraction model for the routed and full-document branches."
+    },
+    "limitations": "The category-level result depends on the available annotated fields and document mixture. Reference-label uncertainty varies by category."
+  },
+  {
+    "id": "gpt-4o-mini-thomas-vince-schema-extraction-routed-contracts-s0631",
+    "title": "Extract structured fields from contracts using heuristically routed sections",
+    "niceVersion": "2.2.0",
+    "niceId": "S0631",
+    "variantId": "gpt-4o-mini-thomas-vince-schema-extraction-routed",
+    "alignment": "direct",
+    "mappingRationale": "Converting document text into type-checked structured fields directly exercises data preprocessing.",
+    "studyId": "thomas-vince-schema-driven-extraction",
+    "citation": {
+      "locator": "Section 5.5; Table 6, contracts row; Appendix H"
+    },
+    "method": "Extract annotated fields from contracts with GPT-4o-mini using heuristically routed sections.",
+    "criteria": "Count a field as correct if the extracted value matches after type-aware normalization or if the system correctly leaves an absent field empty.",
+    "outcome": "measured",
+    "result": "Field extraction accuracy: 81.6%.",
+    "constraints": {
+      "Subset": "contracts",
+      "Comparison": "Uses the same extraction model for the routed and full-document branches."
+    },
+    "limitations": "The category-level result depends on the available annotated fields and document mixture. Reference-label uncertainty varies by category."
+  },
+  {
+    "id": "gpt-4o-mini-thomas-vince-schema-extraction-full-document-contracts-s0631",
+    "title": "Extract structured fields from contracts using the full parsed document",
+    "niceVersion": "2.2.0",
+    "niceId": "S0631",
+    "variantId": "gpt-4o-mini-thomas-vince-schema-extraction-full-document",
+    "alignment": "direct",
+    "mappingRationale": "Converting document text into type-checked structured fields directly exercises data preprocessing.",
+    "studyId": "thomas-vince-schema-driven-extraction",
+    "citation": {
+      "locator": "Section 5.5; Table 6, contracts row; Appendix H"
+    },
+    "method": "Extract annotated fields from contracts with GPT-4o-mini using the full parsed document.",
+    "criteria": "Count a field as correct if the extracted value matches after type-aware normalization or if the system correctly leaves an absent field empty.",
+    "outcome": "measured",
+    "result": "Field extraction accuracy: 55.6%.",
+    "constraints": {
+      "Subset": "contracts",
+      "Comparison": "Uses the same extraction model for the routed and full-document branches."
+    },
+    "limitations": "The category-level result depends on the available annotated fields and document mixture. Reference-label uncertainty varies by category."
+  },
+  {
+    "id": "gpt-4o-mini-thomas-vince-schema-extraction-routed-receipts-s0631",
+    "title": "Extract structured fields from receipts using heuristically routed sections",
+    "niceVersion": "2.2.0",
+    "niceId": "S0631",
+    "variantId": "gpt-4o-mini-thomas-vince-schema-extraction-routed",
+    "alignment": "direct",
+    "mappingRationale": "Converting document text into type-checked structured fields directly exercises data preprocessing.",
+    "studyId": "thomas-vince-schema-driven-extraction",
+    "citation": {
+      "locator": "Section 5.5; Table 6, receipts row; Appendix H"
+    },
+    "method": "Extract annotated fields from receipts with GPT-4o-mini using heuristically routed sections.",
+    "criteria": "Count a field as correct if the extracted value matches after type-aware normalization or if the system correctly leaves an absent field empty.",
+    "outcome": "measured",
+    "result": "Field extraction accuracy: 57.8%.",
+    "constraints": {
+      "Subset": "receipts",
+      "Comparison": "Uses the same extraction model for the routed and full-document branches."
+    },
+    "limitations": "The category-level result depends on the available annotated fields and document mixture. Reference-label uncertainty varies by category."
+  },
+  {
+    "id": "gpt-4o-mini-thomas-vince-schema-extraction-full-document-receipts-s0631",
+    "title": "Extract structured fields from receipts using the full parsed document",
+    "niceVersion": "2.2.0",
+    "niceId": "S0631",
+    "variantId": "gpt-4o-mini-thomas-vince-schema-extraction-full-document",
+    "alignment": "direct",
+    "mappingRationale": "Converting document text into type-checked structured fields directly exercises data preprocessing.",
+    "studyId": "thomas-vince-schema-driven-extraction",
+    "citation": {
+      "locator": "Section 5.5; Table 6, receipts row; Appendix H"
+    },
+    "method": "Extract annotated fields from receipts with GPT-4o-mini using the full parsed document.",
+    "criteria": "Count a field as correct if the extracted value matches after type-aware normalization or if the system correctly leaves an absent field empty.",
+    "outcome": "measured",
+    "result": "Field extraction accuracy: 63.9%.",
+    "constraints": {
+      "Subset": "receipts",
+      "Comparison": "Uses the same extraction model for the routed and full-document branches."
+    },
+    "limitations": "The category-level result depends on the available annotated fields and document mixture. Reference-label uncertainty varies by category."
   }
 ]
