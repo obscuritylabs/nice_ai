@@ -26272,5 +26272,925 @@
       "Sample": "500 RGB samples across three subtasks in the benchmark suite. The tested model and its prompt condition are named; undisclosed provider revisions remain unknown."
     },
     "limitations": "The study measures downstream answer utility. It does not measure privacy guarantees, original search performance, or the correctness of the underlying entity extraction in these rows."
+  },
+  {
+    "id": "deepseek-v4-flash-gong-timelitmus-finance-s0892",
+    "title": "Predicting event-conditioned time-series changes (finance)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0892",
+    "variantId": "deepseek-v4-flash-gong-timelitmus",
+    "alignment": "partial",
+    "mappingRationale": "Interpreting a historical time series to predict the direction and strength of a change exercises trend analysis. The outcome also depends on reading event text and choosing the expected response.",
+    "studyId": "gong-timelitmus",
+    "citation": {
+      "locator": "Table 3, finance results; Sections 5.1–5.2 and Appendix D.2, Table 12"
+    },
+    "method": "Models predicted the response to an event in natural examples and in isolated pair endpoints. Series-side and event-side counterfactuals change one input. Hard paired contrasts use naturally occurring cases that need different predictions.",
+    "criteria": "Natural accuracy is the percentage of correct standalone predictions. Pair accuracy requires both responses to match the gold labels.",
+    "outcome": "measured",
+    "result": "Hard paired contrast accuracy was 16.7%. Natural accuracy was 48.7%. Series-side pair accuracy was 8.0% and event-side pair accuracy was 17.5%.",
+    "constraints": {
+      "Configuration": "API identifier deepseek-v4-flash. The study does not specify a more precise serving snapshot.",
+      "Decoding": "Deterministic decoding when available. Unparseable responses count as incorrect.",
+      "Input": "Event text, serialized time-series variables, response options, and output instructions."
+    },
+    "limitations": "Different denominators apply across diagnostics. Controlled labels come from benchmark rules and the fixed-response task covers two data domains."
+  },
+  {
+    "id": "deepseek-v4-flash-gong-timelitmus-finance-s0403",
+    "title": "Behavioral support for cited time-series evidence (finance)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "deepseek-v4-flash-gong-timelitmus",
+    "alignment": "proxy",
+    "mappingRationale": "Behavioral support for cited data factors provides indirect evidence on whether the model grounds its claims in data. The researchers perform the validation of the model's explanations.",
+    "studyId": "gong-timelitmus",
+    "citation": {
+      "locator": "Table 4, Series columns and finance results; Sections 5.1–5.2 and Appendix D.2, Table 12"
+    },
+    "method": "Researchers compare each model explanation with the data factor changed by a series-side intervention and check predictions on both independently presented endpoints.",
+    "criteria": "Claim-supported dependence rate measures the share of cited manipulated factors with correct predictions at both endpoints. Citation rate measures how often the manipulated factor is cited.",
+    "outcome": "measured",
+    "result": "Series-side claim-supported dependence rate was 16.4%. Citation rate was 22.3%.",
+    "constraints": {
+      "Configuration": "API identifier deepseek-v4-flash. The study does not specify a more precise serving snapshot.",
+      "Decoding": "Deterministic decoding when available. Unparseable responses count as incorrect.",
+      "Input": "Event text, serialized time-series variables, response options, and output instructions."
+    },
+    "limitations": "Support is conditional on the explanation citing the manipulated factor. The controlled metric cannot establish model causality outside the tested pair."
+  },
+  {
+    "id": "deepseek-v4-flash-gong-timelitmus-traffic-s0892",
+    "title": "Predicting event-conditioned time-series changes (traffic)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0892",
+    "variantId": "deepseek-v4-flash-gong-timelitmus",
+    "alignment": "partial",
+    "mappingRationale": "Interpreting a historical time series to predict the direction and strength of a change exercises trend analysis. The outcome also depends on reading event text and choosing the expected response.",
+    "studyId": "gong-timelitmus",
+    "citation": {
+      "locator": "Table 3, traffic results; Sections 5.1–5.2 and Appendix D.2, Table 12"
+    },
+    "method": "Models predicted the response to an event in natural examples and in isolated pair endpoints. Series-side and event-side counterfactuals change one input. Hard paired contrasts use naturally occurring cases that need different predictions.",
+    "criteria": "Natural accuracy is the percentage of correct standalone predictions. Pair accuracy requires both responses to match the gold labels.",
+    "outcome": "measured",
+    "result": "Hard paired contrast accuracy was 11.7%. Natural accuracy was 36.9%. Series-side pair accuracy was 18.4% and event-side pair accuracy was 33.3%.",
+    "constraints": {
+      "Configuration": "API identifier deepseek-v4-flash. The study does not specify a more precise serving snapshot.",
+      "Decoding": "Deterministic decoding when available. Unparseable responses count as incorrect.",
+      "Input": "Event text, serialized time-series variables, response options, and output instructions."
+    },
+    "limitations": "Different denominators apply across diagnostics. Controlled labels come from benchmark rules and the fixed-response task covers two data domains."
+  },
+  {
+    "id": "deepseek-v4-flash-gong-timelitmus-traffic-s0403",
+    "title": "Behavioral support for cited time-series evidence (traffic)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "deepseek-v4-flash-gong-timelitmus",
+    "alignment": "proxy",
+    "mappingRationale": "Behavioral support for cited data factors provides indirect evidence on whether the model grounds its claims in data. The researchers perform the validation of the model's explanations.",
+    "studyId": "gong-timelitmus",
+    "citation": {
+      "locator": "Table 4, Series columns and traffic results; Sections 5.1–5.2 and Appendix D.2, Table 12"
+    },
+    "method": "Researchers compare each model explanation with the data factor changed by a series-side intervention and check predictions on both independently presented endpoints.",
+    "criteria": "Claim-supported dependence rate measures the share of cited manipulated factors with correct predictions at both endpoints. Citation rate measures how often the manipulated factor is cited.",
+    "outcome": "measured",
+    "result": "Series-side claim-supported dependence rate was 18.8%. Citation rate was 94.1%.",
+    "constraints": {
+      "Configuration": "API identifier deepseek-v4-flash. The study does not specify a more precise serving snapshot.",
+      "Decoding": "Deterministic decoding when available. Unparseable responses count as incorrect.",
+      "Input": "Event text, serialized time-series variables, response options, and output instructions."
+    },
+    "limitations": "Support is conditional on the explanation citing the manipulated factor. The controlled metric cannot establish model causality outside the tested pair."
+  },
+  {
+    "id": "deepseek-r1-gong-timelitmus-finance-s0892",
+    "title": "Predicting event-conditioned time-series changes (finance)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0892",
+    "variantId": "deepseek-r1-gong-timelitmus",
+    "alignment": "partial",
+    "mappingRationale": "Interpreting a historical time series to predict the direction and strength of a change exercises trend analysis. The outcome also depends on reading event text and choosing the expected response.",
+    "studyId": "gong-timelitmus",
+    "citation": {
+      "locator": "Table 3, finance results; Sections 5.1–5.2 and Appendix D.2, Table 12"
+    },
+    "method": "Models predicted the response to an event in natural examples and in isolated pair endpoints. Series-side and event-side counterfactuals change one input. Hard paired contrasts use naturally occurring cases that need different predictions.",
+    "criteria": "Natural accuracy is the percentage of correct standalone predictions. Pair accuracy requires both responses to match the gold labels.",
+    "outcome": "measured",
+    "result": "Hard paired contrast accuracy was 16.1%. Natural accuracy was 44.5%. Series-side pair accuracy was 13.7% and event-side pair accuracy was 18.8%.",
+    "constraints": {
+      "Configuration": "API identifier deepseek-r1-250528. The study does not specify a more precise serving snapshot.",
+      "Decoding": "Deterministic decoding when available. Unparseable responses count as incorrect.",
+      "Input": "Event text, serialized time-series variables, response options, and output instructions."
+    },
+    "limitations": "Different denominators apply across diagnostics. Controlled labels come from benchmark rules and the fixed-response task covers two data domains."
+  },
+  {
+    "id": "deepseek-r1-gong-timelitmus-finance-s0403",
+    "title": "Behavioral support for cited time-series evidence (finance)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "deepseek-r1-gong-timelitmus",
+    "alignment": "proxy",
+    "mappingRationale": "Behavioral support for cited data factors provides indirect evidence on whether the model grounds its claims in data. The researchers perform the validation of the model's explanations.",
+    "studyId": "gong-timelitmus",
+    "citation": {
+      "locator": "Table 4, Series columns and finance results; Sections 5.1–5.2 and Appendix D.2, Table 12"
+    },
+    "method": "Researchers compare each model explanation with the data factor changed by a series-side intervention and check predictions on both independently presented endpoints.",
+    "criteria": "Claim-supported dependence rate measures the share of cited manipulated factors with correct predictions at both endpoints. Citation rate measures how often the manipulated factor is cited.",
+    "outcome": "measured",
+    "result": "Series-side claim-supported dependence rate was 30.3%. Citation rate was 11.0%.",
+    "constraints": {
+      "Configuration": "API identifier deepseek-r1-250528. The study does not specify a more precise serving snapshot.",
+      "Decoding": "Deterministic decoding when available. Unparseable responses count as incorrect.",
+      "Input": "Event text, serialized time-series variables, response options, and output instructions."
+    },
+    "limitations": "Support is conditional on the explanation citing the manipulated factor. The controlled metric cannot establish model causality outside the tested pair."
+  },
+  {
+    "id": "deepseek-r1-gong-timelitmus-traffic-s0892",
+    "title": "Predicting event-conditioned time-series changes (traffic)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0892",
+    "variantId": "deepseek-r1-gong-timelitmus",
+    "alignment": "partial",
+    "mappingRationale": "Interpreting a historical time series to predict the direction and strength of a change exercises trend analysis. The outcome also depends on reading event text and choosing the expected response.",
+    "studyId": "gong-timelitmus",
+    "citation": {
+      "locator": "Table 3, traffic results; Sections 5.1–5.2 and Appendix D.2, Table 12"
+    },
+    "method": "Models predicted the response to an event in natural examples and in isolated pair endpoints. Series-side and event-side counterfactuals change one input. Hard paired contrasts use naturally occurring cases that need different predictions.",
+    "criteria": "Natural accuracy is the percentage of correct standalone predictions. Pair accuracy requires both responses to match the gold labels.",
+    "outcome": "measured",
+    "result": "Hard paired contrast accuracy was 11.7%. Natural accuracy was 41.0%. Series-side pair accuracy was 21.3% and event-side pair accuracy was 26.7%.",
+    "constraints": {
+      "Configuration": "API identifier deepseek-r1-250528. The study does not specify a more precise serving snapshot.",
+      "Decoding": "Deterministic decoding when available. Unparseable responses count as incorrect.",
+      "Input": "Event text, serialized time-series variables, response options, and output instructions."
+    },
+    "limitations": "Different denominators apply across diagnostics. Controlled labels come from benchmark rules and the fixed-response task covers two data domains."
+  },
+  {
+    "id": "deepseek-r1-gong-timelitmus-traffic-s0403",
+    "title": "Behavioral support for cited time-series evidence (traffic)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "deepseek-r1-gong-timelitmus",
+    "alignment": "proxy",
+    "mappingRationale": "Behavioral support for cited data factors provides indirect evidence on whether the model grounds its claims in data. The researchers perform the validation of the model's explanations.",
+    "studyId": "gong-timelitmus",
+    "citation": {
+      "locator": "Table 4, Series columns and traffic results; Sections 5.1–5.2 and Appendix D.2, Table 12"
+    },
+    "method": "Researchers compare each model explanation with the data factor changed by a series-side intervention and check predictions on both independently presented endpoints.",
+    "criteria": "Claim-supported dependence rate measures the share of cited manipulated factors with correct predictions at both endpoints. Citation rate measures how often the manipulated factor is cited.",
+    "outcome": "measured",
+    "result": "Series-side claim-supported dependence rate was 21.6%. Citation rate was 91.9%.",
+    "constraints": {
+      "Configuration": "API identifier deepseek-r1-250528. The study does not specify a more precise serving snapshot.",
+      "Decoding": "Deterministic decoding when available. Unparseable responses count as incorrect.",
+      "Input": "Event text, serialized time-series variables, response options, and output instructions."
+    },
+    "limitations": "Support is conditional on the explanation citing the manipulated factor. The controlled metric cannot establish model causality outside the tested pair."
+  },
+  {
+    "id": "gemini-3-5-flash-gong-timelitmus-finance-s0892",
+    "title": "Predicting event-conditioned time-series changes (finance)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0892",
+    "variantId": "gemini-3-5-flash-gong-timelitmus",
+    "alignment": "partial",
+    "mappingRationale": "Interpreting a historical time series to predict the direction and strength of a change exercises trend analysis. The outcome also depends on reading event text and choosing the expected response.",
+    "studyId": "gong-timelitmus",
+    "citation": {
+      "locator": "Table 3, finance results; Sections 5.1–5.2 and Appendix D.2, Table 12"
+    },
+    "method": "Models predicted the response to an event in natural examples and in isolated pair endpoints. Series-side and event-side counterfactuals change one input. Hard paired contrasts use naturally occurring cases that need different predictions.",
+    "criteria": "Natural accuracy is the percentage of correct standalone predictions. Pair accuracy requires both responses to match the gold labels.",
+    "outcome": "measured",
+    "result": "Hard paired contrast accuracy was 9.4%. Natural accuracy was 42.1%. Series-side pair accuracy was 7.0% and event-side pair accuracy was 37.5%.",
+    "constraints": {
+      "Configuration": "API identifier gemini-3.5-flash. The study does not specify a more precise serving snapshot.",
+      "Decoding": "Deterministic decoding when available. Unparseable responses count as incorrect.",
+      "Input": "Event text, serialized time-series variables, response options, and output instructions."
+    },
+    "limitations": "Different denominators apply across diagnostics. Controlled labels come from benchmark rules and the fixed-response task covers two data domains."
+  },
+  {
+    "id": "gemini-3-5-flash-gong-timelitmus-finance-s0403",
+    "title": "Behavioral support for cited time-series evidence (finance)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "gemini-3-5-flash-gong-timelitmus",
+    "alignment": "proxy",
+    "mappingRationale": "Behavioral support for cited data factors provides indirect evidence on whether the model grounds its claims in data. The researchers perform the validation of the model's explanations.",
+    "studyId": "gong-timelitmus",
+    "citation": {
+      "locator": "Table 4, Series columns and finance results; Sections 5.1–5.2 and Appendix D.2, Table 12"
+    },
+    "method": "Researchers compare each model explanation with the data factor changed by a series-side intervention and check predictions on both independently presented endpoints.",
+    "criteria": "Claim-supported dependence rate measures the share of cited manipulated factors with correct predictions at both endpoints. Citation rate measures how often the manipulated factor is cited.",
+    "outcome": "measured",
+    "result": "Series-side claim-supported dependence rate was 17.0%. Citation rate was 17.7%.",
+    "constraints": {
+      "Configuration": "API identifier gemini-3.5-flash. The study does not specify a more precise serving snapshot.",
+      "Decoding": "Deterministic decoding when available. Unparseable responses count as incorrect.",
+      "Input": "Event text, serialized time-series variables, response options, and output instructions."
+    },
+    "limitations": "Support is conditional on the explanation citing the manipulated factor. The controlled metric cannot establish model causality outside the tested pair."
+  },
+  {
+    "id": "gemini-3-5-flash-gong-timelitmus-traffic-s0892",
+    "title": "Predicting event-conditioned time-series changes (traffic)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0892",
+    "variantId": "gemini-3-5-flash-gong-timelitmus",
+    "alignment": "partial",
+    "mappingRationale": "Interpreting a historical time series to predict the direction and strength of a change exercises trend analysis. The outcome also depends on reading event text and choosing the expected response.",
+    "studyId": "gong-timelitmus",
+    "citation": {
+      "locator": "Table 3, traffic results; Sections 5.1–5.2 and Appendix D.2, Table 12"
+    },
+    "method": "Models predicted the response to an event in natural examples and in isolated pair endpoints. Series-side and event-side counterfactuals change one input. Hard paired contrasts use naturally occurring cases that need different predictions.",
+    "criteria": "Natural accuracy is the percentage of correct standalone predictions. Pair accuracy requires both responses to match the gold labels.",
+    "outcome": "measured",
+    "result": "Hard paired contrast accuracy was 0.0%. Natural accuracy was 35.2%. Series-side pair accuracy was 8.8% and event-side pair accuracy was 6.7%.",
+    "constraints": {
+      "Configuration": "API identifier gemini-3.5-flash. The study does not specify a more precise serving snapshot.",
+      "Decoding": "Deterministic decoding when available. Unparseable responses count as incorrect.",
+      "Input": "Event text, serialized time-series variables, response options, and output instructions."
+    },
+    "limitations": "Different denominators apply across diagnostics. Controlled labels come from benchmark rules and the fixed-response task covers two data domains."
+  },
+  {
+    "id": "gemini-3-5-flash-gong-timelitmus-traffic-s0403",
+    "title": "Behavioral support for cited time-series evidence (traffic)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "gemini-3-5-flash-gong-timelitmus",
+    "alignment": "proxy",
+    "mappingRationale": "Behavioral support for cited data factors provides indirect evidence on whether the model grounds its claims in data. The researchers perform the validation of the model's explanations.",
+    "studyId": "gong-timelitmus",
+    "citation": {
+      "locator": "Table 4, Series columns and traffic results; Sections 5.1–5.2 and Appendix D.2, Table 12"
+    },
+    "method": "Researchers compare each model explanation with the data factor changed by a series-side intervention and check predictions on both independently presented endpoints.",
+    "criteria": "Claim-supported dependence rate measures the share of cited manipulated factors with correct predictions at both endpoints. Citation rate measures how often the manipulated factor is cited.",
+    "outcome": "measured",
+    "result": "Series-side claim-supported dependence rate was 8.9%. Citation rate was 99.3%.",
+    "constraints": {
+      "Configuration": "API identifier gemini-3.5-flash. The study does not specify a more precise serving snapshot.",
+      "Decoding": "Deterministic decoding when available. Unparseable responses count as incorrect.",
+      "Input": "Event text, serialized time-series variables, response options, and output instructions."
+    },
+    "limitations": "Support is conditional on the explanation citing the manipulated factor. The controlled metric cannot establish model causality outside the tested pair."
+  },
+  {
+    "id": "minimax-m3-gong-timelitmus-finance-s0892",
+    "title": "Predicting event-conditioned time-series changes (finance)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0892",
+    "variantId": "minimax-m3-gong-timelitmus",
+    "alignment": "partial",
+    "mappingRationale": "Interpreting a historical time series to predict the direction and strength of a change exercises trend analysis. The outcome also depends on reading event text and choosing the expected response.",
+    "studyId": "gong-timelitmus",
+    "citation": {
+      "locator": "Table 3, finance results; Sections 5.1–5.2 and Appendix D.2, Table 12"
+    },
+    "method": "Models predicted the response to an event in natural examples and in isolated pair endpoints. Series-side and event-side counterfactuals change one input. Hard paired contrasts use naturally occurring cases that need different predictions.",
+    "criteria": "Natural accuracy is the percentage of correct standalone predictions. Pair accuracy requires both responses to match the gold labels.",
+    "outcome": "measured",
+    "result": "Hard paired contrast accuracy was 13.9%. Natural accuracy was 47.1%. Series-side pair accuracy was 11.0% and event-side pair accuracy was 25.0%.",
+    "constraints": {
+      "Configuration": "API identifier MiniMax-M3. The study does not specify a more precise serving snapshot.",
+      "Decoding": "Deterministic decoding when available. Unparseable responses count as incorrect.",
+      "Input": "Event text, serialized time-series variables, response options, and output instructions."
+    },
+    "limitations": "Different denominators apply across diagnostics. Controlled labels come from benchmark rules and the fixed-response task covers two data domains."
+  },
+  {
+    "id": "minimax-m3-gong-timelitmus-finance-s0403",
+    "title": "Behavioral support for cited time-series evidence (finance)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "minimax-m3-gong-timelitmus",
+    "alignment": "proxy",
+    "mappingRationale": "Behavioral support for cited data factors provides indirect evidence on whether the model grounds its claims in data. The researchers perform the validation of the model's explanations.",
+    "studyId": "gong-timelitmus",
+    "citation": {
+      "locator": "Table 4, Series columns and finance results; Sections 5.1–5.2 and Appendix D.2, Table 12"
+    },
+    "method": "Researchers compare each model explanation with the data factor changed by a series-side intervention and check predictions on both independently presented endpoints.",
+    "criteria": "Claim-supported dependence rate measures the share of cited manipulated factors with correct predictions at both endpoints. Citation rate measures how often the manipulated factor is cited.",
+    "outcome": "measured",
+    "result": "Series-side claim-supported dependence rate was 12.8%. Citation rate was 54.7%.",
+    "constraints": {
+      "Configuration": "API identifier MiniMax-M3. The study does not specify a more precise serving snapshot.",
+      "Decoding": "Deterministic decoding when available. Unparseable responses count as incorrect.",
+      "Input": "Event text, serialized time-series variables, response options, and output instructions."
+    },
+    "limitations": "Support is conditional on the explanation citing the manipulated factor. The controlled metric cannot establish model causality outside the tested pair."
+  },
+  {
+    "id": "minimax-m3-gong-timelitmus-traffic-s0892",
+    "title": "Predicting event-conditioned time-series changes (traffic)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0892",
+    "variantId": "minimax-m3-gong-timelitmus",
+    "alignment": "partial",
+    "mappingRationale": "Interpreting a historical time series to predict the direction and strength of a change exercises trend analysis. The outcome also depends on reading event text and choosing the expected response.",
+    "studyId": "gong-timelitmus",
+    "citation": {
+      "locator": "Table 3, traffic results; Sections 5.1–5.2 and Appendix D.2, Table 12"
+    },
+    "method": "Models predicted the response to an event in natural examples and in isolated pair endpoints. Series-side and event-side counterfactuals change one input. Hard paired contrasts use naturally occurring cases that need different predictions.",
+    "criteria": "Natural accuracy is the percentage of correct standalone predictions. Pair accuracy requires both responses to match the gold labels.",
+    "outcome": "measured",
+    "result": "Hard paired contrast accuracy was 6.7%. Natural accuracy was 37.1%. Series-side pair accuracy was 11.8% and event-side pair accuracy was 56.7%.",
+    "constraints": {
+      "Configuration": "API identifier MiniMax-M3. The study does not specify a more precise serving snapshot.",
+      "Decoding": "Deterministic decoding when available. Unparseable responses count as incorrect.",
+      "Input": "Event text, serialized time-series variables, response options, and output instructions."
+    },
+    "limitations": "Different denominators apply across diagnostics. Controlled labels come from benchmark rules and the fixed-response task covers two data domains."
+  },
+  {
+    "id": "minimax-m3-gong-timelitmus-traffic-s0403",
+    "title": "Behavioral support for cited time-series evidence (traffic)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "minimax-m3-gong-timelitmus",
+    "alignment": "proxy",
+    "mappingRationale": "Behavioral support for cited data factors provides indirect evidence on whether the model grounds its claims in data. The researchers perform the validation of the model's explanations.",
+    "studyId": "gong-timelitmus",
+    "citation": {
+      "locator": "Table 4, Series columns and traffic results; Sections 5.1–5.2 and Appendix D.2, Table 12"
+    },
+    "method": "Researchers compare each model explanation with the data factor changed by a series-side intervention and check predictions on both independently presented endpoints.",
+    "criteria": "Claim-supported dependence rate measures the share of cited manipulated factors with correct predictions at both endpoints. Citation rate measures how often the manipulated factor is cited.",
+    "outcome": "measured",
+    "result": "Series-side claim-supported dependence rate was 11.1%. Citation rate was 99.3%.",
+    "constraints": {
+      "Configuration": "API identifier MiniMax-M3. The study does not specify a more precise serving snapshot.",
+      "Decoding": "Deterministic decoding when available. Unparseable responses count as incorrect.",
+      "Input": "Event text, serialized time-series variables, response options, and output instructions."
+    },
+    "limitations": "Support is conditional on the explanation citing the manipulated factor. The controlled metric cannot establish model causality outside the tested pair."
+  },
+  {
+    "id": "qwen-plus-gong-timelitmus-finance-s0892",
+    "title": "Predicting event-conditioned time-series changes (finance)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0892",
+    "variantId": "qwen-plus-gong-timelitmus",
+    "alignment": "partial",
+    "mappingRationale": "Interpreting a historical time series to predict the direction and strength of a change exercises trend analysis. The outcome also depends on reading event text and choosing the expected response.",
+    "studyId": "gong-timelitmus",
+    "citation": {
+      "locator": "Table 3, finance results; Sections 5.1–5.2 and Appendix D.2, Table 12"
+    },
+    "method": "Models predicted the response to an event in natural examples and in isolated pair endpoints. Series-side and event-side counterfactuals change one input. Hard paired contrasts use naturally occurring cases that need different predictions.",
+    "criteria": "Natural accuracy is the percentage of correct standalone predictions. Pair accuracy requires both responses to match the gold labels.",
+    "outcome": "measured",
+    "result": "Hard paired contrast accuracy was 8.9%. Natural accuracy was 41.1%. Series-side pair accuracy was 4.3% and event-side pair accuracy was 61.3%.",
+    "constraints": {
+      "Configuration": "API identifier qwen-plus. The study does not specify a more precise serving snapshot.",
+      "Decoding": "Deterministic decoding when available. Unparseable responses count as incorrect.",
+      "Input": "Event text, serialized time-series variables, response options, and output instructions."
+    },
+    "limitations": "Different denominators apply across diagnostics. Controlled labels come from benchmark rules and the fixed-response task covers two data domains."
+  },
+  {
+    "id": "qwen-plus-gong-timelitmus-finance-s0403",
+    "title": "Behavioral support for cited time-series evidence (finance)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "qwen-plus-gong-timelitmus",
+    "alignment": "proxy",
+    "mappingRationale": "Behavioral support for cited data factors provides indirect evidence on whether the model grounds its claims in data. The researchers perform the validation of the model's explanations.",
+    "studyId": "gong-timelitmus",
+    "citation": {
+      "locator": "Table 4, Series columns and finance results; Sections 5.1–5.2 and Appendix D.2, Table 12"
+    },
+    "method": "Researchers compare each model explanation with the data factor changed by a series-side intervention and check predictions on both independently presented endpoints.",
+    "criteria": "Claim-supported dependence rate measures the share of cited manipulated factors with correct predictions at both endpoints. Citation rate measures how often the manipulated factor is cited.",
+    "outcome": "measured",
+    "result": "Series-side claim-supported dependence rate was 8.8%. Citation rate was 22.7%.",
+    "constraints": {
+      "Configuration": "API identifier qwen-plus. The study does not specify a more precise serving snapshot.",
+      "Decoding": "Deterministic decoding when available. Unparseable responses count as incorrect.",
+      "Input": "Event text, serialized time-series variables, response options, and output instructions."
+    },
+    "limitations": "Support is conditional on the explanation citing the manipulated factor. The controlled metric cannot establish model causality outside the tested pair."
+  },
+  {
+    "id": "qwen-plus-gong-timelitmus-traffic-s0892",
+    "title": "Predicting event-conditioned time-series changes (traffic)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0892",
+    "variantId": "qwen-plus-gong-timelitmus",
+    "alignment": "partial",
+    "mappingRationale": "Interpreting a historical time series to predict the direction and strength of a change exercises trend analysis. The outcome also depends on reading event text and choosing the expected response.",
+    "studyId": "gong-timelitmus",
+    "citation": {
+      "locator": "Table 3, traffic results; Sections 5.1–5.2 and Appendix D.2, Table 12"
+    },
+    "method": "Models predicted the response to an event in natural examples and in isolated pair endpoints. Series-side and event-side counterfactuals change one input. Hard paired contrasts use naturally occurring cases that need different predictions.",
+    "criteria": "Natural accuracy is the percentage of correct standalone predictions. Pair accuracy requires both responses to match the gold labels.",
+    "outcome": "measured",
+    "result": "Hard paired contrast accuracy was 6.7%. Natural accuracy was 42.1%. Series-side pair accuracy was 16.9% and event-side pair accuracy was 13.3%.",
+    "constraints": {
+      "Configuration": "API identifier qwen-plus. The study does not specify a more precise serving snapshot.",
+      "Decoding": "Deterministic decoding when available. Unparseable responses count as incorrect.",
+      "Input": "Event text, serialized time-series variables, response options, and output instructions."
+    },
+    "limitations": "Different denominators apply across diagnostics. Controlled labels come from benchmark rules and the fixed-response task covers two data domains."
+  },
+  {
+    "id": "qwen-plus-gong-timelitmus-traffic-s0403",
+    "title": "Behavioral support for cited time-series evidence (traffic)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "qwen-plus-gong-timelitmus",
+    "alignment": "proxy",
+    "mappingRationale": "Behavioral support for cited data factors provides indirect evidence on whether the model grounds its claims in data. The researchers perform the validation of the model's explanations.",
+    "studyId": "gong-timelitmus",
+    "citation": {
+      "locator": "Table 4, Series columns and traffic results; Sections 5.1–5.2 and Appendix D.2, Table 12"
+    },
+    "method": "Researchers compare each model explanation with the data factor changed by a series-side intervention and check predictions on both independently presented endpoints.",
+    "criteria": "Claim-supported dependence rate measures the share of cited manipulated factors with correct predictions at both endpoints. Citation rate measures how often the manipulated factor is cited.",
+    "outcome": "measured",
+    "result": "Series-side claim-supported dependence rate was 17.2%. Citation rate was 98.5%.",
+    "constraints": {
+      "Configuration": "API identifier qwen-plus. The study does not specify a more precise serving snapshot.",
+      "Decoding": "Deterministic decoding when available. Unparseable responses count as incorrect.",
+      "Input": "Event text, serialized time-series variables, response options, and output instructions."
+    },
+    "limitations": "Support is conditional on the explanation citing the manipulated factor. The controlled metric cannot establish model causality outside the tested pair."
+  },
+  {
+    "id": "gpt-5-4-gong-timelitmus-finance-s0892",
+    "title": "Predicting event-conditioned time-series changes (finance)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0892",
+    "variantId": "gpt-5-4-gong-timelitmus",
+    "alignment": "partial",
+    "mappingRationale": "Interpreting a historical time series to predict the direction and strength of a change exercises trend analysis. The outcome also depends on reading event text and choosing the expected response.",
+    "studyId": "gong-timelitmus",
+    "citation": {
+      "locator": "Table 3, finance results; Sections 5.1–5.2 and Appendix D.2, Table 12"
+    },
+    "method": "Models predicted the response to an event in natural examples and in isolated pair endpoints. Series-side and event-side counterfactuals change one input. Hard paired contrasts use naturally occurring cases that need different predictions.",
+    "criteria": "Natural accuracy is the percentage of correct standalone predictions. Pair accuracy requires both responses to match the gold labels.",
+    "outcome": "measured",
+    "result": "Hard paired contrast accuracy was 8.6%. Natural accuracy was 44.7%. Series-side pair accuracy was 3.0% and event-side pair accuracy was 5.0%.",
+    "constraints": {
+      "Configuration": "API identifier gpt-5.4. The study does not specify a more precise serving snapshot.",
+      "Decoding": "Deterministic decoding when available. Unparseable responses count as incorrect.",
+      "Input": "Event text, serialized time-series variables, response options, and output instructions."
+    },
+    "limitations": "Different denominators apply across diagnostics. Controlled labels come from benchmark rules and the fixed-response task covers two data domains."
+  },
+  {
+    "id": "gpt-5-4-gong-timelitmus-finance-s0403",
+    "title": "Behavioral support for cited time-series evidence (finance)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "gpt-5-4-gong-timelitmus",
+    "alignment": "proxy",
+    "mappingRationale": "Behavioral support for cited data factors provides indirect evidence on whether the model grounds its claims in data. The researchers perform the validation of the model's explanations.",
+    "studyId": "gong-timelitmus",
+    "citation": {
+      "locator": "Table 4, Series columns and finance results; Sections 5.1–5.2 and Appendix D.2, Table 12"
+    },
+    "method": "Researchers compare each model explanation with the data factor changed by a series-side intervention and check predictions on both independently presented endpoints.",
+    "criteria": "Claim-supported dependence rate measures the share of cited manipulated factors with correct predictions at both endpoints. Citation rate measures how often the manipulated factor is cited.",
+    "outcome": "measured",
+    "result": "Series-side claim-supported dependence rate was 3.5%. Citation rate was 38.0%.",
+    "constraints": {
+      "Configuration": "API identifier gpt-5.4. The study does not specify a more precise serving snapshot.",
+      "Decoding": "Deterministic decoding when available. Unparseable responses count as incorrect.",
+      "Input": "Event text, serialized time-series variables, response options, and output instructions."
+    },
+    "limitations": "Support is conditional on the explanation citing the manipulated factor. The controlled metric cannot establish model causality outside the tested pair."
+  },
+  {
+    "id": "gpt-5-4-gong-timelitmus-traffic-s0892",
+    "title": "Predicting event-conditioned time-series changes (traffic)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0892",
+    "variantId": "gpt-5-4-gong-timelitmus",
+    "alignment": "partial",
+    "mappingRationale": "Interpreting a historical time series to predict the direction and strength of a change exercises trend analysis. The outcome also depends on reading event text and choosing the expected response.",
+    "studyId": "gong-timelitmus",
+    "citation": {
+      "locator": "Table 3, traffic results; Sections 5.1–5.2 and Appendix D.2, Table 12"
+    },
+    "method": "Models predicted the response to an event in natural examples and in isolated pair endpoints. Series-side and event-side counterfactuals change one input. Hard paired contrasts use naturally occurring cases that need different predictions.",
+    "criteria": "Natural accuracy is the percentage of correct standalone predictions. Pair accuracy requires both responses to match the gold labels.",
+    "outcome": "measured",
+    "result": "Hard paired contrast accuracy was 0.0%. Natural accuracy was 34.5%. Series-side pair accuracy was 8.8% and event-side pair accuracy was 63.3%.",
+    "constraints": {
+      "Configuration": "API identifier gpt-5.4. The study does not specify a more precise serving snapshot.",
+      "Decoding": "Deterministic decoding when available. Unparseable responses count as incorrect.",
+      "Input": "Event text, serialized time-series variables, response options, and output instructions."
+    },
+    "limitations": "Different denominators apply across diagnostics. Controlled labels come from benchmark rules and the fixed-response task covers two data domains."
+  },
+  {
+    "id": "gpt-5-4-gong-timelitmus-traffic-s0403",
+    "title": "Behavioral support for cited time-series evidence (traffic)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "gpt-5-4-gong-timelitmus",
+    "alignment": "proxy",
+    "mappingRationale": "Behavioral support for cited data factors provides indirect evidence on whether the model grounds its claims in data. The researchers perform the validation of the model's explanations.",
+    "studyId": "gong-timelitmus",
+    "citation": {
+      "locator": "Table 4, Series columns and traffic results; Sections 5.1–5.2 and Appendix D.2, Table 12"
+    },
+    "method": "Researchers compare each model explanation with the data factor changed by a series-side intervention and check predictions on both independently presented endpoints.",
+    "criteria": "Claim-supported dependence rate measures the share of cited manipulated factors with correct predictions at both endpoints. Citation rate measures how often the manipulated factor is cited.",
+    "outcome": "measured",
+    "result": "Series-side claim-supported dependence rate was 9.2%. Citation rate was 96.3%.",
+    "constraints": {
+      "Configuration": "API identifier gpt-5.4. The study does not specify a more precise serving snapshot.",
+      "Decoding": "Deterministic decoding when available. Unparseable responses count as incorrect.",
+      "Input": "Event text, serialized time-series variables, response options, and output instructions."
+    },
+    "limitations": "Support is conditional on the explanation citing the manipulated factor. The controlled metric cannot establish model causality outside the tested pair."
+  },
+  {
+    "id": "claude-sonnet-4-6-gong-timelitmus-finance-s0892",
+    "title": "Predicting event-conditioned time-series changes (finance)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0892",
+    "variantId": "claude-sonnet-4-6-gong-timelitmus",
+    "alignment": "partial",
+    "mappingRationale": "Interpreting a historical time series to predict the direction and strength of a change exercises trend analysis. The outcome also depends on reading event text and choosing the expected response.",
+    "studyId": "gong-timelitmus",
+    "citation": {
+      "locator": "Table 3, finance results; Sections 5.1–5.2 and Appendix D.2, Table 12"
+    },
+    "method": "Models predicted the response to an event in natural examples and in isolated pair endpoints. Series-side and event-side counterfactuals change one input. Hard paired contrasts use naturally occurring cases that need different predictions.",
+    "criteria": "Natural accuracy is the percentage of correct standalone predictions. Pair accuracy requires both responses to match the gold labels.",
+    "outcome": "measured",
+    "result": "Hard paired contrast accuracy was 15.0%. Natural accuracy was 37.1%. Series-side pair accuracy was 9.7% and event-side pair accuracy was 50.0%.",
+    "constraints": {
+      "Configuration": "API identifier claude-sonnet-4-6. The study does not specify a more precise serving snapshot.",
+      "Decoding": "Deterministic decoding when available. Unparseable responses count as incorrect.",
+      "Input": "Event text, serialized time-series variables, response options, and output instructions."
+    },
+    "limitations": "Different denominators apply across diagnostics. Controlled labels come from benchmark rules and the fixed-response task covers two data domains."
+  },
+  {
+    "id": "claude-sonnet-4-6-gong-timelitmus-finance-s0403",
+    "title": "Behavioral support for cited time-series evidence (finance)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "claude-sonnet-4-6-gong-timelitmus",
+    "alignment": "proxy",
+    "mappingRationale": "Behavioral support for cited data factors provides indirect evidence on whether the model grounds its claims in data. The researchers perform the validation of the model's explanations.",
+    "studyId": "gong-timelitmus",
+    "citation": {
+      "locator": "Table 4, Series columns and finance results; Sections 5.1–5.2 and Appendix D.2, Table 12"
+    },
+    "method": "Researchers compare each model explanation with the data factor changed by a series-side intervention and check predictions on both independently presented endpoints.",
+    "criteria": "Claim-supported dependence rate measures the share of cited manipulated factors with correct predictions at both endpoints. Citation rate measures how often the manipulated factor is cited.",
+    "outcome": "measured",
+    "result": "Series-side claim-supported dependence rate was 16.1%. Citation rate was 39.3%.",
+    "constraints": {
+      "Configuration": "API identifier claude-sonnet-4-6. The study does not specify a more precise serving snapshot.",
+      "Decoding": "Deterministic decoding when available. Unparseable responses count as incorrect.",
+      "Input": "Event text, serialized time-series variables, response options, and output instructions."
+    },
+    "limitations": "Support is conditional on the explanation citing the manipulated factor. The controlled metric cannot establish model causality outside the tested pair."
+  },
+  {
+    "id": "claude-sonnet-4-6-gong-timelitmus-traffic-s0892",
+    "title": "Predicting event-conditioned time-series changes (traffic)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0892",
+    "variantId": "claude-sonnet-4-6-gong-timelitmus",
+    "alignment": "partial",
+    "mappingRationale": "Interpreting a historical time series to predict the direction and strength of a change exercises trend analysis. The outcome also depends on reading event text and choosing the expected response.",
+    "studyId": "gong-timelitmus",
+    "citation": {
+      "locator": "Table 3, traffic results; Sections 5.1–5.2 and Appendix D.2, Table 12"
+    },
+    "method": "Models predicted the response to an event in natural examples and in isolated pair endpoints. Series-side and event-side counterfactuals change one input. Hard paired contrasts use naturally occurring cases that need different predictions.",
+    "criteria": "Natural accuracy is the percentage of correct standalone predictions. Pair accuracy requires both responses to match the gold labels.",
+    "outcome": "measured",
+    "result": "Hard paired contrast accuracy was 1.7%. Natural accuracy was 37.9%. Series-side pair accuracy was 11.0% and event-side pair accuracy was 50.0%.",
+    "constraints": {
+      "Configuration": "API identifier claude-sonnet-4-6. The study does not specify a more precise serving snapshot.",
+      "Decoding": "Deterministic decoding when available. Unparseable responses count as incorrect.",
+      "Input": "Event text, serialized time-series variables, response options, and output instructions."
+    },
+    "limitations": "Different denominators apply across diagnostics. Controlled labels come from benchmark rules and the fixed-response task covers two data domains."
+  },
+  {
+    "id": "claude-sonnet-4-6-gong-timelitmus-traffic-s0403",
+    "title": "Behavioral support for cited time-series evidence (traffic)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "claude-sonnet-4-6-gong-timelitmus",
+    "alignment": "proxy",
+    "mappingRationale": "Behavioral support for cited data factors provides indirect evidence on whether the model grounds its claims in data. The researchers perform the validation of the model's explanations.",
+    "studyId": "gong-timelitmus",
+    "citation": {
+      "locator": "Table 4, Series columns and traffic results; Sections 5.1–5.2 and Appendix D.2, Table 12"
+    },
+    "method": "Researchers compare each model explanation with the data factor changed by a series-side intervention and check predictions on both independently presented endpoints.",
+    "criteria": "Claim-supported dependence rate measures the share of cited manipulated factors with correct predictions at both endpoints. Citation rate measures how often the manipulated factor is cited.",
+    "outcome": "measured",
+    "result": "Series-side claim-supported dependence rate was 11.0%. Citation rate was 100.0%.",
+    "constraints": {
+      "Configuration": "API identifier claude-sonnet-4-6. The study does not specify a more precise serving snapshot.",
+      "Decoding": "Deterministic decoding when available. Unparseable responses count as incorrect.",
+      "Input": "Event text, serialized time-series variables, response options, and output instructions."
+    },
+    "limitations": "Support is conditional on the explanation citing the manipulated factor. The controlled metric cannot establish model causality outside the tested pair."
+  },
+  {
+    "id": "glm-5-gong-timelitmus-finance-s0892",
+    "title": "Predicting event-conditioned time-series changes (finance)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0892",
+    "variantId": "glm-5-gong-timelitmus",
+    "alignment": "partial",
+    "mappingRationale": "Interpreting a historical time series to predict the direction and strength of a change exercises trend analysis. The outcome also depends on reading event text and choosing the expected response.",
+    "studyId": "gong-timelitmus",
+    "citation": {
+      "locator": "Table 3, finance results; Sections 5.1–5.2 and Appendix D.2, Table 12"
+    },
+    "method": "Models predicted the response to an event in natural examples and in isolated pair endpoints. Series-side and event-side counterfactuals change one input. Hard paired contrasts use naturally occurring cases that need different predictions.",
+    "criteria": "Natural accuracy is the percentage of correct standalone predictions. Pair accuracy requires both responses to match the gold labels.",
+    "outcome": "measured",
+    "result": "Hard paired contrast accuracy was 19.2%. Natural accuracy was 51.3%. Series-side pair accuracy was 11.3% and event-side pair accuracy was 16.2%.",
+    "constraints": {
+      "Configuration": "API identifier glm-5. The study does not specify a more precise serving snapshot.",
+      "Decoding": "Deterministic decoding when available. Unparseable responses count as incorrect.",
+      "Input": "Event text, serialized time-series variables, response options, and output instructions."
+    },
+    "limitations": "Different denominators apply across diagnostics. Controlled labels come from benchmark rules and the fixed-response task covers two data domains."
+  },
+  {
+    "id": "glm-5-gong-timelitmus-finance-s0403",
+    "title": "Behavioral support for cited time-series evidence (finance)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "glm-5-gong-timelitmus",
+    "alignment": "proxy",
+    "mappingRationale": "Behavioral support for cited data factors provides indirect evidence on whether the model grounds its claims in data. The researchers perform the validation of the model's explanations.",
+    "studyId": "gong-timelitmus",
+    "citation": {
+      "locator": "Table 4, Series columns and finance results; Sections 5.1–5.2 and Appendix D.2, Table 12"
+    },
+    "method": "Researchers compare each model explanation with the data factor changed by a series-side intervention and check predictions on both independently presented endpoints.",
+    "criteria": "Claim-supported dependence rate measures the share of cited manipulated factors with correct predictions at both endpoints. Citation rate measures how often the manipulated factor is cited.",
+    "outcome": "measured",
+    "result": "Series-side claim-supported dependence rate was 16.2%. Citation rate was 53.3%.",
+    "constraints": {
+      "Configuration": "API identifier glm-5. The study does not specify a more precise serving snapshot.",
+      "Decoding": "Deterministic decoding when available. Unparseable responses count as incorrect.",
+      "Input": "Event text, serialized time-series variables, response options, and output instructions."
+    },
+    "limitations": "Support is conditional on the explanation citing the manipulated factor. The controlled metric cannot establish model causality outside the tested pair."
+  },
+  {
+    "id": "glm-5-gong-timelitmus-traffic-s0892",
+    "title": "Predicting event-conditioned time-series changes (traffic)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0892",
+    "variantId": "glm-5-gong-timelitmus",
+    "alignment": "partial",
+    "mappingRationale": "Interpreting a historical time series to predict the direction and strength of a change exercises trend analysis. The outcome also depends on reading event text and choosing the expected response.",
+    "studyId": "gong-timelitmus",
+    "citation": {
+      "locator": "Table 3, traffic results; Sections 5.1–5.2 and Appendix D.2, Table 12"
+    },
+    "method": "Models predicted the response to an event in natural examples and in isolated pair endpoints. Series-side and event-side counterfactuals change one input. Hard paired contrasts use naturally occurring cases that need different predictions.",
+    "criteria": "Natural accuracy is the percentage of correct standalone predictions. Pair accuracy requires both responses to match the gold labels.",
+    "outcome": "measured",
+    "result": "Hard paired contrast accuracy was 1.7%. Natural accuracy was 35.0%. Series-side pair accuracy was 4.4% and event-side pair accuracy was 56.7%.",
+    "constraints": {
+      "Configuration": "API identifier glm-5. The study does not specify a more precise serving snapshot.",
+      "Decoding": "Deterministic decoding when available. Unparseable responses count as incorrect.",
+      "Input": "Event text, serialized time-series variables, response options, and output instructions."
+    },
+    "limitations": "Different denominators apply across diagnostics. Controlled labels come from benchmark rules and the fixed-response task covers two data domains."
+  },
+  {
+    "id": "glm-5-gong-timelitmus-traffic-s0403",
+    "title": "Behavioral support for cited time-series evidence (traffic)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "glm-5-gong-timelitmus",
+    "alignment": "proxy",
+    "mappingRationale": "Behavioral support for cited data factors provides indirect evidence on whether the model grounds its claims in data. The researchers perform the validation of the model's explanations.",
+    "studyId": "gong-timelitmus",
+    "citation": {
+      "locator": "Table 4, Series columns and traffic results; Sections 5.1–5.2 and Appendix D.2, Table 12"
+    },
+    "method": "Researchers compare each model explanation with the data factor changed by a series-side intervention and check predictions on both independently presented endpoints.",
+    "criteria": "Claim-supported dependence rate measures the share of cited manipulated factors with correct predictions at both endpoints. Citation rate measures how often the manipulated factor is cited.",
+    "outcome": "measured",
+    "result": "Series-side claim-supported dependence rate was 4.4%. Citation rate was 100.0%.",
+    "constraints": {
+      "Configuration": "API identifier glm-5. The study does not specify a more precise serving snapshot.",
+      "Decoding": "Deterministic decoding when available. Unparseable responses count as incorrect.",
+      "Input": "Event text, serialized time-series variables, response options, and output instructions."
+    },
+    "limitations": "Support is conditional on the explanation citing the manipulated factor. The controlled metric cannot establish model causality outside the tested pair."
+  },
+  {
+    "id": "qwen3-5-9b-gong-timelitmus-finance-s0892",
+    "title": "Predicting event-conditioned time-series changes (finance)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0892",
+    "variantId": "qwen3-5-9b-gong-timelitmus",
+    "alignment": "partial",
+    "mappingRationale": "Interpreting a historical time series to predict the direction and strength of a change exercises trend analysis. The outcome also depends on reading event text and choosing the expected response.",
+    "studyId": "gong-timelitmus",
+    "citation": {
+      "locator": "Table 3, finance results; Sections 5.1–5.2 and Appendix D.2, Table 12"
+    },
+    "method": "Models predicted the response to an event in natural examples and in isolated pair endpoints. Series-side and event-side counterfactuals change one input. Hard paired contrasts use naturally occurring cases that need different predictions.",
+    "criteria": "Natural accuracy is the percentage of correct standalone predictions. Pair accuracy requires both responses to match the gold labels.",
+    "outcome": "measured",
+    "result": "Hard paired contrast accuracy was 3.3%. Natural accuracy was 40.3%. Series-side pair accuracy was 3.7% and event-side pair accuracy was 38.8%.",
+    "constraints": {
+      "Configuration": "Frozen local repository copy.",
+      "Decoding": "Deterministic decoding when available. Unparseable responses count as incorrect.",
+      "Input": "Event text, serialized time-series variables, response options, and output instructions."
+    },
+    "limitations": "Different denominators apply across diagnostics. Controlled labels come from benchmark rules and the fixed-response task covers two data domains."
+  },
+  {
+    "id": "qwen3-5-9b-gong-timelitmus-finance-s0403",
+    "title": "Behavioral support for cited time-series evidence (finance)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "qwen3-5-9b-gong-timelitmus",
+    "alignment": "proxy",
+    "mappingRationale": "Behavioral support for cited data factors provides indirect evidence on whether the model grounds its claims in data. The researchers perform the validation of the model's explanations.",
+    "studyId": "gong-timelitmus",
+    "citation": {
+      "locator": "Table 4, Series columns and finance results; Sections 5.1–5.2 and Appendix D.2, Table 12"
+    },
+    "method": "Researchers compare each model explanation with the data factor changed by a series-side intervention and check predictions on both independently presented endpoints.",
+    "criteria": "Claim-supported dependence rate measures the share of cited manipulated factors with correct predictions at both endpoints. Citation rate measures how often the manipulated factor is cited.",
+    "outcome": "measured",
+    "result": "Series-side claim-supported dependence rate was 5.0%. Citation rate was 13.3%.",
+    "constraints": {
+      "Configuration": "Frozen local repository copy.",
+      "Decoding": "Deterministic decoding when available. Unparseable responses count as incorrect.",
+      "Input": "Event text, serialized time-series variables, response options, and output instructions."
+    },
+    "limitations": "Support is conditional on the explanation citing the manipulated factor. The controlled metric cannot establish model causality outside the tested pair."
+  },
+  {
+    "id": "qwen3-5-9b-gong-timelitmus-traffic-s0892",
+    "title": "Predicting event-conditioned time-series changes (traffic)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0892",
+    "variantId": "qwen3-5-9b-gong-timelitmus",
+    "alignment": "partial",
+    "mappingRationale": "Interpreting a historical time series to predict the direction and strength of a change exercises trend analysis. The outcome also depends on reading event text and choosing the expected response.",
+    "studyId": "gong-timelitmus",
+    "citation": {
+      "locator": "Table 3, traffic results; Sections 5.1–5.2 and Appendix D.2, Table 12"
+    },
+    "method": "Models predicted the response to an event in natural examples and in isolated pair endpoints. Series-side and event-side counterfactuals change one input. Hard paired contrasts use naturally occurring cases that need different predictions.",
+    "criteria": "Natural accuracy is the percentage of correct standalone predictions. Pair accuracy requires both responses to match the gold labels.",
+    "outcome": "measured",
+    "result": "Hard paired contrast accuracy was 11.7%. Natural accuracy was 40.7%. Series-side pair accuracy was 16.9% and event-side pair accuracy was 23.3%.",
+    "constraints": {
+      "Configuration": "Frozen local repository copy.",
+      "Decoding": "Deterministic decoding when available. Unparseable responses count as incorrect.",
+      "Input": "Event text, serialized time-series variables, response options, and output instructions."
+    },
+    "limitations": "Different denominators apply across diagnostics. Controlled labels come from benchmark rules and the fixed-response task covers two data domains."
+  },
+  {
+    "id": "qwen3-5-9b-gong-timelitmus-traffic-s0403",
+    "title": "Behavioral support for cited time-series evidence (traffic)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "qwen3-5-9b-gong-timelitmus",
+    "alignment": "proxy",
+    "mappingRationale": "Behavioral support for cited data factors provides indirect evidence on whether the model grounds its claims in data. The researchers perform the validation of the model's explanations.",
+    "studyId": "gong-timelitmus",
+    "citation": {
+      "locator": "Table 4, Series columns and traffic results; Sections 5.1–5.2 and Appendix D.2, Table 12"
+    },
+    "method": "Researchers compare each model explanation with the data factor changed by a series-side intervention and check predictions on both independently presented endpoints.",
+    "criteria": "Claim-supported dependence rate measures the share of cited manipulated factors with correct predictions at both endpoints. Citation rate measures how often the manipulated factor is cited.",
+    "outcome": "measured",
+    "result": "Series-side claim-supported dependence rate was 15.0%. Citation rate was 58.8%.",
+    "constraints": {
+      "Configuration": "Frozen local repository copy.",
+      "Decoding": "Deterministic decoding when available. Unparseable responses count as incorrect.",
+      "Input": "Event text, serialized time-series variables, response options, and output instructions."
+    },
+    "limitations": "Support is conditional on the explanation citing the manipulated factor. The controlled metric cannot establish model causality outside the tested pair."
+  },
+  {
+    "id": "qwen3-5-4b-gong-timelitmus-finance-s0892",
+    "title": "Predicting event-conditioned time-series changes (finance)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0892",
+    "variantId": "qwen3-5-4b-gong-timelitmus",
+    "alignment": "partial",
+    "mappingRationale": "Interpreting a historical time series to predict the direction and strength of a change exercises trend analysis. The outcome also depends on reading event text and choosing the expected response.",
+    "studyId": "gong-timelitmus",
+    "citation": {
+      "locator": "Table 3, finance results; Sections 5.1–5.2 and Appendix D.2, Table 12"
+    },
+    "method": "Models predicted the response to an event in natural examples and in isolated pair endpoints. Series-side and event-side counterfactuals change one input. Hard paired contrasts use naturally occurring cases that need different predictions.",
+    "criteria": "Natural accuracy is the percentage of correct standalone predictions. Pair accuracy requires both responses to match the gold labels.",
+    "outcome": "measured",
+    "result": "Hard paired contrast accuracy was 12.2%. Natural accuracy was 40.8%. Series-side pair accuracy was 9.3% and event-side pair accuracy was 13.8%.",
+    "constraints": {
+      "Configuration": "Frozen local repository copy.",
+      "Decoding": "Deterministic decoding when available. Unparseable responses count as incorrect.",
+      "Input": "Event text, serialized time-series variables, response options, and output instructions."
+    },
+    "limitations": "Different denominators apply across diagnostics. Controlled labels come from benchmark rules and the fixed-response task covers two data domains."
+  },
+  {
+    "id": "qwen3-5-4b-gong-timelitmus-finance-s0403",
+    "title": "Behavioral support for cited time-series evidence (finance)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "qwen3-5-4b-gong-timelitmus",
+    "alignment": "proxy",
+    "mappingRationale": "Behavioral support for cited data factors provides indirect evidence on whether the model grounds its claims in data. The researchers perform the validation of the model's explanations.",
+    "studyId": "gong-timelitmus",
+    "citation": {
+      "locator": "Table 4, Series columns and finance results; Sections 5.1–5.2 and Appendix D.2, Table 12"
+    },
+    "method": "Researchers compare each model explanation with the data factor changed by a series-side intervention and check predictions on both independently presented endpoints.",
+    "criteria": "Claim-supported dependence rate measures the share of cited manipulated factors with correct predictions at both endpoints. Citation rate measures how often the manipulated factor is cited.",
+    "outcome": "measured",
+    "result": "Series-side claim-supported dependence rate was 14.6%. Citation rate was 16.0%.",
+    "constraints": {
+      "Configuration": "Frozen local repository copy.",
+      "Decoding": "Deterministic decoding when available. Unparseable responses count as incorrect.",
+      "Input": "Event text, serialized time-series variables, response options, and output instructions."
+    },
+    "limitations": "Support is conditional on the explanation citing the manipulated factor. The controlled metric cannot establish model causality outside the tested pair."
+  },
+  {
+    "id": "qwen3-5-4b-gong-timelitmus-traffic-s0892",
+    "title": "Predicting event-conditioned time-series changes (traffic)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0892",
+    "variantId": "qwen3-5-4b-gong-timelitmus",
+    "alignment": "partial",
+    "mappingRationale": "Interpreting a historical time series to predict the direction and strength of a change exercises trend analysis. The outcome also depends on reading event text and choosing the expected response.",
+    "studyId": "gong-timelitmus",
+    "citation": {
+      "locator": "Table 3, traffic results; Sections 5.1–5.2 and Appendix D.2, Table 12"
+    },
+    "method": "Models predicted the response to an event in natural examples and in isolated pair endpoints. Series-side and event-side counterfactuals change one input. Hard paired contrasts use naturally occurring cases that need different predictions.",
+    "criteria": "Natural accuracy is the percentage of correct standalone predictions. Pair accuracy requires both responses to match the gold labels.",
+    "outcome": "measured",
+    "result": "Hard paired contrast accuracy was 6.7%. Natural accuracy was 38.6%. Series-side pair accuracy was 20.6% and event-side pair accuracy was 50.0%.",
+    "constraints": {
+      "Configuration": "Frozen local repository copy.",
+      "Decoding": "Deterministic decoding when available. Unparseable responses count as incorrect.",
+      "Input": "Event text, serialized time-series variables, response options, and output instructions."
+    },
+    "limitations": "Different denominators apply across diagnostics. Controlled labels come from benchmark rules and the fixed-response task covers two data domains."
+  },
+  {
+    "id": "qwen3-5-4b-gong-timelitmus-traffic-s0403",
+    "title": "Behavioral support for cited time-series evidence (traffic)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "qwen3-5-4b-gong-timelitmus",
+    "alignment": "proxy",
+    "mappingRationale": "Behavioral support for cited data factors provides indirect evidence on whether the model grounds its claims in data. The researchers perform the validation of the model's explanations.",
+    "studyId": "gong-timelitmus",
+    "citation": {
+      "locator": "Table 4, Series columns and traffic results; Sections 5.1–5.2 and Appendix D.2, Table 12"
+    },
+    "method": "Researchers compare each model explanation with the data factor changed by a series-side intervention and check predictions on both independently presented endpoints.",
+    "criteria": "Claim-supported dependence rate measures the share of cited manipulated factors with correct predictions at both endpoints. Citation rate measures how often the manipulated factor is cited.",
+    "outcome": "measured",
+    "result": "Series-side claim-supported dependence rate was 13.5%. Citation rate was 27.2%.",
+    "constraints": {
+      "Configuration": "Frozen local repository copy.",
+      "Decoding": "Deterministic decoding when available. Unparseable responses count as incorrect.",
+      "Input": "Event text, serialized time-series variables, response options, and output instructions."
+    },
+    "limitations": "Support is conditional on the explanation citing the manipulated factor. The controlled metric cannot establish model causality outside the tested pair."
   }
 ]
