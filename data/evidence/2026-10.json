@@ -83411,5 +83411,93 @@
       "Condition": "candidate-assisted three-shot masking"
     },
     "limitations": "The full test uses generated references. Human-verified entity records use a different sampling procedure. The joint XLM-R result is the only relation-conditioned seed that met the tuning budget."
+  },
+  {
+    "id": "claude-3-7-sonnet-akgul-schema-free-sql-graph-beaver-s0911",
+    "title": "Generate enterprise SQL with knowledge-graph retrieval",
+    "niceVersion": "2.2.0",
+    "niceId": "S0911",
+    "variantId": "claude-3-7-sonnet-akgul-schema-free-sql-graph",
+    "alignment": "partial",
+    "mappingRationale": "Generating data queries and testing their execution or suitability exercises part of performing data queries.",
+    "studyId": "akgul-2026-schema-free-sql",
+    "citation": {
+      "locator": "Table 1, knowledge-graph retrieval; Sections 4.4 and 6"
+    },
+    "method": "Use the specified retrieval method to supply schema information and generate SQL for each enterprise data question.",
+    "criteria": "Record whether the SQL runs without errors and compare generated alternatives with the two judging protocols.",
+    "outcome": "measured",
+    "result": "Execution validity: 95.7% (200 of 209). LLM judge wins: 45.5% (95 of 209). Rubric judge wins: 47.8% (100 of 209).",
+    "constraints": {
+      "Scope": "209 BEAVER questions",
+      "Configuration": "knowledge-graph retrieval"
+    },
+    "limitations": "Executability alone does not establish result correctness. The private evaluation has 25 generated questions and 10 expert-curated questions."
+  },
+  {
+    "id": "claude-3-7-sonnet-akgul-schema-free-sql-graph-internal-s0911",
+    "title": "Generate enterprise SQL with knowledge-graph retrieval",
+    "niceVersion": "2.2.0",
+    "niceId": "S0911",
+    "variantId": "claude-3-7-sonnet-akgul-schema-free-sql-graph",
+    "alignment": "partial",
+    "mappingRationale": "Generating data queries and testing their execution or suitability exercises part of performing data queries.",
+    "studyId": "akgul-2026-schema-free-sql",
+    "citation": {
+      "locator": "Table 3, knowledge-graph retrieval; Sections 4.4 and 6"
+    },
+    "method": "Use the specified retrieval method to supply schema information and generate SQL for each enterprise data question.",
+    "criteria": "Compare the two SQL outputs in a blinded pairwise evaluation by data engineers and an automated judge.",
+    "outcome": "measured",
+    "result": "Expert preference: 70%. LLM judge preference: 80%.",
+    "constraints": {
+      "Scope": "35 enterprise evaluation questions",
+      "Configuration": "knowledge-graph retrieval"
+    },
+    "limitations": "Executability alone does not establish result correctness. The private evaluation has 25 generated questions and 10 expert-curated questions."
+  },
+  {
+    "id": "claude-3-7-sonnet-akgul-schema-free-sql-rag-beaver-s0911",
+    "title": "Generate enterprise SQL with embedding-based retrieval baseline",
+    "niceVersion": "2.2.0",
+    "niceId": "S0911",
+    "variantId": "claude-3-7-sonnet-akgul-schema-free-sql-rag",
+    "alignment": "partial",
+    "mappingRationale": "Generating data queries and testing their execution or suitability exercises part of performing data queries.",
+    "studyId": "akgul-2026-schema-free-sql",
+    "citation": {
+      "locator": "Table 1, embedding-based retrieval baseline; Sections 4.4 and 6"
+    },
+    "method": "Use the specified retrieval method to supply schema information and generate SQL for each enterprise data question.",
+    "criteria": "Record whether the SQL runs without errors and compare generated alternatives with the two judging protocols.",
+    "outcome": "measured",
+    "result": "Execution validity: 60.8% (127 of 209). LLM judge wins: 34.0% (71 of 209). Rubric judge wins: 30.6% (64 of 209).",
+    "constraints": {
+      "Scope": "209 BEAVER questions",
+      "Configuration": "embedding-based retrieval baseline"
+    },
+    "limitations": "Executability alone does not establish result correctness. The private evaluation has 25 generated questions and 10 expert-curated questions."
+  },
+  {
+    "id": "claude-3-7-sonnet-akgul-schema-free-sql-rag-internal-s0911",
+    "title": "Generate enterprise SQL with embedding-based retrieval baseline",
+    "niceVersion": "2.2.0",
+    "niceId": "S0911",
+    "variantId": "claude-3-7-sonnet-akgul-schema-free-sql-rag",
+    "alignment": "partial",
+    "mappingRationale": "Generating data queries and testing their execution or suitability exercises part of performing data queries.",
+    "studyId": "akgul-2026-schema-free-sql",
+    "citation": {
+      "locator": "Table 3, embedding-based retrieval baseline; Sections 4.4 and 6"
+    },
+    "method": "Use the specified retrieval method to supply schema information and generate SQL for each enterprise data question.",
+    "criteria": "Compare the two SQL outputs in a blinded pairwise evaluation by data engineers and an automated judge.",
+    "outcome": "measured",
+    "result": "Expert preference: 10%. LLM judge preference: 16%.",
+    "constraints": {
+      "Scope": "35 enterprise evaluation questions",
+      "Configuration": "embedding-based retrieval baseline"
+    },
+    "limitations": "Executability alone does not establish result correctness. The private evaluation has 25 generated questions and 10 expert-curated questions."
   }
 ]
