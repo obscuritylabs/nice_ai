@@ -46743,5 +46743,418 @@
       "Comparison": "Uses the same extraction model for the routed and full-document branches."
     },
     "limitations": "The category-level result depends on the available annotated fields and document mixture. Reference-label uncertainty varies by category."
+  },
+  {
+    "id": "qwen3-14b-lin-taxoagent-raw-ios-app-zh-s0631",
+    "title": "Label IOS-APP-ZH app text with hierarchical categories",
+    "niceVersion": "2.2.0",
+    "niceId": "S0631",
+    "variantId": "qwen3-14b-lin-taxoagent-raw",
+    "alignment": "partial",
+    "mappingRationale": "Normalizing app descriptions into structured category labels exercises the categorical labeling part of data preprocessing.",
+    "studyId": "lin-taxoagent-hierarchical-classification",
+    "citation": {
+      "locator": "Appendix C.6, Table 11, IOS-APP-ZH"
+    },
+    "method": "Predict app taxonomy labels with Qwen3-14B using direct prompting on the IOS-APP-ZH benchmark.",
+    "criteria": "Compare predicted labels with annotations using micro and macro F1. Calculate violations of the taxonomy’s parent-child constraints before structural projection.",
+    "outcome": "measured",
+    "result": "Micro-F1: 31.38%. Macro-F1: 25.02%. Raw hierarchy inconsistency rate: 10.2%.",
+    "constraints": {
+      "Matched base model": "Qwen3-14B in all comparison conditions.",
+      "Subset": "IOS-APP-ZH"
+    },
+    "limitations": "This comparison concerns app-store taxonomies. The relative effectiveness of the methods depends on the labels, verification rules, and training setup."
+  },
+  {
+    "id": "qwen3-14b-lin-taxoagent-raw-google-app-en-s0631",
+    "title": "Label Google-APP-EN app text with hierarchical categories",
+    "niceVersion": "2.2.0",
+    "niceId": "S0631",
+    "variantId": "qwen3-14b-lin-taxoagent-raw",
+    "alignment": "partial",
+    "mappingRationale": "Normalizing app descriptions into structured category labels exercises the categorical labeling part of data preprocessing.",
+    "studyId": "lin-taxoagent-hierarchical-classification",
+    "citation": {
+      "locator": "Appendix C.6, Table 11, Google-APP-EN"
+    },
+    "method": "Predict app taxonomy labels with Qwen3-14B using direct prompting on the Google-APP-EN benchmark.",
+    "criteria": "Compare predicted labels with annotations using micro and macro F1. Calculate violations of the taxonomy’s parent-child constraints before structural projection.",
+    "outcome": "measured",
+    "result": "Micro-F1: 68.00%. Macro-F1: 66.00%. Raw hierarchy inconsistency rate: 12.1%.",
+    "constraints": {
+      "Matched base model": "Qwen3-14B in all comparison conditions.",
+      "Subset": "Google-APP-EN"
+    },
+    "limitations": "This comparison concerns app-store taxonomies. The relative effectiveness of the methods depends on the labels, verification rules, and training setup."
+  },
+  {
+    "id": "qwen3-14b-lin-taxoagent-sft-ios-app-zh-s0631",
+    "title": "Label IOS-APP-ZH app text with hierarchical categories",
+    "niceVersion": "2.2.0",
+    "niceId": "S0631",
+    "variantId": "qwen3-14b-lin-taxoagent-sft",
+    "alignment": "partial",
+    "mappingRationale": "Normalizing app descriptions into structured category labels exercises the categorical labeling part of data preprocessing.",
+    "studyId": "lin-taxoagent-hierarchical-classification",
+    "citation": {
+      "locator": "Appendix C.6, Table 11, IOS-APP-ZH"
+    },
+    "method": "Predict app taxonomy labels with Qwen3-14B using supervised fine-tuning on the IOS-APP-ZH benchmark.",
+    "criteria": "Compare predicted labels with annotations using micro and macro F1. Calculate violations of the taxonomy’s parent-child constraints before structural projection.",
+    "outcome": "measured",
+    "result": "Micro-F1: 73.51%. Macro-F1: 31.92%. Raw hierarchy inconsistency rate: 8.3%.",
+    "constraints": {
+      "Matched base model": "Qwen3-14B in all comparison conditions.",
+      "Subset": "IOS-APP-ZH"
+    },
+    "limitations": "This comparison concerns app-store taxonomies. The relative effectiveness of the methods depends on the labels, verification rules, and training setup."
+  },
+  {
+    "id": "qwen3-14b-lin-taxoagent-sft-google-app-en-s0631",
+    "title": "Label Google-APP-EN app text with hierarchical categories",
+    "niceVersion": "2.2.0",
+    "niceId": "S0631",
+    "variantId": "qwen3-14b-lin-taxoagent-sft",
+    "alignment": "partial",
+    "mappingRationale": "Normalizing app descriptions into structured category labels exercises the categorical labeling part of data preprocessing.",
+    "studyId": "lin-taxoagent-hierarchical-classification",
+    "citation": {
+      "locator": "Appendix C.6, Table 11, Google-APP-EN"
+    },
+    "method": "Predict app taxonomy labels with Qwen3-14B using supervised fine-tuning on the Google-APP-EN benchmark.",
+    "criteria": "Compare predicted labels with annotations using micro and macro F1. Calculate violations of the taxonomy’s parent-child constraints before structural projection.",
+    "outcome": "measured",
+    "result": "Micro-F1: 73.00%. Macro-F1: 68.00%. Raw hierarchy inconsistency rate: 10.4%.",
+    "constraints": {
+      "Matched base model": "Qwen3-14B in all comparison conditions.",
+      "Subset": "Google-APP-EN"
+    },
+    "limitations": "This comparison concerns app-store taxonomies. The relative effectiveness of the methods depends on the labels, verification rules, and training setup."
+  },
+  {
+    "id": "qwen3-14b-lin-taxoagent-sft-projection-ios-app-zh-s0631",
+    "title": "Label IOS-APP-ZH app text with hierarchical categories",
+    "niceVersion": "2.2.0",
+    "niceId": "S0631",
+    "variantId": "qwen3-14b-lin-taxoagent-sft-projection",
+    "alignment": "partial",
+    "mappingRationale": "Normalizing app descriptions into structured category labels exercises the categorical labeling part of data preprocessing.",
+    "studyId": "lin-taxoagent-hierarchical-classification",
+    "citation": {
+      "locator": "Appendix C.6, Table 11, IOS-APP-ZH"
+    },
+    "method": "Predict app taxonomy labels with Qwen3-14B using supervised fine-tuning with structural projection on the IOS-APP-ZH benchmark.",
+    "criteria": "Compare predicted labels with annotations using micro and macro F1. Calculate violations of the taxonomy’s parent-child constraints before structural projection.",
+    "outcome": "measured",
+    "result": "Micro-F1: 73.89%. Macro-F1: 32.18%. Raw hierarchy inconsistency rate: 8.3%.",
+    "constraints": {
+      "Matched base model": "Qwen3-14B in all comparison conditions.",
+      "Subset": "IOS-APP-ZH"
+    },
+    "limitations": "This comparison concerns app-store taxonomies. The relative effectiveness of the methods depends on the labels, verification rules, and training setup."
+  },
+  {
+    "id": "qwen3-14b-lin-taxoagent-sft-projection-google-app-en-s0631",
+    "title": "Label Google-APP-EN app text with hierarchical categories",
+    "niceVersion": "2.2.0",
+    "niceId": "S0631",
+    "variantId": "qwen3-14b-lin-taxoagent-sft-projection",
+    "alignment": "partial",
+    "mappingRationale": "Normalizing app descriptions into structured category labels exercises the categorical labeling part of data preprocessing.",
+    "studyId": "lin-taxoagent-hierarchical-classification",
+    "citation": {
+      "locator": "Appendix C.6, Table 11, Google-APP-EN"
+    },
+    "method": "Predict app taxonomy labels with Qwen3-14B using supervised fine-tuning with structural projection on the Google-APP-EN benchmark.",
+    "criteria": "Compare predicted labels with annotations using micro and macro F1. Calculate violations of the taxonomy’s parent-child constraints before structural projection.",
+    "outcome": "measured",
+    "result": "Micro-F1: 73.55%. Macro-F1: 68.42%. Raw hierarchy inconsistency rate: 10.4%.",
+    "constraints": {
+      "Matched base model": "Qwen3-14B in all comparison conditions.",
+      "Subset": "Google-APP-EN"
+    },
+    "limitations": "This comparison concerns app-store taxonomies. The relative effectiveness of the methods depends on the labels, verification rules, and training setup."
+  },
+  {
+    "id": "qwen3-14b-lin-taxoagent-sft-trajectory-ios-app-zh-s0631",
+    "title": "Label IOS-APP-ZH app text with hierarchical categories",
+    "niceVersion": "2.2.0",
+    "niceId": "S0631",
+    "variantId": "qwen3-14b-lin-taxoagent-sft-trajectory",
+    "alignment": "partial",
+    "mappingRationale": "Normalizing app descriptions into structured category labels exercises the categorical labeling part of data preprocessing.",
+    "studyId": "lin-taxoagent-hierarchical-classification",
+    "citation": {
+      "locator": "Appendix C.6, Table 11, IOS-APP-ZH"
+    },
+    "method": "Predict app taxonomy labels with Qwen3-14B using supervised fine-tuning with trajectory prompting on the IOS-APP-ZH benchmark.",
+    "criteria": "Compare predicted labels with annotations using micro and macro F1. Calculate violations of the taxonomy’s parent-child constraints before structural projection.",
+    "outcome": "measured",
+    "result": "Micro-F1: 74.18%. Macro-F1: 32.65%. Raw hierarchy inconsistency rate: 7.2%.",
+    "constraints": {
+      "Matched base model": "Qwen3-14B in all comparison conditions.",
+      "Subset": "IOS-APP-ZH"
+    },
+    "limitations": "This comparison concerns app-store taxonomies. The relative effectiveness of the methods depends on the labels, verification rules, and training setup."
+  },
+  {
+    "id": "qwen3-14b-lin-taxoagent-sft-trajectory-google-app-en-s0631",
+    "title": "Label Google-APP-EN app text with hierarchical categories",
+    "niceVersion": "2.2.0",
+    "niceId": "S0631",
+    "variantId": "qwen3-14b-lin-taxoagent-sft-trajectory",
+    "alignment": "partial",
+    "mappingRationale": "Normalizing app descriptions into structured category labels exercises the categorical labeling part of data preprocessing.",
+    "studyId": "lin-taxoagent-hierarchical-classification",
+    "citation": {
+      "locator": "Appendix C.6, Table 11, Google-APP-EN"
+    },
+    "method": "Predict app taxonomy labels with Qwen3-14B using supervised fine-tuning with trajectory prompting on the Google-APP-EN benchmark.",
+    "criteria": "Compare predicted labels with annotations using micro and macro F1. Calculate violations of the taxonomy’s parent-child constraints before structural projection.",
+    "outcome": "measured",
+    "result": "Micro-F1: 75.40%. Macro-F1: 70.25%. Raw hierarchy inconsistency rate: 8.8%.",
+    "constraints": {
+      "Matched base model": "Qwen3-14B in all comparison conditions.",
+      "Subset": "Google-APP-EN"
+    },
+    "limitations": "This comparison concerns app-store taxonomies. The relative effectiveness of the methods depends on the labels, verification rules, and training setup."
+  },
+  {
+    "id": "qwen3-14b-lin-taxoagent-sft-rerank-ios-app-zh-s0631",
+    "title": "Label IOS-APP-ZH app text with hierarchical categories",
+    "niceVersion": "2.2.0",
+    "niceId": "S0631",
+    "variantId": "qwen3-14b-lin-taxoagent-sft-rerank",
+    "alignment": "partial",
+    "mappingRationale": "Normalizing app descriptions into structured category labels exercises the categorical labeling part of data preprocessing.",
+    "studyId": "lin-taxoagent-hierarchical-classification",
+    "citation": {
+      "locator": "Appendix C.6, Table 11, IOS-APP-ZH"
+    },
+    "method": "Predict app taxonomy labels with Qwen3-14B using supervised fine-tuning with verifier reranking on the IOS-APP-ZH benchmark.",
+    "criteria": "Compare predicted labels with annotations using micro and macro F1. Calculate violations of the taxonomy’s parent-child constraints before structural projection.",
+    "outcome": "measured",
+    "result": "Micro-F1: 75.62%. Macro-F1: 33.40%. Raw hierarchy inconsistency rate: 6.4%.",
+    "constraints": {
+      "Matched base model": "Qwen3-14B in all comparison conditions.",
+      "Subset": "IOS-APP-ZH"
+    },
+    "limitations": "This comparison concerns app-store taxonomies. The relative effectiveness of the methods depends on the labels, verification rules, and training setup."
+  },
+  {
+    "id": "qwen3-14b-lin-taxoagent-sft-rerank-google-app-en-s0631",
+    "title": "Label Google-APP-EN app text with hierarchical categories",
+    "niceVersion": "2.2.0",
+    "niceId": "S0631",
+    "variantId": "qwen3-14b-lin-taxoagent-sft-rerank",
+    "alignment": "partial",
+    "mappingRationale": "Normalizing app descriptions into structured category labels exercises the categorical labeling part of data preprocessing.",
+    "studyId": "lin-taxoagent-hierarchical-classification",
+    "citation": {
+      "locator": "Appendix C.6, Table 11, Google-APP-EN"
+    },
+    "method": "Predict app taxonomy labels with Qwen3-14B using supervised fine-tuning with verifier reranking on the Google-APP-EN benchmark.",
+    "criteria": "Compare predicted labels with annotations using micro and macro F1. Calculate violations of the taxonomy’s parent-child constraints before structural projection.",
+    "outcome": "measured",
+    "result": "Micro-F1: 78.10%. Macro-F1: 74.20%. Raw hierarchy inconsistency rate: 7.5%.",
+    "constraints": {
+      "Matched base model": "Qwen3-14B in all comparison conditions.",
+      "Subset": "Google-APP-EN"
+    },
+    "limitations": "This comparison concerns app-store taxonomies. The relative effectiveness of the methods depends on the labels, verification rules, and training setup."
+  },
+  {
+    "id": "qwen3-14b-lin-taxoagent-dpo-ios-app-zh-s0631",
+    "title": "Label IOS-APP-ZH app text with hierarchical categories",
+    "niceVersion": "2.2.0",
+    "niceId": "S0631",
+    "variantId": "qwen3-14b-lin-taxoagent-dpo",
+    "alignment": "partial",
+    "mappingRationale": "Normalizing app descriptions into structured category labels exercises the categorical labeling part of data preprocessing.",
+    "studyId": "lin-taxoagent-hierarchical-classification",
+    "citation": {
+      "locator": "Appendix C.6, Table 11, IOS-APP-ZH"
+    },
+    "method": "Predict app taxonomy labels with Qwen3-14B using direct preference optimization on the IOS-APP-ZH benchmark.",
+    "criteria": "Compare predicted labels with annotations using micro and macro F1. Calculate violations of the taxonomy’s parent-child constraints before structural projection.",
+    "outcome": "measured",
+    "result": "Micro-F1: 76.41%. Macro-F1: 34.36%. Raw hierarchy inconsistency rate: 5.9%.",
+    "constraints": {
+      "Matched base model": "Qwen3-14B in all comparison conditions.",
+      "Subset": "IOS-APP-ZH"
+    },
+    "limitations": "This comparison concerns app-store taxonomies. The relative effectiveness of the methods depends on the labels, verification rules, and training setup."
+  },
+  {
+    "id": "qwen3-14b-lin-taxoagent-dpo-google-app-en-s0631",
+    "title": "Label Google-APP-EN app text with hierarchical categories",
+    "niceVersion": "2.2.0",
+    "niceId": "S0631",
+    "variantId": "qwen3-14b-lin-taxoagent-dpo",
+    "alignment": "partial",
+    "mappingRationale": "Normalizing app descriptions into structured category labels exercises the categorical labeling part of data preprocessing.",
+    "studyId": "lin-taxoagent-hierarchical-classification",
+    "citation": {
+      "locator": "Appendix C.6, Table 11, Google-APP-EN"
+    },
+    "method": "Predict app taxonomy labels with Qwen3-14B using direct preference optimization on the Google-APP-EN benchmark.",
+    "criteria": "Compare predicted labels with annotations using micro and macro F1. Calculate violations of the taxonomy’s parent-child constraints before structural projection.",
+    "outcome": "measured",
+    "result": "Micro-F1: 80.10%. Macro-F1: 78.40%. Raw hierarchy inconsistency rate: 6.8%.",
+    "constraints": {
+      "Matched base model": "Qwen3-14B in all comparison conditions.",
+      "Subset": "Google-APP-EN"
+    },
+    "limitations": "This comparison concerns app-store taxonomies. The relative effectiveness of the methods depends on the labels, verification rules, and training setup."
+  },
+  {
+    "id": "qwen3-14b-lin-taxoagent-full-ios-app-zh-s0631",
+    "title": "Label IOS-APP-ZH app text with hierarchical categories",
+    "niceVersion": "2.2.0",
+    "niceId": "S0631",
+    "variantId": "qwen3-14b-lin-taxoagent-full",
+    "alignment": "partial",
+    "mappingRationale": "Normalizing app descriptions into structured category labels exercises the categorical labeling part of data preprocessing.",
+    "studyId": "lin-taxoagent-hierarchical-classification",
+    "citation": {
+      "locator": "Appendix C.6, Table 11, IOS-APP-ZH"
+    },
+    "method": "Predict app taxonomy labels with Qwen3-14B using taxoagent with group-relative policy optimization on the IOS-APP-ZH benchmark.",
+    "criteria": "Compare predicted labels with annotations using micro and macro F1. Calculate violations of the taxonomy’s parent-child constraints before structural projection.",
+    "outcome": "measured",
+    "result": "Micro-F1: 77.35%. Macro-F1: 35.21%. Raw hierarchy inconsistency rate: 5.3%.",
+    "constraints": {
+      "Matched base model": "Qwen3-14B in all comparison conditions.",
+      "Subset": "IOS-APP-ZH"
+    },
+    "limitations": "This comparison concerns app-store taxonomies. The relative effectiveness of the methods depends on the labels, verification rules, and training setup."
+  },
+  {
+    "id": "qwen3-14b-lin-taxoagent-full-google-app-en-s0631",
+    "title": "Label Google-APP-EN app text with hierarchical categories",
+    "niceVersion": "2.2.0",
+    "niceId": "S0631",
+    "variantId": "qwen3-14b-lin-taxoagent-full",
+    "alignment": "partial",
+    "mappingRationale": "Normalizing app descriptions into structured category labels exercises the categorical labeling part of data preprocessing.",
+    "studyId": "lin-taxoagent-hierarchical-classification",
+    "citation": {
+      "locator": "Appendix C.6, Table 11, Google-APP-EN"
+    },
+    "method": "Predict app taxonomy labels with Qwen3-14B using taxoagent with group-relative policy optimization on the Google-APP-EN benchmark.",
+    "criteria": "Compare predicted labels with annotations using micro and macro F1. Calculate violations of the taxonomy’s parent-child constraints before structural projection.",
+    "outcome": "measured",
+    "result": "Micro-F1: 82.50%. Macro-F1: 80.70%. Raw hierarchy inconsistency rate: 6.1%.",
+    "constraints": {
+      "Matched base model": "Qwen3-14B in all comparison conditions.",
+      "Subset": "Google-APP-EN"
+    },
+    "limitations": "This comparison concerns app-store taxonomies. The relative effectiveness of the methods depends on the labels, verification rules, and training setup."
+  },
+  {
+    "id": "qwen3-8b-mukku-taxce-feedback-segments-s0631",
+    "title": "Extract actionable segments from unstructured feedback",
+    "niceVersion": "2.2.0",
+    "niceId": "S0631",
+    "variantId": "qwen3-8b-mukku-taxce-feedback-segments",
+    "alignment": "direct",
+    "mappingRationale": "Extracting actionable segments as inputs to a structured taxonomy workflow directly exercises data preprocessing.",
+    "studyId": "mukku-taxce-feedback-extraction",
+    "citation": {
+      "locator": "Appendix E, Figure 3(a)"
+    },
+    "method": "Extract actionable feedback segments locally using the TaxCE information extraction stage.",
+    "criteria": "Score extracted segments with F1 against manual annotations and report processing throughput.",
+    "outcome": "measured",
+    "result": "Segment extraction F1: 89.4%. Throughput: 15.8 documents per second.",
+    "constraints": {
+      "Reference sample": "200 feedback texts per dataset labeled by two annotators, with disagreements resolved by discussion."
+    },
+    "limitations": "The extraction-stage scores apply to the study’s feedback datasets and annotation scheme. Throughput depends on the experimental setup."
+  },
+  {
+    "id": "mistral-7b-instruct-v0-3-mukku-taxce-feedback-segments-s0631",
+    "title": "Extract actionable segments from unstructured feedback",
+    "niceVersion": "2.2.0",
+    "niceId": "S0631",
+    "variantId": "mistral-7b-instruct-v0-3-mukku-taxce-feedback-segments",
+    "alignment": "direct",
+    "mappingRationale": "Extracting actionable segments as inputs to a structured taxonomy workflow directly exercises data preprocessing.",
+    "studyId": "mukku-taxce-feedback-extraction",
+    "citation": {
+      "locator": "Appendix E, Figure 3(a)"
+    },
+    "method": "Extract actionable feedback segments locally using the TaxCE information extraction stage.",
+    "criteria": "Score extracted segments with F1 against manual annotations and report processing throughput.",
+    "outcome": "measured",
+    "result": "Segment extraction F1: 87.5%. Throughput: 18.4 documents per second.",
+    "constraints": {
+      "Reference sample": "200 feedback texts per dataset labeled by two annotators, with disagreements resolved by discussion."
+    },
+    "limitations": "The extraction-stage scores apply to the study’s feedback datasets and annotation scheme. Throughput depends on the experimental setup."
+  },
+  {
+    "id": "phi-4-mini-instruct-mukku-taxce-feedback-segments-s0631",
+    "title": "Extract actionable segments from unstructured feedback",
+    "niceVersion": "2.2.0",
+    "niceId": "S0631",
+    "variantId": "phi-4-mini-instruct-mukku-taxce-feedback-segments",
+    "alignment": "direct",
+    "mappingRationale": "Extracting actionable segments as inputs to a structured taxonomy workflow directly exercises data preprocessing.",
+    "studyId": "mukku-taxce-feedback-extraction",
+    "citation": {
+      "locator": "Appendix E, Figure 3(a)"
+    },
+    "method": "Extract actionable feedback segments locally using the TaxCE information extraction stage.",
+    "criteria": "Score extracted segments with F1 against manual annotations and report processing throughput.",
+    "outcome": "measured",
+    "result": "Segment extraction F1: 86.3%. Throughput: 30.5 documents per second.",
+    "constraints": {
+      "Reference sample": "200 feedback texts per dataset labeled by two annotators, with disagreements resolved by discussion."
+    },
+    "limitations": "The extraction-stage scores apply to the study’s feedback datasets and annotation scheme. Throughput depends on the experimental setup."
+  },
+  {
+    "id": "qwen3-4b-mukku-taxce-feedback-segments-s0631",
+    "title": "Extract actionable segments from unstructured feedback",
+    "niceVersion": "2.2.0",
+    "niceId": "S0631",
+    "variantId": "qwen3-4b-mukku-taxce-feedback-segments",
+    "alignment": "direct",
+    "mappingRationale": "Extracting actionable segments as inputs to a structured taxonomy workflow directly exercises data preprocessing.",
+    "studyId": "mukku-taxce-feedback-extraction",
+    "citation": {
+      "locator": "Appendix E, Figure 3(a)"
+    },
+    "method": "Extract actionable feedback segments locally using the TaxCE information extraction stage.",
+    "criteria": "Score extracted segments with F1 against manual annotations and report processing throughput.",
+    "outcome": "measured",
+    "result": "Segment extraction F1: 85.2%. Throughput: 36.2 documents per second.",
+    "constraints": {
+      "Reference sample": "200 feedback texts per dataset labeled by two annotators, with disagreements resolved by discussion."
+    },
+    "limitations": "The extraction-stage scores apply to the study’s feedback datasets and annotation scheme. Throughput depends on the experimental setup."
+  },
+  {
+    "id": "gemma-3-4b-it-mukku-taxce-feedback-segments-s0631",
+    "title": "Extract actionable segments from unstructured feedback",
+    "niceVersion": "2.2.0",
+    "niceId": "S0631",
+    "variantId": "gemma-3-4b-it-mukku-taxce-feedback-segments",
+    "alignment": "direct",
+    "mappingRationale": "Extracting actionable segments as inputs to a structured taxonomy workflow directly exercises data preprocessing.",
+    "studyId": "mukku-taxce-feedback-extraction",
+    "citation": {
+      "locator": "Appendix E, Figure 3(a)"
+    },
+    "method": "Extract actionable feedback segments locally using the TaxCE information extraction stage.",
+    "criteria": "Score extracted segments with F1 against manual annotations and report processing throughput.",
+    "outcome": "measured",
+    "result": "Segment extraction F1: 81.8%. Throughput: 40.1 documents per second.",
+    "constraints": {
+      "Reference sample": "200 feedback texts per dataset labeled by two annotators, with disagreements resolved by discussion."
+    },
+    "limitations": "The extraction-stage scores apply to the study’s feedback datasets and annotation scheme. Throughput depends on the experimental setup."
   }
 ]
