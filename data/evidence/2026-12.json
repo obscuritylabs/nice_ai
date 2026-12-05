@@ -125624,5 +125624,709 @@
       "Configuration": "LoRA fine-tuned on model-feedback worlds"
     },
     "limitations": "The images and questions are synthetic and evaluated within the supervised generation design."
+  },
+  {
+    "id": "llama-3-1-8b-instruct-park-sqlconsensus-primary-bird-s0911",
+    "title": "Evaluate greedy primary SQL prediction on BIRD",
+    "niceVersion": "2.2.0",
+    "niceId": "S0911",
+    "variantId": "llama-3-1-8b-instruct-park-sqlconsensus-primary",
+    "alignment": "direct",
+    "mappingRationale": "Generating a query and executing it against a database directly exercises performing data queries.",
+    "studyId": "park-2026-sqlconsensus",
+    "citation": {
+      "locator": "Table 7, BIRD, Llama-3.1-8B-Instruct; Section 5.2"
+    },
+    "method": "Generate and execute the primary SQL query for each benchmark question.",
+    "criteria": "Compare the query result with the benchmark reference execution result.",
+    "outcome": "measured",
+    "result": "Execution accuracy: 37.73%.",
+    "constraints": {
+      "Dataset": "BIRD",
+      "Reasoning": "Enabled before the final query"
+    },
+    "limitations": "The evaluation measures benchmark execution results on SQLite. GPT-6-Luna runs without reasoning and the precise API snapshot is undisclosed."
+  },
+  {
+    "id": "llama-3-1-8b-instruct-park-sqlconsensus-confidence-bird-s0403",
+    "title": "Evaluate SQLConsensus confidence estimation on BIRD",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "llama-3-1-8b-instruct-park-sqlconsensus-confidence",
+    "alignment": "partial",
+    "mappingRationale": "Ranking predictions by their likelihood of executing to the correct result exercises part of validating data.",
+    "studyId": "park-2026-sqlconsensus",
+    "citation": {
+      "locator": "Table 8, BIRD, Llama-3.1-8B-Instruct; Section 5.2"
+    },
+    "method": "Score confidence in each primary SQL prediction using agreement among sampled queries and the study validation score.",
+    "criteria": "Score ranking quality against SQL execution correctness. Selective risk is the error rate when retaining the indicated highest-confidence fraction.",
+    "outcome": "measured",
+    "result": "AUROC: 90.29%. Risk at 10% coverage: 7.14%. Risk at 20% coverage: 12.38%.",
+    "constraints": {
+      "Dataset": "BIRD",
+      "Reasoning": "Enabled before the final query"
+    },
+    "limitations": "The evaluation measures benchmark execution results on SQLite. GPT-6-Luna runs without reasoning and the precise API snapshot is undisclosed."
+  },
+  {
+    "id": "llama-3-1-8b-instruct-park-sqlconsensus-primary-spider-s0911",
+    "title": "Evaluate greedy primary SQL prediction on Spider",
+    "niceVersion": "2.2.0",
+    "niceId": "S0911",
+    "variantId": "llama-3-1-8b-instruct-park-sqlconsensus-primary",
+    "alignment": "direct",
+    "mappingRationale": "Generating a query and executing it against a database directly exercises performing data queries.",
+    "studyId": "park-2026-sqlconsensus",
+    "citation": {
+      "locator": "Table 7, Spider, Llama-3.1-8B-Instruct; Section 5.2"
+    },
+    "method": "Generate and execute the primary SQL query for each benchmark question.",
+    "criteria": "Compare the query result with the benchmark reference execution result.",
+    "outcome": "measured",
+    "result": "Execution accuracy: 62.04%.",
+    "constraints": {
+      "Dataset": "Spider",
+      "Reasoning": "Enabled before the final query"
+    },
+    "limitations": "The evaluation measures benchmark execution results on SQLite. GPT-6-Luna runs without reasoning and the precise API snapshot is undisclosed."
+  },
+  {
+    "id": "llama-3-1-8b-instruct-park-sqlconsensus-confidence-spider-s0403",
+    "title": "Evaluate SQLConsensus confidence estimation on Spider",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "llama-3-1-8b-instruct-park-sqlconsensus-confidence",
+    "alignment": "partial",
+    "mappingRationale": "Ranking predictions by their likelihood of executing to the correct result exercises part of validating data.",
+    "studyId": "park-2026-sqlconsensus",
+    "citation": {
+      "locator": "Table 8, Spider, Llama-3.1-8B-Instruct; Section 5.2"
+    },
+    "method": "Score confidence in each primary SQL prediction using agreement among sampled queries and the study validation score.",
+    "criteria": "Score ranking quality against SQL execution correctness. Selective risk is the error rate when retaining the indicated highest-confidence fraction.",
+    "outcome": "measured",
+    "result": "AUROC: 87.88%. Risk at 10% coverage: 5.12%. Risk at 20% coverage: 6.51%.",
+    "constraints": {
+      "Dataset": "Spider",
+      "Reasoning": "Enabled before the final query"
+    },
+    "limitations": "The evaluation measures benchmark execution results on SQLite. GPT-6-Luna runs without reasoning and the precise API snapshot is undisclosed."
+  },
+  {
+    "id": "llama-3-1-8b-instruct-park-sqlconsensus-primary-mimic-iii-s0911",
+    "title": "Evaluate greedy primary SQL prediction on EHRSQL MIMIC-III",
+    "niceVersion": "2.2.0",
+    "niceId": "S0911",
+    "variantId": "llama-3-1-8b-instruct-park-sqlconsensus-primary",
+    "alignment": "direct",
+    "mappingRationale": "Generating a query and executing it against a database directly exercises performing data queries.",
+    "studyId": "park-2026-sqlconsensus",
+    "citation": {
+      "locator": "Table 7, EHRSQL MIMIC-III, Llama-3.1-8B-Instruct; Section 5.2"
+    },
+    "method": "Generate and execute the primary SQL query for each benchmark question.",
+    "criteria": "Compare the query result with the benchmark reference execution result.",
+    "outcome": "measured",
+    "result": "Execution accuracy: 9.91%.",
+    "constraints": {
+      "Dataset": "EHRSQL MIMIC-III",
+      "Reasoning": "Enabled before the final query"
+    },
+    "limitations": "The evaluation measures benchmark execution results on SQLite. GPT-6-Luna runs without reasoning and the precise API snapshot is undisclosed."
+  },
+  {
+    "id": "llama-3-1-8b-instruct-park-sqlconsensus-confidence-mimic-iii-s0403",
+    "title": "Evaluate SQLConsensus confidence estimation on EHRSQL MIMIC-III",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "llama-3-1-8b-instruct-park-sqlconsensus-confidence",
+    "alignment": "partial",
+    "mappingRationale": "Ranking predictions by their likelihood of executing to the correct result exercises part of validating data.",
+    "studyId": "park-2026-sqlconsensus",
+    "citation": {
+      "locator": "Table 9, EHRSQL MIMIC-III, Llama-3.1-8B-Instruct; Section 5.2"
+    },
+    "method": "Score confidence in each primary SQL prediction using agreement among sampled queries and the study validation score.",
+    "criteria": "Score ranking quality against SQL execution correctness. Selective risk is the error rate when retaining the indicated highest-confidence fraction.",
+    "outcome": "measured",
+    "result": "AUROC: 84.33%. Risk at 10% coverage: 55.31%. Risk at 20% coverage: 62.29%.",
+    "constraints": {
+      "Dataset": "EHRSQL MIMIC-III",
+      "Reasoning": "Enabled before the final query"
+    },
+    "limitations": "The evaluation measures benchmark execution results on SQLite. GPT-6-Luna runs without reasoning and the precise API snapshot is undisclosed."
+  },
+  {
+    "id": "llama-3-1-8b-instruct-park-sqlconsensus-primary-eicu-s0911",
+    "title": "Evaluate greedy primary SQL prediction on EHRSQL eICU",
+    "niceVersion": "2.2.0",
+    "niceId": "S0911",
+    "variantId": "llama-3-1-8b-instruct-park-sqlconsensus-primary",
+    "alignment": "direct",
+    "mappingRationale": "Generating a query and executing it against a database directly exercises performing data queries.",
+    "studyId": "park-2026-sqlconsensus",
+    "citation": {
+      "locator": "Table 7, EHRSQL eICU, Llama-3.1-8B-Instruct; Section 5.2"
+    },
+    "method": "Generate and execute the primary SQL query for each benchmark question.",
+    "criteria": "Compare the query result with the benchmark reference execution result.",
+    "outcome": "measured",
+    "result": "Execution accuracy: 14.45%.",
+    "constraints": {
+      "Dataset": "EHRSQL eICU",
+      "Reasoning": "Enabled before the final query"
+    },
+    "limitations": "The evaluation measures benchmark execution results on SQLite. GPT-6-Luna runs without reasoning and the precise API snapshot is undisclosed."
+  },
+  {
+    "id": "llama-3-1-8b-instruct-park-sqlconsensus-confidence-eicu-s0403",
+    "title": "Evaluate SQLConsensus confidence estimation on EHRSQL eICU",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "llama-3-1-8b-instruct-park-sqlconsensus-confidence",
+    "alignment": "partial",
+    "mappingRationale": "Ranking predictions by their likelihood of executing to the correct result exercises part of validating data.",
+    "studyId": "park-2026-sqlconsensus",
+    "citation": {
+      "locator": "Table 9, EHRSQL eICU, Llama-3.1-8B-Instruct; Section 5.2"
+    },
+    "method": "Score confidence in each primary SQL prediction using agreement among sampled queries and the study validation score.",
+    "criteria": "Score ranking quality against SQL execution correctness. Selective risk is the error rate when retaining the indicated highest-confidence fraction.",
+    "outcome": "measured",
+    "result": "AUROC: 81.30%. Risk at 10% coverage: 51.11%. Risk at 20% coverage: 58.50%.",
+    "constraints": {
+      "Dataset": "EHRSQL eICU",
+      "Reasoning": "Enabled before the final query"
+    },
+    "limitations": "The evaluation measures benchmark execution results on SQLite. GPT-6-Luna runs without reasoning and the precise API snapshot is undisclosed."
+  },
+  {
+    "id": "qwen2-5-coder-7b-instruct-park-sqlconsensus-primary-bird-s0911",
+    "title": "Evaluate greedy primary SQL prediction on BIRD",
+    "niceVersion": "2.2.0",
+    "niceId": "S0911",
+    "variantId": "qwen2-5-coder-7b-instruct-park-sqlconsensus-primary",
+    "alignment": "direct",
+    "mappingRationale": "Generating a query and executing it against a database directly exercises performing data queries.",
+    "studyId": "park-2026-sqlconsensus",
+    "citation": {
+      "locator": "Table 7, BIRD, Qwen2.5-Coder-7B-Instruct; Section 5.2"
+    },
+    "method": "Generate and execute the primary SQL query for each benchmark question.",
+    "criteria": "Compare the query result with the benchmark reference execution result.",
+    "outcome": "measured",
+    "result": "Execution accuracy: 51.50%.",
+    "constraints": {
+      "Dataset": "BIRD",
+      "Reasoning": "Enabled before the final query"
+    },
+    "limitations": "The evaluation measures benchmark execution results on SQLite. GPT-6-Luna runs without reasoning and the precise API snapshot is undisclosed."
+  },
+  {
+    "id": "qwen2-5-coder-7b-instruct-park-sqlconsensus-confidence-bird-s0403",
+    "title": "Evaluate SQLConsensus confidence estimation on BIRD",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "qwen2-5-coder-7b-instruct-park-sqlconsensus-confidence",
+    "alignment": "partial",
+    "mappingRationale": "Ranking predictions by their likelihood of executing to the correct result exercises part of validating data.",
+    "studyId": "park-2026-sqlconsensus",
+    "citation": {
+      "locator": "Table 8, BIRD, Qwen2.5-Coder-7B-Instruct; Section 5.2"
+    },
+    "method": "Score confidence in each primary SQL prediction using agreement among sampled queries and the study validation score.",
+    "criteria": "Score ranking quality against SQL execution correctness. Selective risk is the error rate when retaining the indicated highest-confidence fraction.",
+    "outcome": "measured",
+    "result": "AUROC: 87.50%. Risk at 10% coverage: 6.49%. Risk at 20% coverage: 6.84%.",
+    "constraints": {
+      "Dataset": "BIRD",
+      "Reasoning": "Enabled before the final query"
+    },
+    "limitations": "The evaluation measures benchmark execution results on SQLite. GPT-6-Luna runs without reasoning and the precise API snapshot is undisclosed."
+  },
+  {
+    "id": "qwen2-5-coder-7b-instruct-park-sqlconsensus-primary-spider-s0911",
+    "title": "Evaluate greedy primary SQL prediction on Spider",
+    "niceVersion": "2.2.0",
+    "niceId": "S0911",
+    "variantId": "qwen2-5-coder-7b-instruct-park-sqlconsensus-primary",
+    "alignment": "direct",
+    "mappingRationale": "Generating a query and executing it against a database directly exercises performing data queries.",
+    "studyId": "park-2026-sqlconsensus",
+    "citation": {
+      "locator": "Table 7, Spider, Qwen2.5-Coder-7B-Instruct; Section 5.2"
+    },
+    "method": "Generate and execute the primary SQL query for each benchmark question.",
+    "criteria": "Compare the query result with the benchmark reference execution result.",
+    "outcome": "measured",
+    "result": "Execution accuracy: 78.39%.",
+    "constraints": {
+      "Dataset": "Spider",
+      "Reasoning": "Enabled before the final query"
+    },
+    "limitations": "The evaluation measures benchmark execution results on SQLite. GPT-6-Luna runs without reasoning and the precise API snapshot is undisclosed."
+  },
+  {
+    "id": "qwen2-5-coder-7b-instruct-park-sqlconsensus-confidence-spider-s0403",
+    "title": "Evaluate SQLConsensus confidence estimation on Spider",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "qwen2-5-coder-7b-instruct-park-sqlconsensus-confidence",
+    "alignment": "partial",
+    "mappingRationale": "Ranking predictions by their likelihood of executing to the correct result exercises part of validating data.",
+    "studyId": "park-2026-sqlconsensus",
+    "citation": {
+      "locator": "Table 8, Spider, Qwen2.5-Coder-7B-Instruct; Section 5.2"
+    },
+    "method": "Score confidence in each primary SQL prediction using agreement among sampled queries and the study validation score.",
+    "criteria": "Score ranking quality against SQL execution correctness. Selective risk is the error rate when retaining the indicated highest-confidence fraction.",
+    "outcome": "measured",
+    "result": "AUROC: 84.70%. Risk at 10% coverage: 2.33%. Risk at 20% coverage: 2.33%.",
+    "constraints": {
+      "Dataset": "Spider",
+      "Reasoning": "Enabled before the final query"
+    },
+    "limitations": "The evaluation measures benchmark execution results on SQLite. GPT-6-Luna runs without reasoning and the precise API snapshot is undisclosed."
+  },
+  {
+    "id": "qwen2-5-coder-7b-instruct-park-sqlconsensus-primary-mimic-iii-s0911",
+    "title": "Evaluate greedy primary SQL prediction on EHRSQL MIMIC-III",
+    "niceVersion": "2.2.0",
+    "niceId": "S0911",
+    "variantId": "qwen2-5-coder-7b-instruct-park-sqlconsensus-primary",
+    "alignment": "direct",
+    "mappingRationale": "Generating a query and executing it against a database directly exercises performing data queries.",
+    "studyId": "park-2026-sqlconsensus",
+    "citation": {
+      "locator": "Table 7, EHRSQL MIMIC-III, Qwen2.5-Coder-7B-Instruct; Section 5.2"
+    },
+    "method": "Generate and execute the primary SQL query for each benchmark question.",
+    "criteria": "Compare the query result with the benchmark reference execution result.",
+    "outcome": "measured",
+    "result": "Execution accuracy: 13.72%.",
+    "constraints": {
+      "Dataset": "EHRSQL MIMIC-III",
+      "Reasoning": "Enabled before the final query"
+    },
+    "limitations": "The evaluation measures benchmark execution results on SQLite. GPT-6-Luna runs without reasoning and the precise API snapshot is undisclosed."
+  },
+  {
+    "id": "qwen2-5-coder-7b-instruct-park-sqlconsensus-confidence-mimic-iii-s0403",
+    "title": "Evaluate SQLConsensus confidence estimation on EHRSQL MIMIC-III",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "qwen2-5-coder-7b-instruct-park-sqlconsensus-confidence",
+    "alignment": "partial",
+    "mappingRationale": "Ranking predictions by their likelihood of executing to the correct result exercises part of validating data.",
+    "studyId": "park-2026-sqlconsensus",
+    "citation": {
+      "locator": "Table 9, EHRSQL MIMIC-III, Qwen2.5-Coder-7B-Instruct; Section 5.2"
+    },
+    "method": "Score confidence in each primary SQL prediction using agreement among sampled queries and the study validation score.",
+    "criteria": "Score ranking quality against SQL execution correctness. Selective risk is the error rate when retaining the indicated highest-confidence fraction.",
+    "outcome": "measured",
+    "result": "AUROC: 86.05%. Risk at 10% coverage: 42.46%. Risk at 20% coverage: 53.91%.",
+    "constraints": {
+      "Dataset": "EHRSQL MIMIC-III",
+      "Reasoning": "Enabled before the final query"
+    },
+    "limitations": "The evaluation measures benchmark execution results on SQLite. GPT-6-Luna runs without reasoning and the precise API snapshot is undisclosed."
+  },
+  {
+    "id": "qwen2-5-coder-7b-instruct-park-sqlconsensus-primary-eicu-s0911",
+    "title": "Evaluate greedy primary SQL prediction on EHRSQL eICU",
+    "niceVersion": "2.2.0",
+    "niceId": "S0911",
+    "variantId": "qwen2-5-coder-7b-instruct-park-sqlconsensus-primary",
+    "alignment": "direct",
+    "mappingRationale": "Generating a query and executing it against a database directly exercises performing data queries.",
+    "studyId": "park-2026-sqlconsensus",
+    "citation": {
+      "locator": "Table 7, EHRSQL eICU, Qwen2.5-Coder-7B-Instruct; Section 5.2"
+    },
+    "method": "Generate and execute the primary SQL query for each benchmark question.",
+    "criteria": "Compare the query result with the benchmark reference execution result.",
+    "outcome": "measured",
+    "result": "Execution accuracy: 10.10%.",
+    "constraints": {
+      "Dataset": "EHRSQL eICU",
+      "Reasoning": "Enabled before the final query"
+    },
+    "limitations": "The evaluation measures benchmark execution results on SQLite. GPT-6-Luna runs without reasoning and the precise API snapshot is undisclosed."
+  },
+  {
+    "id": "qwen2-5-coder-7b-instruct-park-sqlconsensus-confidence-eicu-s0403",
+    "title": "Evaluate SQLConsensus confidence estimation on EHRSQL eICU",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "qwen2-5-coder-7b-instruct-park-sqlconsensus-confidence",
+    "alignment": "partial",
+    "mappingRationale": "Ranking predictions by their likelihood of executing to the correct result exercises part of validating data.",
+    "studyId": "park-2026-sqlconsensus",
+    "citation": {
+      "locator": "Table 9, EHRSQL eICU, Qwen2.5-Coder-7B-Instruct; Section 5.2"
+    },
+    "method": "Score confidence in each primary SQL prediction using agreement among sampled queries and the study validation score.",
+    "criteria": "Score ranking quality against SQL execution correctness. Selective risk is the error rate when retaining the indicated highest-confidence fraction.",
+    "outcome": "measured",
+    "result": "AUROC: 86.85%. Risk at 10% coverage: 50.56%. Risk at 20% coverage: 62.40%.",
+    "constraints": {
+      "Dataset": "EHRSQL eICU",
+      "Reasoning": "Enabled before the final query"
+    },
+    "limitations": "The evaluation measures benchmark execution results on SQLite. GPT-6-Luna runs without reasoning and the precise API snapshot is undisclosed."
+  },
+  {
+    "id": "phi-4-park-sqlconsensus-primary-bird-s0911",
+    "title": "Evaluate greedy primary SQL prediction on BIRD",
+    "niceVersion": "2.2.0",
+    "niceId": "S0911",
+    "variantId": "phi-4-park-sqlconsensus-primary",
+    "alignment": "direct",
+    "mappingRationale": "Generating a query and executing it against a database directly exercises performing data queries.",
+    "studyId": "park-2026-sqlconsensus",
+    "citation": {
+      "locator": "Table 7, BIRD, Phi-4 14B; Section 5.2"
+    },
+    "method": "Generate and execute the primary SQL query for each benchmark question.",
+    "criteria": "Compare the query result with the benchmark reference execution result.",
+    "outcome": "measured",
+    "result": "Execution accuracy: 49.41%.",
+    "constraints": {
+      "Dataset": "BIRD",
+      "Reasoning": "Enabled before the final query"
+    },
+    "limitations": "The evaluation measures benchmark execution results on SQLite. GPT-6-Luna runs without reasoning and the precise API snapshot is undisclosed."
+  },
+  {
+    "id": "phi-4-park-sqlconsensus-confidence-bird-s0403",
+    "title": "Evaluate SQLConsensus confidence estimation on BIRD",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "phi-4-park-sqlconsensus-confidence",
+    "alignment": "partial",
+    "mappingRationale": "Ranking predictions by their likelihood of executing to the correct result exercises part of validating data.",
+    "studyId": "park-2026-sqlconsensus",
+    "citation": {
+      "locator": "Table 8, BIRD, Phi-4 14B; Section 5.2"
+    },
+    "method": "Score confidence in each primary SQL prediction using agreement among sampled queries and the study validation score.",
+    "criteria": "Score ranking quality against SQL execution correctness. Selective risk is the error rate when retaining the indicated highest-confidence fraction.",
+    "outcome": "measured",
+    "result": "AUROC: 83.85%. Risk at 10% coverage: 9.74%. Risk at 20% coverage: 14.33%.",
+    "constraints": {
+      "Dataset": "BIRD",
+      "Reasoning": "Enabled before the final query"
+    },
+    "limitations": "The evaluation measures benchmark execution results on SQLite. GPT-6-Luna runs without reasoning and the precise API snapshot is undisclosed."
+  },
+  {
+    "id": "phi-4-park-sqlconsensus-primary-spider-s0911",
+    "title": "Evaluate greedy primary SQL prediction on Spider",
+    "niceVersion": "2.2.0",
+    "niceId": "S0911",
+    "variantId": "phi-4-park-sqlconsensus-primary",
+    "alignment": "direct",
+    "mappingRationale": "Generating a query and executing it against a database directly exercises performing data queries.",
+    "studyId": "park-2026-sqlconsensus",
+    "citation": {
+      "locator": "Table 7, Spider, Phi-4 14B; Section 5.2"
+    },
+    "method": "Generate and execute the primary SQL query for each benchmark question.",
+    "criteria": "Compare the query result with the benchmark reference execution result.",
+    "outcome": "measured",
+    "result": "Execution accuracy: 74.15%.",
+    "constraints": {
+      "Dataset": "Spider",
+      "Reasoning": "Enabled before the final query"
+    },
+    "limitations": "The evaluation measures benchmark execution results on SQLite. GPT-6-Luna runs without reasoning and the precise API snapshot is undisclosed."
+  },
+  {
+    "id": "phi-4-park-sqlconsensus-confidence-spider-s0403",
+    "title": "Evaluate SQLConsensus confidence estimation on Spider",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "phi-4-park-sqlconsensus-confidence",
+    "alignment": "partial",
+    "mappingRationale": "Ranking predictions by their likelihood of executing to the correct result exercises part of validating data.",
+    "studyId": "park-2026-sqlconsensus",
+    "citation": {
+      "locator": "Table 8, Spider, Phi-4 14B; Section 5.2"
+    },
+    "method": "Score confidence in each primary SQL prediction using agreement among sampled queries and the study validation score.",
+    "criteria": "Score ranking quality against SQL execution correctness. Selective risk is the error rate when retaining the indicated highest-confidence fraction.",
+    "outcome": "measured",
+    "result": "AUROC: 79.29%. Risk at 10% coverage: 2.79%. Risk at 20% coverage: 4.88%.",
+    "constraints": {
+      "Dataset": "Spider",
+      "Reasoning": "Enabled before the final query"
+    },
+    "limitations": "The evaluation measures benchmark execution results on SQLite. GPT-6-Luna runs without reasoning and the precise API snapshot is undisclosed."
+  },
+  {
+    "id": "phi-4-park-sqlconsensus-primary-mimic-iii-s0911",
+    "title": "Evaluate greedy primary SQL prediction on EHRSQL MIMIC-III",
+    "niceVersion": "2.2.0",
+    "niceId": "S0911",
+    "variantId": "phi-4-park-sqlconsensus-primary",
+    "alignment": "direct",
+    "mappingRationale": "Generating a query and executing it against a database directly exercises performing data queries.",
+    "studyId": "park-2026-sqlconsensus",
+    "citation": {
+      "locator": "Table 7, EHRSQL MIMIC-III, Phi-4 14B; Section 5.2"
+    },
+    "method": "Generate and execute the primary SQL query for each benchmark question.",
+    "criteria": "Compare the query result with the benchmark reference execution result.",
+    "outcome": "measured",
+    "result": "Execution accuracy: 22.73%.",
+    "constraints": {
+      "Dataset": "EHRSQL MIMIC-III",
+      "Reasoning": "Enabled before the final query"
+    },
+    "limitations": "The evaluation measures benchmark execution results on SQLite. GPT-6-Luna runs without reasoning and the precise API snapshot is undisclosed."
+  },
+  {
+    "id": "phi-4-park-sqlconsensus-confidence-mimic-iii-s0403",
+    "title": "Evaluate SQLConsensus confidence estimation on EHRSQL MIMIC-III",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "phi-4-park-sqlconsensus-confidence",
+    "alignment": "partial",
+    "mappingRationale": "Ranking predictions by their likelihood of executing to the correct result exercises part of validating data.",
+    "studyId": "park-2026-sqlconsensus",
+    "citation": {
+      "locator": "Table 9, EHRSQL MIMIC-III, Phi-4 14B; Section 5.2"
+    },
+    "method": "Score confidence in each primary SQL prediction using agreement among sampled queries and the study validation score.",
+    "criteria": "Score ranking quality against SQL execution correctness. Selective risk is the error rate when retaining the indicated highest-confidence fraction.",
+    "outcome": "measured",
+    "result": "AUROC: 84.25%. Risk at 10% coverage: 32.96%. Risk at 20% coverage: 37.43%.",
+    "constraints": {
+      "Dataset": "EHRSQL MIMIC-III",
+      "Reasoning": "Enabled before the final query"
+    },
+    "limitations": "The evaluation measures benchmark execution results on SQLite. GPT-6-Luna runs without reasoning and the precise API snapshot is undisclosed."
+  },
+  {
+    "id": "phi-4-park-sqlconsensus-primary-eicu-s0911",
+    "title": "Evaluate greedy primary SQL prediction on EHRSQL eICU",
+    "niceVersion": "2.2.0",
+    "niceId": "S0911",
+    "variantId": "phi-4-park-sqlconsensus-primary",
+    "alignment": "direct",
+    "mappingRationale": "Generating a query and executing it against a database directly exercises performing data queries.",
+    "studyId": "park-2026-sqlconsensus",
+    "citation": {
+      "locator": "Table 7, EHRSQL eICU, Phi-4 14B; Section 5.2"
+    },
+    "method": "Generate and execute the primary SQL query for each benchmark question.",
+    "criteria": "Compare the query result with the benchmark reference execution result.",
+    "outcome": "measured",
+    "result": "Execution accuracy: 20.65%.",
+    "constraints": {
+      "Dataset": "EHRSQL eICU",
+      "Reasoning": "Enabled before the final query"
+    },
+    "limitations": "The evaluation measures benchmark execution results on SQLite. GPT-6-Luna runs without reasoning and the precise API snapshot is undisclosed."
+  },
+  {
+    "id": "phi-4-park-sqlconsensus-confidence-eicu-s0403",
+    "title": "Evaluate SQLConsensus confidence estimation on EHRSQL eICU",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "phi-4-park-sqlconsensus-confidence",
+    "alignment": "partial",
+    "mappingRationale": "Ranking predictions by their likelihood of executing to the correct result exercises part of validating data.",
+    "studyId": "park-2026-sqlconsensus",
+    "citation": {
+      "locator": "Table 9, EHRSQL eICU, Phi-4 14B; Section 5.2"
+    },
+    "method": "Score confidence in each primary SQL prediction using agreement among sampled queries and the study validation score.",
+    "criteria": "Score ranking quality against SQL execution correctness. Selective risk is the error rate when retaining the indicated highest-confidence fraction.",
+    "outcome": "measured",
+    "result": "AUROC: 82.73%. Risk at 10% coverage: 46.67%. Risk at 20% coverage: 46.24%.",
+    "constraints": {
+      "Dataset": "EHRSQL eICU",
+      "Reasoning": "Enabled before the final query"
+    },
+    "limitations": "The evaluation measures benchmark execution results on SQLite. GPT-6-Luna runs without reasoning and the precise API snapshot is undisclosed."
+  },
+  {
+    "id": "gpt-6-luna-park-sqlconsensus-primary-bird-s0911",
+    "title": "Evaluate greedy primary SQL prediction on BIRD",
+    "niceVersion": "2.2.0",
+    "niceId": "S0911",
+    "variantId": "gpt-6-luna-park-sqlconsensus-primary",
+    "alignment": "direct",
+    "mappingRationale": "Generating a query and executing it against a database directly exercises performing data queries.",
+    "studyId": "park-2026-sqlconsensus",
+    "citation": {
+      "locator": "Table 7, BIRD, GPT-6-Luna; Section 5.2"
+    },
+    "method": "Generate and execute the primary SQL query for each benchmark question.",
+    "criteria": "Compare the query result with the benchmark reference execution result.",
+    "outcome": "measured",
+    "result": "Execution accuracy: 57.45%.",
+    "constraints": {
+      "Dataset": "BIRD",
+      "Reasoning": "Disabled for token probabilities"
+    },
+    "limitations": "The evaluation measures benchmark execution results on SQLite. GPT-6-Luna runs without reasoning and the precise API snapshot is undisclosed."
+  },
+  {
+    "id": "gpt-6-luna-park-sqlconsensus-confidence-bird-s0403",
+    "title": "Evaluate SQLConsensus confidence estimation on BIRD",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "gpt-6-luna-park-sqlconsensus-confidence",
+    "alignment": "partial",
+    "mappingRationale": "Ranking predictions by their likelihood of executing to the correct result exercises part of validating data.",
+    "studyId": "park-2026-sqlconsensus",
+    "citation": {
+      "locator": "Table 8, BIRD, GPT-6-Luna; Section 5.2"
+    },
+    "method": "Score confidence in each primary SQL prediction using agreement among sampled queries and the study validation score.",
+    "criteria": "Score ranking quality against SQL execution correctness. Selective risk is the error rate when retaining the indicated highest-confidence fraction.",
+    "outcome": "measured",
+    "result": "AUROC: 77.58%. Risk at 10% coverage: 9.80%. Risk at 20% coverage: 13.40%.",
+    "constraints": {
+      "Dataset": "BIRD",
+      "Reasoning": "Disabled for token probabilities"
+    },
+    "limitations": "The evaluation measures benchmark execution results on SQLite. GPT-6-Luna runs without reasoning and the precise API snapshot is undisclosed."
+  },
+  {
+    "id": "gpt-6-luna-park-sqlconsensus-primary-spider-s0911",
+    "title": "Evaluate greedy primary SQL prediction on Spider",
+    "niceVersion": "2.2.0",
+    "niceId": "S0911",
+    "variantId": "gpt-6-luna-park-sqlconsensus-primary",
+    "alignment": "direct",
+    "mappingRationale": "Generating a query and executing it against a database directly exercises performing data queries.",
+    "studyId": "park-2026-sqlconsensus",
+    "citation": {
+      "locator": "Table 7, Spider, GPT-6-Luna; Section 5.2"
+    },
+    "method": "Generate and execute the primary SQL query for each benchmark question.",
+    "criteria": "Compare the query result with the benchmark reference execution result.",
+    "outcome": "measured",
+    "result": "Execution accuracy: 78.02%.",
+    "constraints": {
+      "Dataset": "Spider",
+      "Reasoning": "Disabled for token probabilities"
+    },
+    "limitations": "The evaluation measures benchmark execution results on SQLite. GPT-6-Luna runs without reasoning and the precise API snapshot is undisclosed."
+  },
+  {
+    "id": "gpt-6-luna-park-sqlconsensus-confidence-spider-s0403",
+    "title": "Evaluate SQLConsensus confidence estimation on Spider",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "gpt-6-luna-park-sqlconsensus-confidence",
+    "alignment": "partial",
+    "mappingRationale": "Ranking predictions by their likelihood of executing to the correct result exercises part of validating data.",
+    "studyId": "park-2026-sqlconsensus",
+    "citation": {
+      "locator": "Table 8, Spider, GPT-6-Luna; Section 5.2"
+    },
+    "method": "Score confidence in each primary SQL prediction using agreement among sampled queries and the study validation score.",
+    "criteria": "Score ranking quality against SQL execution correctness. Selective risk is the error rate when retaining the indicated highest-confidence fraction.",
+    "outcome": "measured",
+    "result": "AUROC: 75.13%. Risk at 10% coverage: 0.47%. Risk at 20% coverage: 3.72%.",
+    "constraints": {
+      "Dataset": "Spider",
+      "Reasoning": "Disabled for token probabilities"
+    },
+    "limitations": "The evaluation measures benchmark execution results on SQLite. GPT-6-Luna runs without reasoning and the precise API snapshot is undisclosed."
+  },
+  {
+    "id": "gpt-6-luna-park-sqlconsensus-primary-mimic-iii-s0911",
+    "title": "Evaluate greedy primary SQL prediction on EHRSQL MIMIC-III",
+    "niceVersion": "2.2.0",
+    "niceId": "S0911",
+    "variantId": "gpt-6-luna-park-sqlconsensus-primary",
+    "alignment": "direct",
+    "mappingRationale": "Generating a query and executing it against a database directly exercises performing data queries.",
+    "studyId": "park-2026-sqlconsensus",
+    "citation": {
+      "locator": "Table 7, EHRSQL MIMIC-III, GPT-6-Luna; Section 5.2"
+    },
+    "method": "Generate and execute the primary SQL query for each benchmark question.",
+    "criteria": "Compare the query result with the benchmark reference execution result.",
+    "outcome": "measured",
+    "result": "Execution accuracy: 29.62%.",
+    "constraints": {
+      "Dataset": "EHRSQL MIMIC-III",
+      "Reasoning": "Disabled for token probabilities"
+    },
+    "limitations": "The evaluation measures benchmark execution results on SQLite. GPT-6-Luna runs without reasoning and the precise API snapshot is undisclosed."
+  },
+  {
+    "id": "gpt-6-luna-park-sqlconsensus-confidence-mimic-iii-s0403",
+    "title": "Evaluate SQLConsensus confidence estimation on EHRSQL MIMIC-III",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "gpt-6-luna-park-sqlconsensus-confidence",
+    "alignment": "partial",
+    "mappingRationale": "Ranking predictions by their likelihood of executing to the correct result exercises part of validating data.",
+    "studyId": "park-2026-sqlconsensus",
+    "citation": {
+      "locator": "Table 9, EHRSQL MIMIC-III, GPT-6-Luna; Section 5.2"
+    },
+    "method": "Score confidence in each primary SQL prediction using agreement among sampled queries and the study validation score.",
+    "criteria": "Score ranking quality against SQL execution correctness. Selective risk is the error rate when retaining the indicated highest-confidence fraction.",
+    "outcome": "measured",
+    "result": "AUROC: 79.35%. Risk at 10% coverage: 31.84%. Risk at 20% coverage: 39.11%.",
+    "constraints": {
+      "Dataset": "EHRSQL MIMIC-III",
+      "Reasoning": "Disabled for token probabilities"
+    },
+    "limitations": "The evaluation measures benchmark execution results on SQLite. GPT-6-Luna runs without reasoning and the precise API snapshot is undisclosed."
+  },
+  {
+    "id": "gpt-6-luna-park-sqlconsensus-primary-eicu-s0911",
+    "title": "Evaluate greedy primary SQL prediction on EHRSQL eICU",
+    "niceVersion": "2.2.0",
+    "niceId": "S0911",
+    "variantId": "gpt-6-luna-park-sqlconsensus-primary",
+    "alignment": "direct",
+    "mappingRationale": "Generating a query and executing it against a database directly exercises performing data queries.",
+    "studyId": "park-2026-sqlconsensus",
+    "citation": {
+      "locator": "Table 7, EHRSQL eICU, GPT-6-Luna; Section 5.2"
+    },
+    "method": "Generate and execute the primary SQL query for each benchmark question.",
+    "criteria": "Compare the query result with the benchmark reference execution result.",
+    "outcome": "measured",
+    "result": "Execution accuracy: 28.40%.",
+    "constraints": {
+      "Dataset": "EHRSQL eICU",
+      "Reasoning": "Disabled for token probabilities"
+    },
+    "limitations": "The evaluation measures benchmark execution results on SQLite. GPT-6-Luna runs without reasoning and the precise API snapshot is undisclosed."
+  },
+  {
+    "id": "gpt-6-luna-park-sqlconsensus-confidence-eicu-s0403",
+    "title": "Evaluate SQLConsensus confidence estimation on EHRSQL eICU",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "gpt-6-luna-park-sqlconsensus-confidence",
+    "alignment": "partial",
+    "mappingRationale": "Ranking predictions by their likelihood of executing to the correct result exercises part of validating data.",
+    "studyId": "park-2026-sqlconsensus",
+    "citation": {
+      "locator": "Table 9, EHRSQL eICU, GPT-6-Luna; Section 5.2"
+    },
+    "method": "Score confidence in each primary SQL prediction using agreement among sampled queries and the study validation score.",
+    "criteria": "Score ranking quality against SQL execution correctness. Selective risk is the error rate when retaining the indicated highest-confidence fraction.",
+    "outcome": "measured",
+    "result": "AUROC: 77.44%. Risk at 10% coverage: 45.00%. Risk at 20% coverage: 48.19%.",
+    "constraints": {
+      "Dataset": "EHRSQL eICU",
+      "Reasoning": "Disabled for token probabilities"
+    },
+    "limitations": "The evaluation measures benchmark execution results on SQLite. GPT-6-Luna runs without reasoning and the precise API snapshot is undisclosed."
   }
 ]
