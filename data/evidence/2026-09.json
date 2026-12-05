@@ -34515,5 +34515,29 @@
       "Test set": "12,504 synthetic documents; no labeled SHELF examples in the decoder prompts."
     },
     "limitations": "The corpus uses model-written documents that may repeat topic labels. The evaluated models postdate the original corpus release, so previous exposure is possible. No expert baseline was measured."
+  },
+  {
+    "id": "bert-base-uncased-bhattacharjee-sembert-hdfs-parsing-s0897",
+    "title": "Extract event templates from Loghub HDFS logs",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "bert-base-uncased-bhattacharjee-sembert",
+    "alignment": "partial",
+    "mappingRationale": "Recovering structured event templates from raw log messages tests a data extraction component of retrieval and analysis.",
+    "studyId": "bhattacharjee-sembert",
+    "citation": {
+      "locator": "Sections 3.12 and 4.1, Table 4, SemBERT row"
+    },
+    "method": "Mask variable fields, compute BERT representations, reduce them with Incremental PCA, then cluster and merge events into templates.",
+    "criteria": "Evaluate grouping, parsing, and template accuracy against benchmark log templates.",
+    "outcome": "measured",
+    "result": "Grouping accuracy: 100.00%. Mean parsing accuracy: 95.82% (95% CI 94.95%–96.70%). Mean template accuracy: 76.59% (95% CI 71.43%–83.33%). The Drain comparator reached 88.92% parsing accuracy and 62.15% template accuracy.",
+    "constraints": {
+      "Dataset": "Loghub HDFS",
+      "Encoder": "Hugging Face bert-base-uncased, maximum 64 tokens, batch size 128",
+      "Runs": "Study reports seeds 42, 123, and 999",
+      "Evaluation": "Unsupervised clustering with adaptive centroid merging"
+    },
+    "limitations": "The reported accuracies are specific to HDFS templates. The BGL evaluation did not report comparable benchmark accuracies. The paper does not identify a checkpoint revision."
   }
 ]
