@@ -109713,5 +109713,189 @@
       "Questions in this run": "644"
     },
     "limitations": "The benchmark uses controlled numeric rules drawn from the U.S. Code of Federal Regulations. Runs differ in sample size across models. GoldOracle supplies the reference paragraph and represents an upper-bound evidence condition."
+  },
+  {
+    "id": "qwen3-8-27b-sehgal-inquest-inquest-all-s0863",
+    "title": "Localize software incident causes from reports using Inquest staged workflow",
+    "niceVersion": "2.2.0",
+    "niceId": "S0863",
+    "variantId": "qwen3-8-27b-sehgal-inquest-inquest",
+    "alignment": "partial",
+    "mappingRationale": "Using reports to locate the probable cause of a software failure exercises one part of incident analysis.",
+    "studyId": "sehgal-2026-inquest",
+    "citation": {
+      "locator": "Table II, upper block, Inquest staged workflow; Sections V and VI"
+    },
+    "method": "Rank source files for a reported software failure using the designated workflow. The study hosts Qwen3.8-27B with thinking disabled, temperature zero, and a fixed seed.",
+    "criteria": "A file or region hit must agree with the source location of the eventual fix. Hard cases are reports that name no file the fix changed.",
+    "outcome": "measured",
+    "result": "File accuracy@1: 68.6%. File accuracy@5: 85.9%. Hard-case file accuracy@1: 52.8%. Region accuracy@1: 53.8%.",
+    "constraints": {
+      "Evaluation scope": "evaluation split of 26,544 issues",
+      "Source": "27 open-source projects",
+      "Thinking": "disabled"
+    },
+    "limitations": "The reference is the later fix, which may touch code beyond the underlying cause. The large matched ablation excludes cases without answers in either arm."
+  },
+  {
+    "id": "qwen3-8-27b-sehgal-inquest-locagent-style-sample-s0863",
+    "title": "Localize software incident causes from reports using study reimplementation of LocAgent",
+    "niceVersion": "2.2.0",
+    "niceId": "S0863",
+    "variantId": "qwen3-8-27b-sehgal-inquest-locagent-style",
+    "alignment": "partial",
+    "mappingRationale": "Using reports to locate the probable cause of a software failure exercises one part of incident analysis.",
+    "studyId": "sehgal-2026-inquest",
+    "citation": {
+      "locator": "Table II, lower block, study reimplementation of LocAgent; Sections V and VI"
+    },
+    "method": "Rank source files for a reported software failure using the designated workflow. The study hosts Qwen3.8-27B with thinking disabled, temperature zero, and a fixed seed.",
+    "criteria": "A file or region hit must agree with the source location of the eventual fix. Hard cases are reports that name no file the fix changed.",
+    "outcome": "measured",
+    "result": "File accuracy@1: 59.9%. File accuracy@5: 71.5%. Hard-case file accuracy@1: 40.4%.",
+    "constraints": {
+      "Evaluation scope": "stratified sample of 1,000 issues",
+      "Source": "27 open-source projects",
+      "Thinking": "disabled"
+    },
+    "limitations": "The reference is the later fix, which may touch code beyond the underlying cause. The large matched ablation excludes cases without answers in either arm."
+  },
+  {
+    "id": "qwen3-8-27b-sehgal-inquest-cosil-style-sample-s0863",
+    "title": "Localize software incident causes from reports using study reimplementation of CoSIL",
+    "niceVersion": "2.2.0",
+    "niceId": "S0863",
+    "variantId": "qwen3-8-27b-sehgal-inquest-cosil-style",
+    "alignment": "partial",
+    "mappingRationale": "Using reports to locate the probable cause of a software failure exercises one part of incident analysis.",
+    "studyId": "sehgal-2026-inquest",
+    "citation": {
+      "locator": "Table II, lower block, study reimplementation of CoSIL; Sections V and VI"
+    },
+    "method": "Rank source files for a reported software failure using the designated workflow. The study hosts Qwen3.8-27B with thinking disabled, temperature zero, and a fixed seed.",
+    "criteria": "A file or region hit must agree with the source location of the eventual fix. Hard cases are reports that name no file the fix changed.",
+    "outcome": "measured",
+    "result": "File accuracy@1: 47.2%. File accuracy@5: 59.4%. Hard-case file accuracy@1: 17.2%.",
+    "constraints": {
+      "Evaluation scope": "stratified sample of 1,000 issues",
+      "Source": "27 open-source projects",
+      "Thinking": "disabled"
+    },
+    "limitations": "The reference is the later fix, which may touch code beyond the underlying cause. The large matched ablation excludes cases without answers in either arm."
+  },
+  {
+    "id": "qwen3-8-27b-sehgal-inquest-model-only-sample-s0863",
+    "title": "Localize software incident causes from reports using model-only ranked localization",
+    "niceVersion": "2.2.0",
+    "niceId": "S0863",
+    "variantId": "qwen3-8-27b-sehgal-inquest-model-only",
+    "alignment": "partial",
+    "mappingRationale": "Using reports to locate the probable cause of a software failure exercises one part of incident analysis.",
+    "studyId": "sehgal-2026-inquest",
+    "citation": {
+      "locator": "Table II, lower block, model-only ranked localization; Sections V and VI"
+    },
+    "method": "Rank source files for a reported software failure using the designated workflow. The study hosts Qwen3.8-27B with thinking disabled, temperature zero, and a fixed seed.",
+    "criteria": "A file or region hit must agree with the source location of the eventual fix. Hard cases are reports that name no file the fix changed.",
+    "outcome": "measured",
+    "result": "File accuracy@1: 52.7%. File accuracy@5: 71.0%. Hard-case file accuracy@1: 29.8%.",
+    "constraints": {
+      "Evaluation scope": "stratified sample of 1,000 issues",
+      "Source": "27 open-source projects",
+      "Thinking": "disabled"
+    },
+    "limitations": "The reference is the later fix, which may touch code beyond the underlying cause. The large matched ablation excludes cases without answers in either arm."
+  },
+  {
+    "id": "qwen3-8-27b-sehgal-inquest-reranker-sample-s0863",
+    "title": "Localize software incident causes from reports using model reranking retrieved candidates",
+    "niceVersion": "2.2.0",
+    "niceId": "S0863",
+    "variantId": "qwen3-8-27b-sehgal-inquest-reranker",
+    "alignment": "partial",
+    "mappingRationale": "Using reports to locate the probable cause of a software failure exercises one part of incident analysis.",
+    "studyId": "sehgal-2026-inquest",
+    "citation": {
+      "locator": "Table II, lower block, model reranking retrieved candidates; Sections V and VI"
+    },
+    "method": "Rank source files for a reported software failure using the designated workflow. The study hosts Qwen3.8-27B with thinking disabled, temperature zero, and a fixed seed.",
+    "criteria": "A file or region hit must agree with the source location of the eventual fix. Hard cases are reports that name no file the fix changed.",
+    "outcome": "measured",
+    "result": "File accuracy@1: 60.8%. File accuracy@5: 79.0%. Hard-case file accuracy@1: 39.3%.",
+    "constraints": {
+      "Evaluation scope": "stratified sample of 1,000 issues",
+      "Source": "27 open-source projects",
+      "Thinking": "disabled"
+    },
+    "limitations": "The reference is the later fix, which may touch code beyond the underlying cause. The large matched ablation excludes cases without answers in either arm."
+  },
+  {
+    "id": "qwen3-8-27b-sehgal-inquest-inquest-sample-s0863",
+    "title": "Localize software incident causes from reports using Inquest staged workflow",
+    "niceVersion": "2.2.0",
+    "niceId": "S0863",
+    "variantId": "qwen3-8-27b-sehgal-inquest-inquest",
+    "alignment": "partial",
+    "mappingRationale": "Using reports to locate the probable cause of a software failure exercises one part of incident analysis.",
+    "studyId": "sehgal-2026-inquest",
+    "citation": {
+      "locator": "Table II, lower block, Inquest staged workflow; Sections V and VI"
+    },
+    "method": "Rank source files for a reported software failure using the designated workflow. The study hosts Qwen3.8-27B with thinking disabled, temperature zero, and a fixed seed.",
+    "criteria": "A file or region hit must agree with the source location of the eventual fix. Hard cases are reports that name no file the fix changed.",
+    "outcome": "measured",
+    "result": "File accuracy@1: 67.1%. File accuracy@5: 85.1%. Hard-case file accuracy@1: 52.2%. Region accuracy@1: 53.3%.",
+    "constraints": {
+      "Evaluation scope": "stratified sample of 1,000 issues",
+      "Source": "27 open-source projects",
+      "Thinking": "disabled"
+    },
+    "limitations": "The reference is the later fix, which may touch code beyond the underlying cause. The large matched ablation excludes cases without answers in either arm."
+  },
+  {
+    "id": "qwen3-8-27b-sehgal-inquest-loop-paired-s0863",
+    "title": "Localize software incident causes from reports using unconstrained loop with the same tools",
+    "niceVersion": "2.2.0",
+    "niceId": "S0863",
+    "variantId": "qwen3-8-27b-sehgal-inquest-loop",
+    "alignment": "partial",
+    "mappingRationale": "Using reports to locate the probable cause of a software failure exercises one part of incident analysis.",
+    "studyId": "sehgal-2026-inquest",
+    "citation": {
+      "locator": "Table III, unconstrained loop with the same tools; Sections V and VI"
+    },
+    "method": "Rank source files for a reported software failure using the designated workflow. The study hosts Qwen3.8-27B with thinking disabled, temperature zero, and a fixed seed.",
+    "criteria": "A file or region hit must agree with the source location of the eventual fix. Hard cases are reports that name no file the fix changed.",
+    "outcome": "measured",
+    "result": "File accuracy@1: 67.9%. File accuracy@5: 86.8%. Hard-case file accuracy@1: 53.3%. Region accuracy@1: 39.8%.",
+    "constraints": {
+      "Evaluation scope": "paired subset of 26,537 answered issues",
+      "Source": "27 open-source projects",
+      "Thinking": "disabled"
+    },
+    "limitations": "The reference is the later fix, which may touch code beyond the underlying cause. The large matched ablation excludes cases without answers in either arm."
+  },
+  {
+    "id": "qwen3-8-27b-sehgal-inquest-inquest-paired-s0863",
+    "title": "Localize software incident causes from reports using Inquest staged workflow",
+    "niceVersion": "2.2.0",
+    "niceId": "S0863",
+    "variantId": "qwen3-8-27b-sehgal-inquest-inquest",
+    "alignment": "partial",
+    "mappingRationale": "Using reports to locate the probable cause of a software failure exercises one part of incident analysis.",
+    "studyId": "sehgal-2026-inquest",
+    "citation": {
+      "locator": "Table III, Inquest staged workflow; Sections V and VI"
+    },
+    "method": "Rank source files for a reported software failure using the designated workflow. The study hosts Qwen3.8-27B with thinking disabled, temperature zero, and a fixed seed.",
+    "criteria": "A file or region hit must agree with the source location of the eventual fix. Hard cases are reports that name no file the fix changed.",
+    "outcome": "measured",
+    "result": "File accuracy@1: 68.6%. File accuracy@5: 85.9%. Hard-case file accuracy@1: 52.8%. Region accuracy@1: 53.8%.",
+    "constraints": {
+      "Evaluation scope": "paired subset of 26,537 answered issues",
+      "Source": "27 open-source projects",
+      "Thinking": "disabled"
+    },
+    "limitations": "The reference is the later fix, which may touch code beyond the underlying cause. The large matched ablation excludes cases without answers in either arm."
   }
 ]
