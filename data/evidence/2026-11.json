@@ -67846,5 +67846,269 @@
       "Model roles": "Qwen3.7-Plus generates candidate queries; the Judge, where present, is Qwen3.7-Plus or Qwen3.8-Max as specified. Qwen3.8-Max is used for review where enabled."
     },
     "limitations": "Some conditions use fixed candidate pools while knowledge-access conditions regenerate candidates. The oracle establishes a candidate ceiling; it cannot identify the correct candidate at deployment."
+  },
+  {
+    "id": "qwen3-embedding-0-6b-rao-fern-bird-evidence-pool-s0897",
+    "title": "Retrieve database schema tables from a pooled catalog in BIRD with evidence",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "qwen3-embedding-0-6b-rao-fern-pool",
+    "alignment": "direct",
+    "mappingRationale": "Retrieving the reference tables from a pooled catalog directly exercises data retrieval.",
+    "studyId": "rao-fern-table-retrieval",
+    "citation": {
+      "locator": "Sections 4 and 6; Table 6, BIRD with evidence (candidate pool)"
+    },
+    "method": "Fuse table scores from Qwen3-Embedding-0.6B, BGE-large-en-v1.5 and BM25, then return the fused candidate ranking.",
+    "criteria": "Measure recall of reference tables at cutoffs 5 and 15 and the percentage of questions with the entire required table set at those cutoffs.",
+    "outcome": "measured",
+    "result": "Recall@5: 86.8%. Recall@15: 96.2%. Complete@5: 75.0%. Complete@15: 91.9%.",
+    "constraints": {
+      "Dataset": "BIRD with evidence",
+      "Model roles": "Frozen Qwen and BGE embedding components operated in BF16."
+    },
+    "limitations": "The outcome measures the full retrieval setup. It does not isolate the Qwen component or measure correctness of the downstream SQL."
+  },
+  {
+    "id": "qwen3-embedding-0-6b-rao-fern-bird-evidence-fern-ev-s0897",
+    "title": "Retrieve database schema tables from a pooled catalog in BIRD with evidence",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "qwen3-embedding-0-6b-rao-fern-fern-ev",
+    "alignment": "direct",
+    "mappingRationale": "Retrieving the reference tables from a pooled catalog directly exercises data retrieval.",
+    "studyId": "rao-fern-table-retrieval",
+    "citation": {
+      "locator": "Sections 4 and 6; Table 6, BIRD with evidence (FERN-ev)"
+    },
+    "method": "Rerank a candidate pool from Qwen3-Embedding-0.6B, BGE-large-en-v1.5 and BM25 using the BIRD-trained FERN-ev LightGBM configuration.",
+    "criteria": "Measure recall of reference tables at cutoffs 5 and 15 and the percentage of questions with the entire required table set at those cutoffs.",
+    "outcome": "measured",
+    "result": "Recall@5: 96.6%. Recall@15: 98.9%. Complete@5: 93.9%. Complete@15: 97.7%.",
+    "constraints": {
+      "Dataset": "BIRD with evidence",
+      "Model roles": "Frozen Qwen and BGE embedding components operated in BF16."
+    },
+    "limitations": "The outcome measures the full retrieval setup. It does not isolate the Qwen component or measure correctness of the downstream SQL."
+  },
+  {
+    "id": "qwen3-embedding-0-6b-rao-fern-bird-question-pool-s0897",
+    "title": "Retrieve database schema tables from a pooled catalog in BIRD question only",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "qwen3-embedding-0-6b-rao-fern-pool",
+    "alignment": "direct",
+    "mappingRationale": "Retrieving the reference tables from a pooled catalog directly exercises data retrieval.",
+    "studyId": "rao-fern-table-retrieval",
+    "citation": {
+      "locator": "Sections 4 and 6; Table 6, BIRD question only (candidate pool)"
+    },
+    "method": "Fuse table scores from Qwen3-Embedding-0.6B, BGE-large-en-v1.5 and BM25, then return the fused candidate ranking.",
+    "criteria": "Measure recall of reference tables at cutoffs 5 and 15 and the percentage of questions with the entire required table set at those cutoffs.",
+    "outcome": "measured",
+    "result": "Recall@5: 81.5%. Recall@15: 94.2%. Complete@5: 67.4%. Complete@15: 88.3%.",
+    "constraints": {
+      "Dataset": "BIRD question only",
+      "Model roles": "Frozen Qwen and BGE embedding components operated in BF16."
+    },
+    "limitations": "The outcome measures the full retrieval setup. It does not isolate the Qwen component or measure correctness of the downstream SQL."
+  },
+  {
+    "id": "qwen3-embedding-0-6b-rao-fern-bird-question-fern-q-s0897",
+    "title": "Retrieve database schema tables from a pooled catalog in BIRD question only",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "qwen3-embedding-0-6b-rao-fern-fern-q",
+    "alignment": "direct",
+    "mappingRationale": "Retrieving the reference tables from a pooled catalog directly exercises data retrieval.",
+    "studyId": "rao-fern-table-retrieval",
+    "citation": {
+      "locator": "Sections 4 and 6; Table 6, BIRD question only (FERN-q)"
+    },
+    "method": "Rerank a candidate pool from Qwen3-Embedding-0.6B, BGE-large-en-v1.5 and BM25 using the BIRD-trained FERN-q LightGBM configuration.",
+    "criteria": "Measure recall of reference tables at cutoffs 5 and 15 and the percentage of questions with the entire required table set at those cutoffs.",
+    "outcome": "measured",
+    "result": "Recall@5: 89.3%. Recall@15: 97.1%. Complete@5: 83.3%. Complete@15: 95.0%.",
+    "constraints": {
+      "Dataset": "BIRD question only",
+      "Model roles": "Frozen Qwen and BGE embedding components operated in BF16."
+    },
+    "limitations": "The outcome measures the full retrieval setup. It does not isolate the Qwen component or measure correctness of the downstream SQL."
+  },
+  {
+    "id": "qwen3-embedding-0-6b-rao-fern-spider-pool-s0897",
+    "title": "Retrieve database schema tables from a pooled catalog in Spider",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "qwen3-embedding-0-6b-rao-fern-pool",
+    "alignment": "direct",
+    "mappingRationale": "Retrieving the reference tables from a pooled catalog directly exercises data retrieval.",
+    "studyId": "rao-fern-table-retrieval",
+    "citation": {
+      "locator": "Sections 4 and 6; Table 6, Spider (candidate pool)"
+    },
+    "method": "Fuse table scores from Qwen3-Embedding-0.6B, BGE-large-en-v1.5 and BM25, then return the fused candidate ranking.",
+    "criteria": "Measure recall of reference tables at cutoffs 5 and 15 and the percentage of questions with the entire required table set at those cutoffs.",
+    "outcome": "measured",
+    "result": "Recall@5: 89.6%. Recall@15: 98.0%. Complete@5: 83.9%. Complete@15: 96.7%.",
+    "constraints": {
+      "Dataset": "Spider",
+      "Model roles": "Frozen Qwen and BGE embedding components operated in BF16."
+    },
+    "limitations": "The outcome measures the full retrieval setup. It does not isolate the Qwen component or measure correctness of the downstream SQL."
+  },
+  {
+    "id": "qwen3-embedding-0-6b-rao-fern-spider-fern-q-s0897",
+    "title": "Retrieve database schema tables from a pooled catalog in Spider",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "qwen3-embedding-0-6b-rao-fern-fern-q",
+    "alignment": "direct",
+    "mappingRationale": "Retrieving the reference tables from a pooled catalog directly exercises data retrieval.",
+    "studyId": "rao-fern-table-retrieval",
+    "citation": {
+      "locator": "Sections 4 and 6; Table 6, Spider (FERN-q)"
+    },
+    "method": "Rerank a candidate pool from Qwen3-Embedding-0.6B, BGE-large-en-v1.5 and BM25 using the BIRD-trained FERN-q LightGBM configuration.",
+    "criteria": "Measure recall of reference tables at cutoffs 5 and 15 and the percentage of questions with the entire required table set at those cutoffs.",
+    "outcome": "measured",
+    "result": "Recall@5: 96.7%. Recall@15: 99.1%. Complete@5: 95.6%. Complete@15: 98.9%.",
+    "constraints": {
+      "Dataset": "Spider",
+      "Model roles": "Frozen Qwen and BGE embedding components operated in BF16."
+    },
+    "limitations": "The outcome measures the full retrieval setup. It does not isolate the Qwen component or measure correctness of the downstream SQL."
+  },
+  {
+    "id": "qwen3-embedding-0-6b-rao-fern-fiben-pool-s0897",
+    "title": "Retrieve database schema tables from a pooled catalog in Fiben",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "qwen3-embedding-0-6b-rao-fern-pool",
+    "alignment": "direct",
+    "mappingRationale": "Retrieving the reference tables from a pooled catalog directly exercises data retrieval.",
+    "studyId": "rao-fern-table-retrieval",
+    "citation": {
+      "locator": "Sections 4 and 6; Table 6, Fiben (candidate pool)"
+    },
+    "method": "Fuse table scores from Qwen3-Embedding-0.6B, BGE-large-en-v1.5 and BM25, then return the fused candidate ranking.",
+    "criteria": "Measure recall of reference tables at cutoffs 5 and 15 and the percentage of questions with the entire required table set at those cutoffs.",
+    "outcome": "measured",
+    "result": "Recall@5: 24.8%. Recall@15: 39.3%. Complete@5: 0.7%. Complete@15: 4.0%.",
+    "constraints": {
+      "Dataset": "Fiben",
+      "Model roles": "Frozen Qwen and BGE embedding components operated in BF16."
+    },
+    "limitations": "The outcome measures the full retrieval setup. It does not isolate the Qwen component or measure correctness of the downstream SQL."
+  },
+  {
+    "id": "qwen3-embedding-0-6b-rao-fern-fiben-fern-schema-s0897",
+    "title": "Retrieve database schema tables from a pooled catalog in Fiben",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "qwen3-embedding-0-6b-rao-fern-fern-schema",
+    "alignment": "direct",
+    "mappingRationale": "Retrieving the reference tables from a pooled catalog directly exercises data retrieval.",
+    "studyId": "rao-fern-table-retrieval",
+    "citation": {
+      "locator": "Sections 4 and 6; Table 6, Fiben (FERN-schema)"
+    },
+    "method": "Rerank a candidate pool from Qwen3-Embedding-0.6B, BGE-large-en-v1.5 and BM25 using the BIRD-trained FERN-schema LightGBM configuration.",
+    "criteria": "Measure recall of reference tables at cutoffs 5 and 15 and the percentage of questions with the entire required table set at those cutoffs.",
+    "outcome": "measured",
+    "result": "Recall@5: 36.7%. Recall@15: 54.2%. Complete@5: 3.7%. Complete@15: 15.1%.",
+    "constraints": {
+      "Dataset": "Fiben",
+      "Model roles": "Frozen Qwen and BGE embedding components operated in BF16."
+    },
+    "limitations": "The outcome measures the full retrieval setup. It does not isolate the Qwen component or measure correctness of the downstream SQL."
+  },
+  {
+    "id": "qwen3-embedding-0-6b-rao-fern-beaver-real-pool-s0897",
+    "title": "Retrieve database schema tables from a pooled catalog in BEAVER real (121 questions)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "qwen3-embedding-0-6b-rao-fern-pool",
+    "alignment": "direct",
+    "mappingRationale": "Retrieving the reference tables from a pooled catalog directly exercises data retrieval.",
+    "studyId": "rao-fern-table-retrieval",
+    "citation": {
+      "locator": "Sections 4 and 6; Table 8, BEAVER real (121 questions) (candidate pool)"
+    },
+    "method": "Fuse table scores from Qwen3-Embedding-0.6B, BGE-large-en-v1.5 and BM25, then return the fused candidate ranking.",
+    "criteria": "Measure recall of reference tables at cutoffs 5 and 15 and the percentage of questions with the entire required table set at those cutoffs.",
+    "outcome": "measured",
+    "result": "Recall@5: 55.3%. Recall@15: 78.8%. Complete@5: 20.7%. Complete@15: 39.7%.",
+    "constraints": {
+      "Dataset": "BEAVER real (121 questions)",
+      "Model roles": "Frozen Qwen and BGE embedding components operated in BF16."
+    },
+    "limitations": "The outcome measures the full retrieval setup. It does not isolate the Qwen component or measure correctness of the downstream SQL."
+  },
+  {
+    "id": "qwen3-embedding-0-6b-rao-fern-beaver-real-fern-schema-s0897",
+    "title": "Retrieve database schema tables from a pooled catalog in BEAVER real (121 questions)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "qwen3-embedding-0-6b-rao-fern-fern-schema",
+    "alignment": "direct",
+    "mappingRationale": "Retrieving the reference tables from a pooled catalog directly exercises data retrieval.",
+    "studyId": "rao-fern-table-retrieval",
+    "citation": {
+      "locator": "Sections 4 and 6; Table 8, BEAVER real (121 questions) (FERN-schema)"
+    },
+    "method": "Rerank a candidate pool from Qwen3-Embedding-0.6B, BGE-large-en-v1.5 and BM25 using the BIRD-trained FERN-schema LightGBM configuration.",
+    "criteria": "Measure recall of reference tables at cutoffs 5 and 15 and the percentage of questions with the entire required table set at those cutoffs.",
+    "outcome": "measured",
+    "result": "Recall@5: 57.0%. Recall@15: 82.1%. Complete@5: 22.3%. Complete@15: 49.6%.",
+    "constraints": {
+      "Dataset": "BEAVER real (121 questions)",
+      "Model roles": "Frozen Qwen and BGE embedding components operated in BF16."
+    },
+    "limitations": "The outcome measures the full retrieval setup. It does not isolate the Qwen component or measure correctness of the downstream SQL."
+  },
+  {
+    "id": "qwen3-embedding-0-6b-rao-fern-beaver-synthetic-pool-s0897",
+    "title": "Retrieve database schema tables from a pooled catalog in BEAVER synthetic (1,000 questions)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "qwen3-embedding-0-6b-rao-fern-pool",
+    "alignment": "direct",
+    "mappingRationale": "Retrieving the reference tables from a pooled catalog directly exercises data retrieval.",
+    "studyId": "rao-fern-table-retrieval",
+    "citation": {
+      "locator": "Sections 4 and 6; Table 8, BEAVER synthetic (1,000 questions) (candidate pool)"
+    },
+    "method": "Fuse table scores from Qwen3-Embedding-0.6B, BGE-large-en-v1.5 and BM25, then return the fused candidate ranking.",
+    "criteria": "Measure recall of reference tables at cutoffs 5 and 15 and the percentage of questions with the entire required table set at those cutoffs.",
+    "outcome": "measured",
+    "result": "Recall@5: 54.6%. Recall@15: 88.0%. Complete@5: 16.5%. Complete@15: 61.0%.",
+    "constraints": {
+      "Dataset": "BEAVER synthetic (1,000 questions)",
+      "Model roles": "Frozen Qwen and BGE embedding components operated in BF16."
+    },
+    "limitations": "The outcome measures the full retrieval setup. It does not isolate the Qwen component or measure correctness of the downstream SQL."
+  },
+  {
+    "id": "qwen3-embedding-0-6b-rao-fern-beaver-synthetic-fern-schema-s0897",
+    "title": "Retrieve database schema tables from a pooled catalog in BEAVER synthetic (1,000 questions)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "qwen3-embedding-0-6b-rao-fern-fern-schema",
+    "alignment": "direct",
+    "mappingRationale": "Retrieving the reference tables from a pooled catalog directly exercises data retrieval.",
+    "studyId": "rao-fern-table-retrieval",
+    "citation": {
+      "locator": "Sections 4 and 6; Table 8, BEAVER synthetic (1,000 questions) (FERN-schema)"
+    },
+    "method": "Rerank a candidate pool from Qwen3-Embedding-0.6B, BGE-large-en-v1.5 and BM25 using the BIRD-trained FERN-schema LightGBM configuration.",
+    "criteria": "Measure recall of reference tables at cutoffs 5 and 15 and the percentage of questions with the entire required table set at those cutoffs.",
+    "outcome": "measured",
+    "result": "Recall@5: 61.7%. Recall@15: 88.9%. Complete@5: 22.5%. Complete@15: 63.3%.",
+    "constraints": {
+      "Dataset": "BEAVER synthetic (1,000 questions)",
+      "Model roles": "Frozen Qwen and BGE embedding components operated in BF16."
+    },
+    "limitations": "The outcome measures the full retrieval setup. It does not isolate the Qwen component or measure correctness of the downstream SQL."
   }
 ]
