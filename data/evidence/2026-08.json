@@ -16829,5 +16829,401 @@
       "Configuration": "Temperature 0, 32,768 output tokens, and up to 20 steps or 2,700 seconds. GPT-5.4 and Claude Sonnet 4.6 use OpenRouter. Other tested models use local vLLM."
     },
     "limitations": "The composite partly uses a model judge and does not directly measure query correctness or deployment readiness. Score distributions vary with temporal evidence and the benchmark rubric."
+  },
+  {
+    "id": "mistral-7b-instruct-v0-2-xiao-text-adbench-prompt-aggregate-s0648",
+    "title": "Detecting anomalous text (average across 12 reported datasets)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0648",
+    "variantId": "mistral-7b-instruct-v0-2-xiao-text-adbench-v2-prompt",
+    "alignment": "direct",
+    "mappingRationale": "Flagging atypical texts directly exercises anomaly detection within the benchmark's definition of atypical content.",
+    "studyId": "xiao-text-adbench-v2",
+    "citation": {
+      "locator": "Tables 7 and 8, average across 12 reported datasets results; Sections 4.1–4.3 and 5.2"
+    },
+    "method": "Use the model's direct prompted judgment about whether the test text is anomalous, with examples of typical content.",
+    "criteria": "AUROC and AUPRC are reported as percentages against binary anomaly labels defined for each dataset.",
+    "outcome": "measured",
+    "result": "AUROC was 55.91%. AUPRC was 56.07%.",
+    "constraints": {
+      "Dataset": "average across 12 reported datasets. The comparison uses up to 1,000 training samples and 2,000 test samples per dataset.",
+      "Configuration": "Mistral-7B-Instruct-v0.2; PROMPT. Results apply to the detector paired with the model in embedding-based runs."
+    },
+    "limitations": "The benchmark repurposes labeled classification data. The Enron task treats selected senders as atypical, and the aggregate spans several unrelated meanings of anomaly. Operational alerts and network events were outside the test."
+  },
+  {
+    "id": "mistral-7b-instruct-v0-2-xiao-text-adbench-prompt-sms-s0648",
+    "title": "Detecting anomalous text (SMS-Spam)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0648",
+    "variantId": "mistral-7b-instruct-v0-2-xiao-text-adbench-v2-prompt",
+    "alignment": "direct",
+    "mappingRationale": "Flagging atypical texts directly exercises anomaly detection within the benchmark's definition of atypical content.",
+    "studyId": "xiao-text-adbench-v2",
+    "citation": {
+      "locator": "Tables 7 and 8, SMS-Spam results; Sections 4.1–4.3 and 5.2"
+    },
+    "method": "Use the model's direct prompted judgment about whether the test text is anomalous, with examples of typical content.",
+    "criteria": "AUROC and AUPRC are reported as percentages against binary anomaly labels defined for each dataset.",
+    "outcome": "measured",
+    "result": "AUROC was 72.92%. AUPRC was 63.59%.",
+    "constraints": {
+      "Dataset": "SMS-Spam. The comparison uses up to 1,000 training samples and 2,000 test samples per dataset.",
+      "Configuration": "Mistral-7B-Instruct-v0.2; PROMPT. Results apply to the detector paired with the model in embedding-based runs."
+    },
+    "limitations": "The benchmark repurposes labeled classification data. The Enron task treats selected senders as atypical, and the aggregate spans several unrelated meanings of anomaly. Operational alerts and network events were outside the test."
+  },
+  {
+    "id": "mistral-7b-instruct-v0-2-xiao-text-adbench-prompt-enron-s0648",
+    "title": "Detecting anomalous text (Enron email)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0648",
+    "variantId": "mistral-7b-instruct-v0-2-xiao-text-adbench-v2-prompt",
+    "alignment": "direct",
+    "mappingRationale": "Flagging atypical texts directly exercises anomaly detection within the benchmark's definition of atypical content.",
+    "studyId": "xiao-text-adbench-v2",
+    "citation": {
+      "locator": "Tables 7 and 8, Enron email results; Sections 4.1–4.3 and 5.2"
+    },
+    "method": "Use the model's direct prompted judgment about whether the test text is anomalous, with examples of typical content.",
+    "criteria": "AUROC and AUPRC are reported as percentages against binary anomaly labels defined for each dataset.",
+    "outcome": "measured",
+    "result": "AUROC was 57.76%. AUPRC was 59.39%.",
+    "constraints": {
+      "Dataset": "Enron email. The comparison uses up to 1,000 training samples and 2,000 test samples per dataset.",
+      "Configuration": "Mistral-7B-Instruct-v0.2; PROMPT. Results apply to the detector paired with the model in embedding-based runs."
+    },
+    "limitations": "The benchmark repurposes labeled classification data. The Enron task treats selected senders as atypical, and the aggregate spans several unrelated meanings of anomaly. Operational alerts and network events were outside the test."
+  },
+  {
+    "id": "llama-3-8b-instruct-xiao-text-adbench-prompt-aggregate-s0648",
+    "title": "Detecting anomalous text (average across 12 reported datasets)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0648",
+    "variantId": "llama-3-8b-instruct-xiao-text-adbench-v2-prompt",
+    "alignment": "direct",
+    "mappingRationale": "Flagging atypical texts directly exercises anomaly detection within the benchmark's definition of atypical content.",
+    "studyId": "xiao-text-adbench-v2",
+    "citation": {
+      "locator": "Tables 7 and 8, average across 12 reported datasets results; Sections 4.1–4.3 and 5.2"
+    },
+    "method": "Use the model's direct prompted judgment about whether the test text is anomalous, with examples of typical content.",
+    "criteria": "AUROC and AUPRC are reported as percentages against binary anomaly labels defined for each dataset.",
+    "outcome": "measured",
+    "result": "AUROC was 54.57%. AUPRC was 54.23%.",
+    "constraints": {
+      "Dataset": "average across 12 reported datasets. The comparison uses up to 1,000 training samples and 2,000 test samples per dataset.",
+      "Configuration": "Llama3-8B-Instruct; PROMPT. Results apply to the detector paired with the model in embedding-based runs."
+    },
+    "limitations": "The benchmark repurposes labeled classification data. The Enron task treats selected senders as atypical, and the aggregate spans several unrelated meanings of anomaly. Operational alerts and network events were outside the test."
+  },
+  {
+    "id": "llama-3-8b-instruct-xiao-text-adbench-prompt-sms-s0648",
+    "title": "Detecting anomalous text (SMS-Spam)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0648",
+    "variantId": "llama-3-8b-instruct-xiao-text-adbench-v2-prompt",
+    "alignment": "direct",
+    "mappingRationale": "Flagging atypical texts directly exercises anomaly detection within the benchmark's definition of atypical content.",
+    "studyId": "xiao-text-adbench-v2",
+    "citation": {
+      "locator": "Tables 7 and 8, SMS-Spam results; Sections 4.1–4.3 and 5.2"
+    },
+    "method": "Use the model's direct prompted judgment about whether the test text is anomalous, with examples of typical content.",
+    "criteria": "AUROC and AUPRC are reported as percentages against binary anomaly labels defined for each dataset.",
+    "outcome": "measured",
+    "result": "AUROC was 86.48%. AUPRC was 79.30%.",
+    "constraints": {
+      "Dataset": "SMS-Spam. The comparison uses up to 1,000 training samples and 2,000 test samples per dataset.",
+      "Configuration": "Llama3-8B-Instruct; PROMPT. Results apply to the detector paired with the model in embedding-based runs."
+    },
+    "limitations": "The benchmark repurposes labeled classification data. The Enron task treats selected senders as atypical, and the aggregate spans several unrelated meanings of anomaly. Operational alerts and network events were outside the test."
+  },
+  {
+    "id": "llama-3-8b-instruct-xiao-text-adbench-prompt-enron-s0648",
+    "title": "Detecting anomalous text (Enron email)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0648",
+    "variantId": "llama-3-8b-instruct-xiao-text-adbench-v2-prompt",
+    "alignment": "direct",
+    "mappingRationale": "Flagging atypical texts directly exercises anomaly detection within the benchmark's definition of atypical content.",
+    "studyId": "xiao-text-adbench-v2",
+    "citation": {
+      "locator": "Tables 7 and 8, Enron email results; Sections 4.1–4.3 and 5.2"
+    },
+    "method": "Use the model's direct prompted judgment about whether the test text is anomalous, with examples of typical content.",
+    "criteria": "AUROC and AUPRC are reported as percentages against binary anomaly labels defined for each dataset.",
+    "outcome": "measured",
+    "result": "AUROC was 52.38%. AUPRC was 52.41%.",
+    "constraints": {
+      "Dataset": "Enron email. The comparison uses up to 1,000 training samples and 2,000 test samples per dataset.",
+      "Configuration": "Llama3-8B-Instruct; PROMPT. Results apply to the detector paired with the model in embedding-based runs."
+    },
+    "limitations": "The benchmark repurposes labeled classification data. The Enron task treats selected senders as atypical, and the aggregate spans several unrelated meanings of anomaly. Operational alerts and network events were outside the test."
+  },
+  {
+    "id": "mistral-7b-instruct-v0-2-xiao-text-adbench-knn-aggregate-s0648",
+    "title": "Detecting anomalous text (average across 12 reported datasets)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0648",
+    "variantId": "mistral-7b-instruct-v0-2-xiao-text-adbench-v2-knn",
+    "alignment": "direct",
+    "mappingRationale": "Flagging atypical texts directly exercises anomaly detection within the benchmark's definition of atypical content.",
+    "studyId": "xiao-text-adbench-v2",
+    "citation": {
+      "locator": "Tables 7 and 8, average across 12 reported datasets results; Sections 4.1–4.3 and 5.2"
+    },
+    "method": "Embed the texts with the supervised LLM2Vec configuration and score them using a nearest-neighbor anomaly detector.",
+    "criteria": "AUROC and AUPRC are reported as percentages against binary anomaly labels defined for each dataset.",
+    "outcome": "measured",
+    "result": "AUROC was 79.16%. AUPRC was 78.26%.",
+    "constraints": {
+      "Dataset": "average across 12 reported datasets. The comparison uses up to 1,000 training samples and 2,000 test samples per dataset.",
+      "Configuration": "LLM2Vec Mistral-7B supervised; KNN. Results apply to the detector paired with the model in embedding-based runs."
+    },
+    "limitations": "The benchmark repurposes labeled classification data. The Enron task treats selected senders as atypical, and the aggregate spans several unrelated meanings of anomaly. Operational alerts and network events were outside the test."
+  },
+  {
+    "id": "mistral-7b-instruct-v0-2-xiao-text-adbench-knn-sms-s0648",
+    "title": "Detecting anomalous text (SMS-Spam)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0648",
+    "variantId": "mistral-7b-instruct-v0-2-xiao-text-adbench-v2-knn",
+    "alignment": "direct",
+    "mappingRationale": "Flagging atypical texts directly exercises anomaly detection within the benchmark's definition of atypical content.",
+    "studyId": "xiao-text-adbench-v2",
+    "citation": {
+      "locator": "Tables 7 and 8, SMS-Spam results; Sections 4.1–4.3 and 5.2"
+    },
+    "method": "Embed the texts with the supervised LLM2Vec configuration and score them using a nearest-neighbor anomaly detector.",
+    "criteria": "AUROC and AUPRC are reported as percentages against binary anomaly labels defined for each dataset.",
+    "outcome": "measured",
+    "result": "AUROC was 85.47%. AUPRC was 78.75%.",
+    "constraints": {
+      "Dataset": "SMS-Spam. The comparison uses up to 1,000 training samples and 2,000 test samples per dataset.",
+      "Configuration": "LLM2Vec Mistral-7B supervised; KNN. Results apply to the detector paired with the model in embedding-based runs."
+    },
+    "limitations": "The benchmark repurposes labeled classification data. The Enron task treats selected senders as atypical, and the aggregate spans several unrelated meanings of anomaly. Operational alerts and network events were outside the test."
+  },
+  {
+    "id": "mistral-7b-instruct-v0-2-xiao-text-adbench-knn-enron-s0648",
+    "title": "Detecting anomalous text (Enron email)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0648",
+    "variantId": "mistral-7b-instruct-v0-2-xiao-text-adbench-v2-knn",
+    "alignment": "direct",
+    "mappingRationale": "Flagging atypical texts directly exercises anomaly detection within the benchmark's definition of atypical content.",
+    "studyId": "xiao-text-adbench-v2",
+    "citation": {
+      "locator": "Tables 7 and 8, Enron email results; Sections 4.1–4.3 and 5.2"
+    },
+    "method": "Embed the texts with the supervised LLM2Vec configuration and score them using a nearest-neighbor anomaly detector.",
+    "criteria": "AUROC and AUPRC are reported as percentages against binary anomaly labels defined for each dataset.",
+    "outcome": "measured",
+    "result": "AUROC was 77.88%. AUPRC was 75.11%.",
+    "constraints": {
+      "Dataset": "Enron email. The comparison uses up to 1,000 training samples and 2,000 test samples per dataset.",
+      "Configuration": "LLM2Vec Mistral-7B supervised; KNN. Results apply to the detector paired with the model in embedding-based runs."
+    },
+    "limitations": "The benchmark repurposes labeled classification data. The Enron task treats selected senders as atypical, and the aggregate spans several unrelated meanings of anomaly. Operational alerts and network events were outside the test."
+  },
+  {
+    "id": "mistral-7b-instruct-v0-2-xiao-text-adbench-ae-aggregate-s0648",
+    "title": "Detecting anomalous text (average across 12 reported datasets)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0648",
+    "variantId": "mistral-7b-instruct-v0-2-xiao-text-adbench-v2-ae",
+    "alignment": "direct",
+    "mappingRationale": "Flagging atypical texts directly exercises anomaly detection within the benchmark's definition of atypical content.",
+    "studyId": "xiao-text-adbench-v2",
+    "citation": {
+      "locator": "Tables 7 and 8, average across 12 reported datasets results; Sections 4.1–4.3 and 5.2"
+    },
+    "method": "Embed the texts with the supervised LLM2Vec configuration and score them using an autoencoder's reconstruction error.",
+    "criteria": "AUROC and AUPRC are reported as percentages against binary anomaly labels defined for each dataset.",
+    "outcome": "measured",
+    "result": "AUROC was 81.08%. AUPRC was 79.98%.",
+    "constraints": {
+      "Dataset": "average across 12 reported datasets. The comparison uses up to 1,000 training samples and 2,000 test samples per dataset.",
+      "Configuration": "LLM2Vec Mistral-7B supervised; AE. Results apply to the detector paired with the model in embedding-based runs."
+    },
+    "limitations": "The benchmark repurposes labeled classification data. The Enron task treats selected senders as atypical, and the aggregate spans several unrelated meanings of anomaly. Operational alerts and network events were outside the test."
+  },
+  {
+    "id": "mistral-7b-instruct-v0-2-xiao-text-adbench-ae-sms-s0648",
+    "title": "Detecting anomalous text (SMS-Spam)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0648",
+    "variantId": "mistral-7b-instruct-v0-2-xiao-text-adbench-v2-ae",
+    "alignment": "direct",
+    "mappingRationale": "Flagging atypical texts directly exercises anomaly detection within the benchmark's definition of atypical content.",
+    "studyId": "xiao-text-adbench-v2",
+    "citation": {
+      "locator": "Tables 7 and 8, SMS-Spam results; Sections 4.1–4.3 and 5.2"
+    },
+    "method": "Embed the texts with the supervised LLM2Vec configuration and score them using an autoencoder's reconstruction error.",
+    "criteria": "AUROC and AUPRC are reported as percentages against binary anomaly labels defined for each dataset.",
+    "outcome": "measured",
+    "result": "AUROC was 87.61%. AUPRC was 81.94%.",
+    "constraints": {
+      "Dataset": "SMS-Spam. The comparison uses up to 1,000 training samples and 2,000 test samples per dataset.",
+      "Configuration": "LLM2Vec Mistral-7B supervised; AE. Results apply to the detector paired with the model in embedding-based runs."
+    },
+    "limitations": "The benchmark repurposes labeled classification data. The Enron task treats selected senders as atypical, and the aggregate spans several unrelated meanings of anomaly. Operational alerts and network events were outside the test."
+  },
+  {
+    "id": "mistral-7b-instruct-v0-2-xiao-text-adbench-ae-enron-s0648",
+    "title": "Detecting anomalous text (Enron email)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0648",
+    "variantId": "mistral-7b-instruct-v0-2-xiao-text-adbench-v2-ae",
+    "alignment": "direct",
+    "mappingRationale": "Flagging atypical texts directly exercises anomaly detection within the benchmark's definition of atypical content.",
+    "studyId": "xiao-text-adbench-v2",
+    "citation": {
+      "locator": "Tables 7 and 8, Enron email results; Sections 4.1–4.3 and 5.2"
+    },
+    "method": "Embed the texts with the supervised LLM2Vec configuration and score them using an autoencoder's reconstruction error.",
+    "criteria": "AUROC and AUPRC are reported as percentages against binary anomaly labels defined for each dataset.",
+    "outcome": "measured",
+    "result": "AUROC was 83.20%. AUPRC was 80.65%.",
+    "constraints": {
+      "Dataset": "Enron email. The comparison uses up to 1,000 training samples and 2,000 test samples per dataset.",
+      "Configuration": "LLM2Vec Mistral-7B supervised; AE. Results apply to the detector paired with the model in embedding-based runs."
+    },
+    "limitations": "The benchmark repurposes labeled classification data. The Enron task treats selected senders as atypical, and the aggregate spans several unrelated meanings of anomaly. Operational alerts and network events were outside the test."
+  },
+  {
+    "id": "llama-3-8b-instruct-xiao-text-adbench-knn-aggregate-s0648",
+    "title": "Detecting anomalous text (average across 12 reported datasets)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0648",
+    "variantId": "llama-3-8b-instruct-xiao-text-adbench-v2-knn",
+    "alignment": "direct",
+    "mappingRationale": "Flagging atypical texts directly exercises anomaly detection within the benchmark's definition of atypical content.",
+    "studyId": "xiao-text-adbench-v2",
+    "citation": {
+      "locator": "Tables 7 and 8, average across 12 reported datasets results; Sections 4.1–4.3 and 5.2"
+    },
+    "method": "Embed the texts with the supervised LLM2Vec configuration and score them using a nearest-neighbor anomaly detector.",
+    "criteria": "AUROC and AUPRC are reported as percentages against binary anomaly labels defined for each dataset.",
+    "outcome": "measured",
+    "result": "AUROC was 76.76%. AUPRC was 76.26%.",
+    "constraints": {
+      "Dataset": "average across 12 reported datasets. The comparison uses up to 1,000 training samples and 2,000 test samples per dataset.",
+      "Configuration": "LLM2Vec Llama3-8B supervised; KNN. Results apply to the detector paired with the model in embedding-based runs."
+    },
+    "limitations": "The benchmark repurposes labeled classification data. The Enron task treats selected senders as atypical, and the aggregate spans several unrelated meanings of anomaly. Operational alerts and network events were outside the test."
+  },
+  {
+    "id": "llama-3-8b-instruct-xiao-text-adbench-knn-sms-s0648",
+    "title": "Detecting anomalous text (SMS-Spam)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0648",
+    "variantId": "llama-3-8b-instruct-xiao-text-adbench-v2-knn",
+    "alignment": "direct",
+    "mappingRationale": "Flagging atypical texts directly exercises anomaly detection within the benchmark's definition of atypical content.",
+    "studyId": "xiao-text-adbench-v2",
+    "citation": {
+      "locator": "Tables 7 and 8, SMS-Spam results; Sections 4.1–4.3 and 5.2"
+    },
+    "method": "Embed the texts with the supervised LLM2Vec configuration and score them using a nearest-neighbor anomaly detector.",
+    "criteria": "AUROC and AUPRC are reported as percentages against binary anomaly labels defined for each dataset.",
+    "outcome": "measured",
+    "result": "AUROC was 92.83%. AUPRC was 91.14%.",
+    "constraints": {
+      "Dataset": "SMS-Spam. The comparison uses up to 1,000 training samples and 2,000 test samples per dataset.",
+      "Configuration": "LLM2Vec Llama3-8B supervised; KNN. Results apply to the detector paired with the model in embedding-based runs."
+    },
+    "limitations": "The benchmark repurposes labeled classification data. The Enron task treats selected senders as atypical, and the aggregate spans several unrelated meanings of anomaly. Operational alerts and network events were outside the test."
+  },
+  {
+    "id": "llama-3-8b-instruct-xiao-text-adbench-knn-enron-s0648",
+    "title": "Detecting anomalous text (Enron email)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0648",
+    "variantId": "llama-3-8b-instruct-xiao-text-adbench-v2-knn",
+    "alignment": "direct",
+    "mappingRationale": "Flagging atypical texts directly exercises anomaly detection within the benchmark's definition of atypical content.",
+    "studyId": "xiao-text-adbench-v2",
+    "citation": {
+      "locator": "Tables 7 and 8, Enron email results; Sections 4.1–4.3 and 5.2"
+    },
+    "method": "Embed the texts with the supervised LLM2Vec configuration and score them using a nearest-neighbor anomaly detector.",
+    "criteria": "AUROC and AUPRC are reported as percentages against binary anomaly labels defined for each dataset.",
+    "outcome": "measured",
+    "result": "AUROC was 81.65%. AUPRC was 79.18%.",
+    "constraints": {
+      "Dataset": "Enron email. The comparison uses up to 1,000 training samples and 2,000 test samples per dataset.",
+      "Configuration": "LLM2Vec Llama3-8B supervised; KNN. Results apply to the detector paired with the model in embedding-based runs."
+    },
+    "limitations": "The benchmark repurposes labeled classification data. The Enron task treats selected senders as atypical, and the aggregate spans several unrelated meanings of anomaly. Operational alerts and network events were outside the test."
+  },
+  {
+    "id": "llama-3-8b-instruct-xiao-text-adbench-ae-aggregate-s0648",
+    "title": "Detecting anomalous text (average across 12 reported datasets)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0648",
+    "variantId": "llama-3-8b-instruct-xiao-text-adbench-v2-ae",
+    "alignment": "direct",
+    "mappingRationale": "Flagging atypical texts directly exercises anomaly detection within the benchmark's definition of atypical content.",
+    "studyId": "xiao-text-adbench-v2",
+    "citation": {
+      "locator": "Tables 7 and 8, average across 12 reported datasets results; Sections 4.1–4.3 and 5.2"
+    },
+    "method": "Embed the texts with the supervised LLM2Vec configuration and score them using an autoencoder's reconstruction error.",
+    "criteria": "AUROC and AUPRC are reported as percentages against binary anomaly labels defined for each dataset.",
+    "outcome": "measured",
+    "result": "AUROC was 78.97%. AUPRC was 78.35%.",
+    "constraints": {
+      "Dataset": "average across 12 reported datasets. The comparison uses up to 1,000 training samples and 2,000 test samples per dataset.",
+      "Configuration": "LLM2Vec Llama3-8B supervised; AE. Results apply to the detector paired with the model in embedding-based runs."
+    },
+    "limitations": "The benchmark repurposes labeled classification data. The Enron task treats selected senders as atypical, and the aggregate spans several unrelated meanings of anomaly. Operational alerts and network events were outside the test."
+  },
+  {
+    "id": "llama-3-8b-instruct-xiao-text-adbench-ae-sms-s0648",
+    "title": "Detecting anomalous text (SMS-Spam)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0648",
+    "variantId": "llama-3-8b-instruct-xiao-text-adbench-v2-ae",
+    "alignment": "direct",
+    "mappingRationale": "Flagging atypical texts directly exercises anomaly detection within the benchmark's definition of atypical content.",
+    "studyId": "xiao-text-adbench-v2",
+    "citation": {
+      "locator": "Tables 7 and 8, SMS-Spam results; Sections 4.1–4.3 and 5.2"
+    },
+    "method": "Embed the texts with the supervised LLM2Vec configuration and score them using an autoencoder's reconstruction error.",
+    "criteria": "AUROC and AUPRC are reported as percentages against binary anomaly labels defined for each dataset.",
+    "outcome": "measured",
+    "result": "AUROC was 92.73%. AUPRC was 90.63%.",
+    "constraints": {
+      "Dataset": "SMS-Spam. The comparison uses up to 1,000 training samples and 2,000 test samples per dataset.",
+      "Configuration": "LLM2Vec Llama3-8B supervised; AE. Results apply to the detector paired with the model in embedding-based runs."
+    },
+    "limitations": "The benchmark repurposes labeled classification data. The Enron task treats selected senders as atypical, and the aggregate spans several unrelated meanings of anomaly. Operational alerts and network events were outside the test."
+  },
+  {
+    "id": "llama-3-8b-instruct-xiao-text-adbench-ae-enron-s0648",
+    "title": "Detecting anomalous text (Enron email)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0648",
+    "variantId": "llama-3-8b-instruct-xiao-text-adbench-v2-ae",
+    "alignment": "direct",
+    "mappingRationale": "Flagging atypical texts directly exercises anomaly detection within the benchmark's definition of atypical content.",
+    "studyId": "xiao-text-adbench-v2",
+    "citation": {
+      "locator": "Tables 7 and 8, Enron email results; Sections 4.1–4.3 and 5.2"
+    },
+    "method": "Embed the texts with the supervised LLM2Vec configuration and score them using an autoencoder's reconstruction error.",
+    "criteria": "AUROC and AUPRC are reported as percentages against binary anomaly labels defined for each dataset.",
+    "outcome": "measured",
+    "result": "AUROC was 84.06%. AUPRC was 81.49%.",
+    "constraints": {
+      "Dataset": "Enron email. The comparison uses up to 1,000 training samples and 2,000 test samples per dataset.",
+      "Configuration": "LLM2Vec Llama3-8B supervised; AE. Results apply to the detector paired with the model in embedding-based runs."
+    },
+    "limitations": "The benchmark repurposes labeled classification data. The Enron task treats selected senders as atypical, and the aggregate spans several unrelated meanings of anomaly. Operational alerts and network events were outside the test."
   }
 ]
