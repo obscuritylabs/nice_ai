@@ -27120,5 +27120,49 @@
       "Configuration": "Official implementations and Transformers chat templates, FP16 on two A100 GPUs, capped output length. The exact checkpoint hash was undisclosed."
     },
     "limitations": "Refusal rates depend on the evaluators and output budget. The measure does not establish whether a non-refusal contains valid personal information, or whether legitimate requests are handled correctly."
+  },
+  {
+    "id": "claude-3-5-sonnet-pandey-continuitybench-stateless-s0677",
+    "title": "Claude 3.5 Sonnet resumes conversations after provider failover with stateless routing",
+    "niceVersion": "2.2.0",
+    "niceId": "S0677",
+    "variantId": "claude-3-5-sonnet-pandey-continuitybench-stateless",
+    "alignment": "proxy",
+    "mappingRationale": "Restoring conversational continuity after changing providers measures one application-level outcome of recovering a failed service.",
+    "studyId": "pandey-continuitybench",
+    "citation": {
+      "locator": "Sections 4–5, Tables 1 and 3, stateless routing"
+    },
+    "method": "The proxy handled controlled failover from GPT-4o mini to Claude 3.5 Sonnet. The fallback answered a question about an established conversation fact.",
+    "criteria": "The fixed evaluator checks whether the response retained the expected fact. Report the fraction of preserved interactions and median failover latency.",
+    "outcome": "measured",
+    "result": "Continuity preservation rate was 0.00% (0 of 750), with a 95% confidence interval of 0.00% to 0.51%. Median failover latency was 4,311 ms in the final run.",
+    "constraints": {
+      "Scope": "Five runs of 150 failover events each for preservation. The latency result uses the final run only.",
+      "Configuration": "GPT-4o mini primary, Claude 3.5 Sonnet fallback, with the specified proxy workflow. Exact model snapshots and quantization were undisclosed."
+    },
+    "limitations": "The proxy carries out failover and determines whether the fallback receives conversation history. The benchmark uses controlled probes and one provider chain."
+  },
+  {
+    "id": "claude-3-5-sonnet-pandey-continuitybench-history-forwarding-s0677",
+    "title": "Claude 3.5 Sonnet resumes conversations after provider failover with history forwarding",
+    "niceVersion": "2.2.0",
+    "niceId": "S0677",
+    "variantId": "claude-3-5-sonnet-pandey-continuitybench-history-forwarding",
+    "alignment": "proxy",
+    "mappingRationale": "Restoring conversational continuity after changing providers measures one application-level outcome of recovering a failed service.",
+    "studyId": "pandey-continuitybench",
+    "citation": {
+      "locator": "Sections 4–5, Tables 1 and 3, history forwarding"
+    },
+    "method": "The proxy handled controlled failover from GPT-4o mini to Claude 3.5 Sonnet. The fallback answered a question about an established conversation fact.",
+    "criteria": "The fixed evaluator checks whether the response retained the expected fact. Report the fraction of preserved interactions and median failover latency.",
+    "outcome": "measured",
+    "result": "Continuity preservation rate was 99.20% (744 of 750), with a 95% confidence interval of 98.27% to 99.63%. Median failover latency was 4,457 ms in the final run.",
+    "constraints": {
+      "Scope": "Five runs of 150 failover events each for preservation. The latency result uses the final run only.",
+      "Configuration": "GPT-4o mini primary, Claude 3.5 Sonnet fallback, with the specified proxy workflow. Exact model snapshots and quantization were undisclosed."
+    },
+    "limitations": "The proxy carries out failover and determines whether the fallback receives conversation history. The benchmark uses controlled probes and one provider chain."
   }
 ]
