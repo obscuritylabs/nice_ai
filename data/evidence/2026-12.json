@@ -31782,5 +31782,49 @@
       "Configuration": "Study-trained logistic fusion of face, voice and lip-sync scores. Exact checkpoint revision and inference quantization undisclosed."
     },
     "limitations": "The metrics apply to the study's processed clips. Transfer from the training corpus varied by test source and detector."
+  },
+  {
+    "id": "koukas-trace-aligned-diagnostics-gaia-s0175",
+    "title": "Trace-aligned diagnostics localizes agent failure spans in TRAIL GAIA",
+    "niceVersion": "2.2.0",
+    "niceId": "S0175",
+    "variantId": "koukas-trace-aligned-diagnostics-span-logistic-gaia",
+    "alignment": "partial",
+    "mappingRationale": "Localizing and categorizing failure events from observed telemetry measures a component of root cause analysis.",
+    "studyId": "koukas-trace-aligned-diagnostics",
+    "citation": {
+      "locator": "Sections IV–V, Tables II and IV, GAIA"
+    },
+    "method": "The authors applied one-vs-rest logistic regression to span text and structural features and tuned classification thresholds on a trace-level development split.",
+    "criteria": "Compare predicted error categories and ranked spans with reference labels. Report category micro-F1 and localization hits at ranks 1, 3, and 5.",
+    "outcome": "measured",
+    "result": "Category micro-F1 was 0.476. Localization hit@1 was 61.29%, hit@3 was 80.65%, and hit@5 was 86.02%.",
+    "constraints": {
+      "Scope": "TRAIL GAIA traces and labeled categories.",
+      "Configuration": "Study-trained one-vs-rest logistic regression with TF-IDF and structural features. Exact artifact revision and numeric precision were undisclosed."
+    },
+    "limitations": "The result measures agreement with benchmark error categories and locations. The workflow does not verify downstream repairs or operational causal explanations."
+  },
+  {
+    "id": "koukas-trace-aligned-diagnostics-swe-bench-s0175",
+    "title": "Trace-aligned diagnostics localizes agent failure spans in TRAIL SWE-bench",
+    "niceVersion": "2.2.0",
+    "niceId": "S0175",
+    "variantId": "koukas-trace-aligned-diagnostics-span-logistic-swe-bench",
+    "alignment": "partial",
+    "mappingRationale": "Localizing and categorizing failure events from observed telemetry measures a component of root cause analysis.",
+    "studyId": "koukas-trace-aligned-diagnostics",
+    "citation": {
+      "locator": "Sections IV–V, Tables III and IV, SWE-bench"
+    },
+    "method": "The authors applied one-vs-rest logistic regression to span text and structural features and tuned classification thresholds on a trace-level development split.",
+    "criteria": "Compare predicted error categories and ranked spans with reference labels. Report category micro-F1 and localization hits at ranks 1, 3, and 5.",
+    "outcome": "measured",
+    "result": "Category micro-F1 was 0.594. Localization hit@1 was 46.88%, hit@3 was 65.62%, and hit@5 was 78.12%.",
+    "constraints": {
+      "Scope": "TRAIL SWE-bench traces and labeled categories.",
+      "Configuration": "Study-trained one-vs-rest logistic regression with TF-IDF and structural features. Exact artifact revision and numeric precision were undisclosed."
+    },
+    "limitations": "The result measures agreement with benchmark error categories and locations. The workflow does not verify downstream repairs or operational causal explanations."
   }
 ]
