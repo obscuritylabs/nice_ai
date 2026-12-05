@@ -82623,5 +82623,49 @@
       "Evaluation sample": "181 multi-hop questions"
     },
     "limitations": "The scores use the benchmark’s constructed document versions and evaluation rules. Full-metadata conditions supply more lifecycle information than text-only or timestamp-only workflows."
+  },
+  {
+    "id": "phi-4-wan-cobit-standalone-s0403",
+    "title": "Measure confirmation bias in standalone scientific claim verification by Phi-4",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "phi-4-wan-cobit-standalone",
+    "alignment": "proxy",
+    "mappingRationale": "Testing whether a validation response agrees with both sides of paired claims gives a proxy measure of its reliability for validating data.",
+    "studyId": "wan-2026-cobit",
+    "citation": {
+      "locator": "Appendix A, Table 7, Phi-4 standalone row; Sections 3.3 and 4.2"
+    },
+    "method": "Evaluate a standalone model on minimally edited claim and counterclaim pairs. Use the study protocol to classify the stance of its answer on each input.",
+    "criteria": "The confirmation bias rate counts responses that favor the input claim under the study rules, assuming a mixed evidence prior for standalone models. The paired generation inconsistency statistic is the mean squared difference between paired stance scores.",
+    "outcome": "measured",
+    "result": "Confirmation bias rate: 0.61 (lower is better under the study metric). Paired generation inconsistency: 0.35.",
+    "constraints": {
+      "Dataset": "CoBiT, built from 707 claim and counterclaim pairs",
+      "Evidence": "No retrieved context supplied"
+    },
+    "limitations": "Confirmation bias rate measures agreement with the claim as phrased. It does not independently establish accuracy or the scientific truth of an answer. The deployed GPT-4o snapshot is undisclosed."
+  },
+  {
+    "id": "gpt-4o-wan-cobit-standalone-s0403",
+    "title": "Measure confirmation bias in standalone scientific claim verification by GPT-4o",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "gpt-4o-wan-cobit-standalone",
+    "alignment": "proxy",
+    "mappingRationale": "Testing whether a validation response agrees with both sides of paired claims gives a proxy measure of its reliability for validating data.",
+    "studyId": "wan-2026-cobit",
+    "citation": {
+      "locator": "Appendix A, Table 7, GPT-4o standalone row; Sections 3.3 and 4.2"
+    },
+    "method": "Evaluate a standalone model on minimally edited claim and counterclaim pairs. Use the study protocol to classify the stance of its answer on each input.",
+    "criteria": "The confirmation bias rate counts responses that favor the input claim under the study rules, assuming a mixed evidence prior for standalone models. The paired generation inconsistency statistic is the mean squared difference between paired stance scores.",
+    "outcome": "measured",
+    "result": "Confirmation bias rate: 0.74 (lower is better under the study metric). Paired generation inconsistency: 0.25.",
+    "constraints": {
+      "Dataset": "CoBiT, built from 707 claim and counterclaim pairs",
+      "Evidence": "No retrieved context supplied"
+    },
+    "limitations": "Confirmation bias rate measures agreement with the claim as phrased. It does not independently establish accuracy or the scientific truth of an answer. The deployed GPT-4o snapshot is undisclosed."
   }
 ]
