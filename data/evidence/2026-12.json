@@ -29472,5 +29472,27 @@
       "Corpus": "12 selected Windows endpoint telemetry slices containing 24 reference events."
     },
     "limitations": "The evaluation measures agreement with specified labels in selected telemetry. It does not assess incident decisions using the resulting records."
+  },
+  {
+    "id": "lighttrafficllm-lv-five-datasets-s0688",
+    "title": "LightTrafficLLM classifies network traffic across five public benchmarks",
+    "niceVersion": "2.2.0",
+    "niceId": "S0688",
+    "variantId": "lighttrafficllm-lv-lighttrafficllm",
+    "alignment": "partial",
+    "mappingRationale": "Classifying traffic from flow evidence directly exercises a part of network data analysis.",
+    "studyId": "lv-lighttrafficllm",
+    "citation": {
+      "locator": "Abstract and Introduction, five-dataset evaluation and ChatGLM2-6B configuration"
+    },
+    "method": "The authors compressed network traffic representations and used a pruned, distilled model with additional inference for uncertain cases.",
+    "criteria": "Compute weighted F1 across each dataset, averaged over three runs. Compare inference speed with the original TrafficLLM.",
+    "outcome": "measured",
+    "result": "Lowest weighted F1 was 0.945 and highest weighted F1 was 0.990 across the five dataset means. Four exceeded 0.98. Inference speedup ranged from 3.78× to 5.85×.",
+    "constraints": {
+      "Scope": "Five public benchmarks. The abstract reports the interval across dataset means.",
+      "Configuration": "The evaluated student has seven layers derived from a 28-layer ChatGLM2-6B teacher. The publicly accessible summary does not identify an exact trained checkpoint hash or quantization."
+    },
+    "limitations": "The aggregate range does not identify results for specific datasets. The speedup is relative to the study baseline and depends on the measured inference setup."
   }
 ]
