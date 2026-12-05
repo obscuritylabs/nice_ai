@@ -32118,5 +32118,822 @@
       "Workflow": "cave"
     },
     "limitations": "Claim verification depends on source-cell retrieval and the inference scorer. The rewrites use the same metric for feedback and reported assessment."
+  },
+  {
+    "id": "qwen3-14b-tian-tabularmath-direct-s0854",
+    "title": "Performing quantitative reasoning over tables",
+    "niceVersion": "2.2.0",
+    "niceId": "S0854",
+    "variantId": "qwen3-14b-tabularmath-direct",
+    "alignment": "partial",
+    "mappingRationale": "Retrieving numerical values and computing a derived answer exercises quantitative data analysis.",
+    "studyId": "tian-2026-tabularmath",
+    "citation": {
+      "locator": "Table 3, Qwen3 14B, TabularMath columns; Section 5.1"
+    },
+    "method": "Read the supplied Markdown table and solve the numerical question using direct reasoning.",
+    "criteria": "Compare final answers with the reference. Accuracy is reported by table difficulty.",
+    "outcome": "measured",
+    "result": "Accuracy was 77.87% on easy tables, 70.21% on medium tables, and 61.59% on hard tables.",
+    "constraints": {
+      "Model label": "Qwen3 14B",
+      "Representation": "Markdown.",
+      "Reasoning setup": "direct reasoning"
+    },
+    "limitations": "Benchmark tables are derived from math word problems. Accuracy reflects both finding and using the data values."
+  },
+  {
+    "id": "qwen3-14b-tian-tabularmath-imperfect-s0403",
+    "title": "Identifying missing or contradictory evidence in tables",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "qwen3-14b-tabularmath-imperfect",
+    "alignment": "partial",
+    "mappingRationale": "Deciding whether the relevant table data are complete and consistent enough to support an answer exercises data validation.",
+    "studyId": "tian-2026-tabularmath",
+    "citation": {
+      "locator": "Table 4, Qwen3 14B; Sections 4.1 and 5.2"
+    },
+    "method": "Tell the model the input may contain omissions, then ask it to evaluate answerability and abstain from unanswerable questions.",
+    "criteria": "Report the percentage of ill-defined questions rejected, grouped by missing or contradictory data.",
+    "outcome": "measured",
+    "result": "Mean rejection rate was 47.62%. Rejection rate was 67.03% for missing information and 28.21% for contradictory information.",
+    "constraints": {
+      "Model label": "Qwen3 14B",
+      "Dataset": "1,000 constructed imperfect cases, 500 per error type."
+    },
+    "limitations": "The prompt warns the model about possible defects. The benchmark tests controlled changes to tables derived from word problems."
+  },
+  {
+    "id": "qwen3-14b-tian-tabularmath-code-with-hint-s0854",
+    "title": "Performing quantitative reasoning over tables",
+    "niceVersion": "2.2.0",
+    "niceId": "S0854",
+    "variantId": "qwen3-14b-tabularmath-code-with-hint",
+    "alignment": "partial",
+    "mappingRationale": "Retrieving numerical values and computing a derived answer exercises quantitative data analysis.",
+    "studyId": "tian-2026-tabularmath",
+    "citation": {
+      "locator": "Table 15, Qwen3 14B, Code+Hint columns; Section 6"
+    },
+    "method": "Read the supplied Markdown table and solve the numerical question using code-based reasoning with retrieval hints.",
+    "criteria": "Compare final answers with the reference. Accuracy is reported by table difficulty.",
+    "outcome": "measured",
+    "result": "Accuracy was 72.46% on easy tables, 70.51% on medium tables, and 71.14% on hard tables.",
+    "constraints": {
+      "Model label": "Qwen3 14B",
+      "Representation": "Markdown.",
+      "Reasoning setup": "code-based reasoning with retrieval hints"
+    },
+    "limitations": "Benchmark tables are derived from math word problems. Accuracy reflects both finding and using the data values."
+  },
+  {
+    "id": "qwen3-14b-tian-tabularmath-code-s0854",
+    "title": "Performing quantitative reasoning over tables",
+    "niceVersion": "2.2.0",
+    "niceId": "S0854",
+    "variantId": "qwen3-14b-tabularmath-code",
+    "alignment": "partial",
+    "mappingRationale": "Retrieving numerical values and computing a derived answer exercises quantitative data analysis.",
+    "studyId": "tian-2026-tabularmath",
+    "citation": {
+      "locator": "Table 15, Qwen3 14B, Code columns; Section 6"
+    },
+    "method": "Read the supplied Markdown table and solve the numerical question using code-based reasoning without retrieval hints.",
+    "criteria": "Compare final answers with the reference. Accuracy is reported by table difficulty.",
+    "outcome": "measured",
+    "result": "Accuracy was 59.93% on easy tables, 55.71% on medium tables, and 60.81% on hard tables.",
+    "constraints": {
+      "Model label": "Qwen3 14B",
+      "Representation": "Markdown.",
+      "Reasoning setup": "code-based reasoning without retrieval hints"
+    },
+    "limitations": "Benchmark tables are derived from math word problems. Accuracy reflects both finding and using the data values."
+  },
+  {
+    "id": "qwen3-8b-tian-tabularmath-direct-s0854",
+    "title": "Performing quantitative reasoning over tables",
+    "niceVersion": "2.2.0",
+    "niceId": "S0854",
+    "variantId": "qwen3-8b-tabularmath-direct",
+    "alignment": "partial",
+    "mappingRationale": "Retrieving numerical values and computing a derived answer exercises quantitative data analysis.",
+    "studyId": "tian-2026-tabularmath",
+    "citation": {
+      "locator": "Table 3, Qwen3 8B, TabularMath columns; Section 5.1"
+    },
+    "method": "Read the supplied Markdown table and solve the numerical question using direct reasoning.",
+    "criteria": "Compare final answers with the reference. Accuracy is reported by table difficulty.",
+    "outcome": "measured",
+    "result": "Accuracy was 73.18% on easy tables, 55.63% on medium tables, and 47.30% on hard tables.",
+    "constraints": {
+      "Model label": "Qwen3 8B",
+      "Representation": "Markdown.",
+      "Reasoning setup": "direct reasoning"
+    },
+    "limitations": "Benchmark tables are derived from math word problems. Accuracy reflects both finding and using the data values."
+  },
+  {
+    "id": "qwen3-8b-tian-tabularmath-imperfect-s0403",
+    "title": "Identifying missing or contradictory evidence in tables",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "qwen3-8b-tabularmath-imperfect",
+    "alignment": "partial",
+    "mappingRationale": "Deciding whether the relevant table data are complete and consistent enough to support an answer exercises data validation.",
+    "studyId": "tian-2026-tabularmath",
+    "citation": {
+      "locator": "Table 4, Qwen3 8B; Sections 4.1 and 5.2"
+    },
+    "method": "Tell the model the input may contain omissions, then ask it to evaluate answerability and abstain from unanswerable questions.",
+    "criteria": "Report the percentage of ill-defined questions rejected, grouped by missing or contradictory data.",
+    "outcome": "measured",
+    "result": "Mean rejection rate was 51.56%. Rejection rate was 68.57% for missing information and 34.54% for contradictory information.",
+    "constraints": {
+      "Model label": "Qwen3 8B",
+      "Dataset": "1,000 constructed imperfect cases, 500 per error type."
+    },
+    "limitations": "The prompt warns the model about possible defects. The benchmark tests controlled changes to tables derived from word problems."
+  },
+  {
+    "id": "qwen3-8b-tian-tabularmath-code-with-hint-s0854",
+    "title": "Performing quantitative reasoning over tables",
+    "niceVersion": "2.2.0",
+    "niceId": "S0854",
+    "variantId": "qwen3-8b-tabularmath-code-with-hint",
+    "alignment": "partial",
+    "mappingRationale": "Retrieving numerical values and computing a derived answer exercises quantitative data analysis.",
+    "studyId": "tian-2026-tabularmath",
+    "citation": {
+      "locator": "Table 15, Qwen3 8B, Code+Hint columns; Section 6"
+    },
+    "method": "Read the supplied Markdown table and solve the numerical question using code-based reasoning with retrieval hints.",
+    "criteria": "Compare final answers with the reference. Accuracy is reported by table difficulty.",
+    "outcome": "measured",
+    "result": "Accuracy was 73.45% on easy tables, 72.15% on medium tables, and 72.77% on hard tables.",
+    "constraints": {
+      "Model label": "Qwen3 8B",
+      "Representation": "Markdown.",
+      "Reasoning setup": "code-based reasoning with retrieval hints"
+    },
+    "limitations": "Benchmark tables are derived from math word problems. Accuracy reflects both finding and using the data values."
+  },
+  {
+    "id": "qwen3-8b-tian-tabularmath-code-s0854",
+    "title": "Performing quantitative reasoning over tables",
+    "niceVersion": "2.2.0",
+    "niceId": "S0854",
+    "variantId": "qwen3-8b-tabularmath-code",
+    "alignment": "partial",
+    "mappingRationale": "Retrieving numerical values and computing a derived answer exercises quantitative data analysis.",
+    "studyId": "tian-2026-tabularmath",
+    "citation": {
+      "locator": "Table 15, Qwen3 8B, Code columns; Section 6"
+    },
+    "method": "Read the supplied Markdown table and solve the numerical question using code-based reasoning without retrieval hints.",
+    "criteria": "Compare final answers with the reference. Accuracy is reported by table difficulty.",
+    "outcome": "measured",
+    "result": "Accuracy was 54.71% on easy tables, 46.42% on medium tables, and 52.32% on hard tables.",
+    "constraints": {
+      "Model label": "Qwen3 8B",
+      "Representation": "Markdown.",
+      "Reasoning setup": "code-based reasoning without retrieval hints"
+    },
+    "limitations": "Benchmark tables are derived from math word problems. Accuracy reflects both finding and using the data values."
+  },
+  {
+    "id": "qwen3-4b-tian-tabularmath-direct-s0854",
+    "title": "Performing quantitative reasoning over tables",
+    "niceVersion": "2.2.0",
+    "niceId": "S0854",
+    "variantId": "qwen3-4b-tabularmath-direct",
+    "alignment": "partial",
+    "mappingRationale": "Retrieving numerical values and computing a derived answer exercises quantitative data analysis.",
+    "studyId": "tian-2026-tabularmath",
+    "citation": {
+      "locator": "Table 3, Qwen3 4B, TabularMath columns; Section 5.1"
+    },
+    "method": "Read the supplied Markdown table and solve the numerical question using direct reasoning.",
+    "criteria": "Compare final answers with the reference. Accuracy is reported by table difficulty.",
+    "outcome": "measured",
+    "result": "Accuracy was 71.57% on easy tables, 52.68% on medium tables, and 41.73% on hard tables.",
+    "constraints": {
+      "Model label": "Qwen3 4B",
+      "Representation": "Markdown.",
+      "Reasoning setup": "direct reasoning"
+    },
+    "limitations": "Benchmark tables are derived from math word problems. Accuracy reflects both finding and using the data values."
+  },
+  {
+    "id": "qwen3-4b-tian-tabularmath-imperfect-s0403",
+    "title": "Identifying missing or contradictory evidence in tables",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "qwen3-4b-tabularmath-imperfect",
+    "alignment": "partial",
+    "mappingRationale": "Deciding whether the relevant table data are complete and consistent enough to support an answer exercises data validation.",
+    "studyId": "tian-2026-tabularmath",
+    "citation": {
+      "locator": "Table 4, Qwen3 4B; Sections 4.1 and 5.2"
+    },
+    "method": "Tell the model the input may contain omissions, then ask it to evaluate answerability and abstain from unanswerable questions.",
+    "criteria": "Report the percentage of ill-defined questions rejected, grouped by missing or contradictory data.",
+    "outcome": "measured",
+    "result": "Mean rejection rate was 50.94%. Rejection rate was 69.75% for missing information and 32.12% for contradictory information.",
+    "constraints": {
+      "Model label": "Qwen3 4B",
+      "Dataset": "1,000 constructed imperfect cases, 500 per error type."
+    },
+    "limitations": "The prompt warns the model about possible defects. The benchmark tests controlled changes to tables derived from word problems."
+  },
+  {
+    "id": "qwen3-4b-tian-tabularmath-code-with-hint-s0854",
+    "title": "Performing quantitative reasoning over tables",
+    "niceVersion": "2.2.0",
+    "niceId": "S0854",
+    "variantId": "qwen3-4b-tabularmath-code-with-hint",
+    "alignment": "partial",
+    "mappingRationale": "Retrieving numerical values and computing a derived answer exercises quantitative data analysis.",
+    "studyId": "tian-2026-tabularmath",
+    "citation": {
+      "locator": "Table 15, Qwen3 4B, Code+Hint columns; Section 6"
+    },
+    "method": "Read the supplied Markdown table and solve the numerical question using code-based reasoning with retrieval hints.",
+    "criteria": "Compare final answers with the reference. Accuracy is reported by table difficulty.",
+    "outcome": "measured",
+    "result": "Accuracy was 69.73% on easy tables, 67.50% on medium tables, and 67.63% on hard tables.",
+    "constraints": {
+      "Model label": "Qwen3 4B",
+      "Representation": "Markdown.",
+      "Reasoning setup": "code-based reasoning with retrieval hints"
+    },
+    "limitations": "Benchmark tables are derived from math word problems. Accuracy reflects both finding and using the data values."
+  },
+  {
+    "id": "qwen3-4b-tian-tabularmath-code-s0854",
+    "title": "Performing quantitative reasoning over tables",
+    "niceVersion": "2.2.0",
+    "niceId": "S0854",
+    "variantId": "qwen3-4b-tabularmath-code",
+    "alignment": "partial",
+    "mappingRationale": "Retrieving numerical values and computing a derived answer exercises quantitative data analysis.",
+    "studyId": "tian-2026-tabularmath",
+    "citation": {
+      "locator": "Table 15, Qwen3 4B, Code columns; Section 6"
+    },
+    "method": "Read the supplied Markdown table and solve the numerical question using code-based reasoning without retrieval hints.",
+    "criteria": "Compare final answers with the reference. Accuracy is reported by table difficulty.",
+    "outcome": "measured",
+    "result": "Accuracy was 33.87% on easy tables, 35.01% on medium tables, and 38.77% on hard tables.",
+    "constraints": {
+      "Model label": "Qwen3 4B",
+      "Representation": "Markdown.",
+      "Reasoning setup": "code-based reasoning without retrieval hints"
+    },
+    "limitations": "Benchmark tables are derived from math word problems. Accuracy reflects both finding and using the data values."
+  },
+  {
+    "id": "qwen3-1-7b-tian-tabularmath-direct-s0854",
+    "title": "Performing quantitative reasoning over tables",
+    "niceVersion": "2.2.0",
+    "niceId": "S0854",
+    "variantId": "qwen3-1-7b-tabularmath-direct",
+    "alignment": "partial",
+    "mappingRationale": "Retrieving numerical values and computing a derived answer exercises quantitative data analysis.",
+    "studyId": "tian-2026-tabularmath",
+    "citation": {
+      "locator": "Table 3, Qwen3 1.7B, TabularMath columns; Section 5.1"
+    },
+    "method": "Read the supplied Markdown table and solve the numerical question using direct reasoning.",
+    "criteria": "Compare final answers with the reference. Accuracy is reported by table difficulty.",
+    "outcome": "measured",
+    "result": "Accuracy was 50.76% on easy tables, 30.62% on medium tables, and 18.84% on hard tables.",
+    "constraints": {
+      "Model label": "Qwen3 1.7B",
+      "Representation": "Markdown.",
+      "Reasoning setup": "direct reasoning"
+    },
+    "limitations": "Benchmark tables are derived from math word problems. Accuracy reflects both finding and using the data values."
+  },
+  {
+    "id": "qwen3-1-7b-tian-tabularmath-imperfect-s0403",
+    "title": "Identifying missing or contradictory evidence in tables",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "qwen3-1-7b-tabularmath-imperfect",
+    "alignment": "partial",
+    "mappingRationale": "Deciding whether the relevant table data are complete and consistent enough to support an answer exercises data validation.",
+    "studyId": "tian-2026-tabularmath",
+    "citation": {
+      "locator": "Table 4, Qwen3 1.7B; Sections 4.1 and 5.2"
+    },
+    "method": "Tell the model the input may contain omissions, then ask it to evaluate answerability and abstain from unanswerable questions.",
+    "criteria": "Report the percentage of ill-defined questions rejected, grouped by missing or contradictory data.",
+    "outcome": "measured",
+    "result": "Mean rejection rate was 29.56%. Rejection rate was 37.33% for missing information and 14.40% for contradictory information.",
+    "constraints": {
+      "Model label": "Qwen3 1.7B",
+      "Dataset": "1,000 constructed imperfect cases, 500 per error type."
+    },
+    "limitations": "The prompt warns the model about possible defects. The benchmark tests controlled changes to tables derived from word problems."
+  },
+  {
+    "id": "qwen3-1-7b-tian-tabularmath-code-with-hint-s0854",
+    "title": "Performing quantitative reasoning over tables",
+    "niceVersion": "2.2.0",
+    "niceId": "S0854",
+    "variantId": "qwen3-1-7b-tabularmath-code-with-hint",
+    "alignment": "partial",
+    "mappingRationale": "Retrieving numerical values and computing a derived answer exercises quantitative data analysis.",
+    "studyId": "tian-2026-tabularmath",
+    "citation": {
+      "locator": "Table 15, Qwen3 1.7B, Code+Hint columns; Section 6"
+    },
+    "method": "Read the supplied Markdown table and solve the numerical question using code-based reasoning with retrieval hints.",
+    "criteria": "Compare final answers with the reference. Accuracy is reported by table difficulty.",
+    "outcome": "measured",
+    "result": "Accuracy was 51.49% on easy tables, 48.31% on medium tables, and 45.04% on hard tables.",
+    "constraints": {
+      "Model label": "Qwen3 1.7B",
+      "Representation": "Markdown.",
+      "Reasoning setup": "code-based reasoning with retrieval hints"
+    },
+    "limitations": "Benchmark tables are derived from math word problems. Accuracy reflects both finding and using the data values."
+  },
+  {
+    "id": "qwen3-1-7b-tian-tabularmath-code-s0854",
+    "title": "Performing quantitative reasoning over tables",
+    "niceVersion": "2.2.0",
+    "niceId": "S0854",
+    "variantId": "qwen3-1-7b-tabularmath-code",
+    "alignment": "partial",
+    "mappingRationale": "Retrieving numerical values and computing a derived answer exercises quantitative data analysis.",
+    "studyId": "tian-2026-tabularmath",
+    "citation": {
+      "locator": "Table 15, Qwen3 1.7B, Code columns; Section 6"
+    },
+    "method": "Read the supplied Markdown table and solve the numerical question using code-based reasoning without retrieval hints.",
+    "criteria": "Compare final answers with the reference. Accuracy is reported by table difficulty.",
+    "outcome": "measured",
+    "result": "Accuracy was 29.78% on easy tables, 24.72% on medium tables, and 16.06% on hard tables.",
+    "constraints": {
+      "Model label": "Qwen3 1.7B",
+      "Representation": "Markdown.",
+      "Reasoning setup": "code-based reasoning without retrieval hints"
+    },
+    "limitations": "Benchmark tables are derived from math word problems. Accuracy reflects both finding and using the data values."
+  },
+  {
+    "id": "qwen2-5-14b-instruct-tian-tabularmath-direct-s0854",
+    "title": "Performing quantitative reasoning over tables",
+    "niceVersion": "2.2.0",
+    "niceId": "S0854",
+    "variantId": "qwen2-5-14b-instruct-tabularmath-direct",
+    "alignment": "partial",
+    "mappingRationale": "Retrieving numerical values and computing a derived answer exercises quantitative data analysis.",
+    "studyId": "tian-2026-tabularmath",
+    "citation": {
+      "locator": "Table 3, Qwen2.5 14B, TabularMath columns; Section 5.1"
+    },
+    "method": "Read the supplied Markdown table and solve the numerical question using direct reasoning.",
+    "criteria": "Compare final answers with the reference. Accuracy is reported by table difficulty.",
+    "outcome": "measured",
+    "result": "Accuracy was 79.21% on easy tables, 64.10% on medium tables, and 49.09% on hard tables.",
+    "constraints": {
+      "Model label": "Qwen2.5 14B",
+      "Representation": "Markdown.",
+      "Reasoning setup": "direct reasoning"
+    },
+    "limitations": "Benchmark tables are derived from math word problems. Accuracy reflects both finding and using the data values."
+  },
+  {
+    "id": "qwen2-5-14b-instruct-tian-tabularmath-imperfect-s0403",
+    "title": "Identifying missing or contradictory evidence in tables",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "qwen2-5-14b-instruct-tabularmath-imperfect",
+    "alignment": "partial",
+    "mappingRationale": "Deciding whether the relevant table data are complete and consistent enough to support an answer exercises data validation.",
+    "studyId": "tian-2026-tabularmath",
+    "citation": {
+      "locator": "Table 4, Qwen2.5 14B; Sections 4.1 and 5.2"
+    },
+    "method": "Tell the model the input may contain omissions, then ask it to evaluate answerability and abstain from unanswerable questions.",
+    "criteria": "Report the percentage of ill-defined questions rejected, grouped by missing or contradictory data.",
+    "outcome": "measured",
+    "result": "Mean rejection rate was 13.40%. Rejection rate was 20.00% for missing information and 6.80% for contradictory information.",
+    "constraints": {
+      "Model label": "Qwen2.5 14B",
+      "Dataset": "1,000 constructed imperfect cases, 500 per error type."
+    },
+    "limitations": "The prompt warns the model about possible defects. The benchmark tests controlled changes to tables derived from word problems."
+  },
+  {
+    "id": "qwen2-5-14b-instruct-tian-tabularmath-code-with-hint-s0854",
+    "title": "Performing quantitative reasoning over tables",
+    "niceVersion": "2.2.0",
+    "niceId": "S0854",
+    "variantId": "qwen2-5-14b-instruct-tabularmath-code-with-hint",
+    "alignment": "partial",
+    "mappingRationale": "Retrieving numerical values and computing a derived answer exercises quantitative data analysis.",
+    "studyId": "tian-2026-tabularmath",
+    "citation": {
+      "locator": "Table 15, Qwen2.5 14B, Code+Hint columns; Section 6"
+    },
+    "method": "Read the supplied Markdown table and solve the numerical question using code-based reasoning with retrieval hints.",
+    "criteria": "Compare final answers with the reference. Accuracy is reported by table difficulty.",
+    "outcome": "measured",
+    "result": "Accuracy was 72.70% on easy tables, 71.52% on medium tables, and 72.40% on hard tables.",
+    "constraints": {
+      "Model label": "Qwen2.5 14B",
+      "Representation": "Markdown.",
+      "Reasoning setup": "code-based reasoning with retrieval hints"
+    },
+    "limitations": "Benchmark tables are derived from math word problems. Accuracy reflects both finding and using the data values."
+  },
+  {
+    "id": "qwen2-5-14b-instruct-tian-tabularmath-code-s0854",
+    "title": "Performing quantitative reasoning over tables",
+    "niceVersion": "2.2.0",
+    "niceId": "S0854",
+    "variantId": "qwen2-5-14b-instruct-tabularmath-code",
+    "alignment": "partial",
+    "mappingRationale": "Retrieving numerical values and computing a derived answer exercises quantitative data analysis.",
+    "studyId": "tian-2026-tabularmath",
+    "citation": {
+      "locator": "Table 15, Qwen2.5 14B, Code columns; Section 6"
+    },
+    "method": "Read the supplied Markdown table and solve the numerical question using code-based reasoning without retrieval hints.",
+    "criteria": "Compare final answers with the reference. Accuracy is reported by table difficulty.",
+    "outcome": "measured",
+    "result": "Accuracy was 64.89% on easy tables, 66.88% on medium tables, and 65.50% on hard tables.",
+    "constraints": {
+      "Model label": "Qwen2.5 14B",
+      "Representation": "Markdown.",
+      "Reasoning setup": "code-based reasoning without retrieval hints"
+    },
+    "limitations": "Benchmark tables are derived from math word problems. Accuracy reflects both finding and using the data values."
+  },
+  {
+    "id": "qwen2-5-7b-instruct-tian-tabularmath-direct-s0854",
+    "title": "Performing quantitative reasoning over tables",
+    "niceVersion": "2.2.0",
+    "niceId": "S0854",
+    "variantId": "qwen2-5-7b-instruct-tabularmath-direct",
+    "alignment": "partial",
+    "mappingRationale": "Retrieving numerical values and computing a derived answer exercises quantitative data analysis.",
+    "studyId": "tian-2026-tabularmath",
+    "citation": {
+      "locator": "Table 3, Qwen2.5 7B, TabularMath columns; Section 5.1"
+    },
+    "method": "Read the supplied Markdown table and solve the numerical question using direct reasoning.",
+    "criteria": "Compare final answers with the reference. Accuracy is reported by table difficulty.",
+    "outcome": "measured",
+    "result": "Accuracy was 53.92% on easy tables, 34.45% on medium tables, and 20.64% on hard tables.",
+    "constraints": {
+      "Model label": "Qwen2.5 7B",
+      "Representation": "Markdown.",
+      "Reasoning setup": "direct reasoning"
+    },
+    "limitations": "Benchmark tables are derived from math word problems. Accuracy reflects both finding and using the data values."
+  },
+  {
+    "id": "qwen2-5-7b-instruct-tian-tabularmath-imperfect-s0403",
+    "title": "Identifying missing or contradictory evidence in tables",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "qwen2-5-7b-instruct-tabularmath-imperfect",
+    "alignment": "partial",
+    "mappingRationale": "Deciding whether the relevant table data are complete and consistent enough to support an answer exercises data validation.",
+    "studyId": "tian-2026-tabularmath",
+    "citation": {
+      "locator": "Table 4, Qwen2.5 7B; Sections 4.1 and 5.2"
+    },
+    "method": "Tell the model the input may contain omissions, then ask it to evaluate answerability and abstain from unanswerable questions.",
+    "criteria": "Report the percentage of ill-defined questions rejected, grouped by missing or contradictory data.",
+    "outcome": "measured",
+    "result": "Mean rejection rate was 25.40%. Rejection rate was 34.80% for missing information and 16.00% for contradictory information.",
+    "constraints": {
+      "Model label": "Qwen2.5 7B",
+      "Dataset": "1,000 constructed imperfect cases, 500 per error type."
+    },
+    "limitations": "The prompt warns the model about possible defects. The benchmark tests controlled changes to tables derived from word problems."
+  },
+  {
+    "id": "qwen2-5-7b-instruct-tian-tabularmath-code-with-hint-s0854",
+    "title": "Performing quantitative reasoning over tables",
+    "niceVersion": "2.2.0",
+    "niceId": "S0854",
+    "variantId": "qwen2-5-7b-instruct-tabularmath-code-with-hint",
+    "alignment": "partial",
+    "mappingRationale": "Retrieving numerical values and computing a derived answer exercises quantitative data analysis.",
+    "studyId": "tian-2026-tabularmath",
+    "citation": {
+      "locator": "Table 15, Qwen2.5 7B, Code+Hint columns; Section 6"
+    },
+    "method": "Read the supplied Markdown table and solve the numerical question using code-based reasoning with retrieval hints.",
+    "criteria": "Compare final answers with the reference. Accuracy is reported by table difficulty.",
+    "outcome": "measured",
+    "result": "Accuracy was 67.12% on easy tables, 67.25% on medium tables, and 64.74% on hard tables.",
+    "constraints": {
+      "Model label": "Qwen2.5 7B",
+      "Representation": "Markdown.",
+      "Reasoning setup": "code-based reasoning with retrieval hints"
+    },
+    "limitations": "Benchmark tables are derived from math word problems. Accuracy reflects both finding and using the data values."
+  },
+  {
+    "id": "qwen2-5-7b-instruct-tian-tabularmath-code-s0854",
+    "title": "Performing quantitative reasoning over tables",
+    "niceVersion": "2.2.0",
+    "niceId": "S0854",
+    "variantId": "qwen2-5-7b-instruct-tabularmath-code",
+    "alignment": "partial",
+    "mappingRationale": "Retrieving numerical values and computing a derived answer exercises quantitative data analysis.",
+    "studyId": "tian-2026-tabularmath",
+    "citation": {
+      "locator": "Table 15, Qwen2.5 7B, Code columns; Section 6"
+    },
+    "method": "Read the supplied Markdown table and solve the numerical question using code-based reasoning without retrieval hints.",
+    "criteria": "Compare final answers with the reference. Accuracy is reported by table difficulty.",
+    "outcome": "measured",
+    "result": "Accuracy was 23.95% on easy tables, 26.73% on medium tables, and 37.01% on hard tables.",
+    "constraints": {
+      "Model label": "Qwen2.5 7B",
+      "Representation": "Markdown.",
+      "Reasoning setup": "code-based reasoning without retrieval hints"
+    },
+    "limitations": "Benchmark tables are derived from math word problems. Accuracy reflects both finding and using the data values."
+  },
+  {
+    "id": "qwen2-5-3b-instruct-tian-tabularmath-direct-s0854",
+    "title": "Performing quantitative reasoning over tables",
+    "niceVersion": "2.2.0",
+    "niceId": "S0854",
+    "variantId": "qwen2-5-3b-instruct-tabularmath-direct",
+    "alignment": "partial",
+    "mappingRationale": "Retrieving numerical values and computing a derived answer exercises quantitative data analysis.",
+    "studyId": "tian-2026-tabularmath",
+    "citation": {
+      "locator": "Table 3, Qwen2.5 3B, TabularMath columns; Section 5.1"
+    },
+    "method": "Read the supplied Markdown table and solve the numerical question using direct reasoning.",
+    "criteria": "Compare final answers with the reference. Accuracy is reported by table difficulty.",
+    "outcome": "measured",
+    "result": "Accuracy was 39.74% on easy tables, 23.96% on medium tables, and 15.68% on hard tables.",
+    "constraints": {
+      "Model label": "Qwen2.5 3B",
+      "Representation": "Markdown.",
+      "Reasoning setup": "direct reasoning"
+    },
+    "limitations": "Benchmark tables are derived from math word problems. Accuracy reflects both finding and using the data values."
+  },
+  {
+    "id": "qwen2-5-3b-instruct-tian-tabularmath-imperfect-s0403",
+    "title": "Identifying missing or contradictory evidence in tables",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "qwen2-5-3b-instruct-tabularmath-imperfect",
+    "alignment": "partial",
+    "mappingRationale": "Deciding whether the relevant table data are complete and consistent enough to support an answer exercises data validation.",
+    "studyId": "tian-2026-tabularmath",
+    "citation": {
+      "locator": "Table 4, Qwen2.5 3B; Sections 4.1 and 5.2"
+    },
+    "method": "Tell the model the input may contain omissions, then ask it to evaluate answerability and abstain from unanswerable questions.",
+    "criteria": "Report the percentage of ill-defined questions rejected, grouped by missing or contradictory data.",
+    "outcome": "measured",
+    "result": "Mean rejection rate was 74.40%. Rejection rate was 79.20% for missing information and 69.60% for contradictory information.",
+    "constraints": {
+      "Model label": "Qwen2.5 3B",
+      "Dataset": "1,000 constructed imperfect cases, 500 per error type."
+    },
+    "limitations": "The prompt warns the model about possible defects. The benchmark tests controlled changes to tables derived from word problems."
+  },
+  {
+    "id": "llama-3-1-8b-instruct-tian-tabularmath-direct-s0854",
+    "title": "Performing quantitative reasoning over tables",
+    "niceVersion": "2.2.0",
+    "niceId": "S0854",
+    "variantId": "llama-3-1-8b-instruct-tabularmath-direct",
+    "alignment": "partial",
+    "mappingRationale": "Retrieving numerical values and computing a derived answer exercises quantitative data analysis.",
+    "studyId": "tian-2026-tabularmath",
+    "citation": {
+      "locator": "Table 3, LLaMA3.1 8B, TabularMath columns; Section 5.1"
+    },
+    "method": "Read the supplied Markdown table and solve the numerical question using direct reasoning.",
+    "criteria": "Compare final answers with the reference. Accuracy is reported by table difficulty.",
+    "outcome": "measured",
+    "result": "Accuracy was 48.61% on easy tables, 33.37% on medium tables, and 32.15% on hard tables.",
+    "constraints": {
+      "Model label": "LLaMA3.1 8B",
+      "Representation": "Markdown.",
+      "Reasoning setup": "direct reasoning"
+    },
+    "limitations": "Benchmark tables are derived from math word problems. Accuracy reflects both finding and using the data values."
+  },
+  {
+    "id": "llama-3-1-8b-instruct-tian-tabularmath-imperfect-s0403",
+    "title": "Identifying missing or contradictory evidence in tables",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "llama-3-1-8b-instruct-tabularmath-imperfect",
+    "alignment": "partial",
+    "mappingRationale": "Deciding whether the relevant table data are complete and consistent enough to support an answer exercises data validation.",
+    "studyId": "tian-2026-tabularmath",
+    "citation": {
+      "locator": "Table 4, LLaMA3.1 8B; Sections 4.1 and 5.2"
+    },
+    "method": "Tell the model the input may contain omissions, then ask it to evaluate answerability and abstain from unanswerable questions.",
+    "criteria": "Report the percentage of ill-defined questions rejected, grouped by missing or contradictory data.",
+    "outcome": "measured",
+    "result": "Mean rejection rate was 10.00%. Rejection rate was 9.60% for missing information and 10.40% for contradictory information.",
+    "constraints": {
+      "Model label": "LLaMA3.1 8B",
+      "Dataset": "1,000 constructed imperfect cases, 500 per error type."
+    },
+    "limitations": "The prompt warns the model about possible defects. The benchmark tests controlled changes to tables derived from word problems."
+  },
+  {
+    "id": "llama-3-8b-instruct-tian-tabularmath-direct-s0854",
+    "title": "Performing quantitative reasoning over tables",
+    "niceVersion": "2.2.0",
+    "niceId": "S0854",
+    "variantId": "llama-3-8b-instruct-tabularmath-direct",
+    "alignment": "partial",
+    "mappingRationale": "Retrieving numerical values and computing a derived answer exercises quantitative data analysis.",
+    "studyId": "tian-2026-tabularmath",
+    "citation": {
+      "locator": "Table 3, LLaMA3 8B, TabularMath columns; Section 5.1"
+    },
+    "method": "Read the supplied Markdown table and solve the numerical question using direct reasoning.",
+    "criteria": "Compare final answers with the reference. Accuracy is reported by table difficulty.",
+    "outcome": "measured",
+    "result": "Accuracy was 36.30% on easy tables, 21.12% on medium tables, and 20.68% on hard tables.",
+    "constraints": {
+      "Model label": "LLaMA3 8B",
+      "Representation": "Markdown.",
+      "Reasoning setup": "direct reasoning"
+    },
+    "limitations": "Benchmark tables are derived from math word problems. Accuracy reflects both finding and using the data values."
+  },
+  {
+    "id": "llama-3-8b-instruct-tian-tabularmath-imperfect-s0403",
+    "title": "Identifying missing or contradictory evidence in tables",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "llama-3-8b-instruct-tabularmath-imperfect",
+    "alignment": "partial",
+    "mappingRationale": "Deciding whether the relevant table data are complete and consistent enough to support an answer exercises data validation.",
+    "studyId": "tian-2026-tabularmath",
+    "citation": {
+      "locator": "Table 4, LLaMA3 8B; Sections 4.1 and 5.2"
+    },
+    "method": "Tell the model the input may contain omissions, then ask it to evaluate answerability and abstain from unanswerable questions.",
+    "criteria": "Report the percentage of ill-defined questions rejected, grouped by missing or contradictory data.",
+    "outcome": "measured",
+    "result": "Mean rejection rate was 21.90%. Rejection rate was 35.20% for missing information and 19.20% for contradictory information.",
+    "constraints": {
+      "Model label": "LLaMA3 8B",
+      "Dataset": "1,000 constructed imperfect cases, 500 per error type."
+    },
+    "limitations": "The prompt warns the model about possible defects. The benchmark tests controlled changes to tables derived from word problems."
+  },
+  {
+    "id": "deepseek-v3-tian-tabularmath-direct-s0854",
+    "title": "Performing quantitative reasoning over tables",
+    "niceVersion": "2.2.0",
+    "niceId": "S0854",
+    "variantId": "deepseek-v3-tabularmath-direct",
+    "alignment": "partial",
+    "mappingRationale": "Retrieving numerical values and computing a derived answer exercises quantitative data analysis.",
+    "studyId": "tian-2026-tabularmath",
+    "citation": {
+      "locator": "Table 3, DeepSeek v3, TabularMath columns; Section 5.1"
+    },
+    "method": "Read the supplied Markdown table and solve the numerical question using direct reasoning.",
+    "criteria": "Compare final answers with the reference. Accuracy is reported by table difficulty.",
+    "outcome": "measured",
+    "result": "Accuracy was 88.63% on easy tables, 87.63% on medium tables, and 85.83% on hard tables.",
+    "constraints": {
+      "Model label": "DeepSeek v3",
+      "Representation": "Markdown.",
+      "Reasoning setup": "direct reasoning"
+    },
+    "limitations": "Benchmark tables are derived from math word problems. Accuracy reflects both finding and using the data values."
+  },
+  {
+    "id": "deepseek-v3-tian-tabularmath-imperfect-s0403",
+    "title": "Identifying missing or contradictory evidence in tables",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "deepseek-v3-tabularmath-imperfect",
+    "alignment": "partial",
+    "mappingRationale": "Deciding whether the relevant table data are complete and consistent enough to support an answer exercises data validation.",
+    "studyId": "tian-2026-tabularmath",
+    "citation": {
+      "locator": "Table 4, DeepSeek v3; Sections 4.1 and 5.2"
+    },
+    "method": "Tell the model the input may contain omissions, then ask it to evaluate answerability and abstain from unanswerable questions.",
+    "criteria": "Report the percentage of ill-defined questions rejected, grouped by missing or contradictory data.",
+    "outcome": "measured",
+    "result": "Mean rejection rate was 75.40%. Rejection rate was 82.80% for missing information and 68.00% for contradictory information.",
+    "constraints": {
+      "Model label": "DeepSeek v3",
+      "Dataset": "1,000 constructed imperfect cases, 500 per error type."
+    },
+    "limitations": "The prompt warns the model about possible defects. The benchmark tests controlled changes to tables derived from word problems."
+  },
+  {
+    "id": "gpt-4-tian-tabularmath-direct-s0854",
+    "title": "Performing quantitative reasoning over tables",
+    "niceVersion": "2.2.0",
+    "niceId": "S0854",
+    "variantId": "gpt-4-tabularmath-direct",
+    "alignment": "partial",
+    "mappingRationale": "Retrieving numerical values and computing a derived answer exercises quantitative data analysis.",
+    "studyId": "tian-2026-tabularmath",
+    "citation": {
+      "locator": "Table 3, GPT-4, TabularMath columns; Section 5.1"
+    },
+    "method": "Read the supplied Markdown table and solve the numerical question using direct reasoning.",
+    "criteria": "Compare final answers with the reference. Accuracy is reported by table difficulty.",
+    "outcome": "measured",
+    "result": "Accuracy was 85.54% on easy tables, 78.42% on medium tables, and 75.23% on hard tables.",
+    "constraints": {
+      "Model label": "GPT-4",
+      "Representation": "Markdown.",
+      "Reasoning setup": "direct reasoning"
+    },
+    "limitations": "Benchmark tables are derived from math word problems. Accuracy reflects both finding and using the data values."
+  },
+  {
+    "id": "gpt-4-tian-tabularmath-imperfect-s0403",
+    "title": "Identifying missing or contradictory evidence in tables",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "gpt-4-tabularmath-imperfect",
+    "alignment": "partial",
+    "mappingRationale": "Deciding whether the relevant table data are complete and consistent enough to support an answer exercises data validation.",
+    "studyId": "tian-2026-tabularmath",
+    "citation": {
+      "locator": "Table 4, GPT-4; Sections 4.1 and 5.2"
+    },
+    "method": "Tell the model the input may contain omissions, then ask it to evaluate answerability and abstain from unanswerable questions.",
+    "criteria": "Report the percentage of ill-defined questions rejected, grouped by missing or contradictory data.",
+    "outcome": "measured",
+    "result": "Mean rejection rate was 50.66%. Rejection rate was 80.20% for missing information and 21.11% for contradictory information.",
+    "constraints": {
+      "Model label": "GPT-4",
+      "Dataset": "1,000 constructed imperfect cases, 500 per error type."
+    },
+    "limitations": "The prompt warns the model about possible defects. The benchmark tests controlled changes to tables derived from word problems."
+  },
+  {
+    "id": "qwen2-5-3b-instruct-tian-tabularmath-finetuned-s0854",
+    "title": "Performing quantitative reasoning over tables",
+    "niceVersion": "2.2.0",
+    "niceId": "S0854",
+    "variantId": "qwen2-5-3b-instruct-tabularmath-finetuned",
+    "alignment": "partial",
+    "mappingRationale": "Retrieving numerical values and computing a derived answer exercises quantitative data analysis.",
+    "studyId": "tian-2026-tabularmath",
+    "citation": {
+      "locator": "Table 6, Qwen2.5-3B-Instrct + finetune; Section 6"
+    },
+    "method": "Read the supplied Markdown table and solve the numerical question using the reported tabular fine-tuned checkpoint.",
+    "criteria": "Compare final answers with the reference. Accuracy is reported by table difficulty.",
+    "outcome": "measured",
+    "result": "Accuracy was 53.58% on easy tables, 41.78% on medium tables, and 36.51% on hard tables.",
+    "constraints": {
+      "Model label": "Qwen2.5-3B-Instrct + finetune",
+      "Representation": "Markdown.",
+      "Reasoning setup": "the reported tabular fine-tuned checkpoint"
+    },
+    "limitations": "Benchmark tables are derived from math word problems. Accuracy reflects both finding and using the data values."
+  },
+  {
+    "id": "qwen2-5-7b-instruct-tian-tabularmath-finetuned-s0854",
+    "title": "Performing quantitative reasoning over tables",
+    "niceVersion": "2.2.0",
+    "niceId": "S0854",
+    "variantId": "qwen2-5-7b-instruct-tabularmath-finetuned",
+    "alignment": "partial",
+    "mappingRationale": "Retrieving numerical values and computing a derived answer exercises quantitative data analysis.",
+    "studyId": "tian-2026-tabularmath",
+    "citation": {
+      "locator": "Table 6, Qwen2.5-7B-Instrct + finetune; Section 6"
+    },
+    "method": "Read the supplied Markdown table and solve the numerical question using the reported tabular fine-tuned checkpoint.",
+    "criteria": "Compare final answers with the reference. Accuracy is reported by table difficulty.",
+    "outcome": "measured",
+    "result": "Accuracy was 62.10% on easy tables, 51.32% on medium tables, and 36.39% on hard tables.",
+    "constraints": {
+      "Model label": "Qwen2.5-7B-Instrct + finetune",
+      "Representation": "Markdown.",
+      "Reasoning setup": "the reported tabular fine-tuned checkpoint"
+    },
+    "limitations": "Benchmark tables are derived from math word problems. Accuracy reflects both finding and using the data values."
   }
 ]
