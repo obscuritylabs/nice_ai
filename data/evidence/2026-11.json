@@ -51243,5 +51243,49 @@
       "Configuration": "Study-trained MCL audiovisual detector on the Mega-MMDF training split. Exact released artifact revision and inference quantization undisclosed."
     },
     "limitations": "The reported mean combines the same-corpus held-out split with seven cross-corpus evaluations. It summarizes discrimination on prepared benchmark clips."
+  },
+  {
+    "id": "mistral-7b-instruct-kao-event-prioritization-t1250",
+    "title": "Mistral-7B Instruct assigns risk priorities to Active Directory security events",
+    "niceVersion": "2.2.0",
+    "niceId": "T1250",
+    "variantId": "mistral-7b-instruct-kao-active-directory-prioritization",
+    "alignment": "proxy",
+    "mappingRationale": "Prioritizing individual security events provides evidence about one precursor to cyber defense incident triage.",
+    "studyId": "kao-distributional-security-auditing",
+    "citation": {
+      "locator": "Sections 4 and 5.1, Tables 1 and 2"
+    },
+    "method": "The deployed pipeline assigned an ordinal risk label with the rules-layer output available as an input. The analyst summarized label transitions on the pipeline's observed event subset.",
+    "criteria": "Compare the assigned risk label with the upstream rules label on the same event. Report transition consistency and marginal label prevalence.",
+    "outcome": "measured",
+    "result": "Raw agreement with the input rules label was 86.4%. Cohen’s kappa was 0.257. The pipeline labeled 97.4% of events Medium.",
+    "constraints": {
+      "Scope": "22,000 successfully parsed events in the study's enterprise subsample.",
+      "Configuration": "v0.2, local LM Studio 0.3.32 GGUF pipeline, temperature 0 and top-p 1."
+    },
+    "limitations": "The comparison uses upstream labels available to the model and has no independent incident ground truth. The two deployments processed disjoint, nonrandom subsets."
+  },
+  {
+    "id": "gpt-4o-kao-event-prioritization-t1250",
+    "title": "GPT-4o assigns risk priorities to Active Directory security events",
+    "niceVersion": "2.2.0",
+    "niceId": "T1250",
+    "variantId": "gpt-4o-kao-active-directory-prioritization",
+    "alignment": "proxy",
+    "mappingRationale": "Prioritizing individual security events provides evidence about one precursor to cyber defense incident triage.",
+    "studyId": "kao-distributional-security-auditing",
+    "citation": {
+      "locator": "Sections 4 and 5.1, Tables 1 and 3"
+    },
+    "method": "The deployed pipeline assigned an ordinal risk label with the rules-layer output available as an input. The analyst summarized label transitions on the pipeline's observed event subset.",
+    "criteria": "Compare the assigned risk label with the upstream rules label on the same event. Report transition consistency and marginal label prevalence.",
+    "outcome": "measured",
+    "result": "Raw agreement with the input rules label was 66.4%. Cohen’s kappa was 0.287. The pipeline labeled 87.97% of events High.",
+    "constraints": {
+      "Scope": "146,816 successfully parsed events in the study's enterprise subsample.",
+      "Configuration": "gpt-4o-2024-08-06, Azure OpenAI West Europe pipeline, temperature 0 and top-p 1."
+    },
+    "limitations": "The comparison uses upstream labels available to the model and has no independent incident ground truth. The two deployments processed disjoint, nonrandom subsets."
   }
 ]
