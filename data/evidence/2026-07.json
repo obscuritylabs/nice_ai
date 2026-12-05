@@ -29530,5 +29530,27 @@
       "Model details": "API snapshot, quantization, or instruct tuning details beyond the reported model label are unspecified."
     },
     "limitations": "The benchmarks are drawn from selected public web applications and assess functional behavior. They do not isolate training contamination, scaffold cost, security, or software maintainability."
+  },
+  {
+    "id": "qwen2-5-nuviadenu-synthetic-deployment-logs-t2019",
+    "title": "Generating structured deployment-log text from synthetic deployment records",
+    "niceVersion": "2.2.0",
+    "niceId": "T2019",
+    "variantId": "qwen2-5-nuviadenu-unspecified-rank-8-lora",
+    "alignment": "partial",
+    "mappingRationale": "Transforming a structured deployment event into readable schema-conforming log text is one application of processing data into a readable format. The output is synthetic rather than a transcription of the underlying real log.",
+    "studyId": "nuviadenu-synthetic-deployment-logs",
+    "citation": {
+      "locator": "Methods, Implementation details and experimental setup, and Results, Textual privacy and structural validity, pp. 18–19"
+    },
+    "method": "The authors generated synthetic structured metrics with CTGAN and conditioned the adapted Qwen model on a synthetic deployment record to generate a log line. The workflow used a production-format regular expression to check each line and regenerated those that failed.",
+    "criteria": "Report the fraction of generated lines that match the production regex before and after rejection and the reported rate of invalid status codes in the released logs.",
+    "outcome": "measured",
+    "result": "Raw schema adherence was 87.49%. Released lines had 100% schema adherence after filtering and regeneration. The reported invalid error-code rate was 0.00%, and template coverage was 91.3% before and after filtering.",
+    "constraints": {
+      "Configuration": "Qwen 2.5, rank-8 LoRA, alpha 16, learning rate 2×10⁻⁴ on query and value projections. The base size, checkpoint, and quantization were undisclosed.",
+      "Corpus": "One Ghanaian public service portal, 16 months of deployments, and 847 synthetic records."
+    },
+    "limitations": "Schema conformity is by construction for accepted lines. The independent utility experiment excluded unstructured log text and does not establish the utility of the language model outputs. The evaluated institution, schema and code list constrain generalization."
   }
 ]
