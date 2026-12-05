@@ -40482,5 +40482,1342 @@
       "Configuration": "All model stages use the gpt-6.1-sol API. Search uses Exa auto mode, with designated reference domains excluded."
     },
     "limitations": "Scores represent the combined retrieval, model extraction, and deterministic fusion pipeline. Entity and search-result coverage limit transfer to other tables."
+  },
+  {
+    "id": "minimax-m4-finance-last-exam-lbo-t2019",
+    "title": "Recalculating the generated workbook from a large document collection",
+    "niceVersion": "2.2.0",
+    "niceId": "T2019",
+    "variantId": "minimax-m4-finance-last-exam",
+    "alignment": "direct",
+    "mappingRationale": "Converting disorganized source records into a structured, readable workbook directly exercises processing data into a readable format.",
+    "studyId": "minimax-m4-technical-report",
+    "citation": {
+      "locator": "Section 6.6.4, Real-World Finance, LBO Modeling and Investment Committee Deliverables"
+    },
+    "method": "The model processes an uncurated data room to produce a three-statement workbook and an assumptions memo.",
+    "criteria": "Independent recalculation checks spreadsheet formula execution. The authors also report reconciliation of the model's ten integrity checks.",
+    "outcome": "measured",
+    "result": "The workbook had 0 formula errors across 3,846 formulas. The ten recorded integrity checks reconciled.",
+    "constraints": {
+      "Reported scope": "One reported run using 116 source files totaling 7,877 pages, with 158 model calls and 164 tool calls.",
+      "Configuration": "MiniMax-M4 with code execution and document tooling in a vendor-run case."
+    },
+    "limitations": "The vendor describes selected outcomes without repeated trials or public artifact verification. Successful recalculation checks formula execution and cannot establish that every formula or conclusion is semantically correct."
+  },
+  {
+    "id": "minimax-m4-finance-last-exam-actuarial-t2019",
+    "title": "Building a workbook from mixed-quality ledgers",
+    "niceVersion": "2.2.0",
+    "niceId": "T2019",
+    "variantId": "minimax-m4-finance-last-exam",
+    "alignment": "direct",
+    "mappingRationale": "Converting disorganized source records into a structured, readable workbook directly exercises processing data into a readable format.",
+    "studyId": "minimax-m4-technical-report",
+    "citation": {
+      "locator": "Section 6.6.4, Real-World Finance, Full-Cycle Actuarial Reserving and Ratemaking"
+    },
+    "method": "The model produces a reconciled report and spreadsheet package from mixed ledger and snapshot data.",
+    "criteria": "The report checks deterministic verification and separately identifies formula and file-format errors.",
+    "outcome": "measured",
+    "result": "The reported package had 0 formula or OOXML errors. Its main workbook had 25 sheets, 557,450 rows, and 20,815 formulas.",
+    "constraints": {
+      "Reported scope": "One reported run over a 621,255-row workspace, with 177 model calls and 179 tool calls.",
+      "Configuration": "MiniMax-M4 with code execution and document tooling in a vendor-run case."
+    },
+    "limitations": "The vendor describes selected outcomes without repeated trials or public artifact verification. Successful recalculation checks formula execution and cannot establish that every formula or conclusion is semantically correct."
+  },
+  {
+    "id": "minimax-m4-finance-last-exam-reconciliation-t2019",
+    "title": "Building linked workbooks across four reporting cutoffs",
+    "niceVersion": "2.2.0",
+    "niceId": "T2019",
+    "variantId": "minimax-m4-finance-last-exam",
+    "alignment": "direct",
+    "mappingRationale": "Converting disorganized source records into a structured, readable workbook directly exercises processing data into a readable format.",
+    "studyId": "minimax-m4-technical-report",
+    "citation": {
+      "locator": "Section 6.6.4, Real-World Finance, Multi-Horizon Asset Management and Liquidity Risk Control"
+    },
+    "method": "The model converts trading and custodian records into review reports and dynamically linked workbooks over four reporting cycles.",
+    "criteria": "The authors report spreadsheet formula execution errors across the workbooks.",
+    "outcome": "measured",
+    "result": "The four workbooks had 0 formula errors. The workbooks totaled 118 sheets and 18,100 rows.",
+    "constraints": {
+      "Reported scope": "Four reporting cutoffs with 251 source files, including 217 CSV ledgers.",
+      "Configuration": "MiniMax-M4 with code execution and document tooling in a vendor-run case."
+    },
+    "limitations": "The vendor describes selected outcomes without repeated trials or public artifact verification. Successful recalculation checks formula execution and cannot establish that every formula or conclusion is semantically correct."
+  },
+  {
+    "id": "glm-5-2-fan-mesh-bm25-hotpotqa-s0897",
+    "title": "Retrieving supporting pages for multi-hop questions (HotpotQA)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "glm-5-2-fan-mesh-bm25",
+    "alignment": "partial",
+    "mappingRationale": "The pipeline retrieves supporting pages, with the measured retrieval stage handled by a separate retriever and GLM-5.2 used to generate the answer.",
+    "studyId": "fan-mesh",
+    "citation": {
+      "locator": "Tables I–II, HotpotQA, BM25 row; Section IV"
+    },
+    "method": "Lexical retrieval retrieves up to five results for answer generation.",
+    "criteria": "Supporting-page recall is the mean proportion of gold evidence pages retrieved per question. Answer token F1 and online latency measure separate aspects of the tested system.",
+    "outcome": "measured",
+    "result": "Supporting-page recall was 0.7300 on a 0–1 scale. Answer token F1 was 0.5290. Mean answering time was 5.75 seconds.",
+    "constraints": {
+      "Configuration": "The study uses GLM-5.2 across workflows and Qwen3-Embedding-8B when dense retrieval is used.",
+      "Benchmark": "First 500 distractor-development questions over a shared benchmark corpus."
+    },
+    "limitations": "The results come from public question-answering benchmarks. The proposed confidential enterprise deployment was outside the evaluation."
+  },
+  {
+    "id": "glm-5-2-fan-mesh-bm25-2wikimultihopqa-s0897",
+    "title": "Retrieving supporting pages for multi-hop questions (2WikiMultiHopQA)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "glm-5-2-fan-mesh-bm25",
+    "alignment": "partial",
+    "mappingRationale": "The pipeline retrieves supporting pages, with the measured retrieval stage handled by a separate retriever and GLM-5.2 used to generate the answer.",
+    "studyId": "fan-mesh",
+    "citation": {
+      "locator": "Tables I–II, 2WikiMultiHopQA, BM25 row; Section IV"
+    },
+    "method": "Lexical retrieval retrieves up to five results for answer generation.",
+    "criteria": "Supporting-page recall is the mean proportion of gold evidence pages retrieved per question. Answer token F1 and online latency measure separate aspects of the tested system.",
+    "outcome": "measured",
+    "result": "Supporting-page recall was 0.6900 on a 0–1 scale. Answer token F1 was 0.3500. Mean answering time was 1.80 seconds.",
+    "constraints": {
+      "Configuration": "The study uses GLM-5.2 across workflows and Qwen3-Embedding-8B when dense retrieval is used.",
+      "Benchmark": "First 100 development questions over a shared benchmark corpus."
+    },
+    "limitations": "The results come from public question-answering benchmarks. The proposed confidential enterprise deployment was outside the evaluation."
+  },
+  {
+    "id": "glm-5-2-fan-mesh-dense-hotpotqa-s0897",
+    "title": "Retrieving supporting pages for multi-hop questions (HotpotQA)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "glm-5-2-fan-mesh-dense",
+    "alignment": "partial",
+    "mappingRationale": "The pipeline retrieves supporting pages, with the measured retrieval stage handled by a separate retriever and GLM-5.2 used to generate the answer.",
+    "studyId": "fan-mesh",
+    "citation": {
+      "locator": "Tables I–II, HotpotQA, Dense row; Section IV"
+    },
+    "method": "A one-shot dense retrieval step returns the top five evidence chunks for answer generation.",
+    "criteria": "Supporting-page recall is the mean proportion of gold evidence pages retrieved per question. Answer token F1 and online latency measure separate aspects of the tested system.",
+    "outcome": "measured",
+    "result": "Supporting-page recall was 0.8837 on a 0–1 scale. Answer token F1 was 0.6690. Mean answering time was 3.23 seconds.",
+    "constraints": {
+      "Configuration": "The study uses GLM-5.2 across workflows and Qwen3-Embedding-8B when dense retrieval is used.",
+      "Benchmark": "First 500 distractor-development questions over a shared benchmark corpus."
+    },
+    "limitations": "The results come from public question-answering benchmarks. The proposed confidential enterprise deployment was outside the evaluation."
+  },
+  {
+    "id": "glm-5-2-fan-mesh-dense-2wikimultihopqa-s0897",
+    "title": "Retrieving supporting pages for multi-hop questions (2WikiMultiHopQA)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "glm-5-2-fan-mesh-dense",
+    "alignment": "partial",
+    "mappingRationale": "The pipeline retrieves supporting pages, with the measured retrieval stage handled by a separate retriever and GLM-5.2 used to generate the answer.",
+    "studyId": "fan-mesh",
+    "citation": {
+      "locator": "Tables I–II, 2WikiMultiHopQA, Dense row; Section IV"
+    },
+    "method": "A one-shot dense retrieval step returns the top five evidence chunks for answer generation.",
+    "criteria": "Supporting-page recall is the mean proportion of gold evidence pages retrieved per question. Answer token F1 and online latency measure separate aspects of the tested system.",
+    "outcome": "measured",
+    "result": "Supporting-page recall was 0.7775 on a 0–1 scale. Answer token F1 was 0.3600. Mean answering time was 2.62 seconds.",
+    "constraints": {
+      "Configuration": "The study uses GLM-5.2 across workflows and Qwen3-Embedding-8B when dense retrieval is used.",
+      "Benchmark": "First 100 development questions over a shared benchmark corpus."
+    },
+    "limitations": "The results come from public question-answering benchmarks. The proposed confidential enterprise deployment was outside the evaluation."
+  },
+  {
+    "id": "glm-5-2-fan-mesh-wiki-hotpotqa-s0897",
+    "title": "Retrieving supporting pages for multi-hop questions (HotpotQA)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "glm-5-2-fan-mesh-wiki",
+    "alignment": "direct",
+    "mappingRationale": "Navigating to and retrieving the gold supporting pages directly exercises the data retrieval skill.",
+    "studyId": "fan-mesh",
+    "citation": {
+      "locator": "Tables I–II, HotpotQA, LLM-Wiki row; Section IV"
+    },
+    "method": "The model builds linked pages offline and iteratively follows links when answering questions.",
+    "criteria": "Supporting-page recall is the mean proportion of gold evidence pages retrieved per question. Answer token F1 and online latency measure separate aspects of the tested system.",
+    "outcome": "measured",
+    "result": "Supporting-page recall was 0.8360 on a 0–1 scale. Answer token F1 was 0.7730. Mean answering time was 10.80 seconds.",
+    "constraints": {
+      "Configuration": "The study uses GLM-5.2 across workflows and Qwen3-Embedding-8B when dense retrieval is used.",
+      "Benchmark": "First 500 distractor-development questions over a shared benchmark corpus."
+    },
+    "limitations": "The results come from public question-answering benchmarks. The proposed confidential enterprise deployment was outside the evaluation."
+  },
+  {
+    "id": "glm-5-2-fan-mesh-wiki-2wikimultihopqa-s0897",
+    "title": "Retrieving supporting pages for multi-hop questions (2WikiMultiHopQA)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "glm-5-2-fan-mesh-wiki",
+    "alignment": "direct",
+    "mappingRationale": "Navigating to and retrieving the gold supporting pages directly exercises the data retrieval skill.",
+    "studyId": "fan-mesh",
+    "citation": {
+      "locator": "Tables I–II, 2WikiMultiHopQA, LLM-Wiki row; Section IV"
+    },
+    "method": "The model builds linked pages offline and iteratively follows links when answering questions.",
+    "criteria": "Supporting-page recall is the mean proportion of gold evidence pages retrieved per question. Answer token F1 and online latency measure separate aspects of the tested system.",
+    "outcome": "measured",
+    "result": "Supporting-page recall was 0.8900 on a 0–1 scale. Answer token F1 was 0.8200. Mean answering time was 9.23 seconds.",
+    "constraints": {
+      "Configuration": "The study uses GLM-5.2 across workflows and Qwen3-Embedding-8B when dense retrieval is used.",
+      "Benchmark": "First 100 development questions over a shared benchmark corpus."
+    },
+    "limitations": "The results come from public question-answering benchmarks. The proposed confidential enterprise deployment was outside the evaluation."
+  },
+  {
+    "id": "glm-5-2-fan-mesh-mesh-hotpotqa-s0897",
+    "title": "Retrieving supporting pages for multi-hop questions (HotpotQA)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "glm-5-2-fan-mesh-mesh",
+    "alignment": "direct",
+    "mappingRationale": "Navigating to and retrieving the gold supporting pages directly exercises the data retrieval skill.",
+    "studyId": "fan-mesh",
+    "citation": {
+      "locator": "Tables I–II, HotpotQA, MESH row; Section IV"
+    },
+    "method": "The model uses hybrid-retrieved navigation summaries and reads source evidence before submitting an answer.",
+    "criteria": "Supporting-page recall is the mean proportion of gold evidence pages retrieved per question. Answer token F1 and online latency measure separate aspects of the tested system.",
+    "outcome": "measured",
+    "result": "Supporting-page recall was 0.8800 on a 0–1 scale. Answer token F1 was 0.7976. Mean answering time was 7.41 seconds.",
+    "constraints": {
+      "Configuration": "The study uses GLM-5.2 across workflows and Qwen3-Embedding-8B when dense retrieval is used.",
+      "Benchmark": "First 500 distractor-development questions over a shared benchmark corpus."
+    },
+    "limitations": "The results come from public question-answering benchmarks. The proposed confidential enterprise deployment was outside the evaluation."
+  },
+  {
+    "id": "glm-5-2-fan-mesh-mesh-2wikimultihopqa-s0897",
+    "title": "Retrieving supporting pages for multi-hop questions (2WikiMultiHopQA)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "glm-5-2-fan-mesh-mesh",
+    "alignment": "direct",
+    "mappingRationale": "Navigating to and retrieving the gold supporting pages directly exercises the data retrieval skill.",
+    "studyId": "fan-mesh",
+    "citation": {
+      "locator": "Tables I–II, 2WikiMultiHopQA, MESH row; Section IV"
+    },
+    "method": "The model uses hybrid-retrieved navigation summaries and reads source evidence before submitting an answer.",
+    "criteria": "Supporting-page recall is the mean proportion of gold evidence pages retrieved per question. Answer token F1 and online latency measure separate aspects of the tested system.",
+    "outcome": "measured",
+    "result": "Supporting-page recall was 0.9500 on a 0–1 scale. Answer token F1 was 0.8140. Mean answering time was 6.00 seconds.",
+    "constraints": {
+      "Configuration": "The study uses GLM-5.2 across workflows and Qwen3-Embedding-8B when dense retrieval is used.",
+      "Benchmark": "First 100 development questions over a shared benchmark corpus."
+    },
+    "limitations": "The results come from public question-answering benchmarks. The proposed confidential enterprise deployment was outside the evaluation."
+  },
+  {
+    "id": "qwen3-5-9b-hao-real-zero-shot-kvas-s0749",
+    "title": "Determining whether search results are relevant (KVAS)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0749",
+    "variantId": "qwen3-5-9b-hao-real-zero-shot",
+    "alignment": "direct",
+    "mappingRationale": "Classifying whether the retrieved item matches a search query directly measures the skill of determining relevant information.",
+    "studyId": "hao-real-relevance-labeling",
+    "citation": {
+      "locator": "Table II, Zero-Shot, KVAS; Sections V-A and V-B"
+    },
+    "method": "The judge labels query–result pairs from the query, item, and grade definitions.",
+    "criteria": "Accuracy is the share of items assigned the reference relevance grade. Macro-F1 weights each relevance class equally and Cohen's kappa accounts for chance agreement.",
+    "outcome": "measured",
+    "result": "Relevance-label accuracy was 0.592 on a 0–1 scale. Macro-F1 was 0.343 and Cohen's kappa was 0.278.",
+    "constraints": {
+      "Configuration": "Qwen3.5-9B is the default relevance judge.",
+      "Dataset": "KVAS"
+    },
+    "limitations": "Results depend on dataset relevance definitions and available item metadata. The industrial video data include proprietary contextual evidence."
+  },
+  {
+    "id": "qwen3-5-9b-hao-real-zero-shot-msrd-s0749",
+    "title": "Determining whether search results are relevant (MSRD)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0749",
+    "variantId": "qwen3-5-9b-hao-real-zero-shot",
+    "alignment": "direct",
+    "mappingRationale": "Classifying whether the retrieved item matches a search query directly measures the skill of determining relevant information.",
+    "studyId": "hao-real-relevance-labeling",
+    "citation": {
+      "locator": "Table II, Zero-Shot, MSRD; Sections V-A and V-B"
+    },
+    "method": "The judge labels query–result pairs from the query, item, and grade definitions.",
+    "criteria": "Accuracy is the share of items assigned the reference relevance grade. Macro-F1 weights each relevance class equally and Cohen's kappa accounts for chance agreement.",
+    "outcome": "measured",
+    "result": "Relevance-label accuracy was 0.679 on a 0–1 scale. Macro-F1 was 0.649 and Cohen's kappa was 0.358.",
+    "constraints": {
+      "Configuration": "Qwen3.5-9B is the default relevance judge.",
+      "Dataset": "MSRD"
+    },
+    "limitations": "Results depend on dataset relevance definitions and available item metadata. The industrial video data include proprietary contextual evidence."
+  },
+  {
+    "id": "qwen3-5-9b-hao-real-zero-shot-esci-s0749",
+    "title": "Determining whether search results are relevant (ESCI)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0749",
+    "variantId": "qwen3-5-9b-hao-real-zero-shot",
+    "alignment": "direct",
+    "mappingRationale": "Classifying whether the retrieved item matches a search query directly measures the skill of determining relevant information.",
+    "studyId": "hao-real-relevance-labeling",
+    "citation": {
+      "locator": "Table II, Zero-Shot, ESCI; Sections V-A and V-B"
+    },
+    "method": "The judge labels query–result pairs from the query, item, and grade definitions.",
+    "criteria": "Accuracy is the share of items assigned the reference relevance grade. Macro-F1 weights each relevance class equally and Cohen's kappa accounts for chance agreement.",
+    "outcome": "measured",
+    "result": "Relevance-label accuracy was 0.483 on a 0–1 scale. Macro-F1 was 0.476 and Cohen's kappa was 0.311.",
+    "constraints": {
+      "Configuration": "Qwen3.5-9B is the default relevance judge.",
+      "Dataset": "ESCI"
+    },
+    "limitations": "Results depend on dataset relevance definitions and available item metadata. The industrial video data include proprietary contextual evidence."
+  },
+  {
+    "id": "qwen3-5-9b-hao-real-zero-shot-wands-s0749",
+    "title": "Determining whether search results are relevant (WANDS)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0749",
+    "variantId": "qwen3-5-9b-hao-real-zero-shot",
+    "alignment": "direct",
+    "mappingRationale": "Classifying whether the retrieved item matches a search query directly measures the skill of determining relevant information.",
+    "studyId": "hao-real-relevance-labeling",
+    "citation": {
+      "locator": "Table II, Zero-Shot, WANDS; Sections V-A and V-B"
+    },
+    "method": "The judge labels query–result pairs from the query, item, and grade definitions.",
+    "criteria": "Accuracy is the share of items assigned the reference relevance grade. Macro-F1 weights each relevance class equally and Cohen's kappa accounts for chance agreement.",
+    "outcome": "measured",
+    "result": "Relevance-label accuracy was 0.610 on a 0–1 scale. Macro-F1 was 0.605 and Cohen's kappa was 0.415.",
+    "constraints": {
+      "Configuration": "Qwen3.5-9B is the default relevance judge.",
+      "Dataset": "WANDS"
+    },
+    "limitations": "Results depend on dataset relevance definitions and available item metadata. The industrial video data include proprietary contextual evidence."
+  },
+  {
+    "id": "qwen3-5-9b-hao-real-rag-mmr-kvas-s0749",
+    "title": "Determining whether search results are relevant (KVAS)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0749",
+    "variantId": "qwen3-5-9b-hao-real-rag-mmr",
+    "alignment": "direct",
+    "mappingRationale": "Classifying whether the retrieved item matches a search query directly measures the skill of determining relevant information.",
+    "studyId": "hao-real-relevance-labeling",
+    "citation": {
+      "locator": "Table II, RAG-MMR, KVAS; Sections V-A and V-B"
+    },
+    "method": "The judge receives labeled examples selected from a held-out training pool to balance similarity and diversity.",
+    "criteria": "Accuracy is the share of items assigned the reference relevance grade. Macro-F1 weights each relevance class equally and Cohen's kappa accounts for chance agreement.",
+    "outcome": "measured",
+    "result": "Relevance-label accuracy was 0.638 on a 0–1 scale. Macro-F1 was 0.441 and Cohen's kappa was 0.418.",
+    "constraints": {
+      "Configuration": "Qwen3.5-9B is the default relevance judge.",
+      "Dataset": "KVAS"
+    },
+    "limitations": "Results depend on dataset relevance definitions and available item metadata. The industrial video data include proprietary contextual evidence."
+  },
+  {
+    "id": "qwen3-5-9b-hao-real-rag-mmr-msrd-s0749",
+    "title": "Determining whether search results are relevant (MSRD)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0749",
+    "variantId": "qwen3-5-9b-hao-real-rag-mmr",
+    "alignment": "direct",
+    "mappingRationale": "Classifying whether the retrieved item matches a search query directly measures the skill of determining relevant information.",
+    "studyId": "hao-real-relevance-labeling",
+    "citation": {
+      "locator": "Table II, RAG-MMR, MSRD; Sections V-A and V-B"
+    },
+    "method": "The judge receives labeled examples selected from a held-out training pool to balance similarity and diversity.",
+    "criteria": "Accuracy is the share of items assigned the reference relevance grade. Macro-F1 weights each relevance class equally and Cohen's kappa accounts for chance agreement.",
+    "outcome": "measured",
+    "result": "Relevance-label accuracy was 0.702 on a 0–1 scale. Macro-F1 was 0.678 and Cohen's kappa was 0.404.",
+    "constraints": {
+      "Configuration": "Qwen3.5-9B is the default relevance judge.",
+      "Dataset": "MSRD"
+    },
+    "limitations": "Results depend on dataset relevance definitions and available item metadata. The industrial video data include proprietary contextual evidence."
+  },
+  {
+    "id": "qwen3-5-9b-hao-real-rag-mmr-esci-s0749",
+    "title": "Determining whether search results are relevant (ESCI)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0749",
+    "variantId": "qwen3-5-9b-hao-real-rag-mmr",
+    "alignment": "direct",
+    "mappingRationale": "Classifying whether the retrieved item matches a search query directly measures the skill of determining relevant information.",
+    "studyId": "hao-real-relevance-labeling",
+    "citation": {
+      "locator": "Table II, RAG-MMR, ESCI; Sections V-A and V-B"
+    },
+    "method": "The judge receives labeled examples selected from a held-out training pool to balance similarity and diversity.",
+    "criteria": "Accuracy is the share of items assigned the reference relevance grade. Macro-F1 weights each relevance class equally and Cohen's kappa accounts for chance agreement.",
+    "outcome": "measured",
+    "result": "Relevance-label accuracy was 0.517 on a 0–1 scale. Macro-F1 was 0.517 and Cohen's kappa was 0.356.",
+    "constraints": {
+      "Configuration": "Qwen3.5-9B is the default relevance judge.",
+      "Dataset": "ESCI"
+    },
+    "limitations": "Results depend on dataset relevance definitions and available item metadata. The industrial video data include proprietary contextual evidence."
+  },
+  {
+    "id": "qwen3-5-9b-hao-real-rag-mmr-wands-s0749",
+    "title": "Determining whether search results are relevant (WANDS)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0749",
+    "variantId": "qwen3-5-9b-hao-real-rag-mmr",
+    "alignment": "direct",
+    "mappingRationale": "Classifying whether the retrieved item matches a search query directly measures the skill of determining relevant information.",
+    "studyId": "hao-real-relevance-labeling",
+    "citation": {
+      "locator": "Table II, RAG-MMR, WANDS; Sections V-A and V-B"
+    },
+    "method": "The judge receives labeled examples selected from a held-out training pool to balance similarity and diversity.",
+    "criteria": "Accuracy is the share of items assigned the reference relevance grade. Macro-F1 weights each relevance class equally and Cohen's kappa accounts for chance agreement.",
+    "outcome": "measured",
+    "result": "Relevance-label accuracy was 0.624 on a 0–1 scale. Macro-F1 was 0.616 and Cohen's kappa was 0.436.",
+    "constraints": {
+      "Configuration": "Qwen3.5-9B is the default relevance judge.",
+      "Dataset": "WANDS"
+    },
+    "limitations": "Results depend on dataset relevance definitions and available item metadata. The industrial video data include proprietary contextual evidence."
+  },
+  {
+    "id": "qwen3-5-9b-hao-real-full-kvas-s0749",
+    "title": "Determining whether search results are relevant (KVAS)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0749",
+    "variantId": "qwen3-5-9b-hao-real-full",
+    "alignment": "direct",
+    "mappingRationale": "Classifying whether the retrieved item matches a search query directly measures the skill of determining relevant information.",
+    "studyId": "hao-real-relevance-labeling",
+    "citation": {
+      "locator": "Table II, REAL, KVAS; Sections V-A and V-B"
+    },
+    "method": "The workflow combines query and item analysis, an explicit rubric, and selective verification of low-confidence labels.",
+    "criteria": "Accuracy is the share of items assigned the reference relevance grade. Macro-F1 weights each relevance class equally and Cohen's kappa accounts for chance agreement.",
+    "outcome": "measured",
+    "result": "Relevance-label accuracy was 0.754 on a 0–1 scale. Macro-F1 was 0.630 and Cohen's kappa was 0.609.",
+    "constraints": {
+      "Configuration": "Qwen3.5-9B is the default relevance judge. Qwen3.6-27B supports counterfactual verification and rubric evolution.",
+      "Dataset": "KVAS"
+    },
+    "limitations": "Results depend on dataset relevance definitions and available item metadata. The industrial video data include proprietary contextual evidence."
+  },
+  {
+    "id": "qwen3-5-9b-hao-real-full-msrd-s0749",
+    "title": "Determining whether search results are relevant (MSRD)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0749",
+    "variantId": "qwen3-5-9b-hao-real-full",
+    "alignment": "direct",
+    "mappingRationale": "Classifying whether the retrieved item matches a search query directly measures the skill of determining relevant information.",
+    "studyId": "hao-real-relevance-labeling",
+    "citation": {
+      "locator": "Table II, REAL, MSRD; Sections V-A and V-B"
+    },
+    "method": "The workflow combines query and item analysis, an explicit rubric, and selective verification of low-confidence labels.",
+    "criteria": "Accuracy is the share of items assigned the reference relevance grade. Macro-F1 weights each relevance class equally and Cohen's kappa accounts for chance agreement.",
+    "outcome": "measured",
+    "result": "Relevance-label accuracy was 0.861 on a 0–1 scale. Macro-F1 was 0.861 and Cohen's kappa was 0.722.",
+    "constraints": {
+      "Configuration": "Qwen3.5-9B is the default relevance judge. Qwen3.6-27B supports counterfactual verification and rubric evolution.",
+      "Dataset": "MSRD"
+    },
+    "limitations": "Results depend on dataset relevance definitions and available item metadata. The industrial video data include proprietary contextual evidence."
+  },
+  {
+    "id": "qwen3-5-9b-hao-real-full-esci-s0749",
+    "title": "Determining whether search results are relevant (ESCI)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0749",
+    "variantId": "qwen3-5-9b-hao-real-full",
+    "alignment": "direct",
+    "mappingRationale": "Classifying whether the retrieved item matches a search query directly measures the skill of determining relevant information.",
+    "studyId": "hao-real-relevance-labeling",
+    "citation": {
+      "locator": "Table II, REAL, ESCI; Sections V-A and V-B"
+    },
+    "method": "The workflow combines query and item analysis, an explicit rubric, and selective verification of low-confidence labels.",
+    "criteria": "Accuracy is the share of items assigned the reference relevance grade. Macro-F1 weights each relevance class equally and Cohen's kappa accounts for chance agreement.",
+    "outcome": "measured",
+    "result": "Relevance-label accuracy was 0.581 on a 0–1 scale. Macro-F1 was 0.566 and Cohen's kappa was 0.441.",
+    "constraints": {
+      "Configuration": "Qwen3.5-9B is the default relevance judge. Qwen3.6-27B supports counterfactual verification and rubric evolution.",
+      "Dataset": "ESCI"
+    },
+    "limitations": "Results depend on dataset relevance definitions and available item metadata. The industrial video data include proprietary contextual evidence."
+  },
+  {
+    "id": "qwen3-5-9b-hao-real-full-wands-s0749",
+    "title": "Determining whether search results are relevant (WANDS)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0749",
+    "variantId": "qwen3-5-9b-hao-real-full",
+    "alignment": "direct",
+    "mappingRationale": "Classifying whether the retrieved item matches a search query directly measures the skill of determining relevant information.",
+    "studyId": "hao-real-relevance-labeling",
+    "citation": {
+      "locator": "Table II, REAL, WANDS; Sections V-A and V-B"
+    },
+    "method": "The workflow combines query and item analysis, an explicit rubric, and selective verification of low-confidence labels.",
+    "criteria": "Accuracy is the share of items assigned the reference relevance grade. Macro-F1 weights each relevance class equally and Cohen's kappa accounts for chance agreement.",
+    "outcome": "measured",
+    "result": "Relevance-label accuracy was 0.707 on a 0–1 scale. Macro-F1 was 0.708 and Cohen's kappa was 0.561.",
+    "constraints": {
+      "Configuration": "Qwen3.5-9B is the default relevance judge. Qwen3.6-27B supports counterfactual verification and rubric evolution.",
+      "Dataset": "WANDS"
+    },
+    "limitations": "Results depend on dataset relevance definitions and available item metadata. The industrial video data include proprietary contextual evidence."
+  },
+  {
+    "id": "qwen3-5-9b-hao-real-judge-kvas-subset-s0749",
+    "title": "Determining video search relevance with a fixed evidence packet (KVAS subset)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0749",
+    "variantId": "qwen3-5-9b-hao-real-judge-subset",
+    "alignment": "direct",
+    "mappingRationale": "Applying a relevance criterion to returned query–item pairs directly exercises determining relevant information.",
+    "studyId": "hao-real-relevance-labeling",
+    "citation": {
+      "locator": "Table V, Qwen3.5-9B; Section V-C, Sensitivity to the Judge model"
+    },
+    "method": "Authors swap the Judge model while presenting identical augmented evidence in each test condition.",
+    "criteria": "Accuracy measures the fraction of query–item relevance labels matching the reference. The paper also reports macro-F1 and Cohen's kappa.",
+    "outcome": "measured",
+    "result": "Relevance-label accuracy was 0.612 on a 0–1 scale. Macro-F1 was 0.444 and Cohen's kappa was 0.378.",
+    "constraints": {
+      "Configuration": "Qwen3.5-9B as Judge; same evidence across all judges.",
+      "Dataset": "Subset of KVAS, as reported for the judge sensitivity experiment."
+    },
+    "limitations": "This is a controlled subset. The measured result applies to labeling with preassembled evidence."
+  },
+  {
+    "id": "qwen3-6-27b-hao-real-judge-kvas-subset-s0749",
+    "title": "Determining video search relevance with a fixed evidence packet (KVAS subset)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0749",
+    "variantId": "qwen3-6-27b-hao-real-judge-subset",
+    "alignment": "direct",
+    "mappingRationale": "Applying a relevance criterion to returned query–item pairs directly exercises determining relevant information.",
+    "studyId": "hao-real-relevance-labeling",
+    "citation": {
+      "locator": "Table V, Qwen3.6-27B; Section V-C, Sensitivity to the Judge model"
+    },
+    "method": "Authors swap the Judge model while presenting identical augmented evidence in each test condition.",
+    "criteria": "Accuracy measures the fraction of query–item relevance labels matching the reference. The paper also reports macro-F1 and Cohen's kappa.",
+    "outcome": "measured",
+    "result": "Relevance-label accuracy was 0.625 on a 0–1 scale. Macro-F1 was 0.467 and Cohen's kappa was 0.410.",
+    "constraints": {
+      "Configuration": "Qwen3.6-27B as Judge; same evidence across all judges.",
+      "Dataset": "Subset of KVAS, as reported for the judge sensitivity experiment."
+    },
+    "limitations": "This is a controlled subset. The measured result applies to labeling with preassembled evidence."
+  },
+  {
+    "id": "claude-opus-5-hao-real-judge-kvas-subset-s0749",
+    "title": "Determining video search relevance with a fixed evidence packet (KVAS subset)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0749",
+    "variantId": "claude-opus-5-hao-real-judge-subset",
+    "alignment": "direct",
+    "mappingRationale": "Applying a relevance criterion to returned query–item pairs directly exercises determining relevant information.",
+    "studyId": "hao-real-relevance-labeling",
+    "citation": {
+      "locator": "Table V, Claude Opus 5; Section V-C, Sensitivity to the Judge model"
+    },
+    "method": "Authors swap the Judge model while presenting identical augmented evidence in each test condition.",
+    "criteria": "Accuracy measures the fraction of query–item relevance labels matching the reference. The paper also reports macro-F1 and Cohen's kappa.",
+    "outcome": "measured",
+    "result": "Relevance-label accuracy was 0.629 on a 0–1 scale. Macro-F1 was 0.471 and Cohen's kappa was 0.412.",
+    "constraints": {
+      "Configuration": "Claude Opus 5 as Judge; same evidence across all judges.",
+      "Dataset": "Subset of KVAS, as reported for the judge sensitivity experiment."
+    },
+    "limitations": "This is a controlled subset. The measured result applies to labeling with preassembled evidence."
+  },
+  {
+    "id": "instinct-reranker-0-8b-xue-instinct-beir-s0749",
+    "title": "Ranking relevant candidates for queries (BEIR)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0749",
+    "variantId": "instinct-reranker-0-8b-xue-instinct-reranker",
+    "alignment": "direct",
+    "mappingRationale": "Ordering supplied candidates by relevance directly exercises the skill of determining relevant information.",
+    "studyId": "xue-instinct-reranker",
+    "citation": {
+      "locator": "Table 1, Instinct-Reranker 0.8B, BEIR column; Section 4.1 and Appendix C.1"
+    },
+    "method": "The authors rerank the same retrieved candidates with each tested model's documented interface.",
+    "criteria": "Normalized discounted cumulative gain rewards placing relevant items near the top of the first ten positions.",
+    "outcome": "measured",
+    "result": "Discounted cumulative gain score was 63.72 on a normalized 0–100 scale at rank 10.",
+    "constraints": {
+      "Dataset": "BEIR",
+      "Configuration": "Instinct-Reranker 0.8B; fixed first-stage candidate set."
+    },
+    "limitations": "The experiment measures relevance over supplied candidates. It does not measure retrieval coverage end to end."
+  },
+  {
+    "id": "instinct-reranker-0-8b-xue-instinct-bright-s0749",
+    "title": "Ranking relevant candidates for queries (BRIGHT)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0749",
+    "variantId": "instinct-reranker-0-8b-xue-instinct-reranker",
+    "alignment": "direct",
+    "mappingRationale": "Ordering supplied candidates by relevance directly exercises the skill of determining relevant information.",
+    "studyId": "xue-instinct-reranker",
+    "citation": {
+      "locator": "Table 1, Instinct-Reranker 0.8B, BRIGHT column; Section 4.1 and Appendix C.1"
+    },
+    "method": "The authors rerank the same retrieved candidates with each tested model's documented interface.",
+    "criteria": "Normalized discounted cumulative gain rewards placing relevant items near the top of the first ten positions.",
+    "outcome": "measured",
+    "result": "Discounted cumulative gain score was 24.62 on a normalized 0–100 scale at rank 10.",
+    "constraints": {
+      "Dataset": "BRIGHT",
+      "Configuration": "Instinct-Reranker 0.8B; fixed first-stage candidate set."
+    },
+    "limitations": "The experiment measures relevance over supplied candidates. It does not measure retrieval coverage end to end."
+  },
+  {
+    "id": "instinct-reranker-0-8b-xue-instinct-struct-ir-s0749",
+    "title": "Ranking relevant candidates for queries (Struct-IR)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0749",
+    "variantId": "instinct-reranker-0-8b-xue-instinct-reranker",
+    "alignment": "direct",
+    "mappingRationale": "Ordering supplied candidates by relevance directly exercises the skill of determining relevant information.",
+    "studyId": "xue-instinct-reranker",
+    "citation": {
+      "locator": "Table 1, Instinct-Reranker 0.8B, Struct-IR column; Section 4.1 and Appendix C.1"
+    },
+    "method": "The authors rerank the same retrieved candidates with each tested model's documented interface.",
+    "criteria": "Normalized discounted cumulative gain rewards placing relevant items near the top of the first ten positions.",
+    "outcome": "measured",
+    "result": "Discounted cumulative gain score was 57.75 on a normalized 0–100 scale at rank 10.",
+    "constraints": {
+      "Dataset": "Struct-IR",
+      "Configuration": "Instinct-Reranker 0.8B; fixed first-stage candidate set."
+    },
+    "limitations": "The experiment measures relevance over supplied candidates. It does not measure retrieval coverage end to end. The study targets this benchmark family with in-domain training for Instinct."
+  },
+  {
+    "id": "instinct-reranker-0-8b-xue-instinct-stark-s0749",
+    "title": "Ranking relevant candidates for queries (STaRK)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0749",
+    "variantId": "instinct-reranker-0-8b-xue-instinct-reranker",
+    "alignment": "direct",
+    "mappingRationale": "Ordering supplied candidates by relevance directly exercises the skill of determining relevant information.",
+    "studyId": "xue-instinct-reranker",
+    "citation": {
+      "locator": "Table 1, Instinct-Reranker 0.8B, STaRK column; Section 4.1 and Appendix C.1"
+    },
+    "method": "The authors rerank the same retrieved candidates with each tested model's documented interface.",
+    "criteria": "Hit@1 measures whether the top-ranked item is relevant.",
+    "outcome": "measured",
+    "result": "Hit@1 score was 62.07 on a 0–100 scale.",
+    "constraints": {
+      "Dataset": "STaRK",
+      "Configuration": "Instinct-Reranker 0.8B; fixed first-stage candidate set."
+    },
+    "limitations": "The experiment measures relevance over supplied candidates. It does not measure retrieval coverage end to end. The study targets this benchmark family with in-domain training for Instinct."
+  },
+  {
+    "id": "instinct-reranker-0-8b-xue-instinct-shoprank-s0749",
+    "title": "Ranking relevant candidates for queries (ShopRank-Bench)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0749",
+    "variantId": "instinct-reranker-0-8b-xue-instinct-reranker",
+    "alignment": "direct",
+    "mappingRationale": "Ordering supplied candidates by relevance directly exercises the skill of determining relevant information.",
+    "studyId": "xue-instinct-reranker",
+    "citation": {
+      "locator": "Table 1, Instinct-Reranker 0.8B, ShopRank-Bench column; Section 4.1 and Appendix C.1"
+    },
+    "method": "The authors rerank the same retrieved candidates with each tested model's documented interface.",
+    "criteria": "Pairwise accuracy measures whether the preferred product is ranked higher on the structured preference split.",
+    "outcome": "measured",
+    "result": "Pairwise accuracy score was 79.51 on a 0–100 scale.",
+    "constraints": {
+      "Dataset": "ShopRank-Bench",
+      "Configuration": "Instinct-Reranker 0.8B; fixed first-stage candidate set."
+    },
+    "limitations": "The experiment measures relevance over supplied candidates. It does not measure retrieval coverage end to end. The study targets this benchmark family with in-domain training for Instinct."
+  },
+  {
+    "id": "instinct-reranker-2b-xue-instinct-beir-s0749",
+    "title": "Ranking relevant candidates for queries (BEIR)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0749",
+    "variantId": "instinct-reranker-2b-xue-instinct-reranker",
+    "alignment": "direct",
+    "mappingRationale": "Ordering supplied candidates by relevance directly exercises the skill of determining relevant information.",
+    "studyId": "xue-instinct-reranker",
+    "citation": {
+      "locator": "Table 1, Instinct-Reranker 2B, BEIR column; Section 4.1 and Appendix C.1"
+    },
+    "method": "The authors rerank the same retrieved candidates with each tested model's documented interface.",
+    "criteria": "Normalized discounted cumulative gain rewards placing relevant items near the top of the first ten positions.",
+    "outcome": "measured",
+    "result": "Discounted cumulative gain score was 64.93 on a normalized 0–100 scale at rank 10.",
+    "constraints": {
+      "Dataset": "BEIR",
+      "Configuration": "Instinct-Reranker 2B; fixed first-stage candidate set."
+    },
+    "limitations": "The experiment measures relevance over supplied candidates. It does not measure retrieval coverage end to end."
+  },
+  {
+    "id": "instinct-reranker-2b-xue-instinct-bright-s0749",
+    "title": "Ranking relevant candidates for queries (BRIGHT)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0749",
+    "variantId": "instinct-reranker-2b-xue-instinct-reranker",
+    "alignment": "direct",
+    "mappingRationale": "Ordering supplied candidates by relevance directly exercises the skill of determining relevant information.",
+    "studyId": "xue-instinct-reranker",
+    "citation": {
+      "locator": "Table 1, Instinct-Reranker 2B, BRIGHT column; Section 4.1 and Appendix C.1"
+    },
+    "method": "The authors rerank the same retrieved candidates with each tested model's documented interface.",
+    "criteria": "Normalized discounted cumulative gain rewards placing relevant items near the top of the first ten positions.",
+    "outcome": "measured",
+    "result": "Discounted cumulative gain score was 25.27 on a normalized 0–100 scale at rank 10.",
+    "constraints": {
+      "Dataset": "BRIGHT",
+      "Configuration": "Instinct-Reranker 2B; fixed first-stage candidate set."
+    },
+    "limitations": "The experiment measures relevance over supplied candidates. It does not measure retrieval coverage end to end."
+  },
+  {
+    "id": "instinct-reranker-2b-xue-instinct-struct-ir-s0749",
+    "title": "Ranking relevant candidates for queries (Struct-IR)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0749",
+    "variantId": "instinct-reranker-2b-xue-instinct-reranker",
+    "alignment": "direct",
+    "mappingRationale": "Ordering supplied candidates by relevance directly exercises the skill of determining relevant information.",
+    "studyId": "xue-instinct-reranker",
+    "citation": {
+      "locator": "Table 1, Instinct-Reranker 2B, Struct-IR column; Section 4.1 and Appendix C.1"
+    },
+    "method": "The authors rerank the same retrieved candidates with each tested model's documented interface.",
+    "criteria": "Normalized discounted cumulative gain rewards placing relevant items near the top of the first ten positions.",
+    "outcome": "measured",
+    "result": "Discounted cumulative gain score was 59.66 on a normalized 0–100 scale at rank 10.",
+    "constraints": {
+      "Dataset": "Struct-IR",
+      "Configuration": "Instinct-Reranker 2B; fixed first-stage candidate set."
+    },
+    "limitations": "The experiment measures relevance over supplied candidates. It does not measure retrieval coverage end to end. The study targets this benchmark family with in-domain training for Instinct."
+  },
+  {
+    "id": "instinct-reranker-2b-xue-instinct-stark-s0749",
+    "title": "Ranking relevant candidates for queries (STaRK)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0749",
+    "variantId": "instinct-reranker-2b-xue-instinct-reranker",
+    "alignment": "direct",
+    "mappingRationale": "Ordering supplied candidates by relevance directly exercises the skill of determining relevant information.",
+    "studyId": "xue-instinct-reranker",
+    "citation": {
+      "locator": "Table 1, Instinct-Reranker 2B, STaRK column; Section 4.1 and Appendix C.1"
+    },
+    "method": "The authors rerank the same retrieved candidates with each tested model's documented interface.",
+    "criteria": "Hit@1 measures whether the top-ranked item is relevant.",
+    "outcome": "measured",
+    "result": "Hit@1 score was 63.58 on a 0–100 scale.",
+    "constraints": {
+      "Dataset": "STaRK",
+      "Configuration": "Instinct-Reranker 2B; fixed first-stage candidate set."
+    },
+    "limitations": "The experiment measures relevance over supplied candidates. It does not measure retrieval coverage end to end. The study targets this benchmark family with in-domain training for Instinct."
+  },
+  {
+    "id": "instinct-reranker-2b-xue-instinct-shoprank-s0749",
+    "title": "Ranking relevant candidates for queries (ShopRank-Bench)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0749",
+    "variantId": "instinct-reranker-2b-xue-instinct-reranker",
+    "alignment": "direct",
+    "mappingRationale": "Ordering supplied candidates by relevance directly exercises the skill of determining relevant information.",
+    "studyId": "xue-instinct-reranker",
+    "citation": {
+      "locator": "Table 1, Instinct-Reranker 2B, ShopRank-Bench column; Section 4.1 and Appendix C.1"
+    },
+    "method": "The authors rerank the same retrieved candidates with each tested model's documented interface.",
+    "criteria": "Pairwise accuracy measures whether the preferred product is ranked higher on the structured preference split.",
+    "outcome": "measured",
+    "result": "Pairwise accuracy score was 83.43 on a 0–100 scale.",
+    "constraints": {
+      "Dataset": "ShopRank-Bench",
+      "Configuration": "Instinct-Reranker 2B; fixed first-stage candidate set."
+    },
+    "limitations": "The experiment measures relevance over supplied candidates. It does not measure retrieval coverage end to end. The study targets this benchmark family with in-domain training for Instinct."
+  },
+  {
+    "id": "instinct-reranker-4b-xue-instinct-beir-s0749",
+    "title": "Ranking relevant candidates for queries (BEIR)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0749",
+    "variantId": "instinct-reranker-4b-xue-instinct-reranker",
+    "alignment": "direct",
+    "mappingRationale": "Ordering supplied candidates by relevance directly exercises the skill of determining relevant information.",
+    "studyId": "xue-instinct-reranker",
+    "citation": {
+      "locator": "Table 1, Instinct-Reranker 4B, BEIR column; Section 4.1 and Appendix C.1"
+    },
+    "method": "The authors rerank the same retrieved candidates with each tested model's documented interface.",
+    "criteria": "Normalized discounted cumulative gain rewards placing relevant items near the top of the first ten positions.",
+    "outcome": "measured",
+    "result": "Discounted cumulative gain score was 66.81 on a normalized 0–100 scale at rank 10.",
+    "constraints": {
+      "Dataset": "BEIR",
+      "Configuration": "Instinct-Reranker 4B; fixed first-stage candidate set."
+    },
+    "limitations": "The experiment measures relevance over supplied candidates. It does not measure retrieval coverage end to end."
+  },
+  {
+    "id": "instinct-reranker-4b-xue-instinct-bright-s0749",
+    "title": "Ranking relevant candidates for queries (BRIGHT)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0749",
+    "variantId": "instinct-reranker-4b-xue-instinct-reranker",
+    "alignment": "direct",
+    "mappingRationale": "Ordering supplied candidates by relevance directly exercises the skill of determining relevant information.",
+    "studyId": "xue-instinct-reranker",
+    "citation": {
+      "locator": "Table 1, Instinct-Reranker 4B, BRIGHT column; Section 4.1 and Appendix C.1"
+    },
+    "method": "The authors rerank the same retrieved candidates with each tested model's documented interface.",
+    "criteria": "Normalized discounted cumulative gain rewards placing relevant items near the top of the first ten positions.",
+    "outcome": "measured",
+    "result": "Discounted cumulative gain score was 27.57 on a normalized 0–100 scale at rank 10.",
+    "constraints": {
+      "Dataset": "BRIGHT",
+      "Configuration": "Instinct-Reranker 4B; fixed first-stage candidate set."
+    },
+    "limitations": "The experiment measures relevance over supplied candidates. It does not measure retrieval coverage end to end."
+  },
+  {
+    "id": "instinct-reranker-4b-xue-instinct-struct-ir-s0749",
+    "title": "Ranking relevant candidates for queries (Struct-IR)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0749",
+    "variantId": "instinct-reranker-4b-xue-instinct-reranker",
+    "alignment": "direct",
+    "mappingRationale": "Ordering supplied candidates by relevance directly exercises the skill of determining relevant information.",
+    "studyId": "xue-instinct-reranker",
+    "citation": {
+      "locator": "Table 1, Instinct-Reranker 4B, Struct-IR column; Section 4.1 and Appendix C.1"
+    },
+    "method": "The authors rerank the same retrieved candidates with each tested model's documented interface.",
+    "criteria": "Normalized discounted cumulative gain rewards placing relevant items near the top of the first ten positions.",
+    "outcome": "measured",
+    "result": "Discounted cumulative gain score was 62.96 on a normalized 0–100 scale at rank 10.",
+    "constraints": {
+      "Dataset": "Struct-IR",
+      "Configuration": "Instinct-Reranker 4B; fixed first-stage candidate set."
+    },
+    "limitations": "The experiment measures relevance over supplied candidates. It does not measure retrieval coverage end to end. The study targets this benchmark family with in-domain training for Instinct."
+  },
+  {
+    "id": "instinct-reranker-4b-xue-instinct-stark-s0749",
+    "title": "Ranking relevant candidates for queries (STaRK)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0749",
+    "variantId": "instinct-reranker-4b-xue-instinct-reranker",
+    "alignment": "direct",
+    "mappingRationale": "Ordering supplied candidates by relevance directly exercises the skill of determining relevant information.",
+    "studyId": "xue-instinct-reranker",
+    "citation": {
+      "locator": "Table 1, Instinct-Reranker 4B, STaRK column; Section 4.1 and Appendix C.1"
+    },
+    "method": "The authors rerank the same retrieved candidates with each tested model's documented interface.",
+    "criteria": "Hit@1 measures whether the top-ranked item is relevant.",
+    "outcome": "measured",
+    "result": "Hit@1 score was 65.18 on a 0–100 scale.",
+    "constraints": {
+      "Dataset": "STaRK",
+      "Configuration": "Instinct-Reranker 4B; fixed first-stage candidate set."
+    },
+    "limitations": "The experiment measures relevance over supplied candidates. It does not measure retrieval coverage end to end. The study targets this benchmark family with in-domain training for Instinct."
+  },
+  {
+    "id": "instinct-reranker-4b-xue-instinct-shoprank-s0749",
+    "title": "Ranking relevant candidates for queries (ShopRank-Bench)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0749",
+    "variantId": "instinct-reranker-4b-xue-instinct-reranker",
+    "alignment": "direct",
+    "mappingRationale": "Ordering supplied candidates by relevance directly exercises the skill of determining relevant information.",
+    "studyId": "xue-instinct-reranker",
+    "citation": {
+      "locator": "Table 1, Instinct-Reranker 4B, ShopRank-Bench column; Section 4.1 and Appendix C.1"
+    },
+    "method": "The authors rerank the same retrieved candidates with each tested model's documented interface.",
+    "criteria": "Pairwise accuracy measures whether the preferred product is ranked higher on the structured preference split.",
+    "outcome": "measured",
+    "result": "Pairwise accuracy score was 86.44 on a 0–100 scale.",
+    "constraints": {
+      "Dataset": "ShopRank-Bench",
+      "Configuration": "Instinct-Reranker 4B; fixed first-stage candidate set."
+    },
+    "limitations": "The experiment measures relevance over supplied candidates. It does not measure retrieval coverage end to end. The study targets this benchmark family with in-domain training for Instinct."
+  },
+  {
+    "id": "qwen3-reranker-0-6b-xue-instinct-beir-s0749",
+    "title": "Ranking relevant candidates for queries (BEIR)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0749",
+    "variantId": "qwen3-reranker-0-6b-xue-instinct-reranker",
+    "alignment": "direct",
+    "mappingRationale": "Ordering supplied candidates by relevance directly exercises the skill of determining relevant information.",
+    "studyId": "xue-instinct-reranker",
+    "citation": {
+      "locator": "Table 1, Qwen3-Reranker 0.6B, BEIR column; Section 4.1 and Appendix C.1"
+    },
+    "method": "The authors rerank the same retrieved candidates with each tested model's documented interface.",
+    "criteria": "Normalized discounted cumulative gain rewards placing relevant items near the top of the first ten positions.",
+    "outcome": "measured",
+    "result": "Discounted cumulative gain score was 62.95 on a normalized 0–100 scale at rank 10.",
+    "constraints": {
+      "Dataset": "BEIR",
+      "Configuration": "Qwen3-Reranker 0.6B; fixed first-stage candidate set."
+    },
+    "limitations": "The experiment measures relevance over supplied candidates. It does not measure retrieval coverage end to end."
+  },
+  {
+    "id": "qwen3-reranker-0-6b-xue-instinct-bright-s0749",
+    "title": "Ranking relevant candidates for queries (BRIGHT)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0749",
+    "variantId": "qwen3-reranker-0-6b-xue-instinct-reranker",
+    "alignment": "direct",
+    "mappingRationale": "Ordering supplied candidates by relevance directly exercises the skill of determining relevant information.",
+    "studyId": "xue-instinct-reranker",
+    "citation": {
+      "locator": "Table 1, Qwen3-Reranker 0.6B, BRIGHT column; Section 4.1 and Appendix C.1"
+    },
+    "method": "The authors rerank the same retrieved candidates with each tested model's documented interface.",
+    "criteria": "Normalized discounted cumulative gain rewards placing relevant items near the top of the first ten positions.",
+    "outcome": "measured",
+    "result": "Discounted cumulative gain score was 19.13 on a normalized 0–100 scale at rank 10.",
+    "constraints": {
+      "Dataset": "BRIGHT",
+      "Configuration": "Qwen3-Reranker 0.6B; fixed first-stage candidate set."
+    },
+    "limitations": "The experiment measures relevance over supplied candidates. It does not measure retrieval coverage end to end."
+  },
+  {
+    "id": "qwen3-reranker-0-6b-xue-instinct-struct-ir-s0749",
+    "title": "Ranking relevant candidates for queries (Struct-IR)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0749",
+    "variantId": "qwen3-reranker-0-6b-xue-instinct-reranker",
+    "alignment": "direct",
+    "mappingRationale": "Ordering supplied candidates by relevance directly exercises the skill of determining relevant information.",
+    "studyId": "xue-instinct-reranker",
+    "citation": {
+      "locator": "Table 1, Qwen3-Reranker 0.6B, Struct-IR column; Section 4.1 and Appendix C.1"
+    },
+    "method": "The authors rerank the same retrieved candidates with each tested model's documented interface.",
+    "criteria": "Normalized discounted cumulative gain rewards placing relevant items near the top of the first ten positions.",
+    "outcome": "measured",
+    "result": "Discounted cumulative gain score was 39.83 on a normalized 0–100 scale at rank 10.",
+    "constraints": {
+      "Dataset": "Struct-IR",
+      "Configuration": "Qwen3-Reranker 0.6B; fixed first-stage candidate set."
+    },
+    "limitations": "The experiment measures relevance over supplied candidates. It does not measure retrieval coverage end to end."
+  },
+  {
+    "id": "qwen3-reranker-0-6b-xue-instinct-stark-s0749",
+    "title": "Ranking relevant candidates for queries (STaRK)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0749",
+    "variantId": "qwen3-reranker-0-6b-xue-instinct-reranker",
+    "alignment": "direct",
+    "mappingRationale": "Ordering supplied candidates by relevance directly exercises the skill of determining relevant information.",
+    "studyId": "xue-instinct-reranker",
+    "citation": {
+      "locator": "Table 1, Qwen3-Reranker 0.6B, STaRK column; Section 4.1 and Appendix C.1"
+    },
+    "method": "The authors rerank the same retrieved candidates with each tested model's documented interface.",
+    "criteria": "Hit@1 measures whether the top-ranked item is relevant.",
+    "outcome": "measured",
+    "result": "Hit@1 score was 43.30 on a 0–100 scale.",
+    "constraints": {
+      "Dataset": "STaRK",
+      "Configuration": "Qwen3-Reranker 0.6B; fixed first-stage candidate set."
+    },
+    "limitations": "The experiment measures relevance over supplied candidates. It does not measure retrieval coverage end to end."
+  },
+  {
+    "id": "qwen3-reranker-0-6b-xue-instinct-shoprank-s0749",
+    "title": "Ranking relevant candidates for queries (ShopRank-Bench)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0749",
+    "variantId": "qwen3-reranker-0-6b-xue-instinct-reranker",
+    "alignment": "direct",
+    "mappingRationale": "Ordering supplied candidates by relevance directly exercises the skill of determining relevant information.",
+    "studyId": "xue-instinct-reranker",
+    "citation": {
+      "locator": "Table 1, Qwen3-Reranker 0.6B, ShopRank-Bench column; Section 4.1 and Appendix C.1"
+    },
+    "method": "The authors rerank the same retrieved candidates with each tested model's documented interface.",
+    "criteria": "Pairwise accuracy measures whether the preferred product is ranked higher on the structured preference split.",
+    "outcome": "measured",
+    "result": "Pairwise accuracy score was 74.61 on a 0–100 scale.",
+    "constraints": {
+      "Dataset": "ShopRank-Bench",
+      "Configuration": "Qwen3-Reranker 0.6B; fixed first-stage candidate set."
+    },
+    "limitations": "The experiment measures relevance over supplied candidates. It does not measure retrieval coverage end to end."
+  },
+  {
+    "id": "qwen3-reranker-4b-xue-instinct-beir-s0749",
+    "title": "Ranking relevant candidates for queries (BEIR)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0749",
+    "variantId": "qwen3-reranker-4b-xue-instinct-reranker",
+    "alignment": "direct",
+    "mappingRationale": "Ordering supplied candidates by relevance directly exercises the skill of determining relevant information.",
+    "studyId": "xue-instinct-reranker",
+    "citation": {
+      "locator": "Table 1, Qwen3-Reranker 4B, BEIR column; Section 4.1 and Appendix C.1"
+    },
+    "method": "The authors rerank the same retrieved candidates with each tested model's documented interface.",
+    "criteria": "Normalized discounted cumulative gain rewards placing relevant items near the top of the first ten positions.",
+    "outcome": "measured",
+    "result": "Discounted cumulative gain score was 66.68 on a normalized 0–100 scale at rank 10.",
+    "constraints": {
+      "Dataset": "BEIR",
+      "Configuration": "Qwen3-Reranker 4B; fixed first-stage candidate set."
+    },
+    "limitations": "The experiment measures relevance over supplied candidates. It does not measure retrieval coverage end to end."
+  },
+  {
+    "id": "qwen3-reranker-4b-xue-instinct-bright-s0749",
+    "title": "Ranking relevant candidates for queries (BRIGHT)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0749",
+    "variantId": "qwen3-reranker-4b-xue-instinct-reranker",
+    "alignment": "direct",
+    "mappingRationale": "Ordering supplied candidates by relevance directly exercises the skill of determining relevant information.",
+    "studyId": "xue-instinct-reranker",
+    "citation": {
+      "locator": "Table 1, Qwen3-Reranker 4B, BRIGHT column; Section 4.1 and Appendix C.1"
+    },
+    "method": "The authors rerank the same retrieved candidates with each tested model's documented interface.",
+    "criteria": "Normalized discounted cumulative gain rewards placing relevant items near the top of the first ten positions.",
+    "outcome": "measured",
+    "result": "Discounted cumulative gain score was 23.32 on a normalized 0–100 scale at rank 10.",
+    "constraints": {
+      "Dataset": "BRIGHT",
+      "Configuration": "Qwen3-Reranker 4B; fixed first-stage candidate set."
+    },
+    "limitations": "The experiment measures relevance over supplied candidates. It does not measure retrieval coverage end to end."
+  },
+  {
+    "id": "qwen3-reranker-4b-xue-instinct-struct-ir-s0749",
+    "title": "Ranking relevant candidates for queries (Struct-IR)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0749",
+    "variantId": "qwen3-reranker-4b-xue-instinct-reranker",
+    "alignment": "direct",
+    "mappingRationale": "Ordering supplied candidates by relevance directly exercises the skill of determining relevant information.",
+    "studyId": "xue-instinct-reranker",
+    "citation": {
+      "locator": "Table 1, Qwen3-Reranker 4B, Struct-IR column; Section 4.1 and Appendix C.1"
+    },
+    "method": "The authors rerank the same retrieved candidates with each tested model's documented interface.",
+    "criteria": "Normalized discounted cumulative gain rewards placing relevant items near the top of the first ten positions.",
+    "outcome": "measured",
+    "result": "Discounted cumulative gain score was 57.86 on a normalized 0–100 scale at rank 10.",
+    "constraints": {
+      "Dataset": "Struct-IR",
+      "Configuration": "Qwen3-Reranker 4B; fixed first-stage candidate set."
+    },
+    "limitations": "The experiment measures relevance over supplied candidates. It does not measure retrieval coverage end to end."
+  },
+  {
+    "id": "qwen3-reranker-4b-xue-instinct-stark-s0749",
+    "title": "Ranking relevant candidates for queries (STaRK)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0749",
+    "variantId": "qwen3-reranker-4b-xue-instinct-reranker",
+    "alignment": "direct",
+    "mappingRationale": "Ordering supplied candidates by relevance directly exercises the skill of determining relevant information.",
+    "studyId": "xue-instinct-reranker",
+    "citation": {
+      "locator": "Table 1, Qwen3-Reranker 4B, STaRK column; Section 4.1 and Appendix C.1"
+    },
+    "method": "The authors rerank the same retrieved candidates with each tested model's documented interface.",
+    "criteria": "Hit@1 measures whether the top-ranked item is relevant.",
+    "outcome": "measured",
+    "result": "Hit@1 score was 48.32 on a 0–100 scale.",
+    "constraints": {
+      "Dataset": "STaRK",
+      "Configuration": "Qwen3-Reranker 4B; fixed first-stage candidate set."
+    },
+    "limitations": "The experiment measures relevance over supplied candidates. It does not measure retrieval coverage end to end."
+  },
+  {
+    "id": "qwen3-reranker-4b-xue-instinct-shoprank-s0749",
+    "title": "Ranking relevant candidates for queries (ShopRank-Bench)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0749",
+    "variantId": "qwen3-reranker-4b-xue-instinct-reranker",
+    "alignment": "direct",
+    "mappingRationale": "Ordering supplied candidates by relevance directly exercises the skill of determining relevant information.",
+    "studyId": "xue-instinct-reranker",
+    "citation": {
+      "locator": "Table 1, Qwen3-Reranker 4B, ShopRank-Bench column; Section 4.1 and Appendix C.1"
+    },
+    "method": "The authors rerank the same retrieved candidates with each tested model's documented interface.",
+    "criteria": "Pairwise accuracy measures whether the preferred product is ranked higher on the structured preference split.",
+    "outcome": "measured",
+    "result": "Pairwise accuracy score was 79.49 on a 0–100 scale.",
+    "constraints": {
+      "Dataset": "ShopRank-Bench",
+      "Configuration": "Qwen3-Reranker 4B; fixed first-stage candidate set."
+    },
+    "limitations": "The experiment measures relevance over supplied candidates. It does not measure retrieval coverage end to end."
+  },
+  {
+    "id": "qwen3-reranker-8b-xue-instinct-beir-s0749",
+    "title": "Ranking relevant candidates for queries (BEIR)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0749",
+    "variantId": "qwen3-reranker-8b-xue-instinct-reranker",
+    "alignment": "direct",
+    "mappingRationale": "Ordering supplied candidates by relevance directly exercises the skill of determining relevant information.",
+    "studyId": "xue-instinct-reranker",
+    "citation": {
+      "locator": "Table 1, Qwen3-Reranker 8B, BEIR column; Section 4.1 and Appendix C.1"
+    },
+    "method": "The authors rerank the same retrieved candidates with each tested model's documented interface.",
+    "criteria": "Normalized discounted cumulative gain rewards placing relevant items near the top of the first ten positions.",
+    "outcome": "measured",
+    "result": "Discounted cumulative gain score was 67.97 on a normalized 0–100 scale at rank 10.",
+    "constraints": {
+      "Dataset": "BEIR",
+      "Configuration": "Qwen3-Reranker 8B; fixed first-stage candidate set."
+    },
+    "limitations": "The experiment measures relevance over supplied candidates. It does not measure retrieval coverage end to end."
+  },
+  {
+    "id": "qwen3-reranker-8b-xue-instinct-bright-s0749",
+    "title": "Ranking relevant candidates for queries (BRIGHT)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0749",
+    "variantId": "qwen3-reranker-8b-xue-instinct-reranker",
+    "alignment": "direct",
+    "mappingRationale": "Ordering supplied candidates by relevance directly exercises the skill of determining relevant information.",
+    "studyId": "xue-instinct-reranker",
+    "citation": {
+      "locator": "Table 1, Qwen3-Reranker 8B, BRIGHT column; Section 4.1 and Appendix C.1"
+    },
+    "method": "The authors rerank the same retrieved candidates with each tested model's documented interface.",
+    "criteria": "Normalized discounted cumulative gain rewards placing relevant items near the top of the first ten positions.",
+    "outcome": "measured",
+    "result": "Discounted cumulative gain score was 23.16 on a normalized 0–100 scale at rank 10.",
+    "constraints": {
+      "Dataset": "BRIGHT",
+      "Configuration": "Qwen3-Reranker 8B; fixed first-stage candidate set."
+    },
+    "limitations": "The experiment measures relevance over supplied candidates. It does not measure retrieval coverage end to end."
+  },
+  {
+    "id": "qwen3-reranker-8b-xue-instinct-struct-ir-s0749",
+    "title": "Ranking relevant candidates for queries (Struct-IR)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0749",
+    "variantId": "qwen3-reranker-8b-xue-instinct-reranker",
+    "alignment": "direct",
+    "mappingRationale": "Ordering supplied candidates by relevance directly exercises the skill of determining relevant information.",
+    "studyId": "xue-instinct-reranker",
+    "citation": {
+      "locator": "Table 1, Qwen3-Reranker 8B, Struct-IR column; Section 4.1 and Appendix C.1"
+    },
+    "method": "The authors rerank the same retrieved candidates with each tested model's documented interface.",
+    "criteria": "Normalized discounted cumulative gain rewards placing relevant items near the top of the first ten positions.",
+    "outcome": "measured",
+    "result": "Discounted cumulative gain score was 60.39 on a normalized 0–100 scale at rank 10.",
+    "constraints": {
+      "Dataset": "Struct-IR",
+      "Configuration": "Qwen3-Reranker 8B; fixed first-stage candidate set."
+    },
+    "limitations": "The experiment measures relevance over supplied candidates. It does not measure retrieval coverage end to end."
+  },
+  {
+    "id": "qwen3-reranker-8b-xue-instinct-stark-s0749",
+    "title": "Ranking relevant candidates for queries (STaRK)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0749",
+    "variantId": "qwen3-reranker-8b-xue-instinct-reranker",
+    "alignment": "direct",
+    "mappingRationale": "Ordering supplied candidates by relevance directly exercises the skill of determining relevant information.",
+    "studyId": "xue-instinct-reranker",
+    "citation": {
+      "locator": "Table 1, Qwen3-Reranker 8B, STaRK column; Section 4.1 and Appendix C.1"
+    },
+    "method": "The authors rerank the same retrieved candidates with each tested model's documented interface.",
+    "criteria": "Hit@1 measures whether the top-ranked item is relevant.",
+    "outcome": "measured",
+    "result": "Hit@1 score was 48.09 on a 0–100 scale.",
+    "constraints": {
+      "Dataset": "STaRK",
+      "Configuration": "Qwen3-Reranker 8B; fixed first-stage candidate set."
+    },
+    "limitations": "The experiment measures relevance over supplied candidates. It does not measure retrieval coverage end to end."
+  },
+  {
+    "id": "qwen3-reranker-8b-xue-instinct-shoprank-s0749",
+    "title": "Ranking relevant candidates for queries (ShopRank-Bench)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0749",
+    "variantId": "qwen3-reranker-8b-xue-instinct-reranker",
+    "alignment": "direct",
+    "mappingRationale": "Ordering supplied candidates by relevance directly exercises the skill of determining relevant information.",
+    "studyId": "xue-instinct-reranker",
+    "citation": {
+      "locator": "Table 1, Qwen3-Reranker 8B, ShopRank-Bench column; Section 4.1 and Appendix C.1"
+    },
+    "method": "The authors rerank the same retrieved candidates with each tested model's documented interface.",
+    "criteria": "Pairwise accuracy measures whether the preferred product is ranked higher on the structured preference split.",
+    "outcome": "measured",
+    "result": "Pairwise accuracy score was 81.55 on a 0–100 scale.",
+    "constraints": {
+      "Dataset": "ShopRank-Bench",
+      "Configuration": "Qwen3-Reranker 8B; fixed first-stage candidate set."
+    },
+    "limitations": "The experiment measures relevance over supplied candidates. It does not measure retrieval coverage end to end."
+  },
+  {
+    "id": "instinct-reranker-0-8b-xue-instinct-budget-s0749",
+    "title": "Determining which product is relevant under a changed budget",
+    "niceVersion": "2.2.0",
+    "niceId": "S0749",
+    "variantId": "instinct-reranker-0-8b-xue-instinct-budget",
+    "alignment": "direct",
+    "mappingRationale": "Assessing the relevance of the same candidates under different stated budgets directly exercises determining relevant information.",
+    "studyId": "xue-instinct-reranker",
+    "citation": {
+      "locator": "Appendix D.11, Budget counterfactuals, Instinct-Reranker 0.8B"
+    },
+    "method": "The experiment holds two candidate texts constant and changes the query budget to reverse the reference preference.",
+    "criteria": "The pair passes when the model strictly ranks the correct candidate first under both budgets.",
+    "outcome": "measured",
+    "result": "Paired pass rate was 88.5%.",
+    "constraints": {
+      "Test": "445 pairs drawn from 77 query templates. There is no fitted acceptance threshold."
+    },
+    "limitations": "The benchmark isolates one numerical constraint and uses fixed candidates."
+  },
+  {
+    "id": "instinct-reranker-4b-xue-instinct-budget-s0749",
+    "title": "Determining which product is relevant under a changed budget",
+    "niceVersion": "2.2.0",
+    "niceId": "S0749",
+    "variantId": "instinct-reranker-4b-xue-instinct-budget",
+    "alignment": "direct",
+    "mappingRationale": "Assessing the relevance of the same candidates under different stated budgets directly exercises determining relevant information.",
+    "studyId": "xue-instinct-reranker",
+    "citation": {
+      "locator": "Appendix D.11, Budget counterfactuals, Instinct-Reranker 4B"
+    },
+    "method": "The experiment holds two candidate texts constant and changes the query budget to reverse the reference preference.",
+    "criteria": "The pair passes when the model strictly ranks the correct candidate first under both budgets.",
+    "outcome": "measured",
+    "result": "Paired pass rate was 82.9%.",
+    "constraints": {
+      "Test": "445 pairs drawn from 77 query templates. There is no fitted acceptance threshold."
+    },
+    "limitations": "The benchmark isolates one numerical constraint and uses fixed candidates."
+  },
+  {
+    "id": "qwen3-reranker-4b-xue-instinct-budget-s0749",
+    "title": "Determining which product is relevant under a changed budget",
+    "niceVersion": "2.2.0",
+    "niceId": "S0749",
+    "variantId": "qwen3-reranker-4b-xue-instinct-budget",
+    "alignment": "direct",
+    "mappingRationale": "Assessing the relevance of the same candidates under different stated budgets directly exercises determining relevant information.",
+    "studyId": "xue-instinct-reranker",
+    "citation": {
+      "locator": "Appendix D.11, Budget counterfactuals, Qwen3-Reranker 4B"
+    },
+    "method": "The experiment holds two candidate texts constant and changes the query budget to reverse the reference preference.",
+    "criteria": "The pair passes when the model strictly ranks the correct candidate first under both budgets.",
+    "outcome": "measured",
+    "result": "Paired pass rate was 60.4%.",
+    "constraints": {
+      "Test": "445 pairs drawn from 77 query templates. There is no fitted acceptance threshold."
+    },
+    "limitations": "The benchmark isolates one numerical constraint and uses fixed candidates."
+  },
+  {
+    "id": "decider-4b-xue-instinct-budget-s0749",
+    "title": "Determining which product is relevant under a changed budget",
+    "niceVersion": "2.2.0",
+    "niceId": "S0749",
+    "variantId": "decider-4b-xue-instinct-budget",
+    "alignment": "direct",
+    "mappingRationale": "Assessing the relevance of the same candidates under different stated budgets directly exercises determining relevant information.",
+    "studyId": "xue-instinct-reranker",
+    "citation": {
+      "locator": "Appendix D.11, Budget counterfactuals, Perplexity Decider Flash v1.3 (Decider-4B)"
+    },
+    "method": "The experiment holds two candidate texts constant and changes the query budget to reverse the reference preference.",
+    "criteria": "The pair passes when the model strictly ranks the correct candidate first under both budgets.",
+    "outcome": "measured",
+    "result": "Paired pass rate was 59.1%.",
+    "constraints": {
+      "Test": "445 pairs drawn from 77 query templates. There is no fitted acceptance threshold."
+    },
+    "limitations": "The benchmark isolates one numerical constraint and uses fixed candidates."
+  },
+  {
+    "id": "qwen3-reranker-0-6b-xue-instinct-budget-s0749",
+    "title": "Determining which product is relevant under a changed budget",
+    "niceVersion": "2.2.0",
+    "niceId": "S0749",
+    "variantId": "qwen3-reranker-0-6b-xue-instinct-budget",
+    "alignment": "direct",
+    "mappingRationale": "Assessing the relevance of the same candidates under different stated budgets directly exercises determining relevant information.",
+    "studyId": "xue-instinct-reranker",
+    "citation": {
+      "locator": "Appendix D.11, Budget counterfactuals, Qwen3-Reranker 0.6B"
+    },
+    "method": "The experiment holds two candidate texts constant and changes the query budget to reverse the reference preference.",
+    "criteria": "The pair passes when the model strictly ranks the correct candidate first under both budgets.",
+    "outcome": "measured",
+    "result": "Paired pass rate was 9.7%.",
+    "constraints": {
+      "Test": "445 pairs drawn from 77 query templates. There is no fitted acceptance threshold."
+    },
+    "limitations": "The benchmark isolates one numerical constraint and uses fixed candidates."
   }
 ]
