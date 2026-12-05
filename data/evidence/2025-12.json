@@ -4168,5 +4168,28 @@
     },
     "limitations": "The resulting ports retain unsafe code. Static counts and regression tests do not establish that all relevant memory risks were removed or quantify real-world security outcomes.",
     "studyId": "nitin-et-al-2025-c2saferrust-v2"
+  },
+  {
+    "id": "llama-3-2-1b-instruct-li-auditablellm-manifest-t0274",
+    "title": "AuditableLLM update manifests provided verifiable evidence of model update integrity",
+    "niceVersion": "2.2.0",
+    "niceId": "T0274",
+    "variantId": "llama-3-2-1b-instruct-li-auditablellm",
+    "alignment": "partial",
+    "mappingRationale": "Hash-linked update records provide auditable evidence of one security measure: the integrity of the model adaptation event trail. This covers one kind of evidence in the broader task.",
+    "studyId": "li-auditablellm",
+    "citation": {
+      "locator": "Sections 5.2–5.4; Tables 4–6"
+    },
+    "method": "AuditableLLM generated a hash-linked manifest for 1,000 simulated update transactions. A verifier checked manifest integrity after controlled record changes. A companion fine-tuning experiment compared the Llama 3.2 1B Instruct LoRA workflow with and without the audit layer.",
+    "criteria": "Measure the verifier's accuracy identifying the first invalid manifest record and the time it takes to verify a manifest. The study also checks continuity and overhead in fine-tuning. It defines no acceptance threshold for a production audit.",
+    "outcome": "measured",
+    "result": "The verifier achieved 100% detection accuracy for the first invalid record in the simulated tests, with 20 trials for each of three change types. Mean manifest verification took 0.037–0.038 seconds. The fine-tuning experiment maintained audit-chain continuity with 3.4 milliseconds of overhead per step.",
+    "constraints": {
+      "Configuration": "Llama 3.2 1B Instruct with rank-8 LoRA and bf16 mixed-precision training in the experimental setup. Weight snapshot and quantization are undisclosed.",
+      "Scope": "The integrity cases used a 1,000-record synthetic manifest. The fine-tuning verification used MovieLens-small on one workstation.",
+      "Attribution": "Logging and verification are performed by AuditableLLM's external audit layer, independent of language model output."
+    },
+    "limitations": "The experiment did not assess distributed training, production audit operations, or whether model updates satisfied an external compliance rule."
   }
 ]
