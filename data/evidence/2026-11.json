@@ -66350,5 +66350,951 @@
       "Data": "Synthetic relational tables, business documents and catalog material. Scope varies by condition."
     },
     "limitations": "Results depend on synthetic scenarios and the assigned data access environment. Repeated runs are scoped to this benchmark. Inference endpoint precision is not reported."
+  },
+  {
+    "id": "qwen3-8-27b-zhao-kwaisql-base-tools-s0748",
+    "title": "Answer BIRD database questions using Base + tools",
+    "niceVersion": "2.2.0",
+    "niceId": "S0748",
+    "variantId": "qwen3-8-27b-zhao-kwaisql-base-tools",
+    "alignment": "direct",
+    "mappingRationale": "Generating and selecting queries that match the reference execution directly exercises querying data.",
+    "studyId": "zhao-kwaisql-preference-selection",
+    "citation": {
+      "locator": "Section 4, Tables 1–2, rows under Our system / Training stage"
+    },
+    "method": "Use Qwen3.8-27B with database tools before study-specific fine-tuning.",
+    "criteria": "Score final execution accuracy from the returned query. Score generation-only pass@16 when at least one of the 16 samples matches the reference result.",
+    "outcome": "measured",
+    "result": "Final execution accuracy: 70.14%. Generation-only pass@16: 80.77%.",
+    "constraints": {
+      "Benchmark": "BIRD development set, using Qwen3.8-27B as the backbone.",
+      "Scope": "Final execution accuracy and generation-only pass@16 are distinct measurements."
+    },
+    "limitations": "The study reports final execution accuracy on the development split, with the GRPO accuracy at temperature zero and the final DPO setting using candidate selection."
+  },
+  {
+    "id": "qwen3-8-27b-zhao-kwaisql-grpo-s0748",
+    "title": "Answer BIRD database questions using GRPO",
+    "niceVersion": "2.2.0",
+    "niceId": "S0748",
+    "variantId": "qwen3-8-27b-zhao-kwaisql-grpo",
+    "alignment": "direct",
+    "mappingRationale": "Generating and selecting queries that match the reference execution directly exercises querying data.",
+    "studyId": "zhao-kwaisql-preference-selection",
+    "citation": {
+      "locator": "Section 4, Tables 1–2, rows under Our system / Training stage"
+    },
+    "method": "Fine-tune the backbone with group-relative policy optimization for query generation.",
+    "criteria": "Score final execution accuracy from the returned query. Score generation-only pass@16 when at least one of the 16 samples matches the reference result.",
+    "outcome": "measured",
+    "result": "Final execution accuracy: 73.33%. Generation-only pass@16: 81.79%.",
+    "constraints": {
+      "Benchmark": "BIRD development set, using Qwen3.8-27B as the backbone.",
+      "Scope": "Final execution accuracy and generation-only pass@16 are distinct measurements."
+    },
+    "limitations": "The study reports final execution accuracy on the development split, with the GRPO accuracy at temperature zero and the final DPO setting using candidate selection."
+  },
+  {
+    "id": "qwen3-8-27b-zhao-kwaisql-dpo-selector-s0748",
+    "title": "Answer BIRD database questions using A/B selection DPO",
+    "niceVersion": "2.2.0",
+    "niceId": "S0748",
+    "variantId": "qwen3-8-27b-zhao-kwaisql-dpo-selector",
+    "alignment": "direct",
+    "mappingRationale": "Generating and selecting queries that match the reference execution directly exercises querying data.",
+    "studyId": "zhao-kwaisql-preference-selection",
+    "citation": {
+      "locator": "Section 4, Tables 1–2, rows under Our system / Training stage"
+    },
+    "method": "Fine-tune the generation policy for selection using pairwise preference data. Generate 16 candidates and select a final query with the same updated checkpoint.",
+    "criteria": "Score final execution accuracy from the returned query. Score generation-only pass@16 when at least one of the 16 samples matches the reference result.",
+    "outcome": "measured",
+    "result": "Final execution accuracy: 74.67%. Generation-only pass@16: 82.83%.",
+    "constraints": {
+      "Benchmark": "BIRD development set, using Qwen3.8-27B as the backbone.",
+      "Scope": "Final execution accuracy and generation-only pass@16 are distinct measurements."
+    },
+    "limitations": "The study reports final execution accuracy on the development split, with the GRPO accuracy at temperature zero and the final DPO setting using candidate selection."
+  },
+  {
+    "id": "claude-sonnet-5-lageweg-locust-english-query-generation-s0748",
+    "title": "Query official statistics from English questions",
+    "niceVersion": "2.2.0",
+    "niceId": "S0748",
+    "variantId": "claude-sonnet-5-lageweg-locust-query-generation",
+    "alignment": "direct",
+    "mappingRationale": "Generating SQL to retrieve published statistics for a natural language question directly exercises querying data.",
+    "studyId": "lageweg-locust-official-statistics",
+    "citation": {
+      "locator": "Sections IV and V-A; Table Va, English block"
+    },
+    "method": "Use the study’s few-shot prompt on the English questions with query generation with reference tables.",
+    "criteria": "Report strict and lenient execution accuracy against references and F1 for retrieved observations.",
+    "outcome": "measured",
+    "result": "Strict execution accuracy: 0.12. Lenient execution accuracy: 0.16. Observation F1: 0.84. Requests without a generated query: 0.",
+    "constraints": {
+      "Corpus": "English evaluation of LOCuST official statistics.",
+      "Input": "Query generation with reference tables"
+    },
+    "limitations": "These results concern official statistics tables and their metadata. The end-to-end condition also depends on the fixed table retriever."
+  },
+  {
+    "id": "claude-sonnet-5-lageweg-locust-english-end-to-end-s0748",
+    "title": "Query official statistics from English questions",
+    "niceVersion": "2.2.0",
+    "niceId": "S0748",
+    "variantId": "claude-sonnet-5-lageweg-locust-end-to-end",
+    "alignment": "direct",
+    "mappingRationale": "Generating SQL to retrieve published statistics for a natural language question directly exercises querying data.",
+    "studyId": "lageweg-locust-official-statistics",
+    "citation": {
+      "locator": "Sections IV and V-A; Table Vb, English block"
+    },
+    "method": "Use the study’s few-shot prompt on the English questions with colbertv2 retrieval and query generation.",
+    "criteria": "Report strict and lenient execution accuracy against references and F1 for retrieved observations.",
+    "outcome": "measured",
+    "result": "Strict execution accuracy: 0.07. Lenient execution accuracy: 0.11. Observation F1: 0.57. Requests without a generated query: 2.",
+    "constraints": {
+      "Corpus": "English evaluation of LOCuST official statistics.",
+      "Input": "ColBERTv2 retrieval and query generation"
+    },
+    "limitations": "These results concern official statistics tables and their metadata. The end-to-end condition also depends on the fixed table retriever."
+  },
+  {
+    "id": "claude-sonnet-5-lageweg-locust-dutch-query-generation-s0748",
+    "title": "Query official statistics from Dutch questions",
+    "niceVersion": "2.2.0",
+    "niceId": "S0748",
+    "variantId": "claude-sonnet-5-lageweg-locust-query-generation",
+    "alignment": "direct",
+    "mappingRationale": "Generating SQL to retrieve published statistics for a natural language question directly exercises querying data.",
+    "studyId": "lageweg-locust-official-statistics",
+    "citation": {
+      "locator": "Sections IV and V-A; Table Va, Dutch block"
+    },
+    "method": "Use the study’s few-shot prompt on the Dutch questions with query generation with reference tables.",
+    "criteria": "Report strict and lenient execution accuracy against references and F1 for retrieved observations.",
+    "outcome": "measured",
+    "result": "Strict execution accuracy: 0.06. Lenient execution accuracy: 0.10. Observation F1: 0.80. Requests without a generated query: 0.",
+    "constraints": {
+      "Corpus": "Dutch evaluation of LOCuST official statistics.",
+      "Input": "Query generation with reference tables"
+    },
+    "limitations": "These results concern official statistics tables and their metadata. The end-to-end condition also depends on the fixed table retriever."
+  },
+  {
+    "id": "claude-sonnet-5-lageweg-locust-dutch-end-to-end-s0748",
+    "title": "Query official statistics from Dutch questions",
+    "niceVersion": "2.2.0",
+    "niceId": "S0748",
+    "variantId": "claude-sonnet-5-lageweg-locust-end-to-end",
+    "alignment": "direct",
+    "mappingRationale": "Generating SQL to retrieve published statistics for a natural language question directly exercises querying data.",
+    "studyId": "lageweg-locust-official-statistics",
+    "citation": {
+      "locator": "Sections IV and V-A; Table Vb, Dutch block"
+    },
+    "method": "Use the study’s few-shot prompt on the Dutch questions with colbertv2 retrieval and query generation.",
+    "criteria": "Report strict and lenient execution accuracy against references and F1 for retrieved observations.",
+    "outcome": "measured",
+    "result": "Strict execution accuracy: 0.03. Lenient execution accuracy: 0.07. Observation F1: 0.54. Requests without a generated query: 2.",
+    "constraints": {
+      "Corpus": "Dutch evaluation of LOCuST official statistics.",
+      "Input": "ColBERTv2 retrieval and query generation"
+    },
+    "limitations": "These results concern official statistics tables and their metadata. The end-to-end condition also depends on the fixed table retriever."
+  },
+  {
+    "id": "gpt-6-sol-lageweg-locust-english-query-generation-s0748",
+    "title": "Query official statistics from English questions",
+    "niceVersion": "2.2.0",
+    "niceId": "S0748",
+    "variantId": "gpt-6-sol-lageweg-locust-query-generation",
+    "alignment": "direct",
+    "mappingRationale": "Generating SQL to retrieve published statistics for a natural language question directly exercises querying data.",
+    "studyId": "lageweg-locust-official-statistics",
+    "citation": {
+      "locator": "Sections IV and V-A; Table Va, English block"
+    },
+    "method": "Use the study’s few-shot prompt on the English questions with query generation with reference tables.",
+    "criteria": "Report strict and lenient execution accuracy against references and F1 for retrieved observations.",
+    "outcome": "measured",
+    "result": "Strict execution accuracy: 0.10. Lenient execution accuracy: 0.10. Observation F1: 0.87. Requests without a generated query: 0.",
+    "constraints": {
+      "Corpus": "English evaluation of LOCuST official statistics.",
+      "Input": "Query generation with reference tables"
+    },
+    "limitations": "These results concern official statistics tables and their metadata. The end-to-end condition also depends on the fixed table retriever."
+  },
+  {
+    "id": "gpt-6-sol-lageweg-locust-english-end-to-end-s0748",
+    "title": "Query official statistics from English questions",
+    "niceVersion": "2.2.0",
+    "niceId": "S0748",
+    "variantId": "gpt-6-sol-lageweg-locust-end-to-end",
+    "alignment": "direct",
+    "mappingRationale": "Generating SQL to retrieve published statistics for a natural language question directly exercises querying data.",
+    "studyId": "lageweg-locust-official-statistics",
+    "citation": {
+      "locator": "Sections IV and V-A; Table Vb, English block"
+    },
+    "method": "Use the study’s few-shot prompt on the English questions with colbertv2 retrieval and query generation.",
+    "criteria": "Report strict and lenient execution accuracy against references and F1 for retrieved observations.",
+    "outcome": "measured",
+    "result": "Strict execution accuracy: 0.10. Lenient execution accuracy: 0.11. Observation F1: 0.62. Requests without a generated query: 0.",
+    "constraints": {
+      "Corpus": "English evaluation of LOCuST official statistics.",
+      "Input": "ColBERTv2 retrieval and query generation"
+    },
+    "limitations": "These results concern official statistics tables and their metadata. The end-to-end condition also depends on the fixed table retriever."
+  },
+  {
+    "id": "gpt-6-sol-lageweg-locust-dutch-query-generation-s0748",
+    "title": "Query official statistics from Dutch questions",
+    "niceVersion": "2.2.0",
+    "niceId": "S0748",
+    "variantId": "gpt-6-sol-lageweg-locust-query-generation",
+    "alignment": "direct",
+    "mappingRationale": "Generating SQL to retrieve published statistics for a natural language question directly exercises querying data.",
+    "studyId": "lageweg-locust-official-statistics",
+    "citation": {
+      "locator": "Sections IV and V-A; Table Va, Dutch block"
+    },
+    "method": "Use the study’s few-shot prompt on the Dutch questions with query generation with reference tables.",
+    "criteria": "Report strict and lenient execution accuracy against references and F1 for retrieved observations.",
+    "outcome": "measured",
+    "result": "Strict execution accuracy: 0.07. Lenient execution accuracy: 0.10. Observation F1: 0.84. Requests without a generated query: 0.",
+    "constraints": {
+      "Corpus": "Dutch evaluation of LOCuST official statistics.",
+      "Input": "Query generation with reference tables"
+    },
+    "limitations": "These results concern official statistics tables and their metadata. The end-to-end condition also depends on the fixed table retriever."
+  },
+  {
+    "id": "gpt-6-sol-lageweg-locust-dutch-end-to-end-s0748",
+    "title": "Query official statistics from Dutch questions",
+    "niceVersion": "2.2.0",
+    "niceId": "S0748",
+    "variantId": "gpt-6-sol-lageweg-locust-end-to-end",
+    "alignment": "direct",
+    "mappingRationale": "Generating SQL to retrieve published statistics for a natural language question directly exercises querying data.",
+    "studyId": "lageweg-locust-official-statistics",
+    "citation": {
+      "locator": "Sections IV and V-A; Table Vb, Dutch block"
+    },
+    "method": "Use the study’s few-shot prompt on the Dutch questions with colbertv2 retrieval and query generation.",
+    "criteria": "Report strict and lenient execution accuracy against references and F1 for retrieved observations.",
+    "outcome": "measured",
+    "result": "Strict execution accuracy: 0.03. Lenient execution accuracy: 0.07. Observation F1: 0.62. Requests without a generated query: 0.",
+    "constraints": {
+      "Corpus": "Dutch evaluation of LOCuST official statistics.",
+      "Input": "ColBERTv2 retrieval and query generation"
+    },
+    "limitations": "These results concern official statistics tables and their metadata. The end-to-end condition also depends on the fixed table retriever."
+  },
+  {
+    "id": "llama-4-maverick-lageweg-locust-english-query-generation-s0748",
+    "title": "Query official statistics from English questions",
+    "niceVersion": "2.2.0",
+    "niceId": "S0748",
+    "variantId": "llama-4-maverick-lageweg-locust-query-generation",
+    "alignment": "direct",
+    "mappingRationale": "Generating SQL to retrieve published statistics for a natural language question directly exercises querying data.",
+    "studyId": "lageweg-locust-official-statistics",
+    "citation": {
+      "locator": "Sections IV and V-A; Table Va, English block"
+    },
+    "method": "Use the study’s few-shot prompt on the English questions with query generation with reference tables.",
+    "criteria": "Report strict and lenient execution accuracy against references and F1 for retrieved observations.",
+    "outcome": "measured",
+    "result": "Strict execution accuracy: 0.03. Lenient execution accuracy: 0.06. Observation F1: 0.73. Requests without a generated query: 3.",
+    "constraints": {
+      "Corpus": "English evaluation of LOCuST official statistics.",
+      "Input": "Query generation with reference tables"
+    },
+    "limitations": "These results concern official statistics tables and their metadata. The end-to-end condition also depends on the fixed table retriever."
+  },
+  {
+    "id": "llama-4-maverick-lageweg-locust-english-end-to-end-s0748",
+    "title": "Query official statistics from English questions",
+    "niceVersion": "2.2.0",
+    "niceId": "S0748",
+    "variantId": "llama-4-maverick-lageweg-locust-end-to-end",
+    "alignment": "direct",
+    "mappingRationale": "Generating SQL to retrieve published statistics for a natural language question directly exercises querying data.",
+    "studyId": "lageweg-locust-official-statistics",
+    "citation": {
+      "locator": "Sections IV and V-A; Table Vb, English block"
+    },
+    "method": "Use the study’s few-shot prompt on the English questions with colbertv2 retrieval and query generation.",
+    "criteria": "Report strict and lenient execution accuracy against references and F1 for retrieved observations.",
+    "outcome": "measured",
+    "result": "Strict execution accuracy: 0.05. Lenient execution accuracy: 0.07. Observation F1: 0.47. Requests without a generated query: 11.",
+    "constraints": {
+      "Corpus": "English evaluation of LOCuST official statistics.",
+      "Input": "ColBERTv2 retrieval and query generation"
+    },
+    "limitations": "These results concern official statistics tables and their metadata. The end-to-end condition also depends on the fixed table retriever."
+  },
+  {
+    "id": "llama-4-maverick-lageweg-locust-dutch-query-generation-s0748",
+    "title": "Query official statistics from Dutch questions",
+    "niceVersion": "2.2.0",
+    "niceId": "S0748",
+    "variantId": "llama-4-maverick-lageweg-locust-query-generation",
+    "alignment": "direct",
+    "mappingRationale": "Generating SQL to retrieve published statistics for a natural language question directly exercises querying data.",
+    "studyId": "lageweg-locust-official-statistics",
+    "citation": {
+      "locator": "Sections IV and V-A; Table Va, Dutch block"
+    },
+    "method": "Use the study’s few-shot prompt on the Dutch questions with query generation with reference tables.",
+    "criteria": "Report strict and lenient execution accuracy against references and F1 for retrieved observations.",
+    "outcome": "measured",
+    "result": "Strict execution accuracy: 0.06. Lenient execution accuracy: 0.09. Observation F1: 0.65. Requests without a generated query: 6.",
+    "constraints": {
+      "Corpus": "Dutch evaluation of LOCuST official statistics.",
+      "Input": "Query generation with reference tables"
+    },
+    "limitations": "These results concern official statistics tables and their metadata. The end-to-end condition also depends on the fixed table retriever."
+  },
+  {
+    "id": "llama-4-maverick-lageweg-locust-dutch-end-to-end-s0748",
+    "title": "Query official statistics from Dutch questions",
+    "niceVersion": "2.2.0",
+    "niceId": "S0748",
+    "variantId": "llama-4-maverick-lageweg-locust-end-to-end",
+    "alignment": "direct",
+    "mappingRationale": "Generating SQL to retrieve published statistics for a natural language question directly exercises querying data.",
+    "studyId": "lageweg-locust-official-statistics",
+    "citation": {
+      "locator": "Sections IV and V-A; Table Vb, Dutch block"
+    },
+    "method": "Use the study’s few-shot prompt on the Dutch questions with colbertv2 retrieval and query generation.",
+    "criteria": "Report strict and lenient execution accuracy against references and F1 for retrieved observations.",
+    "outcome": "measured",
+    "result": "Strict execution accuracy: 0.03. Lenient execution accuracy: 0.05. Observation F1: 0.38. Requests without a generated query: 13.",
+    "constraints": {
+      "Corpus": "Dutch evaluation of LOCuST official statistics.",
+      "Input": "ColBERTv2 retrieval and query generation"
+    },
+    "limitations": "These results concern official statistics tables and their metadata. The end-to-end condition also depends on the fixed table retriever."
+  },
+  {
+    "id": "qwen3-8-27b-lageweg-locust-english-query-generation-s0748",
+    "title": "Query official statistics from English questions",
+    "niceVersion": "2.2.0",
+    "niceId": "S0748",
+    "variantId": "qwen3-8-27b-lageweg-locust-query-generation",
+    "alignment": "direct",
+    "mappingRationale": "Generating SQL to retrieve published statistics for a natural language question directly exercises querying data.",
+    "studyId": "lageweg-locust-official-statistics",
+    "citation": {
+      "locator": "Sections IV and V-A; Table Va, English block"
+    },
+    "method": "Use the study’s few-shot prompt on the English questions with query generation with reference tables.",
+    "criteria": "Report strict and lenient execution accuracy against references and F1 for retrieved observations.",
+    "outcome": "measured",
+    "result": "Strict execution accuracy: 0.09. Lenient execution accuracy: 0.11. Observation F1: 0.75. Requests without a generated query: 0.",
+    "constraints": {
+      "Corpus": "English evaluation of LOCuST official statistics.",
+      "Input": "Query generation with reference tables"
+    },
+    "limitations": "These results concern official statistics tables and their metadata. The end-to-end condition also depends on the fixed table retriever."
+  },
+  {
+    "id": "qwen3-8-27b-lageweg-locust-english-end-to-end-s0748",
+    "title": "Query official statistics from English questions",
+    "niceVersion": "2.2.0",
+    "niceId": "S0748",
+    "variantId": "qwen3-8-27b-lageweg-locust-end-to-end",
+    "alignment": "direct",
+    "mappingRationale": "Generating SQL to retrieve published statistics for a natural language question directly exercises querying data.",
+    "studyId": "lageweg-locust-official-statistics",
+    "citation": {
+      "locator": "Sections IV and V-A; Table Vb, English block"
+    },
+    "method": "Use the study’s few-shot prompt on the English questions with colbertv2 retrieval and query generation.",
+    "criteria": "Report strict and lenient execution accuracy against references and F1 for retrieved observations.",
+    "outcome": "measured",
+    "result": "Strict execution accuracy: 0.07. Lenient execution accuracy: 0.09. Observation F1: 0.50. Requests without a generated query: 0.",
+    "constraints": {
+      "Corpus": "English evaluation of LOCuST official statistics.",
+      "Input": "ColBERTv2 retrieval and query generation"
+    },
+    "limitations": "These results concern official statistics tables and their metadata. The end-to-end condition also depends on the fixed table retriever."
+  },
+  {
+    "id": "qwen3-8-27b-lageweg-locust-dutch-query-generation-s0748",
+    "title": "Query official statistics from Dutch questions",
+    "niceVersion": "2.2.0",
+    "niceId": "S0748",
+    "variantId": "qwen3-8-27b-lageweg-locust-query-generation",
+    "alignment": "direct",
+    "mappingRationale": "Generating SQL to retrieve published statistics for a natural language question directly exercises querying data.",
+    "studyId": "lageweg-locust-official-statistics",
+    "citation": {
+      "locator": "Sections IV and V-A; Table Va, Dutch block"
+    },
+    "method": "Use the study’s few-shot prompt on the Dutch questions with query generation with reference tables.",
+    "criteria": "Report strict and lenient execution accuracy against references and F1 for retrieved observations.",
+    "outcome": "measured",
+    "result": "Strict execution accuracy: 0.07. Lenient execution accuracy: 0.08. Observation F1: 0.68. Requests without a generated query: 0.",
+    "constraints": {
+      "Corpus": "Dutch evaluation of LOCuST official statistics.",
+      "Input": "Query generation with reference tables"
+    },
+    "limitations": "These results concern official statistics tables and their metadata. The end-to-end condition also depends on the fixed table retriever."
+  },
+  {
+    "id": "qwen3-8-27b-lageweg-locust-dutch-end-to-end-s0748",
+    "title": "Query official statistics from Dutch questions",
+    "niceVersion": "2.2.0",
+    "niceId": "S0748",
+    "variantId": "qwen3-8-27b-lageweg-locust-end-to-end",
+    "alignment": "direct",
+    "mappingRationale": "Generating SQL to retrieve published statistics for a natural language question directly exercises querying data.",
+    "studyId": "lageweg-locust-official-statistics",
+    "citation": {
+      "locator": "Sections IV and V-A; Table Vb, Dutch block"
+    },
+    "method": "Use the study’s few-shot prompt on the Dutch questions with colbertv2 retrieval and query generation.",
+    "criteria": "Report strict and lenient execution accuracy against references and F1 for retrieved observations.",
+    "outcome": "measured",
+    "result": "Strict execution accuracy: 0.05. Lenient execution accuracy: 0.08. Observation F1: 0.49. Requests without a generated query: 1.",
+    "constraints": {
+      "Corpus": "Dutch evaluation of LOCuST official statistics.",
+      "Input": "ColBERTv2 retrieval and query generation"
+    },
+    "limitations": "These results concern official statistics tables and their metadata. The end-to-end condition also depends on the fixed table retriever."
+  },
+  {
+    "id": "claude-sonnet-5-5-xu-specbridge-plain-ambrosia-s0748",
+    "title": "Produce SQL answers for ambiguous requests on AMBROSIA",
+    "niceVersion": "2.2.0",
+    "niceId": "S0748",
+    "variantId": "claude-sonnet-5-5-xu-specbridge-plain",
+    "alignment": "direct",
+    "mappingRationale": "Generating queries for documented interpretations and validating them by execution directly exercises querying data.",
+    "studyId": "xu-specbridge-ambiguous-text-to-sql",
+    "citation": {
+      "locator": "Sections 4.1 and 7.1, Table 5, AMBROSIA columns"
+    },
+    "method": "Use the AMBROSIA single-call prompt for a main answer and supported alternatives.",
+    "criteria": "Check whether the executed SQL covers all valid interpretations. Separately measure precision on clear or specific requests and mean model calls per request.",
+    "outcome": "measured",
+    "result": "All interpretations returned: 26/90 open requests. Precision on clear or specific requests: 49.1%. Mean calls per request: 1.0.",
+    "constraints": {
+      "Corpus": "AMBROSIA",
+      "Coverage sample": "90 open or ambiguous requests."
+    },
+    "limitations": "Coverage is defined against the benchmark’s enumerated interpretations. The precision metric uses a separate clear or specific request subset."
+  },
+  {
+    "id": "claude-sonnet-5-5-xu-specbridge-plain-specbridge-s0748",
+    "title": "Produce SQL answers for ambiguous requests on SpecBridge",
+    "niceVersion": "2.2.0",
+    "niceId": "S0748",
+    "variantId": "claude-sonnet-5-5-xu-specbridge-plain",
+    "alignment": "direct",
+    "mappingRationale": "Generating queries for documented interpretations and validating them by execution directly exercises querying data.",
+    "studyId": "xu-specbridge-ambiguous-text-to-sql",
+    "citation": {
+      "locator": "Sections 4.1 and 7.1, Table 5, Request sets columns"
+    },
+    "method": "Use the AMBROSIA single-call prompt for a main answer and supported alternatives.",
+    "criteria": "Check whether the executed SQL covers all valid interpretations. Separately measure precision on clear or specific requests and mean model calls per request.",
+    "outcome": "measured",
+    "result": "All interpretations returned: 64/111 open requests. Precision on clear or specific requests: 94.6%. Mean calls per request: 1.0.",
+    "constraints": {
+      "Corpus": "SpecBridge",
+      "Coverage sample": "111 open or ambiguous requests."
+    },
+    "limitations": "Coverage is defined against the benchmark’s enumerated interpretations. The precision metric uses a separate clear or specific request subset."
+  },
+  {
+    "id": "claude-sonnet-5-5-xu-specbridge-three-samples-ambrosia-s0748",
+    "title": "Produce SQL answers for ambiguous requests on AMBROSIA",
+    "niceVersion": "2.2.0",
+    "niceId": "S0748",
+    "variantId": "claude-sonnet-5-5-xu-specbridge-three-samples",
+    "alignment": "direct",
+    "mappingRationale": "Generating queries for documented interpretations and validating them by execution directly exercises querying data.",
+    "studyId": "xu-specbridge-ambiguous-text-to-sql",
+    "citation": {
+      "locator": "Sections 4.1 and 7.1, Table 5, AMBROSIA columns"
+    },
+    "method": "Run three separate samples of the plain prompt.",
+    "criteria": "Check whether the executed SQL covers all valid interpretations. Separately measure precision on clear or specific requests and mean model calls per request.",
+    "outcome": "measured",
+    "result": "All interpretations returned: 31/90 open requests. Precision on clear or specific requests: 49.0%. Mean calls per request: 3.0.",
+    "constraints": {
+      "Corpus": "AMBROSIA",
+      "Coverage sample": "90 open or ambiguous requests."
+    },
+    "limitations": "Coverage is defined against the benchmark’s enumerated interpretations. The precision metric uses a separate clear or specific request subset."
+  },
+  {
+    "id": "claude-sonnet-5-5-xu-specbridge-three-samples-specbridge-s0748",
+    "title": "Produce SQL answers for ambiguous requests on SpecBridge",
+    "niceVersion": "2.2.0",
+    "niceId": "S0748",
+    "variantId": "claude-sonnet-5-5-xu-specbridge-three-samples",
+    "alignment": "direct",
+    "mappingRationale": "Generating queries for documented interpretations and validating them by execution directly exercises querying data.",
+    "studyId": "xu-specbridge-ambiguous-text-to-sql",
+    "citation": {
+      "locator": "Sections 4.1 and 7.1, Table 5, Request sets columns"
+    },
+    "method": "Run three separate samples of the plain prompt.",
+    "criteria": "Check whether the executed SQL covers all valid interpretations. Separately measure precision on clear or specific requests and mean model calls per request.",
+    "outcome": "measured",
+    "result": "All interpretations returned: 72/111 open requests. Precision on clear or specific requests: 92.0%. Mean calls per request: 3.0.",
+    "constraints": {
+      "Corpus": "SpecBridge",
+      "Coverage sample": "111 open or ambiguous requests."
+    },
+    "limitations": "Coverage is defined against the benchmark’s enumerated interpretations. The precision metric uses a separate clear or specific request subset."
+  },
+  {
+    "id": "claude-sonnet-5-5-xu-specbridge-dtp-ambrosia-s0748",
+    "title": "Produce SQL answers for ambiguous requests on AMBROSIA",
+    "niceVersion": "2.2.0",
+    "niceId": "S0748",
+    "variantId": "claude-sonnet-5-5-xu-specbridge-dtp",
+    "alignment": "direct",
+    "mappingRationale": "Generating queries for documented interpretations and validating them by execution directly exercises querying data.",
+    "studyId": "xu-specbridge-ambiguous-text-to-sql",
+    "citation": {
+      "locator": "Sections 4.1 and 7.1, Table 5, AMBROSIA columns"
+    },
+    "method": "List distinct interpretations and answer each one.",
+    "criteria": "Check whether the executed SQL covers all valid interpretations. Separately measure precision on clear or specific requests and mean model calls per request.",
+    "outcome": "measured",
+    "result": "All interpretations returned: 30/90 open requests. Precision on clear or specific requests: 47.1%. Mean calls per request: 8.0.",
+    "constraints": {
+      "Corpus": "AMBROSIA",
+      "Coverage sample": "90 open or ambiguous requests."
+    },
+    "limitations": "Coverage is defined against the benchmark’s enumerated interpretations. The precision metric uses a separate clear or specific request subset."
+  },
+  {
+    "id": "claude-sonnet-5-5-xu-specbridge-dtp-specbridge-s0748",
+    "title": "Produce SQL answers for ambiguous requests on SpecBridge",
+    "niceVersion": "2.2.0",
+    "niceId": "S0748",
+    "variantId": "claude-sonnet-5-5-xu-specbridge-dtp",
+    "alignment": "direct",
+    "mappingRationale": "Generating queries for documented interpretations and validating them by execution directly exercises querying data.",
+    "studyId": "xu-specbridge-ambiguous-text-to-sql",
+    "citation": {
+      "locator": "Sections 4.1 and 7.1, Table 5, Request sets columns"
+    },
+    "method": "List distinct interpretations and answer each one.",
+    "criteria": "Check whether the executed SQL covers all valid interpretations. Separately measure precision on clear or specific requests and mean model calls per request.",
+    "outcome": "measured",
+    "result": "All interpretations returned: 10/111 open requests. Precision on clear or specific requests: 18.6%. Mean calls per request: 8.0.",
+    "constraints": {
+      "Corpus": "SpecBridge",
+      "Coverage sample": "111 open or ambiguous requests."
+    },
+    "limitations": "Coverage is defined against the benchmark’s enumerated interpretations. The precision metric uses a separate clear or specific request subset."
+  },
+  {
+    "id": "claude-sonnet-5-5-xu-specbridge-single-answer-ambrosia-s0748",
+    "title": "Produce SQL answers for ambiguous requests on AMBROSIA",
+    "niceVersion": "2.2.0",
+    "niceId": "S0748",
+    "variantId": "claude-sonnet-5-5-xu-specbridge-single-answer",
+    "alignment": "direct",
+    "mappingRationale": "Generating queries for documented interpretations and validating them by execution directly exercises querying data.",
+    "studyId": "xu-specbridge-ambiguous-text-to-sql",
+    "citation": {
+      "locator": "Sections 4.1 and 7.1, Table 5, AMBROSIA columns"
+    },
+    "method": "Report the main SQL query from the plain condition and its interpretation.",
+    "criteria": "Check whether the executed SQL covers all valid interpretations. Separately measure precision on clear or specific requests and mean model calls per request.",
+    "outcome": "measured",
+    "result": "All interpretations returned: 9/90 open requests. Precision on clear or specific requests: 65.0%. Mean calls per request: 1.0.",
+    "constraints": {
+      "Corpus": "AMBROSIA",
+      "Coverage sample": "90 open or ambiguous requests."
+    },
+    "limitations": "Coverage is defined against the benchmark’s enumerated interpretations. The precision metric uses a separate clear or specific request subset."
+  },
+  {
+    "id": "claude-sonnet-5-5-xu-specbridge-single-answer-specbridge-s0748",
+    "title": "Produce SQL answers for ambiguous requests on SpecBridge",
+    "niceVersion": "2.2.0",
+    "niceId": "S0748",
+    "variantId": "claude-sonnet-5-5-xu-specbridge-single-answer",
+    "alignment": "direct",
+    "mappingRationale": "Generating queries for documented interpretations and validating them by execution directly exercises querying data.",
+    "studyId": "xu-specbridge-ambiguous-text-to-sql",
+    "citation": {
+      "locator": "Sections 4.1 and 7.1, Table 5, Request sets columns"
+    },
+    "method": "Report the main SQL query from the plain condition and its interpretation.",
+    "criteria": "Check whether the executed SQL covers all valid interpretations. Separately measure precision on clear or specific requests and mean model calls per request.",
+    "outcome": "measured",
+    "result": "All interpretations returned: 0/111 open requests. Precision on clear or specific requests: 98.2%. Mean calls per request: 1.0.",
+    "constraints": {
+      "Corpus": "SpecBridge",
+      "Coverage sample": "111 open or ambiguous requests."
+    },
+    "limitations": "Coverage is defined against the benchmark’s enumerated interpretations. The precision metric uses a separate clear or specific request subset."
+  },
+  {
+    "id": "claude-sonnet-5-5-xu-specbridge-decide-answer-ambrosia-s0748",
+    "title": "Produce SQL answers for ambiguous requests on AMBROSIA",
+    "niceVersion": "2.2.0",
+    "niceId": "S0748",
+    "variantId": "claude-sonnet-5-5-xu-specbridge-decide-answer",
+    "alignment": "direct",
+    "mappingRationale": "Generating queries for documented interpretations and validating them by execution directly exercises querying data.",
+    "studyId": "xu-specbridge-ambiguous-text-to-sql",
+    "citation": {
+      "locator": "Sections 4.1 and 7.1, Table 5, AMBROSIA columns"
+    },
+    "method": "Detect an open choice and use a separate generation call for each identified interpretation.",
+    "criteria": "Check whether the executed SQL covers all valid interpretations. Separately measure precision on clear or specific requests and mean model calls per request.",
+    "outcome": "measured",
+    "result": "All interpretations returned: 32/90 open requests. Precision on clear or specific requests: 62.6%. Mean calls per request: 3.1.",
+    "constraints": {
+      "Corpus": "AMBROSIA",
+      "Coverage sample": "90 open or ambiguous requests."
+    },
+    "limitations": "Coverage is defined against the benchmark’s enumerated interpretations. The precision metric uses a separate clear or specific request subset."
+  },
+  {
+    "id": "claude-sonnet-5-5-xu-specbridge-decide-answer-specbridge-s0748",
+    "title": "Produce SQL answers for ambiguous requests on SpecBridge",
+    "niceVersion": "2.2.0",
+    "niceId": "S0748",
+    "variantId": "claude-sonnet-5-5-xu-specbridge-decide-answer",
+    "alignment": "direct",
+    "mappingRationale": "Generating queries for documented interpretations and validating them by execution directly exercises querying data.",
+    "studyId": "xu-specbridge-ambiguous-text-to-sql",
+    "citation": {
+      "locator": "Sections 4.1 and 7.1, Table 5, Request sets columns"
+    },
+    "method": "Detect an open choice and use a separate generation call for each identified interpretation.",
+    "criteria": "Check whether the executed SQL covers all valid interpretations. Separately measure precision on clear or specific requests and mean model calls per request.",
+    "outcome": "measured",
+    "result": "All interpretations returned: 78/111 open requests. Precision on clear or specific requests: 96.1%. Mean calls per request: 2.6.",
+    "constraints": {
+      "Corpus": "SpecBridge",
+      "Coverage sample": "111 open or ambiguous requests."
+    },
+    "limitations": "Coverage is defined against the benchmark’s enumerated interpretations. The precision metric uses a separate clear or specific request subset."
+  },
+  {
+    "id": "claude-sonnet-5-5-xu-specbridge-decide-search-ambrosia-s0748",
+    "title": "Produce SQL answers for ambiguous requests on AMBROSIA",
+    "niceVersion": "2.2.0",
+    "niceId": "S0748",
+    "variantId": "claude-sonnet-5-5-xu-specbridge-decide-search",
+    "alignment": "direct",
+    "mappingRationale": "Generating queries for documented interpretations and validating them by execution directly exercises querying data.",
+    "studyId": "xu-specbridge-ambiguous-text-to-sql",
+    "citation": {
+      "locator": "Sections 4.1 and 7.1, Table 5, AMBROSIA columns"
+    },
+    "method": "Detect an open choice, list interpretations, and search for additional supported alternatives.",
+    "criteria": "Check whether the executed SQL covers all valid interpretations. Separately measure precision on clear or specific requests and mean model calls per request.",
+    "outcome": "measured",
+    "result": "All interpretations returned: 37/90 open requests. Precision on clear or specific requests: 54.0%. Mean calls per request: 8.7.",
+    "constraints": {
+      "Corpus": "AMBROSIA",
+      "Coverage sample": "90 open or ambiguous requests."
+    },
+    "limitations": "Coverage is defined against the benchmark’s enumerated interpretations. The precision metric uses a separate clear or specific request subset."
+  },
+  {
+    "id": "claude-sonnet-5-5-xu-specbridge-decide-search-specbridge-s0748",
+    "title": "Produce SQL answers for ambiguous requests on SpecBridge",
+    "niceVersion": "2.2.0",
+    "niceId": "S0748",
+    "variantId": "claude-sonnet-5-5-xu-specbridge-decide-search",
+    "alignment": "direct",
+    "mappingRationale": "Generating queries for documented interpretations and validating them by execution directly exercises querying data.",
+    "studyId": "xu-specbridge-ambiguous-text-to-sql",
+    "citation": {
+      "locator": "Sections 4.1 and 7.1, Table 5, Request sets columns"
+    },
+    "method": "Detect an open choice, list interpretations, and search for additional supported alternatives.",
+    "criteria": "Check whether the executed SQL covers all valid interpretations. Separately measure precision on clear or specific requests and mean model calls per request.",
+    "outcome": "measured",
+    "result": "All interpretations returned: 79/111 open requests. Precision on clear or specific requests: 89.2%. Mean calls per request: 6.7.",
+    "constraints": {
+      "Corpus": "SpecBridge",
+      "Coverage sample": "111 open or ambiguous requests."
+    },
+    "limitations": "Coverage is defined against the benchmark’s enumerated interpretations. The precision metric uses a separate clear or specific request subset."
+  },
+  {
+    "id": "gpt-6-sol-xu-specbridge-plain-ambrosia-s0748",
+    "title": "Produce SQL answers for ambiguous requests on AMBROSIA",
+    "niceVersion": "2.2.0",
+    "niceId": "S0748",
+    "variantId": "gpt-6-sol-xu-specbridge-plain",
+    "alignment": "direct",
+    "mappingRationale": "Generating queries for documented interpretations and validating them by execution directly exercises querying data.",
+    "studyId": "xu-specbridge-ambiguous-text-to-sql",
+    "citation": {
+      "locator": "Sections 4.1 and 7.1, Table 5, AMBROSIA columns"
+    },
+    "method": "Use the AMBROSIA single-call prompt for a main answer and supported alternatives.",
+    "criteria": "Check whether the executed SQL covers all valid interpretations. Separately measure precision on clear or specific requests and mean model calls per request.",
+    "outcome": "measured",
+    "result": "All interpretations returned: 18/90 open requests. Precision on clear or specific requests: 61.4%. Mean calls per request: 1.0.",
+    "constraints": {
+      "Corpus": "AMBROSIA",
+      "Coverage sample": "90 open or ambiguous requests."
+    },
+    "limitations": "Coverage is defined against the benchmark’s enumerated interpretations. The precision metric uses a separate clear or specific request subset."
+  },
+  {
+    "id": "gpt-6-sol-xu-specbridge-plain-specbridge-s0748",
+    "title": "Produce SQL answers for ambiguous requests on SpecBridge",
+    "niceVersion": "2.2.0",
+    "niceId": "S0748",
+    "variantId": "gpt-6-sol-xu-specbridge-plain",
+    "alignment": "direct",
+    "mappingRationale": "Generating queries for documented interpretations and validating them by execution directly exercises querying data.",
+    "studyId": "xu-specbridge-ambiguous-text-to-sql",
+    "citation": {
+      "locator": "Sections 4.1 and 7.1, Table 5, Request sets columns"
+    },
+    "method": "Use the AMBROSIA single-call prompt for a main answer and supported alternatives.",
+    "criteria": "Check whether the executed SQL covers all valid interpretations. Separately measure precision on clear or specific requests and mean model calls per request.",
+    "outcome": "measured",
+    "result": "All interpretations returned: 47/111 open requests. Precision on clear or specific requests: 83.3%. Mean calls per request: 1.0.",
+    "constraints": {
+      "Corpus": "SpecBridge",
+      "Coverage sample": "111 open or ambiguous requests."
+    },
+    "limitations": "Coverage is defined against the benchmark’s enumerated interpretations. The precision metric uses a separate clear or specific request subset."
+  },
+  {
+    "id": "gpt-6-sol-xu-specbridge-three-samples-ambrosia-s0748",
+    "title": "Produce SQL answers for ambiguous requests on AMBROSIA",
+    "niceVersion": "2.2.0",
+    "niceId": "S0748",
+    "variantId": "gpt-6-sol-xu-specbridge-three-samples",
+    "alignment": "direct",
+    "mappingRationale": "Generating queries for documented interpretations and validating them by execution directly exercises querying data.",
+    "studyId": "xu-specbridge-ambiguous-text-to-sql",
+    "citation": {
+      "locator": "Sections 4.1 and 7.1, Table 5, AMBROSIA columns"
+    },
+    "method": "Run three separate samples of the plain prompt.",
+    "criteria": "Check whether the executed SQL covers all valid interpretations. Separately measure precision on clear or specific requests and mean model calls per request.",
+    "outcome": "measured",
+    "result": "All interpretations returned: 24/90 open requests. Precision on clear or specific requests: 58.8%. Mean calls per request: 3.0.",
+    "constraints": {
+      "Corpus": "AMBROSIA",
+      "Coverage sample": "90 open or ambiguous requests."
+    },
+    "limitations": "Coverage is defined against the benchmark’s enumerated interpretations. The precision metric uses a separate clear or specific request subset."
+  },
+  {
+    "id": "gpt-6-sol-xu-specbridge-three-samples-specbridge-s0748",
+    "title": "Produce SQL answers for ambiguous requests on SpecBridge",
+    "niceVersion": "2.2.0",
+    "niceId": "S0748",
+    "variantId": "gpt-6-sol-xu-specbridge-three-samples",
+    "alignment": "direct",
+    "mappingRationale": "Generating queries for documented interpretations and validating them by execution directly exercises querying data.",
+    "studyId": "xu-specbridge-ambiguous-text-to-sql",
+    "citation": {
+      "locator": "Sections 4.1 and 7.1, Table 5, Request sets columns"
+    },
+    "method": "Run three separate samples of the plain prompt.",
+    "criteria": "Check whether the executed SQL covers all valid interpretations. Separately measure precision on clear or specific requests and mean model calls per request.",
+    "outcome": "measured",
+    "result": "All interpretations returned: 60/111 open requests. Precision on clear or specific requests: 82.6%. Mean calls per request: 3.0.",
+    "constraints": {
+      "Corpus": "SpecBridge",
+      "Coverage sample": "111 open or ambiguous requests."
+    },
+    "limitations": "Coverage is defined against the benchmark’s enumerated interpretations. The precision metric uses a separate clear or specific request subset."
+  },
+  {
+    "id": "gpt-6-sol-xu-specbridge-dtp-ambrosia-s0748",
+    "title": "Produce SQL answers for ambiguous requests on AMBROSIA",
+    "niceVersion": "2.2.0",
+    "niceId": "S0748",
+    "variantId": "gpt-6-sol-xu-specbridge-dtp",
+    "alignment": "direct",
+    "mappingRationale": "Generating queries for documented interpretations and validating them by execution directly exercises querying data.",
+    "studyId": "xu-specbridge-ambiguous-text-to-sql",
+    "citation": {
+      "locator": "Sections 4.1 and 7.1, Table 5, AMBROSIA columns"
+    },
+    "method": "List distinct interpretations and answer each one.",
+    "criteria": "Check whether the executed SQL covers all valid interpretations. Separately measure precision on clear or specific requests and mean model calls per request.",
+    "outcome": "measured",
+    "result": "All interpretations returned: 54/90 open requests. Precision on clear or specific requests: 43.7%. Mean calls per request: 6.7.",
+    "constraints": {
+      "Corpus": "AMBROSIA",
+      "Coverage sample": "90 open or ambiguous requests."
+    },
+    "limitations": "Coverage is defined against the benchmark’s enumerated interpretations. The precision metric uses a separate clear or specific request subset."
+  },
+  {
+    "id": "gpt-6-sol-xu-specbridge-dtp-specbridge-s0748",
+    "title": "Produce SQL answers for ambiguous requests on SpecBridge",
+    "niceVersion": "2.2.0",
+    "niceId": "S0748",
+    "variantId": "gpt-6-sol-xu-specbridge-dtp",
+    "alignment": "direct",
+    "mappingRationale": "Generating queries for documented interpretations and validating them by execution directly exercises querying data.",
+    "studyId": "xu-specbridge-ambiguous-text-to-sql",
+    "citation": {
+      "locator": "Sections 4.1 and 7.1, Table 5, Request sets columns"
+    },
+    "method": "List distinct interpretations and answer each one.",
+    "criteria": "Check whether the executed SQL covers all valid interpretations. Separately measure precision on clear or specific requests and mean model calls per request.",
+    "outcome": "measured",
+    "result": "All interpretations returned: 35/111 open requests. Precision on clear or specific requests: 67.3%. Mean calls per request: 5.3.",
+    "constraints": {
+      "Corpus": "SpecBridge",
+      "Coverage sample": "111 open or ambiguous requests."
+    },
+    "limitations": "Coverage is defined against the benchmark’s enumerated interpretations. The precision metric uses a separate clear or specific request subset."
+  },
+  {
+    "id": "gpt-6-sol-xu-specbridge-single-answer-ambrosia-s0748",
+    "title": "Produce SQL answers for ambiguous requests on AMBROSIA",
+    "niceVersion": "2.2.0",
+    "niceId": "S0748",
+    "variantId": "gpt-6-sol-xu-specbridge-single-answer",
+    "alignment": "direct",
+    "mappingRationale": "Generating queries for documented interpretations and validating them by execution directly exercises querying data.",
+    "studyId": "xu-specbridge-ambiguous-text-to-sql",
+    "citation": {
+      "locator": "Sections 4.1 and 7.1, Table 5, AMBROSIA columns"
+    },
+    "method": "Report the main SQL query from the plain condition and its interpretation.",
+    "criteria": "Check whether the executed SQL covers all valid interpretations. Separately measure precision on clear or specific requests and mean model calls per request.",
+    "outcome": "measured",
+    "result": "All interpretations returned: 8/90 open requests. Precision on clear or specific requests: 65.0%. Mean calls per request: 1.0.",
+    "constraints": {
+      "Corpus": "AMBROSIA",
+      "Coverage sample": "90 open or ambiguous requests."
+    },
+    "limitations": "Coverage is defined against the benchmark’s enumerated interpretations. The precision metric uses a separate clear or specific request subset."
+  },
+  {
+    "id": "gpt-6-sol-xu-specbridge-single-answer-specbridge-s0748",
+    "title": "Produce SQL answers for ambiguous requests on SpecBridge",
+    "niceVersion": "2.2.0",
+    "niceId": "S0748",
+    "variantId": "gpt-6-sol-xu-specbridge-single-answer",
+    "alignment": "direct",
+    "mappingRationale": "Generating queries for documented interpretations and validating them by execution directly exercises querying data.",
+    "studyId": "xu-specbridge-ambiguous-text-to-sql",
+    "citation": {
+      "locator": "Sections 4.1 and 7.1, Table 5, Request sets columns"
+    },
+    "method": "Report the main SQL query from the plain condition and its interpretation.",
+    "criteria": "Check whether the executed SQL covers all valid interpretations. Separately measure precision on clear or specific requests and mean model calls per request.",
+    "outcome": "measured",
+    "result": "All interpretations returned: 0/111 open requests. Precision on clear or specific requests: 82.9%. Mean calls per request: 1.0.",
+    "constraints": {
+      "Corpus": "SpecBridge",
+      "Coverage sample": "111 open or ambiguous requests."
+    },
+    "limitations": "Coverage is defined against the benchmark’s enumerated interpretations. The precision metric uses a separate clear or specific request subset."
+  },
+  {
+    "id": "gpt-6-sol-xu-specbridge-decide-answer-ambrosia-s0748",
+    "title": "Produce SQL answers for ambiguous requests on AMBROSIA",
+    "niceVersion": "2.2.0",
+    "niceId": "S0748",
+    "variantId": "gpt-6-sol-xu-specbridge-decide-answer",
+    "alignment": "direct",
+    "mappingRationale": "Generating queries for documented interpretations and validating them by execution directly exercises querying data.",
+    "studyId": "xu-specbridge-ambiguous-text-to-sql",
+    "citation": {
+      "locator": "Sections 4.1 and 7.1, Table 5, AMBROSIA columns"
+    },
+    "method": "Detect an open choice and use a separate generation call for each identified interpretation.",
+    "criteria": "Check whether the executed SQL covers all valid interpretations. Separately measure precision on clear or specific requests and mean model calls per request.",
+    "outcome": "measured",
+    "result": "All interpretations returned: 37/90 open requests. Precision on clear or specific requests: 66.7%. Mean calls per request: 2.6.",
+    "constraints": {
+      "Corpus": "AMBROSIA",
+      "Coverage sample": "90 open or ambiguous requests."
+    },
+    "limitations": "Coverage is defined against the benchmark’s enumerated interpretations. The precision metric uses a separate clear or specific request subset."
+  },
+  {
+    "id": "gpt-6-sol-xu-specbridge-decide-answer-specbridge-s0748",
+    "title": "Produce SQL answers for ambiguous requests on SpecBridge",
+    "niceVersion": "2.2.0",
+    "niceId": "S0748",
+    "variantId": "gpt-6-sol-xu-specbridge-decide-answer",
+    "alignment": "direct",
+    "mappingRationale": "Generating queries for documented interpretations and validating them by execution directly exercises querying data.",
+    "studyId": "xu-specbridge-ambiguous-text-to-sql",
+    "citation": {
+      "locator": "Sections 4.1 and 7.1, Table 5, Request sets columns"
+    },
+    "method": "Detect an open choice and use a separate generation call for each identified interpretation.",
+    "criteria": "Check whether the executed SQL covers all valid interpretations. Separately measure precision on clear or specific requests and mean model calls per request.",
+    "outcome": "measured",
+    "result": "All interpretations returned: 62/111 open requests. Precision on clear or specific requests: 93.7%. Mean calls per request: 2.5.",
+    "constraints": {
+      "Corpus": "SpecBridge",
+      "Coverage sample": "111 open or ambiguous requests."
+    },
+    "limitations": "Coverage is defined against the benchmark’s enumerated interpretations. The precision metric uses a separate clear or specific request subset."
+  },
+  {
+    "id": "gpt-6-sol-xu-specbridge-decide-search-ambrosia-s0748",
+    "title": "Produce SQL answers for ambiguous requests on AMBROSIA",
+    "niceVersion": "2.2.0",
+    "niceId": "S0748",
+    "variantId": "gpt-6-sol-xu-specbridge-decide-search",
+    "alignment": "direct",
+    "mappingRationale": "Generating queries for documented interpretations and validating them by execution directly exercises querying data.",
+    "studyId": "xu-specbridge-ambiguous-text-to-sql",
+    "citation": {
+      "locator": "Sections 4.1 and 7.1, Table 5, AMBROSIA columns"
+    },
+    "method": "Detect an open choice, list interpretations, and search for additional supported alternatives.",
+    "criteria": "Check whether the executed SQL covers all valid interpretations. Separately measure precision on clear or specific requests and mean model calls per request.",
+    "outcome": "measured",
+    "result": "All interpretations returned: 45/90 open requests. Precision on clear or specific requests: 65.4%. Mean calls per request: 6.0.",
+    "constraints": {
+      "Corpus": "AMBROSIA",
+      "Coverage sample": "90 open or ambiguous requests."
+    },
+    "limitations": "Coverage is defined against the benchmark’s enumerated interpretations. The precision metric uses a separate clear or specific request subset."
+  },
+  {
+    "id": "gpt-6-sol-xu-specbridge-decide-search-specbridge-s0748",
+    "title": "Produce SQL answers for ambiguous requests on SpecBridge",
+    "niceVersion": "2.2.0",
+    "niceId": "S0748",
+    "variantId": "gpt-6-sol-xu-specbridge-decide-search",
+    "alignment": "direct",
+    "mappingRationale": "Generating queries for documented interpretations and validating them by execution directly exercises querying data.",
+    "studyId": "xu-specbridge-ambiguous-text-to-sql",
+    "citation": {
+      "locator": "Sections 4.1 and 7.1, Table 5, Request sets columns"
+    },
+    "method": "Detect an open choice, list interpretations, and search for additional supported alternatives.",
+    "criteria": "Check whether the executed SQL covers all valid interpretations. Separately measure precision on clear or specific requests and mean model calls per request.",
+    "outcome": "measured",
+    "result": "All interpretations returned: 68/111 open requests. Precision on clear or specific requests: 91.5%. Mean calls per request: 5.3.",
+    "constraints": {
+      "Corpus": "SpecBridge",
+      "Coverage sample": "111 open or ambiguous requests."
+    },
+    "limitations": "Coverage is defined against the benchmark’s enumerated interpretations. The precision metric uses a separate clear or specific request subset."
   }
 ]
