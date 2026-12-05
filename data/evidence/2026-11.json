@@ -56369,5 +56369,27 @@
       "Configuration": "Benchmark context limit 200k. Exact model snapshots and weight precision undisclosed."
     },
     "limitations": "A high parse rate does not indicate factual cell accuracy. This evaluation uses LLM-assisted semantic matching and only a selected set of document types."
+  },
+  {
+    "id": "landingai-ade-kropp-longarray-extract-t2019",
+    "title": "Extracting long structured arrays from PDFs with LandingAI",
+    "niceVersion": "2.2.0",
+    "niceId": "T2019",
+    "variantId": "landingai-ade-kropp-landingai-longarray-extract",
+    "alignment": "direct",
+    "mappingRationale": "Transforming a PDF's repeated records into a schema-conforming array directly exercises processing data into a readable, machine-usable format.",
+    "studyId": "kropp-landingai-longarray-extract",
+    "citation": {
+      "locator": "LandingAI's result and its document-category and row-count tables; Where our misses came from"
+    },
+    "method": "LandingAI ran Parse with DPT-3 Pro, then Extract with the benchmark schemas through standard-tier asynchronous jobs.",
+    "criteria": "Rows are aligned with the answer key. The scorer compares fields, then averages each document's accuracy equally. Failures and timeouts count as zero.",
+    "outcome": "measured",
+    "result": "Mean per-document accuracy was 99.04%. All 45 PDFs produced scoreable results. The system returned 29,331 rows against 29,328 expected. Mean latency was 457 seconds per document.",
+    "constraints": {
+      "Dataset": "45 synthetic PDFs, with 25 financial statements, 12 adverse-event listings, and 8 legal pleadings.",
+      "Model": "Parser model DPT-3 Pro. The Extract component's underlying revision is undisclosed."
+    },
+    "limitations": "The vendor reports its own results on a public synthetic test. The published alternate score of 99.26% treats three answer-key format differences as correct."
   }
 ]
