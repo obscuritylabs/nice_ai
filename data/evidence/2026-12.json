@@ -39140,5 +39140,1347 @@
       "Configuration": "One rollout per task with a 150-step budget; the reported score averages three judging passes. Supervised fine-tuning used 1,669 training rows and the step-152 checkpoint."
     },
     "limitations": "The experiment uses public browser tasks, with changing site content and model-assisted process judgments. The aggregate measures several skills and is not a retrieval-only accuracy metric."
+  },
+  {
+    "id": "qwen3-embedding-4b-vamvas-sensidiff-diffalign-dsd-s0403",
+    "title": "Identifying differences between versions of a text (DSD English–English)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "qwen3-embedding-4b-vamvas-sensidiff-diffalign",
+    "alignment": "partial",
+    "mappingRationale": "Comparing paired texts for semantic discrepancies covers the consistency-checking part of data validation. Inconsistent spans can reflect legitimate content differences.",
+    "studyId": "vamvas-sensidiff",
+    "citation": {
+      "locator": "Table 1, en–en, Qwen3-Embedding-4B (diffalign); Section 3"
+    },
+    "method": "DiffAlign uses the embedding model to align text and score dissimilar spans.",
+    "criteria": "Predicted spans are matched to reference spans and unigram F1 is averaged over sentences. The study supplies bootstrap confidence intervals.",
+    "outcome": "measured",
+    "result": "Span unigram F1 was 51.9 on the paper's 100-point reporting scale. The reported confidence interval half-width was 6.6 points.",
+    "constraints": {
+      "Configuration": "Qwen3-Embedding-4B",
+      "Dataset": "DSD English–English"
+    },
+    "limitations": "The evaluation covers semantic difference detection on the named datasets. It does not establish the factual accuracy of either version. Cross-lingual X-DSD uses machine-translated contexts and keeps span labels on the English side."
+  },
+  {
+    "id": "qwen3-embedding-4b-vamvas-sensidiff-diffalign-xdsd-s0403",
+    "title": "Identifying differences between versions of a text (cross-lingual X-DSD)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "qwen3-embedding-4b-vamvas-sensidiff-diffalign",
+    "alignment": "partial",
+    "mappingRationale": "Comparing paired texts for semantic discrepancies covers the consistency-checking part of data validation. Inconsistent spans can reflect legitimate content differences.",
+    "studyId": "vamvas-sensidiff",
+    "citation": {
+      "locator": "Table 1, cross-lingual Mean, Qwen3-Embedding-4B (diffalign); Section 3"
+    },
+    "method": "DiffAlign uses the embedding model to align text and score dissimilar spans.",
+    "criteria": "Predicted spans are matched to reference spans and unigram F1 is averaged over sentences. The mean excludes monolingual pairs. The study supplies bootstrap confidence intervals.",
+    "outcome": "measured",
+    "result": "Span unigram F1 was 48.5 on the paper's 100-point reporting scale. The reported confidence interval half-width was 4.0 points.",
+    "constraints": {
+      "Configuration": "Qwen3-Embedding-4B",
+      "Dataset": "cross-lingual X-DSD"
+    },
+    "limitations": "The evaluation covers semantic difference detection on the named datasets. It does not establish the factual accuracy of either version. Cross-lingual X-DSD uses machine-translated contexts and keeps span labels on the English side."
+  },
+  {
+    "id": "qwen3-embedding-4b-vamvas-sensidiff-diffalign-swissgov-s0403",
+    "title": "Identifying differences between versions of a text (SwissGov-RSD)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "qwen3-embedding-4b-vamvas-sensidiff-diffalign",
+    "alignment": "partial",
+    "mappingRationale": "Comparing paired texts for semantic discrepancies covers the consistency-checking part of data validation. Inconsistent spans can reflect legitimate content differences.",
+    "studyId": "vamvas-sensidiff",
+    "citation": {
+      "locator": "Table 2, Mean, Qwen3-Embedding-4B (diffalign); Section 3"
+    },
+    "method": "DiffAlign uses the embedding model to align text and score dissimilar spans.",
+    "criteria": "Spearman rank correlation compares token-wise difference scores with human judgments over English–German, English–French, and English–Italian document pairs. The study supplies bootstrap confidence intervals.",
+    "outcome": "measured",
+    "result": "Token-level Spearman correlation score was 30.0 on the paper's 100-point reporting scale. The reported confidence interval half-width was 0.5 points.",
+    "constraints": {
+      "Configuration": "Qwen3-Embedding-4B",
+      "Dataset": "SwissGov-RSD"
+    },
+    "limitations": "The evaluation covers semantic difference detection on the named datasets. It does not establish the factual accuracy of either version. Cross-lingual X-DSD uses machine-translated contexts and keeps span labels on the English side."
+  },
+  {
+    "id": "gemma-4-31b-vamvas-sensidiff-minimal-dsd-s0403",
+    "title": "Identifying differences between versions of a text (DSD English–English)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "gemma-4-31b-vamvas-sensidiff-minimal",
+    "alignment": "partial",
+    "mappingRationale": "Comparing paired texts for semantic discrepancies covers the consistency-checking part of data validation. Inconsistent spans can reflect legitimate content differences.",
+    "studyId": "vamvas-sensidiff",
+    "citation": {
+      "locator": "Table 1, en–en, Gemma 4 31B IT (minimal); Section 3"
+    },
+    "method": "The model compares both texts and marks the spans that carry semantic differences.",
+    "criteria": "Predicted spans are matched to reference spans and unigram F1 is averaged over sentences. The study supplies bootstrap confidence intervals.",
+    "outcome": "measured",
+    "result": "Span unigram F1 was 78.0 on the paper's 100-point reporting scale. The reported confidence interval half-width was 4.4 points.",
+    "constraints": {
+      "Configuration": "Gemma 4 31B IT, minimal reasoning setting.",
+      "Dataset": "DSD English–English"
+    },
+    "limitations": "The evaluation covers semantic difference detection on the named datasets. It does not establish the factual accuracy of either version. Cross-lingual X-DSD uses machine-translated contexts and keeps span labels on the English side."
+  },
+  {
+    "id": "gemma-4-31b-vamvas-sensidiff-minimal-xdsd-s0403",
+    "title": "Identifying differences between versions of a text (cross-lingual X-DSD)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "gemma-4-31b-vamvas-sensidiff-minimal",
+    "alignment": "partial",
+    "mappingRationale": "Comparing paired texts for semantic discrepancies covers the consistency-checking part of data validation. Inconsistent spans can reflect legitimate content differences.",
+    "studyId": "vamvas-sensidiff",
+    "citation": {
+      "locator": "Table 1, cross-lingual Mean, Gemma 4 31B IT (minimal); Section 3"
+    },
+    "method": "The model compares both texts and marks the spans that carry semantic differences.",
+    "criteria": "Predicted spans are matched to reference spans and unigram F1 is averaged over sentences. The mean excludes monolingual pairs. The study supplies bootstrap confidence intervals.",
+    "outcome": "measured",
+    "result": "Span unigram F1 was 76.0 on the paper's 100-point reporting scale. The reported confidence interval half-width was 2.7 points.",
+    "constraints": {
+      "Configuration": "Gemma 4 31B IT, minimal reasoning setting.",
+      "Dataset": "cross-lingual X-DSD"
+    },
+    "limitations": "The evaluation covers semantic difference detection on the named datasets. It does not establish the factual accuracy of either version. Cross-lingual X-DSD uses machine-translated contexts and keeps span labels on the English side."
+  },
+  {
+    "id": "gemma-4-31b-vamvas-sensidiff-minimal-swissgov-s0403",
+    "title": "Identifying differences between versions of a text (SwissGov-RSD)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "gemma-4-31b-vamvas-sensidiff-minimal",
+    "alignment": "partial",
+    "mappingRationale": "Comparing paired texts for semantic discrepancies covers the consistency-checking part of data validation. Inconsistent spans can reflect legitimate content differences.",
+    "studyId": "vamvas-sensidiff",
+    "citation": {
+      "locator": "Table 2, Mean, Gemma 4 31B IT (minimal); Section 3"
+    },
+    "method": "The model compares both texts and marks the spans that carry semantic differences.",
+    "criteria": "Spearman rank correlation compares token-wise difference scores with human judgments over English–German, English–French, and English–Italian document pairs. The study supplies bootstrap confidence intervals.",
+    "outcome": "measured",
+    "result": "Token-level Spearman correlation score was 36.6 on the paper's 100-point reporting scale. The reported confidence interval half-width was 0.8 points.",
+    "constraints": {
+      "Configuration": "Gemma 4 31B IT, minimal reasoning setting.",
+      "Dataset": "SwissGov-RSD"
+    },
+    "limitations": "The evaluation covers semantic difference detection on the named datasets. It does not establish the factual accuracy of either version. Cross-lingual X-DSD uses machine-translated contexts and keeps span labels on the English side."
+  },
+  {
+    "id": "deepseek-v4-flash-vamvas-sensidiff-high-dsd-s0403",
+    "title": "Identifying differences between versions of a text (DSD English–English)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "deepseek-v4-flash-vamvas-sensidiff-high",
+    "alignment": "partial",
+    "mappingRationale": "Comparing paired texts for semantic discrepancies covers the consistency-checking part of data validation. Inconsistent spans can reflect legitimate content differences.",
+    "studyId": "vamvas-sensidiff",
+    "citation": {
+      "locator": "Table 1, en–en, DeepSeek V4 Flash (high); Section 3"
+    },
+    "method": "The model compares both texts and marks the spans that carry semantic differences.",
+    "criteria": "Predicted spans are matched to reference spans and unigram F1 is averaged over sentences. The study supplies bootstrap confidence intervals.",
+    "outcome": "measured",
+    "result": "Span unigram F1 was 72.5 on the paper's 100-point reporting scale. The reported confidence interval half-width was 4.7 points.",
+    "constraints": {
+      "Configuration": "DeepSeek V4 Flash, high reasoning setting.",
+      "Dataset": "DSD English–English"
+    },
+    "limitations": "The evaluation covers semantic difference detection on the named datasets. It does not establish the factual accuracy of either version. Cross-lingual X-DSD uses machine-translated contexts and keeps span labels on the English side."
+  },
+  {
+    "id": "deepseek-v4-flash-vamvas-sensidiff-high-xdsd-s0403",
+    "title": "Identifying differences between versions of a text (cross-lingual X-DSD)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "deepseek-v4-flash-vamvas-sensidiff-high",
+    "alignment": "partial",
+    "mappingRationale": "Comparing paired texts for semantic discrepancies covers the consistency-checking part of data validation. Inconsistent spans can reflect legitimate content differences.",
+    "studyId": "vamvas-sensidiff",
+    "citation": {
+      "locator": "Table 1, cross-lingual Mean, DeepSeek V4 Flash (high); Section 3"
+    },
+    "method": "The model compares both texts and marks the spans that carry semantic differences.",
+    "criteria": "Predicted spans are matched to reference spans and unigram F1 is averaged over sentences. The mean excludes monolingual pairs. The study supplies bootstrap confidence intervals.",
+    "outcome": "measured",
+    "result": "Span unigram F1 was 69.5 on the paper's 100-point reporting scale. The reported confidence interval half-width was 2.8 points.",
+    "constraints": {
+      "Configuration": "DeepSeek V4 Flash, high reasoning setting.",
+      "Dataset": "cross-lingual X-DSD"
+    },
+    "limitations": "The evaluation covers semantic difference detection on the named datasets. It does not establish the factual accuracy of either version. Cross-lingual X-DSD uses machine-translated contexts and keeps span labels on the English side."
+  },
+  {
+    "id": "deepseek-v4-flash-vamvas-sensidiff-high-swissgov-s0403",
+    "title": "Identifying differences between versions of a text (SwissGov-RSD)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "deepseek-v4-flash-vamvas-sensidiff-high",
+    "alignment": "partial",
+    "mappingRationale": "Comparing paired texts for semantic discrepancies covers the consistency-checking part of data validation. Inconsistent spans can reflect legitimate content differences.",
+    "studyId": "vamvas-sensidiff",
+    "citation": {
+      "locator": "Table 2, Mean, DeepSeek V4 Flash (high); Section 3"
+    },
+    "method": "The model compares both texts and marks the spans that carry semantic differences.",
+    "criteria": "Spearman rank correlation compares token-wise difference scores with human judgments over English–German, English–French, and English–Italian document pairs. The study supplies bootstrap confidence intervals.",
+    "outcome": "measured",
+    "result": "Token-level Spearman correlation score was 44.9 on the paper's 100-point reporting scale. The reported confidence interval half-width was 0.8 points.",
+    "constraints": {
+      "Configuration": "DeepSeek V4 Flash, high reasoning setting.",
+      "Dataset": "SwissGov-RSD"
+    },
+    "limitations": "The evaluation covers semantic difference detection on the named datasets. It does not establish the factual accuracy of either version. Cross-lingual X-DSD uses machine-translated contexts and keeps span labels on the English side."
+  },
+  {
+    "id": "gemini-3-6-flash-vamvas-sensidiff-minimal-dsd-s0403",
+    "title": "Identifying differences between versions of a text (DSD English–English)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "gemini-3-6-flash-vamvas-sensidiff-minimal",
+    "alignment": "partial",
+    "mappingRationale": "Comparing paired texts for semantic discrepancies covers the consistency-checking part of data validation. Inconsistent spans can reflect legitimate content differences.",
+    "studyId": "vamvas-sensidiff",
+    "citation": {
+      "locator": "Table 1, en–en, Gemini 3.6 Flash (minimal); Section 3"
+    },
+    "method": "The model compares both texts and marks the spans that carry semantic differences.",
+    "criteria": "Predicted spans are matched to reference spans and unigram F1 is averaged over sentences. The study supplies bootstrap confidence intervals.",
+    "outcome": "measured",
+    "result": "Span unigram F1 was 73.5 on the paper's 100-point reporting scale. The reported confidence interval half-width was 4.8 points.",
+    "constraints": {
+      "Configuration": "Gemini 3.6 Flash, minimal reasoning setting.",
+      "Dataset": "DSD English–English"
+    },
+    "limitations": "The evaluation covers semantic difference detection on the named datasets. It does not establish the factual accuracy of either version. Cross-lingual X-DSD uses machine-translated contexts and keeps span labels on the English side."
+  },
+  {
+    "id": "gemini-3-6-flash-vamvas-sensidiff-minimal-xdsd-s0403",
+    "title": "Identifying differences between versions of a text (cross-lingual X-DSD)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "gemini-3-6-flash-vamvas-sensidiff-minimal",
+    "alignment": "partial",
+    "mappingRationale": "Comparing paired texts for semantic discrepancies covers the consistency-checking part of data validation. Inconsistent spans can reflect legitimate content differences.",
+    "studyId": "vamvas-sensidiff",
+    "citation": {
+      "locator": "Table 1, cross-lingual Mean, Gemini 3.6 Flash (minimal); Section 3"
+    },
+    "method": "The model compares both texts and marks the spans that carry semantic differences.",
+    "criteria": "Predicted spans are matched to reference spans and unigram F1 is averaged over sentences. The mean excludes monolingual pairs. The study supplies bootstrap confidence intervals.",
+    "outcome": "measured",
+    "result": "Span unigram F1 was 71.8 on the paper's 100-point reporting scale. The reported confidence interval half-width was 2.8 points.",
+    "constraints": {
+      "Configuration": "Gemini 3.6 Flash, minimal reasoning setting.",
+      "Dataset": "cross-lingual X-DSD"
+    },
+    "limitations": "The evaluation covers semantic difference detection on the named datasets. It does not establish the factual accuracy of either version. Cross-lingual X-DSD uses machine-translated contexts and keeps span labels on the English side."
+  },
+  {
+    "id": "gemini-3-6-flash-vamvas-sensidiff-minimal-swissgov-s0403",
+    "title": "Identifying differences between versions of a text (SwissGov-RSD)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "gemini-3-6-flash-vamvas-sensidiff-minimal",
+    "alignment": "partial",
+    "mappingRationale": "Comparing paired texts for semantic discrepancies covers the consistency-checking part of data validation. Inconsistent spans can reflect legitimate content differences.",
+    "studyId": "vamvas-sensidiff",
+    "citation": {
+      "locator": "Table 2, Mean, Gemini 3.6 Flash (minimal); Section 3"
+    },
+    "method": "The model compares both texts and marks the spans that carry semantic differences.",
+    "criteria": "Spearman rank correlation compares token-wise difference scores with human judgments over English–German, English–French, and English–Italian document pairs. The study supplies bootstrap confidence intervals.",
+    "outcome": "measured",
+    "result": "Token-level Spearman correlation score was 39.3 on the paper's 100-point reporting scale. The reported confidence interval half-width was 0.7 points.",
+    "constraints": {
+      "Configuration": "Gemini 3.6 Flash, minimal reasoning setting.",
+      "Dataset": "SwissGov-RSD"
+    },
+    "limitations": "The evaluation covers semantic difference detection on the named datasets. It does not establish the factual accuracy of either version. Cross-lingual X-DSD uses machine-translated contexts and keeps span labels on the English side."
+  },
+  {
+    "id": "gemini-3-6-flash-vamvas-sensidiff-high-dsd-s0403",
+    "title": "Identifying differences between versions of a text (DSD English–English)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "gemini-3-6-flash-vamvas-sensidiff-high",
+    "alignment": "partial",
+    "mappingRationale": "Comparing paired texts for semantic discrepancies covers the consistency-checking part of data validation. Inconsistent spans can reflect legitimate content differences.",
+    "studyId": "vamvas-sensidiff",
+    "citation": {
+      "locator": "Table 1, en–en, Gemini 3.6 Flash (high); Section 3"
+    },
+    "method": "The model compares both texts and marks the spans that carry semantic differences.",
+    "criteria": "Predicted spans are matched to reference spans and unigram F1 is averaged over sentences. The study supplies bootstrap confidence intervals.",
+    "outcome": "measured",
+    "result": "Span unigram F1 was 71.6 on the paper's 100-point reporting scale. The reported confidence interval half-width was 4.7 points.",
+    "constraints": {
+      "Configuration": "Gemini 3.6 Flash, high reasoning setting.",
+      "Dataset": "DSD English–English"
+    },
+    "limitations": "The evaluation covers semantic difference detection on the named datasets. It does not establish the factual accuracy of either version. Cross-lingual X-DSD uses machine-translated contexts and keeps span labels on the English side."
+  },
+  {
+    "id": "gemini-3-6-flash-vamvas-sensidiff-high-xdsd-s0403",
+    "title": "Identifying differences between versions of a text (cross-lingual X-DSD)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "gemini-3-6-flash-vamvas-sensidiff-high",
+    "alignment": "partial",
+    "mappingRationale": "Comparing paired texts for semantic discrepancies covers the consistency-checking part of data validation. Inconsistent spans can reflect legitimate content differences.",
+    "studyId": "vamvas-sensidiff",
+    "citation": {
+      "locator": "Table 1, cross-lingual Mean, Gemini 3.6 Flash (high); Section 3"
+    },
+    "method": "The model compares both texts and marks the spans that carry semantic differences.",
+    "criteria": "Predicted spans are matched to reference spans and unigram F1 is averaged over sentences. The mean excludes monolingual pairs. The study supplies bootstrap confidence intervals.",
+    "outcome": "measured",
+    "result": "Span unigram F1 was 70.9 on the paper's 100-point reporting scale. The reported confidence interval half-width was 3.1 points.",
+    "constraints": {
+      "Configuration": "Gemini 3.6 Flash, high reasoning setting.",
+      "Dataset": "cross-lingual X-DSD"
+    },
+    "limitations": "The evaluation covers semantic difference detection on the named datasets. It does not establish the factual accuracy of either version. Cross-lingual X-DSD uses machine-translated contexts and keeps span labels on the English side."
+  },
+  {
+    "id": "gemini-3-6-flash-vamvas-sensidiff-high-swissgov-s0403",
+    "title": "Identifying differences between versions of a text (SwissGov-RSD)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "gemini-3-6-flash-vamvas-sensidiff-high",
+    "alignment": "partial",
+    "mappingRationale": "Comparing paired texts for semantic discrepancies covers the consistency-checking part of data validation. Inconsistent spans can reflect legitimate content differences.",
+    "studyId": "vamvas-sensidiff",
+    "citation": {
+      "locator": "Table 2, Mean, Gemini 3.6 Flash (high); Section 3"
+    },
+    "method": "The model compares both texts and marks the spans that carry semantic differences.",
+    "criteria": "Spearman rank correlation compares token-wise difference scores with human judgments over English–German, English–French, and English–Italian document pairs. The study supplies bootstrap confidence intervals.",
+    "outcome": "measured",
+    "result": "Token-level Spearman correlation score was 46.8 on the paper's 100-point reporting scale. The reported confidence interval half-width was 0.8 points.",
+    "constraints": {
+      "Configuration": "Gemini 3.6 Flash, high reasoning setting.",
+      "Dataset": "SwissGov-RSD"
+    },
+    "limitations": "The evaluation covers semantic difference detection on the named datasets. It does not establish the factual accuracy of either version. Cross-lingual X-DSD uses machine-translated contexts and keeps span labels on the English side."
+  },
+  {
+    "id": "gpt-5-6-terra-vamvas-sensidiff-no-reasoning-dsd-s0403",
+    "title": "Identifying differences between versions of a text (DSD English–English)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "gpt-5-6-terra-vamvas-sensidiff-no-reasoning",
+    "alignment": "partial",
+    "mappingRationale": "Comparing paired texts for semantic discrepancies covers the consistency-checking part of data validation. Inconsistent spans can reflect legitimate content differences.",
+    "studyId": "vamvas-sensidiff",
+    "citation": {
+      "locator": "Table 1, en–en, GPT 5.6 Terra (no-reasoning); Section 3"
+    },
+    "method": "The model compares both texts and marks the spans that carry semantic differences.",
+    "criteria": "Predicted spans are matched to reference spans and unigram F1 is averaged over sentences. The study supplies bootstrap confidence intervals.",
+    "outcome": "measured",
+    "result": "Span unigram F1 was 75.0 on the paper's 100-point reporting scale. The reported confidence interval half-width was 4.2 points.",
+    "constraints": {
+      "Configuration": "GPT 5.6 Terra, reasoning disabled.",
+      "Dataset": "DSD English–English"
+    },
+    "limitations": "The evaluation covers semantic difference detection on the named datasets. It does not establish the factual accuracy of either version. Cross-lingual X-DSD uses machine-translated contexts and keeps span labels on the English side."
+  },
+  {
+    "id": "gpt-5-6-terra-vamvas-sensidiff-no-reasoning-xdsd-s0403",
+    "title": "Identifying differences between versions of a text (cross-lingual X-DSD)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "gpt-5-6-terra-vamvas-sensidiff-no-reasoning",
+    "alignment": "partial",
+    "mappingRationale": "Comparing paired texts for semantic discrepancies covers the consistency-checking part of data validation. Inconsistent spans can reflect legitimate content differences.",
+    "studyId": "vamvas-sensidiff",
+    "citation": {
+      "locator": "Table 1, cross-lingual Mean, GPT 5.6 Terra (no-reasoning); Section 3"
+    },
+    "method": "The model compares both texts and marks the spans that carry semantic differences.",
+    "criteria": "Predicted spans are matched to reference spans and unigram F1 is averaged over sentences. The mean excludes monolingual pairs. The study supplies bootstrap confidence intervals.",
+    "outcome": "measured",
+    "result": "Span unigram F1 was 77.2 on the paper's 100-point reporting scale. The reported confidence interval half-width was 2.7 points.",
+    "constraints": {
+      "Configuration": "GPT 5.6 Terra, reasoning disabled.",
+      "Dataset": "cross-lingual X-DSD"
+    },
+    "limitations": "The evaluation covers semantic difference detection on the named datasets. It does not establish the factual accuracy of either version. Cross-lingual X-DSD uses machine-translated contexts and keeps span labels on the English side."
+  },
+  {
+    "id": "gpt-5-6-terra-vamvas-sensidiff-no-reasoning-swissgov-s0403",
+    "title": "Identifying differences between versions of a text (SwissGov-RSD)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "gpt-5-6-terra-vamvas-sensidiff-no-reasoning",
+    "alignment": "partial",
+    "mappingRationale": "Comparing paired texts for semantic discrepancies covers the consistency-checking part of data validation. Inconsistent spans can reflect legitimate content differences.",
+    "studyId": "vamvas-sensidiff",
+    "citation": {
+      "locator": "Table 2, Mean, GPT 5.6 Terra (no-reasoning); Section 3"
+    },
+    "method": "The model compares both texts and marks the spans that carry semantic differences.",
+    "criteria": "Spearman rank correlation compares token-wise difference scores with human judgments over English–German, English–French, and English–Italian document pairs. The study supplies bootstrap confidence intervals.",
+    "outcome": "measured",
+    "result": "Token-level Spearman correlation score was 39.6 on the paper's 100-point reporting scale. The reported confidence interval half-width was 0.8 points.",
+    "constraints": {
+      "Configuration": "GPT 5.6 Terra, reasoning disabled.",
+      "Dataset": "SwissGov-RSD"
+    },
+    "limitations": "The evaluation covers semantic difference detection on the named datasets. It does not establish the factual accuracy of either version. Cross-lingual X-DSD uses machine-translated contexts and keeps span labels on the English side."
+  },
+  {
+    "id": "gpt-5-6-terra-vamvas-sensidiff-high-dsd-s0403",
+    "title": "Identifying differences between versions of a text (DSD English–English)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "gpt-5-6-terra-vamvas-sensidiff-high",
+    "alignment": "partial",
+    "mappingRationale": "Comparing paired texts for semantic discrepancies covers the consistency-checking part of data validation. Inconsistent spans can reflect legitimate content differences.",
+    "studyId": "vamvas-sensidiff",
+    "citation": {
+      "locator": "Table 1, en–en, GPT 5.6 Terra (high); Section 3"
+    },
+    "method": "The model compares both texts and marks the spans that carry semantic differences.",
+    "criteria": "Predicted spans are matched to reference spans and unigram F1 is averaged over sentences. The study supplies bootstrap confidence intervals.",
+    "outcome": "measured",
+    "result": "Span unigram F1 was 75.6 on the paper's 100-point reporting scale. The reported confidence interval half-width was 4.4 points.",
+    "constraints": {
+      "Configuration": "GPT 5.6 Terra, high reasoning setting.",
+      "Dataset": "DSD English–English"
+    },
+    "limitations": "The evaluation covers semantic difference detection on the named datasets. It does not establish the factual accuracy of either version. Cross-lingual X-DSD uses machine-translated contexts and keeps span labels on the English side."
+  },
+  {
+    "id": "gpt-5-6-terra-vamvas-sensidiff-high-xdsd-s0403",
+    "title": "Identifying differences between versions of a text (cross-lingual X-DSD)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "gpt-5-6-terra-vamvas-sensidiff-high",
+    "alignment": "partial",
+    "mappingRationale": "Comparing paired texts for semantic discrepancies covers the consistency-checking part of data validation. Inconsistent spans can reflect legitimate content differences.",
+    "studyId": "vamvas-sensidiff",
+    "citation": {
+      "locator": "Table 1, cross-lingual Mean, GPT 5.6 Terra (high); Section 3"
+    },
+    "method": "The model compares both texts and marks the spans that carry semantic differences.",
+    "criteria": "Predicted spans are matched to reference spans and unigram F1 is averaged over sentences. The mean excludes monolingual pairs. The study supplies bootstrap confidence intervals.",
+    "outcome": "measured",
+    "result": "Span unigram F1 was 74.0 on the paper's 100-point reporting scale. The reported confidence interval half-width was 2.6 points.",
+    "constraints": {
+      "Configuration": "GPT 5.6 Terra, high reasoning setting.",
+      "Dataset": "cross-lingual X-DSD"
+    },
+    "limitations": "The evaluation covers semantic difference detection on the named datasets. It does not establish the factual accuracy of either version. Cross-lingual X-DSD uses machine-translated contexts and keeps span labels on the English side."
+  },
+  {
+    "id": "gpt-5-6-terra-vamvas-sensidiff-high-swissgov-s0403",
+    "title": "Identifying differences between versions of a text (SwissGov-RSD)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "gpt-5-6-terra-vamvas-sensidiff-high",
+    "alignment": "partial",
+    "mappingRationale": "Comparing paired texts for semantic discrepancies covers the consistency-checking part of data validation. Inconsistent spans can reflect legitimate content differences.",
+    "studyId": "vamvas-sensidiff",
+    "citation": {
+      "locator": "Table 2, Mean, GPT 5.6 Terra (high); Section 3"
+    },
+    "method": "The model compares both texts and marks the spans that carry semantic differences.",
+    "criteria": "Spearman rank correlation compares token-wise difference scores with human judgments over English–German, English–French, and English–Italian document pairs. The study supplies bootstrap confidence intervals.",
+    "outcome": "measured",
+    "result": "Token-level Spearman correlation score was 44.9 on the paper's 100-point reporting scale. The reported confidence interval half-width was 0.8 points.",
+    "constraints": {
+      "Configuration": "GPT 5.6 Terra, high reasoning setting.",
+      "Dataset": "SwissGov-RSD"
+    },
+    "limitations": "The evaluation covers semantic difference detection on the named datasets. It does not establish the factual accuracy of either version. Cross-lingual X-DSD uses machine-translated contexts and keeps span labels on the English side."
+  },
+  {
+    "id": "xlm-roberta-base-vamvas-sensidiff-finetuned-dsd-s0403",
+    "title": "Identifying differences between versions of a text (DSD English–English)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "xlm-roberta-base-vamvas-sensidiff-finetuned-dsd-xdsd",
+    "alignment": "partial",
+    "mappingRationale": "Comparing paired texts for semantic discrepancies covers the consistency-checking part of data validation. Inconsistent spans can reflect legitimate content differences.",
+    "studyId": "vamvas-sensidiff",
+    "citation": {
+      "locator": "Table 1, en–en, XLM-R-base (finetuned); Section 3"
+    },
+    "method": "The encoder predicts token-level differences after fine-tuning on in-domain labeled pairs.",
+    "criteria": "Predicted spans are matched to reference spans and unigram F1 is averaged over sentences. The study supplies bootstrap confidence intervals.",
+    "outcome": "measured",
+    "result": "Span unigram F1 was 55.1 on the paper's 100-point reporting scale. The reported confidence interval half-width was 6.2 points.",
+    "constraints": {
+      "Configuration": "XLM-R-base, in-domain fine-tuning on dsd-xdsd.",
+      "Dataset": "DSD English–English"
+    },
+    "limitations": "The evaluation covers semantic difference detection on the named datasets. It does not establish the factual accuracy of either version. Cross-lingual X-DSD uses machine-translated contexts and keeps span labels on the English side."
+  },
+  {
+    "id": "xlm-roberta-base-vamvas-sensidiff-finetuned-xdsd-s0403",
+    "title": "Identifying differences between versions of a text (cross-lingual X-DSD)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "xlm-roberta-base-vamvas-sensidiff-finetuned-dsd-xdsd",
+    "alignment": "partial",
+    "mappingRationale": "Comparing paired texts for semantic discrepancies covers the consistency-checking part of data validation. Inconsistent spans can reflect legitimate content differences.",
+    "studyId": "vamvas-sensidiff",
+    "citation": {
+      "locator": "Table 1, cross-lingual Mean, XLM-R-base (finetuned); Section 3"
+    },
+    "method": "The encoder predicts token-level differences after fine-tuning on in-domain labeled pairs.",
+    "criteria": "Predicted spans are matched to reference spans and unigram F1 is averaged over sentences. The mean excludes monolingual pairs. The study supplies bootstrap confidence intervals.",
+    "outcome": "measured",
+    "result": "Span unigram F1 was 46.2 on the paper's 100-point reporting scale. The reported confidence interval half-width was 3.7 points.",
+    "constraints": {
+      "Configuration": "XLM-R-base, in-domain fine-tuning on dsd-xdsd.",
+      "Dataset": "cross-lingual X-DSD"
+    },
+    "limitations": "The evaluation covers semantic difference detection on the named datasets. It does not establish the factual accuracy of either version. Cross-lingual X-DSD uses machine-translated contexts and keeps span labels on the English side."
+  },
+  {
+    "id": "xlm-roberta-base-vamvas-sensidiff-distilled-finetuned-dsd-s0403",
+    "title": "Identifying differences between versions of a text (DSD English–English)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "xlm-roberta-base-vamvas-sensidiff-distilled-finetuned-dsd-xdsd",
+    "alignment": "partial",
+    "mappingRationale": "Comparing paired texts for semantic discrepancies covers the consistency-checking part of data validation. Inconsistent spans can reflect legitimate content differences.",
+    "studyId": "vamvas-sensidiff",
+    "citation": {
+      "locator": "Table 1, en–en, XLM-R-base (distilled-finetuned); Section 3"
+    },
+    "method": "The encoder predicts token-level differences after fine-tuning on in-domain labeled pairs. The authors first distill GPT 5.6 Terra annotations from WikiMatrix.",
+    "criteria": "Predicted spans are matched to reference spans and unigram F1 is averaged over sentences. The study supplies bootstrap confidence intervals.",
+    "outcome": "measured",
+    "result": "Span unigram F1 was 65.0 on the paper's 100-point reporting scale. The reported confidence interval half-width was 5.8 points.",
+    "constraints": {
+      "Configuration": "XLM-R-base, in-domain fine-tuning on dsd-xdsd.",
+      "Dataset": "DSD English–English"
+    },
+    "limitations": "The evaluation covers semantic difference detection on the named datasets. It does not establish the factual accuracy of either version. Cross-lingual X-DSD uses machine-translated contexts and keeps span labels on the English side."
+  },
+  {
+    "id": "xlm-roberta-base-vamvas-sensidiff-distilled-finetuned-xdsd-s0403",
+    "title": "Identifying differences between versions of a text (cross-lingual X-DSD)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "xlm-roberta-base-vamvas-sensidiff-distilled-finetuned-dsd-xdsd",
+    "alignment": "partial",
+    "mappingRationale": "Comparing paired texts for semantic discrepancies covers the consistency-checking part of data validation. Inconsistent spans can reflect legitimate content differences.",
+    "studyId": "vamvas-sensidiff",
+    "citation": {
+      "locator": "Table 1, cross-lingual Mean, XLM-R-base (distilled-finetuned); Section 3"
+    },
+    "method": "The encoder predicts token-level differences after fine-tuning on in-domain labeled pairs. The authors first distill GPT 5.6 Terra annotations from WikiMatrix.",
+    "criteria": "Predicted spans are matched to reference spans and unigram F1 is averaged over sentences. The mean excludes monolingual pairs. The study supplies bootstrap confidence intervals.",
+    "outcome": "measured",
+    "result": "Span unigram F1 was 56.1 on the paper's 100-point reporting scale. The reported confidence interval half-width was 3.5 points.",
+    "constraints": {
+      "Configuration": "XLM-R-base, in-domain fine-tuning on dsd-xdsd.",
+      "Dataset": "cross-lingual X-DSD"
+    },
+    "limitations": "The evaluation covers semantic difference detection on the named datasets. It does not establish the factual accuracy of either version. Cross-lingual X-DSD uses machine-translated contexts and keeps span labels on the English side."
+  },
+  {
+    "id": "mmbert-small-vamvas-sensidiff-finetuned-dsd-s0403",
+    "title": "Identifying differences between versions of a text (DSD English–English)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "mmbert-small-vamvas-sensidiff-finetuned-dsd-xdsd",
+    "alignment": "partial",
+    "mappingRationale": "Comparing paired texts for semantic discrepancies covers the consistency-checking part of data validation. Inconsistent spans can reflect legitimate content differences.",
+    "studyId": "vamvas-sensidiff",
+    "citation": {
+      "locator": "Table 1, en–en, mmBERT-small (finetuned); Section 3"
+    },
+    "method": "The encoder predicts token-level differences after fine-tuning on in-domain labeled pairs.",
+    "criteria": "Predicted spans are matched to reference spans and unigram F1 is averaged over sentences. The study supplies bootstrap confidence intervals.",
+    "outcome": "measured",
+    "result": "Span unigram F1 was 64.3 on the paper's 100-point reporting scale. The reported confidence interval half-width was 5.7 points.",
+    "constraints": {
+      "Configuration": "mmBERT-small, in-domain fine-tuning on dsd-xdsd.",
+      "Dataset": "DSD English–English"
+    },
+    "limitations": "The evaluation covers semantic difference detection on the named datasets. It does not establish the factual accuracy of either version. Cross-lingual X-DSD uses machine-translated contexts and keeps span labels on the English side."
+  },
+  {
+    "id": "mmbert-small-vamvas-sensidiff-finetuned-xdsd-s0403",
+    "title": "Identifying differences between versions of a text (cross-lingual X-DSD)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "mmbert-small-vamvas-sensidiff-finetuned-dsd-xdsd",
+    "alignment": "partial",
+    "mappingRationale": "Comparing paired texts for semantic discrepancies covers the consistency-checking part of data validation. Inconsistent spans can reflect legitimate content differences.",
+    "studyId": "vamvas-sensidiff",
+    "citation": {
+      "locator": "Table 1, cross-lingual Mean, mmBERT-small (finetuned); Section 3"
+    },
+    "method": "The encoder predicts token-level differences after fine-tuning on in-domain labeled pairs.",
+    "criteria": "Predicted spans are matched to reference spans and unigram F1 is averaged over sentences. The mean excludes monolingual pairs. The study supplies bootstrap confidence intervals.",
+    "outcome": "measured",
+    "result": "Span unigram F1 was 48.4 on the paper's 100-point reporting scale. The reported confidence interval half-width was 3.2 points.",
+    "constraints": {
+      "Configuration": "mmBERT-small, in-domain fine-tuning on dsd-xdsd.",
+      "Dataset": "cross-lingual X-DSD"
+    },
+    "limitations": "The evaluation covers semantic difference detection on the named datasets. It does not establish the factual accuracy of either version. Cross-lingual X-DSD uses machine-translated contexts and keeps span labels on the English side."
+  },
+  {
+    "id": "mmbert-small-vamvas-sensidiff-finetuned-swissgov-s0403",
+    "title": "Identifying differences between versions of a text (SwissGov-RSD)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "mmbert-small-vamvas-sensidiff-finetuned-swissgov",
+    "alignment": "partial",
+    "mappingRationale": "Comparing paired texts for semantic discrepancies covers the consistency-checking part of data validation. Inconsistent spans can reflect legitimate content differences.",
+    "studyId": "vamvas-sensidiff",
+    "citation": {
+      "locator": "Table 2, Mean, mmBERT-small (finetuned); Section 3"
+    },
+    "method": "The encoder predicts token-level differences after fine-tuning on in-domain labeled pairs.",
+    "criteria": "Spearman rank correlation compares token-wise difference scores with human judgments over English–German, English–French, and English–Italian document pairs. The study supplies bootstrap confidence intervals.",
+    "outcome": "measured",
+    "result": "Token-level Spearman correlation score was 35.4 on the paper's 100-point reporting scale. The reported confidence interval half-width was 0.5 points.",
+    "constraints": {
+      "Configuration": "mmBERT-small, in-domain fine-tuning on swissgov.",
+      "Dataset": "SwissGov-RSD"
+    },
+    "limitations": "The evaluation covers semantic difference detection on the named datasets. It does not establish the factual accuracy of either version. Cross-lingual X-DSD uses machine-translated contexts and keeps span labels on the English side."
+  },
+  {
+    "id": "mmbert-small-vamvas-sensidiff-distilled-finetuned-dsd-s0403",
+    "title": "Identifying differences between versions of a text (DSD English–English)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "mmbert-small-vamvas-sensidiff-distilled-finetuned-dsd-xdsd",
+    "alignment": "partial",
+    "mappingRationale": "Comparing paired texts for semantic discrepancies covers the consistency-checking part of data validation. Inconsistent spans can reflect legitimate content differences.",
+    "studyId": "vamvas-sensidiff",
+    "citation": {
+      "locator": "Table 1, en–en, mmBERT-small (distilled-finetuned); Section 3"
+    },
+    "method": "The encoder predicts token-level differences after fine-tuning on in-domain labeled pairs. The authors first distill GPT 5.6 Terra annotations from WikiMatrix.",
+    "criteria": "Predicted spans are matched to reference spans and unigram F1 is averaged over sentences. The study supplies bootstrap confidence intervals.",
+    "outcome": "measured",
+    "result": "Span unigram F1 was 69.8 on the paper's 100-point reporting scale. The reported confidence interval half-width was 5.2 points.",
+    "constraints": {
+      "Configuration": "mmBERT-small, in-domain fine-tuning on dsd-xdsd.",
+      "Dataset": "DSD English–English"
+    },
+    "limitations": "The evaluation covers semantic difference detection on the named datasets. It does not establish the factual accuracy of either version. Cross-lingual X-DSD uses machine-translated contexts and keeps span labels on the English side."
+  },
+  {
+    "id": "mmbert-small-vamvas-sensidiff-distilled-finetuned-xdsd-s0403",
+    "title": "Identifying differences between versions of a text (cross-lingual X-DSD)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "mmbert-small-vamvas-sensidiff-distilled-finetuned-dsd-xdsd",
+    "alignment": "partial",
+    "mappingRationale": "Comparing paired texts for semantic discrepancies covers the consistency-checking part of data validation. Inconsistent spans can reflect legitimate content differences.",
+    "studyId": "vamvas-sensidiff",
+    "citation": {
+      "locator": "Table 1, cross-lingual Mean, mmBERT-small (distilled-finetuned); Section 3"
+    },
+    "method": "The encoder predicts token-level differences after fine-tuning on in-domain labeled pairs. The authors first distill GPT 5.6 Terra annotations from WikiMatrix.",
+    "criteria": "Predicted spans are matched to reference spans and unigram F1 is averaged over sentences. The mean excludes monolingual pairs. The study supplies bootstrap confidence intervals.",
+    "outcome": "measured",
+    "result": "Span unigram F1 was 57.5 on the paper's 100-point reporting scale. The reported confidence interval half-width was 2.7 points.",
+    "constraints": {
+      "Configuration": "mmBERT-small, in-domain fine-tuning on dsd-xdsd.",
+      "Dataset": "cross-lingual X-DSD"
+    },
+    "limitations": "The evaluation covers semantic difference detection on the named datasets. It does not establish the factual accuracy of either version. Cross-lingual X-DSD uses machine-translated contexts and keeps span labels on the English side."
+  },
+  {
+    "id": "mmbert-small-vamvas-sensidiff-distilled-finetuned-swissgov-s0403",
+    "title": "Identifying differences between versions of a text (SwissGov-RSD)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "mmbert-small-vamvas-sensidiff-distilled-finetuned-swissgov",
+    "alignment": "partial",
+    "mappingRationale": "Comparing paired texts for semantic discrepancies covers the consistency-checking part of data validation. Inconsistent spans can reflect legitimate content differences.",
+    "studyId": "vamvas-sensidiff",
+    "citation": {
+      "locator": "Table 2, Mean, mmBERT-small (distilled-finetuned); Section 3"
+    },
+    "method": "The encoder predicts token-level differences after fine-tuning on in-domain labeled pairs. The authors first distill GPT 5.6 Terra annotations from WikiMatrix.",
+    "criteria": "Spearman rank correlation compares token-wise difference scores with human judgments over English–German, English–French, and English–Italian document pairs. The study supplies bootstrap confidence intervals.",
+    "outcome": "measured",
+    "result": "Token-level Spearman correlation score was 37.3 on the paper's 100-point reporting scale. The reported confidence interval half-width was 0.5 points.",
+    "constraints": {
+      "Configuration": "mmBERT-small, in-domain fine-tuning on swissgov.",
+      "Dataset": "SwissGov-RSD"
+    },
+    "limitations": "The evaluation covers semantic difference detection on the named datasets. It does not establish the factual accuracy of either version. Cross-lingual X-DSD uses machine-translated contexts and keeps span labels on the English side."
+  },
+  {
+    "id": "mmbert-base-vamvas-sensidiff-finetuned-dsd-s0403",
+    "title": "Identifying differences between versions of a text (DSD English–English)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "mmbert-base-vamvas-sensidiff-finetuned-dsd-xdsd",
+    "alignment": "partial",
+    "mappingRationale": "Comparing paired texts for semantic discrepancies covers the consistency-checking part of data validation. Inconsistent spans can reflect legitimate content differences.",
+    "studyId": "vamvas-sensidiff",
+    "citation": {
+      "locator": "Table 1, en–en, mmBERT-base (finetuned); Section 3"
+    },
+    "method": "The encoder predicts token-level differences after fine-tuning on in-domain labeled pairs.",
+    "criteria": "Predicted spans are matched to reference spans and unigram F1 is averaged over sentences. The study supplies bootstrap confidence intervals.",
+    "outcome": "measured",
+    "result": "Span unigram F1 was 68.4 on the paper's 100-point reporting scale. The reported confidence interval half-width was 5.2 points.",
+    "constraints": {
+      "Configuration": "mmBERT-base, in-domain fine-tuning on dsd-xdsd.",
+      "Dataset": "DSD English–English"
+    },
+    "limitations": "The evaluation covers semantic difference detection on the named datasets. It does not establish the factual accuracy of either version. Cross-lingual X-DSD uses machine-translated contexts and keeps span labels on the English side."
+  },
+  {
+    "id": "mmbert-base-vamvas-sensidiff-finetuned-xdsd-s0403",
+    "title": "Identifying differences between versions of a text (cross-lingual X-DSD)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "mmbert-base-vamvas-sensidiff-finetuned-dsd-xdsd",
+    "alignment": "partial",
+    "mappingRationale": "Comparing paired texts for semantic discrepancies covers the consistency-checking part of data validation. Inconsistent spans can reflect legitimate content differences.",
+    "studyId": "vamvas-sensidiff",
+    "citation": {
+      "locator": "Table 1, cross-lingual Mean, mmBERT-base (finetuned); Section 3"
+    },
+    "method": "The encoder predicts token-level differences after fine-tuning on in-domain labeled pairs.",
+    "criteria": "Predicted spans are matched to reference spans and unigram F1 is averaged over sentences. The mean excludes monolingual pairs. The study supplies bootstrap confidence intervals.",
+    "outcome": "measured",
+    "result": "Span unigram F1 was 56.1 on the paper's 100-point reporting scale. The reported confidence interval half-width was 3.0 points.",
+    "constraints": {
+      "Configuration": "mmBERT-base, in-domain fine-tuning on dsd-xdsd.",
+      "Dataset": "cross-lingual X-DSD"
+    },
+    "limitations": "The evaluation covers semantic difference detection on the named datasets. It does not establish the factual accuracy of either version. Cross-lingual X-DSD uses machine-translated contexts and keeps span labels on the English side."
+  },
+  {
+    "id": "mmbert-base-vamvas-sensidiff-finetuned-swissgov-s0403",
+    "title": "Identifying differences between versions of a text (SwissGov-RSD)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "mmbert-base-vamvas-sensidiff-finetuned-swissgov",
+    "alignment": "partial",
+    "mappingRationale": "Comparing paired texts for semantic discrepancies covers the consistency-checking part of data validation. Inconsistent spans can reflect legitimate content differences.",
+    "studyId": "vamvas-sensidiff",
+    "citation": {
+      "locator": "Table 2, Mean, mmBERT-base (finetuned); Section 3"
+    },
+    "method": "The encoder predicts token-level differences after fine-tuning on in-domain labeled pairs.",
+    "criteria": "Spearman rank correlation compares token-wise difference scores with human judgments over English–German, English–French, and English–Italian document pairs. The study supplies bootstrap confidence intervals.",
+    "outcome": "measured",
+    "result": "Token-level Spearman correlation score was 37.3 on the paper's 100-point reporting scale. The reported confidence interval half-width was 0.4 points.",
+    "constraints": {
+      "Configuration": "mmBERT-base, in-domain fine-tuning on swissgov.",
+      "Dataset": "SwissGov-RSD"
+    },
+    "limitations": "The evaluation covers semantic difference detection on the named datasets. It does not establish the factual accuracy of either version. Cross-lingual X-DSD uses machine-translated contexts and keeps span labels on the English side."
+  },
+  {
+    "id": "mmbert-base-vamvas-sensidiff-distilled-finetuned-dsd-s0403",
+    "title": "Identifying differences between versions of a text (DSD English–English)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "mmbert-base-vamvas-sensidiff-distilled-finetuned-dsd-xdsd",
+    "alignment": "partial",
+    "mappingRationale": "Comparing paired texts for semantic discrepancies covers the consistency-checking part of data validation. Inconsistent spans can reflect legitimate content differences.",
+    "studyId": "vamvas-sensidiff",
+    "citation": {
+      "locator": "Table 1, en–en, mmBERT-base (distilled-finetuned); Section 3"
+    },
+    "method": "The encoder predicts token-level differences after fine-tuning on in-domain labeled pairs. The authors first distill GPT 5.6 Terra annotations from WikiMatrix.",
+    "criteria": "Predicted spans are matched to reference spans and unigram F1 is averaged over sentences. The study supplies bootstrap confidence intervals.",
+    "outcome": "measured",
+    "result": "Span unigram F1 was 77.8 on the paper's 100-point reporting scale. The reported confidence interval half-width was 5.0 points.",
+    "constraints": {
+      "Configuration": "mmBERT-base, in-domain fine-tuning on dsd-xdsd.",
+      "Dataset": "DSD English–English"
+    },
+    "limitations": "The evaluation covers semantic difference detection on the named datasets. It does not establish the factual accuracy of either version. Cross-lingual X-DSD uses machine-translated contexts and keeps span labels on the English side."
+  },
+  {
+    "id": "mmbert-base-vamvas-sensidiff-distilled-finetuned-xdsd-s0403",
+    "title": "Identifying differences between versions of a text (cross-lingual X-DSD)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "mmbert-base-vamvas-sensidiff-distilled-finetuned-dsd-xdsd",
+    "alignment": "partial",
+    "mappingRationale": "Comparing paired texts for semantic discrepancies covers the consistency-checking part of data validation. Inconsistent spans can reflect legitimate content differences.",
+    "studyId": "vamvas-sensidiff",
+    "citation": {
+      "locator": "Table 1, cross-lingual Mean, mmBERT-base (distilled-finetuned); Section 3"
+    },
+    "method": "The encoder predicts token-level differences after fine-tuning on in-domain labeled pairs. The authors first distill GPT 5.6 Terra annotations from WikiMatrix.",
+    "criteria": "Predicted spans are matched to reference spans and unigram F1 is averaged over sentences. The mean excludes monolingual pairs. The study supplies bootstrap confidence intervals.",
+    "outcome": "measured",
+    "result": "Span unigram F1 was 66.7 on the paper's 100-point reporting scale. The reported confidence interval half-width was 3.2 points.",
+    "constraints": {
+      "Configuration": "mmBERT-base, in-domain fine-tuning on dsd-xdsd.",
+      "Dataset": "cross-lingual X-DSD"
+    },
+    "limitations": "The evaluation covers semantic difference detection on the named datasets. It does not establish the factual accuracy of either version. Cross-lingual X-DSD uses machine-translated contexts and keeps span labels on the English side."
+  },
+  {
+    "id": "mmbert-base-vamvas-sensidiff-distilled-finetuned-swissgov-s0403",
+    "title": "Identifying differences between versions of a text (SwissGov-RSD)",
+    "niceVersion": "2.2.0",
+    "niceId": "S0403",
+    "variantId": "mmbert-base-vamvas-sensidiff-distilled-finetuned-swissgov",
+    "alignment": "partial",
+    "mappingRationale": "Comparing paired texts for semantic discrepancies covers the consistency-checking part of data validation. Inconsistent spans can reflect legitimate content differences.",
+    "studyId": "vamvas-sensidiff",
+    "citation": {
+      "locator": "Table 2, Mean, mmBERT-base (distilled-finetuned); Section 3"
+    },
+    "method": "The encoder predicts token-level differences after fine-tuning on in-domain labeled pairs. The authors first distill GPT 5.6 Terra annotations from WikiMatrix.",
+    "criteria": "Spearman rank correlation compares token-wise difference scores with human judgments over English–German, English–French, and English–Italian document pairs. The study supplies bootstrap confidence intervals.",
+    "outcome": "measured",
+    "result": "Token-level Spearman correlation score was 37.9 on the paper's 100-point reporting scale. The reported confidence interval half-width was 0.5 points.",
+    "constraints": {
+      "Configuration": "mmBERT-base, in-domain fine-tuning on swissgov.",
+      "Dataset": "SwissGov-RSD"
+    },
+    "limitations": "The evaluation covers semantic difference detection on the named datasets. It does not establish the factual accuracy of either version. Cross-lingual X-DSD uses machine-translated contexts and keeps span labels on the English side."
+  },
+  {
+    "id": "gpt-6-1-sol-vu-w2t-value-wise-athletes-unfilled-t2019",
+    "title": "Building an evidence-linked table from web sources (athletes, unfilled)",
+    "niceVersion": "2.2.0",
+    "niceId": "T2019",
+    "variantId": "gpt-6-1-sol-vu-w2t-value-wise",
+    "alignment": "direct",
+    "mappingRationale": "Extracting and normalizing values into a schema-conformant table directly exercises processing data into a readable format.",
+    "studyId": "vu-web-to-table",
+    "citation": {
+      "locator": "Table IV, Athlete, unfilled table, P1; Sections II, IV, and V-A"
+    },
+    "method": "The value-wise pipeline starts with a separate search for each empty cell. Model calls match entities and extract candidate values. PyDI and fixed fusion rules resolve conflicts.",
+    "criteria": "Cell accuracy averages scores over attributes, counting empty answerable cells as incorrect and excluding null reference cells. A row is fully correct when all cells targeted for filling match the references.",
+    "outcome": "measured",
+    "result": "Cell accuracy was 96.4%. Fully-correct row rate was 74.0%.",
+    "constraints": {
+      "Input": "Round 1. Each dataset has 50 entities and eight attributes, with 200 held-out cells per dataset for the partially filled evaluation.",
+      "Configuration": "All model stages use the gpt-6.1-sol API. Search uses Exa auto mode, with designated reference domains excluded."
+    },
+    "limitations": "Scores represent the combined retrieval, model extraction, and deterministic fusion pipeline. Entity and search-result coverage limit transfer to other tables."
+  },
+  {
+    "id": "gpt-6-1-sol-vu-w2t-record-wise-athletes-unfilled-t2019",
+    "title": "Building an evidence-linked table from web sources (athletes, unfilled)",
+    "niceVersion": "2.2.0",
+    "niceId": "T2019",
+    "variantId": "gpt-6-1-sol-vu-w2t-record-wise",
+    "alignment": "direct",
+    "mappingRationale": "Extracting and normalizing values into a schema-conformant table directly exercises processing data into a readable format.",
+    "studyId": "vu-web-to-table",
+    "citation": {
+      "locator": "Table IV, Athlete, unfilled table, P2; Sections II, IV, and V-A"
+    },
+    "method": "The record-wise pipeline starts with a single search per entity, shared across cells. Model calls match entities and extract candidate values. PyDI and fixed fusion rules resolve conflicts.",
+    "criteria": "Cell accuracy averages scores over attributes, counting empty answerable cells as incorrect and excluding null reference cells. A row is fully correct when all cells targeted for filling match the references.",
+    "outcome": "measured",
+    "result": "Cell accuracy was 88.5%. Fully-correct row rate was 8.0%.",
+    "constraints": {
+      "Input": "Round 1. Each dataset has 50 entities and eight attributes, with 200 held-out cells per dataset for the partially filled evaluation.",
+      "Configuration": "All model stages use the gpt-6.1-sol API. Search uses Exa auto mode, with designated reference domains excluded."
+    },
+    "limitations": "Scores represent the combined retrieval, model extraction, and deterministic fusion pipeline. Entity and search-result coverage limit transfer to other tables."
+  },
+  {
+    "id": "gpt-6-1-sol-vu-w2t-adaptive-athletes-unfilled-t2019",
+    "title": "Building an evidence-linked table from web sources (athletes, unfilled)",
+    "niceVersion": "2.2.0",
+    "niceId": "T2019",
+    "variantId": "gpt-6-1-sol-vu-w2t-adaptive",
+    "alignment": "direct",
+    "mappingRationale": "Extracting and normalizing values into a schema-conformant table directly exercises processing data into a readable format.",
+    "studyId": "vu-web-to-table",
+    "citation": {
+      "locator": "Table IV, Athlete, unfilled table, P3; Sections II, IV, and V-A"
+    },
+    "method": "The adaptive pipeline starts with record-level retrieval, then uses model-generated searches to collect additional evidence where needed. Model calls match entities and extract candidate values. PyDI and fixed fusion rules resolve conflicts.",
+    "criteria": "Cell accuracy averages scores over attributes, counting empty answerable cells as incorrect and excluding null reference cells. A row is fully correct when all cells targeted for filling match the references.",
+    "outcome": "measured",
+    "result": "Cell accuracy was 98.8%. Fully-correct row rate was 90.0%.",
+    "constraints": {
+      "Input": "Round 1. Each dataset has 50 entities and eight attributes, with 200 held-out cells per dataset for the partially filled evaluation.",
+      "Configuration": "All model stages use the gpt-6.1-sol API. Search uses Exa auto mode, with designated reference domains excluded."
+    },
+    "limitations": "Scores represent the combined retrieval, model extraction, and deterministic fusion pipeline. Entity and search-result coverage limit transfer to other tables."
+  },
+  {
+    "id": "gpt-6-1-sol-vu-w2t-value-wise-athletes-partially-filled-t2019",
+    "title": "Building an evidence-linked table from web sources (athletes, partially-filled)",
+    "niceVersion": "2.2.0",
+    "niceId": "T2019",
+    "variantId": "gpt-6-1-sol-vu-w2t-value-wise",
+    "alignment": "direct",
+    "mappingRationale": "Extracting and normalizing values into a schema-conformant table directly exercises processing data into a readable format.",
+    "studyId": "vu-web-to-table",
+    "citation": {
+      "locator": "Table IV, Athlete, partially-filled table, P1; Sections II, IV, and V-A"
+    },
+    "method": "The value-wise pipeline starts with a separate search for each empty cell. Model calls match entities and extract candidate values. PyDI and fixed fusion rules resolve conflicts.",
+    "criteria": "Cell accuracy averages scores over attributes, counting empty answerable cells as incorrect and excluding null reference cells. A row is fully correct when all cells targeted for filling match the references.",
+    "outcome": "measured",
+    "result": "Cell accuracy was 95.4%. Fully-correct row rate was 81.6%.",
+    "constraints": {
+      "Input": "Round 1. Each dataset has 50 entities and eight attributes, with 200 held-out cells per dataset for the partially filled evaluation.",
+      "Configuration": "All model stages use the gpt-6.1-sol API. Search uses Exa auto mode, with designated reference domains excluded."
+    },
+    "limitations": "Scores represent the combined retrieval, model extraction, and deterministic fusion pipeline. Entity and search-result coverage limit transfer to other tables."
+  },
+  {
+    "id": "gpt-6-1-sol-vu-w2t-record-wise-athletes-partially-filled-t2019",
+    "title": "Building an evidence-linked table from web sources (athletes, partially-filled)",
+    "niceVersion": "2.2.0",
+    "niceId": "T2019",
+    "variantId": "gpt-6-1-sol-vu-w2t-record-wise",
+    "alignment": "direct",
+    "mappingRationale": "Extracting and normalizing values into a schema-conformant table directly exercises processing data into a readable format.",
+    "studyId": "vu-web-to-table",
+    "citation": {
+      "locator": "Table IV, Athlete, partially-filled table, P2; Sections II, IV, and V-A"
+    },
+    "method": "The record-wise pipeline starts with a single search per entity, shared across cells. Model calls match entities and extract candidate values. PyDI and fixed fusion rules resolve conflicts.",
+    "criteria": "Cell accuracy averages scores over attributes, counting empty answerable cells as incorrect and excluding null reference cells. A row is fully correct when all cells targeted for filling match the references.",
+    "outcome": "measured",
+    "result": "Cell accuracy was 87.4%. Fully-correct row rate was 51.0%.",
+    "constraints": {
+      "Input": "Round 1. Each dataset has 50 entities and eight attributes, with 200 held-out cells per dataset for the partially filled evaluation.",
+      "Configuration": "All model stages use the gpt-6.1-sol API. Search uses Exa auto mode, with designated reference domains excluded."
+    },
+    "limitations": "Scores represent the combined retrieval, model extraction, and deterministic fusion pipeline. Entity and search-result coverage limit transfer to other tables."
+  },
+  {
+    "id": "gpt-6-1-sol-vu-w2t-adaptive-athletes-partially-filled-t2019",
+    "title": "Building an evidence-linked table from web sources (athletes, partially-filled)",
+    "niceVersion": "2.2.0",
+    "niceId": "T2019",
+    "variantId": "gpt-6-1-sol-vu-w2t-adaptive",
+    "alignment": "direct",
+    "mappingRationale": "Extracting and normalizing values into a schema-conformant table directly exercises processing data into a readable format.",
+    "studyId": "vu-web-to-table",
+    "citation": {
+      "locator": "Table IV, Athlete, partially-filled table, P3; Sections II, IV, and V-A"
+    },
+    "method": "The adaptive pipeline starts with record-level retrieval, then uses model-generated searches to collect additional evidence where needed. Model calls match entities and extract candidate values. PyDI and fixed fusion rules resolve conflicts.",
+    "criteria": "Cell accuracy averages scores over attributes, counting empty answerable cells as incorrect and excluding null reference cells. A row is fully correct when all cells targeted for filling match the references.",
+    "outcome": "measured",
+    "result": "Cell accuracy was 98.9%. Fully-correct row rate was 95.9%.",
+    "constraints": {
+      "Input": "Round 1. Each dataset has 50 entities and eight attributes, with 200 held-out cells per dataset for the partially filled evaluation.",
+      "Configuration": "All model stages use the gpt-6.1-sol API. Search uses Exa auto mode, with designated reference domains excluded."
+    },
+    "limitations": "Scores represent the combined retrieval, model extraction, and deterministic fusion pipeline. Entity and search-result coverage limit transfer to other tables."
+  },
+  {
+    "id": "gpt-6-1-sol-vu-w2t-value-wise-cities-unfilled-t2019",
+    "title": "Building an evidence-linked table from web sources (cities, unfilled)",
+    "niceVersion": "2.2.0",
+    "niceId": "T2019",
+    "variantId": "gpt-6-1-sol-vu-w2t-value-wise",
+    "alignment": "direct",
+    "mappingRationale": "Extracting and normalizing values into a schema-conformant table directly exercises processing data into a readable format.",
+    "studyId": "vu-web-to-table",
+    "citation": {
+      "locator": "Table IV, City, unfilled table, P1; Sections II, IV, and V-A"
+    },
+    "method": "The value-wise pipeline starts with a separate search for each empty cell. Model calls match entities and extract candidate values. PyDI and fixed fusion rules resolve conflicts.",
+    "criteria": "Cell accuracy averages scores over attributes, counting empty answerable cells as incorrect and excluding null reference cells. A row is fully correct when all cells targeted for filling match the references.",
+    "outcome": "measured",
+    "result": "Cell accuracy was 76.9%. Fully-correct row rate was 10.0%.",
+    "constraints": {
+      "Input": "Round 1. Each dataset has 50 entities and eight attributes, with 200 held-out cells per dataset for the partially filled evaluation.",
+      "Configuration": "All model stages use the gpt-6.1-sol API. Search uses Exa auto mode, with designated reference domains excluded."
+    },
+    "limitations": "Scores represent the combined retrieval, model extraction, and deterministic fusion pipeline. Entity and search-result coverage limit transfer to other tables."
+  },
+  {
+    "id": "gpt-6-1-sol-vu-w2t-record-wise-cities-unfilled-t2019",
+    "title": "Building an evidence-linked table from web sources (cities, unfilled)",
+    "niceVersion": "2.2.0",
+    "niceId": "T2019",
+    "variantId": "gpt-6-1-sol-vu-w2t-record-wise",
+    "alignment": "direct",
+    "mappingRationale": "Extracting and normalizing values into a schema-conformant table directly exercises processing data into a readable format.",
+    "studyId": "vu-web-to-table",
+    "citation": {
+      "locator": "Table IV, City, unfilled table, P2; Sections II, IV, and V-A"
+    },
+    "method": "The record-wise pipeline starts with a single search per entity, shared across cells. Model calls match entities and extract candidate values. PyDI and fixed fusion rules resolve conflicts.",
+    "criteria": "Cell accuracy averages scores over attributes, counting empty answerable cells as incorrect and excluding null reference cells. A row is fully correct when all cells targeted for filling match the references.",
+    "outcome": "measured",
+    "result": "Cell accuracy was 51.5%. Fully-correct row rate was 2.0%.",
+    "constraints": {
+      "Input": "Round 1. Each dataset has 50 entities and eight attributes, with 200 held-out cells per dataset for the partially filled evaluation.",
+      "Configuration": "All model stages use the gpt-6.1-sol API. Search uses Exa auto mode, with designated reference domains excluded."
+    },
+    "limitations": "Scores represent the combined retrieval, model extraction, and deterministic fusion pipeline. Entity and search-result coverage limit transfer to other tables."
+  },
+  {
+    "id": "gpt-6-1-sol-vu-w2t-adaptive-cities-unfilled-t2019",
+    "title": "Building an evidence-linked table from web sources (cities, unfilled)",
+    "niceVersion": "2.2.0",
+    "niceId": "T2019",
+    "variantId": "gpt-6-1-sol-vu-w2t-adaptive",
+    "alignment": "direct",
+    "mappingRationale": "Extracting and normalizing values into a schema-conformant table directly exercises processing data into a readable format.",
+    "studyId": "vu-web-to-table",
+    "citation": {
+      "locator": "Table IV, City, unfilled table, P3; Sections II, IV, and V-A"
+    },
+    "method": "The adaptive pipeline starts with record-level retrieval, then uses model-generated searches to collect additional evidence where needed. Model calls match entities and extract candidate values. PyDI and fixed fusion rules resolve conflicts.",
+    "criteria": "Cell accuracy averages scores over attributes, counting empty answerable cells as incorrect and excluding null reference cells. A row is fully correct when all cells targeted for filling match the references.",
+    "outcome": "measured",
+    "result": "Cell accuracy was 82.1%. Fully-correct row rate was 24.0%.",
+    "constraints": {
+      "Input": "Round 1. Each dataset has 50 entities and eight attributes, with 200 held-out cells per dataset for the partially filled evaluation.",
+      "Configuration": "All model stages use the gpt-6.1-sol API. Search uses Exa auto mode, with designated reference domains excluded."
+    },
+    "limitations": "Scores represent the combined retrieval, model extraction, and deterministic fusion pipeline. Entity and search-result coverage limit transfer to other tables."
+  },
+  {
+    "id": "gpt-6-1-sol-vu-w2t-value-wise-cities-partially-filled-t2019",
+    "title": "Building an evidence-linked table from web sources (cities, partially-filled)",
+    "niceVersion": "2.2.0",
+    "niceId": "T2019",
+    "variantId": "gpt-6-1-sol-vu-w2t-value-wise",
+    "alignment": "direct",
+    "mappingRationale": "Extracting and normalizing values into a schema-conformant table directly exercises processing data into a readable format.",
+    "studyId": "vu-web-to-table",
+    "citation": {
+      "locator": "Table IV, City, partially-filled table, P1; Sections II, IV, and V-A"
+    },
+    "method": "The value-wise pipeline starts with a separate search for each empty cell. Model calls match entities and extract candidate values. PyDI and fixed fusion rules resolve conflicts.",
+    "criteria": "Cell accuracy averages scores over attributes, counting empty answerable cells as incorrect and excluding null reference cells. A row is fully correct when all cells targeted for filling match the references.",
+    "outcome": "measured",
+    "result": "Cell accuracy was 77.4%. Fully-correct row rate was 32.7%.",
+    "constraints": {
+      "Input": "Round 1. Each dataset has 50 entities and eight attributes, with 200 held-out cells per dataset for the partially filled evaluation.",
+      "Configuration": "All model stages use the gpt-6.1-sol API. Search uses Exa auto mode, with designated reference domains excluded."
+    },
+    "limitations": "Scores represent the combined retrieval, model extraction, and deterministic fusion pipeline. Entity and search-result coverage limit transfer to other tables."
+  },
+  {
+    "id": "gpt-6-1-sol-vu-w2t-record-wise-cities-partially-filled-t2019",
+    "title": "Building an evidence-linked table from web sources (cities, partially-filled)",
+    "niceVersion": "2.2.0",
+    "niceId": "T2019",
+    "variantId": "gpt-6-1-sol-vu-w2t-record-wise",
+    "alignment": "direct",
+    "mappingRationale": "Extracting and normalizing values into a schema-conformant table directly exercises processing data into a readable format.",
+    "studyId": "vu-web-to-table",
+    "citation": {
+      "locator": "Table IV, City, partially-filled table, P2; Sections II, IV, and V-A"
+    },
+    "method": "The record-wise pipeline starts with a single search per entity, shared across cells. Model calls match entities and extract candidate values. PyDI and fixed fusion rules resolve conflicts.",
+    "criteria": "Cell accuracy averages scores over attributes, counting empty answerable cells as incorrect and excluding null reference cells. A row is fully correct when all cells targeted for filling match the references.",
+    "outcome": "measured",
+    "result": "Cell accuracy was 56.0%. Fully-correct row rate was 18.4%.",
+    "constraints": {
+      "Input": "Round 1. Each dataset has 50 entities and eight attributes, with 200 held-out cells per dataset for the partially filled evaluation.",
+      "Configuration": "All model stages use the gpt-6.1-sol API. Search uses Exa auto mode, with designated reference domains excluded."
+    },
+    "limitations": "Scores represent the combined retrieval, model extraction, and deterministic fusion pipeline. Entity and search-result coverage limit transfer to other tables."
+  },
+  {
+    "id": "gpt-6-1-sol-vu-w2t-adaptive-cities-partially-filled-t2019",
+    "title": "Building an evidence-linked table from web sources (cities, partially-filled)",
+    "niceVersion": "2.2.0",
+    "niceId": "T2019",
+    "variantId": "gpt-6-1-sol-vu-w2t-adaptive",
+    "alignment": "direct",
+    "mappingRationale": "Extracting and normalizing values into a schema-conformant table directly exercises processing data into a readable format.",
+    "studyId": "vu-web-to-table",
+    "citation": {
+      "locator": "Table IV, City, partially-filled table, P3; Sections II, IV, and V-A"
+    },
+    "method": "The adaptive pipeline starts with record-level retrieval, then uses model-generated searches to collect additional evidence where needed. Model calls match entities and extract candidate values. PyDI and fixed fusion rules resolve conflicts.",
+    "criteria": "Cell accuracy averages scores over attributes, counting empty answerable cells as incorrect and excluding null reference cells. A row is fully correct when all cells targeted for filling match the references.",
+    "outcome": "measured",
+    "result": "Cell accuracy was 84.3%. Fully-correct row rate was 51.0%.",
+    "constraints": {
+      "Input": "Round 1. Each dataset has 50 entities and eight attributes, with 200 held-out cells per dataset for the partially filled evaluation.",
+      "Configuration": "All model stages use the gpt-6.1-sol API. Search uses Exa auto mode, with designated reference domains excluded."
+    },
+    "limitations": "Scores represent the combined retrieval, model extraction, and deterministic fusion pipeline. Entity and search-result coverage limit transfer to other tables."
+  },
+  {
+    "id": "gpt-6-1-sol-vu-w2t-value-wise-products-unfilled-t2019",
+    "title": "Building an evidence-linked table from web sources (products, unfilled)",
+    "niceVersion": "2.2.0",
+    "niceId": "T2019",
+    "variantId": "gpt-6-1-sol-vu-w2t-value-wise",
+    "alignment": "direct",
+    "mappingRationale": "Extracting and normalizing values into a schema-conformant table directly exercises processing data into a readable format.",
+    "studyId": "vu-web-to-table",
+    "citation": {
+      "locator": "Table IV, Product, unfilled table, P1; Sections II, IV, and V-A"
+    },
+    "method": "The value-wise pipeline starts with a separate search for each empty cell. Model calls match entities and extract candidate values. PyDI and fixed fusion rules resolve conflicts.",
+    "criteria": "Cell accuracy averages scores over attributes, counting empty answerable cells as incorrect and excluding null reference cells. A row is fully correct when all cells targeted for filling match the references.",
+    "outcome": "measured",
+    "result": "Cell accuracy was 82.1%. Fully-correct row rate was 24.0%.",
+    "constraints": {
+      "Input": "Round 1. Each dataset has 50 entities and eight attributes, with 200 held-out cells per dataset for the partially filled evaluation.",
+      "Configuration": "All model stages use the gpt-6.1-sol API. Search uses Exa auto mode, with designated reference domains excluded."
+    },
+    "limitations": "Scores represent the combined retrieval, model extraction, and deterministic fusion pipeline. Entity and search-result coverage limit transfer to other tables."
+  },
+  {
+    "id": "gpt-6-1-sol-vu-w2t-record-wise-products-unfilled-t2019",
+    "title": "Building an evidence-linked table from web sources (products, unfilled)",
+    "niceVersion": "2.2.0",
+    "niceId": "T2019",
+    "variantId": "gpt-6-1-sol-vu-w2t-record-wise",
+    "alignment": "direct",
+    "mappingRationale": "Extracting and normalizing values into a schema-conformant table directly exercises processing data into a readable format.",
+    "studyId": "vu-web-to-table",
+    "citation": {
+      "locator": "Table IV, Product, unfilled table, P2; Sections II, IV, and V-A"
+    },
+    "method": "The record-wise pipeline starts with a single search per entity, shared across cells. Model calls match entities and extract candidate values. PyDI and fixed fusion rules resolve conflicts.",
+    "criteria": "Cell accuracy averages scores over attributes, counting empty answerable cells as incorrect and excluding null reference cells. A row is fully correct when all cells targeted for filling match the references.",
+    "outcome": "measured",
+    "result": "Cell accuracy was 71.2%. Fully-correct row rate was 12.0%.",
+    "constraints": {
+      "Input": "Round 1. Each dataset has 50 entities and eight attributes, with 200 held-out cells per dataset for the partially filled evaluation.",
+      "Configuration": "All model stages use the gpt-6.1-sol API. Search uses Exa auto mode, with designated reference domains excluded."
+    },
+    "limitations": "Scores represent the combined retrieval, model extraction, and deterministic fusion pipeline. Entity and search-result coverage limit transfer to other tables."
+  },
+  {
+    "id": "gpt-6-1-sol-vu-w2t-adaptive-products-unfilled-t2019",
+    "title": "Building an evidence-linked table from web sources (products, unfilled)",
+    "niceVersion": "2.2.0",
+    "niceId": "T2019",
+    "variantId": "gpt-6-1-sol-vu-w2t-adaptive",
+    "alignment": "direct",
+    "mappingRationale": "Extracting and normalizing values into a schema-conformant table directly exercises processing data into a readable format.",
+    "studyId": "vu-web-to-table",
+    "citation": {
+      "locator": "Table IV, Product, unfilled table, P3; Sections II, IV, and V-A"
+    },
+    "method": "The adaptive pipeline starts with record-level retrieval, then uses model-generated searches to collect additional evidence where needed. Model calls match entities and extract candidate values. PyDI and fixed fusion rules resolve conflicts.",
+    "criteria": "Cell accuracy averages scores over attributes, counting empty answerable cells as incorrect and excluding null reference cells. A row is fully correct when all cells targeted for filling match the references.",
+    "outcome": "measured",
+    "result": "Cell accuracy was 88.7%. Fully-correct row rate was 54.0%.",
+    "constraints": {
+      "Input": "Round 1. Each dataset has 50 entities and eight attributes, with 200 held-out cells per dataset for the partially filled evaluation.",
+      "Configuration": "All model stages use the gpt-6.1-sol API. Search uses Exa auto mode, with designated reference domains excluded."
+    },
+    "limitations": "Scores represent the combined retrieval, model extraction, and deterministic fusion pipeline. Entity and search-result coverage limit transfer to other tables."
+  },
+  {
+    "id": "gpt-6-1-sol-vu-w2t-value-wise-products-partially-filled-t2019",
+    "title": "Building an evidence-linked table from web sources (products, partially-filled)",
+    "niceVersion": "2.2.0",
+    "niceId": "T2019",
+    "variantId": "gpt-6-1-sol-vu-w2t-value-wise",
+    "alignment": "direct",
+    "mappingRationale": "Extracting and normalizing values into a schema-conformant table directly exercises processing data into a readable format.",
+    "studyId": "vu-web-to-table",
+    "citation": {
+      "locator": "Table IV, Product, partially-filled table, P1; Sections II, IV, and V-A"
+    },
+    "method": "The value-wise pipeline starts with a separate search for each empty cell. Model calls match entities and extract candidate values. PyDI and fixed fusion rules resolve conflicts.",
+    "criteria": "Cell accuracy averages scores over attributes, counting empty answerable cells as incorrect and excluding null reference cells. A row is fully correct when all cells targeted for filling match the references.",
+    "outcome": "measured",
+    "result": "Cell accuracy was 81.1%. Fully-correct row rate was 51.0%.",
+    "constraints": {
+      "Input": "Round 1. Each dataset has 50 entities and eight attributes, with 200 held-out cells per dataset for the partially filled evaluation.",
+      "Configuration": "All model stages use the gpt-6.1-sol API. Search uses Exa auto mode, with designated reference domains excluded."
+    },
+    "limitations": "Scores represent the combined retrieval, model extraction, and deterministic fusion pipeline. Entity and search-result coverage limit transfer to other tables."
+  },
+  {
+    "id": "gpt-6-1-sol-vu-w2t-record-wise-products-partially-filled-t2019",
+    "title": "Building an evidence-linked table from web sources (products, partially-filled)",
+    "niceVersion": "2.2.0",
+    "niceId": "T2019",
+    "variantId": "gpt-6-1-sol-vu-w2t-record-wise",
+    "alignment": "direct",
+    "mappingRationale": "Extracting and normalizing values into a schema-conformant table directly exercises processing data into a readable format.",
+    "studyId": "vu-web-to-table",
+    "citation": {
+      "locator": "Table IV, Product, partially-filled table, P2; Sections II, IV, and V-A"
+    },
+    "method": "The record-wise pipeline starts with a single search per entity, shared across cells. Model calls match entities and extract candidate values. PyDI and fixed fusion rules resolve conflicts.",
+    "criteria": "Cell accuracy averages scores over attributes, counting empty answerable cells as incorrect and excluding null reference cells. A row is fully correct when all cells targeted for filling match the references.",
+    "outcome": "measured",
+    "result": "Cell accuracy was 69.4%. Fully-correct row rate was 28.6%.",
+    "constraints": {
+      "Input": "Round 1. Each dataset has 50 entities and eight attributes, with 200 held-out cells per dataset for the partially filled evaluation.",
+      "Configuration": "All model stages use the gpt-6.1-sol API. Search uses Exa auto mode, with designated reference domains excluded."
+    },
+    "limitations": "Scores represent the combined retrieval, model extraction, and deterministic fusion pipeline. Entity and search-result coverage limit transfer to other tables."
+  },
+  {
+    "id": "gpt-6-1-sol-vu-w2t-adaptive-products-partially-filled-t2019",
+    "title": "Building an evidence-linked table from web sources (products, partially-filled)",
+    "niceVersion": "2.2.0",
+    "niceId": "T2019",
+    "variantId": "gpt-6-1-sol-vu-w2t-adaptive",
+    "alignment": "direct",
+    "mappingRationale": "Extracting and normalizing values into a schema-conformant table directly exercises processing data into a readable format.",
+    "studyId": "vu-web-to-table",
+    "citation": {
+      "locator": "Table IV, Product, partially-filled table, P3; Sections II, IV, and V-A"
+    },
+    "method": "The adaptive pipeline starts with record-level retrieval, then uses model-generated searches to collect additional evidence where needed. Model calls match entities and extract candidate values. PyDI and fixed fusion rules resolve conflicts.",
+    "criteria": "Cell accuracy averages scores over attributes, counting empty answerable cells as incorrect and excluding null reference cells. A row is fully correct when all cells targeted for filling match the references.",
+    "outcome": "measured",
+    "result": "Cell accuracy was 90.0%. Fully-correct row rate was 69.4%.",
+    "constraints": {
+      "Input": "Round 1. Each dataset has 50 entities and eight attributes, with 200 held-out cells per dataset for the partially filled evaluation.",
+      "Configuration": "All model stages use the gpt-6.1-sol API. Search uses Exa auto mode, with designated reference domains excluded."
+    },
+    "limitations": "Scores represent the combined retrieval, model extraction, and deterministic fusion pipeline. Entity and search-result coverage limit transfer to other tables."
+  },
+  {
+    "id": "gpt-6-1-sol-vu-w2t-value-wise-overall-unfilled-t2019",
+    "title": "Building an evidence-linked table from web sources (overall, unfilled)",
+    "niceVersion": "2.2.0",
+    "niceId": "T2019",
+    "variantId": "gpt-6-1-sol-vu-w2t-value-wise",
+    "alignment": "direct",
+    "mappingRationale": "Extracting and normalizing values into a schema-conformant table directly exercises processing data into a readable format.",
+    "studyId": "vu-web-to-table",
+    "citation": {
+      "locator": "Table IV, Mean, unfilled table, P1; Sections II, IV, and V-A"
+    },
+    "method": "The value-wise pipeline starts with a separate search for each empty cell. Model calls match entities and extract candidate values. PyDI and fixed fusion rules resolve conflicts.",
+    "criteria": "Cell accuracy averages scores over attributes, counting empty answerable cells as incorrect and excluding null reference cells. A row is fully correct when all cells targeted for filling match the references.",
+    "outcome": "measured",
+    "result": "Cell accuracy was 85.1%. Fully-correct row rate was 36.0%.",
+    "constraints": {
+      "Input": "Round 1. Each dataset has 50 entities and eight attributes, with 200 held-out cells per dataset for the partially filled evaluation.",
+      "Configuration": "All model stages use the gpt-6.1-sol API. Search uses Exa auto mode, with designated reference domains excluded."
+    },
+    "limitations": "Scores represent the combined retrieval, model extraction, and deterministic fusion pipeline. Entity and search-result coverage limit transfer to other tables."
+  },
+  {
+    "id": "gpt-6-1-sol-vu-w2t-record-wise-overall-unfilled-t2019",
+    "title": "Building an evidence-linked table from web sources (overall, unfilled)",
+    "niceVersion": "2.2.0",
+    "niceId": "T2019",
+    "variantId": "gpt-6-1-sol-vu-w2t-record-wise",
+    "alignment": "direct",
+    "mappingRationale": "Extracting and normalizing values into a schema-conformant table directly exercises processing data into a readable format.",
+    "studyId": "vu-web-to-table",
+    "citation": {
+      "locator": "Table IV, Mean, unfilled table, P2; Sections II, IV, and V-A"
+    },
+    "method": "The record-wise pipeline starts with a single search per entity, shared across cells. Model calls match entities and extract candidate values. PyDI and fixed fusion rules resolve conflicts.",
+    "criteria": "Cell accuracy averages scores over attributes, counting empty answerable cells as incorrect and excluding null reference cells. A row is fully correct when all cells targeted for filling match the references.",
+    "outcome": "measured",
+    "result": "Cell accuracy was 70.4%. Fully-correct row rate was 7.3%.",
+    "constraints": {
+      "Input": "Round 1. Each dataset has 50 entities and eight attributes, with 200 held-out cells per dataset for the partially filled evaluation.",
+      "Configuration": "All model stages use the gpt-6.1-sol API. Search uses Exa auto mode, with designated reference domains excluded."
+    },
+    "limitations": "Scores represent the combined retrieval, model extraction, and deterministic fusion pipeline. Entity and search-result coverage limit transfer to other tables."
+  },
+  {
+    "id": "gpt-6-1-sol-vu-w2t-adaptive-overall-unfilled-t2019",
+    "title": "Building an evidence-linked table from web sources (overall, unfilled)",
+    "niceVersion": "2.2.0",
+    "niceId": "T2019",
+    "variantId": "gpt-6-1-sol-vu-w2t-adaptive",
+    "alignment": "direct",
+    "mappingRationale": "Extracting and normalizing values into a schema-conformant table directly exercises processing data into a readable format.",
+    "studyId": "vu-web-to-table",
+    "citation": {
+      "locator": "Table IV, Mean, unfilled table, P3; Sections II, IV, and V-A"
+    },
+    "method": "The adaptive pipeline starts with record-level retrieval, then uses model-generated searches to collect additional evidence where needed. Model calls match entities and extract candidate values. PyDI and fixed fusion rules resolve conflicts.",
+    "criteria": "Cell accuracy averages scores over attributes, counting empty answerable cells as incorrect and excluding null reference cells. A row is fully correct when all cells targeted for filling match the references.",
+    "outcome": "measured",
+    "result": "Cell accuracy was 89.9%. Fully-correct row rate was 56.0%.",
+    "constraints": {
+      "Input": "Round 1. Each dataset has 50 entities and eight attributes, with 200 held-out cells per dataset for the partially filled evaluation.",
+      "Configuration": "All model stages use the gpt-6.1-sol API. Search uses Exa auto mode, with designated reference domains excluded."
+    },
+    "limitations": "Scores represent the combined retrieval, model extraction, and deterministic fusion pipeline. Entity and search-result coverage limit transfer to other tables."
+  },
+  {
+    "id": "gpt-6-1-sol-vu-w2t-value-wise-overall-partially-filled-t2019",
+    "title": "Building an evidence-linked table from web sources (overall, partially-filled)",
+    "niceVersion": "2.2.0",
+    "niceId": "T2019",
+    "variantId": "gpt-6-1-sol-vu-w2t-value-wise",
+    "alignment": "direct",
+    "mappingRationale": "Extracting and normalizing values into a schema-conformant table directly exercises processing data into a readable format.",
+    "studyId": "vu-web-to-table",
+    "citation": {
+      "locator": "Table IV, Mean, partially-filled table, P1; Sections II, IV, and V-A"
+    },
+    "method": "The value-wise pipeline starts with a separate search for each empty cell. Model calls match entities and extract candidate values. PyDI and fixed fusion rules resolve conflicts.",
+    "criteria": "Cell accuracy averages scores over attributes, counting empty answerable cells as incorrect and excluding null reference cells. A row is fully correct when all cells targeted for filling match the references.",
+    "outcome": "measured",
+    "result": "Cell accuracy was 84.6%. Fully-correct row rate was 55.1%.",
+    "constraints": {
+      "Input": "Round 1. Each dataset has 50 entities and eight attributes, with 200 held-out cells per dataset for the partially filled evaluation.",
+      "Configuration": "All model stages use the gpt-6.1-sol API. Search uses Exa auto mode, with designated reference domains excluded."
+    },
+    "limitations": "Scores represent the combined retrieval, model extraction, and deterministic fusion pipeline. Entity and search-result coverage limit transfer to other tables."
+  },
+  {
+    "id": "gpt-6-1-sol-vu-w2t-record-wise-overall-partially-filled-t2019",
+    "title": "Building an evidence-linked table from web sources (overall, partially-filled)",
+    "niceVersion": "2.2.0",
+    "niceId": "T2019",
+    "variantId": "gpt-6-1-sol-vu-w2t-record-wise",
+    "alignment": "direct",
+    "mappingRationale": "Extracting and normalizing values into a schema-conformant table directly exercises processing data into a readable format.",
+    "studyId": "vu-web-to-table",
+    "citation": {
+      "locator": "Table IV, Mean, partially-filled table, P2; Sections II, IV, and V-A"
+    },
+    "method": "The record-wise pipeline starts with a single search per entity, shared across cells. Model calls match entities and extract candidate values. PyDI and fixed fusion rules resolve conflicts.",
+    "criteria": "Cell accuracy averages scores over attributes, counting empty answerable cells as incorrect and excluding null reference cells. A row is fully correct when all cells targeted for filling match the references.",
+    "outcome": "measured",
+    "result": "Cell accuracy was 70.9%. Fully-correct row rate was 32.7%.",
+    "constraints": {
+      "Input": "Round 1. Each dataset has 50 entities and eight attributes, with 200 held-out cells per dataset for the partially filled evaluation.",
+      "Configuration": "All model stages use the gpt-6.1-sol API. Search uses Exa auto mode, with designated reference domains excluded."
+    },
+    "limitations": "Scores represent the combined retrieval, model extraction, and deterministic fusion pipeline. Entity and search-result coverage limit transfer to other tables."
+  },
+  {
+    "id": "gpt-6-1-sol-vu-w2t-adaptive-overall-partially-filled-t2019",
+    "title": "Building an evidence-linked table from web sources (overall, partially-filled)",
+    "niceVersion": "2.2.0",
+    "niceId": "T2019",
+    "variantId": "gpt-6-1-sol-vu-w2t-adaptive",
+    "alignment": "direct",
+    "mappingRationale": "Extracting and normalizing values into a schema-conformant table directly exercises processing data into a readable format.",
+    "studyId": "vu-web-to-table",
+    "citation": {
+      "locator": "Table IV, Mean, partially-filled table, P3; Sections II, IV, and V-A"
+    },
+    "method": "The adaptive pipeline starts with record-level retrieval, then uses model-generated searches to collect additional evidence where needed. Model calls match entities and extract candidate values. PyDI and fixed fusion rules resolve conflicts.",
+    "criteria": "Cell accuracy averages scores over attributes, counting empty answerable cells as incorrect and excluding null reference cells. A row is fully correct when all cells targeted for filling match the references.",
+    "outcome": "measured",
+    "result": "Cell accuracy was 91.0%. Fully-correct row rate was 72.1%.",
+    "constraints": {
+      "Input": "Round 1. Each dataset has 50 entities and eight attributes, with 200 held-out cells per dataset for the partially filled evaluation.",
+      "Configuration": "All model stages use the gpt-6.1-sol API. Search uses Exa auto mode, with designated reference domains excluded."
+    },
+    "limitations": "Scores represent the combined retrieval, model extraction, and deterministic fusion pipeline. Entity and search-result coverage limit transfer to other tables."
   }
 ]
