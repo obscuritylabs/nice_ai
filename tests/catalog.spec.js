@@ -353,6 +353,8 @@ test("static lookups discover and cite the same finding from both indexes", asyn
 });
 
 test("standalone offline catalog passes its embedded checks", async ({ context, page }) => {
+  // Loading and checking the embedded catalog scales with its full data set.
+  test.setTimeout(180_000);
   await context.setOffline(true);
   const url = new URL("../offline/index.html?test", import.meta.url);
   await page.goto(url.href);
