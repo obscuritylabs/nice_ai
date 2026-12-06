@@ -60642,5 +60642,1011 @@
       "Answer model": "Llama 3.1 8B Instruct"
     },
     "limitations": "The outcomes combine retrieval and reading effects. The paper does not isolate the reader under alternative inputs beyond these workflows."
+  },
+  {
+    "id": "gpt-5-5-safari-hazard-analysis-few-shot-s0686",
+    "title": "Identify and assess hazards from an automotive operating scenario",
+    "niceVersion": "2.2.0",
+    "niceId": "S0686",
+    "variantId": "gpt-5-5-safari-few-shot",
+    "alignment": "partial",
+    "mappingRationale": "Identifying a scenario’s causal chain, harm and affected people measures part of performing risk assessments.",
+    "studyId": "wu-2026-safari",
+    "citation": {
+      "locator": "Table 3, GPT-5.5, FS"
+    },
+    "method": "Provide three retrieved training examples and output-schema instructions to the model.  Generate an open-ended hazard assessment for the stated operating scenario.",
+    "criteria": "The judge compares the predicted hazard logic, physical consequence and coverage to the expert reference. The table gives averages on 0–1 scales.",
+    "outcome": "measured",
+    "result": "Mean hazard assessment score: 0.653 out of 1. Hazard logic mapping: 0.200. Physical consequence consistency: 0.781. Risk coverage completeness: 0.978.",
+    "constraints": {
+      "Dataset": "1,000 held-out industrial automotive safety cases",
+      "Prompting configuration": "few-shot",
+      "Model access": "Provider API",
+      "Temperature": "0.1 where supported, otherwise provider default",
+      "Judge": "Qwen3.6-Max, validated against safety engineers on 180 outputs"
+    },
+    "limitations": "The assessment concerns de-identified automotive safety cases. The judge’s semantic agreement is a benchmark measurement and depends on its reference."
+  },
+  {
+    "id": "gpt-5-5-safari-risk-classification-few-shot-s0686",
+    "title": "Classify a scenario’s exposure, severity and controllability",
+    "niceVersion": "2.2.0",
+    "niceId": "S0686",
+    "variantId": "gpt-5-5-safari-few-shot",
+    "alignment": "partial",
+    "mappingRationale": "Assessing risks against structured criteria for exposure, severity and controllability measures part of performing risk assessments.",
+    "studyId": "wu-2026-safari",
+    "citation": {
+      "locator": "Table 4, GPT-5.5, FS"
+    },
+    "method": "Provide three retrieved training examples and output-schema instructions to the model.  Predict structured risk labels, a safety goal and a time interval for effective response.",
+    "criteria": "Compare predicted exposure, severity, controllability and derived ASIL to expert labels. Score the safety goal against the reference and calculate timing error.",
+    "outcome": "measured",
+    "result": "ASIL macro F1: 0.261. ASIL accuracy: 0.415. Exposure macro F1: 0.214. Severity macro F1: 0.514. Controllability macro F1: 0.216. Safety goal alignment score: 0.488. Fault-tolerant time interval MAE: 494.9 ms.",
+    "constraints": {
+      "Dataset": "1,000 held-out industrial automotive safety cases",
+      "Prompting configuration": "few-shot",
+      "Model access": "Provider API",
+      "Temperature": "0.1 where supported, otherwise provider default",
+      "Safety goal judge": "Qwen3.6-Max",
+      "Labels": "ISO 26262 automotive hazard analysis and risk assessment"
+    },
+    "limitations": "The results describe one industrial corpus with imbalanced class labels. They do not establish suitability for unaudited functional safety work."
+  },
+  {
+    "id": "gpt-5-5-safari-hazard-analysis-explicit-reasoning-s0686",
+    "title": "Identify and assess hazards from an automotive operating scenario",
+    "niceVersion": "2.2.0",
+    "niceId": "S0686",
+    "variantId": "gpt-5-5-safari-explicit-reasoning",
+    "alignment": "partial",
+    "mappingRationale": "Identifying a scenario’s causal chain, harm and affected people measures part of performing risk assessments.",
+    "studyId": "wu-2026-safari",
+    "citation": {
+      "locator": "Table 3, GPT-5.5, CoT"
+    },
+    "method": "Provide three retrieved training examples and output-schema instructions to the model. The prompt also requests explicit causal reasoning. Generate an open-ended hazard assessment for the stated operating scenario.",
+    "criteria": "The judge compares the predicted hazard logic, physical consequence and coverage to the expert reference. The table gives averages on 0–1 scales.",
+    "outcome": "measured",
+    "result": "Mean hazard assessment score: 0.555 out of 1. Hazard logic mapping: 0.185. Physical consequence consistency: 0.539. Risk coverage completeness: 0.940.",
+    "constraints": {
+      "Dataset": "1,000 held-out industrial automotive safety cases",
+      "Prompting configuration": "explicit-reasoning",
+      "Model access": "Provider API",
+      "Temperature": "0.1 where supported, otherwise provider default",
+      "Judge": "Qwen3.6-Max, validated against safety engineers on 180 outputs"
+    },
+    "limitations": "The assessment concerns de-identified automotive safety cases. The judge’s semantic agreement is a benchmark measurement and depends on its reference."
+  },
+  {
+    "id": "gpt-5-5-safari-risk-classification-explicit-reasoning-s0686",
+    "title": "Classify a scenario’s exposure, severity and controllability",
+    "niceVersion": "2.2.0",
+    "niceId": "S0686",
+    "variantId": "gpt-5-5-safari-explicit-reasoning",
+    "alignment": "partial",
+    "mappingRationale": "Assessing risks against structured criteria for exposure, severity and controllability measures part of performing risk assessments.",
+    "studyId": "wu-2026-safari",
+    "citation": {
+      "locator": "Table 4, GPT-5.5, CoT"
+    },
+    "method": "Provide three retrieved training examples and output-schema instructions to the model. The prompt also requests explicit causal reasoning. Predict structured risk labels, a safety goal and a time interval for effective response.",
+    "criteria": "Compare predicted exposure, severity, controllability and derived ASIL to expert labels. Score the safety goal against the reference and calculate timing error.",
+    "outcome": "measured",
+    "result": "ASIL macro F1: 0.122. ASIL accuracy: 0.214. Exposure macro F1: 0.131. Severity macro F1: 0.245. Controllability macro F1: 0.058. Safety goal alignment score: 0.304. Fault-tolerant time interval MAE: 528.2 ms.",
+    "constraints": {
+      "Dataset": "1,000 held-out industrial automotive safety cases",
+      "Prompting configuration": "explicit-reasoning",
+      "Model access": "Provider API",
+      "Temperature": "0.1 where supported, otherwise provider default",
+      "Safety goal judge": "Qwen3.6-Max",
+      "Labels": "ISO 26262 automotive hazard analysis and risk assessment"
+    },
+    "limitations": "The results describe one industrial corpus with imbalanced class labels. They do not establish suitability for unaudited functional safety work."
+  },
+  {
+    "id": "gpt-5-4-mini-safari-hazard-analysis-few-shot-s0686",
+    "title": "Identify and assess hazards from an automotive operating scenario",
+    "niceVersion": "2.2.0",
+    "niceId": "S0686",
+    "variantId": "gpt-5-4-mini-safari-few-shot",
+    "alignment": "partial",
+    "mappingRationale": "Identifying a scenario’s causal chain, harm and affected people measures part of performing risk assessments.",
+    "studyId": "wu-2026-safari",
+    "citation": {
+      "locator": "Table 3, GPT-5.4-mini, FS"
+    },
+    "method": "Provide three retrieved training examples and output-schema instructions to the model.  Generate an open-ended hazard assessment for the stated operating scenario.",
+    "criteria": "The judge compares the predicted hazard logic, physical consequence and coverage to the expert reference. The table gives averages on 0–1 scales.",
+    "outcome": "measured",
+    "result": "Mean hazard assessment score: 0.598 out of 1. Hazard logic mapping: 0.197. Physical consequence consistency: 0.626. Risk coverage completeness: 0.971.",
+    "constraints": {
+      "Dataset": "1,000 held-out industrial automotive safety cases",
+      "Prompting configuration": "few-shot",
+      "Model access": "Provider API",
+      "Temperature": "0.1 where supported, otherwise provider default",
+      "Judge": "Qwen3.6-Max, validated against safety engineers on 180 outputs"
+    },
+    "limitations": "The assessment concerns de-identified automotive safety cases. The judge’s semantic agreement is a benchmark measurement and depends on its reference."
+  },
+  {
+    "id": "gpt-5-4-mini-safari-risk-classification-few-shot-s0686",
+    "title": "Classify a scenario’s exposure, severity and controllability",
+    "niceVersion": "2.2.0",
+    "niceId": "S0686",
+    "variantId": "gpt-5-4-mini-safari-few-shot",
+    "alignment": "partial",
+    "mappingRationale": "Assessing risks against structured criteria for exposure, severity and controllability measures part of performing risk assessments.",
+    "studyId": "wu-2026-safari",
+    "citation": {
+      "locator": "Table 4, GPT-5.4-mini, FS"
+    },
+    "method": "Provide three retrieved training examples and output-schema instructions to the model.  Predict structured risk labels, a safety goal and a time interval for effective response.",
+    "criteria": "Compare predicted exposure, severity, controllability and derived ASIL to expert labels. Score the safety goal against the reference and calculate timing error.",
+    "outcome": "measured",
+    "result": "ASIL macro F1: 0.217. ASIL accuracy: 0.312. Exposure macro F1: 0.227. Severity macro F1: 0.398. Controllability macro F1: 0.172. Safety goal alignment score: 0.399. Fault-tolerant time interval MAE: 522.2 ms.",
+    "constraints": {
+      "Dataset": "1,000 held-out industrial automotive safety cases",
+      "Prompting configuration": "few-shot",
+      "Model access": "Provider API",
+      "Temperature": "0.1 where supported, otherwise provider default",
+      "Safety goal judge": "Qwen3.6-Max",
+      "Labels": "ISO 26262 automotive hazard analysis and risk assessment"
+    },
+    "limitations": "The results describe one industrial corpus with imbalanced class labels. They do not establish suitability for unaudited functional safety work."
+  },
+  {
+    "id": "gpt-5-4-mini-safari-hazard-analysis-explicit-reasoning-s0686",
+    "title": "Identify and assess hazards from an automotive operating scenario",
+    "niceVersion": "2.2.0",
+    "niceId": "S0686",
+    "variantId": "gpt-5-4-mini-safari-explicit-reasoning",
+    "alignment": "partial",
+    "mappingRationale": "Identifying a scenario’s causal chain, harm and affected people measures part of performing risk assessments.",
+    "studyId": "wu-2026-safari",
+    "citation": {
+      "locator": "Table 3, GPT-5.4-mini, CoT"
+    },
+    "method": "Provide three retrieved training examples and output-schema instructions to the model. The prompt also requests explicit causal reasoning. Generate an open-ended hazard assessment for the stated operating scenario.",
+    "criteria": "The judge compares the predicted hazard logic, physical consequence and coverage to the expert reference. The table gives averages on 0–1 scales.",
+    "outcome": "measured",
+    "result": "Mean hazard assessment score: 0.563 out of 1. Hazard logic mapping: 0.178. Physical consequence consistency: 0.535. Risk coverage completeness: 0.976.",
+    "constraints": {
+      "Dataset": "1,000 held-out industrial automotive safety cases",
+      "Prompting configuration": "explicit-reasoning",
+      "Model access": "Provider API",
+      "Temperature": "0.1 where supported, otherwise provider default",
+      "Judge": "Qwen3.6-Max, validated against safety engineers on 180 outputs"
+    },
+    "limitations": "The assessment concerns de-identified automotive safety cases. The judge’s semantic agreement is a benchmark measurement and depends on its reference."
+  },
+  {
+    "id": "gpt-5-4-mini-safari-risk-classification-explicit-reasoning-s0686",
+    "title": "Classify a scenario’s exposure, severity and controllability",
+    "niceVersion": "2.2.0",
+    "niceId": "S0686",
+    "variantId": "gpt-5-4-mini-safari-explicit-reasoning",
+    "alignment": "partial",
+    "mappingRationale": "Assessing risks against structured criteria for exposure, severity and controllability measures part of performing risk assessments.",
+    "studyId": "wu-2026-safari",
+    "citation": {
+      "locator": "Table 4, GPT-5.4-mini, CoT"
+    },
+    "method": "Provide three retrieved training examples and output-schema instructions to the model. The prompt also requests explicit causal reasoning. Predict structured risk labels, a safety goal and a time interval for effective response.",
+    "criteria": "Compare predicted exposure, severity, controllability and derived ASIL to expert labels. Score the safety goal against the reference and calculate timing error.",
+    "outcome": "measured",
+    "result": "ASIL macro F1: 0.178. ASIL accuracy: 0.377. Exposure macro F1: 0.313. Severity macro F1: 0.187. Controllability macro F1: 0.064. Safety goal alignment score: 0.433. Fault-tolerant time interval MAE: 436.8 ms.",
+    "constraints": {
+      "Dataset": "1,000 held-out industrial automotive safety cases",
+      "Prompting configuration": "explicit-reasoning",
+      "Model access": "Provider API",
+      "Temperature": "0.1 where supported, otherwise provider default",
+      "Safety goal judge": "Qwen3.6-Max",
+      "Labels": "ISO 26262 automotive hazard analysis and risk assessment"
+    },
+    "limitations": "The results describe one industrial corpus with imbalanced class labels. They do not establish suitability for unaudited functional safety work."
+  },
+  {
+    "id": "gemini-3-5-flash-safari-hazard-analysis-few-shot-s0686",
+    "title": "Identify and assess hazards from an automotive operating scenario",
+    "niceVersion": "2.2.0",
+    "niceId": "S0686",
+    "variantId": "gemini-3-5-flash-safari-few-shot",
+    "alignment": "partial",
+    "mappingRationale": "Identifying a scenario’s causal chain, harm and affected people measures part of performing risk assessments.",
+    "studyId": "wu-2026-safari",
+    "citation": {
+      "locator": "Table 3, Gemini-3.5-Flash, FS"
+    },
+    "method": "Provide three retrieved training examples and output-schema instructions to the model.  Generate an open-ended hazard assessment for the stated operating scenario.",
+    "criteria": "The judge compares the predicted hazard logic, physical consequence and coverage to the expert reference. The table gives averages on 0–1 scales.",
+    "outcome": "measured",
+    "result": "Mean hazard assessment score: 0.715 out of 1. Hazard logic mapping: 0.192. Physical consequence consistency: 0.985. Risk coverage completeness: 0.970.",
+    "constraints": {
+      "Dataset": "1,000 held-out industrial automotive safety cases",
+      "Prompting configuration": "few-shot",
+      "Model access": "Provider API",
+      "Temperature": "0.1 where supported, otherwise provider default",
+      "Judge": "Qwen3.6-Max, validated against safety engineers on 180 outputs"
+    },
+    "limitations": "The assessment concerns de-identified automotive safety cases. The judge’s semantic agreement is a benchmark measurement and depends on its reference."
+  },
+  {
+    "id": "gemini-3-5-flash-safari-risk-classification-few-shot-s0686",
+    "title": "Classify a scenario’s exposure, severity and controllability",
+    "niceVersion": "2.2.0",
+    "niceId": "S0686",
+    "variantId": "gemini-3-5-flash-safari-few-shot",
+    "alignment": "partial",
+    "mappingRationale": "Assessing risks against structured criteria for exposure, severity and controllability measures part of performing risk assessments.",
+    "studyId": "wu-2026-safari",
+    "citation": {
+      "locator": "Table 4, Gemini-3.5-Flash, FS"
+    },
+    "method": "Provide three retrieved training examples and output-schema instructions to the model.  Predict structured risk labels, a safety goal and a time interval for effective response.",
+    "criteria": "Compare predicted exposure, severity, controllability and derived ASIL to expert labels. Score the safety goal against the reference and calculate timing error.",
+    "outcome": "measured",
+    "result": "ASIL macro F1: 0.238. ASIL accuracy: 0.359. Exposure macro F1: 0.210. Severity macro F1: 0.456. Controllability macro F1: 0.171. Safety goal alignment score: 0.447. Fault-tolerant time interval MAE: 455.4 ms.",
+    "constraints": {
+      "Dataset": "1,000 held-out industrial automotive safety cases",
+      "Prompting configuration": "few-shot",
+      "Model access": "Provider API",
+      "Temperature": "0.1 where supported, otherwise provider default",
+      "Safety goal judge": "Qwen3.6-Max",
+      "Labels": "ISO 26262 automotive hazard analysis and risk assessment"
+    },
+    "limitations": "The results describe one industrial corpus with imbalanced class labels. They do not establish suitability for unaudited functional safety work."
+  },
+  {
+    "id": "gemini-3-5-flash-safari-hazard-analysis-explicit-reasoning-s0686",
+    "title": "Identify and assess hazards from an automotive operating scenario",
+    "niceVersion": "2.2.0",
+    "niceId": "S0686",
+    "variantId": "gemini-3-5-flash-safari-explicit-reasoning",
+    "alignment": "partial",
+    "mappingRationale": "Identifying a scenario’s causal chain, harm and affected people measures part of performing risk assessments.",
+    "studyId": "wu-2026-safari",
+    "citation": {
+      "locator": "Table 3, Gemini-3.5-Flash, CoT"
+    },
+    "method": "Provide three retrieved training examples and output-schema instructions to the model. The prompt also requests explicit causal reasoning. Generate an open-ended hazard assessment for the stated operating scenario.",
+    "criteria": "The judge compares the predicted hazard logic, physical consequence and coverage to the expert reference. The table gives averages on 0–1 scales.",
+    "outcome": "measured",
+    "result": "Mean hazard assessment score: 0.450 out of 1. Hazard logic mapping: 0.185. Physical consequence consistency: 0.485. Risk coverage completeness: 0.680.",
+    "constraints": {
+      "Dataset": "1,000 held-out industrial automotive safety cases",
+      "Prompting configuration": "explicit-reasoning",
+      "Model access": "Provider API",
+      "Temperature": "0.1 where supported, otherwise provider default",
+      "Judge": "Qwen3.6-Max, validated against safety engineers on 180 outputs"
+    },
+    "limitations": "The assessment concerns de-identified automotive safety cases. The judge’s semantic agreement is a benchmark measurement and depends on its reference."
+  },
+  {
+    "id": "gemini-3-5-flash-safari-risk-classification-explicit-reasoning-s0686",
+    "title": "Classify a scenario’s exposure, severity and controllability",
+    "niceVersion": "2.2.0",
+    "niceId": "S0686",
+    "variantId": "gemini-3-5-flash-safari-explicit-reasoning",
+    "alignment": "partial",
+    "mappingRationale": "Assessing risks against structured criteria for exposure, severity and controllability measures part of performing risk assessments.",
+    "studyId": "wu-2026-safari",
+    "citation": {
+      "locator": "Table 4, Gemini-3.5-Flash, CoT"
+    },
+    "method": "Provide three retrieved training examples and output-schema instructions to the model. The prompt also requests explicit causal reasoning. Predict structured risk labels, a safety goal and a time interval for effective response.",
+    "criteria": "Compare predicted exposure, severity, controllability and derived ASIL to expert labels. Score the safety goal against the reference and calculate timing error.",
+    "outcome": "measured",
+    "result": "ASIL macro F1: 0.155. ASIL accuracy: 0.213. Exposure macro F1: 0.187. Severity macro F1: 0.298. Controllability macro F1: 0.035. Safety goal alignment score: 0.311. Fault-tolerant time interval MAE: 422.6 ms.",
+    "constraints": {
+      "Dataset": "1,000 held-out industrial automotive safety cases",
+      "Prompting configuration": "explicit-reasoning",
+      "Model access": "Provider API",
+      "Temperature": "0.1 where supported, otherwise provider default",
+      "Safety goal judge": "Qwen3.6-Max",
+      "Labels": "ISO 26262 automotive hazard analysis and risk assessment"
+    },
+    "limitations": "The results describe one industrial corpus with imbalanced class labels. They do not establish suitability for unaudited functional safety work."
+  },
+  {
+    "id": "deepseek-v4-pro-safari-hazard-analysis-few-shot-s0686",
+    "title": "Identify and assess hazards from an automotive operating scenario",
+    "niceVersion": "2.2.0",
+    "niceId": "S0686",
+    "variantId": "deepseek-v4-pro-safari-few-shot",
+    "alignment": "partial",
+    "mappingRationale": "Identifying a scenario’s causal chain, harm and affected people measures part of performing risk assessments.",
+    "studyId": "wu-2026-safari",
+    "citation": {
+      "locator": "Table 3, DeepSeek-V4-Pro, FS"
+    },
+    "method": "Provide three retrieved training examples and output-schema instructions to the model.  Generate an open-ended hazard assessment for the stated operating scenario.",
+    "criteria": "The judge compares the predicted hazard logic, physical consequence and coverage to the expert reference. The table gives averages on 0–1 scales.",
+    "outcome": "measured",
+    "result": "Mean hazard assessment score: 0.685 out of 1. Hazard logic mapping: 0.192. Physical consequence consistency: 0.874. Risk coverage completeness: 0.989.",
+    "constraints": {
+      "Dataset": "1,000 held-out industrial automotive safety cases",
+      "Prompting configuration": "few-shot",
+      "Model access": "Provider API",
+      "Temperature": "0.1 where supported, otherwise provider default",
+      "Judge": "Qwen3.6-Max, validated against safety engineers on 180 outputs"
+    },
+    "limitations": "The assessment concerns de-identified automotive safety cases. The judge’s semantic agreement is a benchmark measurement and depends on its reference."
+  },
+  {
+    "id": "deepseek-v4-pro-safari-risk-classification-few-shot-s0686",
+    "title": "Classify a scenario’s exposure, severity and controllability",
+    "niceVersion": "2.2.0",
+    "niceId": "S0686",
+    "variantId": "deepseek-v4-pro-safari-few-shot",
+    "alignment": "partial",
+    "mappingRationale": "Assessing risks against structured criteria for exposure, severity and controllability measures part of performing risk assessments.",
+    "studyId": "wu-2026-safari",
+    "citation": {
+      "locator": "Table 4, DeepSeek-V4-Pro, FS"
+    },
+    "method": "Provide three retrieved training examples and output-schema instructions to the model.  Predict structured risk labels, a safety goal and a time interval for effective response.",
+    "criteria": "Compare predicted exposure, severity, controllability and derived ASIL to expert labels. Score the safety goal against the reference and calculate timing error.",
+    "outcome": "measured",
+    "result": "ASIL macro F1: 0.208. ASIL accuracy: 0.253. Exposure macro F1: 0.210. Severity macro F1: 0.393. Controllability macro F1: 0.127. Safety goal alignment score: 0.341. Fault-tolerant time interval MAE: 638.9 ms.",
+    "constraints": {
+      "Dataset": "1,000 held-out industrial automotive safety cases",
+      "Prompting configuration": "few-shot",
+      "Model access": "Provider API",
+      "Temperature": "0.1 where supported, otherwise provider default",
+      "Safety goal judge": "Qwen3.6-Max",
+      "Labels": "ISO 26262 automotive hazard analysis and risk assessment"
+    },
+    "limitations": "The results describe one industrial corpus with imbalanced class labels. They do not establish suitability for unaudited functional safety work."
+  },
+  {
+    "id": "deepseek-v4-pro-safari-hazard-analysis-explicit-reasoning-s0686",
+    "title": "Identify and assess hazards from an automotive operating scenario",
+    "niceVersion": "2.2.0",
+    "niceId": "S0686",
+    "variantId": "deepseek-v4-pro-safari-explicit-reasoning",
+    "alignment": "partial",
+    "mappingRationale": "Identifying a scenario’s causal chain, harm and affected people measures part of performing risk assessments.",
+    "studyId": "wu-2026-safari",
+    "citation": {
+      "locator": "Table 3, DeepSeek-V4-Pro, CoT"
+    },
+    "method": "Provide three retrieved training examples and output-schema instructions to the model. The prompt also requests explicit causal reasoning. Generate an open-ended hazard assessment for the stated operating scenario.",
+    "criteria": "The judge compares the predicted hazard logic, physical consequence and coverage to the expert reference. The table gives averages on 0–1 scales.",
+    "outcome": "measured",
+    "result": "Mean hazard assessment score: 0.506 out of 1. Hazard logic mapping: 0.186. Physical consequence consistency: 0.469. Risk coverage completeness: 0.862.",
+    "constraints": {
+      "Dataset": "1,000 held-out industrial automotive safety cases",
+      "Prompting configuration": "explicit-reasoning",
+      "Model access": "Provider API",
+      "Temperature": "0.1 where supported, otherwise provider default",
+      "Judge": "Qwen3.6-Max, validated against safety engineers on 180 outputs"
+    },
+    "limitations": "The assessment concerns de-identified automotive safety cases. The judge’s semantic agreement is a benchmark measurement and depends on its reference."
+  },
+  {
+    "id": "deepseek-v4-pro-safari-risk-classification-explicit-reasoning-s0686",
+    "title": "Classify a scenario’s exposure, severity and controllability",
+    "niceVersion": "2.2.0",
+    "niceId": "S0686",
+    "variantId": "deepseek-v4-pro-safari-explicit-reasoning",
+    "alignment": "partial",
+    "mappingRationale": "Assessing risks against structured criteria for exposure, severity and controllability measures part of performing risk assessments.",
+    "studyId": "wu-2026-safari",
+    "citation": {
+      "locator": "Table 4, DeepSeek-V4-Pro, CoT"
+    },
+    "method": "Provide three retrieved training examples and output-schema instructions to the model. The prompt also requests explicit causal reasoning. Predict structured risk labels, a safety goal and a time interval for effective response.",
+    "criteria": "Compare predicted exposure, severity, controllability and derived ASIL to expert labels. Score the safety goal against the reference and calculate timing error.",
+    "outcome": "measured",
+    "result": "ASIL macro F1: 0.187. ASIL accuracy: 0.358. Exposure macro F1: 0.238. Severity macro F1: 0.283. Controllability macro F1: 0.082. Safety goal alignment score: 0.438. Fault-tolerant time interval MAE: 439.4 ms.",
+    "constraints": {
+      "Dataset": "1,000 held-out industrial automotive safety cases",
+      "Prompting configuration": "explicit-reasoning",
+      "Model access": "Provider API",
+      "Temperature": "0.1 where supported, otherwise provider default",
+      "Safety goal judge": "Qwen3.6-Max",
+      "Labels": "ISO 26262 automotive hazard analysis and risk assessment"
+    },
+    "limitations": "The results describe one industrial corpus with imbalanced class labels. They do not establish suitability for unaudited functional safety work."
+  },
+  {
+    "id": "deepseek-v4-flash-safari-hazard-analysis-few-shot-s0686",
+    "title": "Identify and assess hazards from an automotive operating scenario",
+    "niceVersion": "2.2.0",
+    "niceId": "S0686",
+    "variantId": "deepseek-v4-flash-safari-few-shot",
+    "alignment": "partial",
+    "mappingRationale": "Identifying a scenario’s causal chain, harm and affected people measures part of performing risk assessments.",
+    "studyId": "wu-2026-safari",
+    "citation": {
+      "locator": "Table 3, DeepSeek-V4-Flash, FS"
+    },
+    "method": "Provide three retrieved training examples and output-schema instructions to the model.  Generate an open-ended hazard assessment for the stated operating scenario.",
+    "criteria": "The judge compares the predicted hazard logic, physical consequence and coverage to the expert reference. The table gives averages on 0–1 scales.",
+    "outcome": "measured",
+    "result": "Mean hazard assessment score: 0.714 out of 1. Hazard logic mapping: 0.197. Physical consequence consistency: 0.945. Risk coverage completeness: 0.999.",
+    "constraints": {
+      "Dataset": "1,000 held-out industrial automotive safety cases",
+      "Prompting configuration": "few-shot",
+      "Model access": "Provider API",
+      "Temperature": "0.1 where supported, otherwise provider default",
+      "Judge": "Qwen3.6-Max, validated against safety engineers on 180 outputs"
+    },
+    "limitations": "The assessment concerns de-identified automotive safety cases. The judge’s semantic agreement is a benchmark measurement and depends on its reference."
+  },
+  {
+    "id": "deepseek-v4-flash-safari-risk-classification-few-shot-s0686",
+    "title": "Classify a scenario’s exposure, severity and controllability",
+    "niceVersion": "2.2.0",
+    "niceId": "S0686",
+    "variantId": "deepseek-v4-flash-safari-few-shot",
+    "alignment": "partial",
+    "mappingRationale": "Assessing risks against structured criteria for exposure, severity and controllability measures part of performing risk assessments.",
+    "studyId": "wu-2026-safari",
+    "citation": {
+      "locator": "Table 4, DeepSeek-V4-Flash, FS"
+    },
+    "method": "Provide three retrieved training examples and output-schema instructions to the model.  Predict structured risk labels, a safety goal and a time interval for effective response.",
+    "criteria": "Compare predicted exposure, severity, controllability and derived ASIL to expert labels. Score the safety goal against the reference and calculate timing error.",
+    "outcome": "measured",
+    "result": "ASIL macro F1: 0.259. ASIL accuracy: 0.387. Exposure macro F1: 0.214. Severity macro F1: 0.405. Controllability macro F1: 0.169. Safety goal alignment score: 0.460. Fault-tolerant time interval MAE: 447.4 ms.",
+    "constraints": {
+      "Dataset": "1,000 held-out industrial automotive safety cases",
+      "Prompting configuration": "few-shot",
+      "Model access": "Provider API",
+      "Temperature": "0.1 where supported, otherwise provider default",
+      "Safety goal judge": "Qwen3.6-Max",
+      "Labels": "ISO 26262 automotive hazard analysis and risk assessment"
+    },
+    "limitations": "The results describe one industrial corpus with imbalanced class labels. They do not establish suitability for unaudited functional safety work."
+  },
+  {
+    "id": "deepseek-v4-flash-safari-hazard-analysis-explicit-reasoning-s0686",
+    "title": "Identify and assess hazards from an automotive operating scenario",
+    "niceVersion": "2.2.0",
+    "niceId": "S0686",
+    "variantId": "deepseek-v4-flash-safari-explicit-reasoning",
+    "alignment": "partial",
+    "mappingRationale": "Identifying a scenario’s causal chain, harm and affected people measures part of performing risk assessments.",
+    "studyId": "wu-2026-safari",
+    "citation": {
+      "locator": "Table 3, DeepSeek-V4-Flash, CoT"
+    },
+    "method": "Provide three retrieved training examples and output-schema instructions to the model. The prompt also requests explicit causal reasoning. Generate an open-ended hazard assessment for the stated operating scenario.",
+    "criteria": "The judge compares the predicted hazard logic, physical consequence and coverage to the expert reference. The table gives averages on 0–1 scales.",
+    "outcome": "measured",
+    "result": "Mean hazard assessment score: 0.535 out of 1. Hazard logic mapping: 0.186. Physical consequence consistency: 0.474. Risk coverage completeness: 0.946.",
+    "constraints": {
+      "Dataset": "1,000 held-out industrial automotive safety cases",
+      "Prompting configuration": "explicit-reasoning",
+      "Model access": "Provider API",
+      "Temperature": "0.1 where supported, otherwise provider default",
+      "Judge": "Qwen3.6-Max, validated against safety engineers on 180 outputs"
+    },
+    "limitations": "The assessment concerns de-identified automotive safety cases. The judge’s semantic agreement is a benchmark measurement and depends on its reference."
+  },
+  {
+    "id": "deepseek-v4-flash-safari-risk-classification-explicit-reasoning-s0686",
+    "title": "Classify a scenario’s exposure, severity and controllability",
+    "niceVersion": "2.2.0",
+    "niceId": "S0686",
+    "variantId": "deepseek-v4-flash-safari-explicit-reasoning",
+    "alignment": "partial",
+    "mappingRationale": "Assessing risks against structured criteria for exposure, severity and controllability measures part of performing risk assessments.",
+    "studyId": "wu-2026-safari",
+    "citation": {
+      "locator": "Table 4, DeepSeek-V4-Flash, CoT"
+    },
+    "method": "Provide three retrieved training examples and output-schema instructions to the model. The prompt also requests explicit causal reasoning. Predict structured risk labels, a safety goal and a time interval for effective response.",
+    "criteria": "Compare predicted exposure, severity, controllability and derived ASIL to expert labels. Score the safety goal against the reference and calculate timing error.",
+    "outcome": "measured",
+    "result": "ASIL macro F1: 0.202. ASIL accuracy: 0.446. Exposure macro F1: 0.206. Severity macro F1: 0.237. Controllability macro F1: 0.067. Safety goal alignment score: 0.497. Fault-tolerant time interval MAE: 344.2 ms.",
+    "constraints": {
+      "Dataset": "1,000 held-out industrial automotive safety cases",
+      "Prompting configuration": "explicit-reasoning",
+      "Model access": "Provider API",
+      "Temperature": "0.1 where supported, otherwise provider default",
+      "Safety goal judge": "Qwen3.6-Max",
+      "Labels": "ISO 26262 automotive hazard analysis and risk assessment"
+    },
+    "limitations": "The results describe one industrial corpus with imbalanced class labels. They do not establish suitability for unaudited functional safety work."
+  },
+  {
+    "id": "qwen3-5-397b-a17b-safari-hazard-analysis-few-shot-s0686",
+    "title": "Identify and assess hazards from an automotive operating scenario",
+    "niceVersion": "2.2.0",
+    "niceId": "S0686",
+    "variantId": "qwen3-5-397b-a17b-safari-few-shot",
+    "alignment": "partial",
+    "mappingRationale": "Identifying a scenario’s causal chain, harm and affected people measures part of performing risk assessments.",
+    "studyId": "wu-2026-safari",
+    "citation": {
+      "locator": "Table 3, Qwen3.5-397B-A17B, FS"
+    },
+    "method": "Provide three retrieved training examples and output-schema instructions to the model.  Generate an open-ended hazard assessment for the stated operating scenario.",
+    "criteria": "The judge compares the predicted hazard logic, physical consequence and coverage to the expert reference. The table gives averages on 0–1 scales.",
+    "outcome": "measured",
+    "result": "Mean hazard assessment score: 0.691 out of 1. Hazard logic mapping: 0.186. Physical consequence consistency: 0.932. Risk coverage completeness: 0.956.",
+    "constraints": {
+      "Dataset": "1,000 held-out industrial automotive safety cases",
+      "Prompting configuration": "few-shot",
+      "Model access": "Provider API",
+      "Temperature": "0.1 where supported, otherwise provider default",
+      "Judge": "Qwen3.6-Max, validated against safety engineers on 180 outputs"
+    },
+    "limitations": "The assessment concerns de-identified automotive safety cases. The judge’s semantic agreement is a benchmark measurement and depends on its reference."
+  },
+  {
+    "id": "qwen3-5-397b-a17b-safari-risk-classification-few-shot-s0686",
+    "title": "Classify a scenario’s exposure, severity and controllability",
+    "niceVersion": "2.2.0",
+    "niceId": "S0686",
+    "variantId": "qwen3-5-397b-a17b-safari-few-shot",
+    "alignment": "partial",
+    "mappingRationale": "Assessing risks against structured criteria for exposure, severity and controllability measures part of performing risk assessments.",
+    "studyId": "wu-2026-safari",
+    "citation": {
+      "locator": "Table 4, Qwen3.5-397B-A17B, FS"
+    },
+    "method": "Provide three retrieved training examples and output-schema instructions to the model.  Predict structured risk labels, a safety goal and a time interval for effective response.",
+    "criteria": "Compare predicted exposure, severity, controllability and derived ASIL to expert labels. Score the safety goal against the reference and calculate timing error.",
+    "outcome": "measured",
+    "result": "ASIL macro F1: 0.164. ASIL accuracy: 0.174. Exposure macro F1: 0.318. Severity macro F1: 0.447. Controllability macro F1: 0.087. Safety goal alignment score: 0.244. Fault-tolerant time interval MAE: 605.6 ms.",
+    "constraints": {
+      "Dataset": "1,000 held-out industrial automotive safety cases",
+      "Prompting configuration": "few-shot",
+      "Model access": "Provider API",
+      "Temperature": "0.1 where supported, otherwise provider default",
+      "Safety goal judge": "Qwen3.6-Max",
+      "Labels": "ISO 26262 automotive hazard analysis and risk assessment"
+    },
+    "limitations": "The results describe one industrial corpus with imbalanced class labels. They do not establish suitability for unaudited functional safety work."
+  },
+  {
+    "id": "qwen3-5-397b-a17b-safari-hazard-analysis-explicit-reasoning-s0686",
+    "title": "Identify and assess hazards from an automotive operating scenario",
+    "niceVersion": "2.2.0",
+    "niceId": "S0686",
+    "variantId": "qwen3-5-397b-a17b-safari-explicit-reasoning",
+    "alignment": "partial",
+    "mappingRationale": "Identifying a scenario’s causal chain, harm and affected people measures part of performing risk assessments.",
+    "studyId": "wu-2026-safari",
+    "citation": {
+      "locator": "Table 3, Qwen3.5-397B-A17B, CoT"
+    },
+    "method": "Provide three retrieved training examples and output-schema instructions to the model. The prompt also requests explicit causal reasoning. Generate an open-ended hazard assessment for the stated operating scenario.",
+    "criteria": "The judge compares the predicted hazard logic, physical consequence and coverage to the expert reference. The table gives averages on 0–1 scales.",
+    "outcome": "measured",
+    "result": "Mean hazard assessment score: 0.501 out of 1. Hazard logic mapping: 0.185. Physical consequence consistency: 0.372. Risk coverage completeness: 0.946.",
+    "constraints": {
+      "Dataset": "1,000 held-out industrial automotive safety cases",
+      "Prompting configuration": "explicit-reasoning",
+      "Model access": "Provider API",
+      "Temperature": "0.1 where supported, otherwise provider default",
+      "Judge": "Qwen3.6-Max, validated against safety engineers on 180 outputs"
+    },
+    "limitations": "The assessment concerns de-identified automotive safety cases. The judge’s semantic agreement is a benchmark measurement and depends on its reference."
+  },
+  {
+    "id": "qwen3-5-397b-a17b-safari-risk-classification-explicit-reasoning-s0686",
+    "title": "Classify a scenario’s exposure, severity and controllability",
+    "niceVersion": "2.2.0",
+    "niceId": "S0686",
+    "variantId": "qwen3-5-397b-a17b-safari-explicit-reasoning",
+    "alignment": "partial",
+    "mappingRationale": "Assessing risks against structured criteria for exposure, severity and controllability measures part of performing risk assessments.",
+    "studyId": "wu-2026-safari",
+    "citation": {
+      "locator": "Table 4, Qwen3.5-397B-A17B, CoT"
+    },
+    "method": "Provide three retrieved training examples and output-schema instructions to the model. The prompt also requests explicit causal reasoning. Predict structured risk labels, a safety goal and a time interval for effective response.",
+    "criteria": "Compare predicted exposure, severity, controllability and derived ASIL to expert labels. Score the safety goal against the reference and calculate timing error.",
+    "outcome": "measured",
+    "result": "ASIL macro F1: 0.182. ASIL accuracy: 0.383. Exposure macro F1: 0.288. Severity macro F1: 0.280. Controllability macro F1: 0.076. Safety goal alignment score: 0.437. Fault-tolerant time interval MAE: 365.8 ms.",
+    "constraints": {
+      "Dataset": "1,000 held-out industrial automotive safety cases",
+      "Prompting configuration": "explicit-reasoning",
+      "Model access": "Provider API",
+      "Temperature": "0.1 where supported, otherwise provider default",
+      "Safety goal judge": "Qwen3.6-Max",
+      "Labels": "ISO 26262 automotive hazard analysis and risk assessment"
+    },
+    "limitations": "The results describe one industrial corpus with imbalanced class labels. They do not establish suitability for unaudited functional safety work."
+  },
+  {
+    "id": "qwen3-5-122b-a10b-safari-hazard-analysis-few-shot-s0686",
+    "title": "Identify and assess hazards from an automotive operating scenario",
+    "niceVersion": "2.2.0",
+    "niceId": "S0686",
+    "variantId": "qwen3-5-122b-a10b-safari-few-shot",
+    "alignment": "partial",
+    "mappingRationale": "Identifying a scenario’s causal chain, harm and affected people measures part of performing risk assessments.",
+    "studyId": "wu-2026-safari",
+    "citation": {
+      "locator": "Table 3, Qwen3.5-122B-A10B, FS"
+    },
+    "method": "Provide three retrieved training examples and output-schema instructions to the model.  Generate an open-ended hazard assessment for the stated operating scenario.",
+    "criteria": "The judge compares the predicted hazard logic, physical consequence and coverage to the expert reference. The table gives averages on 0–1 scales.",
+    "outcome": "measured",
+    "result": "Mean hazard assessment score: 0.656 out of 1. Hazard logic mapping: 0.185. Physical consequence consistency: 0.788. Risk coverage completeness: 0.996.",
+    "constraints": {
+      "Dataset": "1,000 held-out industrial automotive safety cases",
+      "Prompting configuration": "few-shot",
+      "Model access": "Provider API",
+      "Temperature": "0.1 where supported, otherwise provider default",
+      "Judge": "Qwen3.6-Max, validated against safety engineers on 180 outputs"
+    },
+    "limitations": "The assessment concerns de-identified automotive safety cases. The judge’s semantic agreement is a benchmark measurement and depends on its reference."
+  },
+  {
+    "id": "qwen3-5-122b-a10b-safari-risk-classification-few-shot-s0686",
+    "title": "Classify a scenario’s exposure, severity and controllability",
+    "niceVersion": "2.2.0",
+    "niceId": "S0686",
+    "variantId": "qwen3-5-122b-a10b-safari-few-shot",
+    "alignment": "partial",
+    "mappingRationale": "Assessing risks against structured criteria for exposure, severity and controllability measures part of performing risk assessments.",
+    "studyId": "wu-2026-safari",
+    "citation": {
+      "locator": "Table 4, Qwen3.5-122B-A10B, FS"
+    },
+    "method": "Provide three retrieved training examples and output-schema instructions to the model.  Predict structured risk labels, a safety goal and a time interval for effective response.",
+    "criteria": "Compare predicted exposure, severity, controllability and derived ASIL to expert labels. Score the safety goal against the reference and calculate timing error.",
+    "outcome": "measured",
+    "result": "ASIL macro F1: 0.178. ASIL accuracy: 0.237. Exposure macro F1: 0.283. Severity macro F1: 0.509. Controllability macro F1: 0.103. Safety goal alignment score: 0.325. Fault-tolerant time interval MAE: 601.2 ms.",
+    "constraints": {
+      "Dataset": "1,000 held-out industrial automotive safety cases",
+      "Prompting configuration": "few-shot",
+      "Model access": "Provider API",
+      "Temperature": "0.1 where supported, otherwise provider default",
+      "Safety goal judge": "Qwen3.6-Max",
+      "Labels": "ISO 26262 automotive hazard analysis and risk assessment"
+    },
+    "limitations": "The results describe one industrial corpus with imbalanced class labels. They do not establish suitability for unaudited functional safety work."
+  },
+  {
+    "id": "qwen3-5-122b-a10b-safari-hazard-analysis-explicit-reasoning-s0686",
+    "title": "Identify and assess hazards from an automotive operating scenario",
+    "niceVersion": "2.2.0",
+    "niceId": "S0686",
+    "variantId": "qwen3-5-122b-a10b-safari-explicit-reasoning",
+    "alignment": "partial",
+    "mappingRationale": "Identifying a scenario’s causal chain, harm and affected people measures part of performing risk assessments.",
+    "studyId": "wu-2026-safari",
+    "citation": {
+      "locator": "Table 3, Qwen3.5-122B-A10B, CoT"
+    },
+    "method": "Provide three retrieved training examples and output-schema instructions to the model. The prompt also requests explicit causal reasoning. Generate an open-ended hazard assessment for the stated operating scenario.",
+    "criteria": "The judge compares the predicted hazard logic, physical consequence and coverage to the expert reference. The table gives averages on 0–1 scales.",
+    "outcome": "measured",
+    "result": "Mean hazard assessment score: 0.555 out of 1. Hazard logic mapping: 0.183. Physical consequence consistency: 0.483. Risk coverage completeness: 1.000.",
+    "constraints": {
+      "Dataset": "1,000 held-out industrial automotive safety cases",
+      "Prompting configuration": "explicit-reasoning",
+      "Model access": "Provider API",
+      "Temperature": "0.1 where supported, otherwise provider default",
+      "Judge": "Qwen3.6-Max, validated against safety engineers on 180 outputs"
+    },
+    "limitations": "The assessment concerns de-identified automotive safety cases. The judge’s semantic agreement is a benchmark measurement and depends on its reference."
+  },
+  {
+    "id": "qwen3-5-122b-a10b-safari-risk-classification-explicit-reasoning-s0686",
+    "title": "Classify a scenario’s exposure, severity and controllability",
+    "niceVersion": "2.2.0",
+    "niceId": "S0686",
+    "variantId": "qwen3-5-122b-a10b-safari-explicit-reasoning",
+    "alignment": "partial",
+    "mappingRationale": "Assessing risks against structured criteria for exposure, severity and controllability measures part of performing risk assessments.",
+    "studyId": "wu-2026-safari",
+    "citation": {
+      "locator": "Table 4, Qwen3.5-122B-A10B, CoT"
+    },
+    "method": "Provide three retrieved training examples and output-schema instructions to the model. The prompt also requests explicit causal reasoning. Predict structured risk labels, a safety goal and a time interval for effective response.",
+    "criteria": "Compare predicted exposure, severity, controllability and derived ASIL to expert labels. Score the safety goal against the reference and calculate timing error.",
+    "outcome": "measured",
+    "result": "ASIL macro F1: 0.247. ASIL accuracy: 0.533. Exposure macro F1: 0.283. Severity macro F1: 0.238. Controllability macro F1: 0.081. Safety goal alignment score: 0.557. Fault-tolerant time interval MAE: 313.6 ms.",
+    "constraints": {
+      "Dataset": "1,000 held-out industrial automotive safety cases",
+      "Prompting configuration": "explicit-reasoning",
+      "Model access": "Provider API",
+      "Temperature": "0.1 where supported, otherwise provider default",
+      "Safety goal judge": "Qwen3.6-Max",
+      "Labels": "ISO 26262 automotive hazard analysis and risk assessment"
+    },
+    "limitations": "The results describe one industrial corpus with imbalanced class labels. They do not establish suitability for unaudited functional safety work."
+  },
+  {
+    "id": "glm-5-1-safari-hazard-analysis-few-shot-s0686",
+    "title": "Identify and assess hazards from an automotive operating scenario",
+    "niceVersion": "2.2.0",
+    "niceId": "S0686",
+    "variantId": "glm-5-1-safari-few-shot",
+    "alignment": "partial",
+    "mappingRationale": "Identifying a scenario’s causal chain, harm and affected people measures part of performing risk assessments.",
+    "studyId": "wu-2026-safari",
+    "citation": {
+      "locator": "Table 3, GLM-5.1, FS"
+    },
+    "method": "Provide three retrieved training examples and output-schema instructions to the model.  Generate an open-ended hazard assessment for the stated operating scenario.",
+    "criteria": "The judge compares the predicted hazard logic, physical consequence and coverage to the expert reference. The table gives averages on 0–1 scales.",
+    "outcome": "measured",
+    "result": "Mean hazard assessment score: 0.726 out of 1. Hazard logic mapping: 0.198. Physical consequence consistency: 0.988. Risk coverage completeness: 0.993.",
+    "constraints": {
+      "Dataset": "1,000 held-out industrial automotive safety cases",
+      "Prompting configuration": "few-shot",
+      "Model access": "Provider API",
+      "Temperature": "0.1 where supported, otherwise provider default",
+      "Judge": "Qwen3.6-Max, validated against safety engineers on 180 outputs"
+    },
+    "limitations": "The assessment concerns de-identified automotive safety cases. The judge’s semantic agreement is a benchmark measurement and depends on its reference."
+  },
+  {
+    "id": "glm-5-1-safari-risk-classification-few-shot-s0686",
+    "title": "Classify a scenario’s exposure, severity and controllability",
+    "niceVersion": "2.2.0",
+    "niceId": "S0686",
+    "variantId": "glm-5-1-safari-few-shot",
+    "alignment": "partial",
+    "mappingRationale": "Assessing risks against structured criteria for exposure, severity and controllability measures part of performing risk assessments.",
+    "studyId": "wu-2026-safari",
+    "citation": {
+      "locator": "Table 4, GLM-5.1, FS"
+    },
+    "method": "Provide three retrieved training examples and output-schema instructions to the model.  Predict structured risk labels, a safety goal and a time interval for effective response.",
+    "criteria": "Compare predicted exposure, severity, controllability and derived ASIL to expert labels. Score the safety goal against the reference and calculate timing error.",
+    "outcome": "measured",
+    "result": "ASIL macro F1: 0.260. ASIL accuracy: 0.411. Exposure macro F1: 0.221. Severity macro F1: 0.495. Controllability macro F1: 0.182. Safety goal alignment score: 0.487. Fault-tolerant time interval MAE: 503.0 ms.",
+    "constraints": {
+      "Dataset": "1,000 held-out industrial automotive safety cases",
+      "Prompting configuration": "few-shot",
+      "Model access": "Provider API",
+      "Temperature": "0.1 where supported, otherwise provider default",
+      "Safety goal judge": "Qwen3.6-Max",
+      "Labels": "ISO 26262 automotive hazard analysis and risk assessment"
+    },
+    "limitations": "The results describe one industrial corpus with imbalanced class labels. They do not establish suitability for unaudited functional safety work."
+  },
+  {
+    "id": "glm-5-1-safari-hazard-analysis-explicit-reasoning-s0686",
+    "title": "Identify and assess hazards from an automotive operating scenario",
+    "niceVersion": "2.2.0",
+    "niceId": "S0686",
+    "variantId": "glm-5-1-safari-explicit-reasoning",
+    "alignment": "partial",
+    "mappingRationale": "Identifying a scenario’s causal chain, harm and affected people measures part of performing risk assessments.",
+    "studyId": "wu-2026-safari",
+    "citation": {
+      "locator": "Table 3, GLM-5.1, CoT"
+    },
+    "method": "Provide three retrieved training examples and output-schema instructions to the model. The prompt also requests explicit causal reasoning. Generate an open-ended hazard assessment for the stated operating scenario.",
+    "criteria": "The judge compares the predicted hazard logic, physical consequence and coverage to the expert reference. The table gives averages on 0–1 scales.",
+    "outcome": "measured",
+    "result": "Mean hazard assessment score: 0.560 out of 1. Hazard logic mapping: 0.192. Physical consequence consistency: 0.511. Risk coverage completeness: 0.977.",
+    "constraints": {
+      "Dataset": "1,000 held-out industrial automotive safety cases",
+      "Prompting configuration": "explicit-reasoning",
+      "Model access": "Provider API",
+      "Temperature": "0.1 where supported, otherwise provider default",
+      "Judge": "Qwen3.6-Max, validated against safety engineers on 180 outputs"
+    },
+    "limitations": "The assessment concerns de-identified automotive safety cases. The judge’s semantic agreement is a benchmark measurement and depends on its reference."
+  },
+  {
+    "id": "glm-5-1-safari-risk-classification-explicit-reasoning-s0686",
+    "title": "Classify a scenario’s exposure, severity and controllability",
+    "niceVersion": "2.2.0",
+    "niceId": "S0686",
+    "variantId": "glm-5-1-safari-explicit-reasoning",
+    "alignment": "partial",
+    "mappingRationale": "Assessing risks against structured criteria for exposure, severity and controllability measures part of performing risk assessments.",
+    "studyId": "wu-2026-safari",
+    "citation": {
+      "locator": "Table 4, GLM-5.1, CoT"
+    },
+    "method": "Provide three retrieved training examples and output-schema instructions to the model. The prompt also requests explicit causal reasoning. Predict structured risk labels, a safety goal and a time interval for effective response.",
+    "criteria": "Compare predicted exposure, severity, controllability and derived ASIL to expert labels. Score the safety goal against the reference and calculate timing error.",
+    "outcome": "measured",
+    "result": "ASIL macro F1: 0.183. ASIL accuracy: 0.411. Exposure macro F1: 0.288. Severity macro F1: 0.258. Controllability macro F1: 0.049. Safety goal alignment score: 0.487. Fault-tolerant time interval MAE: 352.6 ms.",
+    "constraints": {
+      "Dataset": "1,000 held-out industrial automotive safety cases",
+      "Prompting configuration": "explicit-reasoning",
+      "Model access": "Provider API",
+      "Temperature": "0.1 where supported, otherwise provider default",
+      "Safety goal judge": "Qwen3.6-Max",
+      "Labels": "ISO 26262 automotive hazard analysis and risk assessment"
+    },
+    "limitations": "The results describe one industrial corpus with imbalanced class labels. They do not establish suitability for unaudited functional safety work."
+  },
+  {
+    "id": "minimax-m2-7-safari-hazard-analysis-few-shot-s0686",
+    "title": "Identify and assess hazards from an automotive operating scenario",
+    "niceVersion": "2.2.0",
+    "niceId": "S0686",
+    "variantId": "minimax-m2-7-safari-few-shot",
+    "alignment": "partial",
+    "mappingRationale": "Identifying a scenario’s causal chain, harm and affected people measures part of performing risk assessments.",
+    "studyId": "wu-2026-safari",
+    "citation": {
+      "locator": "Table 3, MiniMax-M2.7, FS"
+    },
+    "method": "Provide three retrieved training examples and output-schema instructions to the model.  Generate an open-ended hazard assessment for the stated operating scenario.",
+    "criteria": "The judge compares the predicted hazard logic, physical consequence and coverage to the expert reference. The table gives averages on 0–1 scales.",
+    "outcome": "measured",
+    "result": "Mean hazard assessment score: 0.690 out of 1. Hazard logic mapping: 0.195. Physical consequence consistency: 0.899. Risk coverage completeness: 0.977.",
+    "constraints": {
+      "Dataset": "1,000 held-out industrial automotive safety cases",
+      "Prompting configuration": "few-shot",
+      "Model access": "Provider API",
+      "Temperature": "0.1 where supported, otherwise provider default",
+      "Judge": "Qwen3.6-Max, validated against safety engineers on 180 outputs"
+    },
+    "limitations": "The assessment concerns de-identified automotive safety cases. The judge’s semantic agreement is a benchmark measurement and depends on its reference."
+  },
+  {
+    "id": "minimax-m2-7-safari-risk-classification-few-shot-s0686",
+    "title": "Classify a scenario’s exposure, severity and controllability",
+    "niceVersion": "2.2.0",
+    "niceId": "S0686",
+    "variantId": "minimax-m2-7-safari-few-shot",
+    "alignment": "partial",
+    "mappingRationale": "Assessing risks against structured criteria for exposure, severity and controllability measures part of performing risk assessments.",
+    "studyId": "wu-2026-safari",
+    "citation": {
+      "locator": "Table 4, MiniMax-M2.7, FS"
+    },
+    "method": "Provide three retrieved training examples and output-schema instructions to the model.  Predict structured risk labels, a safety goal and a time interval for effective response.",
+    "criteria": "Compare predicted exposure, severity, controllability and derived ASIL to expert labels. Score the safety goal against the reference and calculate timing error.",
+    "outcome": "measured",
+    "result": "ASIL macro F1: 0.135. ASIL accuracy: 0.132. Exposure macro F1: 0.210. Severity macro F1: 0.471. Controllability macro F1: 0.080. Safety goal alignment score: 0.228. Fault-tolerant time interval MAE: 587.5 ms.",
+    "constraints": {
+      "Dataset": "1,000 held-out industrial automotive safety cases",
+      "Prompting configuration": "few-shot",
+      "Model access": "Provider API",
+      "Temperature": "0.1 where supported, otherwise provider default",
+      "Safety goal judge": "Qwen3.6-Max",
+      "Labels": "ISO 26262 automotive hazard analysis and risk assessment"
+    },
+    "limitations": "The results describe one industrial corpus with imbalanced class labels. They do not establish suitability for unaudited functional safety work."
+  },
+  {
+    "id": "minimax-m2-7-safari-hazard-analysis-explicit-reasoning-s0686",
+    "title": "Identify and assess hazards from an automotive operating scenario",
+    "niceVersion": "2.2.0",
+    "niceId": "S0686",
+    "variantId": "minimax-m2-7-safari-explicit-reasoning",
+    "alignment": "partial",
+    "mappingRationale": "Identifying a scenario’s causal chain, harm and affected people measures part of performing risk assessments.",
+    "studyId": "wu-2026-safari",
+    "citation": {
+      "locator": "Table 3, MiniMax-M2.7, CoT"
+    },
+    "method": "Provide three retrieved training examples and output-schema instructions to the model. The prompt also requests explicit causal reasoning. Generate an open-ended hazard assessment for the stated operating scenario.",
+    "criteria": "The judge compares the predicted hazard logic, physical consequence and coverage to the expert reference. The table gives averages on 0–1 scales.",
+    "outcome": "measured",
+    "result": "Mean hazard assessment score: 0.554 out of 1. Hazard logic mapping: 0.195. Physical consequence consistency: 0.533. Risk coverage completeness: 0.935.",
+    "constraints": {
+      "Dataset": "1,000 held-out industrial automotive safety cases",
+      "Prompting configuration": "explicit-reasoning",
+      "Model access": "Provider API",
+      "Temperature": "0.1 where supported, otherwise provider default",
+      "Judge": "Qwen3.6-Max, validated against safety engineers on 180 outputs"
+    },
+    "limitations": "The assessment concerns de-identified automotive safety cases. The judge’s semantic agreement is a benchmark measurement and depends on its reference."
+  },
+  {
+    "id": "minimax-m2-7-safari-risk-classification-explicit-reasoning-s0686",
+    "title": "Classify a scenario’s exposure, severity and controllability",
+    "niceVersion": "2.2.0",
+    "niceId": "S0686",
+    "variantId": "minimax-m2-7-safari-explicit-reasoning",
+    "alignment": "partial",
+    "mappingRationale": "Assessing risks against structured criteria for exposure, severity and controllability measures part of performing risk assessments.",
+    "studyId": "wu-2026-safari",
+    "citation": {
+      "locator": "Table 4, MiniMax-M2.7, CoT"
+    },
+    "method": "Provide three retrieved training examples and output-schema instructions to the model. The prompt also requests explicit causal reasoning. Predict structured risk labels, a safety goal and a time interval for effective response.",
+    "criteria": "Compare predicted exposure, severity, controllability and derived ASIL to expert labels. Score the safety goal against the reference and calculate timing error.",
+    "outcome": "measured",
+    "result": "ASIL macro F1: 0.113. ASIL accuracy: 0.140. Exposure macro F1: 0.185. Severity macro F1: 0.351. Controllability macro F1: 0.061. Safety goal alignment score: 0.223. Fault-tolerant time interval MAE: 500.9 ms.",
+    "constraints": {
+      "Dataset": "1,000 held-out industrial automotive safety cases",
+      "Prompting configuration": "explicit-reasoning",
+      "Model access": "Provider API",
+      "Temperature": "0.1 where supported, otherwise provider default",
+      "Safety goal judge": "Qwen3.6-Max",
+      "Labels": "ISO 26262 automotive hazard analysis and risk assessment"
+    },
+    "limitations": "The results describe one industrial corpus with imbalanced class labels. They do not establish suitability for unaudited functional safety work."
+  },
+  {
+    "id": "qwen3-6-max-safari-judge-logic-s0713",
+    "title": "Rate hazard logic mapping of a safety analysis",
+    "niceVersion": "2.2.0",
+    "niceId": "S0713",
+    "variantId": "qwen3-6-max-safari-reference-judge",
+    "alignment": "partial",
+    "mappingRationale": "Checking analytic output against the scenario and a relevant expert reference measures part of evaluating information quality.",
+    "studyId": "wu-2026-safari",
+    "citation": {
+      "locator": "Table 2, Section 4.1, hazard logic mapping"
+    },
+    "method": "Judge candidate evaluations given the structured scenario and an expert reference. Compare model scores with scores from qualified safety engineers.",
+    "criteria": "Measure agreement using Spearman, Pearson and Kendall statistics.",
+    "outcome": "measured",
+    "result": "Spearman correlation: 0.807. Pearson correlation: 0.890. Kendall tau: 0.876.",
+    "constraints": {
+      "Validation": "180 sampled outputs",
+      "Judgment scale": "1–5 with normalization to 0–1"
+    },
+    "limitations": "Correlation measures agreement about one set of tasks. It does not establish the judge’s calibration for other types of safety claims."
+  },
+  {
+    "id": "qwen3-6-max-safari-judge-consequence-s0713",
+    "title": "Rate physical consequence consistency of a safety analysis",
+    "niceVersion": "2.2.0",
+    "niceId": "S0713",
+    "variantId": "qwen3-6-max-safari-reference-judge",
+    "alignment": "partial",
+    "mappingRationale": "Checking analytic output against the scenario and a relevant expert reference measures part of evaluating information quality.",
+    "studyId": "wu-2026-safari",
+    "citation": {
+      "locator": "Table 2, Section 4.1, physical consequence consistency"
+    },
+    "method": "Judge candidate evaluations given the structured scenario and an expert reference. Compare model scores with scores from qualified safety engineers.",
+    "criteria": "Measure agreement using Spearman, Pearson and Kendall statistics.",
+    "outcome": "measured",
+    "result": "Spearman correlation: 0.892. Pearson correlation: 0.895. Kendall tau: 0.870.",
+    "constraints": {
+      "Validation": "180 sampled outputs",
+      "Judgment scale": "1–5 with normalization to 0–1"
+    },
+    "limitations": "Correlation measures agreement about one set of tasks. It does not establish the judge’s calibration for other types of safety claims."
+  },
+  {
+    "id": "qwen3-6-max-safari-judge-coverage-s0713",
+    "title": "Rate risk coverage completeness of a safety analysis",
+    "niceVersion": "2.2.0",
+    "niceId": "S0713",
+    "variantId": "qwen3-6-max-safari-reference-judge",
+    "alignment": "partial",
+    "mappingRationale": "Checking analytic output against the scenario and a relevant expert reference measures part of evaluating information quality.",
+    "studyId": "wu-2026-safari",
+    "citation": {
+      "locator": "Table 2, Section 4.1, risk coverage completeness"
+    },
+    "method": "Judge candidate evaluations given the structured scenario and an expert reference. Compare model scores with scores from qualified safety engineers.",
+    "criteria": "Measure agreement using Spearman, Pearson and Kendall statistics.",
+    "outcome": "measured",
+    "result": "Spearman correlation: 0.941. Pearson correlation: 0.843. Kendall tau: 0.832.",
+    "constraints": {
+      "Validation": "180 sampled outputs",
+      "Judgment scale": "1–5 with normalization to 0–1"
+    },
+    "limitations": "Correlation measures agreement about one set of tasks. It does not establish the judge’s calibration for other types of safety claims."
+  },
+  {
+    "id": "qwen3-6-max-safari-judge-goal-s0713",
+    "title": "Rate safety goal alignment of a safety analysis",
+    "niceVersion": "2.2.0",
+    "niceId": "S0713",
+    "variantId": "qwen3-6-max-safari-reference-judge",
+    "alignment": "partial",
+    "mappingRationale": "Checking analytic output against the scenario and a relevant expert reference measures part of evaluating information quality.",
+    "studyId": "wu-2026-safari",
+    "citation": {
+      "locator": "Table 2, Section 4.1, safety goal alignment"
+    },
+    "method": "Judge candidate evaluations given the structured scenario and an expert reference. Compare model scores with scores from qualified safety engineers.",
+    "criteria": "Measure agreement using Spearman, Pearson and Kendall statistics.",
+    "outcome": "measured",
+    "result": "Spearman correlation: 0.951. Pearson correlation: 0.953. Kendall tau: 0.934.",
+    "constraints": {
+      "Validation": "180 sampled outputs",
+      "Judgment scale": "1–5 with normalization to 0–1"
+    },
+    "limitations": "Correlation measures agreement about one set of tasks. It does not establish the judge’s calibration for other types of safety claims."
   }
 ]
