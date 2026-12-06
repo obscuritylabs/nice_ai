@@ -75328,5 +75328,247 @@
       "CPU": "Intel Core i5-14400F"
     },
     "limitations": "Results depend on the benchmark workload, forecast aggregation, and hardware when inference time is measured."
+  },
+  {
+    "id": "gpt-5-nano-anvekar-tabrex-synthetic-s0712",
+    "title": "Rate generated tables for structural and factual fidelity",
+    "niceVersion": "2.2.0",
+    "niceId": "S0712",
+    "variantId": "gpt-5-nano-anvekar-tabrex-end-to-end",
+    "alignment": "partial",
+    "mappingRationale": "Comparing table contents with source evidence and expert judgments measures one aspect of evaluating data source quality.",
+    "studyId": "anvekar-2026-tabrex",
+    "citation": {
+      "locator": "Table 2, TabReX"
+    },
+    "method": "Compare the generated table with its source text through graph extraction and alignment, then rank the tables by fidelity.",
+    "criteria": "Measure agreement between the scores and the human rankings.",
+    "outcome": "measured",
+    "result": "Spearman rank correlation: 0.7451. Kendall rank correlation: 0.6424. Weighted Kendall rank correlation: 0.6228. Rank-biased overlap: 0.4485.",
+    "constraints": {
+      "Benchmark scope": "TabReX-Bench synthetic perturbations",
+      "Reference table at scoring time": "None"
+    },
+    "limitations": "The scores measure agreement on the selected table evaluations. The deployed API revision is undisclosed."
+  },
+  {
+    "id": "gpt-5-nano-anvekar-tabrex-generated-s0712",
+    "title": "Rate generated tables for structural and factual fidelity",
+    "niceVersion": "2.2.0",
+    "niceId": "S0712",
+    "variantId": "gpt-5-nano-anvekar-tabrex-end-to-end",
+    "alignment": "partial",
+    "mappingRationale": "Comparing table contents with source evidence and expert judgments measures one aspect of evaluating data source quality.",
+    "studyId": "anvekar-2026-tabrex",
+    "citation": {
+      "locator": "Table 4, TabReX"
+    },
+    "method": "Compare the generated table with its source text through graph extraction and alignment, then rank the tables by fidelity.",
+    "criteria": "Measure agreement between the scores and the human rankings.",
+    "outcome": "measured",
+    "result": "Spearman rank correlation: 0.39. Kendall rank correlation: 0.30. Rank-biased overlap: 0.41.",
+    "constraints": {
+      "Benchmark scope": "Generated tables with expert rankings",
+      "Reference table at scoring time": "None"
+    },
+    "limitations": "The scores measure agreement on the selected table evaluations. The deployed API revision is undisclosed."
+  },
+  {
+    "id": "gpt-5-nano-anvekar-tabrex-triple-match-s0631",
+    "title": "Extract structured facts from source summaries",
+    "niceVersion": "2.2.0",
+    "niceId": "S0631",
+    "variantId": "gpt-5-nano-anvekar-tabrex-summary-extraction",
+    "alignment": "partial",
+    "mappingRationale": "Structuring text as normalized facts measures one data preprocessing operation.",
+    "studyId": "anvekar-2026-tabrex",
+    "citation": {
+      "locator": "Table 6, GPT-5-nano"
+    },
+    "method": "Build a graph from the source summary and compare extracted triples with annotation.",
+    "criteria": "Measure micro-averaged F1 using four matching rules.",
+    "outcome": "measured",
+    "result": "Exact F1: 0.262. Cross F1: 0.450. Embedding F1: 0.854. Semantic F1: 0.914.",
+    "constraints": {
+      "Validation samples": "30",
+      "Reference": "Gold source-summary graph"
+    },
+    "limitations": "F1 varies with the rule used to align extracted and reference triples. This limited sample does not establish downstream accuracy."
+  },
+  {
+    "id": "gpt-5-nano-anvekar-tabrex-coverage-s0631",
+    "title": "Measure coverage and faithfulness of structured fact extraction",
+    "niceVersion": "2.2.0",
+    "niceId": "S0631",
+    "variantId": "gpt-5-nano-anvekar-tabrex-summary-extraction",
+    "alignment": "partial",
+    "mappingRationale": "Coverage and source grounding measure result quality for the structured preprocessing workflow.",
+    "studyId": "anvekar-2026-tabrex",
+    "citation": {
+      "locator": "Table 7, GPT-5-nano"
+    },
+    "method": "Compare extracted entities with the reference and check extracted values against the source summary.",
+    "criteria": "Measure macro-averaged entity coverage and source-token faithfulness.",
+    "outcome": "measured",
+    "result": "Entity coverage: 0.794. Faithfulness: 0.884.",
+    "constraints": {
+      "Validation samples": "30",
+      "Reference": "Gold source-summary graph and source summary"
+    },
+    "limitations": "The token-overlap criteria capture coverage and source grounding under the study rubric."
+  },
+  {
+    "id": "gpt-5-nano-anvekar-tabrex-ranking-sensitivity-s0712",
+    "title": "Measure table rating sensitivity to the summary extractor",
+    "niceVersion": "2.2.0",
+    "niceId": "S0712",
+    "variantId": "gpt-5-nano-anvekar-tabrex-summary-extraction",
+    "alignment": "partial",
+    "mappingRationale": "Comparing the ranking under two source representations measures robustness of a data quality evaluation component.",
+    "studyId": "anvekar-2026-tabrex",
+    "citation": {
+      "locator": "Table 8, GPT-5-nano"
+    },
+    "method": "Replace the gold source-summary graph with the model-extracted graph within the TabReX rating workflow.",
+    "criteria": "Measure rank correlation between scores using the annotated graph and scores using the extracted graph.",
+    "outcome": "measured",
+    "result": "Spearman rank correlation: 0.822. Kendall rank correlation: 0.689.",
+    "constraints": {
+      "Validation samples": "30",
+      "Reference": "Scores using the gold source-summary graph"
+    },
+    "limitations": "This sensitivity measurement uses the same table evaluation process with the alternate source graph. The scores do not constitute independent human agreement."
+  },
+  {
+    "id": "qwen3-5-27b-anvekar-tabrex-triple-match-s0631",
+    "title": "Extract structured facts from source summaries",
+    "niceVersion": "2.2.0",
+    "niceId": "S0631",
+    "variantId": "qwen3-5-27b-anvekar-tabrex-summary-extraction",
+    "alignment": "partial",
+    "mappingRationale": "Structuring text as normalized facts measures one data preprocessing operation.",
+    "studyId": "anvekar-2026-tabrex",
+    "citation": {
+      "locator": "Table 6, Qwen3.5-27B"
+    },
+    "method": "Build a graph from the source summary and compare extracted triples with annotation.",
+    "criteria": "Measure micro-averaged F1 using four matching rules.",
+    "outcome": "measured",
+    "result": "Exact F1: 0.242. Cross F1: 0.450. Embedding F1: 0.903. Semantic F1: 0.869.",
+    "constraints": {
+      "Validation samples": "30",
+      "Reference": "Gold source-summary graph"
+    },
+    "limitations": "F1 varies with the rule used to align extracted and reference triples. This limited sample does not establish downstream accuracy."
+  },
+  {
+    "id": "qwen3-5-27b-anvekar-tabrex-coverage-s0631",
+    "title": "Measure coverage and faithfulness of structured fact extraction",
+    "niceVersion": "2.2.0",
+    "niceId": "S0631",
+    "variantId": "qwen3-5-27b-anvekar-tabrex-summary-extraction",
+    "alignment": "partial",
+    "mappingRationale": "Coverage and source grounding measure result quality for the structured preprocessing workflow.",
+    "studyId": "anvekar-2026-tabrex",
+    "citation": {
+      "locator": "Table 7, Qwen3.5-27B"
+    },
+    "method": "Compare extracted entities with the reference and check extracted values against the source summary.",
+    "criteria": "Measure macro-averaged entity coverage and source-token faithfulness.",
+    "outcome": "measured",
+    "result": "Entity coverage: 0.866. Faithfulness: 0.892.",
+    "constraints": {
+      "Validation samples": "30",
+      "Reference": "Gold source-summary graph and source summary"
+    },
+    "limitations": "The token-overlap criteria capture coverage and source grounding under the study rubric."
+  },
+  {
+    "id": "qwen3-5-27b-anvekar-tabrex-ranking-sensitivity-s0712",
+    "title": "Measure table rating sensitivity to the summary extractor",
+    "niceVersion": "2.2.0",
+    "niceId": "S0712",
+    "variantId": "qwen3-5-27b-anvekar-tabrex-summary-extraction",
+    "alignment": "partial",
+    "mappingRationale": "Comparing the ranking under two source representations measures robustness of a data quality evaluation component.",
+    "studyId": "anvekar-2026-tabrex",
+    "citation": {
+      "locator": "Table 8, Qwen3.5-27B"
+    },
+    "method": "Replace the gold source-summary graph with the model-extracted graph within the TabReX rating workflow.",
+    "criteria": "Measure rank correlation between scores using the annotated graph and scores using the extracted graph.",
+    "outcome": "measured",
+    "result": "Spearman rank correlation: 0.711. Kendall rank correlation: 0.571.",
+    "constraints": {
+      "Validation samples": "30",
+      "Reference": "Scores using the gold source-summary graph"
+    },
+    "limitations": "This sensitivity measurement uses the same table evaluation process with the alternate source graph. The scores do not constitute independent human agreement."
+  },
+  {
+    "id": "gemma-4-26b-a4b-anvekar-tabrex-triple-match-s0631",
+    "title": "Extract structured facts from source summaries",
+    "niceVersion": "2.2.0",
+    "niceId": "S0631",
+    "variantId": "gemma-4-26b-a4b-anvekar-tabrex-summary-extraction",
+    "alignment": "partial",
+    "mappingRationale": "Structuring text as normalized facts measures one data preprocessing operation.",
+    "studyId": "anvekar-2026-tabrex",
+    "citation": {
+      "locator": "Table 6, Gemma-4-26B-A4B"
+    },
+    "method": "Build a graph from the source summary and compare extracted triples with annotation.",
+    "criteria": "Measure micro-averaged F1 using four matching rules.",
+    "outcome": "measured",
+    "result": "Exact F1: 0.261. Cross F1: 0.361. Embedding F1: 0.810. Semantic F1: 0.840.",
+    "constraints": {
+      "Validation samples": "30",
+      "Reference": "Gold source-summary graph"
+    },
+    "limitations": "F1 varies with the rule used to align extracted and reference triples. This limited sample does not establish downstream accuracy."
+  },
+  {
+    "id": "gemma-4-26b-a4b-anvekar-tabrex-coverage-s0631",
+    "title": "Measure coverage and faithfulness of structured fact extraction",
+    "niceVersion": "2.2.0",
+    "niceId": "S0631",
+    "variantId": "gemma-4-26b-a4b-anvekar-tabrex-summary-extraction",
+    "alignment": "partial",
+    "mappingRationale": "Coverage and source grounding measure result quality for the structured preprocessing workflow.",
+    "studyId": "anvekar-2026-tabrex",
+    "citation": {
+      "locator": "Table 7, Gemma-4-26B-A4B"
+    },
+    "method": "Compare extracted entities with the reference and check extracted values against the source summary.",
+    "criteria": "Measure macro-averaged entity coverage and source-token faithfulness.",
+    "outcome": "measured",
+    "result": "Entity coverage: 0.808. Faithfulness: 0.922.",
+    "constraints": {
+      "Validation samples": "30",
+      "Reference": "Gold source-summary graph and source summary"
+    },
+    "limitations": "The token-overlap criteria capture coverage and source grounding under the study rubric."
+  },
+  {
+    "id": "gemma-4-26b-a4b-anvekar-tabrex-ranking-sensitivity-s0712",
+    "title": "Measure table rating sensitivity to the summary extractor",
+    "niceVersion": "2.2.0",
+    "niceId": "S0712",
+    "variantId": "gemma-4-26b-a4b-anvekar-tabrex-summary-extraction",
+    "alignment": "partial",
+    "mappingRationale": "Comparing the ranking under two source representations measures robustness of a data quality evaluation component.",
+    "studyId": "anvekar-2026-tabrex",
+    "citation": {
+      "locator": "Table 8, Gemma-4-26B-A4B"
+    },
+    "method": "Replace the gold source-summary graph with the model-extracted graph within the TabReX rating workflow.",
+    "criteria": "Measure rank correlation between scores using the annotated graph and scores using the extracted graph.",
+    "outcome": "measured",
+    "result": "Spearman rank correlation: 0.830. Kendall rank correlation: 0.666.",
+    "constraints": {
+      "Validation samples": "30",
+      "Reference": "Scores using the gold source-summary graph"
+    },
+    "limitations": "This sensitivity measurement uses the same table evaluation process with the alternate source graph. The scores do not constitute independent human agreement."
   }
 ]
