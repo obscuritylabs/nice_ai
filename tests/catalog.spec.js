@@ -445,11 +445,12 @@ for (const [view, type] of [["nice", "task"], ["models", "variant"]]) {
     const count = Number((await status.innerText()).replace(/[^0-9]/g, ""));
     const pages = Math.ceil(count / 20);
     expect(pages).toBeGreaterThan(1);
+    const displayedPages = await page.evaluate(total => total.toLocaleString(), pages);
     const first = await rows.first().innerText();
     await page.getByRole("button", { name: "Next page" }).click();
-    await expect(page.getByText(`Page 2 of ${pages}`, { exact: true })).toBeVisible();
+    await expect(page.getByText(`Page 2 of ${displayedPages}`, { exact: true })).toBeVisible();
     await expect(rows.first()).not.toHaveText(first);
-    const secondPage = page.getByText(`Page 2 of ${pages}`, { exact: true });
+    const secondPage = page.getByText(`Page 2 of ${displayedPages}`, { exact: true });
     const entry = rows.first().getByRole("link");
     const target = await entry.getAttribute("href");
     expect(requests).toHaveLength(1);
