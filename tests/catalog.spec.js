@@ -390,7 +390,8 @@ test("Models groups Astra configurations by family and preserves exact variant a
       const familyLink = rows.locator(`a[href^="${prefix}${family}"]`);
       await expect(entryType.locator("option:checked")).toHaveText("Model families");
       await search.fill("Astra");
-      await expect(rows).toHaveCount(2);
+      await expect(rows.getByRole("link", { name: /^GPT-6 Astra\b/ })).toHaveCount(1);
+      await expect(familyLink).toHaveCount(1);
       await expect(familyLink).toContainText(`${models.find(model => model.id === family).variants.length} variants`);
       await search.fill(variant);
       await expect(rows).toHaveCount(1);
