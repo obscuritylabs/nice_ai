@@ -827,24 +827,31 @@ function checkBrowsePaths() {
     return anchor.hash;
   }
 
-  try {
-    for (const record of data.records.values()) {
-      const evidenceRoute = path("evidence", record.id);
-      const statementRoute = path("nice", record.niceId);
-      const variantRoute = path("models", record.variantId);
-
-      for (const route of [statementRoute, variantRoute]) {
-        openRoute(route);
-        openRoute(checkLink(evidenceRoute));
+  function checkParentRoutes(recordsByParent, parentView) {
+    for (const [id, records] of recordsByParent) {
+      openRoute(path(parentView, id));
+      const parentLinks = new Map([...detail.querySelectorAll("a")].map(link =>
+        [link.getAttribute("href"), link.hash]
+      ));
+      for (const record of records) {
+        const evidenceRoute = path("evidence", record.id);
+        const target = parentLinks.get(evidenceRoute);
+        if (!target) throw new Error(`Missing link to ${evidenceRoute} from ${path(parentView, id)}`);
+        openRoute(target);
         const hasResult = [...detail.querySelectorAll("p")]
           .some(paragraph => paragraph.textContent === record.result);
         if (detail.querySelector("h2").textContent !== record.title || !hasResult) {
           throw new Error(`Wrong evidence displayed at ${evidenceRoute}`);
         }
-        checkLink(statementRoute);
-        checkLink(variantRoute);
+        checkLink(path("nice", record.niceId));
+        checkLink(path("models", record.variantId));
       }
     }
+  }
+
+  try {
+    checkParentRoutes(data.byStatement, "nice");
+    checkParentRoutes(data.byVariant, "models");
   } finally {
     history.replaceState(history.state, "", initialURL);
     renderRoute();
