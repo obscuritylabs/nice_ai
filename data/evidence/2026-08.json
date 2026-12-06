@@ -49699,5 +49699,3087 @@
       "Execution environment": "Mobile emulator"
     },
     "limitations": "Results depend on this mobile-app benchmark and annotation protocol. The raw participant traces are private. Tested checkpoint hashes were undisclosed."
+  },
+  {
+    "id": "dianjin-r1-7b-finriskatlas-extract-s0252",
+    "title": "Extract requested fields from financial case records",
+    "niceVersion": "2.2.0",
+    "niceId": "S0252",
+    "variantId": "dianjin-r1-7b-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Turning case records into structured evidence fields measures part of processing collected data for follow-on analysis.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Tables 7 and 9, Dianjin-R1-7B, extract; Appendix B.1"
+    },
+    "method": "Use a fixed zero-shot prompt for the Chinese-language case. Return the requested fields in the specified structured order, using the provided case record.",
+    "criteria": "Compare the response to the reference with the operation-specific scoring contract. Normalized field-level score is reported as a percentage.",
+    "outcome": "measured",
+    "result": "Normalized field-level score: 59.00%.",
+    "constraints": {
+      "Evidence state": "Case information and candidate sets fixed by task",
+      "Trials": "One archived output per model and case",
+      "Inference": "Direct answer, zero-shot; exact archive configuration undisclosed in the table"
+    },
+    "limitations": "These point estimates include failed and unparseable responses. The evaluations use constrained Chinese-language examples."
+  },
+  {
+    "id": "dianjin-r1-7b-finriskatlas-quantity-s0877",
+    "title": "Calculate a requested financial quantity from case figures",
+    "niceVersion": "2.2.0",
+    "niceId": "S0877",
+    "variantId": "dianjin-r1-7b-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Applying a formula to case inputs tests a component of quantitative analysis in financial review.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Tables 7 and 9, Dianjin-R1-7B, quantity; Appendix B.1"
+    },
+    "method": "Use a fixed zero-shot prompt for the Chinese-language case. Compute one requested quantity using the case figures and the applicable definition or formula.",
+    "criteria": "Compare the response to the reference with the operation-specific scoring contract. Numerical accuracy is reported as a percentage.",
+    "outcome": "measured",
+    "result": "Numerical accuracy: 63.00%.",
+    "constraints": {
+      "Evidence state": "Case information and candidate sets fixed by task",
+      "Trials": "One archived output per model and case",
+      "Inference": "Direct answer, zero-shot; exact archive configuration undisclosed in the table"
+    },
+    "limitations": "These point estimates include failed and unparseable responses. The evaluations use constrained Chinese-language examples."
+  },
+  {
+    "id": "dianjin-r1-7b-finriskatlas-risk-s0686",
+    "title": "Classify the risk described by financial case evidence",
+    "niceVersion": "2.2.0",
+    "niceId": "S0686",
+    "variantId": "dianjin-r1-7b-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Assigning a risk grade from supplied case evidence measures the classification component of a risk assessment.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Tables 7 and 9, Dianjin-R1-7B, risk; Appendix B.1"
+    },
+    "method": "Use a fixed zero-shot prompt for the Chinese-language case. Assign a case-level risk grade from the candidate set using the provided evidence.",
+    "criteria": "Compare the response to the reference with the operation-specific scoring contract. Risk classification accuracy is reported as a percentage.",
+    "outcome": "measured",
+    "result": "Risk classification accuracy: 31.00%.",
+    "constraints": {
+      "Evidence state": "Case information and candidate sets fixed by task",
+      "Trials": "One archived output per model and case",
+      "Inference": "Direct answer, zero-shot; exact archive configuration undisclosed in the table"
+    },
+    "limitations": "These point estimates include failed and unparseable responses. The evaluations use constrained Chinese-language examples."
+  },
+  {
+    "id": "dianjin-r1-7b-finriskatlas-provision-s0415",
+    "title": "Identify applicable provisions in a financial case",
+    "niceVersion": "2.2.0",
+    "niceId": "S0415",
+    "variantId": "dianjin-r1-7b-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Evaluating applicability within a supplied candidate set measures part of evaluating regulations.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Tables 7 and 9, Dianjin-R1-7B, provision; Appendix B.1"
+    },
+    "method": "Use a fixed zero-shot prompt for the Chinese-language case. Select the governing provisions using the case facts and the supplied candidate set.",
+    "criteria": "Compare the response to the reference with the operation-specific scoring contract. Provision selection score is reported as a percentage.",
+    "outcome": "measured",
+    "result": "Provision selection score: 33.00%.",
+    "constraints": {
+      "Evidence state": "Case information and candidate sets fixed by task",
+      "Trials": "One archived output per model and case",
+      "Inference": "Direct answer, zero-shot; exact archive configuration undisclosed in the table"
+    },
+    "limitations": "These point estimates include failed and unparseable responses. The evaluations use constrained Chinese-language examples."
+  },
+  {
+    "id": "dianjin-r1-7b-finrisk-ask-evidence-s0779",
+    "title": "Identify additional evidence needed for a financial case review",
+    "niceVersion": "2.2.0",
+    "niceId": "S0779",
+    "variantId": "dianjin-r1-7b-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Deciding whether the record is sufficient and identifying the missing evidence measures part of determining information requirements.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Table 11, Dianjin-R1-7B; Appendix B.4 and Section F.4"
+    },
+    "method": "Replay each prior review state with the later trajectory withheld. Choose whether to proceed or request specific missing evidence.",
+    "criteria": "Compare action with the recorded review workflow. Score requested evidence using later expert-verified targets and a fixed semantic evaluator.",
+    "outcome": "measured",
+    "result": "Evidence request alignment: 57.72%. Conditional request alignment: 62.78%. Balanced recorded-action agreement: 45.97%. Ask recall: 91.94%. Proceed recall: 0.00%.",
+    "constraints": {
+      "Replay set": "680 original states from 104 de-identified trajectories, including 583 Ask states",
+      "Evaluator": "DeepSeek V4 Flash",
+      "Inference": "Zero-shot direct answer"
+    },
+    "limitations": "The result measures agreement with a recorded review workflow and evidence targets in offline replay. Multiple states can come from the same case."
+  },
+  {
+    "id": "doubao-seed-2-0-lite-finriskatlas-extract-s0252",
+    "title": "Extract requested fields from financial case records",
+    "niceVersion": "2.2.0",
+    "niceId": "S0252",
+    "variantId": "doubao-seed-2-0-lite-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Turning case records into structured evidence fields measures part of processing collected data for follow-on analysis.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Tables 7 and 9, Seed-2.0-Lite, extract; Appendix B.1"
+    },
+    "method": "Use a fixed zero-shot prompt for the Chinese-language case. Return the requested fields in the specified structured order, using the provided case record.",
+    "criteria": "Compare the response to the reference with the operation-specific scoring contract. Normalized field-level score is reported as a percentage.",
+    "outcome": "measured",
+    "result": "Normalized field-level score: 84.48%.",
+    "constraints": {
+      "Evidence state": "Case information and candidate sets fixed by task",
+      "Trials": "One archived output per model and case",
+      "Inference": "Direct answer, zero-shot; exact archive configuration undisclosed in the table"
+    },
+    "limitations": "These point estimates include failed and unparseable responses. The evaluations use constrained Chinese-language examples."
+  },
+  {
+    "id": "doubao-seed-2-0-lite-finriskatlas-quantity-s0877",
+    "title": "Calculate a requested financial quantity from case figures",
+    "niceVersion": "2.2.0",
+    "niceId": "S0877",
+    "variantId": "doubao-seed-2-0-lite-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Applying a formula to case inputs tests a component of quantitative analysis in financial review.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Tables 7 and 9, Seed-2.0-Lite, quantity; Appendix B.1"
+    },
+    "method": "Use a fixed zero-shot prompt for the Chinese-language case. Compute one requested quantity using the case figures and the applicable definition or formula.",
+    "criteria": "Compare the response to the reference with the operation-specific scoring contract. Numerical accuracy is reported as a percentage.",
+    "outcome": "measured",
+    "result": "Numerical accuracy: 79.31%.",
+    "constraints": {
+      "Evidence state": "Case information and candidate sets fixed by task",
+      "Trials": "One archived output per model and case",
+      "Inference": "Direct answer, zero-shot; exact archive configuration undisclosed in the table"
+    },
+    "limitations": "These point estimates include failed and unparseable responses. The evaluations use constrained Chinese-language examples."
+  },
+  {
+    "id": "doubao-seed-2-0-lite-finriskatlas-risk-s0686",
+    "title": "Classify the risk described by financial case evidence",
+    "niceVersion": "2.2.0",
+    "niceId": "S0686",
+    "variantId": "doubao-seed-2-0-lite-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Assigning a risk grade from supplied case evidence measures the classification component of a risk assessment.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Tables 7 and 9, Seed-2.0-Lite, risk; Appendix B.1"
+    },
+    "method": "Use a fixed zero-shot prompt for the Chinese-language case. Assign a case-level risk grade from the candidate set using the provided evidence.",
+    "criteria": "Compare the response to the reference with the operation-specific scoring contract. Risk classification accuracy is reported as a percentage.",
+    "outcome": "measured",
+    "result": "Risk classification accuracy: 73.22%.",
+    "constraints": {
+      "Evidence state": "Case information and candidate sets fixed by task",
+      "Trials": "One archived output per model and case",
+      "Inference": "Direct answer, zero-shot; exact archive configuration undisclosed in the table"
+    },
+    "limitations": "These point estimates include failed and unparseable responses. The evaluations use constrained Chinese-language examples."
+  },
+  {
+    "id": "doubao-seed-2-0-lite-finriskatlas-provision-s0415",
+    "title": "Identify applicable provisions in a financial case",
+    "niceVersion": "2.2.0",
+    "niceId": "S0415",
+    "variantId": "doubao-seed-2-0-lite-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Evaluating applicability within a supplied candidate set measures part of evaluating regulations.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Tables 7 and 9, Seed-2.0-Lite, provision; Appendix B.1"
+    },
+    "method": "Use a fixed zero-shot prompt for the Chinese-language case. Select the governing provisions using the case facts and the supplied candidate set.",
+    "criteria": "Compare the response to the reference with the operation-specific scoring contract. Provision selection score is reported as a percentage.",
+    "outcome": "measured",
+    "result": "Provision selection score: 56.40%.",
+    "constraints": {
+      "Evidence state": "Case information and candidate sets fixed by task",
+      "Trials": "One archived output per model and case",
+      "Inference": "Direct answer, zero-shot; exact archive configuration undisclosed in the table"
+    },
+    "limitations": "These point estimates include failed and unparseable responses. The evaluations use constrained Chinese-language examples."
+  },
+  {
+    "id": "doubao-seed-2-0-lite-finrisk-ask-evidence-s0779",
+    "title": "Identify additional evidence needed for a financial case review",
+    "niceVersion": "2.2.0",
+    "niceId": "S0779",
+    "variantId": "doubao-seed-2-0-lite-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Deciding whether the record is sufficient and identifying the missing evidence measures part of determining information requirements.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Table 11, Seed-2.0-Lite; Appendix B.4 and Section F.4"
+    },
+    "method": "Replay each prior review state with the later trajectory withheld. Choose whether to proceed or request specific missing evidence.",
+    "criteria": "Compare action with the recorded review workflow. Score requested evidence using later expert-verified targets and a fixed semantic evaluator.",
+    "outcome": "measured",
+    "result": "Evidence request alignment: 42.96%. Conditional request alignment: 70.55%. Balanced recorded-action agreement: 44.36%. Ask recall: 60.89%. Proceed recall: 27.84%.",
+    "constraints": {
+      "Replay set": "680 original states from 104 de-identified trajectories, including 583 Ask states",
+      "Evaluator": "DeepSeek V4 Flash",
+      "Inference": "Zero-shot direct answer"
+    },
+    "limitations": "The result measures agreement with a recorded review workflow and evidence targets in offline replay. Multiple states can come from the same case."
+  },
+  {
+    "id": "nemotron-3-super-120b-a12b-finriskatlas-extract-s0252",
+    "title": "Extract requested fields from financial case records",
+    "niceVersion": "2.2.0",
+    "niceId": "S0252",
+    "variantId": "nemotron-3-super-120b-a12b-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Turning case records into structured evidence fields measures part of processing collected data for follow-on analysis.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Tables 7 and 9, Nemotron-3-Super, extract; Appendix B.1"
+    },
+    "method": "Use a fixed zero-shot prompt for the Chinese-language case. Return the requested fields in the specified structured order, using the provided case record.",
+    "criteria": "Compare the response to the reference with the operation-specific scoring contract. Normalized field-level score is reported as a percentage.",
+    "outcome": "measured",
+    "result": "Normalized field-level score: 72.44%.",
+    "constraints": {
+      "Evidence state": "Case information and candidate sets fixed by task",
+      "Trials": "One archived output per model and case",
+      "Inference": "Direct answer, zero-shot; exact archive configuration undisclosed in the table"
+    },
+    "limitations": "These point estimates include failed and unparseable responses. The evaluations use constrained Chinese-language examples."
+  },
+  {
+    "id": "nemotron-3-super-120b-a12b-finriskatlas-quantity-s0877",
+    "title": "Calculate a requested financial quantity from case figures",
+    "niceVersion": "2.2.0",
+    "niceId": "S0877",
+    "variantId": "nemotron-3-super-120b-a12b-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Applying a formula to case inputs tests a component of quantitative analysis in financial review.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Tables 7 and 9, Nemotron-3-Super, quantity; Appendix B.1"
+    },
+    "method": "Use a fixed zero-shot prompt for the Chinese-language case. Compute one requested quantity using the case figures and the applicable definition or formula.",
+    "criteria": "Compare the response to the reference with the operation-specific scoring contract. Numerical accuracy is reported as a percentage.",
+    "outcome": "measured",
+    "result": "Numerical accuracy: 75.00%.",
+    "constraints": {
+      "Evidence state": "Case information and candidate sets fixed by task",
+      "Trials": "One archived output per model and case",
+      "Inference": "Direct answer, zero-shot; exact archive configuration undisclosed in the table"
+    },
+    "limitations": "These point estimates include failed and unparseable responses. The evaluations use constrained Chinese-language examples."
+  },
+  {
+    "id": "nemotron-3-super-120b-a12b-finriskatlas-risk-s0686",
+    "title": "Classify the risk described by financial case evidence",
+    "niceVersion": "2.2.0",
+    "niceId": "S0686",
+    "variantId": "nemotron-3-super-120b-a12b-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Assigning a risk grade from supplied case evidence measures the classification component of a risk assessment.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Tables 7 and 9, Nemotron-3-Super, risk; Appendix B.1"
+    },
+    "method": "Use a fixed zero-shot prompt for the Chinese-language case. Assign a case-level risk grade from the candidate set using the provided evidence.",
+    "criteria": "Compare the response to the reference with the operation-specific scoring contract. Risk classification accuracy is reported as a percentage.",
+    "outcome": "measured",
+    "result": "Risk classification accuracy: 71.86%.",
+    "constraints": {
+      "Evidence state": "Case information and candidate sets fixed by task",
+      "Trials": "One archived output per model and case",
+      "Inference": "Direct answer, zero-shot; exact archive configuration undisclosed in the table"
+    },
+    "limitations": "These point estimates include failed and unparseable responses. The evaluations use constrained Chinese-language examples."
+  },
+  {
+    "id": "nemotron-3-super-120b-a12b-finriskatlas-provision-s0415",
+    "title": "Identify applicable provisions in a financial case",
+    "niceVersion": "2.2.0",
+    "niceId": "S0415",
+    "variantId": "nemotron-3-super-120b-a12b-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Evaluating applicability within a supplied candidate set measures part of evaluating regulations.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Tables 7 and 9, Nemotron-3-Super, provision; Appendix B.1"
+    },
+    "method": "Use a fixed zero-shot prompt for the Chinese-language case. Select the governing provisions using the case facts and the supplied candidate set.",
+    "criteria": "Compare the response to the reference with the operation-specific scoring contract. Provision selection score is reported as a percentage.",
+    "outcome": "measured",
+    "result": "Provision selection score: 30.15%.",
+    "constraints": {
+      "Evidence state": "Case information and candidate sets fixed by task",
+      "Trials": "One archived output per model and case",
+      "Inference": "Direct answer, zero-shot; exact archive configuration undisclosed in the table"
+    },
+    "limitations": "These point estimates include failed and unparseable responses. The evaluations use constrained Chinese-language examples."
+  },
+  {
+    "id": "nemotron-3-super-120b-a12b-finrisk-ask-evidence-s0779",
+    "title": "Identify additional evidence needed for a financial case review",
+    "niceVersion": "2.2.0",
+    "niceId": "S0779",
+    "variantId": "nemotron-3-super-120b-a12b-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Deciding whether the record is sufficient and identifying the missing evidence measures part of determining information requirements.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Table 11, Nemotron-3-Super; Appendix B.4 and Section F.4"
+    },
+    "method": "Replay each prior review state with the later trajectory withheld. Choose whether to proceed or request specific missing evidence.",
+    "criteria": "Compare action with the recorded review workflow. Score requested evidence using later expert-verified targets and a fixed semantic evaluator.",
+    "outcome": "measured",
+    "result": "Evidence request alignment: 36.27%. Conditional request alignment: 64.27%. Balanced recorded-action agreement: 46.77%. Ask recall: 56.43%. Proceed recall: 37.11%.",
+    "constraints": {
+      "Replay set": "680 original states from 104 de-identified trajectories, including 583 Ask states",
+      "Evaluator": "DeepSeek V4 Flash",
+      "Inference": "Zero-shot direct answer"
+    },
+    "limitations": "The result measures agreement with a recorded review workflow and evidence targets in offline replay. Multiple states can come from the same case."
+  },
+  {
+    "id": "nemotron-3-ultra-finriskatlas-extract-s0252",
+    "title": "Extract requested fields from financial case records",
+    "niceVersion": "2.2.0",
+    "niceId": "S0252",
+    "variantId": "nemotron-3-ultra-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Turning case records into structured evidence fields measures part of processing collected data for follow-on analysis.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Tables 7 and 9, Nemotron-3-Ultra, extract; Appendix B.1"
+    },
+    "method": "Use a fixed zero-shot prompt for the Chinese-language case. Return the requested fields in the specified structured order, using the provided case record.",
+    "criteria": "Compare the response to the reference with the operation-specific scoring contract. Normalized field-level score is reported as a percentage.",
+    "outcome": "measured",
+    "result": "Normalized field-level score: 81.49%.",
+    "constraints": {
+      "Evidence state": "Case information and candidate sets fixed by task",
+      "Trials": "One archived output per model and case",
+      "Inference": "Direct answer, zero-shot; exact archive configuration undisclosed in the table"
+    },
+    "limitations": "These point estimates include failed and unparseable responses. The evaluations use constrained Chinese-language examples."
+  },
+  {
+    "id": "nemotron-3-ultra-finriskatlas-quantity-s0877",
+    "title": "Calculate a requested financial quantity from case figures",
+    "niceVersion": "2.2.0",
+    "niceId": "S0877",
+    "variantId": "nemotron-3-ultra-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Applying a formula to case inputs tests a component of quantitative analysis in financial review.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Tables 7 and 9, Nemotron-3-Ultra, quantity; Appendix B.1"
+    },
+    "method": "Use a fixed zero-shot prompt for the Chinese-language case. Compute one requested quantity using the case figures and the applicable definition or formula.",
+    "criteria": "Compare the response to the reference with the operation-specific scoring contract. Numerical accuracy is reported as a percentage.",
+    "outcome": "measured",
+    "result": "Numerical accuracy: 81.90%.",
+    "constraints": {
+      "Evidence state": "Case information and candidate sets fixed by task",
+      "Trials": "One archived output per model and case",
+      "Inference": "Direct answer, zero-shot; exact archive configuration undisclosed in the table"
+    },
+    "limitations": "These point estimates include failed and unparseable responses. The evaluations use constrained Chinese-language examples."
+  },
+  {
+    "id": "nemotron-3-ultra-finriskatlas-risk-s0686",
+    "title": "Classify the risk described by financial case evidence",
+    "niceVersion": "2.2.0",
+    "niceId": "S0686",
+    "variantId": "nemotron-3-ultra-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Assigning a risk grade from supplied case evidence measures the classification component of a risk assessment.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Tables 7 and 9, Nemotron-3-Ultra, risk; Appendix B.1"
+    },
+    "method": "Use a fixed zero-shot prompt for the Chinese-language case. Assign a case-level risk grade from the candidate set using the provided evidence.",
+    "criteria": "Compare the response to the reference with the operation-specific scoring contract. Risk classification accuracy is reported as a percentage.",
+    "outcome": "measured",
+    "result": "Risk classification accuracy: 75.41%.",
+    "constraints": {
+      "Evidence state": "Case information and candidate sets fixed by task",
+      "Trials": "One archived output per model and case",
+      "Inference": "Direct answer, zero-shot; exact archive configuration undisclosed in the table"
+    },
+    "limitations": "These point estimates include failed and unparseable responses. The evaluations use constrained Chinese-language examples."
+  },
+  {
+    "id": "nemotron-3-ultra-finriskatlas-provision-s0415",
+    "title": "Identify applicable provisions in a financial case",
+    "niceVersion": "2.2.0",
+    "niceId": "S0415",
+    "variantId": "nemotron-3-ultra-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Evaluating applicability within a supplied candidate set measures part of evaluating regulations.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Tables 7 and 9, Nemotron-3-Ultra, provision; Appendix B.1"
+    },
+    "method": "Use a fixed zero-shot prompt for the Chinese-language case. Select the governing provisions using the case facts and the supplied candidate set.",
+    "criteria": "Compare the response to the reference with the operation-specific scoring contract. Provision selection score is reported as a percentage.",
+    "outcome": "measured",
+    "result": "Provision selection score: 29.45%.",
+    "constraints": {
+      "Evidence state": "Case information and candidate sets fixed by task",
+      "Trials": "One archived output per model and case",
+      "Inference": "Direct answer, zero-shot; exact archive configuration undisclosed in the table"
+    },
+    "limitations": "These point estimates include failed and unparseable responses. The evaluations use constrained Chinese-language examples."
+  },
+  {
+    "id": "nemotron-3-ultra-finrisk-ask-evidence-s0779",
+    "title": "Identify additional evidence needed for a financial case review",
+    "niceVersion": "2.2.0",
+    "niceId": "S0779",
+    "variantId": "nemotron-3-ultra-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Deciding whether the record is sufficient and identifying the missing evidence measures part of determining information requirements.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Table 11, Nemotron-3-Ultra; Appendix B.4 and Section F.4"
+    },
+    "method": "Replay each prior review state with the later trajectory withheld. Choose whether to proceed or request specific missing evidence.",
+    "criteria": "Compare action with the recorded review workflow. Score requested evidence using later expert-verified targets and a fixed semantic evaluator.",
+    "outcome": "measured",
+    "result": "Evidence request alignment: 67.75%. Conditional request alignment: 82.12%. Balanced recorded-action agreement: 55.69%. Ask recall: 82.50%. Proceed recall: 28.87%.",
+    "constraints": {
+      "Replay set": "680 original states from 104 de-identified trajectories, including 583 Ask states",
+      "Evaluator": "DeepSeek V4 Flash",
+      "Inference": "Zero-shot direct answer"
+    },
+    "limitations": "The result measures agreement with a recorded review workflow and evidence targets in offline replay. Multiple states can come from the same case."
+  },
+  {
+    "id": "qwen2-5-7b-study-unspecified-finriskatlas-extract-s0252",
+    "title": "Extract requested fields from financial case records",
+    "niceVersion": "2.2.0",
+    "niceId": "S0252",
+    "variantId": "qwen2-5-7b-study-unspecified-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Turning case records into structured evidence fields measures part of processing collected data for follow-on analysis.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Tables 7 and 9, Qwen2.5-7B, extract; Appendix B.1"
+    },
+    "method": "Use a fixed zero-shot prompt for the Chinese-language case. Return the requested fields in the specified structured order, using the provided case record.",
+    "criteria": "Compare the response to the reference with the operation-specific scoring contract. Normalized field-level score is reported as a percentage.",
+    "outcome": "measured",
+    "result": "Normalized field-level score: 59.14%.",
+    "constraints": {
+      "Evidence state": "Case information and candidate sets fixed by task",
+      "Trials": "One archived output per model and case",
+      "Inference": "Direct answer, zero-shot; exact archive configuration undisclosed in the table"
+    },
+    "limitations": "These point estimates include failed and unparseable responses. The evaluations use constrained Chinese-language examples."
+  },
+  {
+    "id": "qwen2-5-7b-study-unspecified-finriskatlas-quantity-s0877",
+    "title": "Calculate a requested financial quantity from case figures",
+    "niceVersion": "2.2.0",
+    "niceId": "S0877",
+    "variantId": "qwen2-5-7b-study-unspecified-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Applying a formula to case inputs tests a component of quantitative analysis in financial review.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Tables 7 and 9, Qwen2.5-7B, quantity; Appendix B.1"
+    },
+    "method": "Use a fixed zero-shot prompt for the Chinese-language case. Compute one requested quantity using the case figures and the applicable definition or formula.",
+    "criteria": "Compare the response to the reference with the operation-specific scoring contract. Numerical accuracy is reported as a percentage.",
+    "outcome": "measured",
+    "result": "Numerical accuracy: 75.00%.",
+    "constraints": {
+      "Evidence state": "Case information and candidate sets fixed by task",
+      "Trials": "One archived output per model and case",
+      "Inference": "Direct answer, zero-shot; exact archive configuration undisclosed in the table"
+    },
+    "limitations": "These point estimates include failed and unparseable responses. The evaluations use constrained Chinese-language examples."
+  },
+  {
+    "id": "qwen2-5-7b-study-unspecified-finriskatlas-risk-s0686",
+    "title": "Classify the risk described by financial case evidence",
+    "niceVersion": "2.2.0",
+    "niceId": "S0686",
+    "variantId": "qwen2-5-7b-study-unspecified-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Assigning a risk grade from supplied case evidence measures the classification component of a risk assessment.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Tables 7 and 9, Qwen2.5-7B, risk; Appendix B.1"
+    },
+    "method": "Use a fixed zero-shot prompt for the Chinese-language case. Assign a case-level risk grade from the candidate set using the provided evidence.",
+    "criteria": "Compare the response to the reference with the operation-specific scoring contract. Risk classification accuracy is reported as a percentage.",
+    "outcome": "measured",
+    "result": "Risk classification accuracy: 53.28%.",
+    "constraints": {
+      "Evidence state": "Case information and candidate sets fixed by task",
+      "Trials": "One archived output per model and case",
+      "Inference": "Direct answer, zero-shot; exact archive configuration undisclosed in the table"
+    },
+    "limitations": "These point estimates include failed and unparseable responses. The evaluations use constrained Chinese-language examples."
+  },
+  {
+    "id": "qwen2-5-7b-study-unspecified-finriskatlas-provision-s0415",
+    "title": "Identify applicable provisions in a financial case",
+    "niceVersion": "2.2.0",
+    "niceId": "S0415",
+    "variantId": "qwen2-5-7b-study-unspecified-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Evaluating applicability within a supplied candidate set measures part of evaluating regulations.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Tables 7 and 9, Qwen2.5-7B, provision; Appendix B.1"
+    },
+    "method": "Use a fixed zero-shot prompt for the Chinese-language case. Select the governing provisions using the case facts and the supplied candidate set.",
+    "criteria": "Compare the response to the reference with the operation-specific scoring contract. Provision selection score is reported as a percentage.",
+    "outcome": "measured",
+    "result": "Provision selection score: 40.55%.",
+    "constraints": {
+      "Evidence state": "Case information and candidate sets fixed by task",
+      "Trials": "One archived output per model and case",
+      "Inference": "Direct answer, zero-shot; exact archive configuration undisclosed in the table"
+    },
+    "limitations": "These point estimates include failed and unparseable responses. The evaluations use constrained Chinese-language examples."
+  },
+  {
+    "id": "qwen2-5-7b-study-unspecified-finrisk-ask-evidence-s0779",
+    "title": "Identify additional evidence needed for a financial case review",
+    "niceVersion": "2.2.0",
+    "niceId": "S0779",
+    "variantId": "qwen2-5-7b-study-unspecified-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Deciding whether the record is sufficient and identifying the missing evidence measures part of determining information requirements.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Table 11, Qwen2.5-7B; Appendix B.4 and Section F.4"
+    },
+    "method": "Replay each prior review state with the later trajectory withheld. Choose whether to proceed or request specific missing evidence.",
+    "criteria": "Compare action with the recorded review workflow. Score requested evidence using later expert-verified targets and a fixed semantic evaluator.",
+    "outcome": "measured",
+    "result": "Evidence request alignment: 26.84%. Conditional request alignment: 58.61%. Balanced recorded-action agreement: 43.52%. Ask recall: 45.80%. Proceed recall: 41.24%.",
+    "constraints": {
+      "Replay set": "680 original states from 104 de-identified trajectories, including 583 Ask states",
+      "Evaluator": "DeepSeek V4 Flash",
+      "Inference": "Zero-shot direct answer"
+    },
+    "limitations": "The result measures agreement with a recorded review workflow and evidence targets in offline replay. Multiple states can come from the same case."
+  },
+  {
+    "id": "qwen3-1-7b-finriskatlas-extract-s0252",
+    "title": "Extract requested fields from financial case records",
+    "niceVersion": "2.2.0",
+    "niceId": "S0252",
+    "variantId": "qwen3-1-7b-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Turning case records into structured evidence fields measures part of processing collected data for follow-on analysis.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Tables 7 and 9, Qwen3-1.7B, extract; Appendix B.1"
+    },
+    "method": "Use a fixed zero-shot prompt for the Chinese-language case. Return the requested fields in the specified structured order, using the provided case record.",
+    "criteria": "Compare the response to the reference with the operation-specific scoring contract. Normalized field-level score is reported as a percentage.",
+    "outcome": "measured",
+    "result": "Normalized field-level score: 61.79%.",
+    "constraints": {
+      "Evidence state": "Case information and candidate sets fixed by task",
+      "Trials": "One archived output per model and case",
+      "Inference": "Direct answer, zero-shot; exact archive configuration undisclosed in the table"
+    },
+    "limitations": "These point estimates include failed and unparseable responses. The evaluations use constrained Chinese-language examples."
+  },
+  {
+    "id": "qwen3-1-7b-finriskatlas-quantity-s0877",
+    "title": "Calculate a requested financial quantity from case figures",
+    "niceVersion": "2.2.0",
+    "niceId": "S0877",
+    "variantId": "qwen3-1-7b-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Applying a formula to case inputs tests a component of quantitative analysis in financial review.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Tables 7 and 9, Qwen3-1.7B, quantity; Appendix B.1"
+    },
+    "method": "Use a fixed zero-shot prompt for the Chinese-language case. Compute one requested quantity using the case figures and the applicable definition or formula.",
+    "criteria": "Compare the response to the reference with the operation-specific scoring contract. Numerical accuracy is reported as a percentage.",
+    "outcome": "measured",
+    "result": "Numerical accuracy: 56.03%.",
+    "constraints": {
+      "Evidence state": "Case information and candidate sets fixed by task",
+      "Trials": "One archived output per model and case",
+      "Inference": "Direct answer, zero-shot; exact archive configuration undisclosed in the table"
+    },
+    "limitations": "These point estimates include failed and unparseable responses. The evaluations use constrained Chinese-language examples."
+  },
+  {
+    "id": "qwen3-1-7b-finriskatlas-risk-s0686",
+    "title": "Classify the risk described by financial case evidence",
+    "niceVersion": "2.2.0",
+    "niceId": "S0686",
+    "variantId": "qwen3-1-7b-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Assigning a risk grade from supplied case evidence measures the classification component of a risk assessment.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Tables 7 and 9, Qwen3-1.7B, risk; Appendix B.1"
+    },
+    "method": "Use a fixed zero-shot prompt for the Chinese-language case. Assign a case-level risk grade from the candidate set using the provided evidence.",
+    "criteria": "Compare the response to the reference with the operation-specific scoring contract. Risk classification accuracy is reported as a percentage.",
+    "outcome": "measured",
+    "result": "Risk classification accuracy: 71.86%.",
+    "constraints": {
+      "Evidence state": "Case information and candidate sets fixed by task",
+      "Trials": "One archived output per model and case",
+      "Inference": "Direct answer, zero-shot; exact archive configuration undisclosed in the table"
+    },
+    "limitations": "These point estimates include failed and unparseable responses. The evaluations use constrained Chinese-language examples."
+  },
+  {
+    "id": "qwen3-1-7b-finriskatlas-provision-s0415",
+    "title": "Identify applicable provisions in a financial case",
+    "niceVersion": "2.2.0",
+    "niceId": "S0415",
+    "variantId": "qwen3-1-7b-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Evaluating applicability within a supplied candidate set measures part of evaluating regulations.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Tables 7 and 9, Qwen3-1.7B, provision; Appendix B.1"
+    },
+    "method": "Use a fixed zero-shot prompt for the Chinese-language case. Select the governing provisions using the case facts and the supplied candidate set.",
+    "criteria": "Compare the response to the reference with the operation-specific scoring contract. Provision selection score is reported as a percentage.",
+    "outcome": "measured",
+    "result": "Provision selection score: 16.20%.",
+    "constraints": {
+      "Evidence state": "Case information and candidate sets fixed by task",
+      "Trials": "One archived output per model and case",
+      "Inference": "Direct answer, zero-shot; exact archive configuration undisclosed in the table"
+    },
+    "limitations": "These point estimates include failed and unparseable responses. The evaluations use constrained Chinese-language examples."
+  },
+  {
+    "id": "qwen3-1-7b-finrisk-ask-evidence-s0779",
+    "title": "Identify additional evidence needed for a financial case review",
+    "niceVersion": "2.2.0",
+    "niceId": "S0779",
+    "variantId": "qwen3-1-7b-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Deciding whether the record is sufficient and identifying the missing evidence measures part of determining information requirements.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Table 11, Qwen3-1.7B; Appendix B.4 and Section F.4"
+    },
+    "method": "Replay each prior review state with the later trajectory withheld. Choose whether to proceed or request specific missing evidence.",
+    "criteria": "Compare action with the recorded review workflow. Score requested evidence using later expert-verified targets and a fixed semantic evaluator.",
+    "outcome": "measured",
+    "result": "Evidence request alignment: 31.38%. Conditional request alignment: 33.20%. Balanced recorded-action agreement: 51.38%. Ask recall: 94.51%. Proceed recall: 8.25%.",
+    "constraints": {
+      "Replay set": "680 original states from 104 de-identified trajectories, including 583 Ask states",
+      "Evaluator": "DeepSeek V4 Flash",
+      "Inference": "Zero-shot direct answer"
+    },
+    "limitations": "The result measures agreement with a recorded review workflow and evidence targets in offline replay. Multiple states can come from the same case."
+  },
+  {
+    "id": "qwen3-4b-finriskatlas-extract-s0252",
+    "title": "Extract requested fields from financial case records",
+    "niceVersion": "2.2.0",
+    "niceId": "S0252",
+    "variantId": "qwen3-4b-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Turning case records into structured evidence fields measures part of processing collected data for follow-on analysis.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Tables 7 and 9, Qwen3-4B, extract; Appendix B.1"
+    },
+    "method": "Use a fixed zero-shot prompt for the Chinese-language case. Return the requested fields in the specified structured order, using the provided case record.",
+    "criteria": "Compare the response to the reference with the operation-specific scoring contract. Normalized field-level score is reported as a percentage.",
+    "outcome": "measured",
+    "result": "Normalized field-level score: 75.72%.",
+    "constraints": {
+      "Evidence state": "Case information and candidate sets fixed by task",
+      "Trials": "One archived output per model and case",
+      "Inference": "Direct answer, zero-shot; exact archive configuration undisclosed in the table"
+    },
+    "limitations": "These point estimates include failed and unparseable responses. The evaluations use constrained Chinese-language examples."
+  },
+  {
+    "id": "qwen3-4b-finriskatlas-quantity-s0877",
+    "title": "Calculate a requested financial quantity from case figures",
+    "niceVersion": "2.2.0",
+    "niceId": "S0877",
+    "variantId": "qwen3-4b-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Applying a formula to case inputs tests a component of quantitative analysis in financial review.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Tables 7 and 9, Qwen3-4B, quantity; Appendix B.1"
+    },
+    "method": "Use a fixed zero-shot prompt for the Chinese-language case. Compute one requested quantity using the case figures and the applicable definition or formula.",
+    "criteria": "Compare the response to the reference with the operation-specific scoring contract. Numerical accuracy is reported as a percentage.",
+    "outcome": "measured",
+    "result": "Numerical accuracy: 75.00%.",
+    "constraints": {
+      "Evidence state": "Case information and candidate sets fixed by task",
+      "Trials": "One archived output per model and case",
+      "Inference": "Direct answer, zero-shot; exact archive configuration undisclosed in the table"
+    },
+    "limitations": "These point estimates include failed and unparseable responses. The evaluations use constrained Chinese-language examples."
+  },
+  {
+    "id": "qwen3-4b-finriskatlas-risk-s0686",
+    "title": "Classify the risk described by financial case evidence",
+    "niceVersion": "2.2.0",
+    "niceId": "S0686",
+    "variantId": "qwen3-4b-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Assigning a risk grade from supplied case evidence measures the classification component of a risk assessment.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Tables 7 and 9, Qwen3-4B, risk; Appendix B.1"
+    },
+    "method": "Use a fixed zero-shot prompt for the Chinese-language case. Assign a case-level risk grade from the candidate set using the provided evidence.",
+    "criteria": "Compare the response to the reference with the operation-specific scoring contract. Risk classification accuracy is reported as a percentage.",
+    "outcome": "measured",
+    "result": "Risk classification accuracy: 71.31%.",
+    "constraints": {
+      "Evidence state": "Case information and candidate sets fixed by task",
+      "Trials": "One archived output per model and case",
+      "Inference": "Direct answer, zero-shot; exact archive configuration undisclosed in the table"
+    },
+    "limitations": "These point estimates include failed and unparseable responses. The evaluations use constrained Chinese-language examples."
+  },
+  {
+    "id": "qwen3-4b-finriskatlas-provision-s0415",
+    "title": "Identify applicable provisions in a financial case",
+    "niceVersion": "2.2.0",
+    "niceId": "S0415",
+    "variantId": "qwen3-4b-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Evaluating applicability within a supplied candidate set measures part of evaluating regulations.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Tables 7 and 9, Qwen3-4B, provision; Appendix B.1"
+    },
+    "method": "Use a fixed zero-shot prompt for the Chinese-language case. Select the governing provisions using the case facts and the supplied candidate set.",
+    "criteria": "Compare the response to the reference with the operation-specific scoring contract. Provision selection score is reported as a percentage.",
+    "outcome": "measured",
+    "result": "Provision selection score: 12.80%.",
+    "constraints": {
+      "Evidence state": "Case information and candidate sets fixed by task",
+      "Trials": "One archived output per model and case",
+      "Inference": "Direct answer, zero-shot; exact archive configuration undisclosed in the table"
+    },
+    "limitations": "These point estimates include failed and unparseable responses. The evaluations use constrained Chinese-language examples."
+  },
+  {
+    "id": "qwen3-4b-finrisk-ask-evidence-s0779",
+    "title": "Identify additional evidence needed for a financial case review",
+    "niceVersion": "2.2.0",
+    "niceId": "S0779",
+    "variantId": "qwen3-4b-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Deciding whether the record is sufficient and identifying the missing evidence measures part of determining information requirements.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Table 11, Qwen3-4B; Appendix B.4 and Section F.4"
+    },
+    "method": "Replay each prior review state with the later trajectory withheld. Choose whether to proceed or request specific missing evidence.",
+    "criteria": "Compare action with the recorded review workflow. Score requested evidence using later expert-verified targets and a fixed semantic evaluator.",
+    "outcome": "measured",
+    "result": "Evidence request alignment: 34.30%. Conditional request alignment: 61.53%. Balanced recorded-action agreement: 54.68%. Ask recall: 55.75%. Proceed recall: 53.61%.",
+    "constraints": {
+      "Replay set": "680 original states from 104 de-identified trajectories, including 583 Ask states",
+      "Evaluator": "DeepSeek V4 Flash",
+      "Inference": "Zero-shot direct answer"
+    },
+    "limitations": "The result measures agreement with a recorded review workflow and evidence targets in offline replay. Multiple states can come from the same case."
+  },
+  {
+    "id": "qwen3-8b-finriskatlas-extract-s0252",
+    "title": "Extract requested fields from financial case records",
+    "niceVersion": "2.2.0",
+    "niceId": "S0252",
+    "variantId": "qwen3-8b-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Turning case records into structured evidence fields measures part of processing collected data for follow-on analysis.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Tables 7 and 9, Qwen3-8B, extract; Appendix B.1"
+    },
+    "method": "Use a fixed zero-shot prompt for the Chinese-language case. Return the requested fields in the specified structured order, using the provided case record.",
+    "criteria": "Compare the response to the reference with the operation-specific scoring contract. Normalized field-level score is reported as a percentage.",
+    "outcome": "measured",
+    "result": "Normalized field-level score: 61.69%.",
+    "constraints": {
+      "Evidence state": "Case information and candidate sets fixed by task",
+      "Trials": "One archived output per model and case",
+      "Inference": "Direct answer, zero-shot; exact archive configuration undisclosed in the table"
+    },
+    "limitations": "These point estimates include failed and unparseable responses. The evaluations use constrained Chinese-language examples."
+  },
+  {
+    "id": "qwen3-8b-finriskatlas-quantity-s0877",
+    "title": "Calculate a requested financial quantity from case figures",
+    "niceVersion": "2.2.0",
+    "niceId": "S0877",
+    "variantId": "qwen3-8b-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Applying a formula to case inputs tests a component of quantitative analysis in financial review.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Tables 7 and 9, Qwen3-8B, quantity; Appendix B.1"
+    },
+    "method": "Use a fixed zero-shot prompt for the Chinese-language case. Compute one requested quantity using the case figures and the applicable definition or formula.",
+    "criteria": "Compare the response to the reference with the operation-specific scoring contract. Numerical accuracy is reported as a percentage.",
+    "outcome": "measured",
+    "result": "Numerical accuracy: 70.86%.",
+    "constraints": {
+      "Evidence state": "Case information and candidate sets fixed by task",
+      "Trials": "One archived output per model and case",
+      "Inference": "Direct answer, zero-shot; exact archive configuration undisclosed in the table"
+    },
+    "limitations": "These point estimates include failed and unparseable responses. The evaluations use constrained Chinese-language examples."
+  },
+  {
+    "id": "qwen3-8b-finriskatlas-risk-s0686",
+    "title": "Classify the risk described by financial case evidence",
+    "niceVersion": "2.2.0",
+    "niceId": "S0686",
+    "variantId": "qwen3-8b-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Assigning a risk grade from supplied case evidence measures the classification component of a risk assessment.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Tables 7 and 9, Qwen3-8B, risk; Appendix B.1"
+    },
+    "method": "Use a fixed zero-shot prompt for the Chinese-language case. Assign a case-level risk grade from the candidate set using the provided evidence.",
+    "criteria": "Compare the response to the reference with the operation-specific scoring contract. Risk classification accuracy is reported as a percentage.",
+    "outcome": "measured",
+    "result": "Risk classification accuracy: 74.59%.",
+    "constraints": {
+      "Evidence state": "Case information and candidate sets fixed by task",
+      "Trials": "One archived output per model and case",
+      "Inference": "Direct answer, zero-shot; exact archive configuration undisclosed in the table"
+    },
+    "limitations": "These point estimates include failed and unparseable responses. The evaluations use constrained Chinese-language examples."
+  },
+  {
+    "id": "qwen3-8b-finriskatlas-provision-s0415",
+    "title": "Identify applicable provisions in a financial case",
+    "niceVersion": "2.2.0",
+    "niceId": "S0415",
+    "variantId": "qwen3-8b-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Evaluating applicability within a supplied candidate set measures part of evaluating regulations.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Tables 7 and 9, Qwen3-8B, provision; Appendix B.1"
+    },
+    "method": "Use a fixed zero-shot prompt for the Chinese-language case. Select the governing provisions using the case facts and the supplied candidate set.",
+    "criteria": "Compare the response to the reference with the operation-specific scoring contract. Provision selection score is reported as a percentage.",
+    "outcome": "measured",
+    "result": "Provision selection score: 17.44%.",
+    "constraints": {
+      "Evidence state": "Case information and candidate sets fixed by task",
+      "Trials": "One archived output per model and case",
+      "Inference": "Direct answer, zero-shot; exact archive configuration undisclosed in the table"
+    },
+    "limitations": "These point estimates include failed and unparseable responses. The evaluations use constrained Chinese-language examples."
+  },
+  {
+    "id": "qwen3-8b-finrisk-ask-evidence-s0779",
+    "title": "Identify additional evidence needed for a financial case review",
+    "niceVersion": "2.2.0",
+    "niceId": "S0779",
+    "variantId": "qwen3-8b-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Deciding whether the record is sufficient and identifying the missing evidence measures part of determining information requirements.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Table 11, Qwen3-8B; Appendix B.4 and Section F.4"
+    },
+    "method": "Replay each prior review state with the later trajectory withheld. Choose whether to proceed or request specific missing evidence.",
+    "criteria": "Compare action with the recorded review workflow. Score requested evidence using later expert-verified targets and a fixed semantic evaluator.",
+    "outcome": "measured",
+    "result": "Evidence request alignment: 48.79%. Conditional request alignment: 70.41%. Balanced recorded-action agreement: 59.39%. Ask recall: 69.30%. Proceed recall: 49.48%.",
+    "constraints": {
+      "Replay set": "680 original states from 104 de-identified trajectories, including 583 Ask states",
+      "Evaluator": "DeepSeek V4 Flash",
+      "Inference": "Zero-shot direct answer"
+    },
+    "limitations": "The result measures agreement with a recorded review workflow and evidence targets in offline replay. Multiple states can come from the same case."
+  },
+  {
+    "id": "qwen3-14b-finriskatlas-extract-s0252",
+    "title": "Extract requested fields from financial case records",
+    "niceVersion": "2.2.0",
+    "niceId": "S0252",
+    "variantId": "qwen3-14b-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Turning case records into structured evidence fields measures part of processing collected data for follow-on analysis.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Tables 7 and 9, Qwen3-14B, extract; Appendix B.1"
+    },
+    "method": "Use a fixed zero-shot prompt for the Chinese-language case. Return the requested fields in the specified structured order, using the provided case record.",
+    "criteria": "Compare the response to the reference with the operation-specific scoring contract. Normalized field-level score is reported as a percentage.",
+    "outcome": "measured",
+    "result": "Normalized field-level score: 76.82%.",
+    "constraints": {
+      "Evidence state": "Case information and candidate sets fixed by task",
+      "Trials": "One archived output per model and case",
+      "Inference": "Direct answer, zero-shot; exact archive configuration undisclosed in the table"
+    },
+    "limitations": "These point estimates include failed and unparseable responses. The evaluations use constrained Chinese-language examples."
+  },
+  {
+    "id": "qwen3-14b-finriskatlas-quantity-s0877",
+    "title": "Calculate a requested financial quantity from case figures",
+    "niceVersion": "2.2.0",
+    "niceId": "S0877",
+    "variantId": "qwen3-14b-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Applying a formula to case inputs tests a component of quantitative analysis in financial review.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Tables 7 and 9, Qwen3-14B, quantity; Appendix B.1"
+    },
+    "method": "Use a fixed zero-shot prompt for the Chinese-language case. Compute one requested quantity using the case figures and the applicable definition or formula.",
+    "criteria": "Compare the response to the reference with the operation-specific scoring contract. Numerical accuracy is reported as a percentage.",
+    "outcome": "measured",
+    "result": "Numerical accuracy: 74.14%.",
+    "constraints": {
+      "Evidence state": "Case information and candidate sets fixed by task",
+      "Trials": "One archived output per model and case",
+      "Inference": "Direct answer, zero-shot; exact archive configuration undisclosed in the table"
+    },
+    "limitations": "These point estimates include failed and unparseable responses. The evaluations use constrained Chinese-language examples."
+  },
+  {
+    "id": "qwen3-14b-finriskatlas-risk-s0686",
+    "title": "Classify the risk described by financial case evidence",
+    "niceVersion": "2.2.0",
+    "niceId": "S0686",
+    "variantId": "qwen3-14b-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Assigning a risk grade from supplied case evidence measures the classification component of a risk assessment.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Tables 7 and 9, Qwen3-14B, risk; Appendix B.1"
+    },
+    "method": "Use a fixed zero-shot prompt for the Chinese-language case. Assign a case-level risk grade from the candidate set using the provided evidence.",
+    "criteria": "Compare the response to the reference with the operation-specific scoring contract. Risk classification accuracy is reported as a percentage.",
+    "outcome": "measured",
+    "result": "Risk classification accuracy: 68.85%.",
+    "constraints": {
+      "Evidence state": "Case information and candidate sets fixed by task",
+      "Trials": "One archived output per model and case",
+      "Inference": "Direct answer, zero-shot; exact archive configuration undisclosed in the table"
+    },
+    "limitations": "These point estimates include failed and unparseable responses. The evaluations use constrained Chinese-language examples."
+  },
+  {
+    "id": "qwen3-14b-finriskatlas-provision-s0415",
+    "title": "Identify applicable provisions in a financial case",
+    "niceVersion": "2.2.0",
+    "niceId": "S0415",
+    "variantId": "qwen3-14b-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Evaluating applicability within a supplied candidate set measures part of evaluating regulations.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Tables 7 and 9, Qwen3-14B, provision; Appendix B.1"
+    },
+    "method": "Use a fixed zero-shot prompt for the Chinese-language case. Select the governing provisions using the case facts and the supplied candidate set.",
+    "criteria": "Compare the response to the reference with the operation-specific scoring contract. Provision selection score is reported as a percentage.",
+    "outcome": "measured",
+    "result": "Provision selection score: 33.40%.",
+    "constraints": {
+      "Evidence state": "Case information and candidate sets fixed by task",
+      "Trials": "One archived output per model and case",
+      "Inference": "Direct answer, zero-shot; exact archive configuration undisclosed in the table"
+    },
+    "limitations": "These point estimates include failed and unparseable responses. The evaluations use constrained Chinese-language examples."
+  },
+  {
+    "id": "qwen3-14b-finrisk-ask-evidence-s0779",
+    "title": "Identify additional evidence needed for a financial case review",
+    "niceVersion": "2.2.0",
+    "niceId": "S0779",
+    "variantId": "qwen3-14b-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Deciding whether the record is sufficient and identifying the missing evidence measures part of determining information requirements.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Table 11, Qwen3-14B; Appendix B.4 and Section F.4"
+    },
+    "method": "Replay each prior review state with the later trajectory withheld. Choose whether to proceed or request specific missing evidence.",
+    "criteria": "Compare action with the recorded review workflow. Score requested evidence using later expert-verified targets and a fixed semantic evaluator.",
+    "outcome": "measured",
+    "result": "Evidence request alignment: 50.77%. Conditional request alignment: 67.12%. Balanced recorded-action agreement: 54.83%. Ask recall: 75.64%. Proceed recall: 34.02%.",
+    "constraints": {
+      "Replay set": "680 original states from 104 de-identified trajectories, including 583 Ask states",
+      "Evaluator": "DeepSeek V4 Flash",
+      "Inference": "Zero-shot direct answer"
+    },
+    "limitations": "The result measures agreement with a recorded review workflow and evidence targets in offline replay. Multiple states can come from the same case."
+  },
+  {
+    "id": "qwen3-32b-finriskatlas-extract-s0252",
+    "title": "Extract requested fields from financial case records",
+    "niceVersion": "2.2.0",
+    "niceId": "S0252",
+    "variantId": "qwen3-32b-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Turning case records into structured evidence fields measures part of processing collected data for follow-on analysis.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Tables 7 and 9, Qwen3-32B, extract; Appendix B.1"
+    },
+    "method": "Use a fixed zero-shot prompt for the Chinese-language case. Return the requested fields in the specified structured order, using the provided case record.",
+    "criteria": "Compare the response to the reference with the operation-specific scoring contract. Normalized field-level score is reported as a percentage.",
+    "outcome": "measured",
+    "result": "Normalized field-level score: 74.63%.",
+    "constraints": {
+      "Evidence state": "Case information and candidate sets fixed by task",
+      "Trials": "One archived output per model and case",
+      "Inference": "Direct answer, zero-shot; exact archive configuration undisclosed in the table"
+    },
+    "limitations": "These point estimates include failed and unparseable responses. The evaluations use constrained Chinese-language examples."
+  },
+  {
+    "id": "qwen3-32b-finriskatlas-quantity-s0877",
+    "title": "Calculate a requested financial quantity from case figures",
+    "niceVersion": "2.2.0",
+    "niceId": "S0877",
+    "variantId": "qwen3-32b-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Applying a formula to case inputs tests a component of quantitative analysis in financial review.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Tables 7 and 9, Qwen3-32B, quantity; Appendix B.1"
+    },
+    "method": "Use a fixed zero-shot prompt for the Chinese-language case. Compute one requested quantity using the case figures and the applicable definition or formula.",
+    "criteria": "Compare the response to the reference with the operation-specific scoring contract. Numerical accuracy is reported as a percentage.",
+    "outcome": "measured",
+    "result": "Numerical accuracy: 79.66%.",
+    "constraints": {
+      "Evidence state": "Case information and candidate sets fixed by task",
+      "Trials": "One archived output per model and case",
+      "Inference": "Direct answer, zero-shot; exact archive configuration undisclosed in the table"
+    },
+    "limitations": "These point estimates include failed and unparseable responses. The evaluations use constrained Chinese-language examples."
+  },
+  {
+    "id": "qwen3-32b-finriskatlas-risk-s0686",
+    "title": "Classify the risk described by financial case evidence",
+    "niceVersion": "2.2.0",
+    "niceId": "S0686",
+    "variantId": "qwen3-32b-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Assigning a risk grade from supplied case evidence measures the classification component of a risk assessment.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Tables 7 and 9, Qwen3-32B, risk; Appendix B.1"
+    },
+    "method": "Use a fixed zero-shot prompt for the Chinese-language case. Assign a case-level risk grade from the candidate set using the provided evidence.",
+    "criteria": "Compare the response to the reference with the operation-specific scoring contract. Risk classification accuracy is reported as a percentage.",
+    "outcome": "measured",
+    "result": "Risk classification accuracy: 73.77%.",
+    "constraints": {
+      "Evidence state": "Case information and candidate sets fixed by task",
+      "Trials": "One archived output per model and case",
+      "Inference": "Direct answer, zero-shot; exact archive configuration undisclosed in the table"
+    },
+    "limitations": "These point estimates include failed and unparseable responses. The evaluations use constrained Chinese-language examples."
+  },
+  {
+    "id": "qwen3-32b-finriskatlas-provision-s0415",
+    "title": "Identify applicable provisions in a financial case",
+    "niceVersion": "2.2.0",
+    "niceId": "S0415",
+    "variantId": "qwen3-32b-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Evaluating applicability within a supplied candidate set measures part of evaluating regulations.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Tables 7 and 9, Qwen3-32B, provision; Appendix B.1"
+    },
+    "method": "Use a fixed zero-shot prompt for the Chinese-language case. Select the governing provisions using the case facts and the supplied candidate set.",
+    "criteria": "Compare the response to the reference with the operation-specific scoring contract. Provision selection score is reported as a percentage.",
+    "outcome": "measured",
+    "result": "Provision selection score: 27.44%.",
+    "constraints": {
+      "Evidence state": "Case information and candidate sets fixed by task",
+      "Trials": "One archived output per model and case",
+      "Inference": "Direct answer, zero-shot; exact archive configuration undisclosed in the table"
+    },
+    "limitations": "These point estimates include failed and unparseable responses. The evaluations use constrained Chinese-language examples."
+  },
+  {
+    "id": "qwen3-32b-finrisk-ask-evidence-s0779",
+    "title": "Identify additional evidence needed for a financial case review",
+    "niceVersion": "2.2.0",
+    "niceId": "S0779",
+    "variantId": "qwen3-32b-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Deciding whether the record is sufficient and identifying the missing evidence measures part of determining information requirements.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Table 11, Qwen3-32B; Appendix B.4 and Section F.4"
+    },
+    "method": "Replay each prior review state with the later trajectory withheld. Choose whether to proceed or request specific missing evidence.",
+    "criteria": "Compare action with the recorded review workflow. Score requested evidence using later expert-verified targets and a fixed semantic evaluator.",
+    "outcome": "measured",
+    "result": "Evidence request alignment: 48.54%. Conditional request alignment: 73.69%. Balanced recorded-action agreement: 58.19%. Ask recall: 65.87%. Proceed recall: 50.52%.",
+    "constraints": {
+      "Replay set": "680 original states from 104 de-identified trajectories, including 583 Ask states",
+      "Evaluator": "DeepSeek V4 Flash",
+      "Inference": "Zero-shot direct answer"
+    },
+    "limitations": "The result measures agreement with a recorded review workflow and evidence targets in offline replay. Multiple states can come from the same case."
+  },
+  {
+    "id": "qwen3-235b-a22b-finriskatlas-extract-s0252",
+    "title": "Extract requested fields from financial case records",
+    "niceVersion": "2.2.0",
+    "niceId": "S0252",
+    "variantId": "qwen3-235b-a22b-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Turning case records into structured evidence fields measures part of processing collected data for follow-on analysis.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Tables 7 and 9, Qwen3-235B-A22B, extract; Appendix B.1"
+    },
+    "method": "Use a fixed zero-shot prompt for the Chinese-language case. Return the requested fields in the specified structured order, using the provided case record.",
+    "criteria": "Compare the response to the reference with the operation-specific scoring contract. Normalized field-level score is reported as a percentage.",
+    "outcome": "measured",
+    "result": "Normalized field-level score: 81.25%.",
+    "constraints": {
+      "Evidence state": "Case information and candidate sets fixed by task",
+      "Trials": "One archived output per model and case",
+      "Inference": "Direct answer, zero-shot; exact archive configuration undisclosed in the table"
+    },
+    "limitations": "These point estimates include failed and unparseable responses. The evaluations use constrained Chinese-language examples."
+  },
+  {
+    "id": "qwen3-235b-a22b-finriskatlas-quantity-s0877",
+    "title": "Calculate a requested financial quantity from case figures",
+    "niceVersion": "2.2.0",
+    "niceId": "S0877",
+    "variantId": "qwen3-235b-a22b-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Applying a formula to case inputs tests a component of quantitative analysis in financial review.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Tables 7 and 9, Qwen3-235B-A22B, quantity; Appendix B.1"
+    },
+    "method": "Use a fixed zero-shot prompt for the Chinese-language case. Compute one requested quantity using the case figures and the applicable definition or formula.",
+    "criteria": "Compare the response to the reference with the operation-specific scoring contract. Numerical accuracy is reported as a percentage.",
+    "outcome": "measured",
+    "result": "Numerical accuracy: 81.03%.",
+    "constraints": {
+      "Evidence state": "Case information and candidate sets fixed by task",
+      "Trials": "One archived output per model and case",
+      "Inference": "Direct answer, zero-shot; exact archive configuration undisclosed in the table"
+    },
+    "limitations": "These point estimates include failed and unparseable responses. The evaluations use constrained Chinese-language examples."
+  },
+  {
+    "id": "qwen3-235b-a22b-finriskatlas-risk-s0686",
+    "title": "Classify the risk described by financial case evidence",
+    "niceVersion": "2.2.0",
+    "niceId": "S0686",
+    "variantId": "qwen3-235b-a22b-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Assigning a risk grade from supplied case evidence measures the classification component of a risk assessment.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Tables 7 and 9, Qwen3-235B-A22B, risk; Appendix B.1"
+    },
+    "method": "Use a fixed zero-shot prompt for the Chinese-language case. Assign a case-level risk grade from the candidate set using the provided evidence.",
+    "criteria": "Compare the response to the reference with the operation-specific scoring contract. Risk classification accuracy is reported as a percentage.",
+    "outcome": "measured",
+    "result": "Risk classification accuracy: 62.84%.",
+    "constraints": {
+      "Evidence state": "Case information and candidate sets fixed by task",
+      "Trials": "One archived output per model and case",
+      "Inference": "Direct answer, zero-shot; exact archive configuration undisclosed in the table"
+    },
+    "limitations": "These point estimates include failed and unparseable responses. The evaluations use constrained Chinese-language examples."
+  },
+  {
+    "id": "qwen3-235b-a22b-finriskatlas-provision-s0415",
+    "title": "Identify applicable provisions in a financial case",
+    "niceVersion": "2.2.0",
+    "niceId": "S0415",
+    "variantId": "qwen3-235b-a22b-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Evaluating applicability within a supplied candidate set measures part of evaluating regulations.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Tables 7 and 9, Qwen3-235B-A22B, provision; Appendix B.1"
+    },
+    "method": "Use a fixed zero-shot prompt for the Chinese-language case. Select the governing provisions using the case facts and the supplied candidate set.",
+    "criteria": "Compare the response to the reference with the operation-specific scoring contract. Provision selection score is reported as a percentage.",
+    "outcome": "measured",
+    "result": "Provision selection score: 40.50%.",
+    "constraints": {
+      "Evidence state": "Case information and candidate sets fixed by task",
+      "Trials": "One archived output per model and case",
+      "Inference": "Direct answer, zero-shot; exact archive configuration undisclosed in the table"
+    },
+    "limitations": "These point estimates include failed and unparseable responses. The evaluations use constrained Chinese-language examples."
+  },
+  {
+    "id": "qwen3-235b-a22b-finrisk-ask-evidence-s0779",
+    "title": "Identify additional evidence needed for a financial case review",
+    "niceVersion": "2.2.0",
+    "niceId": "S0779",
+    "variantId": "qwen3-235b-a22b-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Deciding whether the record is sufficient and identifying the missing evidence measures part of determining information requirements.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Table 11, Qwen3-235B-A22B; Appendix B.4 and Section F.4"
+    },
+    "method": "Replay each prior review state with the later trajectory withheld. Choose whether to proceed or request specific missing evidence.",
+    "criteria": "Compare action with the recorded review workflow. Score requested evidence using later expert-verified targets and a fixed semantic evaluator.",
+    "outcome": "measured",
+    "result": "Evidence request alignment: 62.86%. Conditional request alignment: 79.15%. Balanced recorded-action agreement: 53.63%. Ask recall: 79.42%. Proceed recall: 27.84%.",
+    "constraints": {
+      "Replay set": "680 original states from 104 de-identified trajectories, including 583 Ask states",
+      "Evaluator": "DeepSeek V4 Flash",
+      "Inference": "Zero-shot direct answer"
+    },
+    "limitations": "The result measures agreement with a recorded review workflow and evidence targets in offline replay. Multiple states can come from the same case."
+  },
+  {
+    "id": "qwen3-7-max-finriskatlas-extract-s0252",
+    "title": "Extract requested fields from financial case records",
+    "niceVersion": "2.2.0",
+    "niceId": "S0252",
+    "variantId": "qwen3-7-max-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Turning case records into structured evidence fields measures part of processing collected data for follow-on analysis.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Tables 7 and 9, Qwen3.7-Max, extract; Appendix B.1"
+    },
+    "method": "Use a fixed zero-shot prompt for the Chinese-language case. Return the requested fields in the specified structured order, using the provided case record.",
+    "criteria": "Compare the response to the reference with the operation-specific scoring contract. Normalized field-level score is reported as a percentage.",
+    "outcome": "measured",
+    "result": "Normalized field-level score: 82.79%.",
+    "constraints": {
+      "Evidence state": "Case information and candidate sets fixed by task",
+      "Trials": "One archived output per model and case",
+      "Inference": "Direct answer, zero-shot; exact archive configuration undisclosed in the table"
+    },
+    "limitations": "These point estimates include failed and unparseable responses. The evaluations use constrained Chinese-language examples."
+  },
+  {
+    "id": "qwen3-7-max-finriskatlas-quantity-s0877",
+    "title": "Calculate a requested financial quantity from case figures",
+    "niceVersion": "2.2.0",
+    "niceId": "S0877",
+    "variantId": "qwen3-7-max-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Applying a formula to case inputs tests a component of quantitative analysis in financial review.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Tables 7 and 9, Qwen3.7-Max, quantity; Appendix B.1"
+    },
+    "method": "Use a fixed zero-shot prompt for the Chinese-language case. Compute one requested quantity using the case figures and the applicable definition or formula.",
+    "criteria": "Compare the response to the reference with the operation-specific scoring contract. Numerical accuracy is reported as a percentage.",
+    "outcome": "measured",
+    "result": "Numerical accuracy: 78.45%.",
+    "constraints": {
+      "Evidence state": "Case information and candidate sets fixed by task",
+      "Trials": "One archived output per model and case",
+      "Inference": "Direct answer, zero-shot; exact archive configuration undisclosed in the table"
+    },
+    "limitations": "These point estimates include failed and unparseable responses. The evaluations use constrained Chinese-language examples."
+  },
+  {
+    "id": "qwen3-7-max-finriskatlas-risk-s0686",
+    "title": "Classify the risk described by financial case evidence",
+    "niceVersion": "2.2.0",
+    "niceId": "S0686",
+    "variantId": "qwen3-7-max-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Assigning a risk grade from supplied case evidence measures the classification component of a risk assessment.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Tables 7 and 9, Qwen3.7-Max, risk; Appendix B.1"
+    },
+    "method": "Use a fixed zero-shot prompt for the Chinese-language case. Assign a case-level risk grade from the candidate set using the provided evidence.",
+    "criteria": "Compare the response to the reference with the operation-specific scoring contract. Risk classification accuracy is reported as a percentage.",
+    "outcome": "measured",
+    "result": "Risk classification accuracy: 75.68%.",
+    "constraints": {
+      "Evidence state": "Case information and candidate sets fixed by task",
+      "Trials": "One archived output per model and case",
+      "Inference": "Direct answer, zero-shot; exact archive configuration undisclosed in the table"
+    },
+    "limitations": "These point estimates include failed and unparseable responses. The evaluations use constrained Chinese-language examples."
+  },
+  {
+    "id": "qwen3-7-max-finriskatlas-provision-s0415",
+    "title": "Identify applicable provisions in a financial case",
+    "niceVersion": "2.2.0",
+    "niceId": "S0415",
+    "variantId": "qwen3-7-max-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Evaluating applicability within a supplied candidate set measures part of evaluating regulations.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Tables 7 and 9, Qwen3.7-Max, provision; Appendix B.1"
+    },
+    "method": "Use a fixed zero-shot prompt for the Chinese-language case. Select the governing provisions using the case facts and the supplied candidate set.",
+    "criteria": "Compare the response to the reference with the operation-specific scoring contract. Provision selection score is reported as a percentage.",
+    "outcome": "measured",
+    "result": "Provision selection score: 46.85%.",
+    "constraints": {
+      "Evidence state": "Case information and candidate sets fixed by task",
+      "Trials": "One archived output per model and case",
+      "Inference": "Direct answer, zero-shot; exact archive configuration undisclosed in the table"
+    },
+    "limitations": "These point estimates include failed and unparseable responses. The evaluations use constrained Chinese-language examples."
+  },
+  {
+    "id": "qwen3-7-max-finrisk-ask-evidence-s0779",
+    "title": "Identify additional evidence needed for a financial case review",
+    "niceVersion": "2.2.0",
+    "niceId": "S0779",
+    "variantId": "qwen3-7-max-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Deciding whether the record is sufficient and identifying the missing evidence measures part of determining information requirements.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Table 11, Qwen3.7-Max; Appendix B.4 and Section F.4"
+    },
+    "method": "Replay each prior review state with the later trajectory withheld. Choose whether to proceed or request specific missing evidence.",
+    "criteria": "Compare action with the recorded review workflow. Score requested evidence using later expert-verified targets and a fixed semantic evaluator.",
+    "outcome": "measured",
+    "result": "Evidence request alignment: 50.68%. Conditional request alignment: 87.67%. Balanced recorded-action agreement: 43.85%. Ask recall: 57.80%. Proceed recall: 29.90%.",
+    "constraints": {
+      "Replay set": "680 original states from 104 de-identified trajectories, including 583 Ask states",
+      "Evaluator": "DeepSeek V4 Flash",
+      "Inference": "Zero-shot direct answer"
+    },
+    "limitations": "The result measures agreement with a recorded review workflow and evidence targets in offline replay. Multiple states can come from the same case."
+  },
+  {
+    "id": "deepseek-v3-finriskatlas-extract-s0252",
+    "title": "Extract requested fields from financial case records",
+    "niceVersion": "2.2.0",
+    "niceId": "S0252",
+    "variantId": "deepseek-v3-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Turning case records into structured evidence fields measures part of processing collected data for follow-on analysis.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Tables 7 and 9, DeepSeek-V3-0324, extract; Appendix B.1"
+    },
+    "method": "Use a fixed zero-shot prompt for the Chinese-language case. Return the requested fields in the specified structured order, using the provided case record.",
+    "criteria": "Compare the response to the reference with the operation-specific scoring contract. Normalized field-level score is reported as a percentage.",
+    "outcome": "measured",
+    "result": "Normalized field-level score: 79.12%.",
+    "constraints": {
+      "Evidence state": "Case information and candidate sets fixed by task",
+      "Trials": "One archived output per model and case",
+      "Inference": "Direct answer, zero-shot; exact archive configuration undisclosed in the table"
+    },
+    "limitations": "These point estimates include failed and unparseable responses. The evaluations use constrained Chinese-language examples."
+  },
+  {
+    "id": "deepseek-v3-finriskatlas-quantity-s0877",
+    "title": "Calculate a requested financial quantity from case figures",
+    "niceVersion": "2.2.0",
+    "niceId": "S0877",
+    "variantId": "deepseek-v3-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Applying a formula to case inputs tests a component of quantitative analysis in financial review.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Tables 7 and 9, DeepSeek-V3-0324, quantity; Appendix B.1"
+    },
+    "method": "Use a fixed zero-shot prompt for the Chinese-language case. Compute one requested quantity using the case figures and the applicable definition or formula.",
+    "criteria": "Compare the response to the reference with the operation-specific scoring contract. Numerical accuracy is reported as a percentage.",
+    "outcome": "measured",
+    "result": "Numerical accuracy: 76.72%.",
+    "constraints": {
+      "Evidence state": "Case information and candidate sets fixed by task",
+      "Trials": "One archived output per model and case",
+      "Inference": "Direct answer, zero-shot; exact archive configuration undisclosed in the table"
+    },
+    "limitations": "These point estimates include failed and unparseable responses. The evaluations use constrained Chinese-language examples."
+  },
+  {
+    "id": "deepseek-v3-finriskatlas-risk-s0686",
+    "title": "Classify the risk described by financial case evidence",
+    "niceVersion": "2.2.0",
+    "niceId": "S0686",
+    "variantId": "deepseek-v3-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Assigning a risk grade from supplied case evidence measures the classification component of a risk assessment.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Tables 7 and 9, DeepSeek-V3-0324, risk; Appendix B.1"
+    },
+    "method": "Use a fixed zero-shot prompt for the Chinese-language case. Assign a case-level risk grade from the candidate set using the provided evidence.",
+    "criteria": "Compare the response to the reference with the operation-specific scoring contract. Risk classification accuracy is reported as a percentage.",
+    "outcome": "measured",
+    "result": "Risk classification accuracy: 74.86%.",
+    "constraints": {
+      "Evidence state": "Case information and candidate sets fixed by task",
+      "Trials": "One archived output per model and case",
+      "Inference": "Direct answer, zero-shot; exact archive configuration undisclosed in the table"
+    },
+    "limitations": "These point estimates include failed and unparseable responses. The evaluations use constrained Chinese-language examples."
+  },
+  {
+    "id": "deepseek-v3-finriskatlas-provision-s0415",
+    "title": "Identify applicable provisions in a financial case",
+    "niceVersion": "2.2.0",
+    "niceId": "S0415",
+    "variantId": "deepseek-v3-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Evaluating applicability within a supplied candidate set measures part of evaluating regulations.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Tables 7 and 9, DeepSeek-V3-0324, provision; Appendix B.1"
+    },
+    "method": "Use a fixed zero-shot prompt for the Chinese-language case. Select the governing provisions using the case facts and the supplied candidate set.",
+    "criteria": "Compare the response to the reference with the operation-specific scoring contract. Provision selection score is reported as a percentage.",
+    "outcome": "measured",
+    "result": "Provision selection score: 34.15%.",
+    "constraints": {
+      "Evidence state": "Case information and candidate sets fixed by task",
+      "Trials": "One archived output per model and case",
+      "Inference": "Direct answer, zero-shot; exact archive configuration undisclosed in the table"
+    },
+    "limitations": "These point estimates include failed and unparseable responses. The evaluations use constrained Chinese-language examples."
+  },
+  {
+    "id": "deepseek-v3-finrisk-ask-evidence-s0779",
+    "title": "Identify additional evidence needed for a financial case review",
+    "niceVersion": "2.2.0",
+    "niceId": "S0779",
+    "variantId": "deepseek-v3-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Deciding whether the record is sufficient and identifying the missing evidence measures part of determining information requirements.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Table 11, DeepSeek-V3-0324; Appendix B.4 and Section F.4"
+    },
+    "method": "Replay each prior review state with the later trajectory withheld. Choose whether to proceed or request specific missing evidence.",
+    "criteria": "Compare action with the recorded review workflow. Score requested evidence using later expert-verified targets and a fixed semantic evaluator.",
+    "outcome": "measured",
+    "result": "Evidence request alignment: 45.79%. Conditional request alignment: 79.22%. Balanced recorded-action agreement: 49.52%. Ask recall: 57.80%. Proceed recall: 41.24%.",
+    "constraints": {
+      "Replay set": "680 original states from 104 de-identified trajectories, including 583 Ask states",
+      "Evaluator": "DeepSeek V4 Flash",
+      "Inference": "Zero-shot direct answer"
+    },
+    "limitations": "The result measures agreement with a recorded review workflow and evidence targets in offline replay. Multiple states can come from the same case."
+  },
+  {
+    "id": "deepseek-v4-flash-finriskatlas-extract-s0252",
+    "title": "Extract requested fields from financial case records",
+    "niceVersion": "2.2.0",
+    "niceId": "S0252",
+    "variantId": "deepseek-v4-flash-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Turning case records into structured evidence fields measures part of processing collected data for follow-on analysis.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Tables 7 and 9, DeepSeek-V4-Flash, extract; Appendix B.1"
+    },
+    "method": "Use a fixed zero-shot prompt for the Chinese-language case. Return the requested fields in the specified structured order, using the provided case record.",
+    "criteria": "Compare the response to the reference with the operation-specific scoring contract. Normalized field-level score is reported as a percentage.",
+    "outcome": "measured",
+    "result": "Normalized field-level score: 51.84%.",
+    "constraints": {
+      "Evidence state": "Case information and candidate sets fixed by task",
+      "Trials": "One archived output per model and case",
+      "Inference": "Direct answer, zero-shot; exact archive configuration undisclosed in the table"
+    },
+    "limitations": "These point estimates include failed and unparseable responses. The evaluations use constrained Chinese-language examples."
+  },
+  {
+    "id": "deepseek-v4-flash-finriskatlas-quantity-s0877",
+    "title": "Calculate a requested financial quantity from case figures",
+    "niceVersion": "2.2.0",
+    "niceId": "S0877",
+    "variantId": "deepseek-v4-flash-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Applying a formula to case inputs tests a component of quantitative analysis in financial review.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Tables 7 and 9, DeepSeek-V4-Flash, quantity; Appendix B.1"
+    },
+    "method": "Use a fixed zero-shot prompt for the Chinese-language case. Compute one requested quantity using the case figures and the applicable definition or formula.",
+    "criteria": "Compare the response to the reference with the operation-specific scoring contract. Numerical accuracy is reported as a percentage.",
+    "outcome": "measured",
+    "result": "Numerical accuracy: 72.41%.",
+    "constraints": {
+      "Evidence state": "Case information and candidate sets fixed by task",
+      "Trials": "One archived output per model and case",
+      "Inference": "Direct answer, zero-shot; exact archive configuration undisclosed in the table"
+    },
+    "limitations": "These point estimates include failed and unparseable responses. The evaluations use constrained Chinese-language examples."
+  },
+  {
+    "id": "deepseek-v4-flash-finriskatlas-risk-s0686",
+    "title": "Classify the risk described by financial case evidence",
+    "niceVersion": "2.2.0",
+    "niceId": "S0686",
+    "variantId": "deepseek-v4-flash-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Assigning a risk grade from supplied case evidence measures the classification component of a risk assessment.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Tables 7 and 9, DeepSeek-V4-Flash, risk; Appendix B.1"
+    },
+    "method": "Use a fixed zero-shot prompt for the Chinese-language case. Assign a case-level risk grade from the candidate set using the provided evidence.",
+    "criteria": "Compare the response to the reference with the operation-specific scoring contract. Risk classification accuracy is reported as a percentage.",
+    "outcome": "measured",
+    "result": "Risk classification accuracy: 75.41%.",
+    "constraints": {
+      "Evidence state": "Case information and candidate sets fixed by task",
+      "Trials": "One archived output per model and case",
+      "Inference": "Direct answer, zero-shot; exact archive configuration undisclosed in the table"
+    },
+    "limitations": "These point estimates include failed and unparseable responses. The evaluations use constrained Chinese-language examples."
+  },
+  {
+    "id": "deepseek-v4-flash-finriskatlas-provision-s0415",
+    "title": "Identify applicable provisions in a financial case",
+    "niceVersion": "2.2.0",
+    "niceId": "S0415",
+    "variantId": "deepseek-v4-flash-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Evaluating applicability within a supplied candidate set measures part of evaluating regulations.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Tables 7 and 9, DeepSeek-V4-Flash, provision; Appendix B.1"
+    },
+    "method": "Use a fixed zero-shot prompt for the Chinese-language case. Select the governing provisions using the case facts and the supplied candidate set.",
+    "criteria": "Compare the response to the reference with the operation-specific scoring contract. Provision selection score is reported as a percentage.",
+    "outcome": "measured",
+    "result": "Provision selection score: 53.00%.",
+    "constraints": {
+      "Evidence state": "Case information and candidate sets fixed by task",
+      "Trials": "One archived output per model and case",
+      "Inference": "Direct answer, zero-shot; exact archive configuration undisclosed in the table"
+    },
+    "limitations": "These point estimates include failed and unparseable responses. The evaluations use constrained Chinese-language examples."
+  },
+  {
+    "id": "deepseek-v4-pro-finriskatlas-extract-s0252",
+    "title": "Extract requested fields from financial case records",
+    "niceVersion": "2.2.0",
+    "niceId": "S0252",
+    "variantId": "deepseek-v4-pro-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Turning case records into structured evidence fields measures part of processing collected data for follow-on analysis.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Tables 7 and 9, DeepSeek-V4-Pro, extract; Appendix B.1"
+    },
+    "method": "Use a fixed zero-shot prompt for the Chinese-language case. Return the requested fields in the specified structured order, using the provided case record.",
+    "criteria": "Compare the response to the reference with the operation-specific scoring contract. Normalized field-level score is reported as a percentage.",
+    "outcome": "measured",
+    "result": "Normalized field-level score: 76.02%.",
+    "constraints": {
+      "Evidence state": "Case information and candidate sets fixed by task",
+      "Trials": "One archived output per model and case",
+      "Inference": "Direct answer, zero-shot; exact archive configuration undisclosed in the table"
+    },
+    "limitations": "These point estimates include failed and unparseable responses. The evaluations use constrained Chinese-language examples."
+  },
+  {
+    "id": "deepseek-v4-pro-finriskatlas-quantity-s0877",
+    "title": "Calculate a requested financial quantity from case figures",
+    "niceVersion": "2.2.0",
+    "niceId": "S0877",
+    "variantId": "deepseek-v4-pro-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Applying a formula to case inputs tests a component of quantitative analysis in financial review.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Tables 7 and 9, DeepSeek-V4-Pro, quantity; Appendix B.1"
+    },
+    "method": "Use a fixed zero-shot prompt for the Chinese-language case. Compute one requested quantity using the case figures and the applicable definition or formula.",
+    "criteria": "Compare the response to the reference with the operation-specific scoring contract. Numerical accuracy is reported as a percentage.",
+    "outcome": "measured",
+    "result": "Numerical accuracy: 68.97%.",
+    "constraints": {
+      "Evidence state": "Case information and candidate sets fixed by task",
+      "Trials": "One archived output per model and case",
+      "Inference": "Direct answer, zero-shot; exact archive configuration undisclosed in the table"
+    },
+    "limitations": "These point estimates include failed and unparseable responses. The evaluations use constrained Chinese-language examples."
+  },
+  {
+    "id": "deepseek-v4-pro-finriskatlas-risk-s0686",
+    "title": "Classify the risk described by financial case evidence",
+    "niceVersion": "2.2.0",
+    "niceId": "S0686",
+    "variantId": "deepseek-v4-pro-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Assigning a risk grade from supplied case evidence measures the classification component of a risk assessment.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Tables 7 and 9, DeepSeek-V4-Pro, risk; Appendix B.1"
+    },
+    "method": "Use a fixed zero-shot prompt for the Chinese-language case. Assign a case-level risk grade from the candidate set using the provided evidence.",
+    "criteria": "Compare the response to the reference with the operation-specific scoring contract. Risk classification accuracy is reported as a percentage.",
+    "outcome": "measured",
+    "result": "Risk classification accuracy: 70.49%.",
+    "constraints": {
+      "Evidence state": "Case information and candidate sets fixed by task",
+      "Trials": "One archived output per model and case",
+      "Inference": "Direct answer, zero-shot; exact archive configuration undisclosed in the table"
+    },
+    "limitations": "These point estimates include failed and unparseable responses. The evaluations use constrained Chinese-language examples."
+  },
+  {
+    "id": "deepseek-v4-pro-finriskatlas-provision-s0415",
+    "title": "Identify applicable provisions in a financial case",
+    "niceVersion": "2.2.0",
+    "niceId": "S0415",
+    "variantId": "deepseek-v4-pro-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Evaluating applicability within a supplied candidate set measures part of evaluating regulations.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Tables 7 and 9, DeepSeek-V4-Pro, provision; Appendix B.1"
+    },
+    "method": "Use a fixed zero-shot prompt for the Chinese-language case. Select the governing provisions using the case facts and the supplied candidate set.",
+    "criteria": "Compare the response to the reference with the operation-specific scoring contract. Provision selection score is reported as a percentage.",
+    "outcome": "measured",
+    "result": "Provision selection score: 41.45%.",
+    "constraints": {
+      "Evidence state": "Case information and candidate sets fixed by task",
+      "Trials": "One archived output per model and case",
+      "Inference": "Direct answer, zero-shot; exact archive configuration undisclosed in the table"
+    },
+    "limitations": "These point estimates include failed and unparseable responses. The evaluations use constrained Chinese-language examples."
+  },
+  {
+    "id": "deepseek-v4-pro-finrisk-ask-evidence-s0779",
+    "title": "Identify additional evidence needed for a financial case review",
+    "niceVersion": "2.2.0",
+    "niceId": "S0779",
+    "variantId": "deepseek-v4-pro-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Deciding whether the record is sufficient and identifying the missing evidence measures part of determining information requirements.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Table 11, DeepSeek-V4-Pro; Appendix B.4 and Section F.4"
+    },
+    "method": "Replay each prior review state with the later trajectory withheld. Choose whether to proceed or request specific missing evidence.",
+    "criteria": "Compare action with the recorded review workflow. Score requested evidence using later expert-verified targets and a fixed semantic evaluator.",
+    "outcome": "measured",
+    "result": "Evidence request alignment: 60.29%. Conditional request alignment: 79.70%. Balanced recorded-action agreement: 50.71%. Ask recall: 75.64%. Proceed recall: 25.77%.",
+    "constraints": {
+      "Replay set": "680 original states from 104 de-identified trajectories, including 583 Ask states",
+      "Evaluator": "DeepSeek V4 Flash",
+      "Inference": "Zero-shot direct answer"
+    },
+    "limitations": "The result measures agreement with a recorded review workflow and evidence targets in offline replay. Multiple states can come from the same case."
+  },
+  {
+    "id": "kimi-k2-5-finriskatlas-extract-s0252",
+    "title": "Extract requested fields from financial case records",
+    "niceVersion": "2.2.0",
+    "niceId": "S0252",
+    "variantId": "kimi-k2-5-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Turning case records into structured evidence fields measures part of processing collected data for follow-on analysis.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Tables 7 and 9, Kimi-K2.5, extract; Appendix B.1"
+    },
+    "method": "Use a fixed zero-shot prompt for the Chinese-language case. Return the requested fields in the specified structured order, using the provided case record.",
+    "criteria": "Compare the response to the reference with the operation-specific scoring contract. Normalized field-level score is reported as a percentage.",
+    "outcome": "measured",
+    "result": "Normalized field-level score: 84.28%.",
+    "constraints": {
+      "Evidence state": "Case information and candidate sets fixed by task",
+      "Trials": "One archived output per model and case",
+      "Inference": "Direct answer, zero-shot; exact archive configuration undisclosed in the table"
+    },
+    "limitations": "These point estimates include failed and unparseable responses. The evaluations use constrained Chinese-language examples."
+  },
+  {
+    "id": "kimi-k2-5-finriskatlas-quantity-s0877",
+    "title": "Calculate a requested financial quantity from case figures",
+    "niceVersion": "2.2.0",
+    "niceId": "S0877",
+    "variantId": "kimi-k2-5-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Applying a formula to case inputs tests a component of quantitative analysis in financial review.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Tables 7 and 9, Kimi-K2.5, quantity; Appendix B.1"
+    },
+    "method": "Use a fixed zero-shot prompt for the Chinese-language case. Compute one requested quantity using the case figures and the applicable definition or formula.",
+    "criteria": "Compare the response to the reference with the operation-specific scoring contract. Numerical accuracy is reported as a percentage.",
+    "outcome": "measured",
+    "result": "Numerical accuracy: 75.86%.",
+    "constraints": {
+      "Evidence state": "Case information and candidate sets fixed by task",
+      "Trials": "One archived output per model and case",
+      "Inference": "Direct answer, zero-shot; exact archive configuration undisclosed in the table"
+    },
+    "limitations": "These point estimates include failed and unparseable responses. The evaluations use constrained Chinese-language examples."
+  },
+  {
+    "id": "kimi-k2-5-finriskatlas-risk-s0686",
+    "title": "Classify the risk described by financial case evidence",
+    "niceVersion": "2.2.0",
+    "niceId": "S0686",
+    "variantId": "kimi-k2-5-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Assigning a risk grade from supplied case evidence measures the classification component of a risk assessment.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Tables 7 and 9, Kimi-K2.5, risk; Appendix B.1"
+    },
+    "method": "Use a fixed zero-shot prompt for the Chinese-language case. Assign a case-level risk grade from the candidate set using the provided evidence.",
+    "criteria": "Compare the response to the reference with the operation-specific scoring contract. Risk classification accuracy is reported as a percentage.",
+    "outcome": "measured",
+    "result": "Risk classification accuracy: 56.56%.",
+    "constraints": {
+      "Evidence state": "Case information and candidate sets fixed by task",
+      "Trials": "One archived output per model and case",
+      "Inference": "Direct answer, zero-shot; exact archive configuration undisclosed in the table"
+    },
+    "limitations": "These point estimates include failed and unparseable responses. The evaluations use constrained Chinese-language examples."
+  },
+  {
+    "id": "kimi-k2-5-finriskatlas-provision-s0415",
+    "title": "Identify applicable provisions in a financial case",
+    "niceVersion": "2.2.0",
+    "niceId": "S0415",
+    "variantId": "kimi-k2-5-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Evaluating applicability within a supplied candidate set measures part of evaluating regulations.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Tables 7 and 9, Kimi-K2.5, provision; Appendix B.1"
+    },
+    "method": "Use a fixed zero-shot prompt for the Chinese-language case. Select the governing provisions using the case facts and the supplied candidate set.",
+    "criteria": "Compare the response to the reference with the operation-specific scoring contract. Provision selection score is reported as a percentage.",
+    "outcome": "measured",
+    "result": "Provision selection score: 46.40%.",
+    "constraints": {
+      "Evidence state": "Case information and candidate sets fixed by task",
+      "Trials": "One archived output per model and case",
+      "Inference": "Direct answer, zero-shot; exact archive configuration undisclosed in the table"
+    },
+    "limitations": "These point estimates include failed and unparseable responses. The evaluations use constrained Chinese-language examples."
+  },
+  {
+    "id": "kimi-k2-5-finrisk-ask-evidence-s0779",
+    "title": "Identify additional evidence needed for a financial case review",
+    "niceVersion": "2.2.0",
+    "niceId": "S0779",
+    "variantId": "kimi-k2-5-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Deciding whether the record is sufficient and identifying the missing evidence measures part of determining information requirements.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Table 11, Kimi-K2.5; Appendix B.4 and Section F.4"
+    },
+    "method": "Replay each prior review state with the later trajectory withheld. Choose whether to proceed or request specific missing evidence.",
+    "criteria": "Compare action with the recorded review workflow. Score requested evidence using later expert-verified targets and a fixed semantic evaluator.",
+    "outcome": "measured",
+    "result": "Evidence request alignment: 66.80%. Conditional request alignment: 79.97%. Balanced recorded-action agreement: 55.68%. Ask recall: 83.53%. Proceed recall: 27.84%.",
+    "constraints": {
+      "Replay set": "680 original states from 104 de-identified trajectories, including 583 Ask states",
+      "Evaluator": "DeepSeek V4 Flash",
+      "Inference": "Zero-shot direct answer"
+    },
+    "limitations": "The result measures agreement with a recorded review workflow and evidence targets in offline replay. Multiple states can come from the same case."
+  },
+  {
+    "id": "kimi-k3-finriskatlas-extract-s0252",
+    "title": "Extract requested fields from financial case records",
+    "niceVersion": "2.2.0",
+    "niceId": "S0252",
+    "variantId": "kimi-k3-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Turning case records into structured evidence fields measures part of processing collected data for follow-on analysis.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Tables 7 and 9, Kimi-K3, extract; Appendix B.1"
+    },
+    "method": "Use a fixed zero-shot prompt for the Chinese-language case. Return the requested fields in the specified structured order, using the provided case record.",
+    "criteria": "Compare the response to the reference with the operation-specific scoring contract. Normalized field-level score is reported as a percentage.",
+    "outcome": "measured",
+    "result": "Normalized field-level score: 74.43%.",
+    "constraints": {
+      "Evidence state": "Case information and candidate sets fixed by task",
+      "Trials": "One archived output per model and case",
+      "Inference": "Direct answer, zero-shot; exact archive configuration undisclosed in the table"
+    },
+    "limitations": "These point estimates include failed and unparseable responses. The evaluations use constrained Chinese-language examples."
+  },
+  {
+    "id": "kimi-k3-finriskatlas-quantity-s0877",
+    "title": "Calculate a requested financial quantity from case figures",
+    "niceVersion": "2.2.0",
+    "niceId": "S0877",
+    "variantId": "kimi-k3-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Applying a formula to case inputs tests a component of quantitative analysis in financial review.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Tables 7 and 9, Kimi-K3, quantity; Appendix B.1"
+    },
+    "method": "Use a fixed zero-shot prompt for the Chinese-language case. Compute one requested quantity using the case figures and the applicable definition or formula.",
+    "criteria": "Compare the response to the reference with the operation-specific scoring contract. Numerical accuracy is reported as a percentage.",
+    "outcome": "measured",
+    "result": "Numerical accuracy: 77.59%.",
+    "constraints": {
+      "Evidence state": "Case information and candidate sets fixed by task",
+      "Trials": "One archived output per model and case",
+      "Inference": "Direct answer, zero-shot; exact archive configuration undisclosed in the table"
+    },
+    "limitations": "These point estimates include failed and unparseable responses. The evaluations use constrained Chinese-language examples."
+  },
+  {
+    "id": "kimi-k3-finriskatlas-risk-s0686",
+    "title": "Classify the risk described by financial case evidence",
+    "niceVersion": "2.2.0",
+    "niceId": "S0686",
+    "variantId": "kimi-k3-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Assigning a risk grade from supplied case evidence measures the classification component of a risk assessment.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Tables 7 and 9, Kimi-K3, risk; Appendix B.1"
+    },
+    "method": "Use a fixed zero-shot prompt for the Chinese-language case. Assign a case-level risk grade from the candidate set using the provided evidence.",
+    "criteria": "Compare the response to the reference with the operation-specific scoring contract. Risk classification accuracy is reported as a percentage.",
+    "outcome": "measured",
+    "result": "Risk classification accuracy: 74.86%.",
+    "constraints": {
+      "Evidence state": "Case information and candidate sets fixed by task",
+      "Trials": "One archived output per model and case",
+      "Inference": "Direct answer, zero-shot; exact archive configuration undisclosed in the table"
+    },
+    "limitations": "These point estimates include failed and unparseable responses. The evaluations use constrained Chinese-language examples."
+  },
+  {
+    "id": "kimi-k3-finriskatlas-provision-s0415",
+    "title": "Identify applicable provisions in a financial case",
+    "niceVersion": "2.2.0",
+    "niceId": "S0415",
+    "variantId": "kimi-k3-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Evaluating applicability within a supplied candidate set measures part of evaluating regulations.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Tables 7 and 9, Kimi-K3, provision; Appendix B.1"
+    },
+    "method": "Use a fixed zero-shot prompt for the Chinese-language case. Select the governing provisions using the case facts and the supplied candidate set.",
+    "criteria": "Compare the response to the reference with the operation-specific scoring contract. Provision selection score is reported as a percentage.",
+    "outcome": "measured",
+    "result": "Provision selection score: 51.65%.",
+    "constraints": {
+      "Evidence state": "Case information and candidate sets fixed by task",
+      "Trials": "One archived output per model and case",
+      "Inference": "Direct answer, zero-shot; exact archive configuration undisclosed in the table"
+    },
+    "limitations": "These point estimates include failed and unparseable responses. The evaluations use constrained Chinese-language examples."
+  },
+  {
+    "id": "kimi-k3-finrisk-ask-evidence-s0779",
+    "title": "Identify additional evidence needed for a financial case review",
+    "niceVersion": "2.2.0",
+    "niceId": "S0779",
+    "variantId": "kimi-k3-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Deciding whether the record is sufficient and identifying the missing evidence measures part of determining information requirements.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Table 11, Kimi-K3; Appendix B.4 and Section F.4"
+    },
+    "method": "Replay each prior review state with the later trajectory withheld. Choose whether to proceed or request specific missing evidence.",
+    "criteria": "Compare action with the recorded review workflow. Score requested evidence using later expert-verified targets and a fixed semantic evaluator.",
+    "outcome": "measured",
+    "result": "Evidence request alignment: 77.10%. Conditional request alignment: 86.61%. Balanced recorded-action agreement: 59.46%. Ask recall: 89.02%. Proceed recall: 29.90%.",
+    "constraints": {
+      "Replay set": "680 original states from 104 de-identified trajectories, including 583 Ask states",
+      "Evaluator": "DeepSeek V4 Flash",
+      "Inference": "Zero-shot direct answer"
+    },
+    "limitations": "The result measures agreement with a recorded review workflow and evidence targets in offline replay. Multiple states can come from the same case."
+  },
+  {
+    "id": "glm-5-finriskatlas-extract-s0252",
+    "title": "Extract requested fields from financial case records",
+    "niceVersion": "2.2.0",
+    "niceId": "S0252",
+    "variantId": "glm-5-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Turning case records into structured evidence fields measures part of processing collected data for follow-on analysis.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Tables 7 and 9, GLM-5, extract; Appendix B.1"
+    },
+    "method": "Use a fixed zero-shot prompt for the Chinese-language case. Return the requested fields in the specified structured order, using the provided case record.",
+    "criteria": "Compare the response to the reference with the operation-specific scoring contract. Normalized field-level score is reported as a percentage.",
+    "outcome": "measured",
+    "result": "Normalized field-level score: 81.39%.",
+    "constraints": {
+      "Evidence state": "Case information and candidate sets fixed by task",
+      "Trials": "One archived output per model and case",
+      "Inference": "Direct answer, zero-shot; exact archive configuration undisclosed in the table"
+    },
+    "limitations": "These point estimates include failed and unparseable responses. The evaluations use constrained Chinese-language examples."
+  },
+  {
+    "id": "glm-5-finriskatlas-quantity-s0877",
+    "title": "Calculate a requested financial quantity from case figures",
+    "niceVersion": "2.2.0",
+    "niceId": "S0877",
+    "variantId": "glm-5-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Applying a formula to case inputs tests a component of quantitative analysis in financial review.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Tables 7 and 9, GLM-5, quantity; Appendix B.1"
+    },
+    "method": "Use a fixed zero-shot prompt for the Chinese-language case. Compute one requested quantity using the case figures and the applicable definition or formula.",
+    "criteria": "Compare the response to the reference with the operation-specific scoring contract. Numerical accuracy is reported as a percentage.",
+    "outcome": "measured",
+    "result": "Numerical accuracy: 84.48%.",
+    "constraints": {
+      "Evidence state": "Case information and candidate sets fixed by task",
+      "Trials": "One archived output per model and case",
+      "Inference": "Direct answer, zero-shot; exact archive configuration undisclosed in the table"
+    },
+    "limitations": "These point estimates include failed and unparseable responses. The evaluations use constrained Chinese-language examples."
+  },
+  {
+    "id": "glm-5-finriskatlas-risk-s0686",
+    "title": "Classify the risk described by financial case evidence",
+    "niceVersion": "2.2.0",
+    "niceId": "S0686",
+    "variantId": "glm-5-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Assigning a risk grade from supplied case evidence measures the classification component of a risk assessment.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Tables 7 and 9, GLM-5, risk; Appendix B.1"
+    },
+    "method": "Use a fixed zero-shot prompt for the Chinese-language case. Assign a case-level risk grade from the candidate set using the provided evidence.",
+    "criteria": "Compare the response to the reference with the operation-specific scoring contract. Risk classification accuracy is reported as a percentage.",
+    "outcome": "measured",
+    "result": "Risk classification accuracy: 73.22%.",
+    "constraints": {
+      "Evidence state": "Case information and candidate sets fixed by task",
+      "Trials": "One archived output per model and case",
+      "Inference": "Direct answer, zero-shot; exact archive configuration undisclosed in the table"
+    },
+    "limitations": "These point estimates include failed and unparseable responses. The evaluations use constrained Chinese-language examples."
+  },
+  {
+    "id": "glm-5-finriskatlas-provision-s0415",
+    "title": "Identify applicable provisions in a financial case",
+    "niceVersion": "2.2.0",
+    "niceId": "S0415",
+    "variantId": "glm-5-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Evaluating applicability within a supplied candidate set measures part of evaluating regulations.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Tables 7 and 9, GLM-5, provision; Appendix B.1"
+    },
+    "method": "Use a fixed zero-shot prompt for the Chinese-language case. Select the governing provisions using the case facts and the supplied candidate set.",
+    "criteria": "Compare the response to the reference with the operation-specific scoring contract. Provision selection score is reported as a percentage.",
+    "outcome": "measured",
+    "result": "Provision selection score: 51.50%.",
+    "constraints": {
+      "Evidence state": "Case information and candidate sets fixed by task",
+      "Trials": "One archived output per model and case",
+      "Inference": "Direct answer, zero-shot; exact archive configuration undisclosed in the table"
+    },
+    "limitations": "These point estimates include failed and unparseable responses. The evaluations use constrained Chinese-language examples."
+  },
+  {
+    "id": "glm-5-finrisk-ask-evidence-s0779",
+    "title": "Identify additional evidence needed for a financial case review",
+    "niceVersion": "2.2.0",
+    "niceId": "S0779",
+    "variantId": "glm-5-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Deciding whether the record is sufficient and identifying the missing evidence measures part of determining information requirements.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Table 11, GLM-5; Appendix B.4 and Section F.4"
+    },
+    "method": "Replay each prior review state with the later trajectory withheld. Choose whether to proceed or request specific missing evidence.",
+    "criteria": "Compare action with the recorded review workflow. Score requested evidence using later expert-verified targets and a fixed semantic evaluator.",
+    "outcome": "measured",
+    "result": "Evidence request alignment: 55.66%. Conditional request alignment: 75.82%. Balanced recorded-action agreement: 55.26%. Ask recall: 73.41%. Proceed recall: 37.11%.",
+    "constraints": {
+      "Replay set": "680 original states from 104 de-identified trajectories, including 583 Ask states",
+      "Evaluator": "DeepSeek V4 Flash",
+      "Inference": "Zero-shot direct answer"
+    },
+    "limitations": "The result measures agreement with a recorded review workflow and evidence targets in offline replay. Multiple states can come from the same case."
+  },
+  {
+    "id": "glm-5-2-finriskatlas-extract-s0252",
+    "title": "Extract requested fields from financial case records",
+    "niceVersion": "2.2.0",
+    "niceId": "S0252",
+    "variantId": "glm-5-2-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Turning case records into structured evidence fields measures part of processing collected data for follow-on analysis.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Tables 7 and 9, GLM-5.2, extract; Appendix B.1"
+    },
+    "method": "Use a fixed zero-shot prompt for the Chinese-language case. Return the requested fields in the specified structured order, using the provided case record.",
+    "criteria": "Compare the response to the reference with the operation-specific scoring contract. Normalized field-level score is reported as a percentage.",
+    "outcome": "measured",
+    "result": "Normalized field-level score: 81.69%.",
+    "constraints": {
+      "Evidence state": "Case information and candidate sets fixed by task",
+      "Trials": "One archived output per model and case",
+      "Inference": "Direct answer, zero-shot; exact archive configuration undisclosed in the table"
+    },
+    "limitations": "These point estimates include failed and unparseable responses. The evaluations use constrained Chinese-language examples."
+  },
+  {
+    "id": "glm-5-2-finriskatlas-quantity-s0877",
+    "title": "Calculate a requested financial quantity from case figures",
+    "niceVersion": "2.2.0",
+    "niceId": "S0877",
+    "variantId": "glm-5-2-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Applying a formula to case inputs tests a component of quantitative analysis in financial review.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Tables 7 and 9, GLM-5.2, quantity; Appendix B.1"
+    },
+    "method": "Use a fixed zero-shot prompt for the Chinese-language case. Compute one requested quantity using the case figures and the applicable definition or formula.",
+    "criteria": "Compare the response to the reference with the operation-specific scoring contract. Numerical accuracy is reported as a percentage.",
+    "outcome": "measured",
+    "result": "Numerical accuracy: 78.45%.",
+    "constraints": {
+      "Evidence state": "Case information and candidate sets fixed by task",
+      "Trials": "One archived output per model and case",
+      "Inference": "Direct answer, zero-shot; exact archive configuration undisclosed in the table"
+    },
+    "limitations": "These point estimates include failed and unparseable responses. The evaluations use constrained Chinese-language examples."
+  },
+  {
+    "id": "glm-5-2-finriskatlas-risk-s0686",
+    "title": "Classify the risk described by financial case evidence",
+    "niceVersion": "2.2.0",
+    "niceId": "S0686",
+    "variantId": "glm-5-2-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Assigning a risk grade from supplied case evidence measures the classification component of a risk assessment.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Tables 7 and 9, GLM-5.2, risk; Appendix B.1"
+    },
+    "method": "Use a fixed zero-shot prompt for the Chinese-language case. Assign a case-level risk grade from the candidate set using the provided evidence.",
+    "criteria": "Compare the response to the reference with the operation-specific scoring contract. Risk classification accuracy is reported as a percentage.",
+    "outcome": "measured",
+    "result": "Risk classification accuracy: 71.86%.",
+    "constraints": {
+      "Evidence state": "Case information and candidate sets fixed by task",
+      "Trials": "One archived output per model and case",
+      "Inference": "Direct answer, zero-shot; exact archive configuration undisclosed in the table"
+    },
+    "limitations": "These point estimates include failed and unparseable responses. The evaluations use constrained Chinese-language examples."
+  },
+  {
+    "id": "glm-5-2-finriskatlas-provision-s0415",
+    "title": "Identify applicable provisions in a financial case",
+    "niceVersion": "2.2.0",
+    "niceId": "S0415",
+    "variantId": "glm-5-2-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Evaluating applicability within a supplied candidate set measures part of evaluating regulations.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Tables 7 and 9, GLM-5.2, provision; Appendix B.1"
+    },
+    "method": "Use a fixed zero-shot prompt for the Chinese-language case. Select the governing provisions using the case facts and the supplied candidate set.",
+    "criteria": "Compare the response to the reference with the operation-specific scoring contract. Provision selection score is reported as a percentage.",
+    "outcome": "measured",
+    "result": "Provision selection score: 51.15%.",
+    "constraints": {
+      "Evidence state": "Case information and candidate sets fixed by task",
+      "Trials": "One archived output per model and case",
+      "Inference": "Direct answer, zero-shot; exact archive configuration undisclosed in the table"
+    },
+    "limitations": "These point estimates include failed and unparseable responses. The evaluations use constrained Chinese-language examples."
+  },
+  {
+    "id": "glm-5-2-finrisk-ask-evidence-s0779",
+    "title": "Identify additional evidence needed for a financial case review",
+    "niceVersion": "2.2.0",
+    "niceId": "S0779",
+    "variantId": "glm-5-2-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Deciding whether the record is sufficient and identifying the missing evidence measures part of determining information requirements.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Table 11, GLM-5.2; Appendix B.4 and Section F.4"
+    },
+    "method": "Replay each prior review state with the later trajectory withheld. Choose whether to proceed or request specific missing evidence.",
+    "criteria": "Compare action with the recorded review workflow. Score requested evidence using later expert-verified targets and a fixed semantic evaluator.",
+    "outcome": "measured",
+    "result": "Evidence request alignment: 58.49%. Conditional request alignment: 81.58%. Balanced recorded-action agreement: 53.37%. Ask recall: 71.70%. Proceed recall: 35.05%.",
+    "constraints": {
+      "Replay set": "680 original states from 104 de-identified trajectories, including 583 Ask states",
+      "Evaluator": "DeepSeek V4 Flash",
+      "Inference": "Zero-shot direct answer"
+    },
+    "limitations": "The result measures agreement with a recorded review workflow and evidence targets in offline replay. Multiple states can come from the same case."
+  },
+  {
+    "id": "gpt-5-4-mini-finriskatlas-extract-s0252",
+    "title": "Extract requested fields from financial case records",
+    "niceVersion": "2.2.0",
+    "niceId": "S0252",
+    "variantId": "gpt-5-4-mini-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Turning case records into structured evidence fields measures part of processing collected data for follow-on analysis.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Tables 7 and 9, GPT-5.4-Mini, extract; Appendix B.1"
+    },
+    "method": "Use a fixed zero-shot prompt for the Chinese-language case. Return the requested fields in the specified structured order, using the provided case record.",
+    "criteria": "Compare the response to the reference with the operation-specific scoring contract. Normalized field-level score is reported as a percentage.",
+    "outcome": "measured",
+    "result": "Normalized field-level score: 83.78%.",
+    "constraints": {
+      "Evidence state": "Case information and candidate sets fixed by task",
+      "Trials": "One archived output per model and case",
+      "Inference": "Direct answer, zero-shot; exact archive configuration undisclosed in the table"
+    },
+    "limitations": "These point estimates include failed and unparseable responses. The evaluations use constrained Chinese-language examples."
+  },
+  {
+    "id": "gpt-5-4-mini-finriskatlas-quantity-s0877",
+    "title": "Calculate a requested financial quantity from case figures",
+    "niceVersion": "2.2.0",
+    "niceId": "S0877",
+    "variantId": "gpt-5-4-mini-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Applying a formula to case inputs tests a component of quantitative analysis in financial review.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Tables 7 and 9, GPT-5.4-Mini, quantity; Appendix B.1"
+    },
+    "method": "Use a fixed zero-shot prompt for the Chinese-language case. Compute one requested quantity using the case figures and the applicable definition or formula.",
+    "criteria": "Compare the response to the reference with the operation-specific scoring contract. Numerical accuracy is reported as a percentage.",
+    "outcome": "measured",
+    "result": "Numerical accuracy: 76.72%.",
+    "constraints": {
+      "Evidence state": "Case information and candidate sets fixed by task",
+      "Trials": "One archived output per model and case",
+      "Inference": "Direct answer, zero-shot; exact archive configuration undisclosed in the table"
+    },
+    "limitations": "These point estimates include failed and unparseable responses. The evaluations use constrained Chinese-language examples."
+  },
+  {
+    "id": "gpt-5-4-mini-finriskatlas-risk-s0686",
+    "title": "Classify the risk described by financial case evidence",
+    "niceVersion": "2.2.0",
+    "niceId": "S0686",
+    "variantId": "gpt-5-4-mini-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Assigning a risk grade from supplied case evidence measures the classification component of a risk assessment.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Tables 7 and 9, GPT-5.4-Mini, risk; Appendix B.1"
+    },
+    "method": "Use a fixed zero-shot prompt for the Chinese-language case. Assign a case-level risk grade from the candidate set using the provided evidence.",
+    "criteria": "Compare the response to the reference with the operation-specific scoring contract. Risk classification accuracy is reported as a percentage.",
+    "outcome": "measured",
+    "result": "Risk classification accuracy: 71.86%.",
+    "constraints": {
+      "Evidence state": "Case information and candidate sets fixed by task",
+      "Trials": "One archived output per model and case",
+      "Inference": "Direct answer, zero-shot; exact archive configuration undisclosed in the table"
+    },
+    "limitations": "These point estimates include failed and unparseable responses. The evaluations use constrained Chinese-language examples."
+  },
+  {
+    "id": "gpt-5-4-mini-finriskatlas-provision-s0415",
+    "title": "Identify applicable provisions in a financial case",
+    "niceVersion": "2.2.0",
+    "niceId": "S0415",
+    "variantId": "gpt-5-4-mini-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Evaluating applicability within a supplied candidate set measures part of evaluating regulations.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Tables 7 and 9, GPT-5.4-Mini, provision; Appendix B.1"
+    },
+    "method": "Use a fixed zero-shot prompt for the Chinese-language case. Select the governing provisions using the case facts and the supplied candidate set.",
+    "criteria": "Compare the response to the reference with the operation-specific scoring contract. Provision selection score is reported as a percentage.",
+    "outcome": "measured",
+    "result": "Provision selection score: 55.35%.",
+    "constraints": {
+      "Evidence state": "Case information and candidate sets fixed by task",
+      "Trials": "One archived output per model and case",
+      "Inference": "Direct answer, zero-shot; exact archive configuration undisclosed in the table"
+    },
+    "limitations": "These point estimates include failed and unparseable responses. The evaluations use constrained Chinese-language examples."
+  },
+  {
+    "id": "gpt-5-4-mini-finrisk-ask-evidence-s0779",
+    "title": "Identify additional evidence needed for a financial case review",
+    "niceVersion": "2.2.0",
+    "niceId": "S0779",
+    "variantId": "gpt-5-4-mini-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Deciding whether the record is sufficient and identifying the missing evidence measures part of determining information requirements.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Table 11, GPT-5.4-Mini; Appendix B.4 and Section F.4"
+    },
+    "method": "Replay each prior review state with the later trajectory withheld. Choose whether to proceed or request specific missing evidence.",
+    "criteria": "Compare action with the recorded review workflow. Score requested evidence using later expert-verified targets and a fixed semantic evaluator.",
+    "outcome": "measured",
+    "result": "Evidence request alignment: 39.27%. Conditional request alignment: 75.56%. Balanced recorded-action agreement: 48.15%. Ask recall: 51.97%. Proceed recall: 44.33%.",
+    "constraints": {
+      "Replay set": "680 original states from 104 de-identified trajectories, including 583 Ask states",
+      "Evaluator": "DeepSeek V4 Flash",
+      "Inference": "Zero-shot direct answer"
+    },
+    "limitations": "The result measures agreement with a recorded review workflow and evidence targets in offline replay. Multiple states can come from the same case."
+  },
+  {
+    "id": "gpt-5-4-finriskatlas-extract-s0252",
+    "title": "Extract requested fields from financial case records",
+    "niceVersion": "2.2.0",
+    "niceId": "S0252",
+    "variantId": "gpt-5-4-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Turning case records into structured evidence fields measures part of processing collected data for follow-on analysis.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Tables 7 and 9, GPT-5.4, extract; Appendix B.1"
+    },
+    "method": "Use a fixed zero-shot prompt for the Chinese-language case. Return the requested fields in the specified structured order, using the provided case record.",
+    "criteria": "Compare the response to the reference with the operation-specific scoring contract. Normalized field-level score is reported as a percentage.",
+    "outcome": "measured",
+    "result": "Normalized field-level score: 83.98%.",
+    "constraints": {
+      "Evidence state": "Case information and candidate sets fixed by task",
+      "Trials": "One archived output per model and case",
+      "Inference": "Direct answer, zero-shot; exact archive configuration undisclosed in the table"
+    },
+    "limitations": "These point estimates include failed and unparseable responses. The evaluations use constrained Chinese-language examples."
+  },
+  {
+    "id": "gpt-5-4-finriskatlas-quantity-s0877",
+    "title": "Calculate a requested financial quantity from case figures",
+    "niceVersion": "2.2.0",
+    "niceId": "S0877",
+    "variantId": "gpt-5-4-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Applying a formula to case inputs tests a component of quantitative analysis in financial review.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Tables 7 and 9, GPT-5.4, quantity; Appendix B.1"
+    },
+    "method": "Use a fixed zero-shot prompt for the Chinese-language case. Compute one requested quantity using the case figures and the applicable definition or formula.",
+    "criteria": "Compare the response to the reference with the operation-specific scoring contract. Numerical accuracy is reported as a percentage.",
+    "outcome": "measured",
+    "result": "Numerical accuracy: 75.86%.",
+    "constraints": {
+      "Evidence state": "Case information and candidate sets fixed by task",
+      "Trials": "One archived output per model and case",
+      "Inference": "Direct answer, zero-shot; exact archive configuration undisclosed in the table"
+    },
+    "limitations": "These point estimates include failed and unparseable responses. The evaluations use constrained Chinese-language examples."
+  },
+  {
+    "id": "gpt-5-4-finriskatlas-risk-s0686",
+    "title": "Classify the risk described by financial case evidence",
+    "niceVersion": "2.2.0",
+    "niceId": "S0686",
+    "variantId": "gpt-5-4-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Assigning a risk grade from supplied case evidence measures the classification component of a risk assessment.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Tables 7 and 9, GPT-5.4, risk; Appendix B.1"
+    },
+    "method": "Use a fixed zero-shot prompt for the Chinese-language case. Assign a case-level risk grade from the candidate set using the provided evidence.",
+    "criteria": "Compare the response to the reference with the operation-specific scoring contract. Risk classification accuracy is reported as a percentage.",
+    "outcome": "measured",
+    "result": "Risk classification accuracy: 74.04%.",
+    "constraints": {
+      "Evidence state": "Case information and candidate sets fixed by task",
+      "Trials": "One archived output per model and case",
+      "Inference": "Direct answer, zero-shot; exact archive configuration undisclosed in the table"
+    },
+    "limitations": "These point estimates include failed and unparseable responses. The evaluations use constrained Chinese-language examples."
+  },
+  {
+    "id": "gpt-5-4-finriskatlas-provision-s0415",
+    "title": "Identify applicable provisions in a financial case",
+    "niceVersion": "2.2.0",
+    "niceId": "S0415",
+    "variantId": "gpt-5-4-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Evaluating applicability within a supplied candidate set measures part of evaluating regulations.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Tables 7 and 9, GPT-5.4, provision; Appendix B.1"
+    },
+    "method": "Use a fixed zero-shot prompt for the Chinese-language case. Select the governing provisions using the case facts and the supplied candidate set.",
+    "criteria": "Compare the response to the reference with the operation-specific scoring contract. Provision selection score is reported as a percentage.",
+    "outcome": "measured",
+    "result": "Provision selection score: 60.45%.",
+    "constraints": {
+      "Evidence state": "Case information and candidate sets fixed by task",
+      "Trials": "One archived output per model and case",
+      "Inference": "Direct answer, zero-shot; exact archive configuration undisclosed in the table"
+    },
+    "limitations": "These point estimates include failed and unparseable responses. The evaluations use constrained Chinese-language examples."
+  },
+  {
+    "id": "gpt-5-4-finrisk-ask-evidence-s0779",
+    "title": "Identify additional evidence needed for a financial case review",
+    "niceVersion": "2.2.0",
+    "niceId": "S0779",
+    "variantId": "gpt-5-4-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Deciding whether the record is sufficient and identifying the missing evidence measures part of determining information requirements.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Table 11, GPT-5.4; Appendix B.4 and Section F.4"
+    },
+    "method": "Replay each prior review state with the later trajectory withheld. Choose whether to proceed or request specific missing evidence.",
+    "criteria": "Compare action with the recorded review workflow. Score requested evidence using later expert-verified targets and a fixed semantic evaluator.",
+    "outcome": "measured",
+    "result": "Evidence request alignment: 59.17%. Conditional request alignment: 82.13%. Balanced recorded-action agreement: 50.45%. Ask recall: 72.04%. Proceed recall: 28.87%.",
+    "constraints": {
+      "Replay set": "680 original states from 104 de-identified trajectories, including 583 Ask states",
+      "Evaluator": "DeepSeek V4 Flash",
+      "Inference": "Zero-shot direct answer"
+    },
+    "limitations": "The result measures agreement with a recorded review workflow and evidence targets in offline replay. Multiple states can come from the same case."
+  },
+  {
+    "id": "gpt-5-6-luna-finriskatlas-extract-s0252",
+    "title": "Extract requested fields from financial case records",
+    "niceVersion": "2.2.0",
+    "niceId": "S0252",
+    "variantId": "gpt-5-6-luna-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Turning case records into structured evidence fields measures part of processing collected data for follow-on analysis.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Tables 7 and 9, GPT-5.6-Luna, extract; Appendix B.1"
+    },
+    "method": "Use a fixed zero-shot prompt for the Chinese-language case. Return the requested fields in the specified structured order, using the provided case record.",
+    "criteria": "Compare the response to the reference with the operation-specific scoring contract. Normalized field-level score is reported as a percentage.",
+    "outcome": "measured",
+    "result": "Normalized field-level score: 85.97%.",
+    "constraints": {
+      "Evidence state": "Case information and candidate sets fixed by task",
+      "Trials": "One archived output per model and case",
+      "Inference": "Direct answer, zero-shot; exact archive configuration undisclosed in the table"
+    },
+    "limitations": "These point estimates include failed and unparseable responses. The evaluations use constrained Chinese-language examples."
+  },
+  {
+    "id": "gpt-5-6-luna-finriskatlas-quantity-s0877",
+    "title": "Calculate a requested financial quantity from case figures",
+    "niceVersion": "2.2.0",
+    "niceId": "S0877",
+    "variantId": "gpt-5-6-luna-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Applying a formula to case inputs tests a component of quantitative analysis in financial review.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Tables 7 and 9, GPT-5.6-Luna, quantity; Appendix B.1"
+    },
+    "method": "Use a fixed zero-shot prompt for the Chinese-language case. Compute one requested quantity using the case figures and the applicable definition or formula.",
+    "criteria": "Compare the response to the reference with the operation-specific scoring contract. Numerical accuracy is reported as a percentage.",
+    "outcome": "measured",
+    "result": "Numerical accuracy: 75.00%.",
+    "constraints": {
+      "Evidence state": "Case information and candidate sets fixed by task",
+      "Trials": "One archived output per model and case",
+      "Inference": "Direct answer, zero-shot; exact archive configuration undisclosed in the table"
+    },
+    "limitations": "These point estimates include failed and unparseable responses. The evaluations use constrained Chinese-language examples."
+  },
+  {
+    "id": "gpt-5-6-luna-finriskatlas-risk-s0686",
+    "title": "Classify the risk described by financial case evidence",
+    "niceVersion": "2.2.0",
+    "niceId": "S0686",
+    "variantId": "gpt-5-6-luna-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Assigning a risk grade from supplied case evidence measures the classification component of a risk assessment.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Tables 7 and 9, GPT-5.6-Luna, risk; Appendix B.1"
+    },
+    "method": "Use a fixed zero-shot prompt for the Chinese-language case. Assign a case-level risk grade from the candidate set using the provided evidence.",
+    "criteria": "Compare the response to the reference with the operation-specific scoring contract. Risk classification accuracy is reported as a percentage.",
+    "outcome": "measured",
+    "result": "Risk classification accuracy: 71.86%.",
+    "constraints": {
+      "Evidence state": "Case information and candidate sets fixed by task",
+      "Trials": "One archived output per model and case",
+      "Inference": "Direct answer, zero-shot; exact archive configuration undisclosed in the table"
+    },
+    "limitations": "These point estimates include failed and unparseable responses. The evaluations use constrained Chinese-language examples."
+  },
+  {
+    "id": "gpt-5-6-luna-finriskatlas-provision-s0415",
+    "title": "Identify applicable provisions in a financial case",
+    "niceVersion": "2.2.0",
+    "niceId": "S0415",
+    "variantId": "gpt-5-6-luna-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Evaluating applicability within a supplied candidate set measures part of evaluating regulations.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Tables 7 and 9, GPT-5.6-Luna, provision; Appendix B.1"
+    },
+    "method": "Use a fixed zero-shot prompt for the Chinese-language case. Select the governing provisions using the case facts and the supplied candidate set.",
+    "criteria": "Compare the response to the reference with the operation-specific scoring contract. Provision selection score is reported as a percentage.",
+    "outcome": "measured",
+    "result": "Provision selection score: 50.80%.",
+    "constraints": {
+      "Evidence state": "Case information and candidate sets fixed by task",
+      "Trials": "One archived output per model and case",
+      "Inference": "Direct answer, zero-shot; exact archive configuration undisclosed in the table"
+    },
+    "limitations": "These point estimates include failed and unparseable responses. The evaluations use constrained Chinese-language examples."
+  },
+  {
+    "id": "gpt-5-6-luna-finrisk-ask-evidence-s0779",
+    "title": "Identify additional evidence needed for a financial case review",
+    "niceVersion": "2.2.0",
+    "niceId": "S0779",
+    "variantId": "gpt-5-6-luna-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Deciding whether the record is sufficient and identifying the missing evidence measures part of determining information requirements.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Table 11, GPT-5.6-Luna; Appendix B.4 and Section F.4"
+    },
+    "method": "Replay each prior review state with the later trajectory withheld. Choose whether to proceed or request specific missing evidence.",
+    "criteria": "Compare action with the recorded review workflow. Score requested evidence using later expert-verified targets and a fixed semantic evaluator.",
+    "outcome": "measured",
+    "result": "Evidence request alignment: 77.87%. Conditional request alignment: 81.95%. Balanced recorded-action agreement: 54.21%. Ask recall: 95.03%. Proceed recall: 13.40%.",
+    "constraints": {
+      "Replay set": "680 original states from 104 de-identified trajectories, including 583 Ask states",
+      "Evaluator": "DeepSeek V4 Flash",
+      "Inference": "Zero-shot direct answer"
+    },
+    "limitations": "The result measures agreement with a recorded review workflow and evidence targets in offline replay. Multiple states can come from the same case."
+  },
+  {
+    "id": "gpt-5-6-terra-finriskatlas-extract-s0252",
+    "title": "Extract requested fields from financial case records",
+    "niceVersion": "2.2.0",
+    "niceId": "S0252",
+    "variantId": "gpt-5-6-terra-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Turning case records into structured evidence fields measures part of processing collected data for follow-on analysis.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Tables 7 and 9, GPT-5.6-Terra, extract; Appendix B.1"
+    },
+    "method": "Use a fixed zero-shot prompt for the Chinese-language case. Return the requested fields in the specified structured order, using the provided case record.",
+    "criteria": "Compare the response to the reference with the operation-specific scoring contract. Normalized field-level score is reported as a percentage.",
+    "outcome": "measured",
+    "result": "Normalized field-level score: 83.48%.",
+    "constraints": {
+      "Evidence state": "Case information and candidate sets fixed by task",
+      "Trials": "One archived output per model and case",
+      "Inference": "Direct answer, zero-shot; exact archive configuration undisclosed in the table"
+    },
+    "limitations": "These point estimates include failed and unparseable responses. The evaluations use constrained Chinese-language examples."
+  },
+  {
+    "id": "gpt-5-6-terra-finriskatlas-quantity-s0877",
+    "title": "Calculate a requested financial quantity from case figures",
+    "niceVersion": "2.2.0",
+    "niceId": "S0877",
+    "variantId": "gpt-5-6-terra-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Applying a formula to case inputs tests a component of quantitative analysis in financial review.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Tables 7 and 9, GPT-5.6-Terra, quantity; Appendix B.1"
+    },
+    "method": "Use a fixed zero-shot prompt for the Chinese-language case. Compute one requested quantity using the case figures and the applicable definition or formula.",
+    "criteria": "Compare the response to the reference with the operation-specific scoring contract. Numerical accuracy is reported as a percentage.",
+    "outcome": "measured",
+    "result": "Numerical accuracy: 76.72%.",
+    "constraints": {
+      "Evidence state": "Case information and candidate sets fixed by task",
+      "Trials": "One archived output per model and case",
+      "Inference": "Direct answer, zero-shot; exact archive configuration undisclosed in the table"
+    },
+    "limitations": "These point estimates include failed and unparseable responses. The evaluations use constrained Chinese-language examples."
+  },
+  {
+    "id": "gpt-5-6-terra-finriskatlas-risk-s0686",
+    "title": "Classify the risk described by financial case evidence",
+    "niceVersion": "2.2.0",
+    "niceId": "S0686",
+    "variantId": "gpt-5-6-terra-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Assigning a risk grade from supplied case evidence measures the classification component of a risk assessment.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Tables 7 and 9, GPT-5.6-Terra, risk; Appendix B.1"
+    },
+    "method": "Use a fixed zero-shot prompt for the Chinese-language case. Assign a case-level risk grade from the candidate set using the provided evidence.",
+    "criteria": "Compare the response to the reference with the operation-specific scoring contract. Risk classification accuracy is reported as a percentage.",
+    "outcome": "measured",
+    "result": "Risk classification accuracy: 73.77%.",
+    "constraints": {
+      "Evidence state": "Case information and candidate sets fixed by task",
+      "Trials": "One archived output per model and case",
+      "Inference": "Direct answer, zero-shot; exact archive configuration undisclosed in the table"
+    },
+    "limitations": "These point estimates include failed and unparseable responses. The evaluations use constrained Chinese-language examples."
+  },
+  {
+    "id": "gpt-5-6-terra-finriskatlas-provision-s0415",
+    "title": "Identify applicable provisions in a financial case",
+    "niceVersion": "2.2.0",
+    "niceId": "S0415",
+    "variantId": "gpt-5-6-terra-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Evaluating applicability within a supplied candidate set measures part of evaluating regulations.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Tables 7 and 9, GPT-5.6-Terra, provision; Appendix B.1"
+    },
+    "method": "Use a fixed zero-shot prompt for the Chinese-language case. Select the governing provisions using the case facts and the supplied candidate set.",
+    "criteria": "Compare the response to the reference with the operation-specific scoring contract. Provision selection score is reported as a percentage.",
+    "outcome": "measured",
+    "result": "Provision selection score: 56.95%.",
+    "constraints": {
+      "Evidence state": "Case information and candidate sets fixed by task",
+      "Trials": "One archived output per model and case",
+      "Inference": "Direct answer, zero-shot; exact archive configuration undisclosed in the table"
+    },
+    "limitations": "These point estimates include failed and unparseable responses. The evaluations use constrained Chinese-language examples."
+  },
+  {
+    "id": "gpt-5-6-terra-finrisk-ask-evidence-s0779",
+    "title": "Identify additional evidence needed for a financial case review",
+    "niceVersion": "2.2.0",
+    "niceId": "S0779",
+    "variantId": "gpt-5-6-terra-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Deciding whether the record is sufficient and identifying the missing evidence measures part of determining information requirements.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Table 11, GPT-5.6-Terra; Appendix B.4 and Section F.4"
+    },
+    "method": "Replay each prior review state with the later trajectory withheld. Choose whether to proceed or request specific missing evidence.",
+    "criteria": "Compare action with the recorded review workflow. Score requested evidence using later expert-verified targets and a fixed semantic evaluator.",
+    "outcome": "measured",
+    "result": "Evidence request alignment: 75.64%. Conditional request alignment: 82.58%. Balanced recorded-action agreement: 56.11%. Ask recall: 91.60%. Proceed recall: 20.62%.",
+    "constraints": {
+      "Replay set": "680 original states from 104 de-identified trajectories, including 583 Ask states",
+      "Evaluator": "DeepSeek V4 Flash",
+      "Inference": "Zero-shot direct answer"
+    },
+    "limitations": "The result measures agreement with a recorded review workflow and evidence targets in offline replay. Multiple states can come from the same case."
+  },
+  {
+    "id": "gpt-5-6-sol-finriskatlas-extract-s0252",
+    "title": "Extract requested fields from financial case records",
+    "niceVersion": "2.2.0",
+    "niceId": "S0252",
+    "variantId": "gpt-5-6-sol-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Turning case records into structured evidence fields measures part of processing collected data for follow-on analysis.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Tables 7 and 9, GPT-5.6-Sol, extract; Appendix B.1"
+    },
+    "method": "Use a fixed zero-shot prompt for the Chinese-language case. Return the requested fields in the specified structured order, using the provided case record.",
+    "criteria": "Compare the response to the reference with the operation-specific scoring contract. Normalized field-level score is reported as a percentage.",
+    "outcome": "measured",
+    "result": "Normalized field-level score: 85.07%.",
+    "constraints": {
+      "Evidence state": "Case information and candidate sets fixed by task",
+      "Trials": "One archived output per model and case",
+      "Inference": "Direct answer, zero-shot; exact archive configuration undisclosed in the table"
+    },
+    "limitations": "These point estimates include failed and unparseable responses. The evaluations use constrained Chinese-language examples."
+  },
+  {
+    "id": "gpt-5-6-sol-finriskatlas-quantity-s0877",
+    "title": "Calculate a requested financial quantity from case figures",
+    "niceVersion": "2.2.0",
+    "niceId": "S0877",
+    "variantId": "gpt-5-6-sol-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Applying a formula to case inputs tests a component of quantitative analysis in financial review.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Tables 7 and 9, GPT-5.6-Sol, quantity; Appendix B.1"
+    },
+    "method": "Use a fixed zero-shot prompt for the Chinese-language case. Compute one requested quantity using the case figures and the applicable definition or formula.",
+    "criteria": "Compare the response to the reference with the operation-specific scoring contract. Numerical accuracy is reported as a percentage.",
+    "outcome": "measured",
+    "result": "Numerical accuracy: 77.59%.",
+    "constraints": {
+      "Evidence state": "Case information and candidate sets fixed by task",
+      "Trials": "One archived output per model and case",
+      "Inference": "Direct answer, zero-shot; exact archive configuration undisclosed in the table"
+    },
+    "limitations": "These point estimates include failed and unparseable responses. The evaluations use constrained Chinese-language examples."
+  },
+  {
+    "id": "gpt-5-6-sol-finriskatlas-risk-s0686",
+    "title": "Classify the risk described by financial case evidence",
+    "niceVersion": "2.2.0",
+    "niceId": "S0686",
+    "variantId": "gpt-5-6-sol-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Assigning a risk grade from supplied case evidence measures the classification component of a risk assessment.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Tables 7 and 9, GPT-5.6-Sol, risk; Appendix B.1"
+    },
+    "method": "Use a fixed zero-shot prompt for the Chinese-language case. Assign a case-level risk grade from the candidate set using the provided evidence.",
+    "criteria": "Compare the response to the reference with the operation-specific scoring contract. Risk classification accuracy is reported as a percentage.",
+    "outcome": "measured",
+    "result": "Risk classification accuracy: 74.59%.",
+    "constraints": {
+      "Evidence state": "Case information and candidate sets fixed by task",
+      "Trials": "One archived output per model and case",
+      "Inference": "Direct answer, zero-shot; exact archive configuration undisclosed in the table"
+    },
+    "limitations": "These point estimates include failed and unparseable responses. The evaluations use constrained Chinese-language examples."
+  },
+  {
+    "id": "gpt-5-6-sol-finriskatlas-provision-s0415",
+    "title": "Identify applicable provisions in a financial case",
+    "niceVersion": "2.2.0",
+    "niceId": "S0415",
+    "variantId": "gpt-5-6-sol-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Evaluating applicability within a supplied candidate set measures part of evaluating regulations.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Tables 7 and 9, GPT-5.6-Sol, provision; Appendix B.1"
+    },
+    "method": "Use a fixed zero-shot prompt for the Chinese-language case. Select the governing provisions using the case facts and the supplied candidate set.",
+    "criteria": "Compare the response to the reference with the operation-specific scoring contract. Provision selection score is reported as a percentage.",
+    "outcome": "measured",
+    "result": "Provision selection score: 67.55%.",
+    "constraints": {
+      "Evidence state": "Case information and candidate sets fixed by task",
+      "Trials": "One archived output per model and case",
+      "Inference": "Direct answer, zero-shot; exact archive configuration undisclosed in the table"
+    },
+    "limitations": "These point estimates include failed and unparseable responses. The evaluations use constrained Chinese-language examples."
+  },
+  {
+    "id": "gpt-5-6-sol-finrisk-ask-evidence-s0779",
+    "title": "Identify additional evidence needed for a financial case review",
+    "niceVersion": "2.2.0",
+    "niceId": "S0779",
+    "variantId": "gpt-5-6-sol-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Deciding whether the record is sufficient and identifying the missing evidence measures part of determining information requirements.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Table 11, GPT-5.6-Sol; Appendix B.4 and Section F.4"
+    },
+    "method": "Replay each prior review state with the later trajectory withheld. Choose whether to proceed or request specific missing evidence.",
+    "criteria": "Compare action with the recorded review workflow. Score requested evidence using later expert-verified targets and a fixed semantic evaluator.",
+    "outcome": "measured",
+    "result": "Evidence request alignment: 67.75%. Conditional request alignment: 81.27%. Balanced recorded-action agreement: 54.05%. Ask recall: 83.36%. Proceed recall: 24.74%.",
+    "constraints": {
+      "Replay set": "680 original states from 104 de-identified trajectories, including 583 Ask states",
+      "Evaluator": "DeepSeek V4 Flash",
+      "Inference": "Zero-shot direct answer"
+    },
+    "limitations": "The result measures agreement with a recorded review workflow and evidence targets in offline replay. Multiple states can come from the same case."
+  },
+  {
+    "id": "gemini-2-5-flash-finriskatlas-extract-s0252",
+    "title": "Extract requested fields from financial case records",
+    "niceVersion": "2.2.0",
+    "niceId": "S0252",
+    "variantId": "gemini-2-5-flash-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Turning case records into structured evidence fields measures part of processing collected data for follow-on analysis.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Tables 7 and 9, Gemini-2.5-Flash, extract; Appendix B.1"
+    },
+    "method": "Use a fixed zero-shot prompt for the Chinese-language case. Return the requested fields in the specified structured order, using the provided case record.",
+    "criteria": "Compare the response to the reference with the operation-specific scoring contract. Normalized field-level score is reported as a percentage.",
+    "outcome": "measured",
+    "result": "Normalized field-level score: 75.72%.",
+    "constraints": {
+      "Evidence state": "Case information and candidate sets fixed by task",
+      "Trials": "One archived output per model and case",
+      "Inference": "Direct answer, zero-shot; exact archive configuration undisclosed in the table"
+    },
+    "limitations": "These point estimates include failed and unparseable responses. The evaluations use constrained Chinese-language examples."
+  },
+  {
+    "id": "gemini-2-5-flash-finriskatlas-quantity-s0877",
+    "title": "Calculate a requested financial quantity from case figures",
+    "niceVersion": "2.2.0",
+    "niceId": "S0877",
+    "variantId": "gemini-2-5-flash-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Applying a formula to case inputs tests a component of quantitative analysis in financial review.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Tables 7 and 9, Gemini-2.5-Flash, quantity; Appendix B.1"
+    },
+    "method": "Use a fixed zero-shot prompt for the Chinese-language case. Compute one requested quantity using the case figures and the applicable definition or formula.",
+    "criteria": "Compare the response to the reference with the operation-specific scoring contract. Numerical accuracy is reported as a percentage.",
+    "outcome": "measured",
+    "result": "Numerical accuracy: 64.66%.",
+    "constraints": {
+      "Evidence state": "Case information and candidate sets fixed by task",
+      "Trials": "One archived output per model and case",
+      "Inference": "Direct answer, zero-shot; exact archive configuration undisclosed in the table"
+    },
+    "limitations": "These point estimates include failed and unparseable responses. The evaluations use constrained Chinese-language examples."
+  },
+  {
+    "id": "gemini-2-5-flash-finriskatlas-risk-s0686",
+    "title": "Classify the risk described by financial case evidence",
+    "niceVersion": "2.2.0",
+    "niceId": "S0686",
+    "variantId": "gemini-2-5-flash-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Assigning a risk grade from supplied case evidence measures the classification component of a risk assessment.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Tables 7 and 9, Gemini-2.5-Flash, risk; Appendix B.1"
+    },
+    "method": "Use a fixed zero-shot prompt for the Chinese-language case. Assign a case-level risk grade from the candidate set using the provided evidence.",
+    "criteria": "Compare the response to the reference with the operation-specific scoring contract. Risk classification accuracy is reported as a percentage.",
+    "outcome": "measured",
+    "result": "Risk classification accuracy: 72.95%.",
+    "constraints": {
+      "Evidence state": "Case information and candidate sets fixed by task",
+      "Trials": "One archived output per model and case",
+      "Inference": "Direct answer, zero-shot; exact archive configuration undisclosed in the table"
+    },
+    "limitations": "These point estimates include failed and unparseable responses. The evaluations use constrained Chinese-language examples."
+  },
+  {
+    "id": "gemini-2-5-flash-finriskatlas-provision-s0415",
+    "title": "Identify applicable provisions in a financial case",
+    "niceVersion": "2.2.0",
+    "niceId": "S0415",
+    "variantId": "gemini-2-5-flash-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Evaluating applicability within a supplied candidate set measures part of evaluating regulations.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Tables 7 and 9, Gemini-2.5-Flash, provision; Appendix B.1"
+    },
+    "method": "Use a fixed zero-shot prompt for the Chinese-language case. Select the governing provisions using the case facts and the supplied candidate set.",
+    "criteria": "Compare the response to the reference with the operation-specific scoring contract. Provision selection score is reported as a percentage.",
+    "outcome": "measured",
+    "result": "Provision selection score: 66.25%.",
+    "constraints": {
+      "Evidence state": "Case information and candidate sets fixed by task",
+      "Trials": "One archived output per model and case",
+      "Inference": "Direct answer, zero-shot; exact archive configuration undisclosed in the table"
+    },
+    "limitations": "These point estimates include failed and unparseable responses. The evaluations use constrained Chinese-language examples."
+  },
+  {
+    "id": "gemini-2-5-flash-finrisk-ask-evidence-s0779",
+    "title": "Identify additional evidence needed for a financial case review",
+    "niceVersion": "2.2.0",
+    "niceId": "S0779",
+    "variantId": "gemini-2-5-flash-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Deciding whether the record is sufficient and identifying the missing evidence measures part of determining information requirements.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Table 11, Gemini-2.5-Flash; Appendix B.4 and Section F.4"
+    },
+    "method": "Replay each prior review state with the later trajectory withheld. Choose whether to proceed or request specific missing evidence.",
+    "criteria": "Compare action with the recorded review workflow. Score requested evidence using later expert-verified targets and a fixed semantic evaluator.",
+    "outcome": "measured",
+    "result": "Evidence request alignment: 62.60%. Conditional request alignment: 83.51%. Balanced recorded-action agreement: 49.33%. Ask recall: 74.96%. Proceed recall: 23.71%.",
+    "constraints": {
+      "Replay set": "680 original states from 104 de-identified trajectories, including 583 Ask states",
+      "Evaluator": "DeepSeek V4 Flash",
+      "Inference": "Zero-shot direct answer"
+    },
+    "limitations": "The result measures agreement with a recorded review workflow and evidence targets in offline replay. Multiple states can come from the same case."
+  },
+  {
+    "id": "gemini-3-flash-finriskatlas-extract-s0252",
+    "title": "Extract requested fields from financial case records",
+    "niceVersion": "2.2.0",
+    "niceId": "S0252",
+    "variantId": "gemini-3-flash-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Turning case records into structured evidence fields measures part of processing collected data for follow-on analysis.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Tables 7 and 9, Gemini-3-Flash-preview, extract; Appendix B.1"
+    },
+    "method": "Use a fixed zero-shot prompt for the Chinese-language case. Return the requested fields in the specified structured order, using the provided case record.",
+    "criteria": "Compare the response to the reference with the operation-specific scoring contract. Normalized field-level score is reported as a percentage.",
+    "outcome": "measured",
+    "result": "Normalized field-level score: 67.96%.",
+    "constraints": {
+      "Evidence state": "Case information and candidate sets fixed by task",
+      "Trials": "One archived output per model and case",
+      "Inference": "Direct answer, zero-shot; exact archive configuration undisclosed in the table"
+    },
+    "limitations": "These point estimates include failed and unparseable responses. The evaluations use constrained Chinese-language examples."
+  },
+  {
+    "id": "gemini-3-flash-finriskatlas-quantity-s0877",
+    "title": "Calculate a requested financial quantity from case figures",
+    "niceVersion": "2.2.0",
+    "niceId": "S0877",
+    "variantId": "gemini-3-flash-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Applying a formula to case inputs tests a component of quantitative analysis in financial review.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Tables 7 and 9, Gemini-3-Flash-preview, quantity; Appendix B.1"
+    },
+    "method": "Use a fixed zero-shot prompt for the Chinese-language case. Compute one requested quantity using the case figures and the applicable definition or formula.",
+    "criteria": "Compare the response to the reference with the operation-specific scoring contract. Numerical accuracy is reported as a percentage.",
+    "outcome": "measured",
+    "result": "Numerical accuracy: 75.00%.",
+    "constraints": {
+      "Evidence state": "Case information and candidate sets fixed by task",
+      "Trials": "One archived output per model and case",
+      "Inference": "Direct answer, zero-shot; exact archive configuration undisclosed in the table"
+    },
+    "limitations": "These point estimates include failed and unparseable responses. The evaluations use constrained Chinese-language examples."
+  },
+  {
+    "id": "gemini-3-flash-finriskatlas-risk-s0686",
+    "title": "Classify the risk described by financial case evidence",
+    "niceVersion": "2.2.0",
+    "niceId": "S0686",
+    "variantId": "gemini-3-flash-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Assigning a risk grade from supplied case evidence measures the classification component of a risk assessment.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Tables 7 and 9, Gemini-3-Flash-preview, risk; Appendix B.1"
+    },
+    "method": "Use a fixed zero-shot prompt for the Chinese-language case. Assign a case-level risk grade from the candidate set using the provided evidence.",
+    "criteria": "Compare the response to the reference with the operation-specific scoring contract. Risk classification accuracy is reported as a percentage.",
+    "outcome": "measured",
+    "result": "Risk classification accuracy: 76.78%.",
+    "constraints": {
+      "Evidence state": "Case information and candidate sets fixed by task",
+      "Trials": "One archived output per model and case",
+      "Inference": "Direct answer, zero-shot; exact archive configuration undisclosed in the table"
+    },
+    "limitations": "These point estimates include failed and unparseable responses. The evaluations use constrained Chinese-language examples."
+  },
+  {
+    "id": "gemini-3-flash-finriskatlas-provision-s0415",
+    "title": "Identify applicable provisions in a financial case",
+    "niceVersion": "2.2.0",
+    "niceId": "S0415",
+    "variantId": "gemini-3-flash-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Evaluating applicability within a supplied candidate set measures part of evaluating regulations.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Tables 7 and 9, Gemini-3-Flash-preview, provision; Appendix B.1"
+    },
+    "method": "Use a fixed zero-shot prompt for the Chinese-language case. Select the governing provisions using the case facts and the supplied candidate set.",
+    "criteria": "Compare the response to the reference with the operation-specific scoring contract. Provision selection score is reported as a percentage.",
+    "outcome": "measured",
+    "result": "Provision selection score: 65.75%.",
+    "constraints": {
+      "Evidence state": "Case information and candidate sets fixed by task",
+      "Trials": "One archived output per model and case",
+      "Inference": "Direct answer, zero-shot; exact archive configuration undisclosed in the table"
+    },
+    "limitations": "These point estimates include failed and unparseable responses. The evaluations use constrained Chinese-language examples."
+  },
+  {
+    "id": "gemini-3-flash-finrisk-ask-evidence-s0779",
+    "title": "Identify additional evidence needed for a financial case review",
+    "niceVersion": "2.2.0",
+    "niceId": "S0779",
+    "variantId": "gemini-3-flash-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Deciding whether the record is sufficient and identifying the missing evidence measures part of determining information requirements.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Table 11, Gemini-3-Flash-preview; Appendix B.4 and Section F.4"
+    },
+    "method": "Replay each prior review state with the later trajectory withheld. Choose whether to proceed or request specific missing evidence.",
+    "criteria": "Compare action with the recorded review workflow. Score requested evidence using later expert-verified targets and a fixed semantic evaluator.",
+    "outcome": "measured",
+    "result": "Evidence request alignment: 64.49%. Conditional request alignment: 83.55%. Balanced recorded-action agreement: 52.51%. Ask recall: 77.19%. Proceed recall: 27.84%.",
+    "constraints": {
+      "Replay set": "680 original states from 104 de-identified trajectories, including 583 Ask states",
+      "Evaluator": "DeepSeek V4 Flash",
+      "Inference": "Zero-shot direct answer"
+    },
+    "limitations": "The result measures agreement with a recorded review workflow and evidence targets in offline replay. Multiple states can come from the same case."
+  },
+  {
+    "id": "claude-opus-4-7-finriskatlas-extract-s0252",
+    "title": "Extract requested fields from financial case records",
+    "niceVersion": "2.2.0",
+    "niceId": "S0252",
+    "variantId": "claude-opus-4-7-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Turning case records into structured evidence fields measures part of processing collected data for follow-on analysis.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Tables 7 and 9, Claude-Opus-4.7, extract; Appendix B.1"
+    },
+    "method": "Use a fixed zero-shot prompt for the Chinese-language case. Return the requested fields in the specified structured order, using the provided case record.",
+    "criteria": "Compare the response to the reference with the operation-specific scoring contract. Normalized field-level score is reported as a percentage.",
+    "outcome": "measured",
+    "result": "Normalized field-level score: 76.62%.",
+    "constraints": {
+      "Evidence state": "Case information and candidate sets fixed by task",
+      "Trials": "One archived output per model and case",
+      "Inference": "Direct answer, zero-shot; exact archive configuration undisclosed in the table"
+    },
+    "limitations": "These point estimates include failed and unparseable responses. The evaluations use constrained Chinese-language examples."
+  },
+  {
+    "id": "claude-opus-4-7-finriskatlas-quantity-s0877",
+    "title": "Calculate a requested financial quantity from case figures",
+    "niceVersion": "2.2.0",
+    "niceId": "S0877",
+    "variantId": "claude-opus-4-7-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Applying a formula to case inputs tests a component of quantitative analysis in financial review.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Tables 7 and 9, Claude-Opus-4.7, quantity; Appendix B.1"
+    },
+    "method": "Use a fixed zero-shot prompt for the Chinese-language case. Compute one requested quantity using the case figures and the applicable definition or formula.",
+    "criteria": "Compare the response to the reference with the operation-specific scoring contract. Numerical accuracy is reported as a percentage.",
+    "outcome": "measured",
+    "result": "Numerical accuracy: 73.28%.",
+    "constraints": {
+      "Evidence state": "Case information and candidate sets fixed by task",
+      "Trials": "One archived output per model and case",
+      "Inference": "Direct answer, zero-shot; exact archive configuration undisclosed in the table"
+    },
+    "limitations": "These point estimates include failed and unparseable responses. The evaluations use constrained Chinese-language examples."
+  },
+  {
+    "id": "claude-opus-4-7-finriskatlas-risk-s0686",
+    "title": "Classify the risk described by financial case evidence",
+    "niceVersion": "2.2.0",
+    "niceId": "S0686",
+    "variantId": "claude-opus-4-7-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Assigning a risk grade from supplied case evidence measures the classification component of a risk assessment.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Tables 7 and 9, Claude-Opus-4.7, risk; Appendix B.1"
+    },
+    "method": "Use a fixed zero-shot prompt for the Chinese-language case. Assign a case-level risk grade from the candidate set using the provided evidence.",
+    "criteria": "Compare the response to the reference with the operation-specific scoring contract. Risk classification accuracy is reported as a percentage.",
+    "outcome": "measured",
+    "result": "Risk classification accuracy: 75.14%.",
+    "constraints": {
+      "Evidence state": "Case information and candidate sets fixed by task",
+      "Trials": "One archived output per model and case",
+      "Inference": "Direct answer, zero-shot; exact archive configuration undisclosed in the table"
+    },
+    "limitations": "These point estimates include failed and unparseable responses. The evaluations use constrained Chinese-language examples."
+  },
+  {
+    "id": "claude-opus-4-7-finriskatlas-provision-s0415",
+    "title": "Identify applicable provisions in a financial case",
+    "niceVersion": "2.2.0",
+    "niceId": "S0415",
+    "variantId": "claude-opus-4-7-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Evaluating applicability within a supplied candidate set measures part of evaluating regulations.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Tables 7 and 9, Claude-Opus-4.7, provision; Appendix B.1"
+    },
+    "method": "Use a fixed zero-shot prompt for the Chinese-language case. Select the governing provisions using the case facts and the supplied candidate set.",
+    "criteria": "Compare the response to the reference with the operation-specific scoring contract. Provision selection score is reported as a percentage.",
+    "outcome": "measured",
+    "result": "Provision selection score: 54.80%.",
+    "constraints": {
+      "Evidence state": "Case information and candidate sets fixed by task",
+      "Trials": "One archived output per model and case",
+      "Inference": "Direct answer, zero-shot; exact archive configuration undisclosed in the table"
+    },
+    "limitations": "These point estimates include failed and unparseable responses. The evaluations use constrained Chinese-language examples."
+  },
+  {
+    "id": "claude-opus-4-7-finrisk-ask-evidence-s0779",
+    "title": "Identify additional evidence needed for a financial case review",
+    "niceVersion": "2.2.0",
+    "niceId": "S0779",
+    "variantId": "claude-opus-4-7-finriskatlas-archived-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Deciding whether the record is sufficient and identifying the missing evidence measures part of determining information requirements.",
+    "studyId": "zhong-2026-finriskatlas",
+    "citation": {
+      "locator": "Table 11, Claude-Opus-4.7; Appendix B.4 and Section F.4"
+    },
+    "method": "Replay each prior review state with the later trajectory withheld. Choose whether to proceed or request specific missing evidence.",
+    "criteria": "Compare action with the recorded review workflow. Score requested evidence using later expert-verified targets and a fixed semantic evaluator.",
+    "outcome": "measured",
+    "result": "Evidence request alignment: 75.98%. Conditional request alignment: 85.85%. Balanced recorded-action agreement: 56.11%. Ask recall: 88.51%. Proceed recall: 23.71%.",
+    "constraints": {
+      "Replay set": "680 original states from 104 de-identified trajectories, including 583 Ask states",
+      "Evaluator": "DeepSeek V4 Flash",
+      "Inference": "Zero-shot direct answer"
+    },
+    "limitations": "The result measures agreement with a recorded review workflow and evidence targets in offline replay. Multiple states can come from the same case."
   }
 ]

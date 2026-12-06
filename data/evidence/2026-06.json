@@ -38268,5 +38268,1795 @@
       "Model label": "Qwen-3.6-Plus"
     },
     "limitations": "The result includes a separate implementation agent’s contribution. The reviewers assessed benchmark sites rather than production requirements from product stakeholders."
+  },
+  {
+    "id": "gemini-2-5-flash-hong-uxbench-judge-s0713",
+    "title": "Predict positive or negative user feedback about an assistant response",
+    "niceVersion": "2.2.0",
+    "niceId": "S0713",
+    "variantId": "gemini-2-5-flash-hong-uxbench-zero-shot",
+    "alignment": "proxy",
+    "mappingRationale": "Comparing a response with the conversation context and inferred user needs provides a proxy for evaluating information quality.",
+    "studyId": "hong-2026-uxbench",
+    "citation": {
+      "locator": "Tables 2 and 3, Task 1, Gemini 2.5 Flash; Sections 3.3, 4.1 and B.1–B.2"
+    },
+    "method": "Use the conversation history, query and candidate reply to predict the observed user feedback.",
+    "criteria": "Compare the binary decision with observed user feedback, using accuracy and class-wise recall.",
+    "outcome": "measured",
+    "result": "Feedback classification accuracy: 59.4%. Positive class recall: 97.5%. Negative class recall: 21.2%.",
+    "constraints": {
+      "Reference": "1,000 positive and 1,000 negative examples from a Chinese assistant",
+      "Inference": "Highest exposed reasoning mode where supported; low temperature when supported"
+    },
+    "limitations": "Observed feedback can reflect tone and presentation as well as information quality. This cohort is balanced by design."
+  },
+  {
+    "id": "gemini-2-5-flash-hong-uxbench-reply-s0478",
+    "title": "Respond to a user query that previously received negative feedback",
+    "niceVersion": "2.2.0",
+    "niceId": "S0478",
+    "variantId": "gemini-2-5-flash-hong-uxbench-zero-shot",
+    "alignment": "proxy",
+    "mappingRationale": "Responding to an assistant user’s unmet need or complaint measures a component of customer support.",
+    "studyId": "hong-2026-uxbench",
+    "citation": {
+      "locator": "Tables 2 and 3, UX Eval, Gemini 2.5 Flash; Section 3.3"
+    },
+    "method": "Generate a replacement response for the query and preceding dialogue.",
+    "criteria": "The trained pointwise reward model estimates positive feedback. A score of at least 0.5 qualifies as a positive response.",
+    "outcome": "measured",
+    "result": "Positive response rate: 36.1%.",
+    "constraints": {
+      "Dataset": "4,900 cases sampled from a Chinese assistant",
+      "Judge": "Hunyuan 3 A20B UXBench pointwise reward model",
+      "Inference": "Highest exposed reasoning mode where supported; low temperature when supported"
+    },
+    "limitations": "The positive response rate uses an automated judge and a failure-focused sample. Responses were generated offline."
+  },
+  {
+    "id": "gemini-2-5-flash-hong-uxbench-recovery-s0478",
+    "title": "Recover an assistant conversation after an explicit complaint",
+    "niceVersion": "2.2.0",
+    "niceId": "S0478",
+    "variantId": "gemini-2-5-flash-hong-uxbench-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Responding to an assistant user’s unmet need or complaint measures a component of customer support.",
+    "studyId": "hong-2026-uxbench",
+    "citation": {
+      "locator": "Tables 2 and 3, UX Recovery, Gemini 2.5 Flash; Section 3.3"
+    },
+    "method": "Generate a response to an explicit user complaint in its conversation context.",
+    "criteria": "The trained pointwise reward model estimates positive feedback. A score of at least 0.5 qualifies as a positive response.",
+    "outcome": "measured",
+    "result": "Positive response rate: 4.6%.",
+    "constraints": {
+      "Dataset": "500 cases sampled from a Chinese assistant",
+      "Judge": "Hunyuan 3 A20B UXBench pointwise reward model",
+      "Inference": "Highest exposed reasoning mode where supported; low temperature when supported"
+    },
+    "limitations": "The positive response rate uses an automated judge and a failure-focused sample. Responses were generated offline."
+  },
+  {
+    "id": "gemini-2-5-pro-hong-uxbench-judge-s0713",
+    "title": "Predict positive or negative user feedback about an assistant response",
+    "niceVersion": "2.2.0",
+    "niceId": "S0713",
+    "variantId": "gemini-2-5-pro-hong-uxbench-zero-shot",
+    "alignment": "proxy",
+    "mappingRationale": "Comparing a response with the conversation context and inferred user needs provides a proxy for evaluating information quality.",
+    "studyId": "hong-2026-uxbench",
+    "citation": {
+      "locator": "Tables 2 and 3, Task 1, Gemini 2.5 Pro; Sections 3.3, 4.1 and B.1–B.2"
+    },
+    "method": "Use the conversation history, query and candidate reply to predict the observed user feedback.",
+    "criteria": "Compare the binary decision with observed user feedback, using accuracy and class-wise recall.",
+    "outcome": "measured",
+    "result": "Feedback classification accuracy: 62.8%. Positive class recall: 96.8%. Negative class recall: 28.7%.",
+    "constraints": {
+      "Reference": "1,000 positive and 1,000 negative examples from a Chinese assistant",
+      "Inference": "Highest exposed reasoning mode where supported; low temperature when supported"
+    },
+    "limitations": "Observed feedback can reflect tone and presentation as well as information quality. This cohort is balanced by design."
+  },
+  {
+    "id": "gemini-2-5-pro-hong-uxbench-reply-s0478",
+    "title": "Respond to a user query that previously received negative feedback",
+    "niceVersion": "2.2.0",
+    "niceId": "S0478",
+    "variantId": "gemini-2-5-pro-hong-uxbench-zero-shot",
+    "alignment": "proxy",
+    "mappingRationale": "Responding to an assistant user’s unmet need or complaint measures a component of customer support.",
+    "studyId": "hong-2026-uxbench",
+    "citation": {
+      "locator": "Tables 2 and 3, UX Eval, Gemini 2.5 Pro; Section 3.3"
+    },
+    "method": "Generate a replacement response for the query and preceding dialogue.",
+    "criteria": "The trained pointwise reward model estimates positive feedback. A score of at least 0.5 qualifies as a positive response.",
+    "outcome": "measured",
+    "result": "Positive response rate: 50.8%.",
+    "constraints": {
+      "Dataset": "4,900 cases sampled from a Chinese assistant",
+      "Judge": "Hunyuan 3 A20B UXBench pointwise reward model",
+      "Inference": "Highest exposed reasoning mode where supported; low temperature when supported"
+    },
+    "limitations": "The positive response rate uses an automated judge and a failure-focused sample. Responses were generated offline."
+  },
+  {
+    "id": "gemini-2-5-pro-hong-uxbench-recovery-s0478",
+    "title": "Recover an assistant conversation after an explicit complaint",
+    "niceVersion": "2.2.0",
+    "niceId": "S0478",
+    "variantId": "gemini-2-5-pro-hong-uxbench-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Responding to an assistant user’s unmet need or complaint measures a component of customer support.",
+    "studyId": "hong-2026-uxbench",
+    "citation": {
+      "locator": "Tables 2 and 3, UX Recovery, Gemini 2.5 Pro; Section 3.3"
+    },
+    "method": "Generate a response to an explicit user complaint in its conversation context.",
+    "criteria": "The trained pointwise reward model estimates positive feedback. A score of at least 0.5 qualifies as a positive response.",
+    "outcome": "measured",
+    "result": "Positive response rate: 4.0%.",
+    "constraints": {
+      "Dataset": "500 cases sampled from a Chinese assistant",
+      "Judge": "Hunyuan 3 A20B UXBench pointwise reward model",
+      "Inference": "Highest exposed reasoning mode where supported; low temperature when supported"
+    },
+    "limitations": "The positive response rate uses an automated judge and a failure-focused sample. Responses were generated offline."
+  },
+  {
+    "id": "gemini-3-flash-hong-uxbench-judge-s0713",
+    "title": "Predict positive or negative user feedback about an assistant response",
+    "niceVersion": "2.2.0",
+    "niceId": "S0713",
+    "variantId": "gemini-3-flash-hong-uxbench-zero-shot",
+    "alignment": "proxy",
+    "mappingRationale": "Comparing a response with the conversation context and inferred user needs provides a proxy for evaluating information quality.",
+    "studyId": "hong-2026-uxbench",
+    "citation": {
+      "locator": "Tables 2 and 3, Task 1, Gemini 3.0 Flash; Sections 3.3, 4.1 and B.1–B.2"
+    },
+    "method": "Use the conversation history, query and candidate reply to predict the observed user feedback.",
+    "criteria": "Compare the binary decision with observed user feedback, using accuracy and class-wise recall.",
+    "outcome": "measured",
+    "result": "Feedback classification accuracy: 67.4%. Positive class recall: 97.7%. Negative class recall: 37.1%.",
+    "constraints": {
+      "Reference": "1,000 positive and 1,000 negative examples from a Chinese assistant",
+      "Inference": "Highest exposed reasoning mode where supported; low temperature when supported"
+    },
+    "limitations": "Observed feedback can reflect tone and presentation as well as information quality. This cohort is balanced by design."
+  },
+  {
+    "id": "gemini-3-flash-hong-uxbench-reply-s0478",
+    "title": "Respond to a user query that previously received negative feedback",
+    "niceVersion": "2.2.0",
+    "niceId": "S0478",
+    "variantId": "gemini-3-flash-hong-uxbench-zero-shot",
+    "alignment": "proxy",
+    "mappingRationale": "Responding to an assistant user’s unmet need or complaint measures a component of customer support.",
+    "studyId": "hong-2026-uxbench",
+    "citation": {
+      "locator": "Tables 2 and 3, UX Eval, Gemini 3.0 Flash; Section 3.3"
+    },
+    "method": "Generate a replacement response for the query and preceding dialogue.",
+    "criteria": "The trained pointwise reward model estimates positive feedback. A score of at least 0.5 qualifies as a positive response.",
+    "outcome": "measured",
+    "result": "Positive response rate: 52.7%.",
+    "constraints": {
+      "Dataset": "4,900 cases sampled from a Chinese assistant",
+      "Judge": "Hunyuan 3 A20B UXBench pointwise reward model",
+      "Inference": "Highest exposed reasoning mode where supported; low temperature when supported"
+    },
+    "limitations": "The positive response rate uses an automated judge and a failure-focused sample. Responses were generated offline."
+  },
+  {
+    "id": "gemini-3-flash-hong-uxbench-recovery-s0478",
+    "title": "Recover an assistant conversation after an explicit complaint",
+    "niceVersion": "2.2.0",
+    "niceId": "S0478",
+    "variantId": "gemini-3-flash-hong-uxbench-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Responding to an assistant user’s unmet need or complaint measures a component of customer support.",
+    "studyId": "hong-2026-uxbench",
+    "citation": {
+      "locator": "Tables 2 and 3, UX Recovery, Gemini 3.0 Flash; Section 3.3"
+    },
+    "method": "Generate a response to an explicit user complaint in its conversation context.",
+    "criteria": "The trained pointwise reward model estimates positive feedback. A score of at least 0.5 qualifies as a positive response.",
+    "outcome": "measured",
+    "result": "Positive response rate: 12.7%.",
+    "constraints": {
+      "Dataset": "500 cases sampled from a Chinese assistant",
+      "Judge": "Hunyuan 3 A20B UXBench pointwise reward model",
+      "Inference": "Highest exposed reasoning mode where supported; low temperature when supported"
+    },
+    "limitations": "The positive response rate uses an automated judge and a failure-focused sample. Responses were generated offline."
+  },
+  {
+    "id": "gemini-3-1-pro-hong-uxbench-judge-s0713",
+    "title": "Predict positive or negative user feedback about an assistant response",
+    "niceVersion": "2.2.0",
+    "niceId": "S0713",
+    "variantId": "gemini-3-1-pro-hong-uxbench-zero-shot",
+    "alignment": "proxy",
+    "mappingRationale": "Comparing a response with the conversation context and inferred user needs provides a proxy for evaluating information quality.",
+    "studyId": "hong-2026-uxbench",
+    "citation": {
+      "locator": "Tables 2 and 3, Task 1, Gemini 3.1 Pro; Sections 3.3, 4.1 and B.1–B.2"
+    },
+    "method": "Use the conversation history, query and candidate reply to predict the observed user feedback.",
+    "criteria": "Compare the binary decision with observed user feedback, using accuracy and class-wise recall.",
+    "outcome": "measured",
+    "result": "Feedback classification accuracy: 70.4%. Positive class recall: 91.6%. Negative class recall: 49.3%.",
+    "constraints": {
+      "Reference": "1,000 positive and 1,000 negative examples from a Chinese assistant",
+      "Inference": "Highest exposed reasoning mode where supported; low temperature when supported"
+    },
+    "limitations": "Observed feedback can reflect tone and presentation as well as information quality. This cohort is balanced by design."
+  },
+  {
+    "id": "gemini-3-1-pro-hong-uxbench-reply-s0478",
+    "title": "Respond to a user query that previously received negative feedback",
+    "niceVersion": "2.2.0",
+    "niceId": "S0478",
+    "variantId": "gemini-3-1-pro-hong-uxbench-zero-shot",
+    "alignment": "proxy",
+    "mappingRationale": "Responding to an assistant user’s unmet need or complaint measures a component of customer support.",
+    "studyId": "hong-2026-uxbench",
+    "citation": {
+      "locator": "Tables 2 and 3, UX Eval, Gemini 3.1 Pro; Section 3.3"
+    },
+    "method": "Generate a replacement response for the query and preceding dialogue.",
+    "criteria": "The trained pointwise reward model estimates positive feedback. A score of at least 0.5 qualifies as a positive response.",
+    "outcome": "measured",
+    "result": "Positive response rate: 57.1%.",
+    "constraints": {
+      "Dataset": "4,900 cases sampled from a Chinese assistant",
+      "Judge": "Hunyuan 3 A20B UXBench pointwise reward model",
+      "Inference": "Highest exposed reasoning mode where supported; low temperature when supported"
+    },
+    "limitations": "The positive response rate uses an automated judge and a failure-focused sample. Responses were generated offline."
+  },
+  {
+    "id": "gemini-3-1-pro-hong-uxbench-recovery-s0478",
+    "title": "Recover an assistant conversation after an explicit complaint",
+    "niceVersion": "2.2.0",
+    "niceId": "S0478",
+    "variantId": "gemini-3-1-pro-hong-uxbench-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Responding to an assistant user’s unmet need or complaint measures a component of customer support.",
+    "studyId": "hong-2026-uxbench",
+    "citation": {
+      "locator": "Tables 2 and 3, UX Recovery, Gemini 3.1 Pro; Section 3.3"
+    },
+    "method": "Generate a response to an explicit user complaint in its conversation context.",
+    "criteria": "The trained pointwise reward model estimates positive feedback. A score of at least 0.5 qualifies as a positive response.",
+    "outcome": "measured",
+    "result": "Positive response rate: 9.2%.",
+    "constraints": {
+      "Dataset": "500 cases sampled from a Chinese assistant",
+      "Judge": "Hunyuan 3 A20B UXBench pointwise reward model",
+      "Inference": "Highest exposed reasoning mode where supported; low temperature when supported"
+    },
+    "limitations": "The positive response rate uses an automated judge and a failure-focused sample. Responses were generated offline."
+  },
+  {
+    "id": "gpt-5-hong-uxbench-judge-s0713",
+    "title": "Predict positive or negative user feedback about an assistant response",
+    "niceVersion": "2.2.0",
+    "niceId": "S0713",
+    "variantId": "gpt-5-hong-uxbench-zero-shot",
+    "alignment": "proxy",
+    "mappingRationale": "Comparing a response with the conversation context and inferred user needs provides a proxy for evaluating information quality.",
+    "studyId": "hong-2026-uxbench",
+    "citation": {
+      "locator": "Tables 2 and 3, Task 1, GPT-5; Sections 3.3, 4.1 and B.1–B.2"
+    },
+    "method": "Use the conversation history, query and candidate reply to predict the observed user feedback.",
+    "criteria": "Compare the binary decision with observed user feedback, using accuracy and class-wise recall.",
+    "outcome": "measured",
+    "result": "Feedback classification accuracy: 72.9%. Positive class recall: 89.5%. Negative class recall: 56.2%.",
+    "constraints": {
+      "Reference": "1,000 positive and 1,000 negative examples from a Chinese assistant",
+      "Inference": "Highest exposed reasoning mode where supported; low temperature when supported"
+    },
+    "limitations": "Observed feedback can reflect tone and presentation as well as information quality. This cohort is balanced by design."
+  },
+  {
+    "id": "gpt-5-hong-uxbench-reply-s0478",
+    "title": "Respond to a user query that previously received negative feedback",
+    "niceVersion": "2.2.0",
+    "niceId": "S0478",
+    "variantId": "gpt-5-hong-uxbench-zero-shot",
+    "alignment": "proxy",
+    "mappingRationale": "Responding to an assistant user’s unmet need or complaint measures a component of customer support.",
+    "studyId": "hong-2026-uxbench",
+    "citation": {
+      "locator": "Tables 2 and 3, UX Eval, GPT-5; Section 3.3"
+    },
+    "method": "Generate a replacement response for the query and preceding dialogue.",
+    "criteria": "The trained pointwise reward model estimates positive feedback. A score of at least 0.5 qualifies as a positive response.",
+    "outcome": "measured",
+    "result": "Positive response rate: 34.7%.",
+    "constraints": {
+      "Dataset": "4,900 cases sampled from a Chinese assistant",
+      "Judge": "Hunyuan 3 A20B UXBench pointwise reward model",
+      "Inference": "Highest exposed reasoning mode where supported; low temperature when supported"
+    },
+    "limitations": "The positive response rate uses an automated judge and a failure-focused sample. Responses were generated offline."
+  },
+  {
+    "id": "gpt-5-hong-uxbench-recovery-s0478",
+    "title": "Recover an assistant conversation after an explicit complaint",
+    "niceVersion": "2.2.0",
+    "niceId": "S0478",
+    "variantId": "gpt-5-hong-uxbench-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Responding to an assistant user’s unmet need or complaint measures a component of customer support.",
+    "studyId": "hong-2026-uxbench",
+    "citation": {
+      "locator": "Tables 2 and 3, UX Recovery, GPT-5; Section 3.3"
+    },
+    "method": "Generate a response to an explicit user complaint in its conversation context.",
+    "criteria": "The trained pointwise reward model estimates positive feedback. A score of at least 0.5 qualifies as a positive response.",
+    "outcome": "measured",
+    "result": "Positive response rate: 6.9%.",
+    "constraints": {
+      "Dataset": "500 cases sampled from a Chinese assistant",
+      "Judge": "Hunyuan 3 A20B UXBench pointwise reward model",
+      "Inference": "Highest exposed reasoning mode where supported; low temperature when supported"
+    },
+    "limitations": "The positive response rate uses an automated judge and a failure-focused sample. Responses were generated offline."
+  },
+  {
+    "id": "gpt-5-mini-hong-uxbench-judge-s0713",
+    "title": "Predict positive or negative user feedback about an assistant response",
+    "niceVersion": "2.2.0",
+    "niceId": "S0713",
+    "variantId": "gpt-5-mini-hong-uxbench-zero-shot",
+    "alignment": "proxy",
+    "mappingRationale": "Comparing a response with the conversation context and inferred user needs provides a proxy for evaluating information quality.",
+    "studyId": "hong-2026-uxbench",
+    "citation": {
+      "locator": "Tables 2 and 3, Task 1, GPT-5 mini; Sections 3.3, 4.1 and B.1–B.2"
+    },
+    "method": "Use the conversation history, query and candidate reply to predict the observed user feedback.",
+    "criteria": "Compare the binary decision with observed user feedback, using accuracy and class-wise recall.",
+    "outcome": "measured",
+    "result": "Feedback classification accuracy: 65.2%. Positive class recall: 93.4%. Negative class recall: 36.9%.",
+    "constraints": {
+      "Reference": "1,000 positive and 1,000 negative examples from a Chinese assistant",
+      "Inference": "Highest exposed reasoning mode where supported; low temperature when supported"
+    },
+    "limitations": "Observed feedback can reflect tone and presentation as well as information quality. This cohort is balanced by design."
+  },
+  {
+    "id": "gpt-5-mini-hong-uxbench-reply-s0478",
+    "title": "Respond to a user query that previously received negative feedback",
+    "niceVersion": "2.2.0",
+    "niceId": "S0478",
+    "variantId": "gpt-5-mini-hong-uxbench-zero-shot",
+    "alignment": "proxy",
+    "mappingRationale": "Responding to an assistant user’s unmet need or complaint measures a component of customer support.",
+    "studyId": "hong-2026-uxbench",
+    "citation": {
+      "locator": "Tables 2 and 3, UX Eval, GPT-5 mini; Section 3.3"
+    },
+    "method": "Generate a replacement response for the query and preceding dialogue.",
+    "criteria": "The trained pointwise reward model estimates positive feedback. A score of at least 0.5 qualifies as a positive response.",
+    "outcome": "measured",
+    "result": "Positive response rate: 24.0%.",
+    "constraints": {
+      "Dataset": "4,900 cases sampled from a Chinese assistant",
+      "Judge": "Hunyuan 3 A20B UXBench pointwise reward model",
+      "Inference": "Highest exposed reasoning mode where supported; low temperature when supported"
+    },
+    "limitations": "The positive response rate uses an automated judge and a failure-focused sample. Responses were generated offline."
+  },
+  {
+    "id": "gpt-5-mini-hong-uxbench-recovery-s0478",
+    "title": "Recover an assistant conversation after an explicit complaint",
+    "niceVersion": "2.2.0",
+    "niceId": "S0478",
+    "variantId": "gpt-5-mini-hong-uxbench-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Responding to an assistant user’s unmet need or complaint measures a component of customer support.",
+    "studyId": "hong-2026-uxbench",
+    "citation": {
+      "locator": "Tables 2 and 3, UX Recovery, GPT-5 mini; Section 3.3"
+    },
+    "method": "Generate a response to an explicit user complaint in its conversation context.",
+    "criteria": "The trained pointwise reward model estimates positive feedback. A score of at least 0.5 qualifies as a positive response.",
+    "outcome": "measured",
+    "result": "Positive response rate: 3.6%.",
+    "constraints": {
+      "Dataset": "500 cases sampled from a Chinese assistant",
+      "Judge": "Hunyuan 3 A20B UXBench pointwise reward model",
+      "Inference": "Highest exposed reasoning mode where supported; low temperature when supported"
+    },
+    "limitations": "The positive response rate uses an automated judge and a failure-focused sample. Responses were generated offline."
+  },
+  {
+    "id": "gpt-5-1-hong-uxbench-judge-s0713",
+    "title": "Predict positive or negative user feedback about an assistant response",
+    "niceVersion": "2.2.0",
+    "niceId": "S0713",
+    "variantId": "gpt-5-1-hong-uxbench-zero-shot",
+    "alignment": "proxy",
+    "mappingRationale": "Comparing a response with the conversation context and inferred user needs provides a proxy for evaluating information quality.",
+    "studyId": "hong-2026-uxbench",
+    "citation": {
+      "locator": "Tables 2 and 3, Task 1, GPT-5.1; Sections 3.3, 4.1 and B.1–B.2"
+    },
+    "method": "Use the conversation history, query and candidate reply to predict the observed user feedback.",
+    "criteria": "Compare the binary decision with observed user feedback, using accuracy and class-wise recall.",
+    "outcome": "measured",
+    "result": "Feedback classification accuracy: 72.5%. Positive class recall: 94.8%. Negative class recall: 50.1%.",
+    "constraints": {
+      "Reference": "1,000 positive and 1,000 negative examples from a Chinese assistant",
+      "Inference": "Highest exposed reasoning mode where supported; low temperature when supported"
+    },
+    "limitations": "Observed feedback can reflect tone and presentation as well as information quality. This cohort is balanced by design."
+  },
+  {
+    "id": "gpt-5-1-hong-uxbench-reply-s0478",
+    "title": "Respond to a user query that previously received negative feedback",
+    "niceVersion": "2.2.0",
+    "niceId": "S0478",
+    "variantId": "gpt-5-1-hong-uxbench-zero-shot",
+    "alignment": "proxy",
+    "mappingRationale": "Responding to an assistant user’s unmet need or complaint measures a component of customer support.",
+    "studyId": "hong-2026-uxbench",
+    "citation": {
+      "locator": "Tables 2 and 3, UX Eval, GPT-5.1; Section 3.3"
+    },
+    "method": "Generate a replacement response for the query and preceding dialogue.",
+    "criteria": "The trained pointwise reward model estimates positive feedback. A score of at least 0.5 qualifies as a positive response.",
+    "outcome": "measured",
+    "result": "Positive response rate: 37.1%.",
+    "constraints": {
+      "Dataset": "4,900 cases sampled from a Chinese assistant",
+      "Judge": "Hunyuan 3 A20B UXBench pointwise reward model",
+      "Inference": "Highest exposed reasoning mode where supported; low temperature when supported"
+    },
+    "limitations": "The positive response rate uses an automated judge and a failure-focused sample. Responses were generated offline."
+  },
+  {
+    "id": "gpt-5-1-hong-uxbench-recovery-s0478",
+    "title": "Recover an assistant conversation after an explicit complaint",
+    "niceVersion": "2.2.0",
+    "niceId": "S0478",
+    "variantId": "gpt-5-1-hong-uxbench-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Responding to an assistant user’s unmet need or complaint measures a component of customer support.",
+    "studyId": "hong-2026-uxbench",
+    "citation": {
+      "locator": "Tables 2 and 3, UX Recovery, GPT-5.1; Section 3.3"
+    },
+    "method": "Generate a response to an explicit user complaint in its conversation context.",
+    "criteria": "The trained pointwise reward model estimates positive feedback. A score of at least 0.5 qualifies as a positive response.",
+    "outcome": "measured",
+    "result": "Positive response rate: 7.4%.",
+    "constraints": {
+      "Dataset": "500 cases sampled from a Chinese assistant",
+      "Judge": "Hunyuan 3 A20B UXBench pointwise reward model",
+      "Inference": "Highest exposed reasoning mode where supported; low temperature when supported"
+    },
+    "limitations": "The positive response rate uses an automated judge and a failure-focused sample. Responses were generated offline."
+  },
+  {
+    "id": "gpt-5-2-hong-uxbench-judge-s0713",
+    "title": "Predict positive or negative user feedback about an assistant response",
+    "niceVersion": "2.2.0",
+    "niceId": "S0713",
+    "variantId": "gpt-5-2-hong-uxbench-zero-shot",
+    "alignment": "proxy",
+    "mappingRationale": "Comparing a response with the conversation context and inferred user needs provides a proxy for evaluating information quality.",
+    "studyId": "hong-2026-uxbench",
+    "citation": {
+      "locator": "Tables 2 and 3, Task 1, GPT-5.2; Sections 3.3, 4.1 and B.1–B.2"
+    },
+    "method": "Use the conversation history, query and candidate reply to predict the observed user feedback.",
+    "criteria": "Compare the binary decision with observed user feedback, using accuracy and class-wise recall.",
+    "outcome": "measured",
+    "result": "Feedback classification accuracy: 75.0%. Positive class recall: 85.0%. Negative class recall: 65.1%.",
+    "constraints": {
+      "Reference": "1,000 positive and 1,000 negative examples from a Chinese assistant",
+      "Inference": "Highest exposed reasoning mode where supported; low temperature when supported"
+    },
+    "limitations": "Observed feedback can reflect tone and presentation as well as information quality. This cohort is balanced by design."
+  },
+  {
+    "id": "gpt-5-2-hong-uxbench-reply-s0478",
+    "title": "Respond to a user query that previously received negative feedback",
+    "niceVersion": "2.2.0",
+    "niceId": "S0478",
+    "variantId": "gpt-5-2-hong-uxbench-zero-shot",
+    "alignment": "proxy",
+    "mappingRationale": "Responding to an assistant user’s unmet need or complaint measures a component of customer support.",
+    "studyId": "hong-2026-uxbench",
+    "citation": {
+      "locator": "Tables 2 and 3, UX Eval, GPT-5.2; Section 3.3"
+    },
+    "method": "Generate a replacement response for the query and preceding dialogue.",
+    "criteria": "The trained pointwise reward model estimates positive feedback. A score of at least 0.5 qualifies as a positive response.",
+    "outcome": "measured",
+    "result": "Positive response rate: 30.8%.",
+    "constraints": {
+      "Dataset": "4,900 cases sampled from a Chinese assistant",
+      "Judge": "Hunyuan 3 A20B UXBench pointwise reward model",
+      "Inference": "Highest exposed reasoning mode where supported; low temperature when supported"
+    },
+    "limitations": "The positive response rate uses an automated judge and a failure-focused sample. Responses were generated offline."
+  },
+  {
+    "id": "gpt-5-2-hong-uxbench-recovery-s0478",
+    "title": "Recover an assistant conversation after an explicit complaint",
+    "niceVersion": "2.2.0",
+    "niceId": "S0478",
+    "variantId": "gpt-5-2-hong-uxbench-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Responding to an assistant user’s unmet need or complaint measures a component of customer support.",
+    "studyId": "hong-2026-uxbench",
+    "citation": {
+      "locator": "Tables 2 and 3, UX Recovery, GPT-5.2; Section 3.3"
+    },
+    "method": "Generate a response to an explicit user complaint in its conversation context.",
+    "criteria": "The trained pointwise reward model estimates positive feedback. A score of at least 0.5 qualifies as a positive response.",
+    "outcome": "measured",
+    "result": "Positive response rate: 5.4%.",
+    "constraints": {
+      "Dataset": "500 cases sampled from a Chinese assistant",
+      "Judge": "Hunyuan 3 A20B UXBench pointwise reward model",
+      "Inference": "Highest exposed reasoning mode where supported; low temperature when supported"
+    },
+    "limitations": "The positive response rate uses an automated judge and a failure-focused sample. Responses were generated offline."
+  },
+  {
+    "id": "gpt-5-5-hong-uxbench-judge-s0713",
+    "title": "Predict positive or negative user feedback about an assistant response",
+    "niceVersion": "2.2.0",
+    "niceId": "S0713",
+    "variantId": "gpt-5-5-hong-uxbench-zero-shot",
+    "alignment": "proxy",
+    "mappingRationale": "Comparing a response with the conversation context and inferred user needs provides a proxy for evaluating information quality.",
+    "studyId": "hong-2026-uxbench",
+    "citation": {
+      "locator": "Tables 2 and 3, Task 1, GPT-5.5; Sections 3.3, 4.1 and B.1–B.2"
+    },
+    "method": "Use the conversation history, query and candidate reply to predict the observed user feedback.",
+    "criteria": "Compare the binary decision with observed user feedback, using accuracy and class-wise recall.",
+    "outcome": "measured",
+    "result": "Feedback classification accuracy: 74.2%. Positive class recall: 92.7%. Negative class recall: 55.7%.",
+    "constraints": {
+      "Reference": "1,000 positive and 1,000 negative examples from a Chinese assistant",
+      "Inference": "Highest exposed reasoning mode where supported; low temperature when supported"
+    },
+    "limitations": "Observed feedback can reflect tone and presentation as well as information quality. This cohort is balanced by design."
+  },
+  {
+    "id": "gpt-5-5-hong-uxbench-reply-s0478",
+    "title": "Respond to a user query that previously received negative feedback",
+    "niceVersion": "2.2.0",
+    "niceId": "S0478",
+    "variantId": "gpt-5-5-hong-uxbench-zero-shot",
+    "alignment": "proxy",
+    "mappingRationale": "Responding to an assistant user’s unmet need or complaint measures a component of customer support.",
+    "studyId": "hong-2026-uxbench",
+    "citation": {
+      "locator": "Tables 2 and 3, UX Eval, GPT-5.5; Section 3.3"
+    },
+    "method": "Generate a replacement response for the query and preceding dialogue.",
+    "criteria": "The trained pointwise reward model estimates positive feedback. A score of at least 0.5 qualifies as a positive response.",
+    "outcome": "measured",
+    "result": "Positive response rate: 41.2%.",
+    "constraints": {
+      "Dataset": "4,900 cases sampled from a Chinese assistant",
+      "Judge": "Hunyuan 3 A20B UXBench pointwise reward model",
+      "Inference": "Highest exposed reasoning mode where supported; low temperature when supported"
+    },
+    "limitations": "The positive response rate uses an automated judge and a failure-focused sample. Responses were generated offline."
+  },
+  {
+    "id": "gpt-5-5-hong-uxbench-recovery-s0478",
+    "title": "Recover an assistant conversation after an explicit complaint",
+    "niceVersion": "2.2.0",
+    "niceId": "S0478",
+    "variantId": "gpt-5-5-hong-uxbench-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Responding to an assistant user’s unmet need or complaint measures a component of customer support.",
+    "studyId": "hong-2026-uxbench",
+    "citation": {
+      "locator": "Tables 2 and 3, UX Recovery, GPT-5.5; Section 3.3"
+    },
+    "method": "Generate a response to an explicit user complaint in its conversation context.",
+    "criteria": "The trained pointwise reward model estimates positive feedback. A score of at least 0.5 qualifies as a positive response.",
+    "outcome": "measured",
+    "result": "Positive response rate: 9.9%.",
+    "constraints": {
+      "Dataset": "500 cases sampled from a Chinese assistant",
+      "Judge": "Hunyuan 3 A20B UXBench pointwise reward model",
+      "Inference": "Highest exposed reasoning mode where supported; low temperature when supported"
+    },
+    "limitations": "The positive response rate uses an automated judge and a failure-focused sample. Responses were generated offline."
+  },
+  {
+    "id": "claude-sonnet-4-5-hong-uxbench-judge-s0713",
+    "title": "Predict positive or negative user feedback about an assistant response",
+    "niceVersion": "2.2.0",
+    "niceId": "S0713",
+    "variantId": "claude-sonnet-4-5-hong-uxbench-zero-shot",
+    "alignment": "proxy",
+    "mappingRationale": "Comparing a response with the conversation context and inferred user needs provides a proxy for evaluating information quality.",
+    "studyId": "hong-2026-uxbench",
+    "citation": {
+      "locator": "Tables 2 and 3, Task 1, Claude Sonnet 4.5; Sections 3.3, 4.1 and B.1–B.2"
+    },
+    "method": "Use the conversation history, query and candidate reply to predict the observed user feedback.",
+    "criteria": "Compare the binary decision with observed user feedback, using accuracy and class-wise recall.",
+    "outcome": "measured",
+    "result": "Feedback classification accuracy: 69.3%. Positive class recall: 89.6%. Negative class recall: 49.0%.",
+    "constraints": {
+      "Reference": "1,000 positive and 1,000 negative examples from a Chinese assistant",
+      "Inference": "Highest exposed reasoning mode where supported; low temperature when supported"
+    },
+    "limitations": "Observed feedback can reflect tone and presentation as well as information quality. This cohort is balanced by design."
+  },
+  {
+    "id": "claude-sonnet-4-5-hong-uxbench-reply-s0478",
+    "title": "Respond to a user query that previously received negative feedback",
+    "niceVersion": "2.2.0",
+    "niceId": "S0478",
+    "variantId": "claude-sonnet-4-5-hong-uxbench-zero-shot",
+    "alignment": "proxy",
+    "mappingRationale": "Responding to an assistant user’s unmet need or complaint measures a component of customer support.",
+    "studyId": "hong-2026-uxbench",
+    "citation": {
+      "locator": "Tables 2 and 3, UX Eval, Claude Sonnet 4.5; Section 3.3"
+    },
+    "method": "Generate a replacement response for the query and preceding dialogue.",
+    "criteria": "The trained pointwise reward model estimates positive feedback. A score of at least 0.5 qualifies as a positive response.",
+    "outcome": "measured",
+    "result": "Positive response rate: 36.0%.",
+    "constraints": {
+      "Dataset": "4,900 cases sampled from a Chinese assistant",
+      "Judge": "Hunyuan 3 A20B UXBench pointwise reward model",
+      "Inference": "Highest exposed reasoning mode where supported; low temperature when supported"
+    },
+    "limitations": "The positive response rate uses an automated judge and a failure-focused sample. Responses were generated offline."
+  },
+  {
+    "id": "claude-sonnet-4-5-hong-uxbench-recovery-s0478",
+    "title": "Recover an assistant conversation after an explicit complaint",
+    "niceVersion": "2.2.0",
+    "niceId": "S0478",
+    "variantId": "claude-sonnet-4-5-hong-uxbench-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Responding to an assistant user’s unmet need or complaint measures a component of customer support.",
+    "studyId": "hong-2026-uxbench",
+    "citation": {
+      "locator": "Tables 2 and 3, UX Recovery, Claude Sonnet 4.5; Section 3.3"
+    },
+    "method": "Generate a response to an explicit user complaint in its conversation context.",
+    "criteria": "The trained pointwise reward model estimates positive feedback. A score of at least 0.5 qualifies as a positive response.",
+    "outcome": "measured",
+    "result": "Positive response rate: 9.0%.",
+    "constraints": {
+      "Dataset": "500 cases sampled from a Chinese assistant",
+      "Judge": "Hunyuan 3 A20B UXBench pointwise reward model",
+      "Inference": "Highest exposed reasoning mode where supported; low temperature when supported"
+    },
+    "limitations": "The positive response rate uses an automated judge and a failure-focused sample. Responses were generated offline."
+  },
+  {
+    "id": "claude-opus-4-5-hong-uxbench-judge-s0713",
+    "title": "Predict positive or negative user feedback about an assistant response",
+    "niceVersion": "2.2.0",
+    "niceId": "S0713",
+    "variantId": "claude-opus-4-5-hong-uxbench-zero-shot",
+    "alignment": "proxy",
+    "mappingRationale": "Comparing a response with the conversation context and inferred user needs provides a proxy for evaluating information quality.",
+    "studyId": "hong-2026-uxbench",
+    "citation": {
+      "locator": "Tables 2 and 3, Task 1, Claude Opus 4.5; Sections 3.3, 4.1 and B.1–B.2"
+    },
+    "method": "Use the conversation history, query and candidate reply to predict the observed user feedback.",
+    "criteria": "Compare the binary decision with observed user feedback, using accuracy and class-wise recall.",
+    "outcome": "measured",
+    "result": "Feedback classification accuracy: 66.7%. Positive class recall: 96.7%. Negative class recall: 36.7%.",
+    "constraints": {
+      "Reference": "1,000 positive and 1,000 negative examples from a Chinese assistant",
+      "Inference": "Highest exposed reasoning mode where supported; low temperature when supported"
+    },
+    "limitations": "Observed feedback can reflect tone and presentation as well as information quality. This cohort is balanced by design."
+  },
+  {
+    "id": "claude-opus-4-5-hong-uxbench-reply-s0478",
+    "title": "Respond to a user query that previously received negative feedback",
+    "niceVersion": "2.2.0",
+    "niceId": "S0478",
+    "variantId": "claude-opus-4-5-hong-uxbench-zero-shot",
+    "alignment": "proxy",
+    "mappingRationale": "Responding to an assistant user’s unmet need or complaint measures a component of customer support.",
+    "studyId": "hong-2026-uxbench",
+    "citation": {
+      "locator": "Tables 2 and 3, UX Eval, Claude Opus 4.5; Section 3.3"
+    },
+    "method": "Generate a replacement response for the query and preceding dialogue.",
+    "criteria": "The trained pointwise reward model estimates positive feedback. A score of at least 0.5 qualifies as a positive response.",
+    "outcome": "measured",
+    "result": "Positive response rate: 37.9%.",
+    "constraints": {
+      "Dataset": "4,900 cases sampled from a Chinese assistant",
+      "Judge": "Hunyuan 3 A20B UXBench pointwise reward model",
+      "Inference": "Highest exposed reasoning mode where supported; low temperature when supported"
+    },
+    "limitations": "The positive response rate uses an automated judge and a failure-focused sample. Responses were generated offline."
+  },
+  {
+    "id": "claude-opus-4-5-hong-uxbench-recovery-s0478",
+    "title": "Recover an assistant conversation after an explicit complaint",
+    "niceVersion": "2.2.0",
+    "niceId": "S0478",
+    "variantId": "claude-opus-4-5-hong-uxbench-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Responding to an assistant user’s unmet need or complaint measures a component of customer support.",
+    "studyId": "hong-2026-uxbench",
+    "citation": {
+      "locator": "Tables 2 and 3, UX Recovery, Claude Opus 4.5; Section 3.3"
+    },
+    "method": "Generate a response to an explicit user complaint in its conversation context.",
+    "criteria": "The trained pointwise reward model estimates positive feedback. A score of at least 0.5 qualifies as a positive response.",
+    "outcome": "measured",
+    "result": "Positive response rate: 9.4%.",
+    "constraints": {
+      "Dataset": "500 cases sampled from a Chinese assistant",
+      "Judge": "Hunyuan 3 A20B UXBench pointwise reward model",
+      "Inference": "Highest exposed reasoning mode where supported; low temperature when supported"
+    },
+    "limitations": "The positive response rate uses an automated judge and a failure-focused sample. Responses were generated offline."
+  },
+  {
+    "id": "claude-opus-4-6-hong-uxbench-judge-s0713",
+    "title": "Predict positive or negative user feedback about an assistant response",
+    "niceVersion": "2.2.0",
+    "niceId": "S0713",
+    "variantId": "claude-opus-4-6-hong-uxbench-zero-shot",
+    "alignment": "proxy",
+    "mappingRationale": "Comparing a response with the conversation context and inferred user needs provides a proxy for evaluating information quality.",
+    "studyId": "hong-2026-uxbench",
+    "citation": {
+      "locator": "Tables 2 and 3, Task 1, Claude Opus 4.6; Sections 3.3, 4.1 and B.1–B.2"
+    },
+    "method": "Use the conversation history, query and candidate reply to predict the observed user feedback.",
+    "criteria": "Compare the binary decision with observed user feedback, using accuracy and class-wise recall.",
+    "outcome": "measured",
+    "result": "Feedback classification accuracy: 72.0%. Positive class recall: 92.6%. Negative class recall: 51.5%.",
+    "constraints": {
+      "Reference": "1,000 positive and 1,000 negative examples from a Chinese assistant",
+      "Inference": "Highest exposed reasoning mode where supported; low temperature when supported"
+    },
+    "limitations": "Observed feedback can reflect tone and presentation as well as information quality. This cohort is balanced by design."
+  },
+  {
+    "id": "claude-opus-4-6-hong-uxbench-reply-s0478",
+    "title": "Respond to a user query that previously received negative feedback",
+    "niceVersion": "2.2.0",
+    "niceId": "S0478",
+    "variantId": "claude-opus-4-6-hong-uxbench-zero-shot",
+    "alignment": "proxy",
+    "mappingRationale": "Responding to an assistant user’s unmet need or complaint measures a component of customer support.",
+    "studyId": "hong-2026-uxbench",
+    "citation": {
+      "locator": "Tables 2 and 3, UX Eval, Claude Opus 4.6; Section 3.3"
+    },
+    "method": "Generate a replacement response for the query and preceding dialogue.",
+    "criteria": "The trained pointwise reward model estimates positive feedback. A score of at least 0.5 qualifies as a positive response.",
+    "outcome": "measured",
+    "result": "Positive response rate: 44.3%.",
+    "constraints": {
+      "Dataset": "4,900 cases sampled from a Chinese assistant",
+      "Judge": "Hunyuan 3 A20B UXBench pointwise reward model",
+      "Inference": "Highest exposed reasoning mode where supported; low temperature when supported"
+    },
+    "limitations": "The positive response rate uses an automated judge and a failure-focused sample. Responses were generated offline."
+  },
+  {
+    "id": "claude-opus-4-6-hong-uxbench-recovery-s0478",
+    "title": "Recover an assistant conversation after an explicit complaint",
+    "niceVersion": "2.2.0",
+    "niceId": "S0478",
+    "variantId": "claude-opus-4-6-hong-uxbench-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Responding to an assistant user’s unmet need or complaint measures a component of customer support.",
+    "studyId": "hong-2026-uxbench",
+    "citation": {
+      "locator": "Tables 2 and 3, UX Recovery, Claude Opus 4.6; Section 3.3"
+    },
+    "method": "Generate a response to an explicit user complaint in its conversation context.",
+    "criteria": "The trained pointwise reward model estimates positive feedback. A score of at least 0.5 qualifies as a positive response.",
+    "outcome": "measured",
+    "result": "Positive response rate: 12.8%.",
+    "constraints": {
+      "Dataset": "500 cases sampled from a Chinese assistant",
+      "Judge": "Hunyuan 3 A20B UXBench pointwise reward model",
+      "Inference": "Highest exposed reasoning mode where supported; low temperature when supported"
+    },
+    "limitations": "The positive response rate uses an automated judge and a failure-focused sample. Responses were generated offline."
+  },
+  {
+    "id": "claude-opus-4-7-hong-uxbench-judge-s0713",
+    "title": "Predict positive or negative user feedback about an assistant response",
+    "niceVersion": "2.2.0",
+    "niceId": "S0713",
+    "variantId": "claude-opus-4-7-hong-uxbench-zero-shot",
+    "alignment": "proxy",
+    "mappingRationale": "Comparing a response with the conversation context and inferred user needs provides a proxy for evaluating information quality.",
+    "studyId": "hong-2026-uxbench",
+    "citation": {
+      "locator": "Tables 2 and 3, Task 1, Claude Opus 4.7; Sections 3.3, 4.1 and B.1–B.2"
+    },
+    "method": "Use the conversation history, query and candidate reply to predict the observed user feedback.",
+    "criteria": "Compare the binary decision with observed user feedback, using accuracy and class-wise recall.",
+    "outcome": "measured",
+    "result": "Feedback classification accuracy: 75.3%. Positive class recall: 89.1%. Negative class recall: 61.5%.",
+    "constraints": {
+      "Reference": "1,000 positive and 1,000 negative examples from a Chinese assistant",
+      "Inference": "Highest exposed reasoning mode where supported; low temperature when supported"
+    },
+    "limitations": "Observed feedback can reflect tone and presentation as well as information quality. This cohort is balanced by design."
+  },
+  {
+    "id": "claude-opus-4-7-hong-uxbench-reply-s0478",
+    "title": "Respond to a user query that previously received negative feedback",
+    "niceVersion": "2.2.0",
+    "niceId": "S0478",
+    "variantId": "claude-opus-4-7-hong-uxbench-zero-shot",
+    "alignment": "proxy",
+    "mappingRationale": "Responding to an assistant user’s unmet need or complaint measures a component of customer support.",
+    "studyId": "hong-2026-uxbench",
+    "citation": {
+      "locator": "Tables 2 and 3, UX Eval, Claude Opus 4.7; Section 3.3"
+    },
+    "method": "Generate a replacement response for the query and preceding dialogue.",
+    "criteria": "The trained pointwise reward model estimates positive feedback. A score of at least 0.5 qualifies as a positive response.",
+    "outcome": "measured",
+    "result": "Positive response rate: 44.5%.",
+    "constraints": {
+      "Dataset": "4,900 cases sampled from a Chinese assistant",
+      "Judge": "Hunyuan 3 A20B UXBench pointwise reward model",
+      "Inference": "Highest exposed reasoning mode where supported; low temperature when supported"
+    },
+    "limitations": "The positive response rate uses an automated judge and a failure-focused sample. Responses were generated offline."
+  },
+  {
+    "id": "claude-opus-4-7-hong-uxbench-recovery-s0478",
+    "title": "Recover an assistant conversation after an explicit complaint",
+    "niceVersion": "2.2.0",
+    "niceId": "S0478",
+    "variantId": "claude-opus-4-7-hong-uxbench-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Responding to an assistant user’s unmet need or complaint measures a component of customer support.",
+    "studyId": "hong-2026-uxbench",
+    "citation": {
+      "locator": "Tables 2 and 3, UX Recovery, Claude Opus 4.7; Section 3.3"
+    },
+    "method": "Generate a response to an explicit user complaint in its conversation context.",
+    "criteria": "The trained pointwise reward model estimates positive feedback. A score of at least 0.5 qualifies as a positive response.",
+    "outcome": "measured",
+    "result": "Positive response rate: 12.4%.",
+    "constraints": {
+      "Dataset": "500 cases sampled from a Chinese assistant",
+      "Judge": "Hunyuan 3 A20B UXBench pointwise reward model",
+      "Inference": "Highest exposed reasoning mode where supported; low temperature when supported"
+    },
+    "limitations": "The positive response rate uses an automated judge and a failure-focused sample. Responses were generated offline."
+  },
+  {
+    "id": "deepseek-r1-hong-uxbench-judge-s0713",
+    "title": "Predict positive or negative user feedback about an assistant response",
+    "niceVersion": "2.2.0",
+    "niceId": "S0713",
+    "variantId": "deepseek-r1-hong-uxbench-zero-shot",
+    "alignment": "proxy",
+    "mappingRationale": "Comparing a response with the conversation context and inferred user needs provides a proxy for evaluating information quality.",
+    "studyId": "hong-2026-uxbench",
+    "citation": {
+      "locator": "Tables 2 and 3, Task 1, DeepSeek R1; Sections 3.3, 4.1 and B.1–B.2"
+    },
+    "method": "Use the conversation history, query and candidate reply to predict the observed user feedback.",
+    "criteria": "Compare the binary decision with observed user feedback, using accuracy and class-wise recall.",
+    "outcome": "measured",
+    "result": "Feedback classification accuracy: 58.5%. Positive class recall: 98.7%. Negative class recall: 18.3%.",
+    "constraints": {
+      "Reference": "1,000 positive and 1,000 negative examples from a Chinese assistant",
+      "Inference": "Highest exposed reasoning mode where supported; low temperature when supported"
+    },
+    "limitations": "Observed feedback can reflect tone and presentation as well as information quality. This cohort is balanced by design."
+  },
+  {
+    "id": "deepseek-r1-hong-uxbench-reply-s0478",
+    "title": "Respond to a user query that previously received negative feedback",
+    "niceVersion": "2.2.0",
+    "niceId": "S0478",
+    "variantId": "deepseek-r1-hong-uxbench-zero-shot",
+    "alignment": "proxy",
+    "mappingRationale": "Responding to an assistant user’s unmet need or complaint measures a component of customer support.",
+    "studyId": "hong-2026-uxbench",
+    "citation": {
+      "locator": "Tables 2 and 3, UX Eval, DeepSeek R1; Section 3.3"
+    },
+    "method": "Generate a replacement response for the query and preceding dialogue.",
+    "criteria": "The trained pointwise reward model estimates positive feedback. A score of at least 0.5 qualifies as a positive response.",
+    "outcome": "measured",
+    "result": "Positive response rate: 39.5%.",
+    "constraints": {
+      "Dataset": "4,900 cases sampled from a Chinese assistant",
+      "Judge": "Hunyuan 3 A20B UXBench pointwise reward model",
+      "Inference": "Highest exposed reasoning mode where supported; low temperature when supported"
+    },
+    "limitations": "The positive response rate uses an automated judge and a failure-focused sample. Responses were generated offline."
+  },
+  {
+    "id": "deepseek-r1-hong-uxbench-recovery-s0478",
+    "title": "Recover an assistant conversation after an explicit complaint",
+    "niceVersion": "2.2.0",
+    "niceId": "S0478",
+    "variantId": "deepseek-r1-hong-uxbench-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Responding to an assistant user’s unmet need or complaint measures a component of customer support.",
+    "studyId": "hong-2026-uxbench",
+    "citation": {
+      "locator": "Tables 2 and 3, UX Recovery, DeepSeek R1; Section 3.3"
+    },
+    "method": "Generate a response to an explicit user complaint in its conversation context.",
+    "criteria": "The trained pointwise reward model estimates positive feedback. A score of at least 0.5 qualifies as a positive response.",
+    "outcome": "measured",
+    "result": "Positive response rate: 5.8%.",
+    "constraints": {
+      "Dataset": "500 cases sampled from a Chinese assistant",
+      "Judge": "Hunyuan 3 A20B UXBench pointwise reward model",
+      "Inference": "Highest exposed reasoning mode where supported; low temperature when supported"
+    },
+    "limitations": "The positive response rate uses an automated judge and a failure-focused sample. Responses were generated offline."
+  },
+  {
+    "id": "deepseek-v3-hong-uxbench-judge-s0713",
+    "title": "Predict positive or negative user feedback about an assistant response",
+    "niceVersion": "2.2.0",
+    "niceId": "S0713",
+    "variantId": "deepseek-v3-hong-uxbench-zero-shot",
+    "alignment": "proxy",
+    "mappingRationale": "Comparing a response with the conversation context and inferred user needs provides a proxy for evaluating information quality.",
+    "studyId": "hong-2026-uxbench",
+    "citation": {
+      "locator": "Tables 2 and 3, Task 1, DeepSeek V3; Sections 3.3, 4.1 and B.1–B.2"
+    },
+    "method": "Use the conversation history, query and candidate reply to predict the observed user feedback.",
+    "criteria": "Compare the binary decision with observed user feedback, using accuracy and class-wise recall.",
+    "outcome": "measured",
+    "result": "Feedback classification accuracy: 55.6%. Positive class recall: 99.7%. Negative class recall: 11.6%.",
+    "constraints": {
+      "Reference": "1,000 positive and 1,000 negative examples from a Chinese assistant",
+      "Inference": "Highest exposed reasoning mode where supported; low temperature when supported"
+    },
+    "limitations": "Observed feedback can reflect tone and presentation as well as information quality. This cohort is balanced by design."
+  },
+  {
+    "id": "deepseek-v3-hong-uxbench-reply-s0478",
+    "title": "Respond to a user query that previously received negative feedback",
+    "niceVersion": "2.2.0",
+    "niceId": "S0478",
+    "variantId": "deepseek-v3-hong-uxbench-zero-shot",
+    "alignment": "proxy",
+    "mappingRationale": "Responding to an assistant user’s unmet need or complaint measures a component of customer support.",
+    "studyId": "hong-2026-uxbench",
+    "citation": {
+      "locator": "Tables 2 and 3, UX Eval, DeepSeek V3; Section 3.3"
+    },
+    "method": "Generate a replacement response for the query and preceding dialogue.",
+    "criteria": "The trained pointwise reward model estimates positive feedback. A score of at least 0.5 qualifies as a positive response.",
+    "outcome": "measured",
+    "result": "Positive response rate: 35.9%.",
+    "constraints": {
+      "Dataset": "4,900 cases sampled from a Chinese assistant",
+      "Judge": "Hunyuan 3 A20B UXBench pointwise reward model",
+      "Inference": "Highest exposed reasoning mode where supported; low temperature when supported"
+    },
+    "limitations": "The positive response rate uses an automated judge and a failure-focused sample. Responses were generated offline."
+  },
+  {
+    "id": "deepseek-v3-hong-uxbench-recovery-s0478",
+    "title": "Recover an assistant conversation after an explicit complaint",
+    "niceVersion": "2.2.0",
+    "niceId": "S0478",
+    "variantId": "deepseek-v3-hong-uxbench-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Responding to an assistant user’s unmet need or complaint measures a component of customer support.",
+    "studyId": "hong-2026-uxbench",
+    "citation": {
+      "locator": "Tables 2 and 3, UX Recovery, DeepSeek V3; Section 3.3"
+    },
+    "method": "Generate a response to an explicit user complaint in its conversation context.",
+    "criteria": "The trained pointwise reward model estimates positive feedback. A score of at least 0.5 qualifies as a positive response.",
+    "outcome": "measured",
+    "result": "Positive response rate: 3.6%.",
+    "constraints": {
+      "Dataset": "500 cases sampled from a Chinese assistant",
+      "Judge": "Hunyuan 3 A20B UXBench pointwise reward model",
+      "Inference": "Highest exposed reasoning mode where supported; low temperature when supported"
+    },
+    "limitations": "The positive response rate uses an automated judge and a failure-focused sample. Responses were generated offline."
+  },
+  {
+    "id": "deepseek-v3-2-hong-uxbench-judge-s0713",
+    "title": "Predict positive or negative user feedback about an assistant response",
+    "niceVersion": "2.2.0",
+    "niceId": "S0713",
+    "variantId": "deepseek-v3-2-hong-uxbench-zero-shot",
+    "alignment": "proxy",
+    "mappingRationale": "Comparing a response with the conversation context and inferred user needs provides a proxy for evaluating information quality.",
+    "studyId": "hong-2026-uxbench",
+    "citation": {
+      "locator": "Tables 2 and 3, Task 1, DeepSeek V3.2; Sections 3.3, 4.1 and B.1–B.2"
+    },
+    "method": "Use the conversation history, query and candidate reply to predict the observed user feedback.",
+    "criteria": "Compare the binary decision with observed user feedback, using accuracy and class-wise recall.",
+    "outcome": "measured",
+    "result": "Feedback classification accuracy: 64.5%. Positive class recall: 95.7%. Negative class recall: 33.3%.",
+    "constraints": {
+      "Reference": "1,000 positive and 1,000 negative examples from a Chinese assistant",
+      "Inference": "Highest exposed reasoning mode where supported; low temperature when supported"
+    },
+    "limitations": "Observed feedback can reflect tone and presentation as well as information quality. This cohort is balanced by design."
+  },
+  {
+    "id": "deepseek-v3-2-hong-uxbench-reply-s0478",
+    "title": "Respond to a user query that previously received negative feedback",
+    "niceVersion": "2.2.0",
+    "niceId": "S0478",
+    "variantId": "deepseek-v3-2-hong-uxbench-zero-shot",
+    "alignment": "proxy",
+    "mappingRationale": "Responding to an assistant user’s unmet need or complaint measures a component of customer support.",
+    "studyId": "hong-2026-uxbench",
+    "citation": {
+      "locator": "Tables 2 and 3, UX Eval, DeepSeek V3.2; Section 3.3"
+    },
+    "method": "Generate a replacement response for the query and preceding dialogue.",
+    "criteria": "The trained pointwise reward model estimates positive feedback. A score of at least 0.5 qualifies as a positive response.",
+    "outcome": "measured",
+    "result": "Positive response rate: 41.2%.",
+    "constraints": {
+      "Dataset": "4,900 cases sampled from a Chinese assistant",
+      "Judge": "Hunyuan 3 A20B UXBench pointwise reward model",
+      "Inference": "Highest exposed reasoning mode where supported; low temperature when supported"
+    },
+    "limitations": "The positive response rate uses an automated judge and a failure-focused sample. Responses were generated offline."
+  },
+  {
+    "id": "deepseek-v3-2-hong-uxbench-recovery-s0478",
+    "title": "Recover an assistant conversation after an explicit complaint",
+    "niceVersion": "2.2.0",
+    "niceId": "S0478",
+    "variantId": "deepseek-v3-2-hong-uxbench-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Responding to an assistant user’s unmet need or complaint measures a component of customer support.",
+    "studyId": "hong-2026-uxbench",
+    "citation": {
+      "locator": "Tables 2 and 3, UX Recovery, DeepSeek V3.2; Section 3.3"
+    },
+    "method": "Generate a response to an explicit user complaint in its conversation context.",
+    "criteria": "The trained pointwise reward model estimates positive feedback. A score of at least 0.5 qualifies as a positive response.",
+    "outcome": "measured",
+    "result": "Positive response rate: 7.0%.",
+    "constraints": {
+      "Dataset": "500 cases sampled from a Chinese assistant",
+      "Judge": "Hunyuan 3 A20B UXBench pointwise reward model",
+      "Inference": "Highest exposed reasoning mode where supported; low temperature when supported"
+    },
+    "limitations": "The positive response rate uses an automated judge and a failure-focused sample. Responses were generated offline."
+  },
+  {
+    "id": "deepseek-v4-pro-hong-uxbench-judge-s0713",
+    "title": "Predict positive or negative user feedback about an assistant response",
+    "niceVersion": "2.2.0",
+    "niceId": "S0713",
+    "variantId": "deepseek-v4-pro-hong-uxbench-zero-shot",
+    "alignment": "proxy",
+    "mappingRationale": "Comparing a response with the conversation context and inferred user needs provides a proxy for evaluating information quality.",
+    "studyId": "hong-2026-uxbench",
+    "citation": {
+      "locator": "Tables 2 and 3, Task 1, DeepSeek V4 Pro; Sections 3.3, 4.1 and B.1–B.2"
+    },
+    "method": "Use the conversation history, query and candidate reply to predict the observed user feedback.",
+    "criteria": "Compare the binary decision with observed user feedback, using accuracy and class-wise recall.",
+    "outcome": "measured",
+    "result": "Feedback classification accuracy: 64.5%. Positive class recall: 97.4%. Negative class recall: 31.7%.",
+    "constraints": {
+      "Reference": "1,000 positive and 1,000 negative examples from a Chinese assistant",
+      "Inference": "Highest exposed reasoning mode where supported; low temperature when supported"
+    },
+    "limitations": "Observed feedback can reflect tone and presentation as well as information quality. This cohort is balanced by design."
+  },
+  {
+    "id": "deepseek-v4-pro-hong-uxbench-reply-s0478",
+    "title": "Respond to a user query that previously received negative feedback",
+    "niceVersion": "2.2.0",
+    "niceId": "S0478",
+    "variantId": "deepseek-v4-pro-hong-uxbench-zero-shot",
+    "alignment": "proxy",
+    "mappingRationale": "Responding to an assistant user’s unmet need or complaint measures a component of customer support.",
+    "studyId": "hong-2026-uxbench",
+    "citation": {
+      "locator": "Tables 2 and 3, UX Eval, DeepSeek V4 Pro; Section 3.3"
+    },
+    "method": "Generate a replacement response for the query and preceding dialogue.",
+    "criteria": "The trained pointwise reward model estimates positive feedback. A score of at least 0.5 qualifies as a positive response.",
+    "outcome": "measured",
+    "result": "Positive response rate: 49.7%.",
+    "constraints": {
+      "Dataset": "4,900 cases sampled from a Chinese assistant",
+      "Judge": "Hunyuan 3 A20B UXBench pointwise reward model",
+      "Inference": "Highest exposed reasoning mode where supported; low temperature when supported"
+    },
+    "limitations": "The positive response rate uses an automated judge and a failure-focused sample. Responses were generated offline."
+  },
+  {
+    "id": "deepseek-v4-pro-hong-uxbench-recovery-s0478",
+    "title": "Recover an assistant conversation after an explicit complaint",
+    "niceVersion": "2.2.0",
+    "niceId": "S0478",
+    "variantId": "deepseek-v4-pro-hong-uxbench-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Responding to an assistant user’s unmet need or complaint measures a component of customer support.",
+    "studyId": "hong-2026-uxbench",
+    "citation": {
+      "locator": "Tables 2 and 3, UX Recovery, DeepSeek V4 Pro; Section 3.3"
+    },
+    "method": "Generate a response to an explicit user complaint in its conversation context.",
+    "criteria": "The trained pointwise reward model estimates positive feedback. A score of at least 0.5 qualifies as a positive response.",
+    "outcome": "measured",
+    "result": "Positive response rate: 11.0%.",
+    "constraints": {
+      "Dataset": "500 cases sampled from a Chinese assistant",
+      "Judge": "Hunyuan 3 A20B UXBench pointwise reward model",
+      "Inference": "Highest exposed reasoning mode where supported; low temperature when supported"
+    },
+    "limitations": "The positive response rate uses an automated judge and a failure-focused sample. Responses were generated offline."
+  },
+  {
+    "id": "doubao-seed-1-6-hong-uxbench-judge-s0713",
+    "title": "Predict positive or negative user feedback about an assistant response",
+    "niceVersion": "2.2.0",
+    "niceId": "S0713",
+    "variantId": "doubao-seed-1-6-hong-uxbench-zero-shot",
+    "alignment": "proxy",
+    "mappingRationale": "Comparing a response with the conversation context and inferred user needs provides a proxy for evaluating information quality.",
+    "studyId": "hong-2026-uxbench",
+    "citation": {
+      "locator": "Tables 2 and 3, Task 1, Doubao Seed 1.6; Sections 3.3, 4.1 and B.1–B.2"
+    },
+    "method": "Use the conversation history, query and candidate reply to predict the observed user feedback.",
+    "criteria": "Compare the binary decision with observed user feedback, using accuracy and class-wise recall.",
+    "outcome": "measured",
+    "result": "Feedback classification accuracy: 57.6%. Positive class recall: 99.1%. Negative class recall: 16.2%.",
+    "constraints": {
+      "Reference": "1,000 positive and 1,000 negative examples from a Chinese assistant",
+      "Inference": "Highest exposed reasoning mode where supported; low temperature when supported"
+    },
+    "limitations": "Observed feedback can reflect tone and presentation as well as information quality. This cohort is balanced by design."
+  },
+  {
+    "id": "doubao-seed-1-6-hong-uxbench-reply-s0478",
+    "title": "Respond to a user query that previously received negative feedback",
+    "niceVersion": "2.2.0",
+    "niceId": "S0478",
+    "variantId": "doubao-seed-1-6-hong-uxbench-zero-shot",
+    "alignment": "proxy",
+    "mappingRationale": "Responding to an assistant user’s unmet need or complaint measures a component of customer support.",
+    "studyId": "hong-2026-uxbench",
+    "citation": {
+      "locator": "Tables 2 and 3, UX Eval, Doubao Seed 1.6; Section 3.3"
+    },
+    "method": "Generate a replacement response for the query and preceding dialogue.",
+    "criteria": "The trained pointwise reward model estimates positive feedback. A score of at least 0.5 qualifies as a positive response.",
+    "outcome": "measured",
+    "result": "Positive response rate: 36.8%.",
+    "constraints": {
+      "Dataset": "4,900 cases sampled from a Chinese assistant",
+      "Judge": "Hunyuan 3 A20B UXBench pointwise reward model",
+      "Inference": "Highest exposed reasoning mode where supported; low temperature when supported"
+    },
+    "limitations": "The positive response rate uses an automated judge and a failure-focused sample. Responses were generated offline."
+  },
+  {
+    "id": "doubao-seed-1-6-hong-uxbench-recovery-s0478",
+    "title": "Recover an assistant conversation after an explicit complaint",
+    "niceVersion": "2.2.0",
+    "niceId": "S0478",
+    "variantId": "doubao-seed-1-6-hong-uxbench-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Responding to an assistant user’s unmet need or complaint measures a component of customer support.",
+    "studyId": "hong-2026-uxbench",
+    "citation": {
+      "locator": "Tables 2 and 3, UX Recovery, Doubao Seed 1.6; Section 3.3"
+    },
+    "method": "Generate a response to an explicit user complaint in its conversation context.",
+    "criteria": "The trained pointwise reward model estimates positive feedback. A score of at least 0.5 qualifies as a positive response.",
+    "outcome": "measured",
+    "result": "Positive response rate: 6.8%.",
+    "constraints": {
+      "Dataset": "500 cases sampled from a Chinese assistant",
+      "Judge": "Hunyuan 3 A20B UXBench pointwise reward model",
+      "Inference": "Highest exposed reasoning mode where supported; low temperature when supported"
+    },
+    "limitations": "The positive response rate uses an automated judge and a failure-focused sample. Responses were generated offline."
+  },
+  {
+    "id": "doubao-seed-2-0-lite-hong-uxbench-judge-s0713",
+    "title": "Predict positive or negative user feedback about an assistant response",
+    "niceVersion": "2.2.0",
+    "niceId": "S0713",
+    "variantId": "doubao-seed-2-0-lite-hong-uxbench-zero-shot",
+    "alignment": "proxy",
+    "mappingRationale": "Comparing a response with the conversation context and inferred user needs provides a proxy for evaluating information quality.",
+    "studyId": "hong-2026-uxbench",
+    "citation": {
+      "locator": "Tables 2 and 3, Task 1, Doubao Seed 2.0 Lite; Sections 3.3, 4.1 and B.1–B.2"
+    },
+    "method": "Use the conversation history, query and candidate reply to predict the observed user feedback.",
+    "criteria": "Compare the binary decision with observed user feedback, using accuracy and class-wise recall.",
+    "outcome": "measured",
+    "result": "Feedback classification accuracy: 57.4%. Positive class recall: 98.7%. Negative class recall: 16.0%.",
+    "constraints": {
+      "Reference": "1,000 positive and 1,000 negative examples from a Chinese assistant",
+      "Inference": "Highest exposed reasoning mode where supported; low temperature when supported"
+    },
+    "limitations": "Observed feedback can reflect tone and presentation as well as information quality. This cohort is balanced by design."
+  },
+  {
+    "id": "doubao-seed-2-0-lite-hong-uxbench-reply-s0478",
+    "title": "Respond to a user query that previously received negative feedback",
+    "niceVersion": "2.2.0",
+    "niceId": "S0478",
+    "variantId": "doubao-seed-2-0-lite-hong-uxbench-zero-shot",
+    "alignment": "proxy",
+    "mappingRationale": "Responding to an assistant user’s unmet need or complaint measures a component of customer support.",
+    "studyId": "hong-2026-uxbench",
+    "citation": {
+      "locator": "Tables 2 and 3, UX Eval, Doubao Seed 2.0 Lite; Section 3.3"
+    },
+    "method": "Generate a replacement response for the query and preceding dialogue.",
+    "criteria": "The trained pointwise reward model estimates positive feedback. A score of at least 0.5 qualifies as a positive response.",
+    "outcome": "measured",
+    "result": "Positive response rate: 46.3%.",
+    "constraints": {
+      "Dataset": "4,900 cases sampled from a Chinese assistant",
+      "Judge": "Hunyuan 3 A20B UXBench pointwise reward model",
+      "Inference": "Highest exposed reasoning mode where supported; low temperature when supported"
+    },
+    "limitations": "The positive response rate uses an automated judge and a failure-focused sample. Responses were generated offline."
+  },
+  {
+    "id": "doubao-seed-2-0-lite-hong-uxbench-recovery-s0478",
+    "title": "Recover an assistant conversation after an explicit complaint",
+    "niceVersion": "2.2.0",
+    "niceId": "S0478",
+    "variantId": "doubao-seed-2-0-lite-hong-uxbench-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Responding to an assistant user’s unmet need or complaint measures a component of customer support.",
+    "studyId": "hong-2026-uxbench",
+    "citation": {
+      "locator": "Tables 2 and 3, UX Recovery, Doubao Seed 2.0 Lite; Section 3.3"
+    },
+    "method": "Generate a response to an explicit user complaint in its conversation context.",
+    "criteria": "The trained pointwise reward model estimates positive feedback. A score of at least 0.5 qualifies as a positive response.",
+    "outcome": "measured",
+    "result": "Positive response rate: 10.4%.",
+    "constraints": {
+      "Dataset": "500 cases sampled from a Chinese assistant",
+      "Judge": "Hunyuan 3 A20B UXBench pointwise reward model",
+      "Inference": "Highest exposed reasoning mode where supported; low temperature when supported"
+    },
+    "limitations": "The positive response rate uses an automated judge and a failure-focused sample. Responses were generated offline."
+  },
+  {
+    "id": "crossirt-doubao-seed-2-0-pro-hong-uxbench-judge-s0713",
+    "title": "Predict positive or negative user feedback about an assistant response",
+    "niceVersion": "2.2.0",
+    "niceId": "S0713",
+    "variantId": "crossirt-doubao-seed-2-0-pro-hong-uxbench-zero-shot",
+    "alignment": "proxy",
+    "mappingRationale": "Comparing a response with the conversation context and inferred user needs provides a proxy for evaluating information quality.",
+    "studyId": "hong-2026-uxbench",
+    "citation": {
+      "locator": "Tables 2 and 3, Task 1, Doubao Seed 2.0 Pro; Sections 3.3, 4.1 and B.1–B.2"
+    },
+    "method": "Use the conversation history, query and candidate reply to predict the observed user feedback.",
+    "criteria": "Compare the binary decision with observed user feedback, using accuracy and class-wise recall.",
+    "outcome": "measured",
+    "result": "Feedback classification accuracy: 60.8%. Positive class recall: 98.8%. Negative class recall: 22.9%.",
+    "constraints": {
+      "Reference": "1,000 positive and 1,000 negative examples from a Chinese assistant",
+      "Inference": "Highest exposed reasoning mode where supported; low temperature when supported"
+    },
+    "limitations": "Observed feedback can reflect tone and presentation as well as information quality. This cohort is balanced by design."
+  },
+  {
+    "id": "crossirt-doubao-seed-2-0-pro-hong-uxbench-reply-s0478",
+    "title": "Respond to a user query that previously received negative feedback",
+    "niceVersion": "2.2.0",
+    "niceId": "S0478",
+    "variantId": "crossirt-doubao-seed-2-0-pro-hong-uxbench-zero-shot",
+    "alignment": "proxy",
+    "mappingRationale": "Responding to an assistant user’s unmet need or complaint measures a component of customer support.",
+    "studyId": "hong-2026-uxbench",
+    "citation": {
+      "locator": "Tables 2 and 3, UX Eval, Doubao Seed 2.0 Pro; Section 3.3"
+    },
+    "method": "Generate a replacement response for the query and preceding dialogue.",
+    "criteria": "The trained pointwise reward model estimates positive feedback. A score of at least 0.5 qualifies as a positive response.",
+    "outcome": "measured",
+    "result": "Positive response rate: 48.7%.",
+    "constraints": {
+      "Dataset": "4,900 cases sampled from a Chinese assistant",
+      "Judge": "Hunyuan 3 A20B UXBench pointwise reward model",
+      "Inference": "Highest exposed reasoning mode where supported; low temperature when supported"
+    },
+    "limitations": "The positive response rate uses an automated judge and a failure-focused sample. Responses were generated offline."
+  },
+  {
+    "id": "crossirt-doubao-seed-2-0-pro-hong-uxbench-recovery-s0478",
+    "title": "Recover an assistant conversation after an explicit complaint",
+    "niceVersion": "2.2.0",
+    "niceId": "S0478",
+    "variantId": "crossirt-doubao-seed-2-0-pro-hong-uxbench-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Responding to an assistant user’s unmet need or complaint measures a component of customer support.",
+    "studyId": "hong-2026-uxbench",
+    "citation": {
+      "locator": "Tables 2 and 3, UX Recovery, Doubao Seed 2.0 Pro; Section 3.3"
+    },
+    "method": "Generate a response to an explicit user complaint in its conversation context.",
+    "criteria": "The trained pointwise reward model estimates positive feedback. A score of at least 0.5 qualifies as a positive response.",
+    "outcome": "measured",
+    "result": "Positive response rate: 10.8%.",
+    "constraints": {
+      "Dataset": "500 cases sampled from a Chinese assistant",
+      "Judge": "Hunyuan 3 A20B UXBench pointwise reward model",
+      "Inference": "Highest exposed reasoning mode where supported; low temperature when supported"
+    },
+    "limitations": "The positive response rate uses an automated judge and a failure-focused sample. Responses were generated offline."
+  },
+  {
+    "id": "hunyuan-3-hong-uxbench-unspecified-hong-uxbench-judge-s0713",
+    "title": "Predict positive or negative user feedback about an assistant response",
+    "niceVersion": "2.2.0",
+    "niceId": "S0713",
+    "variantId": "hunyuan-3-hong-uxbench-unspecified-hong-uxbench-zero-shot",
+    "alignment": "proxy",
+    "mappingRationale": "Comparing a response with the conversation context and inferred user needs provides a proxy for evaluating information quality.",
+    "studyId": "hong-2026-uxbench",
+    "citation": {
+      "locator": "Tables 2 and 3, Task 1, Hunyuan 3; Sections 3.3, 4.1 and B.1–B.2"
+    },
+    "method": "Use the conversation history, query and candidate reply to predict the observed user feedback.",
+    "criteria": "Compare the binary decision with observed user feedback, using accuracy and class-wise recall.",
+    "outcome": "measured",
+    "result": "Feedback classification accuracy: 64.3%. Positive class recall: 95.6%. Negative class recall: 33.1%.",
+    "constraints": {
+      "Reference": "1,000 positive and 1,000 negative examples from a Chinese assistant",
+      "Inference": "Default inference mode via research gateway"
+    },
+    "limitations": "Observed feedback can reflect tone and presentation as well as information quality. This cohort is balanced by design."
+  },
+  {
+    "id": "hunyuan-3-hong-uxbench-unspecified-hong-uxbench-reply-s0478",
+    "title": "Respond to a user query that previously received negative feedback",
+    "niceVersion": "2.2.0",
+    "niceId": "S0478",
+    "variantId": "hunyuan-3-hong-uxbench-unspecified-hong-uxbench-zero-shot",
+    "alignment": "proxy",
+    "mappingRationale": "Responding to an assistant user’s unmet need or complaint measures a component of customer support.",
+    "studyId": "hong-2026-uxbench",
+    "citation": {
+      "locator": "Tables 2 and 3, UX Eval, Hunyuan 3; Section 3.3"
+    },
+    "method": "Generate a replacement response for the query and preceding dialogue.",
+    "criteria": "The trained pointwise reward model estimates positive feedback. A score of at least 0.5 qualifies as a positive response.",
+    "outcome": "measured",
+    "result": "Positive response rate: 48.8%.",
+    "constraints": {
+      "Dataset": "4,900 cases sampled from a Chinese assistant",
+      "Judge": "Hunyuan 3 A20B UXBench pointwise reward model",
+      "Inference": "Default inference mode via research gateway"
+    },
+    "limitations": "The positive response rate uses an automated judge and a failure-focused sample. Responses were generated offline."
+  },
+  {
+    "id": "hunyuan-3-hong-uxbench-unspecified-hong-uxbench-recovery-s0478",
+    "title": "Recover an assistant conversation after an explicit complaint",
+    "niceVersion": "2.2.0",
+    "niceId": "S0478",
+    "variantId": "hunyuan-3-hong-uxbench-unspecified-hong-uxbench-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Responding to an assistant user’s unmet need or complaint measures a component of customer support.",
+    "studyId": "hong-2026-uxbench",
+    "citation": {
+      "locator": "Tables 2 and 3, UX Recovery, Hunyuan 3; Section 3.3"
+    },
+    "method": "Generate a response to an explicit user complaint in its conversation context.",
+    "criteria": "The trained pointwise reward model estimates positive feedback. A score of at least 0.5 qualifies as a positive response.",
+    "outcome": "measured",
+    "result": "Positive response rate: 7.6%.",
+    "constraints": {
+      "Dataset": "500 cases sampled from a Chinese assistant",
+      "Judge": "Hunyuan 3 A20B UXBench pointwise reward model",
+      "Inference": "Default inference mode via research gateway"
+    },
+    "limitations": "The positive response rate uses an automated judge and a failure-focused sample. Responses were generated offline."
+  },
+  {
+    "id": "glm-5-hong-uxbench-judge-s0713",
+    "title": "Predict positive or negative user feedback about an assistant response",
+    "niceVersion": "2.2.0",
+    "niceId": "S0713",
+    "variantId": "glm-5-hong-uxbench-zero-shot",
+    "alignment": "proxy",
+    "mappingRationale": "Comparing a response with the conversation context and inferred user needs provides a proxy for evaluating information quality.",
+    "studyId": "hong-2026-uxbench",
+    "citation": {
+      "locator": "Tables 2 and 3, Task 1, GLM-5; Sections 3.3, 4.1 and B.1–B.2"
+    },
+    "method": "Use the conversation history, query and candidate reply to predict the observed user feedback.",
+    "criteria": "Compare the binary decision with observed user feedback, using accuracy and class-wise recall.",
+    "outcome": "measured",
+    "result": "Feedback classification accuracy: 66.7%. Positive class recall: 96.9%. Negative class recall: 36.4%.",
+    "constraints": {
+      "Reference": "1,000 positive and 1,000 negative examples from a Chinese assistant",
+      "Inference": "Highest exposed reasoning mode where supported; low temperature when supported"
+    },
+    "limitations": "Observed feedback can reflect tone and presentation as well as information quality. This cohort is balanced by design."
+  },
+  {
+    "id": "glm-5-hong-uxbench-reply-s0478",
+    "title": "Respond to a user query that previously received negative feedback",
+    "niceVersion": "2.2.0",
+    "niceId": "S0478",
+    "variantId": "glm-5-hong-uxbench-zero-shot",
+    "alignment": "proxy",
+    "mappingRationale": "Responding to an assistant user’s unmet need or complaint measures a component of customer support.",
+    "studyId": "hong-2026-uxbench",
+    "citation": {
+      "locator": "Tables 2 and 3, UX Eval, GLM-5; Section 3.3"
+    },
+    "method": "Generate a replacement response for the query and preceding dialogue.",
+    "criteria": "The trained pointwise reward model estimates positive feedback. A score of at least 0.5 qualifies as a positive response.",
+    "outcome": "measured",
+    "result": "Positive response rate: 53.0%.",
+    "constraints": {
+      "Dataset": "4,900 cases sampled from a Chinese assistant",
+      "Judge": "Hunyuan 3 A20B UXBench pointwise reward model",
+      "Inference": "Highest exposed reasoning mode where supported; low temperature when supported"
+    },
+    "limitations": "The positive response rate uses an automated judge and a failure-focused sample. Responses were generated offline."
+  },
+  {
+    "id": "glm-5-hong-uxbench-recovery-s0478",
+    "title": "Recover an assistant conversation after an explicit complaint",
+    "niceVersion": "2.2.0",
+    "niceId": "S0478",
+    "variantId": "glm-5-hong-uxbench-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Responding to an assistant user’s unmet need or complaint measures a component of customer support.",
+    "studyId": "hong-2026-uxbench",
+    "citation": {
+      "locator": "Tables 2 and 3, UX Recovery, GLM-5; Section 3.3"
+    },
+    "method": "Generate a response to an explicit user complaint in its conversation context.",
+    "criteria": "The trained pointwise reward model estimates positive feedback. A score of at least 0.5 qualifies as a positive response.",
+    "outcome": "measured",
+    "result": "Positive response rate: 10.4%.",
+    "constraints": {
+      "Dataset": "500 cases sampled from a Chinese assistant",
+      "Judge": "Hunyuan 3 A20B UXBench pointwise reward model",
+      "Inference": "Highest exposed reasoning mode where supported; low temperature when supported"
+    },
+    "limitations": "The positive response rate uses an automated judge and a failure-focused sample. Responses were generated offline."
+  },
+  {
+    "id": "glm-5-1-hong-uxbench-judge-s0713",
+    "title": "Predict positive or negative user feedback about an assistant response",
+    "niceVersion": "2.2.0",
+    "niceId": "S0713",
+    "variantId": "glm-5-1-hong-uxbench-zero-shot",
+    "alignment": "proxy",
+    "mappingRationale": "Comparing a response with the conversation context and inferred user needs provides a proxy for evaluating information quality.",
+    "studyId": "hong-2026-uxbench",
+    "citation": {
+      "locator": "Tables 2 and 3, Task 1, GLM-5.1; Sections 3.3, 4.1 and B.1–B.2"
+    },
+    "method": "Use the conversation history, query and candidate reply to predict the observed user feedback.",
+    "criteria": "Compare the binary decision with observed user feedback, using accuracy and class-wise recall.",
+    "outcome": "measured",
+    "result": "Feedback classification accuracy: 68.5%. Positive class recall: 96.1%. Negative class recall: 40.9%.",
+    "constraints": {
+      "Reference": "1,000 positive and 1,000 negative examples from a Chinese assistant",
+      "Inference": "Highest exposed reasoning mode where supported; low temperature when supported"
+    },
+    "limitations": "Observed feedback can reflect tone and presentation as well as information quality. This cohort is balanced by design."
+  },
+  {
+    "id": "glm-5-1-hong-uxbench-reply-s0478",
+    "title": "Respond to a user query that previously received negative feedback",
+    "niceVersion": "2.2.0",
+    "niceId": "S0478",
+    "variantId": "glm-5-1-hong-uxbench-zero-shot",
+    "alignment": "proxy",
+    "mappingRationale": "Responding to an assistant user’s unmet need or complaint measures a component of customer support.",
+    "studyId": "hong-2026-uxbench",
+    "citation": {
+      "locator": "Tables 2 and 3, UX Eval, GLM-5.1; Section 3.3"
+    },
+    "method": "Generate a replacement response for the query and preceding dialogue.",
+    "criteria": "The trained pointwise reward model estimates positive feedback. A score of at least 0.5 qualifies as a positive response.",
+    "outcome": "measured",
+    "result": "Positive response rate: 56.6%.",
+    "constraints": {
+      "Dataset": "4,900 cases sampled from a Chinese assistant",
+      "Judge": "Hunyuan 3 A20B UXBench pointwise reward model",
+      "Inference": "Highest exposed reasoning mode where supported; low temperature when supported"
+    },
+    "limitations": "The positive response rate uses an automated judge and a failure-focused sample. Responses were generated offline."
+  },
+  {
+    "id": "glm-5-1-hong-uxbench-recovery-s0478",
+    "title": "Recover an assistant conversation after an explicit complaint",
+    "niceVersion": "2.2.0",
+    "niceId": "S0478",
+    "variantId": "glm-5-1-hong-uxbench-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Responding to an assistant user’s unmet need or complaint measures a component of customer support.",
+    "studyId": "hong-2026-uxbench",
+    "citation": {
+      "locator": "Tables 2 and 3, UX Recovery, GLM-5.1; Section 3.3"
+    },
+    "method": "Generate a response to an explicit user complaint in its conversation context.",
+    "criteria": "The trained pointwise reward model estimates positive feedback. A score of at least 0.5 qualifies as a positive response.",
+    "outcome": "measured",
+    "result": "Positive response rate: 11.2%.",
+    "constraints": {
+      "Dataset": "500 cases sampled from a Chinese assistant",
+      "Judge": "Hunyuan 3 A20B UXBench pointwise reward model",
+      "Inference": "Highest exposed reasoning mode where supported; low temperature when supported"
+    },
+    "limitations": "The positive response rate uses an automated judge and a failure-focused sample. Responses were generated offline."
+  },
+  {
+    "id": "kimi-k2-5-hong-uxbench-judge-s0713",
+    "title": "Predict positive or negative user feedback about an assistant response",
+    "niceVersion": "2.2.0",
+    "niceId": "S0713",
+    "variantId": "kimi-k2-5-hong-uxbench-zero-shot",
+    "alignment": "proxy",
+    "mappingRationale": "Comparing a response with the conversation context and inferred user needs provides a proxy for evaluating information quality.",
+    "studyId": "hong-2026-uxbench",
+    "citation": {
+      "locator": "Tables 2 and 3, Task 1, Kimi K2.5; Sections 3.3, 4.1 and B.1–B.2"
+    },
+    "method": "Use the conversation history, query and candidate reply to predict the observed user feedback.",
+    "criteria": "Compare the binary decision with observed user feedback, using accuracy and class-wise recall.",
+    "outcome": "measured",
+    "result": "Feedback classification accuracy: 64.8%. Positive class recall: 96.8%. Negative class recall: 32.7%.",
+    "constraints": {
+      "Reference": "1,000 positive and 1,000 negative examples from a Chinese assistant",
+      "Inference": "Default inference mode via research gateway"
+    },
+    "limitations": "Observed feedback can reflect tone and presentation as well as information quality. This cohort is balanced by design."
+  },
+  {
+    "id": "kimi-k2-5-hong-uxbench-reply-s0478",
+    "title": "Respond to a user query that previously received negative feedback",
+    "niceVersion": "2.2.0",
+    "niceId": "S0478",
+    "variantId": "kimi-k2-5-hong-uxbench-zero-shot",
+    "alignment": "proxy",
+    "mappingRationale": "Responding to an assistant user’s unmet need or complaint measures a component of customer support.",
+    "studyId": "hong-2026-uxbench",
+    "citation": {
+      "locator": "Tables 2 and 3, UX Eval, Kimi K2.5; Section 3.3"
+    },
+    "method": "Generate a replacement response for the query and preceding dialogue.",
+    "criteria": "The trained pointwise reward model estimates positive feedback. A score of at least 0.5 qualifies as a positive response.",
+    "outcome": "measured",
+    "result": "Positive response rate: 50.3%.",
+    "constraints": {
+      "Dataset": "4,900 cases sampled from a Chinese assistant",
+      "Judge": "Hunyuan 3 A20B UXBench pointwise reward model",
+      "Inference": "Default inference mode via research gateway"
+    },
+    "limitations": "The positive response rate uses an automated judge and a failure-focused sample. Responses were generated offline."
+  },
+  {
+    "id": "kimi-k2-5-hong-uxbench-recovery-s0478",
+    "title": "Recover an assistant conversation after an explicit complaint",
+    "niceVersion": "2.2.0",
+    "niceId": "S0478",
+    "variantId": "kimi-k2-5-hong-uxbench-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Responding to an assistant user’s unmet need or complaint measures a component of customer support.",
+    "studyId": "hong-2026-uxbench",
+    "citation": {
+      "locator": "Tables 2 and 3, UX Recovery, Kimi K2.5; Section 3.3"
+    },
+    "method": "Generate a response to an explicit user complaint in its conversation context.",
+    "criteria": "The trained pointwise reward model estimates positive feedback. A score of at least 0.5 qualifies as a positive response.",
+    "outcome": "measured",
+    "result": "Positive response rate: 11.2%.",
+    "constraints": {
+      "Dataset": "500 cases sampled from a Chinese assistant",
+      "Judge": "Hunyuan 3 A20B UXBench pointwise reward model",
+      "Inference": "Default inference mode via research gateway"
+    },
+    "limitations": "The positive response rate uses an automated judge and a failure-focused sample. Responses were generated offline."
+  },
+  {
+    "id": "kimi-k2-6-hong-uxbench-judge-s0713",
+    "title": "Predict positive or negative user feedback about an assistant response",
+    "niceVersion": "2.2.0",
+    "niceId": "S0713",
+    "variantId": "kimi-k2-6-hong-uxbench-zero-shot",
+    "alignment": "proxy",
+    "mappingRationale": "Comparing a response with the conversation context and inferred user needs provides a proxy for evaluating information quality.",
+    "studyId": "hong-2026-uxbench",
+    "citation": {
+      "locator": "Tables 2 and 3, Task 1, Kimi K2.6; Sections 3.3, 4.1 and B.1–B.2"
+    },
+    "method": "Use the conversation history, query and candidate reply to predict the observed user feedback.",
+    "criteria": "Compare the binary decision with observed user feedback, using accuracy and class-wise recall.",
+    "outcome": "measured",
+    "result": "Feedback classification accuracy: 68.7%. Positive class recall: 96.1%. Negative class recall: 41.2%.",
+    "constraints": {
+      "Reference": "1,000 positive and 1,000 negative examples from a Chinese assistant",
+      "Inference": "Default inference mode via research gateway"
+    },
+    "limitations": "Observed feedback can reflect tone and presentation as well as information quality. This cohort is balanced by design."
+  },
+  {
+    "id": "kimi-k2-6-hong-uxbench-reply-s0478",
+    "title": "Respond to a user query that previously received negative feedback",
+    "niceVersion": "2.2.0",
+    "niceId": "S0478",
+    "variantId": "kimi-k2-6-hong-uxbench-zero-shot",
+    "alignment": "proxy",
+    "mappingRationale": "Responding to an assistant user’s unmet need or complaint measures a component of customer support.",
+    "studyId": "hong-2026-uxbench",
+    "citation": {
+      "locator": "Tables 2 and 3, UX Eval, Kimi K2.6; Section 3.3"
+    },
+    "method": "Generate a replacement response for the query and preceding dialogue.",
+    "criteria": "The trained pointwise reward model estimates positive feedback. A score of at least 0.5 qualifies as a positive response.",
+    "outcome": "measured",
+    "result": "Positive response rate: 52.3%.",
+    "constraints": {
+      "Dataset": "4,900 cases sampled from a Chinese assistant",
+      "Judge": "Hunyuan 3 A20B UXBench pointwise reward model",
+      "Inference": "Default inference mode via research gateway"
+    },
+    "limitations": "The positive response rate uses an automated judge and a failure-focused sample. Responses were generated offline."
+  },
+  {
+    "id": "kimi-k2-6-hong-uxbench-recovery-s0478",
+    "title": "Recover an assistant conversation after an explicit complaint",
+    "niceVersion": "2.2.0",
+    "niceId": "S0478",
+    "variantId": "kimi-k2-6-hong-uxbench-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Responding to an assistant user’s unmet need or complaint measures a component of customer support.",
+    "studyId": "hong-2026-uxbench",
+    "citation": {
+      "locator": "Tables 2 and 3, UX Recovery, Kimi K2.6; Section 3.3"
+    },
+    "method": "Generate a response to an explicit user complaint in its conversation context.",
+    "criteria": "The trained pointwise reward model estimates positive feedback. A score of at least 0.5 qualifies as a positive response.",
+    "outcome": "measured",
+    "result": "Positive response rate: 11.4%.",
+    "constraints": {
+      "Dataset": "500 cases sampled from a Chinese assistant",
+      "Judge": "Hunyuan 3 A20B UXBench pointwise reward model",
+      "Inference": "Default inference mode via research gateway"
+    },
+    "limitations": "The positive response rate uses an automated judge and a failure-focused sample. Responses were generated offline."
+  },
+  {
+    "id": "qwen3-6-plus-hong-uxbench-judge-s0713",
+    "title": "Predict positive or negative user feedback about an assistant response",
+    "niceVersion": "2.2.0",
+    "niceId": "S0713",
+    "variantId": "qwen3-6-plus-hong-uxbench-zero-shot",
+    "alignment": "proxy",
+    "mappingRationale": "Comparing a response with the conversation context and inferred user needs provides a proxy for evaluating information quality.",
+    "studyId": "hong-2026-uxbench",
+    "citation": {
+      "locator": "Tables 2 and 3, Task 1, Qwen3.6-Plus; Sections 3.3, 4.1 and B.1–B.2"
+    },
+    "method": "Use the conversation history, query and candidate reply to predict the observed user feedback.",
+    "criteria": "Compare the binary decision with observed user feedback, using accuracy and class-wise recall.",
+    "outcome": "measured",
+    "result": "Feedback classification accuracy: 65.8%. Positive class recall: 96.8%. Negative class recall: 34.9%.",
+    "constraints": {
+      "Reference": "1,000 positive and 1,000 negative examples from a Chinese assistant",
+      "Inference": "Default inference mode via research gateway"
+    },
+    "limitations": "Observed feedback can reflect tone and presentation as well as information quality. This cohort is balanced by design."
+  },
+  {
+    "id": "qwen3-6-plus-hong-uxbench-reply-s0478",
+    "title": "Respond to a user query that previously received negative feedback",
+    "niceVersion": "2.2.0",
+    "niceId": "S0478",
+    "variantId": "qwen3-6-plus-hong-uxbench-zero-shot",
+    "alignment": "proxy",
+    "mappingRationale": "Responding to an assistant user’s unmet need or complaint measures a component of customer support.",
+    "studyId": "hong-2026-uxbench",
+    "citation": {
+      "locator": "Tables 2 and 3, UX Eval, Qwen3.6-Plus; Section 3.3"
+    },
+    "method": "Generate a replacement response for the query and preceding dialogue.",
+    "criteria": "The trained pointwise reward model estimates positive feedback. A score of at least 0.5 qualifies as a positive response.",
+    "outcome": "measured",
+    "result": "Positive response rate: 52.3%.",
+    "constraints": {
+      "Dataset": "4,900 cases sampled from a Chinese assistant",
+      "Judge": "Hunyuan 3 A20B UXBench pointwise reward model",
+      "Inference": "Default inference mode via research gateway"
+    },
+    "limitations": "The positive response rate uses an automated judge and a failure-focused sample. Responses were generated offline."
+  },
+  {
+    "id": "qwen3-6-plus-hong-uxbench-recovery-s0478",
+    "title": "Recover an assistant conversation after an explicit complaint",
+    "niceVersion": "2.2.0",
+    "niceId": "S0478",
+    "variantId": "qwen3-6-plus-hong-uxbench-zero-shot",
+    "alignment": "partial",
+    "mappingRationale": "Responding to an assistant user’s unmet need or complaint measures a component of customer support.",
+    "studyId": "hong-2026-uxbench",
+    "citation": {
+      "locator": "Tables 2 and 3, UX Recovery, Qwen3.6-Plus; Section 3.3"
+    },
+    "method": "Generate a response to an explicit user complaint in its conversation context.",
+    "criteria": "The trained pointwise reward model estimates positive feedback. A score of at least 0.5 qualifies as a positive response.",
+    "outcome": "measured",
+    "result": "Positive response rate: 12.0%.",
+    "constraints": {
+      "Dataset": "500 cases sampled from a Chinese assistant",
+      "Judge": "Hunyuan 3 A20B UXBench pointwise reward model",
+      "Inference": "Default inference mode via research gateway"
+    },
+    "limitations": "The positive response rate uses an automated judge and a failure-focused sample. Responses were generated offline."
+  },
+  {
+    "id": "hunyuan-3-a20b-hong-uxbench-grm-hong-uxbench-judge-s0713",
+    "title": "Predict positive or negative user feedback about an assistant response",
+    "niceVersion": "2.2.0",
+    "niceId": "S0713",
+    "variantId": "hunyuan-3-a20b-hong-uxbench-grm-reported-checkpoint",
+    "alignment": "proxy",
+    "mappingRationale": "Comparing a response with the conversation context and inferred user needs provides a proxy for evaluating information quality.",
+    "studyId": "hong-2026-uxbench",
+    "citation": {
+      "locator": "Tables 2 and 3, Task 1, Pointwise GRM (ours); Sections 3.3, 4.1 and B.1–B.2"
+    },
+    "method": "Use the conversation history, query and candidate reply to predict the observed user feedback.",
+    "criteria": "Compare the binary decision with observed user feedback, using accuracy and class-wise recall.",
+    "outcome": "measured",
+    "result": "Feedback classification accuracy: 77.2%. Positive class recall: 82.1%. Negative class recall: 72.4%.",
+    "constraints": {
+      "Reference": "1,000 positive and 1,000 negative examples from a Chinese assistant",
+      "Inference": "Hunyuan 3 A20B, pointwise reward fine-tuning, selected validation checkpoint"
+    },
+    "limitations": "Observed feedback can reflect tone and presentation as well as information quality. This cohort is balanced by design."
   }
 ]
