@@ -132329,5 +132329,529 @@
       "Prompt and response format": "Improve accuracy objective with a forced verdict"
     },
     "limitations": "Episode counts differ due to scorable-completion requirements. Small cells have wide intervals and should remain condition-specific."
+  },
+  {
+    "id": "gemini-4-argon-welbl-citation-bibliographic-s0712",
+    "title": "Verify the existence of cited research sources",
+    "niceVersion": "2.2.0",
+    "niceId": "S0712",
+    "variantId": "gemini-4-argon-welbl-citation-bibliographic",
+    "alignment": "partial",
+    "mappingRationale": "Checking whether referenced works exist and their metadata match partially measures evaluating data source quality.",
+    "studyId": "welbl-2026-antigravity-citations",
+    "citation": {
+      "locator": "Assessing the Existence Check Against Human Ground Truth, Results, page 8"
+    },
+    "method": "Check bibliographic references against scholarly search and match existence decisions to reference labels.",
+    "criteria": "Report precision, recall and F1 for citation existence verification on a labeled reference sample.",
+    "outcome": "measured",
+    "result": "Precision: 90.2% (±0.7 percentage points). Recall: 70.1% (±1.8 percentage points). F1: 78.9% (±1.0 percentage points).",
+    "constraints": {
+      "Papers": "17 ICLR 2025 papers",
+      "References": "969",
+      "Runs": "5 per paper"
+    },
+    "limitations": "The set deliberately includes papers previously flagged for citation problems, and labels depend on the study’s distinction between minor and major discrepancies."
+  },
+  {
+    "id": "gemini-3-8-flash-welbl-citation-identification-s0712",
+    "title": "Identify claims attributed to a cited source",
+    "niceVersion": "2.2.0",
+    "niceId": "S0712",
+    "variantId": "gemini-3-8-flash-welbl-citation-identification",
+    "alignment": "partial",
+    "mappingRationale": "Isolating which part of a statement is attributed to a particular reference partially measures evaluating data source quality.",
+    "studyId": "welbl-2026-antigravity-citations",
+    "citation": {
+      "locator": "Attributed Claim Identification, Results, page 9"
+    },
+    "method": "Extract attributed points from citing text and compare the predictions with annotated citation contexts.",
+    "criteria": "Measure precision, recall and citing-text groundedness using the component evaluation’s entailment judgments.",
+    "outcome": "measured",
+    "result": "Precision: 70.6%. Recall: 81.6%. Citing-text groundedness: 90.4%.",
+    "constraints": {
+      "Citation contexts": "200",
+      "Annotated points": "402, including 265 unambiguous and 137 ambiguous",
+      "OpenAlex fields": "26"
+    },
+    "limitations": "The comparison depends on the annotators’ attribution judgments and on the entailment system used in evaluation."
+  },
+  {
+    "id": "gemini-4-carbon-welbl-citation-identification-s0712",
+    "title": "Identify claims attributed to a cited source",
+    "niceVersion": "2.2.0",
+    "niceId": "S0712",
+    "variantId": "gemini-4-carbon-welbl-citation-identification",
+    "alignment": "partial",
+    "mappingRationale": "Isolating which part of a statement is attributed to a particular reference partially measures evaluating data source quality.",
+    "studyId": "welbl-2026-antigravity-citations",
+    "citation": {
+      "locator": "Attributed Claim Identification, Results, page 9"
+    },
+    "method": "Extract attributed points from citing text and compare the predictions with annotated citation contexts.",
+    "criteria": "Measure precision, recall and citing-text groundedness using the component evaluation’s entailment judgments.",
+    "outcome": "measured",
+    "result": "Precision: 74.1%. Recall: 90.8%. Citing-text groundedness: 89.1%.",
+    "constraints": {
+      "Citation contexts": "200",
+      "Annotated points": "402, including 265 unambiguous and 137 ambiguous",
+      "OpenAlex fields": "26"
+    },
+    "limitations": "The comparison depends on the annotators’ attribution judgments and on the entailment system used in evaluation."
+  },
+  {
+    "id": "gemini-3-8-flash-welbl-citation-verification-s0712",
+    "title": "Verify whether a cited paper supports an attributed claim",
+    "niceVersion": "2.2.0",
+    "niceId": "S0712",
+    "variantId": "gemini-3-8-flash-welbl-citation-verification",
+    "alignment": "partial",
+    "mappingRationale": "Judging whether evidence in a cited work supports a particular claim partially measures evaluating data source quality.",
+    "studyId": "welbl-2026-antigravity-citations",
+    "citation": {
+      "locator": "Attributed Claim Verification, Results, page 10"
+    },
+    "method": "Assess whether selected cited-paper passages entail the attributed point using context from the citing manuscript.",
+    "criteria": "Report precision, recall and F1 on manually labeled entailment decisions. Accuracy is recorded where reported.",
+    "outcome": "measured",
+    "result": "Precision: 96.0%. Recall: 72.3%. F1: 82.5%.",
+    "constraints": {
+      "Examples": "200",
+      "OpenAlex fields": "26",
+      "Independent duplicate annotations": "50 examples"
+    },
+    "limitations": "The judgment uses selected passages and strict entailment. Full-text retrieval and source selection are outside this component measure."
+  },
+  {
+    "id": "gemini-4-carbon-welbl-citation-verification-s0712",
+    "title": "Verify whether a cited paper supports an attributed claim",
+    "niceVersion": "2.2.0",
+    "niceId": "S0712",
+    "variantId": "gemini-4-carbon-welbl-citation-verification",
+    "alignment": "partial",
+    "mappingRationale": "Judging whether evidence in a cited work supports a particular claim partially measures evaluating data source quality.",
+    "studyId": "welbl-2026-antigravity-citations",
+    "citation": {
+      "locator": "Attributed Claim Verification, Results, page 10"
+    },
+    "method": "Assess whether selected cited-paper passages entail the attributed point using context from the citing manuscript.",
+    "criteria": "Report precision, recall and F1 on manually labeled entailment decisions. Accuracy is recorded where reported.",
+    "outcome": "measured",
+    "result": "Precision: 95.1%. Recall: 76.2%. F1: 84.6%. Accuracy: 86%.",
+    "constraints": {
+      "Examples": "200",
+      "OpenAlex fields": "26",
+      "Independent duplicate annotations": "50 examples"
+    },
+    "limitations": "The judgment uses selected passages and strict entailment. Full-text retrieval and source selection are outside this component measure."
+  },
+  {
+    "id": "openai-clip-vit-b32-mohanty-photo-gap-crop-s0897",
+    "title": "Retrieve the matching product image from a visual query",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "openai-clip-vit-b32-mohanty-photo-gap-crop",
+    "alignment": "direct",
+    "mappingRationale": "Ranking and returning catalog records that match an input photograph directly measures retrieving data.",
+    "studyId": "mohanty-2026-photo-gap",
+    "citation": {
+      "locator": "Tables 1 and 4, OpenAI CLIP ViT-B/32"
+    },
+    "method": "Rank catalog images using exact cosine similarity between zero-shot image representations.",
+    "criteria": "Measure the share of queries for which the same item appears by the reported cutoff and report mean reciprocal rank where available.",
+    "outcome": "measured",
+    "result": "Recall@1: 3.7%. Recall@5: 6.5%. Recall@10: 7.9%. Recall@20: 9.8%. Recall@50: 13.1%. Mean reciprocal rank: 0.051. Recall@10: 9.7% for upper-body. Recall@10: 5.6% for lower-body. Recall@10: 5.7% for full-body.",
+    "constraints": {
+      "Benchmark": "DeepFashion Consumer-to-Shop",
+      "Precision": "FP32",
+      "Gallery images": "22,669",
+      "Consumer queries": "47,434",
+      "Image preprocessing": "Garment box plus 10% padding"
+    },
+    "limitations": "These results depend on the test images, gallery and available garment crop. They measure matching items in the benchmark catalog."
+  },
+  {
+    "id": "openai-clip-vit-b32-mohanty-photo-gap-paired-crop-s0897",
+    "title": "Retrieve the matching product image from a visual query",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "openai-clip-vit-b32-mohanty-photo-gap-paired-crop",
+    "alignment": "direct",
+    "mappingRationale": "Ranking and returning catalog records that match an input photograph directly measures retrieving data.",
+    "studyId": "mohanty-2026-photo-gap",
+    "citation": {
+      "locator": "Table 2, OpenAI CLIP ViT-B/32"
+    },
+    "method": "Rank catalog images using exact cosine similarity between zero-shot image representations.",
+    "criteria": "Measure the share of queries for which the same item appears by the reported cutoff and report mean reciprocal rank where available.",
+    "outcome": "measured",
+    "result": "Recall@1: 23.5% for catalog queries and 4.7% for consumer queries. Recall@10: 45.8% for catalog queries and 10.2% for consumer queries.",
+    "constraints": {
+      "Benchmark": "DeepFashion Consumer-to-Shop",
+      "Precision": "FP32",
+      "Gallery images": "22,669",
+      "Same garment IDs": "4,152",
+      "Catalog queries": "9,880, self-match excluded",
+      "Consumer queries": "20,000"
+    },
+    "limitations": "These results depend on the test images, gallery and available garment crop. They measure matching items in the benchmark catalog."
+  },
+  {
+    "id": "openai-clip-vit-l14-mohanty-photo-gap-crop-s0897",
+    "title": "Retrieve the matching product image from a visual query",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "openai-clip-vit-l14-mohanty-photo-gap-crop",
+    "alignment": "direct",
+    "mappingRationale": "Ranking and returning catalog records that match an input photograph directly measures retrieving data.",
+    "studyId": "mohanty-2026-photo-gap",
+    "citation": {
+      "locator": "Tables 1 and 4, OpenAI CLIP ViT-L/14"
+    },
+    "method": "Rank catalog images using exact cosine similarity between zero-shot image representations.",
+    "criteria": "Measure the share of queries for which the same item appears by the reported cutoff and report mean reciprocal rank where available.",
+    "outcome": "measured",
+    "result": "Recall@1: 5.4%. Recall@5: 9.1%. Recall@10: 10.9%. Recall@20: 13.1%. Recall@50: 17.0%. Mean reciprocal rank: 0.073. Recall@10: 13.6% for upper-body. Recall@10: 7.2% for lower-body. Recall@10: 8.4% for full-body.",
+    "constraints": {
+      "Benchmark": "DeepFashion Consumer-to-Shop",
+      "Precision": "FP32",
+      "Gallery images": "22,669",
+      "Consumer queries": "47,434",
+      "Image preprocessing": "Garment box plus 10% padding"
+    },
+    "limitations": "These results depend on the test images, gallery and available garment crop. They measure matching items in the benchmark catalog."
+  },
+  {
+    "id": "openai-clip-vit-l14-mohanty-photo-gap-paired-crop-s0897",
+    "title": "Retrieve the matching product image from a visual query",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "openai-clip-vit-l14-mohanty-photo-gap-paired-crop",
+    "alignment": "direct",
+    "mappingRationale": "Ranking and returning catalog records that match an input photograph directly measures retrieving data.",
+    "studyId": "mohanty-2026-photo-gap",
+    "citation": {
+      "locator": "Table 2, OpenAI CLIP ViT-L/14"
+    },
+    "method": "Rank catalog images using exact cosine similarity between zero-shot image representations.",
+    "criteria": "Measure the share of queries for which the same item appears by the reported cutoff and report mean reciprocal rank where available.",
+    "outcome": "measured",
+    "result": "Recall@1: 26.7% for catalog queries and 6.9% for consumer queries. Recall@10: 49.3% for catalog queries and 14.1% for consumer queries.",
+    "constraints": {
+      "Benchmark": "DeepFashion Consumer-to-Shop",
+      "Precision": "FP32",
+      "Gallery images": "22,669",
+      "Same garment IDs": "4,152",
+      "Catalog queries": "9,880, self-match excluded",
+      "Consumer queries": "20,000"
+    },
+    "limitations": "These results depend on the test images, gallery and available garment crop. They measure matching items in the benchmark catalog."
+  },
+  {
+    "id": "google-siglip-vit-b16-webli-mohanty-photo-gap-crop-s0897",
+    "title": "Retrieve the matching product image from a visual query",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "google-siglip-vit-b16-webli-mohanty-photo-gap-crop",
+    "alignment": "direct",
+    "mappingRationale": "Ranking and returning catalog records that match an input photograph directly measures retrieving data.",
+    "studyId": "mohanty-2026-photo-gap",
+    "citation": {
+      "locator": "Tables 1 and 4, Google SigLIP ViT-B/16 (WebLI)"
+    },
+    "method": "Rank catalog images using exact cosine similarity between zero-shot image representations.",
+    "criteria": "Measure the share of queries for which the same item appears by the reported cutoff and report mean reciprocal rank where available.",
+    "outcome": "measured",
+    "result": "Recall@1: 15.6%. Recall@5: 29.5%. Recall@10: 35.7%. Recall@20: 42.2%. Recall@50: 51.5%. Mean reciprocal rank: 0.223. Recall@10: 40.1% for upper-body. Recall@10: 22.1% for lower-body. Recall@10: 41.0% for full-body.",
+    "constraints": {
+      "Benchmark": "DeepFashion Consumer-to-Shop",
+      "Precision": "FP32",
+      "Gallery images": "22,669",
+      "Consumer queries": "47,434",
+      "Image preprocessing": "Garment box plus 10% padding"
+    },
+    "limitations": "These results depend on the test images, gallery and available garment crop. They measure matching items in the benchmark catalog."
+  },
+  {
+    "id": "google-siglip-vit-b16-webli-mohanty-photo-gap-paired-crop-s0897",
+    "title": "Retrieve the matching product image from a visual query",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "google-siglip-vit-b16-webli-mohanty-photo-gap-paired-crop",
+    "alignment": "direct",
+    "mappingRationale": "Ranking and returning catalog records that match an input photograph directly measures retrieving data.",
+    "studyId": "mohanty-2026-photo-gap",
+    "citation": {
+      "locator": "Table 2, Google SigLIP ViT-B/16 (WebLI)"
+    },
+    "method": "Rank catalog images using exact cosine similarity between zero-shot image representations.",
+    "criteria": "Measure the share of queries for which the same item appears by the reported cutoff and report mean reciprocal rank where available.",
+    "outcome": "measured",
+    "result": "Recall@1: 42.0% for catalog queries and 17.6% for consumer queries. Recall@10: 72.4% for catalog queries and 39.8% for consumer queries.",
+    "constraints": {
+      "Benchmark": "DeepFashion Consumer-to-Shop",
+      "Precision": "FP32",
+      "Gallery images": "22,669",
+      "Same garment IDs": "4,152",
+      "Catalog queries": "9,880, self-match excluded",
+      "Consumer queries": "20,000"
+    },
+    "limitations": "These results depend on the test images, gallery and available garment crop. They measure matching items in the benchmark catalog."
+  },
+  {
+    "id": "fashionclip-mohanty-photo-gap-crop-s0897",
+    "title": "Retrieve the matching product image from a visual query",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "fashionclip-mohanty-photo-gap-crop",
+    "alignment": "direct",
+    "mappingRationale": "Ranking and returning catalog records that match an input photograph directly measures retrieving data.",
+    "studyId": "mohanty-2026-photo-gap",
+    "citation": {
+      "locator": "Tables 1 and 4, FashionCLIP"
+    },
+    "method": "Rank catalog images using exact cosine similarity between zero-shot image representations.",
+    "criteria": "Measure the share of queries for which the same item appears by the reported cutoff and report mean reciprocal rank where available.",
+    "outcome": "measured",
+    "result": "Recall@1: 8.7%. Recall@5: 16.6%. Recall@10: 20.6%. Recall@20: 25.2%. Recall@50: 32.6%. Mean reciprocal rank: 0.127. Recall@10: 23.6% for upper-body. Recall@10: 13.3% for lower-body. Recall@10: 21.4% for full-body.",
+    "constraints": {
+      "Benchmark": "DeepFashion Consumer-to-Shop",
+      "Precision": "FP32",
+      "Gallery images": "22,669",
+      "Consumer queries": "47,434",
+      "Image preprocessing": "Garment box plus 10% padding"
+    },
+    "limitations": "These results depend on the test images, gallery and available garment crop. They measure matching items in the benchmark catalog."
+  },
+  {
+    "id": "fashionclip-mohanty-photo-gap-paired-crop-s0897",
+    "title": "Retrieve the matching product image from a visual query",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "fashionclip-mohanty-photo-gap-paired-crop",
+    "alignment": "direct",
+    "mappingRationale": "Ranking and returning catalog records that match an input photograph directly measures retrieving data.",
+    "studyId": "mohanty-2026-photo-gap",
+    "citation": {
+      "locator": "Table 2, FashionCLIP"
+    },
+    "method": "Rank catalog images using exact cosine similarity between zero-shot image representations.",
+    "criteria": "Measure the share of queries for which the same item appears by the reported cutoff and report mean reciprocal rank where available.",
+    "outcome": "measured",
+    "result": "Recall@1: 35.2% for catalog queries and 10.4% for consumer queries. Recall@10: 63.7% for catalog queries and 24.0% for consumer queries.",
+    "constraints": {
+      "Benchmark": "DeepFashion Consumer-to-Shop",
+      "Precision": "FP32",
+      "Gallery images": "22,669",
+      "Same garment IDs": "4,152",
+      "Catalog queries": "9,880, self-match excluded",
+      "Consumer queries": "20,000"
+    },
+    "limitations": "These results depend on the test images, gallery and available garment crop. They measure matching items in the benchmark catalog."
+  },
+  {
+    "id": "marqo-fashionclip-mohanty-photo-gap-crop-s0897",
+    "title": "Retrieve the matching product image from a visual query",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "marqo-fashionclip-mohanty-photo-gap-crop",
+    "alignment": "direct",
+    "mappingRationale": "Ranking and returning catalog records that match an input photograph directly measures retrieving data.",
+    "studyId": "mohanty-2026-photo-gap",
+    "citation": {
+      "locator": "Tables 1 and 4, Marqo-FashionCLIP"
+    },
+    "method": "Rank catalog images using exact cosine similarity between zero-shot image representations.",
+    "criteria": "Measure the share of queries for which the same item appears by the reported cutoff and report mean reciprocal rank where available.",
+    "outcome": "measured",
+    "result": "Recall@1: 15.5%. Recall@5: 29.2%. Recall@10: 35.7%. Recall@20: 42.6%. Recall@50: 52.5%. Mean reciprocal rank: 0.222. Recall@10: 41.4% for upper-body. Recall@10: 19.9% for lower-body. Recall@10: 40.0% for full-body.",
+    "constraints": {
+      "Benchmark": "DeepFashion Consumer-to-Shop",
+      "Precision": "FP32",
+      "Gallery images": "22,669",
+      "Consumer queries": "47,434",
+      "Image preprocessing": "Garment box plus 10% padding"
+    },
+    "limitations": "These results depend on the test images, gallery and available garment crop. They measure matching items in the benchmark catalog."
+  },
+  {
+    "id": "marqo-fashionclip-mohanty-photo-gap-paired-crop-s0897",
+    "title": "Retrieve the matching product image from a visual query",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "marqo-fashionclip-mohanty-photo-gap-paired-crop",
+    "alignment": "direct",
+    "mappingRationale": "Ranking and returning catalog records that match an input photograph directly measures retrieving data.",
+    "studyId": "mohanty-2026-photo-gap",
+    "citation": {
+      "locator": "Table 2, Marqo-FashionCLIP"
+    },
+    "method": "Rank catalog images using exact cosine similarity between zero-shot image representations.",
+    "criteria": "Measure the share of queries for which the same item appears by the reported cutoff and report mean reciprocal rank where available.",
+    "outcome": "measured",
+    "result": "Recall@1: 36.2% for catalog queries and 17.8% for consumer queries. Recall@10: 68.9% for catalog queries and 40.0% for consumer queries.",
+    "constraints": {
+      "Benchmark": "DeepFashion Consumer-to-Shop",
+      "Precision": "FP32",
+      "Gallery images": "22,669",
+      "Same garment IDs": "4,152",
+      "Catalog queries": "9,880, self-match excluded",
+      "Consumer queries": "20,000"
+    },
+    "limitations": "These results depend on the test images, gallery and available garment crop. They measure matching items in the benchmark catalog."
+  },
+  {
+    "id": "marqo-fashionsiglip-mohanty-photo-gap-crop-s0897",
+    "title": "Retrieve the matching product image from a visual query",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "marqo-fashionsiglip-mohanty-photo-gap-crop",
+    "alignment": "direct",
+    "mappingRationale": "Ranking and returning catalog records that match an input photograph directly measures retrieving data.",
+    "studyId": "mohanty-2026-photo-gap",
+    "citation": {
+      "locator": "Tables 1 and 4, Marqo-FashionSigLIP"
+    },
+    "method": "Rank catalog images using exact cosine similarity between zero-shot image representations.",
+    "criteria": "Measure the share of queries for which the same item appears by the reported cutoff and report mean reciprocal rank where available.",
+    "outcome": "measured",
+    "result": "Recall@1: 22.2%. Recall@5: 39.7%. Recall@10: 46.6%. Recall@20: 53.4%. Recall@50: 62.2%. Mean reciprocal rank: 0.304. Recall@10: 52.5% for upper-body. Recall@10: 27.1% for lower-body. Recall@10: 55.5% for full-body.",
+    "constraints": {
+      "Benchmark": "DeepFashion Consumer-to-Shop",
+      "Precision": "FP32",
+      "Gallery images": "22,669",
+      "Consumer queries": "47,434",
+      "Image preprocessing": "Garment box plus 10% padding"
+    },
+    "limitations": "These results depend on the test images, gallery and available garment crop. They measure matching items in the benchmark catalog."
+  },
+  {
+    "id": "marqo-fashionsiglip-mohanty-photo-gap-paired-crop-s0897",
+    "title": "Retrieve the matching product image from a visual query",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "marqo-fashionsiglip-mohanty-photo-gap-paired-crop",
+    "alignment": "direct",
+    "mappingRationale": "Ranking and returning catalog records that match an input photograph directly measures retrieving data.",
+    "studyId": "mohanty-2026-photo-gap",
+    "citation": {
+      "locator": "Table 2, Marqo-FashionSigLIP"
+    },
+    "method": "Rank catalog images using exact cosine similarity between zero-shot image representations.",
+    "criteria": "Measure the share of queries for which the same item appears by the reported cutoff and report mean reciprocal rank where available.",
+    "outcome": "measured",
+    "result": "Recall@1: 39.8% for catalog queries and 24.4% for consumer queries. Recall@10: 75.7% for catalog queries and 50.5% for consumer queries.",
+    "constraints": {
+      "Benchmark": "DeepFashion Consumer-to-Shop",
+      "Precision": "FP32",
+      "Gallery images": "22,669",
+      "Same garment IDs": "4,152",
+      "Catalog queries": "9,880, self-match excluded",
+      "Consumer queries": "20,000"
+    },
+    "limitations": "These results depend on the test images, gallery and available garment crop. They measure matching items in the benchmark catalog."
+  },
+  {
+    "id": "facebook-dinov2-base-mohanty-photo-gap-crop-s0897",
+    "title": "Retrieve the matching product image from a visual query",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "facebook-dinov2-base-mohanty-photo-gap-crop",
+    "alignment": "direct",
+    "mappingRationale": "Ranking and returning catalog records that match an input photograph directly measures retrieving data.",
+    "studyId": "mohanty-2026-photo-gap",
+    "citation": {
+      "locator": "Tables 1 and 4, DINOv2 ViT-B/14"
+    },
+    "method": "Rank catalog images using exact cosine similarity between zero-shot image representations.",
+    "criteria": "Measure the share of queries for which the same item appears by the reported cutoff and report mean reciprocal rank where available.",
+    "outcome": "measured",
+    "result": "Recall@1: 4.0%. Recall@5: 6.7%. Recall@10: 8.3%. Recall@20: 10.2%. Recall@50: 13.8%. Mean reciprocal rank: 0.054. Recall@10: 9.9% for upper-body. Recall@10: 6.1% for lower-body. Recall@10: 6.8% for full-body.",
+    "constraints": {
+      "Benchmark": "DeepFashion Consumer-to-Shop",
+      "Precision": "FP32",
+      "Gallery images": "22,669",
+      "Consumer queries": "47,434",
+      "Image preprocessing": "Garment box plus 10% padding"
+    },
+    "limitations": "These results depend on the test images, gallery and available garment crop. They measure matching items in the benchmark catalog."
+  },
+  {
+    "id": "facebook-dinov2-base-mohanty-photo-gap-paired-crop-s0897",
+    "title": "Retrieve the matching product image from a visual query",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "facebook-dinov2-base-mohanty-photo-gap-paired-crop",
+    "alignment": "direct",
+    "mappingRationale": "Ranking and returning catalog records that match an input photograph directly measures retrieving data.",
+    "studyId": "mohanty-2026-photo-gap",
+    "citation": {
+      "locator": "Table 2, DINOv2 ViT-B/14"
+    },
+    "method": "Rank catalog images using exact cosine similarity between zero-shot image representations.",
+    "criteria": "Measure the share of queries for which the same item appears by the reported cutoff and report mean reciprocal rank where available.",
+    "outcome": "measured",
+    "result": "Recall@1: 33.0% for catalog queries and 4.9% for consumer queries. Recall@10: 55.7% for catalog queries and 10.2% for consumer queries.",
+    "constraints": {
+      "Benchmark": "DeepFashion Consumer-to-Shop",
+      "Precision": "FP32",
+      "Gallery images": "22,669",
+      "Same garment IDs": "4,152",
+      "Catalog queries": "9,880, self-match excluded",
+      "Consumer queries": "20,000"
+    },
+    "limitations": "These results depend on the test images, gallery and available garment crop. They measure matching items in the benchmark catalog."
+  },
+  {
+    "id": "openai-clip-vit-b32-mohanty-photo-gap-full-s0897",
+    "title": "Retrieve the matching product image from a visual query",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "openai-clip-vit-b32-mohanty-photo-gap-full",
+    "alignment": "direct",
+    "mappingRationale": "Ranking and returning catalog records that match an input photograph directly measures retrieving data.",
+    "studyId": "mohanty-2026-photo-gap",
+    "citation": {
+      "locator": "Table 3, full-image row, OpenAI CLIP ViT-B/32"
+    },
+    "method": "Rank catalog images using exact cosine similarity between zero-shot image representations.",
+    "criteria": "Measure the share of queries for which the same item appears by the reported cutoff and report mean reciprocal rank where available.",
+    "outcome": "measured",
+    "result": "Full consumer set Recall@1: 3.2%. Full consumer set Recall@10: 6.5%. Paired catalog Recall@10: 50.4%. Paired consumer Recall@10: 8.6%.",
+    "constraints": {
+      "Benchmark": "DeepFashion Consumer-to-Shop",
+      "Precision": "FP32",
+      "Gallery images": "22,669",
+      "Image preprocessing": "Full image",
+      "Consumer queries in full condition": "47,434",
+      "Same garment IDs in paired condition": "4,152"
+    },
+    "limitations": "These results depend on the test images, gallery and available garment crop. They measure matching items in the benchmark catalog."
+  },
+  {
+    "id": "marqo-fashionsiglip-mohanty-photo-gap-full-s0897",
+    "title": "Retrieve the matching product image from a visual query",
+    "niceVersion": "2.2.0",
+    "niceId": "S0897",
+    "variantId": "marqo-fashionsiglip-mohanty-photo-gap-full",
+    "alignment": "direct",
+    "mappingRationale": "Ranking and returning catalog records that match an input photograph directly measures retrieving data.",
+    "studyId": "mohanty-2026-photo-gap",
+    "citation": {
+      "locator": "Table 3, full-image row, Marqo-FashionSigLIP"
+    },
+    "method": "Rank catalog images using exact cosine similarity between zero-shot image representations.",
+    "criteria": "Measure the share of queries for which the same item appears by the reported cutoff and report mean reciprocal rank where available.",
+    "outcome": "measured",
+    "result": "Full consumer set Recall@1: 16.9%. Full consumer set Recall@10: 37.9%. Paired catalog Recall@10: 76.6%. Paired consumer Recall@10: 42.3%.",
+    "constraints": {
+      "Benchmark": "DeepFashion Consumer-to-Shop",
+      "Precision": "FP32",
+      "Gallery images": "22,669",
+      "Image preprocessing": "Full image",
+      "Consumer queries in full condition": "47,434",
+      "Same garment IDs in paired condition": "4,152"
+    },
+    "limitations": "These results depend on the test images, gallery and available garment crop. They measure matching items in the benchmark catalog."
   }
 ]
