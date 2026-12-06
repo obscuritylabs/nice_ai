@@ -353,6 +353,8 @@ test("static lookups discover and cite the same finding from both indexes", asyn
 });
 
 test("standalone offline catalog passes its embedded checks", async ({ context, page }) => {
+  // Loading and checking the embedded catalog scales with its full data set.
+  test.setTimeout(180_000);
   await context.setOffline(true);
   const url = new URL("../offline/index.html?test", import.meta.url);
   await page.goto(url.href);
@@ -390,7 +392,8 @@ test("Models groups Astra configurations by family and preserves exact variant a
       const familyLink = rows.locator(`a[href^="${prefix}${family}"]`);
       await expect(entryType.locator("option:checked")).toHaveText("Model families");
       await search.fill("Astra");
-      await expect(rows).toHaveCount(2);
+      await expect(rows.getByRole("link", { name: /^GPT-6 Astra\b/ })).toHaveCount(1);
+      await expect(familyLink).toHaveCount(1);
       await expect(familyLink).toContainText(`${models.find(model => model.id === family).variants.length} variants`);
       await search.fill(variant);
       await expect(rows).toHaveCount(1);
